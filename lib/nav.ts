@@ -5,7 +5,7 @@ export type NavPage = {
   label: string;
   /** titre long (fil d'Ariane, précédent / suivant) */
   title: string;
-  group: "Accueil" | "Cours" | "TD" | "Examens" | "Entraînement";
+  group: "Accueil" | "Cours" | "TD" | "Examens" | "Résumés";
   /** compte dans la barre de progression de la matière */
   track?: boolean;
 };
@@ -41,8 +41,11 @@ export const signal: Subject = {
     { href: "/signal/exam-2014", label: "2014", title: "Examen 2014", group: "Examens" },
     { href: "/signal/exam-2013", label: "2013", title: "Examen 2013", group: "Examens" },
     { href: "/signal/exam-2012", label: "2012", title: "Examen 2012", group: "Examens" },
-    { href: "/signal/fiches", label: "Fiches de synthèse", title: "Fiches de synthèse", group: "Entraînement" },
-    { href: "/signal/examen-blanc", label: "Examen blanc (1 h 30)", title: "Examen blanc chronométré", group: "Entraînement" },
+    { href: "/signal/resume", label: "Vue d'ensemble et statistiques", title: "Résumés et statistiques d'examens", group: "Résumés" },
+    { href: "/signal/resume-ch1", label: "Ch. 1 — Introduction", title: "Résumé du chapitre 1", group: "Résumés" },
+    { href: "/signal/resume-ch2", label: "Ch. 2 — Signaux continus", title: "Résumé du chapitre 2", group: "Résumés" },
+    { href: "/signal/resume-ch3", label: "Ch. 3 — Échantillonnage, quantification", title: "Résumé du chapitre 3", group: "Résumés" },
+    { href: "/signal/resume-ch4", label: "Ch. 4 — Signaux discrets", title: "Résumé du chapitre 4", group: "Résumés" },
   ],
 };
 

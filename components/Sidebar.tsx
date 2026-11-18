@@ -32,7 +32,7 @@ export function Sidebar({ subject }: { subject: Subject }) {
   const [open, setOpen] = useState(false);
   const nav = useRef<HTMLElement>(null);
   useEffect(() => setOpen(false), [pathname]);
-  const groups = ["Accueil", "Cours", "TD", "Examens", "Entraînement"] as const;
+  const groups = ["Accueil", "Cours", "TD", "Examens", "Résumés"] as const;
   return (
     <aside className={`sidebar${open ? " is-open" : ""}`}>
       <button type="button" className="sidebar-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>

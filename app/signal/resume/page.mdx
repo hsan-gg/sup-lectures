@@ -1,0 +1,40 @@
+export const metadata = {
+  title: "Résumés et statistiques d'examens",
+  description: "Un résumé par chapitre avec méthodes, astuces, pièges, ressources externes et quiz, et la fréquence des thèmes dans les examens de 2012 à 2025.",
+};
+
+# Résumés et statistiques d'examens
+
+<p className="sub">Un résumé par chapitre : l'essentiel, les méthodes, les astuces, les pièges, la fréquence aux examens, des ressources externes et un quiz interactif.</p>
+
+<Cards>
+
+<Card href="/signal/resume-ch1" titre="Ch. 1 — Introduction générale">Classification, énergie et puissance, Dirac, $x(at+b)$</Card>
+
+<Card href="/signal/resume-ch2" titre="Ch. 2 — Signaux continus">Corrélation, convolution, Fourier, densités spectrales</Card>
+
+<Card href="/signal/resume-ch3" titre="Ch. 3 — Échantillonnage et quantification">Shannon, passe-bande, Lloyd-Max</Card>
+
+<Card href="/signal/resume-ch4" titre="Ch. 4 — Signaux discrets">TFTD, TFD, FFT, transformée en Z</Card>
+
+</Cards>
+
+<h2 id="frequence">Ce qui tombe à l'examen</h2>
+
+<Frequence />
+
+La corrélation et Fourier (chapitre 2) dominent, suivis de l'échantillonnage et de la TFTD. La transformée en Z ne figure dans aucun des sujets disponibles. Les questions de cours et QCM (2021, 2022, 2023) couvrent tous les chapitres et ne sont pas comptées ci-dessus.
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/" titre="MIT OpenCourseWare 6.003, Signals and Systems">cours complet et exercices, en anglais.</Ressource>
+
+<Ressource type="livre" href="https://www.dspguide.com/" titre="S. W. Smith, The Scientist and Engineer's Guide to DSP">gratuit en ligne.</Ressource>
+
+<Ressource type="livre" href="https://allendowney.github.io/ThinkDSP/" titre="A. B. Downey, Think DSP">gratuit (Creative Commons), avec notebooks Python.</Ressource>
+
+</Ressources>
+
+Les liens ont été trouvés et ouverts le 18 novembre 2026 ; je n'ai pas évalué chaque vidéo en détail.

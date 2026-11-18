@@ -7,7 +7,7 @@ import { join } from "node:path";
 const KNOWN = new Set([
   "Def", "Thm", "Piege", "Note", "Methode", "Reponse", "Lacune", "Enonce", "Exercice", "Corrige", "Indices", "Indice",
   "Figure", "Cards", "Card", "TableWrap", "Quiz", "Flashcards", "SolTools", "Maitrise", "ConvolutionDemo", "AliasDemo",
-  "LloydDemo", "AutocorrDemo", "FourierDemo", "DftDemo", "QuantizerDemo", "ExamTimer",
+  "LloydDemo", "AutocorrDemo", "FourierDemo", "DftDemo", "QuantizerDemo", "PdfDoc", "Ressources", "Ressource", "Frequence",
 ]);
 const HTML = new Set(["p", "b", "i", "a", "br", "sub", "sup", "span", "h2", "h3", "h4", "table", "thead", "tbody", "tr", "td", "th", "div", "ul", "ol", "li", "small"]);
 

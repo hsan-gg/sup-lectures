@@ -1378,6 +1378,44 @@ a.tile:focus-visible {
   display: none;
 }
 
+/* ---------- résumés : fréquences et ressources ---------- */
+.freq td:nth-child(2) {
+  white-space: nowrap;
+}
+.freq-bar {
+  display: inline-block;
+  width: 90px;
+  height: 8px;
+  margin-right: 8px;
+  vertical-align: middle;
+  background: var(--line-2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.freq-bar span {
+  display: block;
+  height: 100%;
+  background: var(--blue);
+}
+.ressources {
+  list-style: none;
+  padding: 0;
+}
+.ressource {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin: 8px 0;
+}
+.ressource-type {
+  flex: none;
+  min-width: 82px;
+  font: 500 12px var(--font-code);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
 /* ---------- PDF intégrés ---------- */
 .pdfdoc {
   margin: 20px 0;
@@ -1393,43 +1431,6 @@ a.tile:focus-visible {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--sheet);
-}
-
-/* ---------- examen blanc ---------- */
-.timer {
-  position: sticky;
-  top: 64px;
-  z-index: 5;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  margin: 10px 0 20px;
-  border: 1.5px solid var(--ink);
-  border-radius: var(--radius);
-  background: var(--sheet);
-  font-family: var(--font-ui);
-}
-.timer-clock {
-  font: 600 28px/1 var(--font-code);
-  font-variant-numeric: tabular-nums;
-  min-width: 5.5ch;
-}
-.timer-clock.is-low {
-  color: var(--red);
-}
-.timer-state {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-/* ---------- fiches ---------- */
-.fiche + .fiche {
-  margin-top: 30px;
-}
-.fiche > h2:first-child {
-  margin-top: 20px;
 }
 
 /* ---------- pied de page ---------- */
@@ -1574,13 +1575,6 @@ a.tile:focus-visible {
   }
   .hint[hidden] {
     display: block !important;
-  }
-  .fiche {
-    break-after: page;
-    font-size: 10pt;
-  }
-  .fiche h2 {
-    margin-top: 0;
   }
   .callout,
   .demo,

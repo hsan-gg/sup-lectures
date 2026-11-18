@@ -136,3 +136,28 @@ export function PdfDoc({ src, titre }: { src: string; titre: string }) {
     </figure>
   );
 }
+
+const TYPES_RESSOURCE = { cours: "Cours", video: "Vidéo", article: "Article", simulation: "Simulation", livre: "Livre" } as const;
+
+/** Une ressource externe : le type sert de badge, le lien s'ouvre dans un nouvel onglet. */
+export function Ressource({ type, href, titre, children }: Children & { type: keyof typeof TYPES_RESSOURCE; href?: string; titre: string }) {
+  return (
+    <li className="ressource">
+      <span className="ressource-type">{TYPES_RESSOURCE[type]}</span>
+      <span>
+        {href ? (
+          <a href={href} target="_blank" rel="noreferrer">
+            {titre}
+          </a>
+        ) : (
+          <b>{titre}</b>
+        )}
+        {children ? <> — {children}</> : null}
+      </span>
+    </li>
+  );
+}
+
+export function Ressources({ children }: Children) {
+  return <ul className="ressources">{children}</ul>;
+}

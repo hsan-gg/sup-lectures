@@ -14,12 +14,15 @@ import {
   Note,
   PdfDoc,
   Piege,
+  Ressource,
+  Ressources,
   Reponse,
   TableWrap,
   Thm,
 } from "@/components/mdx/blocks";
 import { Quiz } from "@/components/quiz/Quiz";
 import { Flashcards } from "@/components/quiz/Flashcards";
+import { Frequence } from "@/components/Frequence";
 import { SolTools } from "@/components/SolTools";
 import { Maitrise } from "@/components/Maitrise";
 import { ConvolutionDemo } from "@/components/demos/ConvolutionDemo";
@@ -29,7 +32,6 @@ import { AutocorrDemo } from "@/components/demos/AutocorrDemo";
 import { FourierDemo } from "@/components/demos/FourierDemo";
 import { DftDemo } from "@/components/demos/DftDemo";
 import { QuantizerDemo } from "@/components/demos/QuantizerDemo";
-import { ExamTimer } from "@/components/ExamTimer";
 
 const components: MDXComponents = {
   Def,
@@ -39,6 +41,9 @@ const components: MDXComponents = {
   Methode,
   PdfDoc,
   Reponse,
+  Ressource,
+  Ressources,
+  Frequence,
   Lacune,
   Enonce,
   Exercice,
@@ -60,7 +65,6 @@ const components: MDXComponents = {
   FourierDemo,
   DftDemo,
   QuantizerDemo,
-  ExamTimer,
 };
 
 export function useMDXComponents(inherited: MDXComponents = {}): MDXComponents {

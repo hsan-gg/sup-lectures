@@ -1,0 +1,82 @@
+export const metadata = {
+  title: "Résumé du chapitre 3 — Échantillonnage et quantification",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens, ressources externes et quiz du chapitre 3.",
+};
+
+# Résumé du chapitre 3 — Échantillonnage et quantification
+
+<p className="sub">Chaque sujet récent contient un exercice d'échantillonnage ou de quantification. La quantification optimale à deux niveaux revient régulièrement.</p>
+
+<h2 id="essentiel">L'essentiel</h2>
+
+<b>Échantillonnage idéal.</b> $x_e(t)=x(t)\Sha_{T_e}(t)$ et, par la formule de Poisson,
+
+$$
+X_e(f)=\frac1{T_e}\sum_kX\Big(f-\frac k{T_e}\Big)=\sum_nx(nT_e)e^{-j2\pi nT_ef}
+$$
+
+Shannon : $f_e\ge2f_{\max}$ (strict pour une raie en $f_{\max}$). Bande de garde $f_e-2f_{\max}$. Préfiltre anti-repliement avant l'échantillonneur.
+
+<b>Reconstruction.</b> Idéale : $x(t)=\sum_nx(nT_e)\operatorname{sinc}\big(\frac{t-nT_e}{T_e}\big)$. Bloqueur d'ordre 0 : $H(f)=T_e\operatorname{sinc}(fT_e)e^{-j\pi fT_e}$, à compléter par un postfiltre anti-images et un égaliseur en $1/\operatorname{sinc}$.
+
+<b>Passe-bande</b> $[f_{\min},f_{\max}]$, $B=f_{\max}-f_{\min}$ :
+
+$$
+\frac{2f_{\max}}{k+1}\le f_e\le\frac{2f_{\min}}{k},\qquad 0\le k\le\Big\lfloor\frac{f_{\min}}{B}\Big\rfloor
+$$
+
+<b>Quantification uniforme.</b> Pas $\Delta=\frac{x_{\max}-x_{\min}}{N}$, $D=\frac{\Delta^2}{12}$ en haute résolution, RSB $=6{,}02\,b+1{,}76$ dB pour une sinusoïde pleine échelle (6 dB par bit). Midtread : un niveau en 0 ; midrise : un seuil en 0.
+
+<b>Quantificateur optimal (Lloyd-Max).</b> $s_i=\frac{c_{i-1}+c_i}2$ et $c_i=\mathbb E[X\mid X\in I_i]=\frac{\int_{I_i}xf_X}{\int_{I_i}f_X}$ ; on alterne les deux conditions, et $D$ décroît à chaque itération. $D=\sum_i\int_{I_i}(x-c_i)^2f_X(x)\,dx$, RSB $=P_x/D$.
+
+<b>Compression-expansion.</b> Loi $\mu$ : $c(x)=\operatorname{sgn}(x)\frac{\ln(1+\mu|x|)}{\ln(1+\mu)}$, $\mu=255$ ; loi A en Europe. RSB presque indépendant du niveau.
+
+<b>Haute résolution (Bennett).</b> $D\approx\frac1{12}\sum_ip_i\Delta_i^2$ ; à l'optimum, $D\approx\frac1{12N^2}\big(\int f_X^{1/3}\big)^3$.
+
+<Piege>
+
+$f_e\ge2B$ ne suffit pas en passe-bande : vérifie la plage de $k$. Et un RSB ne peut pas être inférieur à celui qu'impose l'erreur maximale $\Delta/2$ (voir l'examen 2023).
+
+</Piege>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Échantillonnage.</b> Repère $f_{\max}$, trace le spectre $X(f)$ puis ses répliques $X(f-k/T_e)$ : un chevauchement signale un repliement. Une fréquence $f$ réapparaît à $f-kf_e$, ramenée dans $[-f_e/2,\,f_e/2]$.
+2. <b>Passe-bande.</b> Calcule $B=f_{\max}-f_{\min}$, la plage de $k$ avec $0\le k\le\lfloor f_{\min}/B\rfloor$, puis les bornes $\frac{2f_{\max}}{k+1}\le f_e\le\frac{2f_{\min}}{k}$.
+3. <b>Quantification uniforme.</b> Pas $\Delta=\frac{x_{\max}-x_{\min}}{N}$, distorsion $D=\frac{\Delta^2}{12}$ en haute résolution, puis $\text{RSB}=P_x/D$.
+4. <b>Lloyd-Max.</b> Alterne les deux conditions : seuils au milieu des niveaux, niveaux au centroïde $c_i=\frac{\int_{I_i}xf_X}{\int_{I_i}f_X}$. Calcule $D$ à chaque itération : elle doit décroître.
+5. <b>Reconstruction.</b> Interpolation idéale par sinc ; avec un bloqueur d'ordre 0, ajoute un postfiltre et un égaliseur.
+
+<h2 id="astuces">Astuces</h2>
+
+- 6 dB de RSB par bit supplémentaire ; la formule $6{,}02\,b+1{,}76$ dB vaut pour une sinusoïde pleine échelle.
+- Pour une densité symétrique à 2 niveaux, le seuil est 0 et le centroïde se calcule sur une seule moitié.
+- Raie exactement en $f_{\max}$ : il faut $f_e>2f_{\max}$ strictement.
+- Vérifie qu'un RSB annoncé est compatible avec l'erreur maximale $\Delta/2$.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- $f_e\ge2B$ ne suffit pas en passe-bande : vérifie la plage de $k$.
+- Le zéro-order hold n'est pas un filtre idéal : il déforme le spectre par un $\operatorname{sinc}$ et introduit un retard $T_e/2$.
+- Le corrigé officiel de 2023 contient des erreurs : $y_1=135/56$ et non $353/56$, et les RSB justes sont 15,4 dB (optimal) et 14,4 dB (uniforme).
+- Haute résolution ($D=\Delta^2/12$) : hypothèse fausse avec 1 ou 2 bits, calcule alors $D$ exactement.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence themes={["ech", "quant"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=QJuSd1hhBws" titre="Visualizing Aliasing and the Shannon Nyquist Sampling Theorem">animations de l'échantillonnage à différentes fréquences (titre trouvé par recherche, vidéo non évaluée en détail).</Ressource>
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_d%27%C3%A9chantillonnage" titre="Wikipédia, Théorème d'échantillonnage" />
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Quantification_(signal)" titre="Wikipédia, Quantification (signal)" />
+<Ressource type="livre" href="https://allendowney.github.io/ThinkDSP/" titre="A. B. Downey, Think DSP">gratuit, sous licence Creative Commons ; notebooks Python exécutables pour expérimenter l'échantillonnage et le repliement.</Ressource>
+<Ressource type="simulation" href="https://allendowney.github.io/ThinkDSP/" titre="Notebooks de Think DSP (Python, code ouvert)">à lancer soi-même pour voir le repliement.</Ressource>
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ch3" />

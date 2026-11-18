@@ -1,0 +1,71 @@
+export const metadata = {
+  title: "Résumé du chapitre 1 — Introduction générale",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens, ressources externes et quiz du chapitre 1.",
+};
+
+# Résumé du chapitre 1 — Introduction générale
+
+<p className="sub">Le chapitre 1 sert surtout de pré-requis : on le retrouve dans les QCM et questions de cours (2021, 2022, 2023) et comme sous-question (énergie, puissance) dans plusieurs exercices.</p>
+
+<h2 id="essentiel">L'essentiel</h2>
+
+<b>Classification.</b> Continu ou discret ; déterministe ou aléatoire ; causal (nul pour $t&lt;0$) ; périodique ; pair, impair : $x_p=\frac12[x(t)+x(-t)]$, $x_i=\frac12[x(t)-x(-t)]$. Numériser = échantillonner (réversible si $f_e\ge2f_{\max}$) puis quantifier (irréversible).
+
+<b>Énergie et puissance.</b>
+
+$$
+E_x=\int_{-\infty}^{+\infty}|x(t)|^2dt,\qquad P_x=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}|x(t)|^2dt,\qquad P_x=\frac1T\int_T|x|^2\ \text{(périodique)}
+$$
+
+Énergie finie $\Rightarrow P_x=0$ ; puissance finie non nulle $\Rightarrow E_x=\infty$. $x_{\text{RMS}}=\sqrt{P_x}$, $\text{CF}=\max|x|/x_{\text{RMS}}$, $\text{PAPR}=\text{CF}^2$. Sinusoïde : $P=A^2/2$, $\text{CF}=\sqrt2$, PAPR de 3 dB.
+
+<b>Dirac.</b> $x(t)\delta(t-t_0)=x(t_0)\delta(t-t_0)$ ; $\int x(t)\delta(t-t_0)dt=x(t_0)$ ; $x*\delta(t-t_0)=x(t-t_0)$ ; $\delta(at)=\frac1{|a|}\delta(t)$ ; $\varepsilon'=\delta$ ; un saut $h$ en $t_0$ donne $h\,\delta(t-t_0)$ dans la dérivée.
+
+<b>Fonctions usuelles.</b> $\operatorname{rect}(t)=1$ pour $|t|&lt;\frac12$ ; $\operatorname{tri}(t)=1-|t|$ pour $|t|&lt;1$ ; $\operatorname{sinc}(t)=\frac{\sin\pi t}{\pi t}$, nul aux entiers non nuls ; $r(t)=t\,\varepsilon(t)$ ; $\operatorname{sgn}=2\varepsilon-1$ ; peigne $\Sha_T(t)=\sum_k\delta(t-kT)$.
+
+<b>Périodicité.</b> En continu, $x_1+x_2$ est périodique si et seulement si $T_1/T_2\in\mathbb Q$. En discret, $\cos(2\pi\nu_0k)$ est périodique si et seulement si $\nu_0\in\mathbb Q$, et une somme de signaux périodiques l'est toujours.
+
+<b>Transformation $x(at+b)$.</b> Un point $t_0$ de $x$ va en $t=(t_0-b)/a$ : décalage de $-b/a$, réflexion si $a&lt;0$, compression si $|a|&gt;1$.
+
+<Piege>
+
+$\delta(2t-1)=\frac12\delta(t-\frac12)$ et non $\delta(t-\frac12)$. Une flèche de Dirac représente une aire, pas une valeur.
+
+</Piege>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Énergie ou puissance ?</b> Un signal à support borné (ou qui décroît) a une énergie finie : calcule $\int|x|^2$. Un signal périodique a une puissance finie : moyenne $|x|^2$ sur une période.
+2. <b>Simplifier avec le Dirac.</b> Remplace $x(t)\delta(t-t_0)$ par $x(t_0)\delta(t-t_0)$, et dérive un signal par morceaux en plaçant un $h\,\delta$ à chaque saut de hauteur $h$.
+3. <b>Tracer $x(at+b)$.</b> Suis l'image de quelques points : le point $t_0$ de $x$ arrive en $t=(t_0-b)/a$.
+4. <b>Parité.</b> Décompose $x=x_p+x_i$ avant de calculer des intégrales sur $\mathbb R$ : l'intégrale d'une fonction impaire est nulle.
+
+<h2 id="astuces">Astuces</h2>
+
+- Contrôle immédiat : la valeur efficace d'une sinusoïde est $A/\sqrt2$, son facteur de crête $\sqrt2$ et son PAPR 3 dB.
+- $\operatorname{rect}(t/T)$ a pour énergie $T$ : pratique pour vérifier un calcul de corrélation en $\tau=0$.
+- Un grand nombre de questions de cours se règlent avec trois définitions : énergie, puissance, périodicité.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- $\delta(2t-1)=\frac12\delta(t-\frac12)$, pas $\delta(t-\frac12)$.
+- La somme de deux sinusoïdes continues n'est périodique que si le rapport des périodes est rationnel ; en discret, une somme de signaux périodiques l'est toujours.
+- Énergie finie entraîne puissance nulle, jamais l'inverse.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence themes={["energie"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/" titre="MIT OpenCourseWare 6.003, Signals and Systems">cours complet et séries d'exercices, en anglais.</Ressource>
+<Ressource type="livre" href="https://www.dspguide.com/" titre="S. W. Smith, The Scientist and Engineer's Guide to Digital Signal Processing">gratuit en ligne.</Ressource>
+<Ressource type="livre" titre="A. V. Oppenheim et A. S. Willsky, Signals and Systems">le classique sur les signaux et systèmes (Pearson).</Ressource>
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ch1" />
