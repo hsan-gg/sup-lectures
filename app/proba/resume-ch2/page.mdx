@@ -1,0 +1,104 @@
+export const metadata = {
+  title: "Résumé du chapitre 2 — Convergence",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens, ressources externes et quiz du chapitre 2.",
+};
+
+# Résumé du chapitre 2 — Convergence
+
+<p className="sub">Les convergences apparaissent dans environ un sujet sur trois, souvent avec la loi des grands nombres ou le théorème de la limite centrale.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Outil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$X_n\to c$ en probabilité ?</td>
+<td>$E[X_n]\to c$ et $\operatorname{var}(X_n)\to0$</td>
+</tr>
+<tr>
+<td>$X_n\to X$ presque sûrement ?</td>
+<td>$\sum P(|X_n-X|>\epsilon)<\infty$ (Borel-Cantelli)</td>
+</tr>
+<tr>
+<td>Convergence en loi d'un maximum, d'un minimum</td>
+<td>Fonction de répartition $F^n$ puis limite</td>
+</tr>
+<tr>
+<td>Convergence en loi d'une somme</td>
+<td>Fonction caractéristique (produit) puis limite</td>
+</tr>
+<tr>
+<td>Moyenne empirique ou somme normalisée</td>
+<td>Loi des grands nombres, théorème de la limite centrale</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="essentiel">L'essentiel</h2>
+
+### Modes de convergence
+
+- En moyenne d'ordre $k$ : $E[|X_n-X|^k]\to0$.
+- En probabilité : $P(|X_n-X|\ge\epsilon)\to0$.
+- Presque sûre : $P(\lim X_n=X)=1$.
+- En loi : $F_{X_n}\to F_X$, ou $\phi_{X_n}\to\phi_X$.
+
+### Implications
+
+- p.s. $\Rightarrow$ proba $\Rightarrow$ loi ; m.q. $\Rightarrow$ moyenne $\Rightarrow$ proba.
+- Aucune réciproque en général ; vers une constante, loi $\Leftrightarrow$ proba.
+
+### Inégalités
+
+- Markov : $P(X\ge a)\le\frac{E[X]}a$ ($X\ge0$).
+- Bienaymé-Tchebychev : $P(|X-E[X]|>k\sigma)\le\frac1{k^2}$.
+
+### Théorèmes limites
+
+- Loi des grands nombres : $\frac1n\sum X_k\to m$ (en proba, puis presque sûrement).
+- Limite centrale : $\frac{S_n-nm}{\sigma\sqrt n}\xrightarrow{L}\mathcal N(0,1)$.
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Vers une constante.</b> Calculer moyenne et variance de $X_n$.
+2. <b>Maximum de $n$ variables.</b> $F_{M_n}=F^n$, puis $\big(1-\frac xn\big)^n\to e^{-x}$.
+3. <b>Somme.</b> $\phi_{S_n}=\prod\phi_{X_k}$ puis limite (binomiale vers Poisson, télescopage).
+4. <b>Gaussiennes indépendantes.</b> Additionner les variances et regarder leur limite.
+
+<h2 id="astuces">Astuces</h2>
+
+- Une suite de variances qui diverge exclut la convergence en loi (la masse part à l'infini).
+- $E[(X_n-c)^2]=\operatorname{var}(X_n)+\text{biais}^2$.
+- Une valeur énorme de faible probabilité ($n^2$ avec probabilité $\frac1n$) casse la convergence en moyenne sans casser celle en probabilité.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Converger en probabilité n'entraîne pas converger en moyenne.
+- La loi des grands nombres porte sur la moyenne $\frac{S_n}n$, pas sur l'écart $S_n-nm$ (de l'ordre de $\sqrt n$).
+- Tchebychev est valable pour toute loi, donc large : pour une gaussienne à $2\sigma$, $0{,}0455$ contre $0{,}25$.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="proba" themes={["conv"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=zeJD6dqJ5lo" titre="3Blue1Brown, But what is the Central Limit Theorem?">l'intuition du théorème de la limite centrale (titre vérifié ; vidéo non évaluée en détail).</Ressource>
+<Ressource type="simulation" href="https://seeing-theory.brown.edu/" titre="Seeing Theory (Brown University)">simulations de la loi des grands nombres et de la limite centrale.</Ressource>
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_central_limite" titre="Wikipédia, Théorème central limite" />
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="pr2" />

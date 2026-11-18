@@ -1,0 +1,143 @@
+export const metadata = {
+  title: "Examen 2021/2022 — corrigé",
+};
+
+# Examen 2021/2022 — corrigé
+
+<p className="sub">Probabilités et processus aléatoires, INDP1, 1 h 30, documents non autorisés. Pas de corrigé officiel dans le Drive : corrigé rédigé à partir de l'énoncé, résultats vérifiés numériquement.</p>
+
+<Exercice page="proba/exam-2022" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Vecteurs gaussiens</h3>
+
+<Enonce>
+
+$X=(X_1,X_2,X_3)^T$ gaussien centré de covariance $A=\begin{pmatrix}3&-1&0\\-1&3&0\\0&0&2\end{pmatrix}$. (1) Indépendances ; (2) $Y=X_1+X_2-X_3$ : loi, fonction caractéristique ; (3) $Z=\alpha X_2+X_1$ : $\alpha$ pour que $X_1$ et $Z$ soient indépendantes, fonction caractéristique de $Z$, loi de $Z$ sachant $X_3$, loi de $(X_1,Z)$, loi de $X_2$ sachant $X_1$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $X_3$ est décorrélée de $X_1$ et de $X_2$ ($A_{13}=A_{23}=0$) : $X_3$ est indépendante de $(X_1,X_2)$. En revanche $\operatorname{cov}(X_1,X_2)=-1\neq0$ : $X_1$ et $X_2$ sont dépendantes.
+
+<b>2.(a)</b> $Y$ est gaussienne centrée de variance $\operatorname{var}(X_1+X_2)+\operatorname{var}X_3=(3+3-2)+2=6$ : $Y\sim\mathcal N(0,6)$.
+
+<b>2.(b)</b> $\Phi_Y(w)=e^{-3w^2}$.
+
+<b>3.(a)</b> $\operatorname{cov}(X_1,Z)=\alpha\operatorname{cov}(X_1,X_2)+\operatorname{var}X_1=3-\alpha=0$, donc $\alpha=3$ ($(X_1,Z)$ est gaussien : décorrélées $\Rightarrow$ indépendantes).
+
+<b>3.(b)</b> $\operatorname{var}Z=3\alpha^2-2\alpha+3$, donc $\Phi_Z(w)=\exp\Big(-\frac{3\alpha^2-2\alpha+3}{2}w^2\Big)$ ; pour $\alpha=3$ : $\operatorname{var}Z=24$ et $\Phi_Z(w)=e^{-12w^2}$.
+
+<b>3.(c)</b> $Z$ ne dépend que de $X_1,X_2$, indépendants de $X_3$ : $Z\mid X_3\sim\mathcal N(0,24)$ (pour $\alpha=3$), la loi marginale.
+
+<b>3.(d)</b> $(X_1,Z)\sim\mathcal N\big(0,\operatorname{diag}(3,24)\big)$.
+
+<b>3.(e)</b> Sachant $X_2=x_2$ : $X_1\sim\mathcal N\Big(\frac{C_{12}}{C_{22}}x_2,\ C_{11}-\frac{C_{12}^2}{C_{22}}\Big)=\mathcal N\big(-\tfrac{x_2}3,\ \tfrac83\big)$, de fonction caractéristique
+
+$$
+\Phi_{X_1\mid X_2=x_2}(w)=\exp\Big(-i\frac{x_2}{3}w-\frac43w^2\Big).
+$$
+
+Par symétrie des rôles (même variance $3$ et même covariance), $X_2\mid X_1=x_1\sim\mathcal N\big(-\tfrac{x_1}3,\ \tfrac83\big)$.
+
+<Reponse>$X_3$ indépendante de $(X_1,X_2)$ ; $Y\sim\mathcal N(0,6)$, $\Phi_Y=e^{-3w^2}$ ; $\alpha=3$, $Z\sim\mathcal N(0,24)$ ; $(X_1,Z)\sim\mathcal N(0,\operatorname{diag}(3,24))$ ; $X_2\mid X_1=x_1\sim\mathcal N(-\frac{x_1}3,\frac83)$.</Reponse>
+
+<Methode>Lire les indépendances sur les zéros de la covariance ; variance d'une combinaison $a^TCa$ ; loi conditionnelle $\mathcal N\big(\frac{C_{12}}{C_{22}}x_2,\ C_{11}-\frac{C_{12}^2}{C_{22}}\big)$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2022" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Convergences de suites gaussiennes</h3>
+
+<Enonce>
+
+$X_n$ i.i.d. $\mathcal N(0,1)$. (1) $\Phi$ ; (2) $M_n=\sum_{k=0}^n2X_k$ : convergence en loi ; $Y_0=\frac{X_0}2$, $Y_n=\frac{X_n+Y_{n-1}}2$ : (a) terme général ; (b) $\Phi_{Y_n}$ ; (c) convergence en loi.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $\Phi(w)=e^{-w^2/2}$.
+
+<b>2.</b> $M_n\sim\mathcal N\big(0,4(n+1)\big)$ : $\varphi_{M_n}(w)=e^{-2(n+1)w^2}\to0$ pour $w\neq0$ et vaut $1$ en $w=0$. La limite n'est pas continue en $0$ : ce n'est pas une fonction caractéristique, donc $M_n$ <b>ne converge pas en loi</b> (la masse part à l'infini).
+
+<b>(a)</b> Par récurrence, $Y_n=\sum_{k=0}^n\dfrac{X_k}{2^{\,n-k+1}}$ (par exemple $Y_1=\frac{X_1}2+\frac{X_0}4$).
+
+<b>(b)</b> Les termes sont indépendants : $\Phi_{Y_n}(w)=\prod_{k=0}^n\Phi\Big(\dfrac{w}{2^{\,n-k+1}}\Big)=\prod_{j=1}^{n+1}\Phi\Big(\frac w{2^j}\Big)=\exp\Big(-\frac{w^2}2\sum_{j=1}^{n+1}4^{-j}\Big)=\exp\Big(-\frac{w^2}{6}\big(1-4^{-(n+1)}\big)\Big).$
+
+<b>(c)</b> Quand $n\to\infty$, $\Phi_{Y_n}(w)\to e^{-w^2/6}$ : $Y_n\xrightarrow{L}\mathcal N\big(0,\frac13\big)$.
+
+<Reponse>$\Phi(w)=e^{-w^2/2}$ ; $M_n$ ne converge pas en loi ; $Y_n=\sum_k2^{-(n-k+1)}X_k$, $\Phi_{Y_n}=\prod_j\Phi(w/2^j)\to e^{-w^2/6}$ ; $Y_n\xrightarrow{L}\mathcal N(0,\frac13)$.</Reponse>
+
+<Methode>Une somme de gaussiennes indépendantes est gaussienne : lire la variance ; une suite de variances qui diverge exclut la convergence en loi, une suite de variances convergente donne la limite gaussienne.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2022" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Processus $Y(n)=AX(n)$</h3>
+
+<Enonce>
+
+$X(n)$ centré SSL d'autocorrélation $R_{XX}$ ; $A\sim\mathcal N(0,1)$ indépendante de $X$ ; $Y(n)=AX(n)$. Moyenne, autocorrélation, stationnarité ; ergodicité de $Y$ si $X$ est ergodique d'ordre 2.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $m_Y(n)=E[A]\,E[X(n)]=0$.
+
+<b>2.</b> $R_{YY}(n_1,n_2)=E[A^2]\,E[X(n_1)X(n_2)]=R_{XX}(n_2-n_1)$ (car $E[A^2]=1$).
+
+<b>3.</b> $m_Y$ est constante et $R_{YY}$ ne dépend que de $n_2-n_1$ : $Y$ est <b>SSL</b>.
+
+<b>4.</b> La moyenne temporelle de $Y$ est $A\times\overline{x}=A\cdot0=0=m_Y$ : $Y$ est ergodique pour la moyenne. Mais l'autocorrélation temporelle est
+
+$$
+\overline{y(n)y(n+k)}=A^2\,\overline{x(n)x(n+k)}=A^2R_{XX}(k),
+$$
+
+qui est <b>aléatoire</b> (elle dépend de $A$) et diffère de $R_{YY}(k)=R_{XX}(k)$ dès que $A^2\neq1$ et $R_{XX}(k)\neq0$ : $Y$ n'est <b>pas ergodique au second ordre</b>.
+
+<Reponse>$m_Y=0$ ; $R_{YY}(n_1,n_2)=R_{XX}(n_2-n_1)$ ; $Y$ SSL ; ergodique pour la moyenne mais pas au second ordre.</Reponse>
+
+<Methode>Séparer le facteur aléatoire constant dans le temps : il ne se moyenne pas sur une trajectoire, et casse l'ergodicité de l'autocorrélation.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2022" id="ex4">
+
+<h3 id="ex4">Exercice 4 — Clients d'une banque</h3>
+
+<Enonce>
+
+Processus de Poisson d'intensité $0{,}4$ client par minute. (1) $P$(au plus un client entre 10 h et 10 h 10). (2) 4 clients arrivent entre 10 h et 11 h : $P$(les deux premiers arrivent pendant la première demi-heure). (3) Loi de $T$ ; $P(1<T<5)$ (en minutes).
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $N(10)\sim\mathcal P(0{,}4\times10)=\mathcal P(4)$ : $P(N\le1)=e^{-4}(1+4)=5e^{-4}\approx0{,}0916$.
+
+<b>2.</b> Sachant $N(60)=4$, le nombre d'arrivées avant $30$ min suit $\mathcal B\big(4,\frac12\big)$. « Les deux premiers clients arrivent avant $30$ min » signifie qu'au moins $2$ des $4$ clients arrivent avant $30$ min :
+
+$$
+P=1-\frac{1+4}{16}=\frac{11}{16}\approx0{,}6875 .
+$$
+
+<b>3.</b> $T\sim\mathcal E(0{,}4\ \mathrm{min}^{-1})$ et $P(1<T<5)=e^{-0{,}4}-e^{-2}\approx0{,}670-0{,}135=0{,}535$.
+
+<Reponse>$5e^{-4}\approx0{,}092$ ; $\frac{11}{16}$ ; $T\sim\mathcal E(0{,}4)$, $P(1<T<5)\approx0{,}535$.</Reponse>
+
+<Methode>« Les $k$ premiers arrivent avant $t$ » équivaut à $N(t)\ge k$ ; conditionnement par le total puis loi binomiale.</Methode>
+
+</Corrige>
+
+</Exercice>

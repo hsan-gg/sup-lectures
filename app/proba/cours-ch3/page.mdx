@@ -171,7 +171,11 @@ $X(t)$ est donc SSL si et seulement si $\Phi(1)=0$ et $\Phi(2)=0$. C'est le cas 
 En pratique, on n'observe <b>qu'une seule trajectoire</b> $x(t,\omega_0)$. Peut-on en déduire les moments statistiques ? On définit les <b>moyennes temporelles</b> :
 
 $$
-\overline{x(t,\omega_0)}=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}x(t,\omega_0)\,dt,\qquad \overline{x(t,\omega_0)\,x^*(t+\tau,\omega_0)}=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}x(t,\omega_0)\,x^*(t+\tau,\omega_0)\,dt,
+\overline{x(t,\omega_0)}=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}x(t,\omega_0)\,dt
+$$
+
+$$
+\overline{x(t,\omega_0)\,x^*(t+\tau,\omega_0)}=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}x(t,\omega_0)\,x^*(t+\tau,\omega_0)\,dt,
 $$
 
 (somme $\frac1{2N+1}\sum_{n=-N}^N$ en temps discret). Ce sont des variables aléatoires, car elles dépendent de la trajectoire.
@@ -198,10 +202,14 @@ La puissance d'un processus SSL est $P_X=E[|X(t)|^2]=R_{XX}(0)=R^c_{XX}(0)+|m_X|
 
 <Thm>
 
-<b>Wiener-Khintchine.</b> La densité spectrale de puissance (DSP) d'un processus SSL est la transformée de Fourier de son autocorrélation :
+<b>Wiener-Khintchine.</b> La densité spectrale de puissance (DSP) d'un processus SSL est la transformée de Fourier de son autocorrélation (en temps continu, puis en temps discret) :
 
 $$
-S_{XX}(f)=\int_{\mathbb R}R_{XX}(\tau)\,e^{-j2\pi f\tau}\,d\tau\quad(\text{temps continu}),\qquad S_{XX}(f)=\sum_{n\in\mathbb Z}R_{XX}(n)\,e^{-j2\pi fn}\quad(\text{temps discret}).
+S_{XX}(f)=\int_{\mathbb R}R_{XX}(\tau)\,e^{-j2\pi f\tau}\,d\tau
+$$
+
+$$
+S_{XX}(f)=\sum_{n\in\mathbb Z}R_{XX}(n)\,e^{-j2\pi fn}\quad(\text{temps discret}).
 $$
 
 </Thm>

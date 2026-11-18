@@ -1,0 +1,155 @@
+export const metadata = {
+  title: "Examen du 6 janvier 2020 — corrigé",
+};
+
+# Examen du 6 janvier 2020 — corrigé
+
+<p className="sub">Probabilités et processus stochastiques, INDP1, 2 h, documents non autorisés (fichier « 2019 » du Drive). Le corrigé du Drive est un scan illisible : corrigé rédigé à partir de l'énoncé, résultats vérifiés numériquement.</p>
+
+<Exercice page="proba/exam-2020" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Vecteur gaussien et fonction caractéristique</h3>
+
+<Enonce>
+
+$X=(X_1,X_2)^T$ gaussien centré de covariance $C$, $a\in\mathbb R^2$, $Y=a_1X_1+a_2X_2$. Fonction caractéristique de $Y$, $\operatorname{var}Y=a^TCa$, $\Phi_X(u)=e^{-\frac12u^TCu}$, décorrélation et indépendance ; $C=\begin{pmatrix}1&2\\2&4\end{pmatrix}$ ; somme de gaussiennes indépendantes de variances $e^{-k}$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $Y$ est une combinaison linéaire d'un vecteur gaussien centré : $Y\sim\mathcal N(0,\operatorname{var}Y)$ et $\Phi_Y(w)=e^{-\operatorname{var}(Y)\,w^2/2}$.
+
+<b>2.</b> $\operatorname{var}(Y)=a_1^2C_{11}+2a_1a_2C_{12}+a_2^2C_{22}=a^TCa$.
+
+<b>3.</b> Pour $u\in\mathbb R^2$, prenons $a=u$ : $\Phi_X(u)=E\big[e^{iu^TX}\big]=\Phi_{u^TX}(1)=e^{-\frac12u^TCu}$.
+
+<b>4.</b> Si $\operatorname{cov}(X_1,X_2)=0$, $C=\operatorname{diag}(C_{11},C_{22})$ et $\Phi_X(u)=e^{-\frac12C_{11}u_1^2}\,e^{-\frac12C_{22}u_2^2}=\Phi_{X_1}(u_1)\Phi_{X_2}(u_2)$ : la fonction caractéristique conjointe est le produit des marginales, donc $X_1$ et $X_2$ sont indépendantes.
+
+<b>5.(a)</b> $\det C=4-4=0$ : le vecteur n'a <b>pas de densité</b> ($X_2=2X_1$ presque sûrement, car $\operatorname{var}(X_2-2X_1)=4+4-8=0$).
+
+<b>5.(b)i.</b> $(Y_1,Y_2)$ est gaussien ; indépendance équivaut à $\operatorname{cov}(Y_1,Y_2)=0$ :
+
+$$
+\operatorname{cov}(X_1+sX_2,\ X_1-X_2)=\operatorname{var}X_1-\operatorname{cov}(X_1,X_2)+s\operatorname{cov}(X_1,X_2)-s\operatorname{var}X_2=1-2+2s-4s=-1-2s=0\ \Longrightarrow\ s=-\tfrac12 .
+$$
+
+<b>5.(b)ii.</b> Avec $s=-\frac12$, $Y_1$ et $Y_2$ sont indépendantes et centrées : $E[Y_1\mid Y_2]=E[Y_1]=0$. (En fait $Y_1=X_1-\frac12X_2=0$ presque sûrement car $X_2=2X_1$ : l'indépendance est triviale.)
+
+<b>6.</b> Les $X_k$ sont indépendantes et gaussiennes : $Y_n=\sum_{k=0}^nX_k\sim\mathcal N\big(0,\sigma_n^2\big)$ avec
+
+$$
+\sigma_n^2=\sum_{k=0}^ne^{-k}=\frac{1-e^{-(n+1)}}{1-e^{-1}}\ \longrightarrow\ \frac{1}{1-e^{-1}}=\frac{e}{e-1}\approx1{,}582 .
+$$
+
+La fonction caractéristique $e^{-\sigma_n^2w^2/2}$ converge vers $e^{-\sigma^2w^2/2}$ : $Y_n\xrightarrow{L}\mathcal N\Big(0,\ \dfrac{e}{e-1}\Big)$, soit $m=0$ et $\sigma^2=\frac e{e-1}$.
+
+<Reponse>$\Phi_Y(w)=e^{-a^TCa\,w^2/2}$ ; $\Phi_X(u)=e^{-\frac12u^TCu}$ ; pas de densité ; $s=-\frac12$, $E[Y_1\mid Y_2]=0$ ; $Y_n\xrightarrow{L}\mathcal N\big(0,\frac e{e-1}\big)$.</Reponse>
+
+<Methode>Une combinaison linéaire gaussienne a pour fonction caractéristique $e^{-\sigma^2w^2/2}$ ; décorrélation $\Rightarrow$ indépendance dans un vecteur gaussien ; pour une somme de gaussiennes indépendantes, additionner les variances et passer à la limite.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2020" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Processus $X(t)=tAB$</h3>
+
+<Enonce>
+
+$(A,B)$ de densité $f(a,b)=a\,e^{-a(1+b)}$ pour $a,b\ge0$. $X(t)=tAB$. Moyenne, SSL, autocorrélation, moyenne temporelle, ergodicité pour la moyenne.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+On utilise $\int_0^\infty b^ke^{-ab}db=\frac{k!}{a^{k+1}}$. <b>Lois :</b> la marginale de $A$ est $\int_0^\infty ae^{-a(1+b)}db=e^{-a}$ ($A\sim\mathcal E(1)$) et, sachant $A=a$, $B$ a pour densité $ae^{-ab}$ ($B\mid A\sim\mathcal E(A)$).
+
+<b>1.</b> $E[AB]=\int_0^\infty\!\!\int_0^\infty ab\cdot ae^{-a(1+b)}db\,da=\int_0^\infty a^2e^{-a}\cdot\frac1{a^2}da=\int_0^\infty e^{-a}da=1$. Donc $m_X(t)=t\,E[AB]=t$.
+
+<b>2.</b> $m_X(t)=t$ dépend de $t$ : le processus n'est <b>pas SSL</b>.
+
+<b>3.</b> $E[A^2B^2]=\int_0^\infty a^3e^{-a}\cdot\frac2{a^3}da=2$, donc $R_{XX}(t_1,t_2)=t_1t_2\,E[A^2B^2]=2\,t_1t_2$ (vérifié par simulation : $E[AB]\approx1{,}00$, $E[A^2B^2]\approx2{,}0$).
+
+<b>4.</b> Moyenne temporelle d'une trajectoire : $\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}tAB\,dt=0$ (intégrale d'une fonction impaire sur un intervalle symétrique).
+
+<b>5.</b> Un processus ergodique est nécessairement SSL ; ici $m_X(t)=t\neq0$ pour $t\neq0$, et la moyenne temporelle $0$ ne coïncide pas avec $m_X(t)$ : le processus <b>n'est pas ergodique pour la moyenne</b>.
+
+<Reponse>$m_X(t)=t$ ; non SSL ; $R_{XX}(t_1,t_2)=2t_1t_2$ ; moyenne temporelle $0$ ; non ergodique.</Reponse>
+
+<Methode>Calculer les moments en conditionnant par $A$ (loi exponentielle de $B$ sachant $A$) ; la dépendance en $t$ de la moyenne exclut la SSL, donc l'ergodicité.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2020" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Messages d'un serveur</h3>
+
+<Enonce>
+
+Processus de Poisson, un message toutes les 30 s en moyenne. (1) Temps moyen pour envoyer deux messages ; (2) $P$(aucun message pendant 2 min) ; (3) $P$(aucun message pendant la première minute sachant 3 messages en 3 min) ; (4) loi de $T$ et $P(T\le3\ \mathrm{min})$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+L'intensité est $\lambda=\frac1{30}\ \mathrm s^{-1}=2\ \mathrm{min}^{-1}$.
+
+<b>1.</b> Le temps pour deux messages est la somme de deux temps d'inter-arrivées d'espérance $\frac1\lambda$ : $\frac2\lambda=60$ s.
+
+<b>2.</b> $N(2\ \mathrm{min})\sim\mathcal P(2\times2)=\mathcal P(4)$ : $P(N=0)=e^{-4}\approx0{,}0183$.
+
+<b>3.</b> Sachant $N(3\ \mathrm{min})=3$, le nombre de messages de la première minute suit $\mathcal B\big(3,\frac13\big)$ : $P(0)=\big(\frac23\big)^3=\frac8{27}\approx0{,}296$.
+
+<b>4.(a)</b> $T\sim\mathcal E(\lambda)$, de densité $f_T(t)=\lambda e^{-\lambda t}\mathbf 1_{\mathbb R_+}(t)$.
+
+<b>4.(b)</b> $P(T\le3\ \mathrm{min})=1-e^{-2\times3}=1-e^{-6}\approx0{,}9975$.
+
+<Reponse>$60$ s ; $e^{-4}\approx0{,}018$ ; $\frac8{27}\approx0{,}296$ ; $T\sim\mathcal E(\frac1{30}\mathrm s^{-1})$ ; $1-e^{-6}\approx0{,}9975$.</Reponse>
+
+<Methode>Choisir une unité de temps unique pour $\lambda$ et les durées ; conditionnement par le total : binomiale de paramètre rapport des durées.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2020" id="ex4">
+
+<h3 id="ex4">Exercice 4 — Le cycliste</h3>
+
+<Enonce>
+
+Le cycliste part de Hammamet ; la météo est bonne avec la probabilité $p$ (indépendamment des jours précédents). Bonne météo : il va à Tunis ; mauvaise : il va à Grombalia et abandonne. De Tunis : météo bonne, il va à Ghar El Melh et y reste ; mauvaise, il revient à Hammamet. Chaîne de Markov ; $P(\text{Ghar El Melh au jour }n+2)$ ; lois stationnaires.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Le lieu du lendemain dépend du lieu d'aujourd'hui et de la météo du jour, indépendante du passé : chaîne de Markov homogène. États : $H$ (Hammamet), $T$ (Tunis), $G$ (Grombalia), $M$ (Ghar El Melh). Avec $q=1-p$ et l'ordre $(H,T,G,M)$ :
+
+$$
+\Pi=\begin{pmatrix}0&p&q&0\\q&0&0&p\\0&0&1&0\\0&0&0&1\end{pmatrix}.
+$$
+
+$G$ (projet abandonné) et $M$ (arrivé) sont <b>absorbants</b>.
+
+<b>2.</b> Pour aller de $H$ à $M$ en deux jours, il faut passer par $T$ puis $M$ : $(\Pi^2)_{H,M}=p_{HT}\,p_{TM}=p\cdot p=p^2$.
+
+<b>3.</b> Pour $0<p<1$, $H$ et $T$ sont transitoires. Toute loi $(0,0,\alpha,1-\alpha)$ est stationnaire : <b>pas d'unicité</b>. Partant de $H$, la loi limite se calcule avec $h=P(\text{finir en }M\mid H)$ et $t=P(\text{finir en }M\mid T)$ : $h=p\,t$, $t=p+q\,h$, d'où
+
+$$
+h=\frac{p^2}{1-pq},\qquad P(\text{finir en }G)=\frac{q}{1-pq}\qquad(1-pq=p^2+q).
+$$
+
+Vérifié pour $p=0{,}6$ : $\Pi^{300}$ donne depuis $H$ les probabilités $P(M)=0{,}474=\frac{0{,}36}{0{,}76}$ et $P(G)=0{,}526=\frac{0{,}4}{0{,}76}$, conformes aux formules.
+
+<Reponse>États $H,T,G,M$ ; $P(H\to M\text{ en }2\text{ jours})=p^2$ ; lois stationnaires $(0,0,\alpha,1-\alpha)$, limite depuis $H$ : $\big(0,0,\frac q{1-pq},\frac{p^2}{1-pq}\big)$.</Reponse>
+
+<Methode>Écrire le graphe des déplacements, repérer les états absorbants, et calculer les probabilités d'absorption par un système d'équations à un pas.</Methode>
+
+</Corrige>
+
+</Exercice>

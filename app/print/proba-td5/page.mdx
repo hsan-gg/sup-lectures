@@ -322,25 +322,25 @@ $\lambda=0{,}25\ \mathrm h^{-1}$. (1) Pannes en moyenne toutes les $4$ h ; (2) $
 
 <Enonce>
 
-Poisson, $\lambda=\frac16$ par seconde. (1) $P$(deux voitures dans chacune de deux périodes disjointes de 6 s) ; (2) piéton qui exige un intervalle de 4 s : $P$(il doit attendre) ; (3) radar : 5 voitures par heure en excès de vitesse, $P$(une prise dans le premier quart d'heure) sachant que 2 ont été prises en 1 heure.
+Poisson, $\lambda=\frac16$ par seconde. (1) $P$(deux voitures sur deux périodes disjointes de 6 s) ; (2) piéton qui exige un intervalle de 4 s : $P$(il doit attendre) ; (3) radar : 5 voitures par heure en excès de vitesse, $P$(une prise dans le premier quart d'heure) sachant que 2 ont été prises en 1 heure.
 
 </Enonce>
 
 <Corrige label="Corrigé">
 
-<b>1.</b> Chaque période de $6$ s donne $N\sim\mathcal P(6\cdot\frac16)=\mathcal P(1)$ ; les deux périodes étant disjointes, les nombres de voitures sont indépendants :
+<b>1.</b> On compte $2$ voitures <b>au total</b> sur les deux périodes disjointes de $6$ s. On peut sommer sur les répartitions $(2,0)$, $(0,2)$ et $(1,1)$ avec des accroissements indépendants, chacun de loi $\mathcal P(6\cdot\frac16)=\mathcal P(1)$ :
 
 $$
-P=\Big(e^{-1}\frac{1^2}{2!}\Big)^2=\frac{e^{-2}}{4}\approx0{,}0338 .
+P=2\cdot e^{-1}\frac{1}{2}\cdot e^{-1}+\big(e^{-1}\big)^2=2e^{-2}\approx0{,}271,
 $$
 
-(Si l'on comprend « deux voitures au total sur les deux périodes », on utilise $N(12)\sim\mathcal P(2)$ et $P(N=2)=2e^{-2}\approx0{,}271$.)
+ce qui est bien $P(N(12)=2)$ pour $N(12)\sim\mathcal P(2)$. (Si l'on comprend « deux voitures dans <b>chacune</b> des deux périodes », la probabilité est $\big(\frac{e^{-1}}2\big)^2=\frac{e^{-2}}4\approx0{,}034$.)
 
 <b>2.</b> Le piéton doit attendre si le temps $T$ entre deux voitures est inférieur à $4$ s : $T\sim\mathcal E(\frac16)$, donc $P(T<4)=1-e^{-4/6}=1-e^{-2/3}\approx0{,}487$.
 
 <b>3.</b> Sachant $N(1\,\mathrm h)=2$, le nombre de voitures du premier quart d'heure suit $\mathcal B\big(2,\frac14\big)$ (rapport des durées). La probabilité qu'<b>exactement une</b> ait été prise est $2\cdot\frac14\cdot\frac34=\frac38=0{,}375$ ; qu'<b>au moins une</b> ait été prise, $1-\big(\frac34\big)^2=\frac7{16}\approx0{,}438$. Le débit de $5$ par heure n'intervient pas.
 
-<Reponse>$\frac{e^{-2}}4\approx0{,}034$ ; $1-e^{-2/3}\approx0{,}487$ ; $\frac38$ (exactement une) ou $\frac7{16}$ (au moins une).</Reponse>
+<Reponse>$2e^{-2}\approx0{,}271$ (deux voitures au total ; $\frac{e^{-2}}4$ si deux dans chaque période) ; $1-e^{-2/3}\approx0{,}487$ ; $\frac38$ (exactement une) ou $\frac7{16}$ (au moins une).</Reponse>
 
 <Methode>Intervalles disjoints : produit ; temps entre deux événements : exponentielle ; conditionnement par le total : binomiale de paramètre le rapport des durées.</Methode>
 

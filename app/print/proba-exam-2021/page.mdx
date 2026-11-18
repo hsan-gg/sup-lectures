@@ -1,0 +1,135 @@
+export const metadata = {
+  title: "Examen du 2 février 2021 — corrigé",
+};
+
+# Examen du 2 février 2021 — corrigé
+
+<p className="sub">Probabilités et processus stochastiques, INDP1, 2 h, documents non autorisés. Pas de corrigé officiel dans le Drive : corrigé rédigé à partir de l'énoncé, résultats vérifiés numériquement.</p>
+
+<Exercice page="proba/exam-2021" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Vecteur gaussien de covariance $\begin{pmatrix}1&u\\u&4\end{pmatrix}$</h3>
+
+<Enonce>
+
+$X$ gaussien centré, $C=\begin{pmatrix}1&u\\u&4\end{pmatrix}$. Indépendance, existence d'une densité ; pour $u=1$ : lois de $X_1$, de $Y=2X_1+4$, loi conditionnelle de $X_2$ sachant $X_1$, espérance conditionnelle, loi de $(U,V)=(-X_1,X_1+2X_2)$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Dans un vecteur gaussien, indépendance $\Leftrightarrow$ décorrélation : $X_1$ et $X_2$ sont indépendantes si et seulement si $u=0$.
+
+<b>2.</b> Une covariance doit être positive : $|u|\le2$. Elle est inversible si et seulement si $\det C=4-u^2\neq0$. Donc $X$ admet une densité pour $|u|<2$ (pour $u=\pm2$, $X_2=\pm2X_1$ : pas de densité).
+
+<b>3.(a)</b> $X_1\sim\mathcal N(0,1)$.
+
+<b>3.(b)</b> $Y=2X_1+4\sim\mathcal N(4,4)$.
+
+<b>3.(c)</b> Avec $u=1$ : $X_2\mid X_1=x_1\sim\mathcal N\Big(\dfrac{C_{12}}{C_{11}}x_1,\ C_{22}-\dfrac{C_{12}^2}{C_{11}}\Big)=\mathcal N(x_1,\,3)$, de densité $f_{X_2\mid X_1=x_1}(x_2)=\dfrac{1}{\sqrt{6\pi}}\,e^{-\frac{(x_2-x_1)^2}{6}}$.
+
+<b>3.(d)</b> $E[X_2\mid X_1=x_1]=x_1$, donc $E[X_2\mid X_1]=X_1\sim\mathcal N(0,1)$.
+
+<b>3.(e)</b> $(U,V)^T=B\,(X_1,X_2)^T$ avec $B=\begin{pmatrix}-1&0\\1&2\end{pmatrix}$ : gaussien centré de covariance $BCB^T$. $\operatorname{var}U=1$, $\operatorname{var}V=1+16+4=21$, $\operatorname{cov}(U,V)=-\operatorname{var}X_1-2\operatorname{cov}(X_1,X_2)=-3$ :
+
+$$
+\begin{pmatrix}U\\V\end{pmatrix}\sim\mathcal N\Big(0,\begin{pmatrix}1&-3\\-3&21\end{pmatrix}\Big),
+$$
+
+et $U$, $V$ ne sont pas indépendantes ($\operatorname{cov}\neq0$).
+
+<Reponse>$u=0$ ; densité pour $|u|<2$ ; $X_1\sim\mathcal N(0,1)$ ; $Y\sim\mathcal N(4,4)$ ; $X_2\mid X_1=x_1\sim\mathcal N(x_1,3)$ ; $E[X_2\mid X_1]=X_1\sim\mathcal N(0,1)$ ; $(U,V)\sim\mathcal N(0,\begin{pmatrix}1&-3\\-3&21\end{pmatrix})$, dépendantes.</Reponse>
+
+<Methode>$\det C\neq0$ pour la densité ; loi conditionnelle d'un couple gaussien par les formules $\frac{C_{12}}{C_{11}}$ et $C_{22}-\frac{C_{12}^2}{C_{11}}$ ; $BCB^T$ pour un nouveau couple.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2021" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Somme de variables de Poisson</h3>
+
+<Enonce>
+
+$X_n$ i.i.d. de loi $\mathcal P(1)$, $S_n=\sum_{k=1}^nX_k$. Fonction caractéristique et loi de $S_n$ ; moyenne et variance ; $T_n=\frac{S_n-n}{\sqrt n}$ : limite en loi et $\lim P(T_n<0)=\lim e^{-n}\sum_{k=0}^{n-1}\frac{n^k}{k!}=\frac12$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $\varphi_{X_k}(w)=\exp\big(e^{iw}-1\big)$ ; par indépendance $\varphi_{S_n}(w)=\exp\big(n(e^{iw}-1)\big)$, fonction caractéristique d'une loi de Poisson de paramètre $n$ : $S_n\sim\mathcal P(n)$.
+
+<b>2.</b> $E[S_n]=\operatorname{var}(S_n)=n$.
+
+<b>3.(a)</b> Les $X_k$ sont i.i.d. de moyenne $1$ et de variance $1$ : par le théorème de la limite centrale, $T_n=\frac{S_n-n}{\sqrt n}\xrightarrow{L}\mathcal N(0,1)$.
+
+<b>3.(b)</b> $P(T_n<0)=P(S_n<n)=P(S_n\le n-1)=\sum_{k=0}^{n-1}e^{-n}\frac{n^k}{k!}$. La fonction de répartition de la loi limite $\mathcal N(0,1)$ est continue en $0$, donc $P(T_n<0)\to\Phi(0)=\frac12$ (valeur numérique pour $n=1000$ : $0{,}4958$, la convergence est lente, en $O(\frac1{\sqrt n})$).
+
+<Reponse>$S_n\sim\mathcal P(n)$ ; $E=\operatorname{var}=n$ ; $T_n\xrightarrow{L}\mathcal N(0,1)$ ; $e^{-n}\sum_{k=0}^{n-1}\frac{n^k}{k!}\to\frac12$.</Reponse>
+
+<Methode>Fonction caractéristique d'une somme indépendante = produit ; limite centrale pour $T_n$ ; la convergence en loi donne la convergence des probabilités aux points de continuité de la fonction de répartition limite.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2021" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Processus $X_t=Ae^{-tB}$</h3>
+
+<Enonce>
+
+$A\sim\mathcal N(m_A,\sigma_A^2)$, $B\sim\mathcal E(1)$ indépendantes, $X_t=Ae^{-tB}$. Moyenne, autocorrélation, SSL, moyenne temporelle, ergodicité pour la moyenne.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+On utilise $E[e^{-sB}]=\int_0^\infty e^{-sb}e^{-b}db=\frac1{1+s}$ pour $s>-1$.
+
+<b>1.</b> $m_X(t)=E[A]\,E[e^{-tB}]=\dfrac{m_A}{1+t}$ (pour $t>-1$).
+
+<b>2.</b> $R_{XX}(t_1,t_2)=E[A^2]\,E\big[e^{-(t_1+t_2)B}\big]=\dfrac{\sigma_A^2+m_A^2}{1+t_1+t_2}$ (pour $t_1+t_2>-1$).
+
+<b>3.</b> La moyenne dépend de $t$ (si $m_A\neq0$), et surtout $R_{XX}$ dépend de $t_1+t_2$ et non de $t_2-t_1$ : le processus n'est <b>pas SSL</b>, même pour $m_A=0$.
+
+<b>4.</b> Pour $t\ge0$, $\lim_{T\to\infty}\frac1T\int_0^TAe^{-tB}dt=\lim\frac AT\cdot\frac{1-e^{-TB}}{B}=0$ presque sûrement ($B>0$). Sur tout $\mathbb R$, $e^{-tB}$ explose quand $t\to-\infty$ et la moyenne $\frac1{2T}\int_{-T}^Te^{-tB}dt=\frac{\sinh(TB)}{TB}\to+\infty$ : elle n'existe pas.
+
+<b>5.</b> Le processus n'étant pas SSL, il <b>n'est pas ergodique</b> : la moyenne temporelle ($0$ sur $t\ge0$) ne coïncide pas avec $m_X(t)=\frac{m_A}{1+t}$, qui dépend de $t$.
+
+<Reponse>$m_X(t)=\frac{m_A}{1+t}$ ; $R_{XX}(t_1,t_2)=\frac{\sigma_A^2+m_A^2}{1+t_1+t_2}$ ; non SSL ; moyenne temporelle $0$ pour $t\ge0$ ; non ergodique.</Reponse>
+
+<Methode>Moyenner d'abord sur $A$ puis sur $B$ avec la transformée de Laplace de l'exponentielle ; la SSL est exclue dès que $R_{XX}$ ne dépend pas de $t_2-t_1$ seul.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2021" id="ex4">
+
+<h3 id="ex4">Exercice 4 — Contrôle douanier</h3>
+
+<Enonce>
+
+Processus de Poisson, 2 voyageurs toutes les 10 secondes. (1) Nombre moyen entre 10 h et 10 h 01. (2) Loi de $T$ et $P(T>10\ \mathrm s)$. (3) 4 voyageurs sont arrivés entre 10 h et 10 h 01 : $P$(2 dans les 30 premières secondes).
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+$\lambda=\frac2{10}=0{,}2\ \mathrm s^{-1}$.
+
+<b>1.</b> En $60$ s : $\lambda\times60=12$ voyageurs en moyenne.
+
+<b>2.</b> $T\sim\mathcal E(0{,}2\ \mathrm s^{-1})$ ; $P(T>10)=e^{-0{,}2\times10}=e^{-2}\approx0{,}135$.
+
+<b>3.</b> Sachant $N(60\ \mathrm s)=4$, le nombre de voyageurs de la première demi-minute suit $\mathcal B\big(4,\frac12\big)$ : $P(2)=\binom42\frac1{16}=\frac38=0{,}375$.
+
+<Reponse>$12$ ; $T\sim\mathcal E(0{,}2)$, $P(T>10)=e^{-2}\approx0{,}135$ ; $\frac38$.</Reponse>
+
+<Methode>Unité commune pour $\lambda$ et les durées ; conditionnement par le total : binomiale de paramètre le rapport des durées.</Methode>
+
+</Corrige>
+
+</Exercice>

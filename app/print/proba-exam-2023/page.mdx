@@ -1,0 +1,137 @@
+export const metadata = {
+  title: "Examen 2022/2023 — corrigé",
+};
+
+# Examen 2022/2023 — corrigé
+
+<p className="sub">Probabilités et processus aléatoires, INDP1, 2 h, documents non autorisés. Les corrigés du Drive sont des scans manuscrits : corrigé rédigé à partir de l'énoncé, résultats vérifiés numériquement.</p>
+
+<Exercice page="proba/exam-2023" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Vecteurs gaussiens</h3>
+
+<Enonce>
+
+$(X,Y,Z)^T$ gaussien centré de covariance $C=\begin{pmatrix}4&2&0\\2&4&3\\0&3&9\end{pmatrix}$. (1) Loi de $W=X+Y+Z$ ; (2) $X$ et $Z$ indépendantes ; (3) $U=aX+b$, $V=Y-U$ : loi de $U$, de $(U,V)$, condition d'indépendance de $X$ et $V$, loi de $Y$ sachant $X$ ; (e) $B=TA$ avec $A\sim\mathcal N(0,1)$ et $T=\pm1$ équiprobable indépendante : loi de $B$, $P(A+B=0)$, conclusion.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $W$ est gaussienne centrée de variance la somme de tous les coefficients de $C$ : $4+4+9+2(2+0+3)=27$. Donc $W\sim\mathcal N(0,27)$.
+
+<b>2.</b> $\operatorname{cov}(X,Z)=C_{13}=0$ et $(X,Z)$ est un vecteur gaussien (sous-vecteur) : $X$ et $Z$ sont <b>indépendantes</b>.
+
+<b>3.(a)</b> $U=aX+b\sim\mathcal N(b,\,4a^2)$.
+
+<b>3.(b)</b> $(U,V)$ est une transformation affine de $(X,Y)$ : gaussien. Moyenne $(b,-b)$ ; $\operatorname{var}V=\operatorname{var}Y+a^2\operatorname{var}X-2a\operatorname{cov}(X,Y)=4+4a^2-4a$ ; $\operatorname{cov}(U,V)=a\operatorname{cov}(X,Y)-a^2\operatorname{var}X=2a-4a^2$ :
+
+$$
+(U,V)\sim\mathcal N\Big(\begin{pmatrix}b\\-b\end{pmatrix},\begin{pmatrix}4a^2&2a-4a^2\\2a-4a^2&4a^2-4a+4\end{pmatrix}\Big).
+$$
+
+<b>3.(c)</b> $X$ et $V$ sont indépendantes si et seulement si $\operatorname{cov}(X,V)=\operatorname{cov}(X,Y)-a\operatorname{var}X=2-4a=0$, soit $a=\frac12$.
+
+<b>3.(d)</b> Pour $a=\frac12$, $Y=U+V=\frac X2+b+V$ avec $V$ indépendante de $X$, $E[V]=-b$, $\operatorname{var}V=4+1-2=3$. Sachant $X=x$ : $Y\mid X=x\sim\mathcal N\big(\frac x2,\ 3\big)$ (c'est bien $\frac{C_{12}}{C_{11}}x$ et $C_{22}-\frac{C_{12}^2}{C_{11}}=4-1=3$).
+
+<b>3.(e)</b> i. Pour tout $t$, $P(B\le t)=\frac12P(A\le t)+\frac12P(-A\le t)=P(A\le t)$ car $-A\sim A$ : $B\sim\mathcal N(0,1)$.
+
+ii. $A+B=(1+T)A$ vaut $0$ si $T=-1$ et $2A$ si $T=1$ (nul avec la probabilité $0$) : $P(A+B=0)=P(T=-1)=\frac12$.
+
+iii. $A$ et $B$ sont gaussiennes, mais $A+B$ a un atome en $0$ (probabilité $\frac12$) : elle n'est pas gaussienne. Donc <b>$(A,B)$ n'est pas un vecteur gaussien</b> : des marginales gaussiennes ne suffisent pas (vérification par simulation : $P(A+B=0)=0{,}50$).
+
+<Reponse>$W\sim\mathcal N(0,27)$ ; $X\perp Z$ ; $U\sim\mathcal N(b,4a^2)$ ; $(U,V)$ gaussien de covariance ci-dessus ; $a=\frac12$ ; $Y\mid X=x\sim\mathcal N(\frac x2,3)$ ; $B\sim\mathcal N(0,1)$, $P(A+B=0)=\frac12$, $(A,B)$ non gaussien.</Reponse>
+
+<Methode>Variance d'une somme = somme des coefficients de $C$ ; indépendance de combinaisons linéaires $\Leftrightarrow$ covariance nulle ; contre-exemple $B=TA$ pour « marginales gaussiennes $\not\Rightarrow$ vecteur gaussien ».</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2023" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Convergences (loi exponentielle décalée)</h3>
+
+<Enonce>
+
+$X_n$ i.i.d. de densité $f(x)=\lambda e^{-x}$ pour $x\ge\theta$ (nulle sinon). (1) $\lambda=e^\theta$ ; (2) $E[X]$, $\operatorname{var}X$ ; (3) $Y_n=\frac1n\sum X_k+\alpha$ : $\alpha$ avec $E[Y_n]=\theta$, limite presque sûre, limite en loi de $\sqrt n(Y_n-\theta)$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $\int_\theta^\infty\lambda e^{-x}dx=\lambda e^{-\theta}=1$, donc $\lambda=e^\theta$.
+
+<b>2.</b> $X-\theta$ a pour densité $e^{-u}$ sur $\mathbb R_+$ : $X=\theta+E$ avec $E\sim\mathcal E(1)$. Donc $E[X]=\theta+1$ et $\operatorname{var}(X)=1$.
+
+<b>3.(a)</b> $E[Y_n]=\theta+1+\alpha=\theta$ pour $\alpha=-1$.
+
+<b>3.(b)</b> Les $X_k$ sont i.i.d. d'espérance $\theta+1$ : par la loi forte des grands nombres, $Y_n=\frac1n\sum X_k-1\xrightarrow{p.s.}\theta+1-1=\theta$.
+
+<b>3.(c)</b> $\sqrt n(Y_n-\theta)=\frac1{\sqrt n}\sum_{k=1}^n(X_k-\theta-1)$, somme normalisée de variables centrées de variance $1$ : par le théorème de la limite centrale, $\sqrt n(Y_n-\theta)\xrightarrow{L}\mathcal N(0,1)$.
+
+<Reponse>$\lambda=e^\theta$ ; $E[X]=\theta+1$, $\operatorname{var}X=1$ ; $\alpha=-1$ ; $Y_n\xrightarrow{p.s.}\theta$ ; $\sqrt n(Y_n-\theta)\xrightarrow{L}\mathcal N(0,1)$.</Reponse>
+
+<Methode>Reconnaître une exponentielle décalée ($X=\theta+E$) pour obtenir moyenne et variance ; loi forte pour la limite, théorème de la limite centrale pour la fluctuation.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2023" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Processus $X(t)=a+bt$</h3>
+
+<Enonce>
+
+$(a,b)^T$ gaussien centré de covariance $C$. (1) Moyenne ; (2) loi de $(X(t_1),\dots,X(t_n))$ ; (3) $\operatorname{cov}(a,b)=0$ et $\operatorname{var}a=2\operatorname{var}b=4$ : SSL ? ergodicité ?
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $m_X(t)=E[a]+tE[b]=0$.
+
+<b>2.</b> Avec $T=\begin{pmatrix}1&t_1\\\vdots&\vdots\\1&t_n\end{pmatrix}$, $(X(t_i))_i=T\,(a,b)^T$ est gaussien centré de covariance $TCT^T$. Cette matrice est de rang $\le2$ : pour $n\ge3$ le vecteur n'a pas de densité (sa loi est donnée par sa fonction caractéristique $e^{-\frac12w^TTCT^Tw}$).
+
+<b>3.(a)</b> $\operatorname{var}a=4$, $\operatorname{var}b=2$, $\operatorname{cov}(a,b)=0$ : $R_{XX}(t_1,t_2)=E[(a+bt_1)(a+bt_2)]=4+2t_1t_2$. La moyenne est constante mais $R_{XX}$ ne dépend pas de $t_2-t_1$ seul : <b>pas SSL</b>.
+
+<b>3.(b)</b> Non SSL, donc non ergodique. De plus la moyenne temporelle $\lim\frac1{2T}\int_{-T}^T(a+bt)dt=a$ est aléatoire, différente de $m_X=0$ dès que $a\neq0$.
+
+<Reponse>$m_X=0$ ; $(X(t_i))\sim\mathcal N(0,TCT^T)$ ; $R_{XX}=4+2t_1t_2$, non SSL, non ergodique.</Reponse>
+
+<Methode>Transformation linéaire d'un vecteur gaussien ; la SSL échoue dès qu'un terme en $t_1t_2$ apparaît dans l'autocorrélation.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2023" id="ex4">
+
+<h3 id="ex4">Exercice 4 — Clients d'une grande surface</h3>
+
+<Enonce>
+
+Processus de Poisson d'intensité $2$ par minute. (1) $P$(au moins 3 clients en 2 min) ; (2) 5 clients arrivent entre 13 h et 13 h 15 : $P$(les 3 premiers arrivent pendant les 10 premières minutes) ; (3) loi de $T$ et $P(1<T<5)$ (minutes).
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $N(2)\sim\mathcal P(4)$ : $P(N\ge3)=1-e^{-4}\big(1+4+8\big)=1-13e^{-4}\approx0{,}762$.
+
+<b>2.</b> Sachant $N(15)=5$, le nombre d'arrivées dans les $10$ premières minutes suit $\mathcal B\big(5,\frac23\big)$. « Les $3$ premiers arrivent avant $10$ min » équivaut à au moins $3$ arrivées avant $10$ min :
+
+$$
+P=\sum_{k=3}^5\binom5k\Big(\frac23\Big)^k\Big(\frac13\Big)^{5-k}=\frac{80+80+32}{243}=\frac{64}{81}\approx0{,}790 .
+$$
+
+<b>3.</b> $T\sim\mathcal E(2\ \mathrm{min}^{-1})$ et $P(1<T<5)=e^{-2}-e^{-10}\approx0{,}1353$.
+
+<Reponse>$1-13e^{-4}\approx0{,}762$ ; $\frac{64}{81}\approx0{,}790$ ; $T\sim\mathcal E(2)$, $P(1<T<5)\approx0{,}135$.</Reponse>
+
+<Methode>« Au moins $k$ arrivées avant $t$ » = les $k$ premiers avant $t$ ; conditionnement par le total, binomiale de paramètre $\frac{10}{15}$.</Methode>
+
+</Corrige>
+
+</Exercice>

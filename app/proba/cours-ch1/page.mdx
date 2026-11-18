@@ -109,8 +109,10 @@ On note $X\sim\mathcal N(m_X,C_X)$, avec $m_X=E[X]$ et $C_X=E\big[(X-m_X)(X-m_X)
 Si $C_X$ est <b>inversible</b>, $X$ a pour densité
 
 $$
-f_X(x)=\frac{1}{\sqrt{\det(2\pi C_X)}}\,\exp\Big(-\tfrac12(x-m_X)^TC_X^{-1}(x-m_X)\Big)=\frac{1}{(2\pi)^{n/2}(\det C_X)^{1/2}}\,e^{-\frac12(x-m_X)^TC_X^{-1}(x-m_X)}.
+f_X(x)=\frac{1}{\sqrt{\det(2\pi C_X)}}\,\exp\Big(-\tfrac12(x-m_X)^TC_X^{-1}(x-m_X)\Big)
 $$
+
+Le facteur de normalisation s'écrit aussi $\dfrac{1}{(2\pi)^{n/2}(\det C_X)^{1/2}}$, avec $n=\dim X$.
 
 </Thm>
 

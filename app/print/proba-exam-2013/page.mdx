@@ -1,0 +1,145 @@
+export const metadata = {
+  title: "Examen de mars 2013 (processus stochastiques) — corrigé",
+};
+
+# Examen de mars 2013 — corrigé
+
+<p className="sub">Processus stochastiques, INDP1, 1 h 30, documents non autorisés. Corrigé rédigé à partir de l'énoncé et comparé au corrigé du Drive ; résultats numériques vérifiés.</p>
+
+<Exercice page="proba/exam-2013" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Signaux aléatoires et stationnarité</h3>
+
+<Enonce>
+
+$X(t)=A\cos(Wt+\Phi)$, $\Phi$ uniforme sur $[-\pi,\pi]$ indépendante de $W$ (de densité $p_W$). Moyenne, autocorrélation, SSL, ergodicité, processus modulé $Y$, intégrale $Z$, processus $A+Bt$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $A$ est une constante réelle. Conditionnellement à $W$, $\Phi$ uniforme donne $E[\cos(Wt+\Phi)\mid W]=0$, donc $m_X(t)=0$. Pour l'autocorrélation :
+
+$$
+R_{XX}(t,t+\tau)=A^2E\big[\cos(Wt+\Phi)\cos(W(t+\tau)+\Phi)\big]=\frac{A^2}{2}E[\cos(W\tau)]+\frac{A^2}{2}E\big[\cos(W(2t+\tau)+2\Phi)\big].
+$$
+
+Le second terme est nul (moyenne sur $\Phi$), donc
+
+$$
+R_{XX}(\tau)=\frac{A^2}{2}\int_{-\infty}^{+\infty}\cos(\alpha\tau)\,p_W(\alpha)\,d\alpha .
+$$
+
+La moyenne est constante et l'autocorrélation ne dépend que de $\tau$ : <b>$X(t)$ est SSL</b>.
+
+<b>2.(a)</b> Pour $W=w$ déterministe, $m_X=0$ et $R_{XX}(\tau)=\frac{A^2}2\cos(w\tau)$ : $X$ est SSL.
+
+<b>2.(b)</b> Moyenne temporelle : $\overline x=\lim\frac1{2T}\int_{-T}^TA\cos(wt+\Phi)dt=0=m_X$ (pour $w\neq0$) : <b>moyenne ergodique</b>. Autocorrélation temporelle :
+
+$$
+\overline{x(t)x(t+\tau)}=\lim\frac1{2T}\int_{-T}^TA^2\cos(wt+\Phi)\cos(w(t+\tau)+\Phi)dt=\frac{A^2}{2}\cos(w\tau)=R_{XX}(\tau),
+$$
+
+donc <b>autocorrélation ergodique</b>.
+
+<b>3.(a)</b> $Y(t)=rX(t)\cos(\omega_pt+\Phi)$, $\Phi$ indépendante de $X$ : $m_Y=rE[X(t)]E[\cos(\omega_pt+\Phi)]=0$ et
+
+$$
+R_{YY}(t,t+\tau)=\frac{r^2}{2}\,R_{XX}(\tau)\cos(\omega_p\tau),
+$$
+
+indépendante de $t$ : $Y$ est SSL.
+
+<b>3.(b)</b> $S_{YY}(f)=\dfrac{r^2}{4}\big[S_{XX}(f-f_p)+S_{XX}(f+f_p)\big]$. Si $S_{XX}(f)=K$ est constante (bruit blanc, $R_{XX}(\tau)=K\delta(\tau)$), les deux termes valent $K$ et $S_{YY}(f)=\dfrac{r^2K}{2}$, encore constante.
+
+<Piege>
+
+Le corrigé du Drive écrit $S_Y=\mathrm{TF}\big(\frac{Kr^2}{2}\cos(\omega_p\tau)\big)$, c'est-à-dire qu'il prend $R_{XX}(\tau)=K$ (une constante) au lieu d'une DSP constante égale à $K$. Une DSP constante correspond à $R_{XX}=K\delta(\tau)$. L'énoncé est lui-même ambigu ($X$ y est défini par (1), qui a une DSP de raies).
+
+</Piege>
+
+<b>4.</b> $Z(t_k)=\int_0^{t_k}A\cos(w\tau)d\tau=\dfrac{A}{w}\sin(wt_k)$ : multiple de la gaussienne $A$, donc $Z(t_k)\sim\mathcal N\Big(0,\ \sigma^2\dfrac{\sin^2(wt_k)}{w^2}\Big)$. Si $\sin(wt_k)\neq0$, la densité est
+
+$$
+f_{Z(t_k)}(z)=\frac{|w|}{\sqrt{2\pi}\,\sigma|\sin(wt_k)|}\exp\Big(-\frac{w^2z^2}{2\sigma^2\sin^2(wt_k)}\Big)
+$$
+
+(si $\sin(wt_k)=0$, $Z(t_k)=0$ presque sûrement : pas de densité).
+
+<b>5.</b> $X(t)=A+Bt$ : le vecteur $\big(X(t_1),\dots,X(t_n)\big)^T=T\,H$ avec $T=\begin{pmatrix}1&t_1\\\vdots&\vdots\\1&t_n\end{pmatrix}$ est une transformation linéaire du vecteur gaussien centré $H=(A,B)^T$ : il est <b>gaussien centré</b> de covariance $C=T R_HT^T$, de terme général $C_{ij}=\sigma_A^2+\sigma_B^2t_it_j$. Cette matrice est de rang $\le2$ : une densité n'existe que pour $n\le2$.
+
+- $n=1$ : $X(t_1)\sim\mathcal N(0,\sigma_A^2+\sigma_B^2t_1^2)$.
+- $n=2$, $t_1\neq t_2$ : $\det C=\sigma_A^2\sigma_B^2(t_2-t_1)^2$ et $f(x)=\dfrac{1}{2\pi\sigma_A\sigma_B|t_2-t_1|}\,e^{-\frac12x^TC^{-1}x}$.
+- $n\ge3$ : $C$ est singulière, le vecteur n'a pas de densité ; sa loi est entièrement donnée par sa fonction caractéristique $e^{-\frac12w^TCw}$.
+
+<Reponse>SSL avec $m=0$ et $R_{XX}(\tau)=\frac{A^2}2E[\cos W\tau]$ ; ergodique si $W=w$ constant ; $m_Y=0$, $R_{YY}=\frac{r^2}2R_{XX}\cos(\omega_p\tau)$, $S_{YY}=\frac{r^2}{4}[S_{XX}(f-f_p)+S_{XX}(f+f_p)]$ ; $Z(t_k)\sim\mathcal N(0,\sigma^2\sin^2(wt_k)/w^2)$ ; $(X(t_i))\sim\mathcal N(0,TR_HT^T)$, sans densité pour $n\ge3$.</Reponse>
+
+<Methode>Conditionner par la variable aléatoire de fréquence puis moyenner sur la phase uniforme ; une transformation linéaire d'un vecteur gaussien reste gaussienne, de covariance $TCT^T$ ; la densité exige une covariance inversible.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2013" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Processus de Poisson</h3>
+
+<Enonce>
+
+$\lambda=0{,}25\ \mathrm h^{-1}$. (1) Pannes en moyenne toutes les 4 h. (2) Probabilité d'au plus une panne sur $[0,8[$, au moins deux sur $[8,16[$ et au plus une sur $[16,24[$. (3) Loi de $T$. (4) $P(T\le5\ \mathrm h)$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $\lambda$ pannes par heure en moyenne : $4\lambda=1$ panne toutes les $4$ heures.
+
+<b>2.</b> Les trois intervalles sont disjoints, de même durée $8$ h : les accroissements sont indépendants et de même loi $\mathcal P(8\lambda)=\mathcal P(2)$. Avec $P(N\le1)=e^{-2}(1+2)=3e^{-2}\approx0{,}406$ et $P(N\ge2)=1-3e^{-2}\approx0{,}594$ :
+
+$$
+p=3e^{-2}\cdot\big(1-3e^{-2}\big)\cdot3e^{-2}\approx0{,}406\times0{,}594\times0{,}406\approx0{,}098 .
+$$
+
+<b>3.</b> Le temps entre deux pannes consécutives suit une loi exponentielle de paramètre $\lambda$ : $f_T(t)=\lambda e^{-\lambda t}\mathbf 1_{\mathbb R_+}(t)$.
+
+<b>4.</b> $P(T\le5)=1-e^{-0{,}25\times5}=1-e^{-1{,}25}\approx0{,}7135$.
+
+<Reponse>1 panne par 4 h ; $p=9e^{-4}\big(1-3e^{-2}\big)\approx0{,}098$ ; $T\sim\mathcal E(0{,}25)$ ; $P(T\le5)\approx0{,}7135$.</Reponse>
+
+<Methode>Intervalles disjoints : produit de probabilités de Poisson de paramètre $\lambda\times$durée ; temps entre pannes : $1-e^{-\lambda t}$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2013" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Chaîne de Markov (jeu de pile ou face)</h3>
+
+<Enonce>
+
+A possède 1 DT, B en possède 2 ; pièce équilibrée, le perdant donne 1 DT ; arrêt quand l'un ne peut plus payer. $X_n$ est la fortune de A. Propriété de Markov, matrice, états absorbants, $P(\text{A gagne à }n=2)$, loi stationnaire.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $P(X_{n+1}=j\mid X_n=i,X_{n-1}=x_{n-1},\dots,X_0=x_0)=P(X_{n+1}=j\mid X_n=i)$.
+
+<b>2.</b> Pour $i\in\{1,2\}$, $X_{n+1}=i\pm1$ avec la probabilité $\frac12$ chacune (le lancer est indépendant du passé) ; pour $i\in\{0,3\}$ le jeu est fini et $X_{n+1}=i$. La loi du futur ne dépend que de $X_n$ : chaîne de Markov homogène, $S=\{0,1,2,3\}$.
+
+<b>3.</b> $\Pi=\begin{pmatrix}1&0&0&0\\\frac12&0&\frac12&0\\0&\frac12&0&\frac12\\0&0&0&1\end{pmatrix}$.
+
+<b>4.</b> Les états $0$ (A ruiné) et $3$ (A a tout gagné) ont $p_{ii}=1$ : <b>absorbants</b>.
+
+<b>5.</b> $p_0=(0,1,0,0)$, $p_2=p_0\Pi^2=\big(\frac12,\frac14,0,\frac14\big)$ : A gagne à $n=2$ avec la probabilité $P(X_2=3)=\frac14$.
+
+<b>6.</b> Toute loi $(\alpha,0,0,1-\alpha)$ est stationnaire (états absorbants) : pas d'unicité. Depuis $X_0=1$, la loi limite est $\big(\frac23,0,0,\frac13\big)$.
+
+<Reponse>$S=\{0,1,2,3\}$, états absorbants $0$ et $3$ ; $P(X_2=3)=\frac14$ ; lois stationnaires $(\alpha,0,0,1-\alpha)$, limite depuis $1$ : $(\frac23,0,0,\frac13)$.</Reponse>
+
+<Methode>Marche aléatoire avec barrières absorbantes ; $p_n=p_0\Pi^n$ et lecture de la composante voulue.</Methode>
+
+</Corrige>
+
+</Exercice>

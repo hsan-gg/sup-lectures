@@ -1,0 +1,104 @@
+export const metadata = {
+  title: "Résumé du chapitre 1 — Loi gaussienne",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens, ressources externes et quiz du chapitre 1.",
+};
+
+# Résumé du chapitre 1 — Loi gaussienne
+
+<p className="sub">Le vecteur gaussien est le thème le plus fréquent aux examens : presque tous les sujets contiennent une matrice de covariance à exploiter.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Outil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un vecteur gaussien a-t-il une densité ?</td>
+<td>$\det C_X\neq0$</td>
+</tr>
+<tr>
+<td>Deux composantes sont-elles indépendantes ?</td>
+<td>Covariance nulle (dans un vecteur gaussien)</td>
+</tr>
+<tr>
+<td>Loi d'une combinaison $a^TX$</td>
+<td>$\mathcal N(a^Tm,\ a^TCa)$</td>
+</tr>
+<tr>
+<td>Loi de $AX$</td>
+<td>$\mathcal N(Am,\ ACA^T)$</td>
+</tr>
+<tr>
+<td>Loi de $X_2$ sachant $X_1=x_1$</td>
+<td>$\mathcal N\big(m_2+\frac{C_{12}}{C_{11}}(x_1-m_1),\ C_{22}-\frac{C_{12}^2}{C_{11}}\big)$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="essentiel">L'essentiel</h2>
+
+### Variable gaussienne
+
+- $f_X(x)=\frac1{\sigma\sqrt{2\pi}}e^{-(x-m)^2/(2\sigma^2)}$
+- $\Phi_X(w)=e^{imw}\,e^{-\sigma^2w^2/2}$
+- $F_X(t)=\frac12\big[1+\operatorname{erf}\big(\frac{t-m}{\sigma\sqrt2}\big)\big]$
+- $P(|X-m|\le k\sigma)\approx0{,}683;\ 0{,}954;\ 0{,}997$ pour $k=1,2,3$
+
+<GaussBell />
+
+### Vecteur gaussien
+
+- Définition : toute combinaison linéaire des composantes est gaussienne.
+- Fonction caractéristique : $\Phi_X(w)=e^{i\,m^Tw}e^{-\frac12w^TCw}$
+- Densité (si $C$ inversible) : $\frac1{\sqrt{\det(2\pi C)}}\exp\big(-\frac12(x-m)^TC^{-1}(x-m)\big)$
+- Linéarité : $AX\sim\mathcal N(Am,ACA^T)$
+
+### Indépendance
+
+- Dans un même vecteur gaussien : indépendance $\Longleftrightarrow$ décorrélation.
+- Gaussiennes marginales $\not\Rightarrow$ vecteur gaussien (contre-exemple $Y=WX$, $W=\pm1$).
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Densité ?</b> Calculer $\det C$.
+2. <b>Rendre deux variables indépendantes.</b> Retrancher la projection : $X_2-\frac{C_{12}}{C_{11}}X_1$.
+3. <b>Lire une fonction caractéristique.</b> Identifier $-\frac12w^TCw$ sur le terme quadratique.
+4. <b>Nouveau couple $(U,V)=A(X,Y)$.</b> Calculer $ACA^T$ : diagonale $\Rightarrow$ indépendance.
+
+<h2 id="astuces">Astuces</h2>
+
+- Variance d'une somme de composantes : somme de tous les coefficients de $C$ concernés (dont les termes croisés comptés deux fois).
+- Une variance nulle signifie une variable constante presque sûrement : lois conditionnelles dégénérées (Dirac).
+- Une ligne de $C$ avec un seul terme non nul (le terme diagonal) isole une composante indépendante des autres.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Marginales gaussiennes ne font pas un vecteur gaussien : $B=TA$ ($T=\pm1$) donne $A+B$ non gaussienne ($P(A+B=0)=\frac12$).
+- Ne pas oublier que la décorrélation n'implique l'indépendance que pour un vecteur gaussien.
+- Si $\det C=0$, pas de densité, mais la fonction caractéristique existe toujours.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="proba" themes={["gauss"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=zeJD6dqJ5lo" titre="3Blue1Brown, But what is the Central Limit Theorem?">pourquoi la gaussienne apparaît partout (titre vérifié ; vidéo non évaluée en détail).</Ressource>
+<Ressource type="simulation" href="https://seeing-theory.brown.edu/" titre="Seeing Theory (Brown University)">introduction visuelle et interactive aux probabilités.</Ressource>
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Loi_normale" titre="Wikipédia, Loi normale" />
+<Ressource type="cours" href="https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/" titre="MIT OpenCourseWare 6.041, Probabilistic Systems Analysis">cours complet en anglais.</Ressource>
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="pr1" />

@@ -1,0 +1,104 @@
+export const metadata = {
+  title: "Résumé du chapitre 3 — Processus aléatoires",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens, ressources externes et quiz du chapitre 3.",
+};
+
+# Résumé du chapitre 3 — Processus aléatoires
+
+<p className="sub">Stationnarité et ergodicité sont demandées dans presque tous les sujets, souvent sur un cosinus à phase aléatoire ou un processus du type $a+bt$.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Outil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Le processus est-il SSL ?</td>
+<td>$m_X$ constante et $R_{XX}(t,t+\tau)$ indépendante de $t$</td>
+</tr>
+<tr>
+<td>$a\cos(2\pi f_0t+\theta)$ SSL ?</td>
+<td>$\Phi_\theta(1)=\Phi_\theta(2)=0$</td>
+</tr>
+<tr>
+<td>Ergodique pour la moyenne ?</td>
+<td>Moyenne temporelle $=m_X$ ?</td>
+</tr>
+<tr>
+<td>DSP</td>
+<td>Transformée de Fourier de $R_{XX}(\tau)$</td>
+</tr>
+<tr>
+<td>Processus modulé $rX\cos(\omega_pt+\varphi)$</td>
+<td>$R_{YY}=\frac{r^2}2R_{XX}\cos(\omega_p\tau)$, $S_{YY}=\frac{r^2}4[\ldots]$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="essentiel">L'essentiel</h2>
+
+### Moments
+
+- $m_X(t)=E[X(t)]$, $R_{XX}(t_1,t_2)=E[X(t_1)X(t_2)^*]$.
+- $R^c_{XX}=R_{XX}-m_X(t_1)m_X(t_2)^*$ ; $R_{XX}(t,t)=\operatorname{var}+|m|^2$.
+
+### Stationnarité
+
+- SSL : $m_X$ constante et $R_{XX}(t_1,t_2)=R_{XX}(\tau)$.
+- SSS $\Rightarrow$ SSL ; réciproque vraie pour un processus gaussien.
+- SSL réel : $R_{XX}$ paire, $|R_{XX}(\tau)|\le R_{XX}(0)$.
+
+### Ergodicité
+
+- Moyenne temporelle $=m_X$ et autocorrélation temporelle $=R_{XX}(\tau)$.
+- Ergodique $\Rightarrow$ SSL.
+
+### DSP
+
+- Wiener-Khintchine : $S_{XX}=\mathrm{TF}\{R_{XX}\}$ ; $P_X=R_{XX}(0)=\int S_{XX}$.
+- Bruit blanc : $R_{XX}(n)=\sigma^2\delta[n]$, $S_{XX}=\sigma^2$.
+- Filtrage : $S_{YY}=|H|^2S_{XX}$.
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>SSL.</b> Calculer la moyenne puis $R_{XX}(t,t+\tau)$ ; chercher un terme qui dépend de $t$.
+2. <b>Phase uniforme.</b> Les termes en $\cos(\ldots+2\Phi)$ ont une moyenne nulle.
+3. <b>Ergodicité.</b> Moyenne temporelle d'une trajectoire : dépend-elle de $\omega$ ?
+4. <b>Variable aléatoire constante dans le temps.</b> Non ergodique (ex. $X(t)=A$).
+
+<h2 id="astuces">Astuces</h2>
+
+- Un terme $t_1t_2$ dans $R_{XX}$ détruit la SSL ; une moyenne qui dépend de $t$ aussi.
+- Si $X$ est ergodique et $Y=AX$ avec $A$ aléatoire, $Y$ est SSL mais pas ergodique au second ordre.
+- Un seul paramètre aléatoire $W$ dans $X(t)=t-W$ rend toutes les $X(t)$ dépendantes.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Moyenne constante ne suffit pas pour la SSL.
+- Un processus de Poisson n'est pas SSL ($E[N(t)]=\lambda t$).
+- La propriété $R_{XX}(\tau)\to|m|^2$ n'est pas générale ($R=\cos\omega\tau$ n'a pas de limite).
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="proba" themes={["proc"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Processus_stationnaire" titre="Wikipédia, Processus stationnaire" />
+<Ressource type="cours" href="https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/" titre="MIT OpenCourseWare 6.041, Probabilistic Systems Analysis">cours complet en anglais.</Ressource>
+<Ressource type="simulation" href="https://seeing-theory.brown.edu/" titre="Seeing Theory (Brown University)">visualisations de probabilités.</Ressource>
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="pr3" />

@@ -1,0 +1,104 @@
+export const metadata = {
+  title: "Résumé du chapitre 5 — Chaînes de Markov",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens, ressources externes et quiz du chapitre 5.",
+};
+
+# Résumé du chapitre 5 — Chaînes de Markov
+
+<p className="sub">La chaîne de Markov revient dans plus d'un sujet sur trois, avec la même structure : matrice, loi à l'instant $n$, loi stationnaire.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Outil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Montrer que c'est une chaîne de Markov</td>
+<td>Le futur ne dépend que du présent</td>
+</tr>
+<tr>
+<td>Matrice de transition</td>
+<td>Lignes = état de départ, somme $1$</td>
+</tr>
+<tr>
+<td>Loi à l'instant $n$</td>
+<td>$p_n=p_0\pi^n$</td>
+</tr>
+<tr>
+<td>Loi stationnaire</td>
+<td>$p=p\pi$, $\sum p_i=1$</td>
+</tr>
+<tr>
+<td>Chaîne régulière ?</td>
+<td>Une puissance de $\pi$ strictement positive</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="essentiel">L'essentiel</h2>
+
+### Définitions
+
+- Propriété de Markov : $P(X_n\mid\text{passé})=P(X_n\mid X_{n-1})$.
+- Homogène : $p_{ij}=P(X_{n+1}=j\mid X_n=i)$ ne dépend pas de $n$.
+- Matrice stochastique : $p_{ij}\ge0$, lignes de somme $1$.
+
+### Calculs
+
+- Chapman-Kolmogorov : $\pi^{(n)}=\pi^n$.
+- Loi conjointe : $P(X_0=i_0,\dots,X_n=i_n)=P(X_0=i_0)p_{i_0i_1}\cdots p_{i_{n-1}i_n}$.
+- Vecteur d'état : $p_n=p_0\pi^n$.
+
+### Comportement asymptotique
+
+- Loi stationnaire : $p=p\pi$.
+- Matrice régulière : $\pi^n\to$ lignes égales à l'unique loi stationnaire.
+- Deux états : $p_\infty=\big(\frac b{a+b},\frac a{a+b}\big)$.
+
+### Vocabulaire
+
+- État absorbant : $p_{ii}=1$ (les lois $(\alpha,0,\ldots,1-\alpha)$ sont alors stationnaires).
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Matrice.</b> Lire l'énoncé comme un arbre de probabilités conditionnelles ; vérifier la somme des lignes.
+2. <b>Loi à l'instant 2.</b> $p_2=p_0\pi^2$ ou deux produits vecteur-matrice.
+3. <b>Loi stationnaire.</b> Résoudre $p=p\pi$ avec la normalisation.
+4. <b>Absorption.</b> Équations à un pas : $h=\sum p_{ij}h_j$ avec conditions aux états absorbants.
+
+<h2 id="astuces">Astuces</h2>
+
+- Regrouper des états de comportement identique réduit la chaîne (pluie et neige en « mauvais temps »).
+- Pour un maximum cumulé, la matrice est triangulaire et l'état maximal est absorbant.
+- Un compteur qui ne fait qu'augmenter n'a pas de loi stationnaire.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Les lignes, pas les colonnes, somment à $1$.
+- Une chaîne périodique ($1\leftrightarrow2$) a une loi stationnaire mais $\pi^n$ ne converge pas.
+- Avec des états absorbants, la loi stationnaire n'est pas unique.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="proba" themes={["markov"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="simulation" href="https://setosa.io/ev/markov-chains/" titre="Setosa, Markov Chains: Explained Visually">chaînes de Markov interactives (états, matrice de transition, simulation).</Ressource>
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Cha%C3%AEne_de_Markov" titre="Wikipédia, Chaîne de Markov" />
+<Ressource type="cours" href="https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/" titre="MIT OpenCourseWare 6.041, Probabilistic Systems Analysis">chaînes de Markov en détail, en anglais.</Ressource>
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="pr5" />

@@ -1,0 +1,135 @@
+export const metadata = {
+  title: "Rattrapage de mai 2016 (1 h 30) — corrigé",
+};
+
+# Rattrapage de mai 2016 — corrigé
+
+<p className="sub">Probabilités, INDP1, 1 h 30, documents non autorisés. Deux sujets figurent dans le Drive : l'un avec un vecteur gaussien, un processus de Poisson et une chaîne de Markov ; l'autre limité à la chaîne de Markov (avec ses questions de régularité). Corrigé rédigé à partir des énoncés, résultats vérifiés numériquement.</p>
+
+<Exercice page="proba/exam-2016m" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Vecteur gaussien</h3>
+
+<Enonce>
+
+$X$ gaussien de covariance $C=ADA^t$ et d'espérance $m$, $D$ diagonale, $A$ orthogonale ; $Y=A^t(X-m)$. Montrer que $Y$ est gaussien, $m_Y$, $C_Y$, indépendance des $Y_k$, densités de $Y$ et de $X$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $Y=A^tX-A^tm$ est une transformation affine du vecteur gaussien $X$ : c'est un vecteur gaussien.
+
+<b>2.</b> $m_Y=A^t\big(E[X]-m\big)=0$.
+
+<b>3.</b> $C_Y=A^tCA=A^t(ADA^t)A=D$ (car $A^tA=I$).
+
+<b>4.</b> $C_Y=D$ est diagonale : les composantes de $Y$ sont décorrélées, donc, $Y$ étant gaussien, <b>indépendantes</b>.
+
+<b>5.</b> Notons $D=\operatorname{diag}(d_1,\dots,d_n)$ avec $d_k>0$ si $C$ est définie positive.
+
+- $Y_k\sim\mathcal N(0,d_k)$.
+- Par indépendance, $f_Y(y)=\prod_{k}\dfrac{1}{\sqrt{2\pi d_k}}e^{-y_k^2/(2d_k)}=\dfrac{1}{(2\pi)^{n/2}\sqrt{\det D}}\,e^{-\frac12y^tD^{-1}y}$.
+- $X=m+AY$ avec $A$ orthogonale ($|\det A|=1$), donc par changement de variable $f_X(x)=f_Y\big(A^t(x-m)\big)$. Comme $\det C=\det D$ et $C^{-1}=AD^{-1}A^t$ :
+
+$$
+f_X(x)=\frac{1}{(2\pi)^{n/2}\sqrt{\det C}}\;e^{-\frac12(x-m)^tC^{-1}(x-m)} .
+$$
+
+<Reponse>$Y\sim\mathcal N(0,D)$ à composantes indépendantes $\mathcal N(0,d_k)$ ; $f_X(x)=\frac{1}{(2\pi)^{n/2}\sqrt{\det C}}e^{-\frac12(x-m)^tC^{-1}(x-m)}$.</Reponse>
+
+<Methode>Diagonaliser la covariance par une matrice orthogonale pour se ramener à des gaussiennes indépendantes, puis revenir par changement de variable (jacobien $1$).</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2016m" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Processus de Poisson</h3>
+
+<Enonce>
+
+Des clients arrivent à raison de $\lambda=3$ par unité de temps. (1) $P$(un seul client dans $[0,2]$). (2) $P$(2 clients au total dans 2 intervalles disjoints de durée 2). (3) Fonction de répartition de la durée $X$ entre deux arrivées. (4) Sa loi.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $N(2)\sim\mathcal P(6)$ : $P(N(2)=1)=6e^{-6}\approx0{,}0149$.
+
+<b>2.</b> Les accroissements sur les deux intervalles disjoints sont indépendants, chacun de loi $\mathcal P(6)$. Deux clients au total se répartissent en $(2,0)$, $(0,2)$ ou $(1,1)$ :
+
+$$
+p=2\,P(N(2)=2)P(N(2)=0)+P(N(2)=1)^2=2\cdot18e^{-6}\cdot e^{-6}+\big(6e^{-6}\big)^2=72\,e^{-12}\approx4{,}4\times10^{-4},
+$$
+
+ce qui est bien $P(N(4)=2)$ pour $N(4)\sim\mathcal P(12)$.
+
+<b>3.</b> $F_X(x)=0$ pour $x<0$ ; pour $x\ge0$, $F_X(x)=1-P(X>x)=1-P(N(x)=0)=1-e^{-\lambda x}$.
+
+<b>4.</b> En dérivant, $f_X(x)=\lambda e^{-\lambda x}\mathbf 1_{\mathbb R_+}(x)=3e^{-3x}$ : loi exponentielle de paramètre $3$.
+
+<Reponse>$6e^{-6}\approx0{,}0149$ ; $72e^{-12}\approx4{,}4\cdot10^{-4}$ ; $F_X(x)=1-e^{-3x}$ ; $X\sim\mathcal E(3)$.</Reponse>
+
+<Methode>Deux intervalles disjoints : somme sur les répartitions du total (ou directement Poisson sur la durée totale) ; $P(X>x)=P(N(x)=0)$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2016m" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Chaîne de Markov (régularité et chaîne réduite)</h3>
+
+<Enonce>
+
+Climat : jamais beau deux jours de suite ; après le beau, pluie ou neige à égalité ; après la pluie ou la neige, une chance sur deux de changement, et en cas de changement une chance sur deux d'aller vers le beau. (1) Chaîne de Markov ; (2) états ; (3) matrice $T$ ; (4) $p_0=1$ pour le beau : probabilité de neige dans deux jours ; (5) chaîne à deux états (beau, mauvais) : matrice, graphe, loi stationnaire.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Le temps du lendemain ne dépend que du temps d'aujourd'hui (les règles de l'énoncé le précisent) : c'est une chaîne de Markov homogène.
+
+<b>2.</b> $S=\{B,P,N\}$ (beau, pluie, neige).
+
+<b>3.</b> De $B$ : pluie ou neige à égalité. De $P$ : reste pluie avec la probabilité $\frac12$, change avec $\frac12$ dont la moitié vers le beau, l'autre moitié vers la neige. Symétriquement pour $N$ :
+
+$$
+T=\begin{pmatrix}0&\frac12&\frac12\\\frac14&\frac12&\frac14\\\frac14&\frac14&\frac12\end{pmatrix}.
+$$
+
+<b>4.</b> $p_0=(1,0,0)$, $p_1=(0,\frac12,\frac12)$, $p_2=p_0T^2=\big(\frac14,\frac38,\frac38\big)$. La probabilité qu'il <b>neige dans deux jours</b> est $\frac38$ (et celle de pluie aussi $\frac38$ ; $\frac14$ est la probabilité de beau temps).
+
+<Piege>
+
+Le corrigé officiel conclut « la probabilité d'avoir dans deux jours la pluie est $\frac14$ » alors que son propre vecteur $p_2=(\frac14,\frac38,\frac38)$ donne $\frac14$ pour le <b>beau temps</b> et $\frac38$ pour la pluie ou la neige.
+
+</Piege>
+
+<b>5.(a)</b> En regroupant pluie et neige en un état « mauvais temps » $M$ (la chaîne reste de Markov car $P$ et $N$ ont le même comportement) : $B\to M$ avec la probabilité $1$ ; $M\to B$ avec la probabilité $\frac14$ et $M\to M$ avec $\frac34$ :
+
+$$
+\begin{pmatrix}0&1\\\frac14&\frac34\end{pmatrix}.
+$$
+
+Graphe : une flèche $B\to M$ de poids $1$, une flèche $M\to B$ de poids $\frac14$ et une boucle sur $M$ de poids $\frac34$.
+
+<b>5.(b)</b> $p=p\,M$ avec $\sum p_i=1$ donne $p_B=\frac14p_M$, soit $p_\infty=\big(\frac15,\frac45\big)$ (formule des deux états avec $a=1$, $b=\frac14$). En trois états, $p_\infty=\big(\frac15,\frac25,\frac25\big)$ : cohérent.
+
+<b>Questions supplémentaires du second sujet.</b>
+
+<b>Régularité.</b> $T^2=\begin{pmatrix}0{,}25&0{,}375&0{,}375\\0{,}1875&0{,}4375&0{,}375\\0{,}1875&0{,}375&0{,}4375\end{pmatrix}$ n'a aucun coefficient nul : $T$ est <b>régulière</b> (tous les états communiquent en $2$ pas).
+
+<b>Temps le plus probable le surlendemain d'un jour de beau temps.</b> On lit la première ligne de $T^2$ : $P(B)=0{,}25$, $P(P)=P(N)=0{,}375$. Le temps le plus probable est donc la pluie ou la neige, à égalité ($0{,}375$ chacune).
+
+<b>Chaîne réduite.</b> $M^2=\begin{pmatrix}0{,}25&0{,}75\\0{,}1875&0{,}8125\end{pmatrix}$ est strictement positive : $M$ est régulière, donc la loi stationnaire $p_\infty=\big(\frac15,\frac45\big)$ existe, est unique, et est la limite de toute loi initiale.
+
+<Reponse>$T=\begin{pmatrix}0&\frac12&\frac12\\\frac14&\frac12&\frac14\\\frac14&\frac14&\frac12\end{pmatrix}$ ; $p_2=(\frac14,\frac38,\frac38)$, neige : $\frac38$ ; deux états : $M=\begin{pmatrix}0&1\\\frac14&\frac34\end{pmatrix}$, $p_\infty=(\frac15,\frac45)$.</Reponse>
+
+<Methode>Lire l'énoncé comme un arbre de probabilités conditionnelles, écrire la matrice ligne par ligne, puis $p_2=p_0T^2$ ; regrouper des états au comportement identique pour réduire la chaîne.</Methode>
+
+</Corrige>
+
+</Exercice>

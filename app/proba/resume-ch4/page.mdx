@@ -1,0 +1,102 @@
+export const metadata = {
+  title: "Résumé du chapitre 4 — Processus de Poisson",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens, ressources externes et quiz du chapitre 4.",
+};
+
+# Résumé du chapitre 4 — Processus de Poisson
+
+<p className="sub">Un exercice de Poisson figure dans presque tous les sujets : il se résout avec trois outils (loi de Poisson, intervalles disjoints, conditionnement par le total).</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Outil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probabilité sur $[0,t]$</td>
+<td>$N(t)\sim\mathcal P(\lambda t)$</td>
+</tr>
+<tr>
+<td>Plusieurs intervalles disjoints</td>
+<td>Produit des probabilités</td>
+</tr>
+<tr>
+<td>Temps entre deux événements</td>
+<td>$\mathcal E(\lambda)$ : $P(T>t)=e^{-\lambda t}$</td>
+</tr>
+<tr>
+<td>Connaissant le total $n$ sur $[0,t]$</td>
+<td>$\mathcal B\big(n,\frac{\text{durée}}{t}\big)$</td>
+</tr>
+<tr>
+<td>« Les $k$ premiers avant $s$ »</td>
+<td>$N(s)\ge k$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="essentiel">L'essentiel</h2>
+
+### Définition
+
+- Accroissements indépendants sur des intervalles disjoints.
+- Accroissements stationnaires : $N(t+h)-N(t)\sim N(h)$.
+
+### Lois
+
+- $P(N(t)=n)=e^{-\lambda t}\frac{(\lambda t)^n}{n!}$ ; $E=\operatorname{var}=\lambda t$.
+- Temps d'inter-arrivées : exponentielle de paramètre $\lambda$, $E[T]=\frac1\lambda$.
+- $n$-ième instant : loi d'Erlang, $P(T_n\le t)=P(N(t)\ge n)$.
+
+### Moments d'ordre 2
+
+- $\operatorname{cov}(N(t_1),N(t_2))=\lambda\min(t_1,t_2)$.
+- Non SSL : la moyenne $\lambda t$ dépend de $t$.
+
+### Compléments
+
+- Superposition : $\lambda_1+\lambda_2$ ; amincissement : $p\lambda$.
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Unité.</b> Convertir toutes les durées dans l'unité de $\lambda$.
+2. <b>Intervalles disjoints.</b> Multiplier ; deux intervalles sur « 2 clients au total » : sommer les répartitions.
+3. <b>Conditionnement par le total.</b> Binomiale de paramètre le rapport des durées ; le débit $\lambda$ disparaît.
+4. <b>Temps d'attente.</b> $P(T>t)=P(N(t)=0)$.
+
+<h2 id="astuces">Astuces</h2>
+
+- « Au moins $k$ arrivées avant $t$ » équivaut à « les $k$ premiers avant $t$ ».
+- Deux intervalles disjoints de durée $d$ avec 2 clients au total : $P(N(2d)=2)$.
+- L'absence de mémoire de l'exponentielle simplifie les temps d'attente conditionnels.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Poisson compte, l'exponentielle mesure une durée : ne pas les inverser.
+- Utiliser $\lambda t$ (et non $\lambda$) dans la loi de Poisson.
+- Les accroissements sont indépendants, pas le processus lui-même.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="proba" themes={["poisson"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Processus_de_Poisson" titre="Wikipédia, Processus de Poisson" />
+<Ressource type="simulation" href="https://seeing-theory.brown.edu/" titre="Seeing Theory (Brown University)">simulations de lois discrètes et continues.</Ressource>
+<Ressource type="cours" href="https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/" titre="MIT OpenCourseWare 6.041, Probabilistic Systems Analysis">le processus de Poisson y est traité en détail.</Ressource>
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="pr4" />

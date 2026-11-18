@@ -1,0 +1,119 @@
+export const metadata = {
+  title: "Examen 2023/2024 — corrigé",
+};
+
+# Examen 2023/2024 — corrigé
+
+<p className="sub">Probabilités et processus aléatoires, 1 h 30, sans documents. Le corrigé du Drive est un scan manuscrit : corrigé rédigé à partir de l'énoncé, résultats vérifiés numériquement.</p>
+
+<Exercice page="proba/exam-2024" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Fonction caractéristique d'un vecteur</h3>
+
+<Enonce>
+
+$S=(X,Y,Z)^T$ de fonction caractéristique $\Phi_S(w)=e^{-w_1^2-w_2^2-2w_3^2+2w_1w_2}$. Moyenne, covariance, loi de $S$ ; $X$ et $Z$ indépendantes ? ; $U=X+aY$ ; loi conditionnelle de $X$ sachant $Y=y$ ; limite de la moyenne empirique $T_n$ de variables de même loi que $Z$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Il n'y a pas de terme linéaire en $w$ : $m_S=0$. Par identification avec $e^{-\frac12w^TC_Sw}$, $w^TC_Sw=2w_1^2+2w_2^2+4w_3^2-4w_1w_2$, donc
+
+$$
+C_S=\begin{pmatrix}2&-2&0\\-2&2&0\\0&0&4\end{pmatrix}.
+$$
+
+<b>2.</b> $S\sim\mathcal N(0,C_S)$, vecteur gaussien dégénéré : $\operatorname{var}(X+Y)=2+2-4=0$, donc $X=-Y$ presque sûrement (valeurs propres $0,4,4$ : pas de densité).
+
+<b>3.</b> $\operatorname{cov}(X,Z)=0$ et $(X,Z)$ est un sous-vecteur gaussien : $X$ et $Z$ sont <b>indépendantes</b>.
+
+<b>4.(a)</b> $\operatorname{cov}(X,U)=\operatorname{var}X+a\operatorname{cov}(X,Y)=2-2a=0$, donc $a=1$ ; alors $U=X+Y$.
+
+<b>4.(b)</b> $\operatorname{var}U=0$ : $U=0$ presque sûrement. $(X,U)\sim\mathcal N\big(0,\operatorname{diag}(2,0)\big)$ et $U/X$ : $U\mid X=x$ vaut $0$ (loi de Dirac en $0$).
+
+<b>4.(c)</b> $X=U-Y$ (pour $a=1$) et $U$ est indépendante de $Y$ ($\operatorname{cov}(U,Y)=-2+2=0$) : $\Phi_{X\mid Y=y}(w)=E\big[e^{iw(U-y)}\big]=e^{-iwy}\,\Phi_U(w)$.
+
+<b>4.(d)</b> Comme $U=0$, $\Phi_U\equiv1$ et $\Phi_{X\mid Y=y}(w)=e^{-iwy}$ : $X\mid Y=y$ est la loi de Dirac en $-y$ (c'est bien $\mathcal N\big(-y,\ 2-\frac{4}{2}\big)=\mathcal N(-y,0)$ par la formule générale).
+
+<b>5.</b> Les $Z_k$ sont i.i.d. de loi $Z\sim\mathcal N(0,4)$ : par la loi faible des grands nombres, $T_n\xrightarrow{p}E[Z]=0$.
+
+<Reponse>$m_S=0$, $C_S=\begin{pmatrix}2&-2&0\\-2&2&0\\0&0&4\end{pmatrix}$ ; $X\perp Z$ ; $a=1$, $U=X+Y=0$ p.s. ; $X\mid Y=y=-y$ p.s. ; $T_n\xrightarrow{p}0$.</Reponse>
+
+<Methode>Identifier $C_S$ sur la forme quadratique de l'exposant ; une variance nulle signifie une variable presque sûrement constante, ce qui dégénère les lois conditionnelles.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2024" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Processus $X(t)=t-W$</h3>
+
+<Enonce>
+
+$W$ de densité $e^{-w}$ sur $\mathbb R_+$. Fonctions de répartition de $W$ et de $X(t)$ ; densité du premier ordre ; $E[W]$, $E[W^2]$ ; moyenne et autocorrélation de $X$ ; SSL ? i.i.d. ? ergodicité.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $F_W(w)=1-e^{-w}$ pour $w\ge0$ (et $0$ sinon). Pour $X(t)=t-W$ :
+
+$$
+F_X(x;t)=P(t-W\le x)=P(W\ge t-x)=\begin{cases}e^{-(t-x)}&x<t\\1&x\ge t.\end{cases}
+$$
+
+<b>2.</b> En dérivant, $f_X(x;t)=e^{x-t}\,\mathbf 1_{\{x<t\}}$ (une exponentielle « retournée » et translatée en $t$).
+
+<b>3.</b> $W\sim\mathcal E(1)$ : $E[W]=1$, $E[W^2]=2$.
+
+<b>4.</b> $m_X(t)=t-E[W]=t-1$ et
+
+$$
+R_{XX}(t,t+\tau)=E\big[(t-W)(t+\tau-W)\big]=t(t+\tau)-(2t+\tau)E[W]+E[W^2]=t^2+t\tau-2t-\tau+2 .
+$$
+
+<b>5.</b> La moyenne $t-1$ dépend de $t$ : $X$ <b>n'est pas SSL</b>. Les $X(t)$ ne sont ni indépendantes (elles dépendent toutes de la même variable $W$ : $X(t)-X(s)=t-s$ est déterministe) ni identiquement distribuées (leurs lois sont décalées de $t$).
+
+<b>6.</b> Un processus ergodique est nécessairement SSL : $X$ n'est pas ergodique. D'ailleurs la moyenne temporelle $\lim\frac1{2T}\int_{-T}^T(t-W)dt=-W$ est aléatoire et ne vaut pas $m_X(t)=t-1$.
+
+<Reponse>$F_X(x;t)=e^{x-t}$ pour $x<t$ ; $f_X(x;t)=e^{x-t}\mathbf 1_{x<t}$ ; $E[W]=1$, $E[W^2]=2$ ; $m_X=t-1$, $R_{XX}=t^2+t\tau-2t-\tau+2$ ; non SSL, dépendantes, non ergodique.</Reponse>
+
+<Methode>Exprimer $F_X(x;t)$ à partir de $F_W$ en retournant l'inégalité ; l'autocorrélation d'un processus à une seule variable aléatoire se calcule avec $E[W]$ et $E[W^2]$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2024" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Pannes de composants</h3>
+
+<Enonce>
+
+Processus de Poisson, $\lambda=3$ par mois. (1) $P$(exactement 3 pannes le premier mois et exactement 5 au cours des deux mois suivants) ; (2) $P$(exactement 3 pannes le premier mois) sachant 8 pannes en trois mois.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Les intervalles $[0,1[$ et $[1,3[$ sont disjoints : accroissements indépendants, $N(1)\sim\mathcal P(3)$ et $N(3)-N(1)\sim\mathcal P(6)$ :
+
+$$
+P=\Big(e^{-3}\frac{3^3}{3!}\Big)\Big(e^{-6}\frac{6^5}{5!}\Big)=4{,}5e^{-3}\cdot64{,}8e^{-6}=291{,}6\,e^{-9}\approx0{,}0360 .
+$$
+
+<b>2.</b> Sachant $N(3)=8$, le nombre de pannes du premier mois suit $\mathcal B\big(8,\frac13\big)$ :
+
+$$
+P=\binom83\Big(\frac13\Big)^3\Big(\frac23\Big)^5=\frac{56\cdot32}{6561}\approx0{,}273 .
+$$
+
+<Reponse>$291{,}6\,e^{-9}\approx0{,}036$ ; $\binom83\frac{2^5}{3^8}\approx0{,}273$.</Reponse>
+
+<Methode>Intervalles disjoints : produit ; conditionnement par le total sur une durée plus longue : binomiale de paramètre le rapport des durées.</Methode>
+
+</Corrige>
+
+</Exercice>

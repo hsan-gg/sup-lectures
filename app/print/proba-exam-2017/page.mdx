@@ -1,0 +1,117 @@
+export const metadata = {
+  title: "Examen 2016/2017 — corrigé",
+};
+
+# Examen 2016/2017 — corrigé
+
+<p className="sub">Probabilités, INDP1, 2 h, documents non autorisés. Corrigé rédigé à partir de l'énoncé (pas de corrigé officiel dans le Drive) ; résultats vérifiés numériquement (matrices, simulation de $10^6$ tirages).</p>
+
+<Exercice page="proba/exam-2017" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Vecteur gaussien</h3>
+
+<Enonce>
+
+$(X,Y)$ gaussien centré, $E[X^2]=4$, $E[Y^2]=1$, $2X+Y$ et $X-3Y$ indépendantes. Covariance, lois de $X$ et $Y$, indépendance ; $U=X+Y$, $V=2X-Y$ : loi, indépendance, fonction caractéristique.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $(2X+Y,\ X-3Y)$ est un vecteur gaussien (transformation linéaire) : ses composantes sont indépendantes si et seulement si elles sont décorrélées. Avec $c=\operatorname{cov}(X,Y)$ :
+
+$$
+\operatorname{cov}(2X+Y,X-3Y)=2\operatorname{var}X-6c+c-3\operatorname{var}Y=8-5c-3=5-5c=0\ \Longrightarrow\ c=1 .
+$$
+
+$$
+C_{(X,Y)}=\begin{pmatrix}4&1\\1&1\end{pmatrix}.
+$$
+
+<b>2.</b> $X\sim\mathcal N(0,4)$ et $Y\sim\mathcal N(0,1)$. $\operatorname{cov}(X,Y)=1\neq0$ et $(X,Y)$ est gaussien : $X$ et $Y$ ne sont <b>pas indépendantes</b>.
+
+<b>3.(a)</b> $(U,V)^T=B(X,Y)^T$ avec $B=\begin{pmatrix}1&1\\2&-1\end{pmatrix}$ : vecteur gaussien centré de covariance $BCB^T$. $\operatorname{var}U=4+1+2=7$, $\operatorname{var}V=16+1-4=13$, $\operatorname{cov}(U,V)=2\cdot4-1+2\cdot1-1=8$ :
+
+$$
+(U,V)\sim\mathcal N\Big(0,\begin{pmatrix}7&8\\8&13\end{pmatrix}\Big).
+$$
+
+<b>3.(b)</b> $\operatorname{cov}(U,V)=8\neq0$ : $U$ et $V$ ne sont pas indépendantes.
+
+<b>3.(c)</b> $\varphi_{(U,V)}(w_1,w_2)=\exp\Big(-\tfrac12\big(7w_1^2+16w_1w_2+13w_2^2\big)\Big)$.
+
+<Reponse>$C=\begin{pmatrix}4&1\\1&1\end{pmatrix}$ ; $X\sim\mathcal N(0,4)$, $Y\sim\mathcal N(0,1)$, dépendantes ; $(U,V)\sim\mathcal N\big(0,\begin{pmatrix}7&8\\8&13\end{pmatrix}\big)$, dépendantes ; $\varphi=e^{-\frac12(7w_1^2+16w_1w_2+13w_2^2)}$.</Reponse>
+
+<Methode>Traduire l'indépendance de deux combinaisons linéaires gaussiennes en covariance nulle, puis calculer $BCB^T$ pour tout nouveau couple ; lire la fonction caractéristique sur la forme quadratique $w^TCw$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2017" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Processus à deux paramètres aléatoires</h3>
+
+<Enonce>
+
+$(A,B)$ gaussien de moyenne $(1,2)$ et de covariance $\Gamma=\begin{pmatrix}4&3\\3&5\end{pmatrix}$ ; $X_n=An+Be^n$ ($n\in\mathbb N$). Moyenne, stationnarité, variance, densité de $X_n$, autocorrélation.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $E[X_n]=n\,E[A]+e^nE[B]=n+2e^n$.
+
+<b>2.</b> Cette moyenne dépend de $n$ : $X$ n'est <b>pas SSL</b>.
+
+<b>3.</b> $\operatorname{var}(X_n)=n^2\operatorname{var}A+e^{2n}\operatorname{var}B+2ne^n\operatorname{cov}(A,B)=4n^2+6ne^n+5e^{2n}$.
+
+<b>4.</b> $X_n$ est une combinaison linéaire du vecteur gaussien $(A,B)$ : $X_n\sim\mathcal N\big(n+2e^n,\ 4n^2+6ne^n+5e^{2n}\big)$, de densité
+
+$$
+f_{X_n}(x)=\frac{1}{\sqrt{2\pi\,\sigma_n^2}}\exp\Big(-\frac{(x-n-2e^n)^2}{2\sigma_n^2}\Big),\qquad\sigma_n^2=4n^2+6ne^n+5e^{2n}.
+$$
+
+<b>5.</b> On a $E[A^2]=4+1=5$, $E[AB]=3+1\cdot2=5$, $E[B^2]=5+4=9$. Pour $n,m\in\mathbb N$ :
+
+$$
+R_{XX}(n,m)=E[X_nX_m]=nm\,E[A^2]+\big(ne^m+me^n\big)E[AB]+e^{n+m}E[B^2]=5nm+5\big(ne^m+me^n\big)+9e^{n+m}.
+$$
+
+Vérification par simulation pour $(n,m)=(1,2)$ : $254{,}8$ simulé contre $254{,}9$ calculé ; variance de $X_1$ : $57{,}27$ contre $57{,}25$.
+
+<Reponse>$m_X(n)=n+2e^n$ (non SSL) ; $\operatorname{var}=4n^2+6ne^n+5e^{2n}$ ; $X_n\sim\mathcal N\big(n+2e^n,\ 4n^2+6ne^n+5e^{2n}\big)$ ; $R_{XX}(n,m)=5nm+5(ne^m+me^n)+9e^{n+m}$.</Reponse>
+
+<Methode>Une combinaison linéaire d'un vecteur gaussien est gaussienne ; pour les moments d'ordre 2, utiliser $E[UV]=\operatorname{cov}(U,V)+E[U]E[V]$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/exam-2017" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Processus de Poisson (patients aux urgences)</h3>
+
+<Enonce>
+
+En moyenne 45 patients arrivent par jour (processus de Poisson). Probabilité que 13 patients arrivent à la mi-journée sachant que 33 ont été admis dans la journée.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+Sachant $N(\text{jour})=33$, chaque arrivée tombe dans la première moitié de la journée avec la probabilité $\frac12$ (rapport des durées), indépendamment des autres. Le nombre d'arrivées avant la mi-journée suit donc $\mathcal B\big(33,\frac12\big)$ :
+
+$$
+P\big(N(\text{mi-journée})=13\mid N(\text{jour})=33\big)=\binom{33}{13}\Big(\frac12\Big)^{33}\approx0{,}0667 .
+$$
+
+Le débit de $45$ patients par jour n'intervient pas : le résultat ne dépend que du total ($33$) et du rapport des durées.
+
+<Reponse>$\binom{33}{13}2^{-33}\approx0{,}0667$.</Reponse>
+
+<Methode>Conditionnement par le total d'un processus de Poisson : loi binomiale de paramètre égal au rapport des durées.</Methode>
+
+</Corrige>
+
+</Exercice>
