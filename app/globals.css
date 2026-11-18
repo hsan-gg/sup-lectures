@@ -566,7 +566,10 @@ kbd {
   padding-left: 24px;
 }
 .prose li {
-  margin: 4px 0;
+  margin: 6px 0;
+}
+.prose ol > li {
+  margin: 12px 0;
 }
 .prose li::marker {
   color: var(--muted);

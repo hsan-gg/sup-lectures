@@ -7,33 +7,82 @@ export const metadata = {
 
 <p className="sub">La TFTD ou la TFD tombe dans la majorité des sujets (7 sur 11) ; la transformée en Z n'apparaît dans aucun des sujets disponibles, mais elle est au programme des TD.</p>
 
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Outil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TFTD d'un signal de durée finie</td>
+<td>Somme géométrique (noyau de Dirichlet)</td>
+</tr>
+<tr>
+<td>TFD de petite taille</td>
+<td>Matrice $W_N^{kn}$ et symétries</td>
+</tr>
+<tr>
+<td>Calcul rapide d'une TFD</td>
+<td>FFT radix 2 : indices pairs et impairs</td>
+</tr>
+<tr>
+<td>Fraction rationnelle en $z$</td>
+<td>Éléments simples, puis région de convergence</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
 <h2 id="essentiel">L'essentiel</h2>
 
 <b>TFTD</b> (fréquence réduite $\nu=f/f_e$, période 1) :
 
 $$
-X(\nu)=\sum_nx[n]e^{-j2\pi n\nu},\qquad x[n]=\int_{-1/2}^{1/2}X(\nu)e^{j2\pi n\nu}d\nu
+X(\nu)=\sum_nx[n]e^{-j2\pi n\nu}
 $$
 
-Paires : $\delta[n]\leftrightarrow1$ ; $a^nu(n)\leftrightarrow\frac1{1-ae^{-j2\pi\nu}}$ ($|a|&lt;1$) ; porte de $L$ points $\leftrightarrow e^{-j\pi(L-1)\nu}\frac{\sin\pi L\nu}{\sin\pi\nu}$ (Dirichlet). Retard : $x[n-n_0]\leftrightarrow e^{-j2\pi\nu n_0}X(\nu)$ ; Parseval : $\sum|x|^2=\int_{-1/2}^{1/2}|X|^2$.
+$$
+x[n]=\int_{-1/2}^{1/2}X(\nu)e^{j2\pi n\nu}d\nu
+$$
+
+Paires :
+
+- $\delta[n]\leftrightarrow1$
+- $a^nu(n)\leftrightarrow\frac1{1-ae^{-j2\pi\nu}}$ ($|a|&lt;1$)
+- porte de $L$ points $\leftrightarrow e^{-j\pi(L-1)\nu}\frac{\sin\pi L\nu}{\sin\pi\nu}$ (Dirichlet). Retard : $x[n-n_0]\leftrightarrow e^{-j2\pi\nu n_0}X(\nu)$
+- Parseval : $\sum|x|^2=\int_{-1/2}^{1/2}|X|^2$
 
 <b>TFD</b> sur $N$ points, $W_N=e^{-j2\pi/N}$ :
 
 $$
-X[k]=\sum_{n=0}^{N-1}x[n]W_N^{nk},\qquad x[n]=\frac1N\sum_{k=0}^{N-1}X[k]W_N^{-nk}
+X[k]=\sum_{n=0}^{N-1}x[n]W_N^{nk}
 $$
 
-Si $L\le N$, $X[k]=X(\nu)|_{\nu=k/N}$. Forme matricielle $X=Wx$ avec $W_{kn}=W_N^{kn}$ et $W^{-1}=\frac1NW^*$. Tout est modulo $N$ : décalage circulaire $\leftrightarrow W_N^{km}X[k]$ ; convolution circulaire $\leftrightarrow X[k]Y[k]$ (égale à la linéaire si $N\ge L_x+L_y-1$) ; signal réel : $X[N-k]=X^*[k]$ ; Parseval $\sum|x|^2=\frac1N\sum|X|^2$.
+$$
+x[n]=\frac1N\sum_{k=0}^{N-1}X[k]W_N^{-nk}
+$$
 
-<b>FFT radix 2.</b> $X[k]=G[k]+W_N^kH[k]$, $X[k+\frac N2]=G[k]-W_N^kH[k]$, avec $G$ et $H$ les TFD des échantillons pairs et impairs : $\frac N2\log_2N$ multiplications au lieu de $N^2$.
+Si $L\le N$, $X[k]=X(\nu)|_{\nu=k/N}$. Forme matricielle $X=Wx$ avec $W_{kn}=W_N^{kn}$ et $W^{-1}=\frac1NW^*$. Tout est modulo $N$ :
 
-<b>Transformée en Z.</b> $X(z)=\sum_nx[n]z^{-n}$ ; $a^nu(n)\leftrightarrow\frac1{1-az^{-1}}$, $|z|&gt;|a|$ ; $-a^nu(-n-1)\leftrightarrow$ même fraction, $|z|&lt;|a|$. Stabilité : le cercle unité est dans la RDC. La TFTD est $X(z)$ sur $z=e^{j2\pi\nu}$.
+- décalage circulaire $\leftrightarrow W_N^{km}X[k]$
+- convolution circulaire $\leftrightarrow X[k]Y[k]$ (égale à la linéaire si $N\ge L_x+L_y-1$)
+- signal réel : $X[N-k]=X^*[k]$
+- Parseval $\sum|x|^2=\frac1N\sum|X|^2$
 
-<Piege>
+### FFT radix 2
 
-Le zéro-padding n'améliore pas la résolution : il échantillonne plus finement la même TFTD. Pour séparer deux raies, il faut allonger l'observation.
+$X[k]=G[k]+W_N^kH[k]$, $X[k+\frac N2]=G[k]-W_N^kH[k]$, avec $G$ et $H$ les TFD des échantillons pairs et impairs : $\frac N2\log_2N$ multiplications au lieu de $N^2$.
 
-</Piege>
+### Transformée en Z
+
+- $X(z)=\sum_nx[n]z^{-n}$
+- $a^nu(n)\leftrightarrow\frac1{1-az^{-1}}$, $|z|&gt;|a|$
+- $-a^nu(-n-1)\leftrightarrow$ même fraction, $|z|&lt;|a|$. Stabilité : le cercle unité est dans la RDC. La TFTD est $X(z)$ sur $z=e^{j2\pi\nu}$
 
 <h2 id="methodes">Méthodes</h2>
 

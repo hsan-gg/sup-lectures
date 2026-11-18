@@ -7,31 +7,86 @@ export const metadata = {
 
 <p className="sub">Le chapitre 1 sert surtout de pré-requis : on le retrouve dans les QCM et questions de cours (2021, 2022, 2023) et comme sous-question (énergie, puissance) dans plusieurs exercices.</p>
 
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Outil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Énergie ou puissance ?</td>
+<td>Support borné ou signal qui décroît : énergie $\int|x|^2$. Signal périodique : puissance (moyenne sur une période).</td>
+</tr>
+<tr>
+<td>Produit avec un Dirac</td>
+<td>$x(t)\delta(t-t_0)=x(t_0)\delta(t-t_0)$</td>
+</tr>
+<tr>
+<td>Tracer $x(at+b)$</td>
+<td>Suivre l'image de points : $t_0\mapsto(t_0-b)/a$</td>
+</tr>
+<tr>
+<td>Somme de deux signaux périodiques ?</td>
+<td>Continu : rapport des périodes rationnel. Discret : toujours périodique.</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
 <h2 id="essentiel">L'essentiel</h2>
 
-<b>Classification.</b> Continu ou discret ; déterministe ou aléatoire ; causal (nul pour $t&lt;0$) ; périodique ; pair, impair : $x_p=\frac12[x(t)+x(-t)]$, $x_i=\frac12[x(t)-x(-t)]$. Numériser = échantillonner (réversible si $f_e\ge2f_{\max}$) puis quantifier (irréversible).
+### Classification
 
-<b>Énergie et puissance.</b>
+Continu ou discret ; déterministe ou aléatoire ; causal (nul pour $t&lt;0$) ; périodique ; pair, impair : $x_p=\frac12[x(t)+x(-t)]$, $x_i=\frac12[x(t)-x(-t)]$. Numériser = échantillonner (réversible si $f_e\ge2f_{\max}$) puis quantifier (irréversible).
+
+### Énergie et puissance
 
 $$
-E_x=\int_{-\infty}^{+\infty}|x(t)|^2dt,\qquad P_x=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}|x(t)|^2dt,\qquad P_x=\frac1T\int_T|x|^2\ \text{(périodique)}
+E_x=\int_{-\infty}^{+\infty}|x(t)|^2dt
+$$
+
+$$
+P_x=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}|x(t)|^2dt
+$$
+
+$$
+P_x=\frac1T\int_T|x|^2\ \text{(périodique)}
 $$
 
 Énergie finie $\Rightarrow P_x=0$ ; puissance finie non nulle $\Rightarrow E_x=\infty$. $x_{\text{RMS}}=\sqrt{P_x}$, $\text{CF}=\max|x|/x_{\text{RMS}}$, $\text{PAPR}=\text{CF}^2$. Sinusoïde : $P=A^2/2$, $\text{CF}=\sqrt2$, PAPR de 3 dB.
 
-<b>Dirac.</b> $x(t)\delta(t-t_0)=x(t_0)\delta(t-t_0)$ ; $\int x(t)\delta(t-t_0)dt=x(t_0)$ ; $x*\delta(t-t_0)=x(t-t_0)$ ; $\delta(at)=\frac1{|a|}\delta(t)$ ; $\varepsilon'=\delta$ ; un saut $h$ en $t_0$ donne $h\,\delta(t-t_0)$ dans la dérivée.
+### Dirac
 
-<b>Fonctions usuelles.</b> $\operatorname{rect}(t)=1$ pour $|t|&lt;\frac12$ ; $\operatorname{tri}(t)=1-|t|$ pour $|t|&lt;1$ ; $\operatorname{sinc}(t)=\frac{\sin\pi t}{\pi t}$, nul aux entiers non nuls ; $r(t)=t\,\varepsilon(t)$ ; $\operatorname{sgn}=2\varepsilon-1$ ; peigne $\Sha_T(t)=\sum_k\delta(t-kT)$.
+- $x(t)\delta(t-t_0)=x(t_0)\delta(t-t_0)$
+- $\int x(t)\delta(t-t_0)dt=x(t_0)$
+- $x*\delta(t-t_0)=x(t-t_0)$
+- $\delta(at)=\frac1{|a|}\delta(t)$
+- $\varepsilon'=\delta$
+- un saut $h$ en $t_0$ donne $h\,\delta(t-t_0)$ dans la dérivée
 
-<b>Périodicité.</b> En continu, $x_1+x_2$ est périodique si et seulement si $T_1/T_2\in\mathbb Q$. En discret, $\cos(2\pi\nu_0k)$ est périodique si et seulement si $\nu_0\in\mathbb Q$, et une somme de signaux périodiques l'est toujours.
+### Fonctions usuelles
 
-<b>Transformation $x(at+b)$.</b> Un point $t_0$ de $x$ va en $t=(t_0-b)/a$ : décalage de $-b/a$, réflexion si $a&lt;0$, compression si $|a|&gt;1$.
+- $\operatorname{rect}(t)=1$ pour $|t|&lt;\frac12$
+- $\operatorname{tri}(t)=1-|t|$ pour $|t|&lt;1$
+- $\operatorname{sinc}(t)=\frac{\sin\pi t}{\pi t}$, nul aux entiers non nuls
+- $r(t)=t\,\varepsilon(t)$
+- $\operatorname{sgn}=2\varepsilon-1$
+- peigne $\Sha_T(t)=\sum_k\delta(t-kT)$
 
-<Piege>
+<Figure src="/signal/fig-singulieres.png" alt="Échelon, signe, porte, rampe, triangle et sinus cardinal" width={1500} height={1050}>Les six fonctions usuelles : échelon, signe, porte, rampe, triangle et sinus cardinal (zéros du sinc aux entiers non nuls).</Figure>
 
-$\delta(2t-1)=\frac12\delta(t-\frac12)$ et non $\delta(t-\frac12)$. Une flèche de Dirac représente une aire, pas une valeur.
+### Périodicité
 
-</Piege>
+En continu, $x_1+x_2$ est périodique si et seulement si $T_1/T_2\in\mathbb Q$. En discret, $\cos(2\pi\nu_0k)$ est périodique si et seulement si $\nu_0\in\mathbb Q$, et une somme de signaux périodiques l'est toujours.
+
+### Transformation $x(at+b)$
+
+Un point $t_0$ de $x$ va en $t=(t_0-b)/a$ : décalage de $-b/a$, réflexion si $a&lt;0$, compression si $|a|&gt;1$.
 
 <h2 id="methodes">Méthodes</h2>
 
