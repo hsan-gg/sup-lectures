@@ -1,0 +1,86 @@
+export const metadata = {
+  title: "Résumé du chapitre 3 — Sous-réseaux, VLSM et routage",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens, ressources externes et quiz du chapitre 3.",
+};
+
+# Résumé du chapitre 3 — Sous-réseaux, VLSM et routage
+
+<p className="sub">Le plan d'adressage VLSM est tombé de 2022 à 2025 : c'est l'exercice le plus rentable à savoir faire. La méthode est toujours la même : trier, calculer les bits, ranger.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Besoin</th>
+<th>Masque</th>
+<th>Machines</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>jusqu'à $510$</td><td>$/23$</td><td>$510$</td></tr>
+<tr><td>jusqu'à $254$</td><td>$/24$</td><td>$254$</td></tr>
+<tr><td>jusqu'à $126$</td><td>$/25$</td><td>$126$</td></tr>
+<tr><td>jusqu'à $62$</td><td>$/26$</td><td>$62$</td></tr>
+<tr><td>jusqu'à $30$</td><td>$/27$</td><td>$30$</td></tr>
+<tr><td>jusqu'à $14$</td><td>$/28$</td><td>$14$</td></tr>
+<tr><td>liaison point à point</td><td>$/30$</td><td>$2$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="essentiel">L'essentiel</h2>
+
+### Sous-réseaux
+
+- $b$ bits empruntés : $2^b$ sous-réseaux ; $h$ bits d'hôte : $2^h-2$ machines.
+- Bloc dans l'octet de coupure : $256-$ masque (ex. $255.255.252.0$ : blocs de $4$).
+
+### VLSM
+
+- Lister LAN <b>et WAN</b> ; $h$ avec $2^h-2\ge$ besoin ; trier par taille décroissante ; placer à la suite, alignés.
+- Les routeurs prennent la première adresse utilisable de chaque réseau.
+
+### Routage
+
+- Local ou distant : masque appliqué à l'adresse de destination.
+- Table d'un hôte : bouclage, réseau local, route par défaut. Table d'un routeur : origine, réseau, `[distance/métrique]`, saut suivant, interface.
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Plan VLSM.</b> Besoin, bits d'hôte, préfixe $32-h$, tri décroissant, adresses à la suite ; vérifier que tout tient dans le bloc.
+2. <b>Plage d'un sous-réseau.</b> Adresse réseau (multiple du bloc), diffusion (dernière), machines au milieu.
+3. <b>Nombre de bits pour $N$ sous-réseaux.</b> $2^b\ge N$, puis nouveau préfixe $=$ ancien $+\,b$.
+4. <b>Numéro du sous-réseau d'une machine.</b> Lire les bits empruntés de son adresse ($172.16.97.130$ avec $/23$ : $0110000_2=48$).
+
+<h2 id="astuces">Astuces</h2>
+
+- Mémoriser les blocs : $.128,\ .192,\ .224,\ .240,\ .248,\ .252$ pour $/25$ à $/30$.
+- Vérifier un plan : la somme des tailles de blocs ne doit pas dépasser la taille du bloc de départ.
+- Les adresses restantes en fin de bloc sont l'espace de croissance : les indiquer.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Oublier le $-2$ : $128$ machines n'entrent pas dans un $/25$.
+- Oublier les liaisons WAN dans le nombre de sous-réseaux (5 LAN + 4 WAN $=9$).
+- Dans le corrigé du Drive (série IPv4, exercice 5, et examen 2024), lire $10.10.\ldots$ et non $10.100.\ldots$.
+- Sans route par défaut, un hôte ne sort pas de son réseau.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="ip" themes={["vlsm"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="https://www.practicalnetworking.net/stand-alone/subnetting-mastery/" titre="Practical Networking, Subnetting Mastery">cours gratuit de sous-réseaux, en anglais.</Ressource>
+<Ressource type="simulation" href="https://www.netacad.com/courses/packet-tracer" titre="Cisco Packet Tracer">tester son plan d'adressage sur une vraie topologie.</Ressource>
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Masque_de_sous-r%C3%A9seau" titre="Wikipédia, Masque de sous-réseau" />
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ip3" />

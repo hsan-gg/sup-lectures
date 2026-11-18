@@ -1,0 +1,46 @@
+export const metadata = {
+  title: "Examen du 2 janvier 2024",
+  description: "Requête ARP à travers un routeur, table de commutation d'un switch, plan VLSM de 10.10.100.0/22.",
+};
+
+# Examen du 2 janvier 2024
+
+<p className="sub">Réseaux LAN et IP, 1 h 30, sans documents : ARP et routeur (6 points), table de commutation (6 points), VLSM (8 points). Le fichier du Drive contient l'énoncé et le corrigé dans le même document.</p>
+
+## Énoncé et corrigé
+
+<PdfDoc src="/pdf/ip/exam/exam-2024-enonce-corrige.pdf" titre="Examen du 2 janvier 2024 : énoncé et corrigé (4 pages)" />
+
+## Ce qu'il faut savoir faire
+
+- <b>Exercice 1 :</b> une requête ARP est une diffusion de couche 2 que le routeur ne transmet pas ; PC1 résout l'IP de sa passerelle et reçoit l'adresse MAC de l'interface Fa0/0 (côté PC1). Caches : PC1 apprend `200.10.10.1` $\to$ MAC de Fa0/0, RT1 apprend `200.10.10.2` $\to$ MAC de PC1. Avec un switch à la place du routeur, tous les équipements reçoivent la requête.
+- <b>Exercice 2 :</b> pour chaque trame, mettre à jour la table avec la source (nouvelle adresse, ou <b>changement de port</b> si la machine a été déplacée), puis transmettre : port connu, inondation, ou abandon si le port de sortie est celui d'entrée. Table finale à 7 entrées (vérifiée).
+- <b>Exercice 3 :</b> VLSM de $10.10.100.0/22$ : C ($500$) $/23$, B ($250$) $/24$, A ($100$) $/25$, D ($50$) $/26$, puis trois $/30$ pour les WAN (plan recalculé ci-dessous).
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Réseau</th>
+<th>Adresse</th>
+<th>Diffusion</th>
+<th>Machines</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>LAN C</td><td>$10.10.100.0/23$</td><td>$10.10.101.255$</td><td>$10.10.100.1$ à $10.10.101.254$</td></tr>
+<tr><td>LAN B</td><td>$10.10.102.0/24$</td><td>$10.10.102.255$</td><td>$10.10.102.1$ à $10.10.102.254$</td></tr>
+<tr><td>LAN A</td><td>$10.10.103.0/25$</td><td>$10.10.103.127$</td><td>$10.10.103.1$ à $10.10.103.126$</td></tr>
+<tr><td>LAN D</td><td>$10.10.103.128/26$</td><td>$10.10.103.191$</td><td>$10.10.103.129$ à $10.10.103.190$</td></tr>
+<tr><td>WAN 1</td><td>$10.10.103.192/30$</td><td>$10.10.103.195$</td><td>$.193$ et $.194$</td></tr>
+<tr><td>WAN 2</td><td>$10.10.103.196/30$</td><td>$10.10.103.199$</td><td>$.197$ et $.198$</td></tr>
+<tr><td>WAN 3</td><td>$10.10.103.200/30$</td><td>$10.10.103.203$</td><td>$.201$ et $.202$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Piege>
+
+Le corrigé du Drive écrit les adresses de l'exercice 3 avec « $10.100$ » ($10.100.103.0/25$…) alors que l'énoncé donne le bloc $10.10.100.0/22$ : il faut lire $10.10.\ldots$ (les masques, la répartition et les plages relatives sont justes). Même faute dans la série IPv4 (exercice 5).
+
+</Piege>

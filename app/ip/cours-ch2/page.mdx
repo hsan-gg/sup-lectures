@@ -1,0 +1,276 @@
+export const metadata = {
+  title: "Ch. 2 — La couche réseau : le protocole IPv4",
+  description: "Cours de R. Hamza, Sup'Com · rôle de la couche réseau, en-tête IPv4, adresses, masques, classes, adresses réservées et privées, unicast, broadcast, multicast",
+};
+
+# Chapitre 2 — La couche réseau : le protocole IPv4
+
+<p className="sub">Cours « Réseaux locaux et IP » de R. Hamza, Sup'Com (2024-2025) · rôle de la couche réseau, paquet et en-tête IPv4, adresse et masque, classes, adresses spéciales et privées, unicast, broadcast, multicast</p>
+
+<h2 id="role">1. Rôle de la couche réseau</h2>
+
+La couche réseau assure le <b>transport de bout en bout</b> entre hôtes de réseaux différents : adressage des périphériques finaux, encapsulation (le segment de la couche transport devient la charge d'un <b>paquet</b>), routage, puis désencapsulation à l'arrivée. Les protocoles actuels sont IPv4 et IPv6 ; IPX, AppleTalk et CLNS/DECnet sont anciens. Trois caractéristiques d'IP :
+
+- <b>sans connexion</b> : aucun échange préalable avec la destination ; chaque paquet est traité indépendamment ;
+- <b>acheminement au mieux</b> (<i>best effort</i>) : ni garantie de remise ni garantie d'ordre ; la fiabilité est laissée aux couches supérieures (TCP) ;
+- <b>indépendant du support</b> : IP circule sur cuivre, fibre ou sans fil, la seule contrainte étant la taille maximale transportable par la trame.
+
+Encapsulation complète (modèle TCP/IP) : données (application) $\to$ segment (transport) $\to$ <b>paquet</b> (réseau) $\to$ <b>trame</b> (liaison) $\to$ bits sur le support.
+
+<h2 id="entete">2. Le paquet IPv4</h2>
+
+<Ipv4Header />
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Version</td>
+<td>$4$ pour IPv4</td>
+</tr>
+<tr>
+<td>IHL (HLEN)</td>
+<td>longueur de l'en-tête en <b>mots de 32 bits</b> ; vaut $5$ (soit 20 octets) sans option</td>
+</tr>
+<tr>
+<td>DSCP / ECN</td>
+<td>services différenciés (6 bits) et notification explicite de congestion (2 bits) : l'ancien « type de service »</td>
+</tr>
+<tr>
+<td>Longueur totale</td>
+<td>en-tête + données, en octets</td>
+</tr>
+<tr>
+<td>Identification, indicateurs, décalage</td>
+<td>fragmentation : identification (16 bits) commune aux fragments d'un même paquet, 3 bits d'indicateurs, décalage (13 bits) = position du fragment dans le paquet d'origine</td>
+</tr>
+<tr>
+<td>Durée de vie (TTL)</td>
+<td>8 bits ; <b>décrémentée de 1 à chaque routeur</b> ; à $0$ le paquet est détruit et un message ICMP « temps dépassé » est renvoyé</td>
+</tr>
+<tr>
+<td>Protocole</td>
+<td>protocole encapsulé : $6$ = TCP, $17$ = UDP, $1$ = ICMP</td>
+</tr>
+<tr>
+<td>Somme de contrôle</td>
+<td>16 bits, contrôle d'erreur <b>de l'en-tête seulement</b></td>
+</tr>
+<tr>
+<td>Adresses source et destination</td>
+<td>32 bits chacune</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Note>
+
+Quand un paquet traverse un routeur, seuls le <b>TTL</b> et la <b>somme de contrôle</b> changent (le checksum est recalculé puisque le TTL a changé) ; les adresses IP restent celles de la source et de la destination d'origine (sans NAT). En revanche la trame Ethernet est refaite à chaque saut, avec de nouvelles adresses MAC.
+
+</Note>
+
+<h3 id="lecture">Lire un en-tête en hexadécimal</h3>
+
+Chaque octet hexadécimal vaut deux chiffres ; lire par mots de 4 octets. Exemple (TD 2, exercice 4) : `45 00 00 28 | 0c 39 00 00 | 1e 06 80 77 | c0 09 c8 0b | c0 09 c8 01`.
+
+- `45` : version $4$, IHL $5$ $\Rightarrow$ en-tête de 20 octets, <b>pas d'option</b> ; `00 28` : longueur totale $40$ octets ;
+- `1e` : TTL $=30$ ; `06` : protocole TCP ; `80 77` : somme de contrôle ;
+- `c0 09 c8 0b` : $192.9.200.11$ (source), `c0 09 c8 01` : $192.9.200.1$ (destination), tous deux de classe C.
+
+<Piege>
+
+Le champ Protocole de l'en-tête IP est différent du champ Type de la trame Ethernet : le premier désigne ce que contient le paquet (TCP, UDP, ICMP), le second ce que contient la trame (IPv4 : `0800`, ARP : `0806`). Dans l'examen 2025, `08 00` désigne bien le type Ethernet et `06` le protocole TCP.
+
+</Piege>
+
+<h3 id="fragmentation">Complément : fragmentation</h3>
+
+Si un paquet dépasse la taille maximale (MTU) du lien suivant, il est découpé en fragments. Le cours ne détaille que les champs ; voici le mécanisme standard. Chaque fragment recopie l'en-tête (même identification), le décalage est exprimé en <b>unités de 8 octets</b> et l'indicateur MF (<i>more fragments</i>) vaut $1$ sauf pour le dernier. Les fragments sont <b>réassemblés uniquement par la destination</b>. Exemple (vérifié par calcul) : un paquet de $4000$ octets ($20$ d'en-tête, $3980$ de données) sur un lien de MTU $1500$ donne trois fragments de données $1480$, $1480$ et $1020$ octets, de décalages $0$, $185$ et $370$.
+
+<h2 id="adresse">3. Adresse IPv4 et masque</h2>
+
+Une adresse IPv4 est un nombre de <b>32 bits</b>, écrit en 4 octets décimaux séparés par des points (<b>notation décimale pointée</b>) : $192.168.10.10$. Pour convertir un octet, décomposer sur les poids $128,64,32,16,8,4,2,1$ : $172=128+32+8+4=10101100_2$.
+
+Le <b>masque de sous-réseau</b> indique où couper l'adresse : les bits à $1$ désignent la <b>partie réseau</b>, les bits à $0$ la <b>partie hôte</b>. On l'écrit en décimal ($255.255.255.0$) ou en <b>préfixe</b> ($/24$ : 24 bits à $1$). L'adresse du réseau s'obtient par un <b>ET logique bit à bit</b> :
+
+$$
+\text{adresse réseau}=\text{adresse IP}\ \wedge\ \text{masque}.
+$$
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Type d'adresse</th>
+<th>Bits de la partie hôte</th>
+<th>Exemple ($192.168.10.0/24$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adresse du <b>réseau</b></td>
+<td>tous à $0$</td>
+<td>$192.168.10.0$</td>
+</tr>
+<tr>
+<td>Adresse de <b>machine</b></td>
+<td>ni tous à $0$, ni tous à $1$</td>
+<td>$192.168.10.1$ à $192.168.10.254$</td>
+</tr>
+<tr>
+<td>Adresse de <b>diffusion</b></td>
+<td>tous à $1$</td>
+<td>$192.168.10.255$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+Avec $n$ bits d'hôte, il y a $2^n-2$ adresses de machines (on retire l'adresse réseau et l'adresse de diffusion).
+
+<Def>
+
+Deux machines sont dans le <b>même sous-réseau</b> si l'adresse réseau obtenue avec le masque est la même. Exemple (série IPv4, exercice 2) : $172.22.0.126$ et $172.22.0.129$ avec $255.255.255.0$ : même réseau $172.22.0.0/24$ ; avec $255.255.255.128$ : $172.22.0.0/25$ et $172.22.0.128/25$, réseaux <b>différents</b>.
+
+</Def>
+
+<h2 id="classes">4. Adressage par classes</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>1er octet</th>
+<th>Premiers bits</th>
+<th>Structure</th>
+<th>Masque par défaut</th>
+<th>Réseaux, hôtes par réseau</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1 à 127</td>
+<td>`0`</td>
+<td>R.H.H.H</td>
+<td>$255.0.0.0$ ($/8$)</td>
+<td>$2^7$ ; $2^{24}-2$</td>
+</tr>
+<tr>
+<td>B</td>
+<td>128 à 191</td>
+<td>`10`</td>
+<td>R.R.H.H</td>
+<td>$255.255.0.0$ ($/16$)</td>
+<td>$2^{14}$ ; $2^{16}-2$</td>
+</tr>
+<tr>
+<td>C</td>
+<td>192 à 223</td>
+<td>`110`</td>
+<td>R.R.R.H</td>
+<td>$255.255.255.0$ ($/24$)</td>
+<td>$2^{21}$ ; $2^{8}-2=254$</td>
+</tr>
+<tr>
+<td>D</td>
+<td>224 à 239</td>
+<td>`1110`</td>
+<td>multidiffusion</td>
+<td>sans objet</td>
+<td></td>
+</tr>
+<tr>
+<td>E</td>
+<td>240 à 255</td>
+<td>`1111`</td>
+<td>expérimental</td>
+<td>sans objet</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+La classe se lit sur le <b>premier octet</b>. Un réseau dont le préfixe n'est pas celui de sa classe (par exemple $120.0.0.0/14$, classe A mais préfixe $/14$) est un <b>sous-réseau</b> et non un réseau par classe (examen 2022).
+
+<h2 id="speciales">5. Adresses spéciales, privées et publiques</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Adresse ou bloc</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>première et dernière adresse d'un réseau</td>
+<td>réseau et diffusion : jamais attribuées à une machine</td>
+</tr>
+<tr>
+<td>$127.0.0.0/8$ (surtout $127.0.0.1$)</td>
+<td>bouclage : une machine s'adresse à elle-même ; <b>non valide comme adresse de machine sur un réseau</b></td>
+</tr>
+<tr>
+<td>$169.254.0.0/16$</td>
+<td>adresses link-local, attribuées automatiquement à l'hôte local</td>
+</tr>
+<tr>
+<td>$10.0.0.0/8$, $172.16.0.0/12$, $192.168.0.0/16$</td>
+<td><b>adresses privées</b> : pour les hôtes sans accès direct à Internet ; non routées sur Internet, réutilisables dans chaque entreprise ; NAT / PAT pour traduire vers une adresse publique</td>
+</tr>
+<tr>
+<td>$224.0.0.0$ à $239.255.255.255$</td>
+<td>multidiffusion (classe D) ; $224.0.0.0$ à $224.0.0.255$ sur le lien local (protocoles de routage) ; $224.0.1.1$ réservée à NTP</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le bloc privé $172.16.0.0/12$ va de $172.16.0.0$ à $172.31.255.255$ : $172.32.65.13$ n'est donc <b>pas</b> privée (QCM, question 1) et $192.167.0.22$ non plus.
+
+<Piege>
+
+Une adresse « valide » n'est pas seulement quatre octets entre $0$ et $255$ : il faut exclure les adresses de diffusion ($150.100.255.255$ est la diffusion du réseau classe B $150.100.0.0$), de bouclage ($127.34.25.189$) et de classe D ($224.156.217.73$), ainsi qu'une valeur d'octet supérieure à $255$ ($188.258.221.176$). C'est le TD 2, exercice 2.
+
+</Piege>
+
+<h2 id="modes">6. Unicast, broadcast, multicast</h2>
+
+- <b>Monodiffusion</b> (unicast) : d'un hôte à un autre hôte.
+- <b>Diffusion</b> (broadcast) : d'un hôte à tous les hôtes d'un réseau. <b>Diffusion dirigée</b> : vers l'adresse de diffusion d'un réseau précis ($172.16.4.255$ pour $172.16.4.0/24$) ; <b>diffusion limitée</b> : $255.255.255.255$, que les <b>routeurs ne transmettent pas</b>.
+- <b>Multidiffusion</b> (multicast) : d'un hôte à un groupe, même réparti sur plusieurs réseaux ; réduit le trafic ; adresses de classe D, avec l'adresse MAC correspondante commençant par `01-00-5E`.
+
+<h2 id="config">7. Attribuer une adresse à un hôte</h2>
+
+<b>Statique</b> : l'administrateur saisit adresse, masque, passerelle par défaut (cas des serveurs, routeurs). <b>Dynamique</b> : <b>DHCP</b>, méthode privilégiée sur les grands réseaux, car elle réduit la charge d'administration et élimine presque toutes les erreurs de saisie. On vérifie la configuration avec les commandes du système (par exemple `ipconfig` sous Windows, `ip a` sous Linux).
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="ip2" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="ip2" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/ip/cours/reseaux-locaux-et-ip-hamza-2024-2025.pdf" titre="Cours complet de R. Hamza (2024-2025) : la couche réseau, IPv4">la partie « La couche réseau : le protocole IPv4 » : protocole IP, en-tête, adresses, masques, classes, unicast, broadcast, multicast.</Ressource>
+
+</Ressources>

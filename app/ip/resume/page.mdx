@@ -1,0 +1,50 @@
+export const metadata = {
+  title: "Résumés et statistiques d'examens",
+  description: "Un résumé par chapitre avec méthodes, astuces, pièges, ressources externes et quiz, et la fréquence des thèmes dans les examens de 2021 à 2025.",
+};
+
+# Résumés et statistiques d'examens
+
+<p className="sub">Un résumé par chapitre : l'essentiel, les méthodes, les astuces, les pièges, la fréquence aux examens, des ressources externes et un quiz interactif.</p>
+
+<Cards>
+
+<Card href="/ip/resume-ch1" titre="Ch. 1 — Ethernet">CSMA/CD, trame, commutateurs</Card>
+
+<Card href="/ip/resume-ch2" titre="Ch. 2 — IPv4">En-tête, adresses, masques, classes</Card>
+
+<Card href="/ip/resume-ch3" titre="Ch. 3 — Sous-réseaux, VLSM">Plan d'adressage, routage</Card>
+
+<Card href="/ip/resume-ch4" titre="Ch. 4 — ARP et ICMP">Résolution, messages, ping</Card>
+
+</Cards>
+
+<h2 id="frequence">Ce qui tombe à l'examen</h2>
+
+<Frequence source="ip" />
+
+Sur les 5 sujets disponibles, la commutation (tables MAC, domaines de collision) tombe chaque année ; l'adressage IPv4 (classes, masques) en 2021, 2022, 2023 et 2025 ; le découpage en sous-réseaux et le plan VLSM de 2022 à 2025 ; CSMA/CD en 2021, 2022 et 2025 (QCM) ; ARP, ICMP et routage en 2023, 2024 et 2025 ; les trames en hexadécimal en 2023 et 2025. Cinq sujets sont une base statistique mince : ces chiffres décrivent le passé, pas une prévision.
+
+<Note>
+
+Les examens reprennent des exercices des séries corrigées du Drive (Ethernet et IPv4), parfois mot pour mot. Refaire ces séries est le meilleur investissement.
+
+</Note>
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="https://www.netacad.com/" titre="Cisco Networking Academy (NetAcad)">source citée dans la bibliographie du cours ; cours « Introduction to Networks » et exercices en ligne, en anglais ou en français selon la session.</Ressource>
+
+<Ressource type="livre" href="https://gaia.cs.umass.edu/kurose_ross/index.php" titre="Kurose et Ross, Computer Networking: A Top-Down Approach">site du livre de référence : diapositives, exercices et laboratoires Wireshark gratuits, en anglais.</Ressource>
+
+<Ressource type="simulation" href="https://www.wireshark.org/" titre="Wireshark">analyseur de paquets libre : observer ARP, ICMP, trames Ethernet et en-têtes IP réels, comme dans le TD 3.</Ressource>
+
+<Ressource type="simulation" href="https://www.netacad.com/courses/packet-tracer" titre="Cisco Packet Tracer">simulateur de réseaux gratuit (compte NetAcad) : construire les topologies des examens, voir les tables MAC et ARP se remplir.</Ressource>
+
+<Ressource type="cours" href="https://www.practicalnetworking.net/stand-alone/subnetting-mastery/" titre="Practical Networking, Subnetting Mastery">cours gratuit de sous-réseaux et de masques, en anglais.</Ressource>
+
+</Ressources>
+
+Les liens ont été ouverts le 18 novembre 2026 ; je n'ai pas évalué leur contenu en détail ni cherché de vidéo en français.

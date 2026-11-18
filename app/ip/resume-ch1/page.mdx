@@ -1,0 +1,105 @@
+export const metadata = {
+  title: "Résumé du chapitre 1 — Ethernet",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens, ressources externes et quiz du chapitre 1.",
+};
+
+# Résumé du chapitre 1 — Ethernet
+
+<p className="sub">Ethernet et la commutation tombent à chaque examen : un diagramme CSMA/CD (calcul de slots), une analyse de trame ou une table de commutation à remplir. Tout se fait avec trois règles.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Outil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Longueur minimale de trame</td>
+<td>$L\ge2CD/V$ ; normalisé : $64$ octets (slot time $51{,}2\ \mu\text{s}$ à $10$ Mb/s)</td>
+</tr>
+<tr>
+<td>Délai après une collision</td>
+<td>$\lfloor\text{random}\times2^{n}\rfloor$ slots ($n$ = numéro de la tentative)</td>
+</tr>
+<tr>
+<td>Trame IEEE 802.3 ou Ethernet II ?</td>
+<td>champ $\le1500$ : longueur ; $\ge1536$ : type</td>
+</tr>
+<tr>
+<td>Bourrage</td>
+<td>$46-$ longueur des données, si elle est inférieure à $46$</td>
+</tr>
+<tr>
+<td>Que fait le switch ?</td>
+<td>apprend la source ; destination connue : un port, inconnue ou diffusion : tous sauf l'entrée</td>
+</tr>
+<tr>
+<td>Domaines de collision</td>
+<td>un par liaison ; un hub fusionne ses ports</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<EthFrame />
+
+<h2 id="essentiel">L'essentiel</h2>
+
+### CSMA/CD
+
+- Écouter avant, écouter pendant, jam puis backoff ; slot time $=2t_p$ ; non déterministe et non équitable.
+- Trame trop courte : collision non détectée par l'émetteur.
+
+### Trame et adresses
+
+- Trame de $64$ à $1518$ octets, FCS $=$ CRC sur $4$ octets ; `0800` IPv4, `0806` ARP.
+- MAC : $48$ bits, OUI sur $3$ octets ; diffusion `FF:FF:FF:FF:FF:FF`.
+
+### Équipements et supports
+
+- Hub (couche 1) : un seul domaine de collision. Switch (couche 2) : un domaine de collision par port, un seul domaine de diffusion.
+- 10BaseT : UTP, $100$ m, étoile ; 10Base2 : $185$ m ; 10Base5 : $500$ m ; full duplex $\Rightarrow$ plus de collisions.
+- Store-and-forward vérifie le CRC ; cut-through ne le vérifie pas.
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Diagramme CSMA/CD.</b> Dessiner l'axe en slots ; poser chaque émission ; à chaque collision, tirer les délais dans l'ordre des tirages donnés ; une station prête sur un canal occupé émet à la fin de l'émission en cours.
+2. <b>Taux d'utilisation.</b> (nombre de trames $\times$ durée) / durée totale jusqu'à la fin de la dernière trame.
+3. <b>Table de commutation.</b> Une ligne par trame : source (ajout ou changement de port), puis décision (un port, inondation, abandon). Écrire la table après <b>chaque</b> trame si le sujet l'exige.
+4. <b>Analyse de trame.</b> $6+6+2$ octets, puis le contenu ; comparer le champ à $1500$ et $1536$.
+
+<h2 id="astuces">Astuces</h2>
+
+- Les durées de vie de table de commutation : décrémenter toutes les entrées d'une unité par pas de temps, ne rafraîchir que celles dont la source vient d'être vue.
+- Compter les domaines de collision en comptant les <b>liaisons</b> (câbles), puis fusionner celles d'un hub.
+- Trois adresses MAC sur un même port : un hub ou un switch derrière ce port.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Confondre domaine de collision et domaine de diffusion : le switch ne sépare que les collisions.
+- Le switch apprend avec la <b>source</b> et décide avec la <b>destination</b>.
+- Une trame de $25$ octets de données n'est pas « trop courte » : on la complète par du bourrage jusqu'à $46$ octets.
+- Dans le corrigé de la série Ethernet (exercice 1), l'adresse destination est recopiée par erreur : c'est `08 00 5A C9 28 55`.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="ip" themes={["csma", "trame", "commut"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Ethernet" titre="Wikipédia, Ethernet">histoire, trame, débits et supports.</Ressource>
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Carrier_Sense_Multiple_Access_with_Collision_Detection" titre="Wikipédia, CSMA/CD" />
+<Ressource type="simulation" href="https://www.wireshark.org/" titre="Wireshark">capturer de vraies trames Ethernet et lire leurs champs.</Ressource>
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ip1" />

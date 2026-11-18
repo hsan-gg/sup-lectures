@@ -1,0 +1,100 @@
+export const metadata = {
+  title: "Résumé du chapitre 2 — IPv4",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens, ressources externes et quiz du chapitre 2.",
+};
+
+# Résumé du chapitre 2 — IPv4
+
+<p className="sub">Les questions d'adressage reviennent presque chaque année : classe et masque, adresse valide ou non, lecture d'un en-tête en hexadécimal, appartenance à un sous-réseau.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Outil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Classe</td>
+<td>1er octet : A $1$–$127$, B $128$–$191$, C $192$–$223$, D $224$–$239$</td>
+</tr>
+<tr>
+<td>Réseau, diffusion</td>
+<td>hôte tout à $0$ ; hôte tout à $1$ ; réseau $=$ IP ET masque</td>
+</tr>
+<tr>
+<td>Machines utilisables</td>
+<td>$2^{h}-2$</td>
+</tr>
+<tr>
+<td>Même sous-réseau ?</td>
+<td>comparer les adresses réseau avec le masque donné</td>
+</tr>
+<tr>
+<td>Adresse privée ?</td>
+<td>$10/8$, $172.16/12$, $192.168/16$</td>
+</tr>
+<tr>
+<td>Protocole encapsulé</td>
+<td>$1$ ICMP, $6$ TCP, $17$ UDP</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Ipv4Header />
+
+<h2 id="essentiel">L'essentiel</h2>
+
+### Le paquet
+
+- IP : sans connexion, au mieux, indépendant du support ; en-tête de $20$ octets (IHL $=5$).
+- Un routeur modifie le TTL (et donc la somme de contrôle) ; jamais les adresses (sans NAT).
+
+### Adresses
+
+- $32$ bits en décimal pointé ; masque : bits à $1$ = réseau.
+- Réservées : $127.0.0.0/8$ (bouclage), $169.254.0.0/16$ (link-local), première et dernière adresse d'un réseau.
+- Diffusion limitée : $255.255.255.255$ (non routée) ; diffusion dirigée : adresse de diffusion d'un réseau.
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Adresse valide ?</b> Octet $>255$ ? Diffusion (hôte tout à $1$) ? Bouclage ($127$) ? Classe D ? Sinon valide.
+2. <b>Classe d'une adresse.</b> Premier octet, puis masque par défaut $/8$, $/16$ ou $/24$.
+3. <b>Lire un en-tête en hexadécimal.</b> Mots de $4$ octets : version et IHL (`45`), longueur totale, TTL, protocole, puis source et destination.
+4. <b>Conversion.</b> Décomposer chaque octet sur $128,64,32,16,8,4,2,1$ (ou $\texttt{C0}=12\times16=192$).
+
+<h2 id="astuces">Astuces</h2>
+
+- Retenir les octets utiles en hexadécimal : $\texttt{C0}=192$, $\texttt{A8}=168$, $\texttt{0A}=10$, $\texttt{FF}=255$.
+- Le premier chiffre d'un en-tête IPv4 est toujours `4` ; le deuxième ($5$ en général) donne la longueur en mots de $4$ octets.
+- Le TTL de départ vaut souvent $64$, $128$ ou $255$ (trace du TD 3).
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- $172.32.x.x$ n'est <b>pas</b> privée (le bloc va de $172.16$ à $172.31$).
+- La passerelle apparaît dans l'adresse MAC de la trame, pas dans l'adresse IP destination du paquet.
+- Le champ Protocole de l'IP ($6$, $1$, $17$) n'est pas le champ Type de la trame (`0800`, `0806`).
+- Dans le TD 2 (exercice 1), le corrigé du Drive traite d'autres adresses que l'énoncé.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="ip" themes={["ipadr"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Adresse_IP" titre="Wikipédia, Adresse IP">classes, adresses privées, adresses réservées.</Ressource>
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Masque_de_sous-r%C3%A9seau" titre="Wikipédia, Masque de sous-réseau" />
+<Ressource type="livre" href="https://gaia.cs.umass.edu/kurose_ross/index.php" titre="Kurose et Ross, Computer Networking">chapitre sur la couche réseau et l'adressage IPv4.</Ressource>
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ip2" />

@@ -1,17 +1,20 @@
 import { frequences, exercices, nbSujets, type Theme } from "@/content/examens";
 import { frequencesProba, exercicesProba, nbSujetsProba, type ThemeProba } from "@/content/examens-proba";
+import { frequencesIp, exercicesIp, nbSujetsIp, type ThemeIp } from "@/content/examens-ip";
 
 type Rows = { theme: string; label: string; exercices: unknown[]; annees: (string | number)[] }[];
 
-/** Fréquence des thèmes dans les exercices d'examen (données : content/examens.ts ou content/examens-proba.ts). */
-export function Frequence({ themes, source = "signal" }: { themes?: (Theme | ThemeProba)[]; source?: "signal" | "proba" }) {
-  const proba = source === "proba";
-  const all: Rows = proba ? frequencesProba() : frequences();
-  const rows: Rows = proba ? frequencesProba(themes as ThemeProba[] | undefined) : frequences(themes as Theme[] | undefined);
+/** Fréquence des thèmes dans les exercices d'examen (données : content/examens*.ts). */
+export function Frequence({ themes, source = "signal" }: { themes?: (Theme | ThemeProba | ThemeIp)[]; source?: "signal" | "proba" | "ip" }) {
+  const data = {
+    signal: { all: frequences(), rows: frequences(themes as Theme[] | undefined), nbEx: exercices.length, nbSu: nbSujets, periode: "2012 à 2025, certains partiels" },
+    proba: { all: frequencesProba(), rows: frequencesProba(themes as ThemeProba[] | undefined), nbEx: exercicesProba.length, nbSu: nbSujetsProba, periode: "2013 à 2025" },
+    ip: { all: frequencesIp(), rows: frequencesIp(themes as ThemeIp[] | undefined), nbEx: exercicesIp.length, nbSu: nbSujetsIp, periode: "2021 à 2025" },
+  }[source];
+  const all: Rows = data.all;
+  const rows: Rows = data.rows;
   const max = Math.max(...all.map((r) => r.exercices.length));
-  const nbEx = proba ? exercicesProba.length : exercices.length;
-  const nbSu = proba ? nbSujetsProba : nbSujets;
-  const periode = proba ? "2013 à 2025" : "2012 à 2025, certains partiels";
+  const { nbEx, nbSu, periode } = data;
   return (
     <>
       <TableFrequence rows={rows} max={max} />

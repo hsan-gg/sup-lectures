@@ -1,0 +1,181 @@
+export const metadata = {
+  title: "Ch. 3 — Sous-réseaux, VLSM et routage",
+  description: "Cours de R. Hamza, Sup'Com · segmentation en sous-réseaux, bits empruntés, masques, VLSM, routage, passerelle par défaut, tables de routage des hôtes et des routeurs",
+};
+
+# Chapitre 3 — Sous-réseaux, VLSM et routage
+
+<p className="sub">Cours « Réseaux locaux et IP » de R. Hamza, Sup'Com (2024-2025) · créer des sous-réseaux, calculer masques et plages, plan d'adressage VLSM, décision de routage, tables de routage</p>
+
+<h2 id="pourquoi">1. Pourquoi segmenter</h2>
+
+Un grand réseau est découpé en <b>sous-réseaux</b> plus petits pour <b>contenir le trafic de diffusion</b> dans chaque sous-réseau et réduire le trafic total (donc améliorer les performances). Pour que deux sous-réseaux communiquent, un <b>routeur</b> est nécessaire : chaque interface du routeur a une adresse de machine appartenant au sous-réseau auquel elle est connectée, et sert de <b>passerelle par défaut</b> aux machines de ce sous-réseau.
+
+<h2 id="bits">2. Emprunter des bits à la partie hôte</h2>
+
+On crée des sous-réseaux en <b>empruntant $b$ bits</b> à la partie hôte : le préfixe grandit de $b$ et
+
+$$
+\text{nombre de sous-réseaux}=2^{b},\qquad \text{hôtes par sous-réseau}=2^{h}-2\quad(h=\text{bits d'hôte restants}).
+$$
+
+Exemple avec $192.168.1.0/24$ : $1$ bit emprunté donne $2$ sous-réseaux $/25$ ($192.168.1.0$ et $192.168.1.128$, masque $255.255.255.128$) ; $2$ bits donnent $4$ sous-réseaux $/26$ ; $3$ bits donnent $8$ sous-réseaux $/27$.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Préfixe</th>
+<th>Masque</th>
+<th>Taille du bloc</th>
+<th>Hôtes utilisables</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$/22$</td><td>$255.255.252.0$</td><td>$1024$</td><td>$1022$</td></tr>
+<tr><td>$/23$</td><td>$255.255.254.0$</td><td>$512$</td><td>$510$</td></tr>
+<tr><td>$/24$</td><td>$255.255.255.0$</td><td>$256$</td><td>$254$</td></tr>
+<tr><td>$/25$</td><td>$255.255.255.128$</td><td>$128$</td><td>$126$</td></tr>
+<tr><td>$/26$</td><td>$255.255.255.192$</td><td>$64$</td><td>$62$</td></tr>
+<tr><td>$/27$</td><td>$255.255.255.224$</td><td>$32$</td><td>$30$</td></tr>
+<tr><td>$/28$</td><td>$255.255.255.240$</td><td>$16$</td><td>$14$</td></tr>
+<tr><td>$/29$</td><td>$255.255.255.248$</td><td>$8$</td><td>$6$</td></tr>
+<tr><td>$/30$</td><td>$255.255.255.252$</td><td>$4$</td><td>$2$ (liaison point à point)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="methode-calcul">Méthode : adresse réseau, diffusion, plage</h3>
+
+1. Repérer <b>l'octet où tombe la coupure</b> du masque (le premier qui n'est ni $255$ ni $0$).
+2. Taille du bloc dans cet octet $=256-$ (valeur du masque dans cet octet). Pour $255.255.252.0$ : $256-252=4$.
+3. L'adresse réseau est le multiple du bloc immédiatement inférieur ou égal à l'octet de l'adresse ; la diffusion est la dernière adresse du bloc ; les machines vont de réseau $+1$ à diffusion $-1$.
+
+Exemples vérifiés en Python :
+
+- $148.56.64.0/22$ : bloc de $4$ dans le 3e octet ; diffusion $148.56.67.255$ ; machines de $148.56.64.1$ à $148.56.67.254$ ($2^{10}-2=1022$) ;
+- $198.53.24.64/26$ : bloc de $64$ ; diffusion $198.53.24.127$ ; machines $198.53.24.65$ à $198.53.24.126$ ($62$) ;
+- $132.56.16.0/21$ : diffusion $132.56.23.255$ ($2^{11}-2=2046$) ; $152.56.144.0/23$ : diffusion $152.56.145.255$ ($510$).
+
+<h3 id="besoin">Méthode : de combien de bits a-t-on besoin ?</h3>
+
+- Pour <b>$N$ sous-réseaux</b> : le plus petit $b$ tel que $2^{b}\ge N$.
+- Pour <b>$M$ machines</b> : le plus petit $h$ tel que $2^{h}-2\ge M$, d'où le préfixe $32-h$.
+
+Exemple (TD 2, exercice 5) : $172.16.0.0$ (classe B, $/16$) découpé en $100$ sous-réseaux. $2^6=64<100\le2^7=128$ : il faut emprunter <b>$7$ bits</b>, donc le masque est $/23=255.255.254.0$ et il reste $9$ bits d'hôte, soit $2^9-2=510$ machines par sous-réseau. La machine $172.16.97.130$ : troisième octet $97=01100001_2$ ; avec $/23$ le dernier bit de cet octet est un bit d'hôte, donc le sous-réseau est $172.16.96.0/23$, sa diffusion $172.16.97.255$ et son numéro (les $7$ bits empruntés $0110000_2$) est $48$ en comptant à partir de $0$.
+
+Exemple (examen 2022) : $120.0.0.0/14$ : masque $255.252.0.0$, $2^{18}-2$ machines, diffusion $120.3.255.255$ ; à découper en $5$ sous-réseaux : $2^3=8\ge5$, soit $3$ bits, nouveau préfixe $/17=255.255.128.0$ et $2^{15}-2$ machines par sous-réseau.
+
+<h2 id="vlsm">3. VLSM : masques de longueur variable</h2>
+
+Avec un masque unique, tous les sous-réseaux ont la même taille : le plus grand besoin impose la taille de tous les autres. <b>VLSM</b> (<i>Variable Length Subnet Masks</i>) découpe l'espace en parties <b>inégales</b> : on segmente d'abord, puis on redécoupe certains sous-réseaux, autant de fois que nécessaire. Un $/27$ convient à un LAN de 30 machines, un $/30$ à une liaison WAN.
+
+<Note>
+
+<b>Algorithme VLSM.</b> (1) Lister tous les sous-réseaux, <b>LAN et liaisons WAN</b> (une liaison point à point entre deux routeurs est un sous-réseau de $2$ adresses : $/30$). (2) Calculer pour chacun le nombre de bits d'hôte $h$ avec $2^h-2\ge$ besoin. (3) Les trier par <b>taille décroissante</b>. (4) Les placer <b>à la suite</b> dans le bloc, en commençant par le plus grand ; chaque sous-réseau commence à un multiple de sa taille (alignement). (5) Vérifier que tout tient dans le bloc. (6) Attribuer aux interfaces des routeurs la première adresse utilisable (convention) de chaque LAN.
+
+</Note>
+
+<h3 id="exemple">Exemple complet (TD 2, exercice 6)</h3>
+
+Bloc $134.56.68.0/22$ ($1024$ adresses), $5$ sites et $3$ liaisons WAN :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Réseau</th>
+<th>Besoin</th>
+<th>Bits d'hôte</th>
+<th>Sous-réseau</th>
+<th>Interface du routeur</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Site 1, service 1</td><td>$200$</td><td>$8$</td><td>$134.56.68.0/24$</td><td>$134.56.68.1$</td></tr>
+<tr><td>Site 1, service 2</td><td>$110$</td><td>$7$</td><td>$134.56.69.0/25$</td><td>$134.56.69.1$</td></tr>
+<tr><td>Site 2</td><td>$90$</td><td>$7$</td><td>$134.56.69.128/25$</td><td>$134.56.69.129$</td></tr>
+<tr><td>Site 3</td><td>$55$</td><td>$6$</td><td>$134.56.70.0/26$</td><td>$134.56.70.1$</td></tr>
+<tr><td>Site 4</td><td>$30$</td><td>$5$</td><td>$134.56.70.64/27$</td><td>$134.56.70.65$</td></tr>
+<tr><td>WAN 1 (sites 1-2)</td><td>$2$</td><td>$2$</td><td>$134.56.70.96/30$</td><td>$.97$ et $.98$</td></tr>
+<tr><td>WAN 2 (sites 2-3)</td><td>$2$</td><td>$2$</td><td>$134.56.70.100/30$</td><td>$.101$ et $.102$</td></tr>
+<tr><td>WAN 3 (sites 3-4)</td><td>$2$</td><td>$2$</td><td>$134.56.70.104/30$</td><td>$.105$ et $.106$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Pourquoi VLSM ? Découper en $8$ sous-réseaux égaux demanderait $3$ bits, donc des $/25$ de $126$ machines : insuffisant pour les $200$ machines du service 1. Le plan ci-dessus est recalculé automatiquement par un petit programme : il redonne exactement ces adresses. Les adresses restantes ($134.56.70.108$ à $134.56.71.255$) sont libres pour la croissance.
+
+<Piege>
+
+Ne pas oublier les <b>liaisons WAN</b> dans la liste des sous-réseaux (examen 2023 : $5$ LAN et $4$ WAN font $9$ sous-réseaux, pas $5$), ne pas oublier les $-2$, et commencer par le <b>plus grand</b> sous-réseau : placé en dernier, il ne serait plus aligné. La réponse n'est pas unique, mais elle doit rester dans le bloc, sans chevauchement.
+
+</Piege>
+
+<h2 id="routage">4. Routage</h2>
+
+Le rôle de la couche réseau est de diriger les paquets d'un hôte à un autre : <b>routage</b>. Un hôte peut envoyer à lui-même, à un hôte local ou à un hôte distant. Il le détermine en <b>comparant l'adresse réseau de la destination à la sienne</b> (avec son masque) :
+
+- même réseau : envoi direct, dans une trame dont l'adresse MAC destination est celle de la machine ;
+- réseau différent : envoi à la <b>passerelle par défaut</b> (le routeur connecté au segment), dans une trame dont l'adresse MAC destination est celle de <b>l'interface du routeur</b> ; l'adresse IP destination reste celle de la machine lointaine.
+
+<h3 id="table-hote">Table de routage d'un hôte</h3>
+
+Elle contient une route vers la machine elle-même (bouclage $127.0.0.0/8$), une route vers le <b>réseau local</b> (connecté directement) et une <b>route par défaut</b> ($0.0.0.0/0$ via la passerelle). Sans route par défaut, un hôte ne peut joindre aucun réseau distant (examen 2023, exercice 3) :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Réseau destination</th>
+<th>Masque</th>
+<th>Passerelle</th>
+<th>Interface</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$10.5.0.0$</td><td>$255.255.254.0$</td><td>–</td><td>$10.5.0.1$</td></tr>
+<tr><td>$127.0.0.0$</td><td>$255.0.0.0$</td><td>–</td><td>$127.0.0.1$</td></tr>
+<tr><td>$0.0.0.0$ (à ajouter)</td><td>$0.0.0.0$</td><td>$10.5.1.253$</td><td>$10.5.0.1$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Ici $10.5.0.0/23$ contient $10.5.0.1$ et la passerelle $10.5.1.253$ (de $10.5.0.0$ à $10.5.1.255$) : A1 joint A2 directement ; le réseau distant $10.5.2.0/24$ et Internet exigent la route par défaut.
+
+<h3 id="table-routeur">Table de routage d'un routeur</h3>
+
+Un routeur choisit, pour chaque paquet, la meilleure route vers le réseau de destination ; ces routes sont enregistrées dans la <b>table de routage</b> (affichée par `show ip route` sur un routeur Cisco). Chaque ligne indique :
+
+- <b>l'origine</b> de la route : `C` connectée, `L` adresse locale de l'interface, `S` statique, `R` RIP, `D` EIGRP, `O` OSPF, `B` BGP ;
+- le <b>réseau destination</b> et son masque ;
+- la <b>distance administrative</b> (fiabilité de la source) et la <b>métrique</b> : `[90/2170112]` ;
+- l'<b>adresse du saut suivant</b> (`via 209.165.200.226`), l'ancienneté et l'<b>interface de sortie</b>.
+
+Exemple : `D 10.1.1.0/24 [90/2170112] via 209.165.200.226, 00:00:05, Serial0/0/0` : route apprise par EIGRP, de distance $90$ et de métrique $2170112$, passant par le routeur voisin $209.165.200.226$ et sortant par `Serial0/0/0`.
+
+<Note>
+
+Le routeur <b>sépare les domaines de diffusion</b> : une diffusion limitée ($255.255.255.255$) ou une requête ARP ne le traverse pas. C'est l'intérêt d'un routeur par rapport à un switch (examen 2024, exercice 1).
+
+</Note>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="ip3" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="ip3" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/ip/cours/reseaux-locaux-et-ip-hamza-2024-2025.pdf" titre="Cours complet de R. Hamza (2024-2025) : segmentation en sous-réseaux et routage">sous-réseaux, VLSM, tables de routage des hôtes et des routeurs.</Ressource>
+
+</Ressources>

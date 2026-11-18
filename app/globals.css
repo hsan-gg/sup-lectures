@@ -1635,3 +1635,40 @@ a.tile:focus-visible {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* ---------- champs d'en-têtes (trames, paquets) ---------- */
+.fields {
+  margin: 20px 0;
+  font: 14px/1.35 var(--font-ui);
+}
+.fields figcaption {
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+.fields-row {
+  display: grid;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+}
+.fields-row:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+.fields-cell {
+  min-width: 0;
+  padding: 8px 6px;
+  text-align: center;
+  background: var(--blue-soft);
+  border-left: 1px solid var(--line);
+  overflow-wrap: break-word;
+}
+.fields-cell:first-child {
+  border-left: 0;
+}
+.fields-cell:nth-child(even) {
+  background: var(--paper);
+}
+.fields-cell small {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}

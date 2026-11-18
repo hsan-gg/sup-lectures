@@ -1,0 +1,174 @@
+export const metadata = {
+  title: "Examen du 7 janvier 2025 — corrigé",
+};
+
+# Examen du 7 janvier 2025 — corrigé
+
+<p className="sub">Réseaux LAN et IP, 1 h 30, sans documents. Le Drive ne contient que l'énoncé (scanné) : corrigé rédigé à partir de l'énoncé, résultats vérifiés par calcul. Les questions ambiguës du QCM sont signalées.</p>
+
+<Exercice page="ip/exam-2025" id="qcm">
+
+<h3 id="qcm">QCM (5 points) — une ou plusieurs réponses</h3>
+
+<Enonce>
+
+Dix affirmations sur le slot time, Fast Ethernet, le backoff, les adresses privées, le cache ARP, ICMP, le commutateur, la trame Ethernet II, la fragmentation IP et RARP.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1. Slot time.</b> (a) vrai à $10$ Mb/s : $51{,}2\ \mu\text{s}$ ; (b) vrai : c'est la durée qui garantit la détection d'une collision ($2\,t_p$ maximal). (c) et (d) dépendent de l'interprétation : le cours définit le slot time comme $2\times$ le temps de propagation entre les stations les plus éloignées ; en pratique la norme fixe $512$ bits de durée, donc $5{,}12\ \mu\text{s}$ à $100$ Mb/s (il dépend du débit) et c'est la taille maximale du réseau qui s'en déduit.
+
+<b>2. Fast Ethernet.</b> (a) vrai : en full duplex il n'y a plus de collisions ; (b) vrai : $100$ m sur UTP ; (d) faux : étoile autour d'un hub ou d'un switch ; (c) vrai si l'on compare les temps ($5{,}12$ contre $51{,}2\ \mu\text{s}$), mais le cours dit seulement « mêmes caractéristiques que 10BaseT ».
+
+<b>3. Backoff.</b> (a) vrai : délai tiré au hasard ; (b) vrai : la fenêtre double à chaque échec (jusqu'à $2^{10}$) ; (c) faux : une nouvelle collision reste possible ; (d) faux : le nombre de tentatives est limité (au plus $15$ retransmissions d'après le cours).
+
+<b>4. Adresse privée.</b> (a) et (c) vrais ($192.168.1.1\in192.168.0.0/16$, $10.0.0.1\in10.0.0.0/8$) ; (b) et (d) faux : non routée sur Internet, réutilisée par de nombreuses entreprises.
+
+<b>5. Cache ARP.</b> (a) vrai : les entrées expirent après inactivité ; (b) faux : propre à chaque équipement ; (c) faux : on peut le vider à la main ; (d) faux : RARP fait la fonction inverse.
+
+<b>6. ICMP.</b> (b) et (c) vrais : message encapsulé dans IP (protocole $1$), avec un champ Type et un champ Code ; (a) faux : ICMP signale, il ne corrige pas ; (d) vrai seulement indirectement (ICMP dans IP, IP dans la trame Ethernet) : réponse non retenue si l'on attend « directement ».
+
+<b>7. Commutateur.</b> (a) vrai : apprentissage dynamique par l'adresse source ; (b) faux : couche liaison ; (c) faux : il réduit les domaines de collision ; (d) faux : il transmet les diffusions.
+
+<b>8. Trame Ethernet II.</b> (a) vrai : le champ Type indique le protocole encapsulé ; (b) faux : minimum $64$ octets ; (c) faux : le champ longueur est celui de la trame IEEE 802.3, et il indique la longueur des données ; (d) faux : l'adresse source est toujours présente.
+
+<b>9. Fragmentation IP.</b> (a) vrai : identification, indicateurs (<i>flags</i>) et décalage ; (b) vrai : le réassemblage n'est fait que par la destination ; (c) faux : l'hôte émetteur peut aussi fragmenter ; (d) faux : on fragmente quand le paquet <b>dépasse</b> la MTU. Ce point n'est que survolé dans le cours (les champs de l'en-tête).
+
+<b>10. RARP.</b> (a) et (b) faux : RARP retrouve l'adresse IP à partir de l'adresse MAC ; (c) faux : il faut un serveur RARP ; (d) vrai selon le cours : le message est encapsulé directement dans la trame de liaison, sans IP.
+
+<Reponse>1 : a, b ; 2 : a, b ; 3 : a, b ; 4 : a, c ; 5 : a ; 6 : b, c ; 7 : a ; 8 : a ; 9 : a, b ; 10 : d.</Reponse>
+
+<Methode>Pour chaque affirmation, chercher le contre-exemple : « toujours », « seulement », « garantit » sont rarement vrais. Les affirmations qui reviennent d'un sujet à l'autre : le switch apprend avec l'adresse source, ICMP signale sans corriger, le slot time garantit la détection, ARP est une diffusion.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="ip/exam-2025" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Analyse d'une trame (7 points)</h3>
+
+<Enonce>
+
+Trame Ethernet en hexadécimal : `00 60 8C 45 89 AB 00 40 25 DE F6 12 08 00 45 00 00 3C 25 5D 00 00 40 06 A5 B6 C0 A8 01 02 C0 A8 01 01 04 03 00 50 …`. Adresses MAC source et destination ; champ identifiant le protocole encapsulé ; pour le paquet IP : adresses source et destination, TTL, protocole transporté.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1. Adresses MAC.</b> Les $6$ premiers octets sont l'adresse destination, les $6$ suivants l'adresse source : destination `00:60:8C:45:89:AB`, source `00:40:25:DE:F6:12`.
+
+<b>2. Protocole encapsulé.</b> Le champ Type (les $2$ octets suivants) vaut `08 00` : IPv4 ($\ge1536$, c'est donc une trame Ethernet II).
+
+<b>3. Paquet IP</b> (`45 00 00 3C | 25 5D 00 00 | 40 06 A5 B6 | C0 A8 01 02 | C0 A8 01 01`) :
+
+- (a) source $\texttt{C0 A8 01 02}=192.168.1.2$ ; destination $\texttt{C0 A8 01 01}=192.168.1.1$ ;
+- (b) TTL $=\texttt{40}_{16}=64$ ;
+- (c) protocole $=\texttt{06}=$ <b>TCP</b>.
+
+Compléments lus sur la capture : version $4$, IHL $5$ ($20$ octets, pas d'option), longueur totale $\texttt{003C}=60$ octets ; le segment TCP va du port $\texttt{0403}=1027$ au port $\texttt{0050}=80$ (serveur web), avec le drapeau SYN : c'est l'ouverture d'une connexion.
+
+<Reponse>Destination `00:60:8C:45:89:AB`, source `00:40:25:DE:F6:12` ; Type `0800` (IPv4) ; source $192.168.1.2$, destination $192.168.1.1$ ; TTL $64$ ; protocole TCP ($6$).</Reponse>
+
+<Methode>Découper la trame de gauche à droite : $6+6+2$ octets d'en-tête Ethernet, puis des mots de $4$ octets pour l'en-tête IP. TTL et protocole sont les deux premiers octets du 3e mot ; les adresses sont les 4e et 5e mots. Convertir chaque octet hexadécimal en décimal ($\texttt{C0}=192$, $\texttt{A8}=168$).</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="ip/exam-2025" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Conception réseau et adressage (8 points)</h3>
+
+<Enonce>
+
+Bloc $192.168.0.0/21$. Réseaux : Comptabilité ($350$ postes, derrière R1 Fa0/0), RH ($150$, R1 Fa0/1), Commercial ($250$, R2 Fa0/1), Stockage ($100$ serveurs, R2 Fa0/0), liaison série R1–R2 ($2$ adresses ; la liaison R2–Internet n'est pas incluse). (1) Découpage VLSM justifié ; (2) adresses des interfaces de R1 et R2 ; (3) pour une communication dans les deux sens entre PC4 (Comptabilité, port 2 de Switch1) et Server2 (Stockage, port 2 de Switch3) : table MAC de Switch1, table MAC de Switch3, table ARP de R1 (tables vides au départ).
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1. VLSM.</b> On trie par taille décroissante et on cherche $h$ tel que $2^h-2\ge$ besoin.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Réseau (besoin)</th>
+<th>Masque</th>
+<th>Sous-réseau</th>
+<th>Machines</th>
+<th>Diffusion</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Comptabilité ($350$)</td><td>$/23$</td><td>$192.168.0.0$</td><td>$.0.1$ à $.1.254$</td><td>$192.168.1.255$</td></tr>
+<tr><td>Commercial ($250$)</td><td>$/24$</td><td>$192.168.2.0$</td><td>$.2.1$ à $.2.254$</td><td>$192.168.2.255$</td></tr>
+<tr><td>RH ($150$)</td><td>$/24$</td><td>$192.168.3.0$</td><td>$.3.1$ à $.3.254$</td><td>$192.168.3.255$</td></tr>
+<tr><td>Stockage ($100$)</td><td>$/25$</td><td>$192.168.4.0$</td><td>$.4.1$ à $.4.126$</td><td>$192.168.4.127$</td></tr>
+<tr><td>R1–R2 ($2$)</td><td>$/30$</td><td>$192.168.4.128$</td><td>$.4.129$ et $.4.130$</td><td>$192.168.4.131$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Masques en décimal : $/23=255.255.254.0$, $/24=255.255.255.0$, $/25=255.255.255.128$, $/30=255.255.255.252$ (les plages sont préfixées par $192.168$). Choix des masques : $350\le2^9-2=510$ ; $250\le2^8-2=254$ ; $150\le254$ (un $/25$ n'offre que $126$) ; $100\le2^7-2=126$ ; $2\le2^2-2=2$.
+
+Justifications : $150$ postes dépassent un $/25$ ($126$) donc le RH prend un $/24$ ; $100$ serveurs tiennent dans un $/25$. Total utilisé : $512+256+256+128+4=1156$ adresses sur $2048$ disponibles dans le $/21$ ; les blocs, rangés du plus grand au plus petit, sont tous alignés.
+
+<b>2. Interfaces</b> (première adresse utilisable de chaque réseau pour le routeur) :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Routeur</th>
+<th>Interface</th>
+<th>Adresse/masque</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>R1</td><td>Fa0/0 (Comptabilité)</td><td>$192.168.0.1/23$</td></tr>
+<tr><td>R1</td><td>Fa0/1 (RH)</td><td>$192.168.3.1/24$</td></tr>
+<tr><td>R1</td><td>Se0/1 (vers R2)</td><td>$192.168.4.129/30$</td></tr>
+<tr><td>R2</td><td>Se0/1 (vers R1)</td><td>$192.168.4.130/30$</td></tr>
+<tr><td>R2</td><td>Fa0/1 (Commercial)</td><td>$192.168.2.1/24$</td></tr>
+<tr><td>R2</td><td>Fa0/0 (Stockage)</td><td>$192.168.4.1/25$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>3. Communication PC4 $\leftrightarrow$ Server2.</b> PC4 est dans un autre réseau que Server2 : il envoie à sa passerelle R1 (Fa0/0).
+
+1. PC4 : requête ARP en diffusion pour l'IP de Fa0/0 de R1 ; Switch1 apprend `@mac-PC4` sur le port 2 ; R1 répond ; Switch1 apprend `@mac-Fa0/0-R1` sur le port 1 ; R1 retient la correspondance de PC4.
+2. R1 route le paquet vers R2 par la liaison série (pas d'adresse MAC ni d'ARP sur cette liaison point à point), R2 le route vers Fa0/0.
+3. R2 : requête ARP en diffusion pour l'IP de Server2 ; Switch3 apprend `@mac-Fa0/0-R2` sur le port 1 ; Server2 répond ; Switch3 apprend `@mac-Server2` sur le port 2.
+4. Dans l'autre sens : Server2 envoie à R2 (MAC déjà connue), R2 à R1, R1 à PC4 (MAC dans son cache ARP) ; aucune nouvelle entrée n'apparaît.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>a. Table MAC de Switch1</th>
+<th></th>
+<th>b. Table MAC de Switch3</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr><td>`@mac-PC4`</td><td>Port 2</td><td>`@mac-Fa0/0-R2`</td><td>Port 1</td></tr>
+<tr><td>`@mac-Fa0/0-R1`</td><td>Port 1</td><td>`@mac-Server2`</td><td>Port 2</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>c. Table ARP de R1</b> : une seule entrée, l'IP de PC4 avec `@mac-PC4` (R1 apprend PC4 en lisant sa requête ARP). R1 n'a jamais besoin de l'adresse MAC de Server2, ni de celle de R2 (liaison série).
+
+<Reponse>Sous-réseaux : Comptabilité $192.168.0.0/23$, Commercial $192.168.2.0/24$, RH $192.168.3.0/24$, Stockage $192.168.4.0/25$, R1–R2 $192.168.4.128/30$. Switch1 : PC4 $\to$ port 2, Fa0/0-R1 $\to$ port 1. Switch3 : Fa0/0-R2 $\to$ port 1, Server2 $\to$ port 2. ARP R1 : PC4 uniquement.</Reponse>
+
+<Methode>VLSM : trier par taille décroissante, un $/n$ par besoin, ranger à la suite. Tables MAC : un switch n'apprend que les adresses <b>source</b> qui passent par lui, et la trame est refaite à chaque routeur : Switch1 ne voit jamais l'adresse MAC de Server2. Un routeur n'a dans sa table ARP que ses voisins directs sur des réseaux Ethernet.</Methode>
+
+</Corrige>
+
+</Exercice>

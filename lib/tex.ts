@@ -48,7 +48,7 @@ const SYMBOLS: Record<string, string> = {
   neq: "différent de", approx: "environ", infty: "infini", to: "tend vers", Rightarrow: "implique", Longrightarrow: "implique",
   Leftrightarrow: "équivaut à", Longleftrightarrow: "équivaut à", cdot: "fois", times: "fois", pm: "plus ou moins", sum: "somme",
   int: "intégrale", frac: "", dfrac: "", tfrac: "", sqrt: "racine", mathbb: "", mathbf: "", mathcal: "", operatorname: "", text: "", mathrm: "",
-  left: "", right: "", big: "", Big: "", quad: " ", qquad: " ", displaystyle: "", xrightarrow: "tend vers", sim: "suit", in: "dans",
+  left: "", right: "", texttt: "", wedge: "ET", mu: "mu", big: "", Big: "", quad: " ", qquad: " ", displaystyle: "", xrightarrow: "tend vers", sim: "suit", in: "dans",
 };
 
 /** Version lisible par un lecteur d'écran d'une chaîne mêlant texte et LaTeX (nom accessible des boutons à formules). */

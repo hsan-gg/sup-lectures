@@ -1,0 +1,287 @@
+export const metadata = {
+  title: "Ch. 1 — Réseaux locaux Ethernet",
+  description: "Cours de R. Hamza, Sup'Com · normes IEEE 802, sous-couches LLC et MAC, CSMA/CD et backoff, trame Ethernet, adresses MAC, supports, répéteurs et commutateurs",
+};
+
+# Chapitre 1 — Réseaux locaux Ethernet
+
+<p className="sub">Cours « Réseaux locaux et IP » de R. Hamza, Sup'Com (2024-2025) · normalisation IEEE 802, accès au support CSMA/CD, trame, adresses MAC, technologies Ethernet, commutation</p>
+
+<h2 id="lan">1. Réseaux locaux et normalisation</h2>
+
+Un <b>réseau local</b> (LAN) a une étendue géographique limitée, est administré localement (une personne, une entreprise) et offre une bande passante élevée. Les normes <b>IEEE 802</b> découpent la couche liaison du modèle OSI en deux sous-couches :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Sous-couche</th>
+<th>Rôle</th>
+<th>Norme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>LLC</b> (Logical Link Control)</td>
+<td>dialogue avec la couche réseau : prend le paquet et ajoute les informations de contrôle pour sa remise</td>
+<td>IEEE 802.2 (commune à 802.3, 802.4, 802.5…)</td>
+</tr>
+<tr>
+<td><b>MAC</b> (Medium Access Control)</td>
+<td>encapsulation en trames et contrôle de l'accès au support ; implémentée dans la carte réseau (NIC)</td>
+<td>IEEE 802.3 (CSMA/CD), 802.11 (sans fil)…</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+Les générations successives se distinguent par le débit : première génération (1 à 10 Mb/s : Ethernet, jeton sur bus 802.4, jeton sur boucle 802.5), deuxième (100 Mb/s : FDDI, DQDB, Fast Ethernet), troisième (Gb/s : Gigabit et 10-Gigabit Ethernet).
+
+<h2 id="ethernet">2. Ethernet</h2>
+
+Ethernet est la technologie de LAN la plus répandue. Né dans les années 1980 chez DIX (Dell, Intel, Xerox) en topologie bus à 10 Mb/s, il fonctionne aux couches physique et liaison et prend en charge 10, 100, 1000, 10 000, 40 000 et 100 000 Mb/s. La <b>sous-couche MAC</b> assure :
+
+- <b>l'encapsulation</b> : délimitation des trames (synchronisation émetteur/récepteur), adressage par l'adresse MAC, détection d'erreurs par un CRC placé en fin de trame ;
+- <b>le contrôle d'accès au support</b> : si plusieurs machines émettent en même temps, il y a <b>collision</b> ; Ethernet utilise l'accès multiple avec écoute de porteuse (CSMA).
+
+<h2 id="csmacd">3. CSMA/CD</h2>
+
+<b>CSMA</b> : une station n'émet que si elle ne détecte aucun signal sur le support. Cela réduit les collisions mais ne les évite pas (deux stations peuvent écouter « libre » en même temps). <b>CSMA/CD</b> ajoute la détection de collision :
+
+1. <b>Écouter avant d'émettre</b> : le canal doit être libre.
+2. <b>Écouter pendant l'émission</b>, au moins pendant un <b>slot time</b>, pour détecter une collision.
+3. En cas de collision : arrêt de l'émission, envoi d'un signal de brouillage (<i>jam</i>) pour avertir tous les équipements, puis retransmission après un délai tiré par l'<b>algorithme de backoff</b>.
+
+<Def>
+
+Le <b>slot time</b> est le temps pendant lequel une station peut détecter une collision : $2\times$ le temps de propagation entre les stations les plus éloignées. À 10 Mb/s il vaut $51{,}2\ \mu\text{s}$, ce qui correspond à $64$ octets : c'est la <b>taille minimale d'une trame</b>.
+
+</Def>
+
+<h3 id="condition">Condition de détection</h3>
+
+Pour qu'une collision soit détectée avant la fin de l'émission, la durée d'émission doit dépasser l'aller-retour :
+
+$$
+\frac{L}{C}\ \ge\ 2\,\frac{D}{V}\qquad\Longleftrightarrow\qquad L\ \ge\ \frac{2\,C\,D}{V},\qquad D\ \le\ \frac{V\,L}{2\,C},
+$$
+
+avec $L$ la longueur de trame (bits), $C$ le débit (bit/s), $D$ la longueur du réseau (m) et $V$ la vitesse de propagation (m/s). Exemples vérifiés :
+
+- $C=10$ Mb/s, $D=2{,}5$ km, $V=10^5$ km/s : $L\ge\dfrac{2\cdot10^7\cdot2{,}5}{10^5}=500$ bits (le minimum normalisé, $512$ bits, convient) ;
+- $L=64$ octets $=512$ bits, $C=100$ Mb/s, $V=10^8$ m/s : $D\le\dfrac{10^8\cdot512}{2\cdot10^8}=256$ m.
+
+<Piege>
+
+Une trame trop courte (moins de 64 octets) peut être entièrement émise avant que la collision revienne : l'émetteur cesse d'écouter et <b>ne détecte rien</b>. C'est pourquoi on complète les données par du bourrage. Une trame de moins de 64 octets reçue est un « fragment de collision » et est ignorée.
+
+</Piege>
+
+<h3 id="backoff">Algorithme de backoff</h3>
+
+Après la $n$-ième collision consécutive de la même trame ($n\le15$ retransmissions au plus), la station tire un entier $R$ au hasard dans $\{0,1,\dots,2^{i}-1\}$ avec $i=\min(n,10)$ et attend $R\times51{,}2\ \mu\text{s}$ avant de réessayer. La fenêtre de tirage <b>double</b> à chaque échec jusqu'à $2^{10}$. Dans les TD, le tirage est donné sous la forme $\text{délai}=\lfloor\text{random}\times\text{maxbackoff}\rfloor$ avec $\text{maxbackoff}=2,4,8,\dots$ (même chose).
+
+<Note>
+
+Méthode pour un diagramme de temps (unité : le slot). (1) Une station prête sur un canal occupé attend la fin de l'émission puis émet <b>tout de suite</b> ; (2) si plusieurs stations commencent au même instant : collision d'un slot ; (3) chaque station concernée tire son délai (tirage numéro $n$ de la station) et redevient prête après ce délai, <b>à la fin du slot de collision</b> ; (4) retour à (1). Le taux d'utilisation est (durée des trames utiles) / (durée totale).
+
+</Note>
+
+Exemple du TD 1 (exercice 2) : A émet 6 slots à partir de $t=0$ ; B, C, D deviennent prêtes à $t=5$ ; collision à $t=6$ ; B tire $\lfloor\frac14\cdot2\rfloor=0$, C et D tirent $1$ ; B émet de $7$ à $13$ ; C et D se heurtent à $13$ puis à $15$ ; D tire $1$ et émet de $17$ à $23$ ; C émet de $23$ à $29$. Utilisation : $24/29\approx0{,}83$. (Recalculé avec un petit simulateur : mêmes résultats que le corrigé.)
+
+CSMA/CD n'est <b>pas déterministe</b> (aucune garantie sur le délai d'émission) ni <b>équitable</b> (l'ordre des demandes n'est pas respecté : dans l'exercice 4 de la série Ethernet, la trame A2, demandée à $t=5$, part en dernier).
+
+<h2 id="trame">4. La trame Ethernet</h2>
+
+<EthFrame />
+
+- <b>Préambule et délimiteur de début de trame</b> : synchronisation entre émetteur et récepteur (7 octets `01010101`, puis `01010111`).
+- <b>Adresses destination et source</b> : 6 octets chacune.
+- <b>Type / Longueur</b> : valeur $\le1500$ : <b>longueur</b> exacte du champ de données (trame <b>IEEE 802.3</b>, qui encapsule une trame LLC) ; valeur $\ge1536$ ($\texttt{0x0600}$) : <b>type</b> du protocole encapsulé (trame <b>Ethernet II</b>, utilisée par TCP/IP) : $\texttt{0x0800}$ pour IPv4, $\texttt{0x0806}$ pour ARP.
+- <b>Données + bourrage</b> : 46 à 1500 octets ; en dessous de 46 octets utiles, on complète pour atteindre la taille minimale.
+- <b>FCS</b> : CRC sur 4 octets ; le récepteur refait le calcul et jette la trame si le résultat diffère.
+
+Les normes Ethernet II et 802.3 imposent une trame de <b>64 octets au minimum</b> et <b>1518 au maximum</b> (de l'adresse destination au FCS). Une carte réseau compare l'adresse destination à sa propre adresse MAC : si elle ne correspond pas (et n'est ni diffusion ni multidiffusion souscrite), la trame est rejetée ; sinon, désencapsulation et remise à la couche supérieure.
+
+<Note>
+
+Calcul du bourrage : si le champ longueur vaut $25$, la trame contient $46-25=21$ octets de bourrage (exemple de l'examen 2023 et de la série Ethernet, exercice 1).
+
+</Note>
+
+<h2 id="mac">5. Adresses MAC</h2>
+
+Une adresse MAC est une valeur binaire de <b>48 bits</b> écrite avec <b>12 chiffres hexadécimaux</b> : `00-05-9A-3C-78-00`, `00:05:9A:3C:78:00` ou `0005.9A3C.7800`. Les 3 premiers octets forment l'identifiant du constructeur (<b>OUI</b>, attribué par l'IEEE), les 3 derniers sont uniques chez ce constructeur. Elle identifie la carte (adresse physique) et ne change pas.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Adresse</th>
+<th>Destinataires</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monodiffusion (unicast)</td>
+<td>l'adresse d'une carte</td>
+<td>une seule machine</td>
+</tr>
+<tr>
+<td>Diffusion (broadcast)</td>
+<td>`FF:FF:FF:FF:FF:FF`</td>
+<td>toutes les machines du réseau local</td>
+</tr>
+<tr>
+<td>Multidiffusion (multicast)</td>
+<td>commence par `01-00-5E` (IPv4 : $224.0.0.0$ à $239.255.255.255$)</td>
+<td>un groupe de machines</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+Exemple de lecture : l'OUI `00-60-3E` est celui de Cisco, `08-00-5A` celui d'IBM : deux adresses avec des OUI différents appartiennent à des constructeurs différents (série Ethernet, exercice 1).
+
+<h2 id="technologies">6. Technologies Ethernet et supports</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Norme</th>
+<th>Débit</th>
+<th>Support, topologie</th>
+<th>Limites</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10Base5</td>
+<td>10 Mb/s</td>
+<td>coaxial épais, bus, half duplex, Manchester</td>
+<td>segment 500 m ; 100 stations, espacées de 2,5 m</td>
+</tr>
+<tr>
+<td>10Base2</td>
+<td>10 Mb/s</td>
+<td>coaxial fin (BNC), bus, half duplex</td>
+<td>segment 185 m ; 30 stations, espacées de 0,5 m</td>
+</tr>
+<tr>
+<td>10BaseT</td>
+<td>10 Mb/s</td>
+<td>paires torsadées UTP (RJ45), étoile autour d'un hub, câble droit</td>
+<td>100 m entre station et hub ; half duplex (hub) ou full duplex (switch)</td>
+</tr>
+<tr>
+<td>100BaseTX (Fast Ethernet)</td>
+<td>100 Mb/s</td>
+<td>mêmes caractéristiques que 10BaseT</td>
+<td>codage 4B/5B et MLT-3</td>
+</tr>
+<tr>
+<td>1000BaseT</td>
+<td>1 Gb/s</td>
+<td>UTP catégorie 5, 4 paires</td>
+<td>100 m ; compatible 10BaseT et 100BaseT</td>
+</tr>
+<tr>
+<td>1000BaseCX / SX / LX</td>
+<td>1 Gb/s</td>
+<td>STP / fibre multimode à onde courte / fibre onde longue</td>
+<td>25 m / 550 m / 3 à 5 km en monomode</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+Les supports : <b>coaxial</b> (large bande passante, bien protégé), <b>paires torsadées</b> (UTP non blindée, la plus utilisée en LAN ; STP blindée plus chère ; la torsade limite les interférences, mais l'affaiblissement limite la distance), <b>fibre optique</b> (débit élevé, aucune interférence, très onéreuse), <b>sans fil</b> (ondes dans l'air, couverture limitée, sensible aux interférences, pas de sécurité d'accès).
+
+<h2 id="half-duplex">7. Ethernet half duplex : répéteurs et hubs</h2>
+
+Un <b>répéteur</b> (couche 1) reçoit, amplifie et retransmet le signal : il augmente la distance et le nombre de stations. On peut relier au plus <b>5 segments par 4 répéteurs</b> pour que CSMA/CD fonctionne. Un <b>hub</b> se comporte comme le bus : le signal est propagé sur tous les ports, l'ensemble forme <b>un seul domaine de collision</b>. Les performances sont limitées par la diffusion, par CSMA/CD (une seule machine émet à la fois), par la latence des répéteurs et par la distance.
+
+<h2 id="commutateurs">8. Commutateurs (switchs)</h2>
+
+Un commutateur de couche 2 relie les équipements terminaux, commute et filtre <b>uniquement d'après l'adresse MAC</b>, construit sa <b>table d'adresses MAC</b> et <b>segmente le réseau : un domaine de collision par port</b> (mais un seul domaine de diffusion). Il remplace le hub et permet le full duplex.
+
+<h3 id="apprentissage">Apprentissage et décision</h3>
+
+La table est initialement vide. À la réception d'une trame d'adresse source `S` et destination `D` sur le port $P_i$ :
+
+1. <b>Apprendre</b> : si `S` est absente, l'ajouter avec $P_i$ ; si elle est présente avec le même port, remettre à zéro le compte à rebours ; si elle est présente avec un autre port, <b>changer le port</b>.
+2. <b>Décider</b> : si `D` est dans la table avec le port $P_j$ : si $P_j=P_i$, la trame est <b>abandonnée</b> (même segment) ; sinon elle est envoyée sur $P_j$ seulement. Si `D` est inconnue ou si c'est une diffusion : envoi sur <b>tous les ports sauf $P_i$</b> (inondation).
+3. Une entrée expire quand son minuteur atteint $0$ (durée de vie de quelques minutes en pratique, 3 unités dans le TD 1).
+
+<Piege>
+
+Le commutateur apprend avec l'adresse <b>source</b> et décide avec l'adresse <b>destination</b>. Plusieurs adresses sur un même port signifient qu'un hub ou un autre commutateur se trouve derrière ce port.
+
+</Piege>
+
+<h3 id="domaines">Compter les domaines de collision</h3>
+
+Chaque <b>liaison point à point</b> (machine–switch, switch–switch) est un domaine de collision ; un <b>hub</b> fusionne toutes ses liaisons en un seul domaine (celui du hub avec ce qui est branché). Un routeur ou un switch ne propage pas les collisions ; seul le routeur sépare les domaines de <b>diffusion</b>. Exemples vérifiés : série IPv4 exercice 1 (4 domaines ; 2 si le switch devient un hub) ; TD 1 exercice 4 (3 switchs, 9 liaisons : 9 domaines).
+
+<h3 id="methodes">Méthodes de commutation et tampons</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Méthode</th>
+<th>Principe</th>
+<th>Particularité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Store-and-forward</td>
+<td>reçoit toute la trame, vérifie le CRC (FCS), puis transmet</td>
+<td>seule méthode qui détecte les erreurs ; trames incomplètes ou erronées abandonnées</td>
+</tr>
+<tr>
+<td>Cut-through, fast-forward</td>
+<td>transmet dès la lecture de l'adresse de destination</td>
+<td>latence la plus faible</td>
+</tr>
+<tr>
+<td>Cut-through, fragment-free</td>
+<td>attend les 64 premiers octets</td>
+<td>la plupart des collisions et erreurs tombent dans ces 64 octets</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+Mise en mémoire tampon : <b>par port</b> ou en <b>mémoire partagée</b> (cette dernière convient pour relayer d'un port 1000BASE-T vers un port 100BASE-T : QCM). Le mode duplex est négocié par port. Pour choisir un switch : débit de transfert, empilage, densité de ports, PoE.
+
+<Note>
+
+Ethernet commuté par rapport à Ethernet partagé : plus de bande passante par station, full duplex point à point sans limite de longueur liée à CSMA/CD, filtrage des trames (moins de trafic, plus de sécurité). Le full duplex élimine les collisions : plus de CSMA/CD.
+
+</Note>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="ip1" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="ip1" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/ip/cours/chapitre1-ethernet.pdf" titre="Chapitre 1 (version antérieure du cours) : réseaux locaux Ethernet">55 diapositives : LAN, Ethernet, CSMA/CD, trame, adresses MAC, supports, commutation.</Ressource>
+
+<Ressource type="cours" href="/pdf/ip/cours/reseaux-locaux-et-ip-hamza-2024-2025.pdf" titre="Cours complet de R. Hamza (2024-2025)">122 diapositives : Ethernet, IPv4, sous-réseaux, routage, ARP, ICMP.</Ressource>
+
+</Ressources>

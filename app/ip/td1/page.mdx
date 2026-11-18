@@ -1,0 +1,40 @@
+export const metadata = {
+  title: "TD 1 — Ethernet, CSMA/CD, commutation",
+  description: "Énoncé du TD 1 de réseaux locaux et IP, corrigé officiel du Drive, série d'exercices corrigés sur Ethernet, méthodes et erreurs à signaler.",
+};
+
+# TD 1 — Ethernet, CSMA/CD, commutation
+
+<p className="sub">Série n° 1 d'exercices Ethernet (4 exercices : longueur minimale de trame, diagramme CSMA/CD, collision sur un bus, tables de commutation) et série d'exercices corrigés Ethernet (9 exercices, dont plusieurs sont tombés aux examens).</p>
+
+## Énoncé
+
+<PdfDoc src="/pdf/ip/td/td1-enonce.pdf" titre="TD 1 — Ethernet (énoncé, 2 pages)" />
+
+## Corrigé
+
+<PdfDoc src="/pdf/ip/td/td1-corrige-officiel.pdf" titre="Corrigé officiel du Drive (9 pages)" />
+
+<PdfDoc src="/pdf/ip/td/serie-ethernet-corrige.pdf" titre="Série d'exercices corrigés — Ethernet (10 pages)" />
+
+## Méthodes à retenir, résultats vérifiés
+
+<b>Exercice 1 : longueur minimale d'une trame.</b> $L\ge2CD/V=2\cdot10^7\cdot2{,}5/10^5=500$ bits. CSMA/CD n'est pas déterministe (aucune garantie de délai) ; avec des trames trop courtes, l'émetteur a fini avant que la collision ne revienne et ne la détecte pas.
+
+<b>Exercice 2 : diagramme de temps (4 stations).</b> Méthode du cours 1, section « Algorithme de backoff ». Résultat vérifié par simulation : A émet $0$–$6$, collision à $6$, B émet $7$–$13$, collisions de C et D à $13$ et $15$, D émet $17$–$23$, C émet $23$–$29$. Utilisation $24/29\approx82\ \%$.
+
+<b>Exercice 3 : collision sur un bus.</b> $2t_p\le t_e=51{,}2\ \mu\text{s}$, donc $t_p\le25{,}6\ \mu\text{s}$. Avec A qui émet à $t_0$ et C à $t_0+\frac34t_p$, les deux fronts se rencontrent à $t_0+\frac78t_p$ ; C détecte à $t_0+t_p$ et A à $t_0+\frac74t_p$. Tailles effectives émises : C $\frac14\cdot64\cdot\frac12=8$ octets, A $\frac78\cdot64=56$ octets (calcul : $t_p/4$ et $7t_p/4$ divisés par $t_e/64=0{,}8\ \mu\text{s}$ par octet).
+
+<b>Exercice 4 : commutateurs.</b> Appliquer pour chaque trame : apprendre la source, puis transmettre sur un port ou inonder. Les tables du corrigé ont été recalculées par programme (3 commutateurs, durée de vie $3$, réponse automatique à chaque envoi) : elles sont toutes exactes. Il y a $9$ domaines de collision (9 liaisons). Pour la première trame, Sw-2 inonde parce que sa table est vide : PC-B, PC-C, Serveur1, Serveur2, PC-D et PC-E reçoivent une copie.
+
+<Piege>
+
+Deux détails dans les documents du Drive. (1) L'énoncé de l'exercice 4 donne une durée de vie de <b>3 s</b> avec des envois toutes les secondes, le corrigé parle de « 3 minutes » avec des envois toutes les minutes : le raisonnement est identique. (2) Dans la série d'exercices corrigés (exercice 1, question 2), le corrigé recopie l'adresse source `00 60 3E 00 20 AF` comme adresse de destination ; la destination correcte est <b>`08 00 5A C9 28 55`</b> (les 6 premiers octets). La réponse à la question 4 (constructeurs différents : OUI `08-00-5A` et `00-60-3E`) n'en dépend pas.
+
+</Piege>
+
+<Note>
+
+Les exercices de la série corrigée sont des exercices d'examens passés : exercice 2 = examen 2023 (exercice 1), exercice 4 = examen 2022 (exercice 1), exercice 5 = examen 2021 (exercice 1), exercice 7 = examen 2022 (exercice 2), exercice 8 = examen 2024 (exercice 2).
+
+</Note>

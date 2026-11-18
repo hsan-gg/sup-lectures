@@ -24,6 +24,7 @@ import { Quiz } from "@/components/quiz/Quiz";
 import { Flashcards } from "@/components/quiz/Flashcards";
 import { Frequence } from "@/components/Frequence";
 import { GaussBell } from "@/components/figures/Gauss";
+import { EthFrame, IcmpHeader, Ipv4Header } from "@/components/figures/Fields";
 import { SolTools } from "@/components/SolTools";
 import { Maitrise } from "@/components/Maitrise";
 import { ConvolutionDemo } from "@/components/demos/ConvolutionDemo";
@@ -46,6 +47,9 @@ const components: MDXComponents = {
   Ressources,
   Frequence,
   GaussBell,
+  EthFrame,
+  Ipv4Header,
+  IcmpHeader,
   Lacune,
   Enonce,
   Exercice,

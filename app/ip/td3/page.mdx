@@ -1,0 +1,62 @@
+export const metadata = {
+  title: "TD 3 — ARP et ICMP",
+  description: "Énoncé du TD 3 de réseaux locaux et IP (trace d'un ping : ARP, IPv4, ICMP), corrigé officiel du Drive, décodage vérifié et méthode.",
+};
+
+# TD 3 — ARP et ICMP
+
+<p className="sub">Un exercice d'analyse de trace : la commande `ping lena` lancée depuis `zoe` produit une requête ARP, une réponse ARP, une demande d'écho et une réponse d'écho, données en hexadécimal.</p>
+
+## Énoncé
+
+<PdfDoc src="/pdf/ip/td/td3-enonce.pdf" titre="TD 3 — ARP, ICMP (énoncé, 2 pages)" />
+
+## Corrigé
+
+<PdfDoc src="/pdf/ip/td/td3-corrige-officiel.pdf" titre="Corrigé officiel du Drive (4 pages ; l'exercice y est numéroté 5)" />
+
+## Méthode et décodage vérifié
+
+Découper chaque trame : $6$ octets destination, $6$ octets source, $2$ octets de type, puis le contenu. Les valeurs ci-dessous ont été recalculées par programme.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Trame</th>
+<th>Ethernet</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Requête ARP</td>
+<td>dest. `ff:ff:ff:ff:ff:ff` (diffusion), source `08:00:20:18:d5:f9` (zoe), type `0806`</td>
+<td>opération `0001` ; émetteur zoe, IP $\texttt{d1 3e 4d 4c}=209.62.77.76$ ; cible : MAC à zéros, IP $\texttt{d1 3e 4d 43}=209.62.77.67$ (lena)</td>
+</tr>
+<tr>
+<td>2. Réponse ARP</td>
+<td>dest. zoe, source `08:00:20:0f:a4:7d` (lena), type `0806`</td>
+<td>opération `0002` ; émetteur lena ($209.62.77.67$, MAC `08:00:20:0f:a4:7d`) ; cible zoe</td>
+</tr>
+<tr>
+<td>3. Echo request</td>
+<td>dest. lena, source zoe, type `0800`</td>
+<td>IPv4 : `45`, longueur totale $\texttt{0054}=84$, TTL $\texttt{ff}=255$, protocole $1$ (ICMP) ; ICMP type $8$ code $0$</td>
+</tr>
+<tr>
+<td>4. Echo reply</td>
+<td>dest. zoe, source lena, type `0800`</td>
+<td>IPv4 source $209.62.77.67$, destination $209.62.77.76$, TTL $255$ ; ICMP type $0$ code $0$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+Réponses aux questions : (1) ARP résout l'adresse IPv4 de lena en adresse MAC et alimente le cache ARP ; (2) oui, la première trame est une diffusion (destination `ff:ff:ff:ff:ff:ff`) ; (3) zoe $=209.62.77.76$ ; (4) ICMP est transporté par IPv4 (protocole $1$ dans l'en-tête, version $4$) ; (5) source $209.62.77.76$, destination $209.62.77.67$, TTL $255$ ; (6) ping utilise echo request (type $8$, code $0$) et echo reply (type $0$, code $0$) ; (7) résolution ARP (diffusion puis réponse), puis echo request et echo reply, chacun encapsulé dans un paquet IPv4 lui-même dans une trame Ethernet.
+
+<Note>
+
+Le total de $84$ octets du paquet IP se décompose en $20$ octets d'en-tête IP, $8$ octets d'en-tête ICMP et $56$ octets de données ; avec l'en-tête ICMP, cela fait les « 64 data bytes » de l'énoncé.
+
+</Note>

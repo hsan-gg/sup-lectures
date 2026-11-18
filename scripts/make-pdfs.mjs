@@ -28,6 +28,7 @@ const targets = {
   "signal/exam-2012": { page: "/print/exam-2012", pdf: "public/pdf/signal/exam/exam-2012-corrige.pdf" },
   "signal/exam-hatem": { page: "/print/exam-hatem", pdf: "public/pdf/signal/exam/exam-hatem-corrige.pdf" },
   "signal/td3-hatem": { page: "/print/td3-hatem", pdf: "public/pdf/signal/td/td3-hatem-corrige.pdf" },
+  "ip/exam-2025": { page: "/print/ip-exam-2025", pdf: "public/pdf/ip/exam/exam-2025-corrige.pdf" },
   "proba/td4": { page: "/print/proba-td4", pdf: "public/pdf/proba/td/td4-corrige.pdf" },
   "proba/td5": { page: "/print/proba-td5", pdf: "public/pdf/proba/td/td5-corrige.pdf" },
   "proba/exam-2025": { page: "/print/proba-exam-2025", pdf: "public/pdf/proba/exam/exam-2025-corrige.pdf" },

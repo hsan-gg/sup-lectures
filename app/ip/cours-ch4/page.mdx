@@ -1,0 +1,176 @@
+export const metadata = {
+  title: "Ch. 4 — Protocoles ARP et ICMP",
+  description: "Cours de R. Hamza, Sup'Com · adresses MAC et IP, résolution d'adresse ARP et cache, format du message ARP, RARP, messages de contrôle et d'erreur ICMP, ping et traceroute",
+};
+
+# Chapitre 4 — Protocoles ARP et ICMP
+
+<p className="sub">Cours « Réseaux locaux et IP » de R. Hamza, Sup'Com (2024-2025) · trouver l'adresse MAC d'une machine (ARP), cache ARP, format des messages, RARP, messages d'erreur et de contrôle (ICMP), ping et traceroute</p>
+
+<h2 id="mac-ip">1. Adresse MAC et adresse IP</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Adresse MAC</th>
+<th>Adresse IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nature</td>
+<td>adresse <b>physique</b>, gravée sur la carte réseau</td>
+<td>adresse <b>logique</b>, attribuée par logiciel (administrateur, DHCP)</td>
+</tr>
+<tr>
+<td>Change-t-elle ?</td>
+<td>non (comme le nom d'une personne)</td>
+<td>oui, elle dépend de l'emplacement (comme son adresse postale)</td>
+</tr>
+<tr>
+<td>Portée</td>
+<td>un seul réseau local (une liaison)</td>
+<td>de bout en bout, à travers les routeurs</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+Les deux sont indispensables : le paquet IP porte l'adresse IP finale, mais pour le déposer sur un réseau Ethernet il faut une trame avec l'adresse MAC du prochain équipement. À chaque routeur, la trame est <b>refaite</b> (nouvelles adresses MAC) alors que les adresses IP ne changent pas.
+
+<h2 id="arp">2. Le protocole ARP</h2>
+
+<Def>
+
+<b>ARP</b> (<i>Address Resolution Protocol</i>) permet à un nœud émetteur de trouver l'<b>adresse MAC</b> d'une destination dont il connaît l'<b>adresse IP</b>, <b>sur le même réseau Ethernet</b>. Il assure deux fonctions : la <b>résolution</b> des adresses IPv4 en adresses MAC, et la tenue d'une <b>table des correspondances</b> (cache ARP).
+
+</Def>
+
+<h3 id="fonctionnement">Déroulement</h3>
+
+1. La machine A veut envoyer un paquet à B (même réseau) et consulte son <b>cache ARP</b>. Si l'entrée existe, elle l'utilise.
+2. Sinon A envoie une <b>requête ARP en diffusion</b> : trame Ethernet d'adresse destination `FF:FF:FF:FF:FF:FF`, adresse source = MAC de A, champ Type = `0806`. Elle contient l'IP de B et une adresse MAC cible vide (zéros).
+3. Toutes les machines du réseau reçoivent la requête ; <b>seule B</b> (dont l'IP correspond) répond. Les autres l'ignorent.
+4. B envoie une <b>réponse ARP en monodiffusion</b> vers A (adresse MAC destination = MAC de A, Type `0806`) contenant sa propre adresse MAC.
+5. A inscrit (IP de B, MAC de B) dans son cache et envoie le paquet. B a aussi appris la correspondance de A en lisant la requête.
+
+Le message ARP est transporté <b>directement dans la trame Ethernet</b> : IP n'est pas utilisé dans ce processus.
+
+<h3 id="distant">Destination sur un autre réseau</h3>
+
+Si l'hôte de destination n'est pas sur le réseau local, la machine n'a pas besoin de sa MAC : elle résout l'IP de la <b>passerelle par défaut</b> et utilise l'adresse MAC de l'interface du routeur comme adresse destination de la trame (le paquet IP garde l'adresse IP de la destination lointaine). Le routeur fait ensuite la même chose sur son autre interface pour atteindre la machine ou le routeur suivant.
+
+<Piege>
+
+Une requête ARP est une <b>diffusion de couche 2</b> : un routeur ne la transmet pas. Quand PC1 ($200.10.10.2$) veut joindre PC3 sur un autre réseau, le routeur RT1 répond avec <b>l'adresse MAC de son interface Fa0/0</b> (celle du réseau de PC1), pas avec celle de PC3 ni celle de son autre interface (examen 2024, exercice 1 ; QCM, question 2). Si on remplace le routeur par un switch, la requête atteint toutes les machines : le routeur sert à séparer les domaines de diffusion.
+
+</Piege>
+
+<h3 id="cache">Cache ARP</h3>
+
+Le cache ARP (table IP $\to$ MAC) est <b>propre à chaque équipement</b> (hôtes comme routeurs). Un minuteur supprime les entrées non utilisées pendant un certain temps ; des commandes (par exemple `arp -a` pour l'afficher) permettent aussi de supprimer tout ou partie des entrées à la main. Il n'est pas mis à jour par RARP.
+
+<h3 id="format">Format du message ARP</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Taille</th>
+<th>Valeur courante</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Type de matériel</td><td>2 octets</td><td>`0001` (Ethernet)</td></tr>
+<tr><td>Type de protocole</td><td>2 octets</td><td>`0800` (IPv4)</td></tr>
+<tr><td>Longueur adresse matérielle</td><td>1 octet</td><td>`06`</td></tr>
+<tr><td>Longueur adresse protocole</td><td>1 octet</td><td>`04`</td></tr>
+<tr><td>Opération</td><td>2 octets</td><td>`0001` requête, `0002` réponse</td></tr>
+<tr><td>Adresse matérielle de l'émetteur</td><td>6 octets</td><td>MAC de l'émetteur</td></tr>
+<tr><td>Adresse protocole de l'émetteur</td><td>4 octets</td><td>IP de l'émetteur</td></tr>
+<tr><td>Adresse matérielle de la cible</td><td>6 octets</td><td>zéros dans la requête, MAC du demandeur dans la réponse</td></tr>
+<tr><td>Adresse protocole de la cible</td><td>4 octets</td><td>IP recherchée</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Exemple décodé du TD 3 (trace de `ping lena` depuis `zoe`) : la requête contient `00 01 | 08 00 | 06 | 04 | 00 01 | 08 00 20 18 d5 f9 | d1 3e 4d 4c | 00 00 00 00 00 00 | d1 3e 4d 43`. L'émetteur zoe a la MAC `08:00:20:18:d5:f9` et l'IP $d1.3e.4d.4c=209.62.77.76$ ; la cible a l'IP $d1.3e.4d.43=209.62.77.67$ ; la MAC cible est inconnue (zéros). La réponse (`00 02`) contient la MAC de lena `08:00:20:0f:a4:7d`.
+
+<h3 id="rarp">RARP</h3>
+
+<b>RARP</b> (<i>Reverse ARP</i>) fait la fonction <b>inverse</b> : retrouver une adresse IP à partir d'une adresse MAC. Une station qui ne connaît que son adresse physique émet une requête RARP en diffusion ; un <b>serveur RARP</b>, qui possède la base des couples adresse physique / adresse IP, répond. Il ne sert pas à mettre à jour le cache ARP.
+
+<h2 id="icmp">3. Le protocole ICMP</h2>
+
+<b>ICMP</b> (<i>Internet Control Message Protocol</i>) envoie des messages de <b>contrôle ou d'erreur</b> vers d'autres machines ou passerelles. Il <b>signale</b> les erreurs à l'émetteur initial, il <b>ne les corrige pas</b>. Les causes sont diverses : machine destination déconnectée, durée de vie expirée, congestion de passerelles. Une passerelle qui détecte un problème sur un datagramme le détruit et prévient l'émetteur.
+
+- Les messages ICMP sont véhiculés dans des <b>datagrammes IP</b> (champ Protocole $=1$) et routés comme eux : ICMP est donc finalement encapsulé dans IP, lui-même dans la trame Ethernet.
+- Une erreur ICMP ne peut pas déclencher un autre message ICMP (pas d'effet cumulatif).
+
+<IcmpHeader />
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Message</th>
+<th>Type</th>
+<th>Message</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$0$</td><td>Echo Reply</td><td>$11$</td><td>Time Exceeded (TTL)</td></tr>
+<tr><td>$3$</td><td>Destination Unreachable</td><td>$12$</td><td>Parameter Problem</td></tr>
+<tr><td>$4$</td><td>Source Quench (obsolète)</td><td>$13$, $14$</td><td>Timestamp Request, Reply</td></tr>
+<tr><td>$5$</td><td>Redirect</td><td>$17$, $18$</td><td>Address Mask Request, Reply</td></tr>
+<tr><td>$8$</td><td>Echo Request</td><td>$15$, $16$</td><td>Information Request, Reply (obsolètes)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="erreurs">Messages d'erreur</h3>
+
+- <b>Destination inaccessible</b> (type $3$) : le champ Code précise : $0$ réseau inaccessible, $1$ machine inaccessible, $2$ protocole inaccessible, $3$ port inaccessible, $4$ fragmentation nécessaire mais indicateur DF positionné, $6$ et $7$ réseau ou machine destination inconnus, $9$ et $10$ communication administrativement interdite…
+- <b>Temps dépassé</b> (type $11$) : code $0$ : TTL expiré en transit (un routeur détruit les datagrammes dont la durée de vie atteint $0$) ; code $1$ : temps de réassemblage des fragments dépassé. L'outil `traceroute` en fait usage : il envoie des paquets de TTL $1,2,3,\dots$ et chaque routeur qui détruit le paquet révèle son adresse par un message « temps dépassé » : on obtient ainsi la route.
+- <b>Problème de paramètre</b> (type $12$) : en-tête incorrect non couvert par les autres messages ; code $0$ donnée erronée, code $1$ option manquante ; un pointeur désigne l'octet fautif.
+
+<h3 id="commandes">Messages de commande : écho</h3>
+
+<b>Demande d'écho</b> (type $8$, code $0$) et <b>réponse d'écho</b> (type $0$, code $0$) permettent de savoir si un chemin est valide (problèmes d'accessibilité). C'est l'outil `ping` ; `ping -R` enregistre les adresses des routeurs intermédiaires.
+
+<h2 id="ping">4. Que se passe-t-il quand on fait un ping ?</h2>
+
+Cas d'un ping entre deux machines du même réseau (TD 3) : (1) <b>requête ARP</b> en diffusion de zoe pour l'IP de lena ; (2) <b>réponse ARP</b> en monodiffusion ; (3) <b>echo request</b> (ICMP type $8$) dans un paquet IPv4 (TTL $255$, protocole $1$) dans une trame Ethernet de zoe vers lena ; (4) <b>echo reply</b> (type $0$) de lena vers zoe. Sur la trace : paquet de $84$ octets ($20$ d'en-tête IP, $8$ d'en-tête ICMP, $56$ de données, soit « 64 data bytes » pour ICMP).
+
+Cas d'un ping vers un réseau distant (examen 2023, exercice 3) avec caches ARP et tables MAC vides : A1 $\to$ B2 via le routeur R1.
+
+1. A1 voit que B2 est distant : il envoie à la passerelle ; il ne connaît pas sa MAC : <b>requête ARP</b> en diffusion pour l'IP de l'interface G0/0.
+2. R1 répond (MAC de G0/0) et retient la MAC de A1 ; A1 met G0/0 dans son cache puis envoie l'echo request au routeur.
+3. R1 route vers l'interface G0/1 ; il ne connaît pas la MAC de B2 : <b>requête ARP</b> en diffusion sur le réseau de B2 ; B2 répond et retient la MAC de G0/1.
+4. R1 transmet l'echo request à B2 ; B2 répond par un echo reply vers R1 (MAC de G0/1 déjà connue), puis R1 le renvoie à A1.
+
+Les <b>tables des switchs</b> se remplissent au passage (adresses source vues sur chaque port) ; les <b>tables ARP</b> contiennent uniquement les voisins directs : celle de A1 ne contient que la passerelle, celle de B2 que l'interface G0/1, celle de R1 A1 et B2.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="ip4" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="ip4" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/ip/cours/reseaux-locaux-et-ip-hamza-2024-2025.pdf" titre="Cours complet de R. Hamza (2024-2025) : ARP, RARP et ICMP">dernières diapositives du cours : protocole ARP, format du message, RARP, ICMP.</Ressource>
+
+</Ressources>

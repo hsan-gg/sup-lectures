@@ -1,0 +1,97 @@
+export const metadata = {
+  title: "Résumé du chapitre 4 — ARP et ICMP",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens, ressources externes et quiz du chapitre 4.",
+};
+
+# Résumé du chapitre 4 — ARP et ICMP
+
+<p className="sub">ARP, le routeur et les tables MAC et ARP forment un exercice classique des trois derniers sujets ; ICMP est surtout testé en QCM.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Réponse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rôle d'ARP</td>
+<td>IP $\to$ MAC sur le réseau local ; RARP : MAC $\to$ IP</td>
+</tr>
+<tr>
+<td>Requête ARP</td>
+<td>diffusion `FF:FF:FF:FF:FF:FF`, Type `0806`, MAC cible à zéros</td>
+</tr>
+<tr>
+<td>Destination distante</td>
+<td>ARP de la passerelle ; la trame porte sa MAC, le paquet l'IP finale</td>
+</tr>
+<tr>
+<td>Echo request / reply</td>
+<td>type $8$ code $0$ / type $0$ code $0$</td>
+</tr>
+<tr>
+<td>Destination inaccessible</td>
+<td>type $3$ (code $0$ réseau, $1$ machine, $3$ port, $4$ fragmentation nécessaire)</td>
+</tr>
+<tr>
+<td>TTL expiré</td>
+<td>type $11$ code $0$ (traceroute)</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<IcmpHeader />
+
+<h2 id="essentiel">L'essentiel</h2>
+
+### ARP
+
+- Cache ARP par équipement, entrées supprimées après inactivité ; le message est transporté directement par la trame Ethernet (sans IP).
+- L'émetteur et la cible apprennent chacun l'adresse de l'autre.
+
+### ICMP
+
+- Contrôle et erreurs ; encapsulé dans IP (protocole $1$) ; signale sans corriger ; pas d'ICMP en réponse à un ICMP d'erreur.
+- `ping` : echo ; `traceroute` : TTL croissant et messages « temps dépassé ».
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Ping entre deux réseaux.</b> Pour chaque saut : ARP si la MAC du prochain équipement est inconnue (requête diffusée, réponse unicast), puis envoi de la trame ; écrire les étapes dans l'ordre.
+2. <b>Tables MAC d'un switch.</b> Ne garder que les adresses <b>source</b> des trames qui passent par ce switch (les adresses de l'autre côté du routeur n'apparaissent jamais).
+3. <b>Table ARP d'une machine.</b> Uniquement ses voisins directs (passerelle, machines du même réseau).
+4. <b>Décoder une trace.</b> Type Ethernet, puis opération ARP ou champs IP, puis type ICMP.
+
+<h2 id="astuces">Astuces</h2>
+
+- Pour savoir quelle MAC est demandée : on résout toujours l'adresse du <b>prochain saut</b>, pas celle de la destination finale.
+- Liaison série entre routeurs : pas d'adresse MAC, donc pas d'ARP sur ce lien (exemple de l'examen 2025).
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Un routeur ne transmet pas une diffusion de couche 2 : la requête ARP de PC1 n'atteint pas PC3 au-delà du routeur ; c'est le routeur qui répond avec la MAC de son interface.
+- ICMP n'est pas encapsulé directement dans Ethernet : il passe par IP.
+- RARP ne met pas à jour le cache ARP.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="ip" themes={["arp"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Address_Resolution_Protocol" titre="Wikipédia, Address Resolution Protocol" />
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Internet_Control_Message_Protocol" titre="Wikipédia, Internet Control Message Protocol">types et codes ICMP, ping et traceroute.</Ressource>
+<Ressource type="simulation" href="https://www.wireshark.org/" titre="Wireshark">observer une requête ARP et un ping en direct.</Ressource>
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ip4" />

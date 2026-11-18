@@ -82,7 +82,34 @@ export const proba: Subject = {
   ],
 };
 
-export const subjects: Subject[] = [signal, proba];
+export const ip: Subject = {
+  slug: "ip",
+  name: "Réseaux locaux et IP",
+  pages: [
+    { href: "/ip", label: "Accueil Réseaux IP", title: "Réseaux locaux et IP", group: "Accueil" },
+    { href: "/ip/cours-ch1", label: "Ch. 1 — Ethernet", title: "Ch. 1 — Réseaux locaux Ethernet", group: "Cours", track: true },
+    { href: "/ip/cours-ch2", label: "Ch. 2 — IPv4", title: "Ch. 2 — La couche réseau : le protocole IPv4", group: "Cours", track: true },
+    { href: "/ip/cours-ch3", label: "Ch. 3 — Sous-réseaux, routage", title: "Ch. 3 — Sous-réseaux, VLSM et routage", group: "Cours", track: true },
+    { href: "/ip/cours-ch4", label: "Ch. 4 — ARP et ICMP", title: "Ch. 4 — Protocoles ARP et ICMP", group: "Cours", track: true },
+    { href: "/ip/td1", label: "TD 1 — Ethernet", title: "TD 1 — Ethernet, CSMA/CD, commutation", group: "TD" },
+    { href: "/ip/td2", label: "TD 2 — IPv4", title: "TD 2 — Adressage IPv4 et sous-réseaux", group: "TD" },
+    { href: "/ip/td3", label: "TD 3 — ARP, ICMP", title: "TD 3 — ARP et ICMP", group: "TD" },
+    { href: "/ip/qcm", label: "QCM", title: "QCM de réseaux", group: "TD" },
+    { href: "/ip/examens", label: "Tous les examens", title: "Examens corrigés", group: "Examens" },
+    { href: "/ip/exam-2025", label: "2025", title: "Examen du 7 janvier 2025", group: "Examens" },
+    { href: "/ip/exam-2024", label: "2024", title: "Examen du 2 janvier 2024", group: "Examens" },
+    { href: "/ip/exam-2023", label: "2023", title: "Examen du 3 janvier 2023", group: "Examens" },
+    { href: "/ip/exam-2022", label: "2022", title: "Examen du 4 janvier 2022", group: "Examens" },
+    { href: "/ip/exam-2021", label: "2021", title: "Examen « 2021 » (daté du 4 février 2020)", group: "Examens" },
+    { href: "/ip/resume", label: "Vue d'ensemble et statistiques", title: "Résumés et statistiques d'examens", group: "Résumés" },
+    { href: "/ip/resume-ch1", label: "Ch. 1 — Ethernet", title: "Résumé du chapitre 1", group: "Résumés" },
+    { href: "/ip/resume-ch2", label: "Ch. 2 — IPv4", title: "Résumé du chapitre 2", group: "Résumés" },
+    { href: "/ip/resume-ch3", label: "Ch. 3 — Sous-réseaux", title: "Résumé du chapitre 3", group: "Résumés" },
+    { href: "/ip/resume-ch4", label: "Ch. 4 — ARP et ICMP", title: "Résumé du chapitre 4", group: "Résumés" },
+  ],
+};
+
+export const subjects: Subject[] = [signal, proba, ip];
 
 export type Period = {
   id: string;
@@ -99,7 +126,7 @@ export const periods: Period[] = [
     subjects: [
       { name: "Théorie du signal", slug: "signal", icon: "∿" },
       { name: "Probabilités", slug: "proba", icon: "🎲" },
-      { name: "Réseaux IP", icon: "🌐" },
+      { name: "Réseaux IP", slug: "ip", icon: "🌐" },
       { name: "Antennes", icon: "📡" },
       { name: "Systèmes d'exploitation", icon: "🐧" },
       { name: "Algorithmique", icon: "🧩" },
