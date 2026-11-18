@@ -1,0 +1,133 @@
+Scripts des labs Packet Tracer CCNA 1 (voir /cisco/labs). Ecrits de memoire, non executes dans Packet Tracer.
+
+===== Lab 1 : Configuration de base d'un switch - S1 =====
+enable
+configure terminal
+hostname S1
+no ip domain-lookup
+enable secret class
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exit
+line vty 0 15
+ password cisco
+ login
+ exit
+service password-encryption
+banner motd #Acces reserve aux personnes autorisees#
+interface vlan 1
+ ip address 192.168.1.2 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 192.168.1.1
+end
+copy running-config startup-config
+
+===== Lab 2 : Deux réseaux locaux reliés par un routeur - R1 =====
+enable
+configure terminal
+hostname R1
+no ip domain-lookup
+enable secret class
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exit
+line vty 0 4
+ password cisco
+ login
+ exit
+service password-encryption
+banner motd #Acces reserve#
+interface gigabitethernet 0/0
+ description LAN 1
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+ exit
+interface gigabitethernet 0/1
+ description LAN 2
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown
+ end
+copy running-config startup-config
+
+===== Lab 3 : Plan d'adressage VLSM et deux routeurs - R1 =====
+enable
+configure terminal
+hostname R1
+interface gigabitethernet 0/0
+ description LAN A
+ ip address 192.168.50.1 255.255.255.192
+ no shutdown
+ exit
+interface gigabitethernet 0/1
+ description LAN B
+ ip address 192.168.50.65 255.255.255.224
+ no shutdown
+ exit
+interface serial 0/0/0
+ description WAN 1 vers R2
+ ip address 192.168.50.113 255.255.255.252
+ clock rate 64000
+ no shutdown
+ exit
+! option (au-delà du programme ITN) : route statique vers le LAN C
+ip route 192.168.50.96 255.255.255.240 192.168.50.114
+end
+copy running-config startup-config
+
+===== Lab 3 : Plan d'adressage VLSM et deux routeurs - R2 =====
+enable
+configure terminal
+hostname R2
+interface gigabitethernet 0/0
+ description LAN C
+ ip address 192.168.50.97 255.255.255.240
+ no shutdown
+ exit
+interface serial 0/0/0
+ description WAN 1 vers R1
+ ip address 192.168.50.114 255.255.255.252
+ no shutdown
+ exit
+! option : route par défaut vers R1 (couvre les LAN A et B)
+ip route 0.0.0.0 0.0.0.0 192.168.50.113
+end
+copy running-config startup-config
+
+===== Lab 4 : Adressage IPv6 et SLAAC - R1 =====
+enable
+configure terminal
+hostname R1
+ipv6 unicast-routing
+interface gigabitethernet 0/0
+ ipv6 address 2001:db8:acad:1::1/64
+ ipv6 address fe80::1 link-local
+ no shutdown
+ exit
+interface gigabitethernet 0/1
+ ipv6 address 2001:db8:acad:2::1/64
+ ipv6 address fe80::1 link-local
+ no shutdown
+ end
+copy running-config startup-config
+
+===== Lab 8 : Sécuriser un équipement et dépanner - R1 =====
+enable
+configure terminal
+ip domain-name exemple.local
+username admin secret Pass123
+crypto key generate rsa modulus 1024
+ip ssh version 2
+line vty 0 4
+ transport input ssh
+ login local
+ exec-timeout 5 0
+ exit
+login block-for 120 attempts 3 within 60
+security passwords min-length 10
+end
+copy running-config startup-config

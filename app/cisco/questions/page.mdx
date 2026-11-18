@@ -1,0 +1,63 @@
+export const metadata = {
+  title: "Vos questions de cours",
+  description: "Réponses aux questions posées dans les notes personnelles : adresse MAC et adresse IP, switch de couche 2 et multicouche, hub, répéteur, concentrateur et point d'accès, port et interface.",
+};
+
+# Vos questions de cours
+
+<p className="sub">Les questions notées dans vos fichiers `questions.docx` et `ccna1.docx` (dossier `S1/cisco`), avec une réponse à chacune. Ce sont des réponses de cours ; elles ne viennent pas du contenu NetAcad, que je n'ai pas.</p>
+
+<h2 id="mac-ip">1. Pourquoi une adresse MAC alors que chaque PC a déjà une adresse IP ?</h2>
+
+Les deux adresses ne servent pas à la même chose.
+
+- L'<b>adresse IP</b> (couche 3) est <b>logique</b> et dépend de l'emplacement dans le réseau : elle peut changer (DHCP, changement de réseau). Elle sert à acheminer un paquet de bout en bout, à travers plusieurs réseaux.
+- L'<b>adresse MAC</b> (couche 2) identifie l'<b>interface</b> sur le lien local. Une trame ne sait pas lire une adresse IP : les switchs, les cartes réseau et le Wi-Fi décident avec la MAC. Sans elle, une carte ne saurait pas si la trame lui est destinée.
+- <b>ARP</b> fait le lien : pour envoyer à l'IP voisine, l'hôte demande « quelle MAC porte cette IP ? ». À chaque routeur, la trame est refaite avec de nouvelles adresses MAC, alors que les adresses IP restent celles des extrémités.
+
+Analogie du cours : la MAC est le nom d'une personne, l'IP son adresse postale. Voir [chapitre 4 du cours Sup'Com](/ip/cours-ch4) et le [module 9](/cisco/m9).
+
+<h2 id="switch-multicouche">2. Switch LAN (couche 2) ou switch multicouche ?</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Switch de couche 2</th>
+<th>Switch multicouche (couche 3)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Décision</td><td>adresse MAC, table MAC</td><td>adresse MAC <b>et</b> adresse IP</td></tr>
+<tr><td>Routage entre réseaux</td><td>non : il faut un routeur</td><td>oui, entre VLAN ou sous-réseaux, avec des interfaces virtuelles (SVI) ou des ports routés</td></tr>
+<tr><td>Domaines de diffusion</td><td>un seul (sans VLAN)</td><td>peut les séparer en routant</td></tr>
+<tr><td>Vitesse de routage</td><td>—</td><td>routage en matériel, très rapide, utilisé en cœur de réseau d'entreprise</td></tr>
+<tr><td>Dans ITN</td><td>étudié (modules 2 et 7)</td><td>seulement évoqué ; vu en CCNA 2 et 3</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Un switch multicouche ne remplace pas toujours un routeur : il ne fait ni NAT ni liaisons WAN dans la plupart des cas.
+
+<h2 id="hub-repeteur">3. Hub, répéteur, concentrateur, point d'accès</h2>
+
+- <b>Répéteur</b> (couche 1) : régénère et retransmet le signal pour allonger la distance ; deux ports.
+- <b>Hub</b> et <b>concentrateur</b> : ce sont deux noms du même équipement (<i>hub</i> en anglais, concentrateur en français). C'est un répéteur multiport (couche 1) : il retransmet les bits reçus sur tous les autres ports ; l'ensemble forme <b>un seul domaine de collision</b> en half duplex.
+- <b>Switch :</b> couche 2, un domaine de collision par port.
+- <b>Point d'accès</b> (AP) : relie des clients <b>sans fil</b> au réseau câblé (couche 2). Il traduit entre 802.11 (Wi-Fi) et 802.3 (Ethernet). Les clients partagent le support radio et utilisent CSMA/CA.
+
+<h2 id="port-interface">4. Différence entre port et interface</h2>
+
+- Le <b>port</b> est la prise physique (le connecteur RJ-45 d'un switch ou d'un routeur).
+- L'<b>interface</b> est l'objet logique du système associé à ce port, auquel on applique la configuration : `interface fastethernet 0/1`, adresse IP, `no shutdown`. Sur Cisco, on dit souvent « port » pour un switch et « interface » pour un routeur, mais les deux mots désignent le même élément physique.
+- Une interface peut être <b>virtuelle</b> (sans prise) : la SVI `interface vlan 1`, l'interface de bouclage `loopback`.
+- Ne pas confondre avec le <b>port TCP/UDP</b> de la couche transport (un nombre de $0$ à $65535$ qui désigne un service : $80$ pour HTTP).
+
+<h2 id="glossaire">Notes de ccna1.docx</h2>
+
+- <b>Hôte :</b> tout ordinateur connecté à un réseau et qui participe directement aux communications ; on dit aussi périphérique final ; certains hôtes sont des <b>clients</b>.
+- Une adresse IP identifie l'hôte et le <b>réseau</b> auquel il est connecté.
+- <b>Serveur :</b> ordinateur équipé de logiciels pour fournir des informations (courrier, pages web) à d'autres périphériques finaux.
+
+Ces trois notes sont exactes et correspondent au [module 1](/cisco/m1).

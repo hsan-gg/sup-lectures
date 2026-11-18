@@ -1,0 +1,499 @@
+export const metadata = {
+  title: "Labs Packet Tracer",
+  description: "Huit laboratoires Packet Tracer pour le CCNA 1 : configuration de base, routeur, VLSM, IPv6, ARP et MAC, ICMP, services, sécurité et dépannage, avec scripts de configuration à coller.",
+};
+
+# Labs Packet Tracer
+
+<p className="sub">Huit laboratoires pour s'entraîner aux activités Packet Tracer de NetAcad. <b>Je n'ai pas accès aux fichiers `.pka` et `.pkt` de NetAcad</b> (ils sont derrière votre compte) : ces labs sont mes propres manipulations, avec des scripts de configuration à coller dans le CLI. Les adresses du lab 3 sont vérifiées par calcul ; les commandes sont écrites de mémoire pour l'IOS de Packet Tracer et n'ont pas été exécutées dans Packet Tracer : en cas de message d'erreur, vérifier le modèle d'équipement et les noms d'interfaces.</p>
+
+<h2 id="mode-emploi">Mode d'emploi</h2>
+
+- Packet Tracer est gratuit avec un compte NetAcad (cours « Introduction à Packet Tracer »). Équipements : routeur 1941 (interfaces `GigabitEthernet0/0` et `0/1`, module HWIC-2T pour les ports série), switch 2960 (`FastEthernet0/1…`), PC et serveur génériques.
+- Câbles : <b>droit</b> pour PC–switch et switch–routeur, <b>croisé</b> pour PC–routeur ou switch–switch (l'option « Automatically Choose Connection Type » règle cela), <b>série DCE</b> entre routeurs, <b>console</b> pour l'administration.
+- Coller un script : onglet CLI de l'équipement, appuyer sur Entrée pour arriver à l'invite, puis coller. Les lignes commençant par `!` sont des commentaires.
+- Chaque lab se fait d'abord <b>de mémoire</b>, puis on compare au script. Les scripts sont aussi téléchargeables : <a href="/cisco/pt/labs-ccna1.txt">tous les scripts en un fichier texte</a>.
+
+<h2 id="lab1">Lab 1 (M2) : Configuration de base d'un switch</h2>
+
+<b>Objectif.</b> Configurer un switch (nom, mots de passe, bannière, adresse de gestion), enregistrer et tester depuis un PC.
+
+```
+PC1 ---(droit)--- S1 (Fa0/1)
+```
+
+<b>Matériel.</b> 1 switch 2960, 1 PC, 1 câble droit cuivre (PC1 Fastethernet0 vers S1 Fa0/1).
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Équipement</th><th>Interface</th><th>Adresse</th><th>Masque</th><th>Passerelle</th></tr>
+</thead>
+<tbody>
+<tr><td>PC1</td><td>carte réseau</td><td>192.168.1.10</td><td>255.255.255.0</td><td>192.168.1.1</td></tr>
+<tr><td>S1</td><td>VLAN 1</td><td>192.168.1.2</td><td>255.255.255.0</td><td>192.168.1.1</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Étapes.</b>
+
+1. Placer le switch et le PC, les relier avec un câble droit. Sur PC1 : onglet Desktop, IP Configuration, saisir les valeurs du tableau.
+2. Ouvrir le CLI de S1 (onglet CLI) et coller la configuration.
+3. Sur PC1 (Command Prompt) : `ping 192.168.1.2`. Les premiers paquets peuvent échouer le temps de l'ARP.
+4. Depuis PC1 : `telnet 192.168.1.2`, saisir `cisco`, puis `enable` et `class`.
+
+<b>Configuration de S1.</b>
+
+```
+enable
+configure terminal
+hostname S1
+no ip domain-lookup
+enable secret class
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exit
+line vty 0 15
+ password cisco
+ login
+ exit
+service password-encryption
+banner motd #Acces reserve aux personnes autorisees#
+interface vlan 1
+ ip address 192.168.1.2 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 192.168.1.1
+end
+copy running-config startup-config
+```
+
+<b>Vérifications.</b>
+
+- `show running-config` : le mot de passe des lignes est chiffré (type 7) grâce à `service password-encryption`.
+- `show ip interface brief` : `Vlan1` en `up/up` avec l'adresse 192.168.1.2.
+- `show mac address-table` : l'adresse MAC de PC1 apparaît sur Fa0/1 après le ping.
+- Éteindre S1 puis le rallumer sans avoir enregistré montre l'importance de `copy running-config startup-config`.
+
+<b>Pour aller plus loin.</b> Retirer la commande `login` des lignes vty : que se passe-t-il à la connexion Telnet ?
+
+<h2 id="lab2">Lab 2 (M10) : Deux réseaux locaux reliés par un routeur</h2>
+
+<b>Objectif.</b> Configurer les interfaces d'un routeur, les passerelles des hôtes et vérifier la table de routage.
+
+```
+PC1, PC2 -- S1 -- R1(G0/0)      R1(G0/1) -- S2 -- PC3
+```
+
+<b>Matériel.</b> 1 routeur 1941, 2 switchs 2960, 3 PC. Câbles droits (PC–switch, switch–routeur).
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Équipement</th><th>Interface</th><th>Adresse</th><th>Masque</th><th>Passerelle</th></tr>
+</thead>
+<tbody>
+<tr><td>R1</td><td>G0/0</td><td>192.168.10.1</td><td>255.255.255.0</td><td>—</td></tr>
+<tr><td>R1</td><td>G0/1</td><td>192.168.20.1</td><td>255.255.255.0</td><td>—</td></tr>
+<tr><td>PC1</td><td>carte</td><td>192.168.10.10</td><td>255.255.255.0</td><td>192.168.10.1</td></tr>
+<tr><td>PC2</td><td>carte</td><td>192.168.10.11</td><td>255.255.255.0</td><td>192.168.10.1</td></tr>
+<tr><td>PC3</td><td>carte</td><td>192.168.20.10</td><td>255.255.255.0</td><td>192.168.20.1</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Étapes.</b>
+
+1. Construire la topologie, régler les adresses des PC comme dans le tableau (les switchs n'ont pas besoin de configuration pour cette manipulation).
+2. Attendre que les liens passent au vert (la négociation peut prendre quelques secondes), puis coller la configuration de R1.
+3. Tester : PC1 vers PC2 (même réseau) puis PC1 vers PC3 (autre réseau, passe par R1).
+
+<b>Configuration de R1.</b>
+
+```
+enable
+configure terminal
+hostname R1
+no ip domain-lookup
+enable secret class
+line console 0
+ password cisco
+ login
+ logging synchronous
+ exit
+line vty 0 4
+ password cisco
+ login
+ exit
+service password-encryption
+banner motd #Acces reserve#
+interface gigabitethernet 0/0
+ description LAN 1
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+ exit
+interface gigabitethernet 0/1
+ description LAN 2
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown
+ end
+copy running-config startup-config
+```
+
+<b>Vérifications.</b>
+
+- `show ip interface brief` sur R1 : G0/0 et G0/1 en `up/up`.
+- `show ip route` : deux routes `C` (réseaux connectés) et deux routes `L` (adresses locales /32).
+- Sur PC1 : `arp -a` après un ping vers PC3 : l'entrée de la passerelle 192.168.10.1 apparaît, pas celle de PC3.
+- Sur PC1, changer la passerelle en 192.168.10.2 : le ping vers PC3 échoue, celui vers PC2 réussit.
+
+<b>Pour aller plus loin.</b> Éteindre G0/1 avec `shutdown` : que voit PC1 en pingant PC3 ? Comparer avec un PC3 débranché.
+
+<h2 id="lab3">Lab 3 (M11) : Plan d'adressage VLSM et deux routeurs</h2>
+
+<b>Objectif.</b> Appliquer un plan VLSM sur 192.168.50.0/24 et vérifier les liaisons directes (puis, en option, joindre deux LAN par des routes statiques).
+
+```
+PC-A, PC-B -- R1(G0/0, G0/1)  R1(S0/0/0) ==WAN1== R2(S0/0/0)  R2(G0/0) -- PC-C
+```
+
+<b>Matériel.</b> 2 routeurs 1941 avec module HWIC-2T pour les ports série (éteindre le routeur pour insérer le module), 3 PC, éventuellement des switchs. Câble série DCE côté R1.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Réseau</th><th>Adresse</th><th>Masque</th><th>Équipements</th></tr>
+</thead>
+<tbody>
+<tr><td>LAN A (60 hôtes)</td><td>192.168.50.0/26</td><td>255.255.255.192</td><td>R1 G0/0 : .1 ; hôtes .2 à .62</td></tr>
+<tr><td>LAN B (28 hôtes)</td><td>192.168.50.64/27</td><td>255.255.255.224</td><td>R1 G0/1 : .65 ; hôtes .66 à .94</td></tr>
+<tr><td>LAN C (12 hôtes)</td><td>192.168.50.96/28</td><td>255.255.255.240</td><td>R2 G0/0 : .97 ; hôtes .98 à .110</td></tr>
+<tr><td>WAN 1</td><td>192.168.50.112/30</td><td>255.255.255.252</td><td>R1 S0/0/0 : .113 ; R2 S0/0/0 : .114</td></tr>
+<tr><td>WAN 2 (réserve)</td><td>192.168.50.116/30</td><td>255.255.255.252</td><td>pour un troisième routeur</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Étapes.</b>
+
+1. Retrouver le plan à la main avant de lire le tableau : trier les besoins (60, 28, 12, 2, 2), calculer les bits d'hôte (6, 5, 4, 2, 2), placer les blocs à la suite.
+2. Hôtes : PC-A 192.168.50.2/26 passerelle .1 ; PC-B 192.168.50.66/27 passerelle .65 ; PC-C 192.168.50.98/28 passerelle .97.
+3. Coller les configurations. Le côté qui porte le câble DCE reçoit `clock rate`.
+4. Tester d'abord les liaisons directes (R1 vers R2 : `ping 192.168.50.114`), puis PC-A vers PC-C.
+
+<b>Configuration de R1.</b>
+
+```
+enable
+configure terminal
+hostname R1
+interface gigabitethernet 0/0
+ description LAN A
+ ip address 192.168.50.1 255.255.255.192
+ no shutdown
+ exit
+interface gigabitethernet 0/1
+ description LAN B
+ ip address 192.168.50.65 255.255.255.224
+ no shutdown
+ exit
+interface serial 0/0/0
+ description WAN 1 vers R2
+ ip address 192.168.50.113 255.255.255.252
+ clock rate 64000
+ no shutdown
+ exit
+! option (au-delà du programme ITN) : route statique vers le LAN C
+ip route 192.168.50.96 255.255.255.240 192.168.50.114
+end
+copy running-config startup-config
+```
+
+<b>Configuration de R2.</b>
+
+```
+enable
+configure terminal
+hostname R2
+interface gigabitethernet 0/0
+ description LAN C
+ ip address 192.168.50.97 255.255.255.240
+ no shutdown
+ exit
+interface serial 0/0/0
+ description WAN 1 vers R1
+ ip address 192.168.50.114 255.255.255.252
+ no shutdown
+ exit
+! option : route par défaut vers R1 (couvre les LAN A et B)
+ip route 0.0.0.0 0.0.0.0 192.168.50.113
+end
+copy running-config startup-config
+```
+
+<b>Vérifications.</b>
+
+- `show ip interface brief` : les interfaces série en `up/up` seulement si les deux côtés sont configurés et `no shutdown`.
+- `show ip route` sur R1 : routes `C` pour les trois réseaux connectés et une route `S` (option).
+- Sans les routes statiques, PC-A ne joint pas PC-C : c'est le comportement attendu (le routage est vu en CCNA 2).
+- `show controllers serial 0/0/0` indique quel côté est DCE.
+
+<b>Pour aller plus loin.</b> Réduire LAN B à 14 hôtes : quel préfixe suffit et quelle adresse libère-t-on ?
+
+<h2 id="lab4">Lab 4 (M12) : Adressage IPv6 et SLAAC</h2>
+
+<b>Objectif.</b> Configurer des adresses IPv6 globales et link-local sur un routeur et observer l'autoconfiguration des PC.
+
+```
+PC1 -- S1 -- R1(G0/0)      R1(G0/1) -- S2 -- PC2
+```
+
+<b>Matériel.</b> 1 routeur, 2 switchs, 2 PC. Aucun équipement à configurer en IPv4.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Interface</th><th>Adresse IPv6</th><th>Remarque</th></tr>
+</thead>
+<tbody>
+<tr><td>R1 G0/0</td><td>2001:db8:acad:1::1/64</td><td>FE80::1 (link-local)</td></tr>
+<tr><td>R1 G0/1</td><td>2001:db8:acad:2::1/64</td><td>FE80::1 (link-local)</td></tr>
+<tr><td>PC1, PC2</td><td>autoconfiguration (SLAAC)</td><td>identifiant d'interface EUI-64</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Étapes.</b>
+
+1. Sur chaque PC : Desktop, IP Configuration, section IPv6 Configuration, choisir « Automatic » (laisser l'IPv4 vide).
+2. Coller la configuration de R1. `ipv6 unicast-routing` active le routage IPv6 et l'envoi des annonces de routeur (RA).
+3. Lire sur chaque PC l'adresse globale obtenue et l'adresse link-local, puis `ping` de PC1 vers l'adresse IPv6 de PC2.
+
+<b>Configuration de R1.</b>
+
+```
+enable
+configure terminal
+hostname R1
+ipv6 unicast-routing
+interface gigabitethernet 0/0
+ ipv6 address 2001:db8:acad:1::1/64
+ ipv6 address fe80::1 link-local
+ no shutdown
+ exit
+interface gigabitethernet 0/1
+ ipv6 address 2001:db8:acad:2::1/64
+ ipv6 address fe80::1 link-local
+ no shutdown
+ end
+copy running-config startup-config
+```
+
+<b>Vérifications.</b>
+
+- `show ipv6 interface brief` : une adresse link-local `FE80::1` et une adresse globale par interface.
+- Le préfixe /64 des PC est celui annoncé par R1 ; les 64 bits suivants viennent de l'adresse MAC (EUI-64 : insertion de FFFE et inversion du 7e bit).
+- `show ipv6 route` : routes `C` et `L` pour les deux réseaux.
+
+<b>Pour aller plus loin.</b> Retirer `ipv6 unicast-routing` : les PC obtiennent-ils encore une adresse globale ? Que remarque-t-on ?
+
+<h2 id="lab5">Lab 5 (M7, M9) : Observer ARP et la table MAC en mode simulation</h2>
+
+<b>Objectif.</b> Suivre pas à pas une requête ARP puis un ping, et lire les tables du switch et de l'hôte.
+
+```
+PC1 -- S1 -- PC2 (et PC3 sur S1)
+```
+
+<b>Matériel.</b> 1 switch, 3 PC dans le même réseau 192.168.1.0/24 (PC1 .10, PC2 .11, PC3 .12), aucune configuration du switch.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Équipement</th><th>Adresse</th><th>Masque</th><th>Passerelle</th></tr>
+</thead>
+<tbody>
+<tr><td>PC1</td><td>192.168.1.10</td><td>255.255.255.0</td><td>—</td></tr>
+<tr><td>PC2</td><td>192.168.1.11</td><td>255.255.255.0</td><td>—</td></tr>
+<tr><td>PC3</td><td>192.168.1.12</td><td>255.255.255.0</td><td>—</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Étapes.</b>
+
+1. Passer en mode Simulation (bouton en bas à droite) et, dans Edit Filters, ne garder que ARP et ICMP.
+2. Sur PC1 (Command Prompt) : `arp -a` (vide), puis `ping 192.168.1.11`. Avancer avec « Capture / Forward ».
+3. Cliquer sur les enveloppes : lire l'adresse MAC destination de la requête ARP (diffusion `FFFF.FFFF.FFFF`), le champ opération, puis la réponse unicast.
+4. Voir S1 inonder la requête sur tous les ports sauf celui d'arrivée, et PC3 l'ignorer.
+5. Après le ping : `arp -a` sur PC1 et `show mac address-table` sur S1.
+
+<b>Vérifications.</b>
+
+- La requête ARP atteint PC2 et PC3 ; seule la réponse (unicast) revient vers PC1.
+- La table MAC de S1 contient PC1 et PC2 (adresses sources vues), PC3 seulement s'il a émis une trame.
+- Le premier paquet d'un ping est souvent perdu ou plus lent : il contient la résolution ARP.
+
+<b>Pour aller plus loin.</b> Vider le cache (`arp -d`) et refaire un ping : combien de temps l'entrée reste-t-elle utilisée ?
+
+<h2 id="lab6">Lab 6 (M13) : Ping, traceroute et messages ICMP</h2>
+
+<b>Objectif.</b> Utiliser ping et tracert, lire les messages ICMP et reconnaître les symptômes d'une panne.
+
+```
+Topologie du lab 3 (PC-A, R1, R2, PC-C) avec les routes statiques
+```
+
+<b>Matériel.</b> Laboratoire 3 terminé avec ses routes statiques.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Élément</th><th>Valeur</th><th>Détail</th></tr>
+</thead>
+<tbody>
+<tr><td>Trajet</td><td>PC-A (192.168.50.2) vers PC-C (192.168.50.98)</td><td>tracert attendu : 192.168.50.1, puis 192.168.50.114, puis 192.168.50.98</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Étapes.</b>
+
+1. Sur PC-A : `ping 192.168.50.98` puis `tracert 192.168.50.98`.
+2. Passer en simulation avec le filtre ICMP et suivre un echo request jusqu'à PC-C.
+3. Sur R2, éteindre l'interface LAN : `interface gigabitethernet 0/0` puis `shutdown`. Refaire le ping depuis PC-A.
+4. Remettre `no shutdown`, puis supprimer sur R1 la route statique (`no ip route …`) et refaire le ping.
+
+<b>Vérifications.</b>
+
+- Dans tracert, chaque saut répond « temps dépassé » (type 11) : le TTL des sondes vaut 1, 2, 3…
+- Selon la panne, PC-A reçoit une réponse « destination inaccessible » d'un routeur ou un délai dépassé : noter la différence et l'adresse qui répond.
+- `show ip route` sur le routeur concerné confirme l'absence ou la présence de la route.
+
+<b>Pour aller plus loin.</b> Écrire pour chaque panne le message observé, l'adresse source du message et la couche concernée.
+
+<h2 id="lab7">Lab 7 (M14, M15) : Services : DHCP, DNS et web</h2>
+
+<b>Objectif.</b> Configurer un serveur DHCP et DNS dans Packet Tracer et vérifier la résolution de noms.
+
+```
+Server0, PC1, PC2 -- S1 -- R1(G0/0)
+```
+
+<b>Matériel.</b> Le lab 2 (côté LAN 1 seulement) plus un serveur sur S1.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Élément</th><th>Valeur</th><th>Masque</th><th>Passerelle et DNS</th></tr>
+</thead>
+<tbody>
+<tr><td>Server0</td><td>192.168.10.100</td><td>255.255.255.0</td><td>192.168.10.1</td></tr>
+<tr><td>Pool DHCP</td><td>début 192.168.10.50, 50 adresses</td><td>255.255.255.0</td><td>passerelle 192.168.10.1, DNS 192.168.10.100</td></tr>
+<tr><td>DNS</td><td>www.exemple.local</td><td></td><td>192.168.10.100</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Étapes.</b>
+
+1. Sur Server0 : Desktop, IP Configuration, adresse statique comme dans le tableau.
+2. Server0, onglet Services, DHCP : activer (On), créer le pool avec la passerelle, le DNS, l'adresse de départ et le masque, puis Save.
+3. Services, DNS : activer, ajouter un enregistrement A `www.exemple.local` vers 192.168.10.100. Services, HTTP : activer.
+4. Sur PC1 et PC2 : IP Configuration, choisir DHCP. Relever l'adresse, la passerelle et le DNS reçus.
+5. Sur PC1 : `nslookup www.exemple.local`, puis navigateur Web Browser vers `http://www.exemple.local`.
+
+<b>Vérifications.</b>
+
+- Les PC reçoivent des adresses à partir de 192.168.10.50, avec passerelle et DNS corrects.
+- `nslookup` renvoie 192.168.10.100 ; la page par défaut du serveur s'affiche.
+- En simulation, filtrer DHCP : repérer Discover (diffusion), Offer, Request, Ack et les ports UDP 67 et 68.
+- Le DHCP ne sort pas du LAN 1 : un PC du LAN 2 n'obtiendrait rien (relais DHCP vu en CCNA 2).
+
+<b>Pour aller plus loin.</b> Mettre le début du pool à 192.168.10.100 : quel conflit apparaît avec le serveur ?
+
+<h2 id="lab8">Lab 8 (M16, M17) : Sécuriser un équipement et dépanner</h2>
+
+<b>Objectif.</b> Activer SSH, protéger l'accès, puis retrouver cinq pannes sur le réseau du lab 2.
+
+```
+Topologie du lab 2
+```
+
+<b>Matériel.</b> Lab 2 terminé et fonctionnel. IOS avec chiffrement (par défaut sur les 1941 et 2960 de Packet Tracer).
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Équipement</th><th>Rôle</th><th>Compte</th><th>Mode</th></tr>
+</thead>
+<tbody>
+<tr><td>R1</td><td>accès distant</td><td>utilisateur admin, mot de passe Pass123 (exemple)</td><td>SSH uniquement</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Étapes.</b>
+
+1. Coller la configuration SSH sur R1 (la génération de la clé peut demander quelques secondes).
+2. Depuis PC1 : `ssh -l admin 192.168.10.1`. Vérifier que `telnet 192.168.10.1` est refusé.
+3. Sur le switch : `shutdown` sur les ports inutilisés.
+4. Panne n° 1 à 5 : introduire une par une les erreurs du tableau ci-dessous (ou demander à un camarade de le faire) puis les retrouver sans regarder la solution.
+
+<b>Configuration de R1.</b>
+
+```
+enable
+configure terminal
+ip domain-name exemple.local
+username admin secret Pass123
+crypto key generate rsa modulus 1024
+ip ssh version 2
+line vty 0 4
+ transport input ssh
+ login local
+ exec-timeout 5 0
+ exit
+login block-for 120 attempts 3 within 60
+security passwords min-length 10
+end
+copy running-config startup-config
+```
+
+<b>Vérifications.</b>
+
+- `show ip ssh` : SSH activé, version 2.
+- `show running-config | section line vty` : `transport input ssh` et `login local`.
+- `show users` sur R1 pendant une session.
+
+<b>Pour aller plus loin.</b> Tableau des cinq pannes à introduire puis à diagnostiquer :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>N°</th><th>Panne introduite</th><th>Symptôme</th><th>Diagnostic</th><th>Correction</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Passerelle d'un PC remplacée par 192.168.10.2</td><td>LAN joignable, autres réseaux non</td><td>`ipconfig` sur le PC ; `ping` de la passerelle échoue</td><td>Corriger la passerelle</td></tr>
+<tr><td>2</td><td>Masque d'un PC mis à 255.255.255.128 (au lieu de /24)</td><td>certains hôtes du LAN joignables, d'autres non</td><td>`ipconfig /all` ; comparer le réseau calculé</td><td>Corriger le masque</td></tr>
+<tr><td>3</td><td>`shutdown` sur R1 G0/1</td><td>aucun accès au LAN 2</td><td>`show ip interface brief` : administratively down</td><td>`no shutdown`</td></tr>
+<tr><td>4</td><td>Duplex forcé en half sur un seul côté d'un lien</td><td>lien actif, débit très faible, collisions</td><td>`show interfaces` : erreurs, duplex différent des deux côtés</td><td>Remettre l'auto-négociation ou aligner les duplex</td></tr>
+<tr><td>5</td><td>Adresse DNS fausse sur le serveur DHCP</td><td>ping par IP réussit, par nom échoue</td><td>`nslookup`, `ipconfig /all` : DNS incorrect</td><td>Corriger le pool DHCP puis renouveler (`ipconfig /renew`)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="liens">Ressources</h2>
+
+<Ressources>
+
+<Ressource type="simulation" href="https://www.netacad.com/courses/packet-tracer" titre="Cisco Packet Tracer">téléchargement avec un compte NetAcad.</Ressource>
+
+<Ressource type="cours" href="https://www.netacad.com/courses/networking/ccna-introduction-networks" titre="Cours CCNA : Introduction to Networks">page officielle du cours sur NetAcad.</Ressource>
+
+<Ressource type="simulation" href="https://www.gns3.com/" titre="GNS3">émulateur libre d'équipements réels (autre approche que Packet Tracer).</Ressource>
+
+</Ressources>
