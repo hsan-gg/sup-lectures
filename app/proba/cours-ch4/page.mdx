@@ -1,0 +1,127 @@
+export const metadata = {
+  title: "Ch. 4 — Processus de Poisson",
+  description: "Cours de F. Abdelkefi, Sup'Com · processus de comptage, accroissements indépendants et stationnaires, loi de Poisson, temps d'inter-arrivées, moments",
+};
+
+# Chapitre 4 — Processus aléatoire de Poisson
+
+<p className="sub">Cours de F. Abdelkefi, Sup'Com (6 décembre 2024) · processus de comptage, définition, loi de $N(t)$, temps d'attente exponentiels, moments d'ordre 1 et 2</p>
+
+<h2 id="comptage">1. Processus de comptage</h2>
+
+Le processus de Poisson, noté $N(t)$, décrit la réalisation dans le temps de certains événements : naissances, appels, arrivées de clients, paquets reçus. $N(t)$ est le <b>nombre d'événements survenus dans $[0,t]$</b>, avec $t\ge0$ et $N(0)=0$.
+
+- $N(t)\in\mathbb N$ ;
+- sa trajectoire est en escalier, <b>non décroissante</b> et croît de $1$ à chaque événement ;
+- $N(u+t)-N(u)$ est l'<b>accroissement</b> du processus sur l'intervalle $[u,u+t[$.
+
+<h2 id="definition">2. Définition</h2>
+
+<Def>
+
+$N(t)$ est un <b>processus de Poisson d'intensité $\lambda>0$</b> si :
+
+1. <b>Accroissements indépendants</b> : pour $0\le t_1<t_2<\dots<t_n$, les variables $N(t_2)-N(t_1),\ N(t_3)-N(t_2),\dots,N(t_n)-N(t_{n-1})$ sont (globalement) indépendantes : les nombres d'événements dans des intervalles de temps <b>disjoints</b> sont indépendants.
+2. <b>Stationnarité des accroissements</b> : pour tous $t,h\ge0$, $N(t+h)-N(t)$ a la même loi que $N(h)$ : elle ne dépend que de la <b>longueur</b> de l'intervalle.
+
+</Def>
+
+<Thm>
+
+Si $N(t)$ est un processus de Poisson d'intensité $\lambda$, alors $N(t)$ suit une loi de Poisson :
+
+$$
+P\big(N(t)=n\big)=\frac{(\lambda t)^n}{n!}\,e^{-\lambda t},\qquad t>0,\ n\in\mathbb N .
+$$
+
+</Thm>
+
+$\lambda$ est l'<b>intensité</b> (ou densité) du processus : le nombre moyen d'événements par unité de temps. Comme $N(t)\sim\mathcal P(\lambda t)$ :
+
+$$
+E[N(t)]=\lambda t,\qquad \operatorname{var}N(t)=\lambda t,\qquad N(t+h)-N(t)\sim\mathcal P(\lambda h).
+$$
+
+<h3 id="ex-probas">Exemple : calculs de probabilités</h3>
+
+Des appels arrivent à raison de $\lambda=3$ par minute.
+
+- Exactement $5$ appels en $2$ minutes : $N(2)\sim\mathcal P(6)$, $P(N(2)=5)=e^{-6}\frac{6^5}{5!}\approx0{,}1606$.
+- Aucun appel pendant $30$ secondes : $N(0{,}5)\sim\mathcal P(1{,}5)$, $P=e^{-1{,}5}\approx0{,}2231$.
+- Intervalles disjoints : le nombre d'appels entre $0$ et $1$ minute et celui entre $5$ et $6$ minutes sont <b>indépendants</b>, chacun de loi $\mathcal P(3)$ ; la probabilité de « un appel dans chaque » est le produit $\big(3e^{-3}\big)^2$.
+
+<h2 id="inter-arrivees">3. Temps d'attente entre événements</h2>
+
+<Thm>
+
+Le temps d'attente $T=T_n-T_{n-1}$ entre deux événements successifs suit une loi <b>exponentielle</b> de paramètre $\lambda$ ; les temps d'inter-arrivées sont <b>indépendants et de même loi</b>.
+
+</Thm>
+
+<b>Démonstration.</b> Soit $T_n$ l'instant du $n$-ième événement ($T_0=0$). Attendre plus de $t$ après un événement revient à n'avoir aucun événement dans un intervalle de longueur $t$ :
+
+$$
+P(T>t)=P\big(N(t)=0\big)=e^{-\lambda t},\qquad\text{donc}\qquad F_T(t)=1-e^{-\lambda t},\quad f_T(t)=\lambda e^{-\lambda t}\,\mathbf 1_{\mathbb R_+}(t).
+$$
+
+Conséquences :
+
+- $E[T]=\frac1\lambda$ : si les événements arrivent $3$ fois par minute, ils sont séparés de $\frac13$ minute en moyenne.
+- L'instant du $n$-ième événement $T_n=\sum_{k=1}^n(T_k-T_{k-1})$ est une somme de $n$ exponentielles indépendantes (loi d'Erlang) : $P(T_n\le t)=1-\sum_{k=0}^{n-1}e^{-\lambda t}\frac{(\lambda t)^k}{k!}=P\big(N(t)\ge n\big)$.
+- Absence de mémoire : $P(T>s+t\mid T>s)=P(T>t)$.
+
+<Piege>
+
+Ne pas confondre les deux lois : le <b>nombre</b> d'événements dans $[0,t]$ est de <b>Poisson</b> de paramètre $\lambda t$ ; le <b>temps</b> entre deux événements est <b>exponentiel</b> de paramètre $\lambda$.
+
+</Piege>
+
+<h2 id="moments">4. Moments d'ordre 2 et non-stationnarité</h2>
+
+Pour $t_1\le t_2$, on écrit $N(t_2)=N(t_1)+\big[N(t_2)-N(t_1)\big]$ avec un accroissement indépendant de $N(t_1)$. Donc
+
+$$
+R^c_{NN}(t_1,t_2)=\operatorname{cov}\big(N(t_1),N(t_2)\big)=\operatorname{var}N(t_1)=\lambda\min(t_1,t_2),
+$$
+
+$$
+R_{NN}(t_1,t_2)=\lambda\min(t_1,t_2)+\lambda^2t_1t_2 .
+$$
+
+(Vérification par simulation avec $\lambda=2$, $t_1=1$, $t_2=3$ : covariance $\approx2{,}00=\lambda t_1$.) La moyenne $\lambda t$ dépend de $t$ : <b>un processus de Poisson n'est pas stationnaire</b>, même si ses accroissements le sont.
+
+<h2 id="complements">5. Compléments utiles</h2>
+
+- <b>Superposition</b> : la somme de deux processus de Poisson indépendants d'intensités $\lambda_1$ et $\lambda_2$ est un processus de Poisson d'intensité $\lambda_1+\lambda_2$.
+- <b>Amincissement</b> : si chaque événement est conservé avec probabilité $p$, indépendamment des autres, les événements conservés forment un processus de Poisson d'intensité $p\lambda$.
+- <b>Sachant $N(t)=n$</b>, les instants des $n$ événements sont répartis comme les statistiques d'ordre de $n$ variables uniformes sur $[0,t]$.
+
+(Ces trois résultats classiques ne figurent pas dans les diapositives ; ils sont utiles pour les exercices.)
+
+<h2 id="methodes">6. Méthodes à retenir</h2>
+
+1. <b>Probabilité sur $[0,t]$.</b> Identifier $\lambda t$ puis appliquer la loi de Poisson.
+2. <b>Plusieurs intervalles disjoints.</b> Multiplier les probabilités (accroissements indépendants), chaque intervalle ayant sa propre longueur.
+3. <b>Intervalles qui se chevauchent.</b> Découper en intervalles disjoints avant de calculer.
+4. <b>Temps d'attente.</b> Passer par $P(T>t)=P(N(t)=0)=e^{-\lambda t}$.
+5. <b>Covariance.</b> $\operatorname{cov}(N(t_1),N(t_2))=\lambda\min(t_1,t_2)$.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="pr4" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="pr4" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/proba/cours/pa2-processus-poisson.pdf" titre="Chapitre 2 (processus) de F. Abdelkefi : processus de Poisson">diapositives du 6 décembre 2024, 5 pages.</Ressource>
+
+</Ressources>

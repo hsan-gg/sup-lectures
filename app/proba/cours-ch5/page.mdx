@@ -1,0 +1,154 @@
+export const metadata = {
+  title: "Ch. 5 — Chaînes de Markov",
+  description: "Cours de F. Abdelkefi, Sup'Com · propriété de Markov, matrice de transition, Chapman-Kolmogorov, loi d'état, loi stationnaire, chaîne régulière",
+};
+
+# Chapitre 5 — Processus aléatoire de Markov
+
+<p className="sub">Cours de F. Abdelkefi, Sup'Com (13 décembre 2024) · chaînes de Markov à temps discret, matrice de transition, Chapman-Kolmogorov, loi stationnaire</p>
+
+<h2 id="definition">1. Chaîne de Markov</h2>
+
+<Def>
+
+Un processus $X(t)$ est un <b>processus de Markov</b> (ou <b>chaîne de Markov</b>) si, pour tous instants $t_1<t_2<\dots<t_n$, la loi conditionnelle de $X(t_n)$ sachant le passé ne dépend que du dernier état connu :
+
+$$
+P\big(X(t_n)=x_n\mid X(t_1)=x_1,\dots,X(t_{n-1})=x_{n-1}\big)=P\big(X(t_n)=x_n\mid X(t_{n-1})=x_{n-1}\big).
+$$
+
+</Def>
+
+Autrement dit : <b>connaissant le présent, le futur est indépendant du passé</b>. L'ensemble $S$ des valeurs possibles est l'<b>espace des états</b>. On s'intéresse aux chaînes à temps discret avec $S=\{1,\dots,m\}$ et aux <b>probabilités de transition</b>
+
+$$
+p_{ij}=P(X_{n+1}=j\mid X_n=i).
+$$
+
+Une chaîne est <b>homogène</b> si les probabilités de transition ne dépendent pas de l'instant $n$ : $P(X_{n+1}=j\mid X_n=i)=P(X_1=j\mid X_0=i)$. Dans toute la suite, la chaîne est homogène.
+
+<h2 id="matrice">2. Matrice de transition et graphe</h2>
+
+<Def>
+
+La <b>matrice de transition</b> $\pi=[p_{ij}]_{i,j=1..m}$ a pour coefficient $p_{ij}$ la probabilité d'aller de l'état $i$ à l'état $j$ en un pas. Elle est <b>stochastique</b> : $p_{ij}\ge0$ et chaque <b>ligne</b> somme à $1$ : $\sum_{j=1}^mp_{ij}=1$.
+
+</Def>
+
+Le <b>graphe</b> de la chaîne a pour sommets les états ; une flèche de $i$ vers $j$ est pondérée par $p_{ij}$ (on ne trace que les $p_{ij}>0$).
+
+<Piege>
+
+Les lignes somment à $1$, pas les colonnes. Une matrice dont les colonnes somment à $1$ est la transposée d'une matrice de transition (convention « vecteur colonne »).
+
+</Piege>
+
+<h2 id="chapman">3. Équation de Chapman-Kolmogorov</h2>
+
+<Thm>
+
+Pour $0\le n<u<s$ et tous états $i,j$ :
+
+$$
+P(X_s=j\mid X_n=i)=\sum_{k\in S}P(X_s=j\mid X_u=k)\,P(X_u=k\mid X_n=i).
+$$
+
+</Thm>
+
+<b>Démonstration.</b> On décompose selon l'état $k$ à l'instant $u$ : $P(X_s=j\mid X_n=i)=\sum_k\frac{P(X_s=j,X_u=k,X_n=i)}{P(X_n=i)}$ puis on applique la propriété de Markov, qui permet de remplacer $P(X_s=j\mid X_n=i,X_u=k)$ par $P(X_s=j\mid X_u=k)$.
+
+Pour une chaîne homogène, la matrice de transition en $n$ pas est la puissance $\pi^{(n)}=\pi^n$ : la probabilité d'aller de $i$ à $j$ en $n$ pas est le coefficient $(i,j)$ de $\pi^n$.
+
+<h2 id="lois">4. Loi conjointe et loi d'état</h2>
+
+La loi conjointe d'une chaîne homogène est déterminée par la loi initiale et la matrice de transition :
+
+$$
+P(X_0=i_0,X_1=i_1,\dots,X_n=i_n)=P(X_0=i_0)\,p_{i_0i_1}\,p_{i_1i_2}\cdots p_{i_{n-1}i_n}.
+$$
+
+Le <b>vecteur d'état</b> (ligne) à l'instant $n$ est $p_n=\big[P(X_n=1),\dots,P(X_n=m)\big]$. Par la formule des probabilités totales, pour une chaîne homogène :
+
+$$
+p_n=p_0\,\pi^n .
+$$
+
+<h3 id="ex-meteo">Exemple : un climat à trois états</h3>
+
+Dans un pays, il ne fait jamais beau deux jours de suite. Après un jour de beau temps ($B$), il pleut ($P$) ou il neige ($N$) avec autant de chances. Après la pluie ou la neige, il y a une chance sur deux que le temps reste le même ; sinon il change, et une fois sur deux ce changement mène au beau temps. La matrice de transition (états dans l'ordre $B,P,N$) est
+
+$$
+\pi=\begin{pmatrix}0&\tfrac12&\tfrac12\\[1mm]\tfrac14&\tfrac12&\tfrac14\\[1mm]\tfrac14&\tfrac14&\tfrac12\end{pmatrix}.
+$$
+
+Si le premier jour est beau ($p_0=(1,0,0)$), la loi à deux jours est $p_2=p_0\pi^2=\big(\tfrac14,\tfrac38,\tfrac38\big)$ : la probabilité qu'il neige dans deux jours est $\frac38$ (calcul vérifié).
+
+<h2 id="asymptotique">5. Comportement asymptotique</h2>
+
+<Def>
+
+Un vecteur de probabilité $p$ est une <b>loi stationnaire</b> si $p=p\,\pi$ : si $X_0\sim p$, alors $X_n\sim p$ pour tout $n$.
+
+</Def>
+
+<Def>
+
+La matrice $\pi$ est <b>régulière</b> s'il existe $n_0$ tel que $\pi^{n_0}$ a tous ses termes strictement positifs : on peut aller de n'importe quel état à n'importe quel autre en exactement $n_0$ pas.
+
+</Def>
+
+Exemple du cours : $\pi=\begin{pmatrix}0&1&0\\0&0&1\\\frac12&\frac12&0\end{pmatrix}$ est régulière, car
+
+$$
+\pi^5=\begin{pmatrix}\frac14&\frac14&\frac12\\\frac14&\frac12&\frac14\\\frac18&\frac38&\frac12\end{pmatrix}
+$$
+
+a tous ses termes strictement positifs.
+
+<Thm>
+
+(Admis.) Si $\pi$ est régulière, $\pi^n$ converge vers une matrice $\pi^\infty$ dont <b>toutes les lignes sont égales</b> à un vecteur $p_\infty$. Ce vecteur est stationnaire ($p_\infty=p_\infty\pi$) et c'est le <b>seul</b> vecteur stationnaire. Quelle que soit la loi initiale, $p_n\to p_\infty$.
+
+</Thm>
+
+<b>Calcul de la loi stationnaire.</b> On résout $p=p\pi$ avec $\sum_ip_i=1$ (le système $p(\pi-I)=0$ est de rang $m-1$ ; on remplace une équation par la normalisation).
+
+- Chaîne à deux états $\pi=\begin{pmatrix}1-a&a\\b&1-b\end{pmatrix}$ : $p_\infty=\Big(\dfrac{b}{a+b},\ \dfrac{a}{a+b}\Big)$.
+- Exemple du cours : $p_1=\frac12p_3$, $p_2=p_1+\frac12p_3$, $p_3=p_2$ avec $\sum p_i=1$ donnent $p_\infty=(0{,}2;\ 0{,}4;\ 0{,}4)$. Vérifié : les lignes de $\pi^{60}$ valent $(0{,}2;\ 0{,}4;\ 0{,}4)$.
+- Climat à trois états : $p_\infty=\big(\frac15,\frac25,\frac25\big)$, soit $20\ \%$ de jours de beau temps à long terme.
+
+<h2 id="vocabulaire">6. Vocabulaire complémentaire</h2>
+
+- Deux états <b>communiquent</b> si on peut passer de l'un à l'autre (dans les deux sens) avec une probabilité positive ; une chaîne est <b>irréductible</b> si tous ses états communiquent.
+- Un état $i$ est <b>absorbant</b> si $p_{ii}=1$ : on ne le quitte plus.
+- Une chaîne régulière est irréductible ; la réciproque est fausse (une chaîne <b>périodique</b>, comme $1\leftrightarrow2$ avec $p_{12}=p_{21}=1$, est irréductible mais pas régulière : $\pi^n$ ne converge pas, bien que $p=(\frac12,\frac12)$ soit stationnaire).
+
+(Ces notions sont des compléments aux diapositives.)
+
+<h2 id="methodes">7. Méthodes à retenir</h2>
+
+1. <b>Montrer que c'est une chaîne de Markov.</b> Vérifier que le lendemain ne dépend que d'aujourd'hui, puis lister les états.
+2. <b>Écrire la matrice.</b> Ligne $=$ état de départ ; contrôler que chaque ligne somme à $1$.
+3. <b>Loi à l'instant $n$.</b> $p_n=p_0\pi^n$ ; pour $n$ petit, multiplier le vecteur ligne par $\pi$ à chaque pas.
+4. <b>Loi stationnaire.</b> Résoudre $p=p\pi$ avec $\sum p_i=1$.
+5. <b>Régularité.</b> Chercher $n_0$ tel que $\pi^{n_0}>0$, ou vérifier que tous les états communiquent et qu'un état a une boucle ($p_{ii}>0$).
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="pr5" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="pr5" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/proba/cours/pa3-processus-markov.pdf" titre="Chapitre 3 (processus) de F. Abdelkefi : processus de Markov">diapositives du 13 décembre 2024, 9 pages.</Ressource>
+
+</Ressources>

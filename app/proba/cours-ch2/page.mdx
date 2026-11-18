@@ -1,0 +1,209 @@
+export const metadata = {
+  title: "Ch. 2 — Convergence de suites de variables aléatoires",
+  description: "Cours de F. Abdelkefi, Sup'Com · convergences en moyenne, en probabilité, presque sûre et en loi, inégalités, lois des grands nombres, théorème de la limite centrale",
+};
+
+# Chapitre 2 — Convergence d'une suite de variables aléatoires
+
+<p className="sub">Cours de F. Abdelkefi, Sup'Com (novembre 2024) · quatre modes de convergence, inégalités de Markov et de Bienaymé-Tchebychev, lois des grands nombres, théorème de la limite centrale</p>
+
+<h2 id="modes">1. Les quatre modes de convergence</h2>
+
+On dispose d'une suite de variables aléatoires réelles $(X_n)$ et d'une variable $X$. Que signifie « $X_n$ est voisin de $X$ pour $n$ grand » ? Il y a quatre réponses, de la plus forte à la plus faible :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Notation</th>
+<th>Définition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>En moyenne d'ordre $k$ ($k=1$ : en moyenne ; $k=2$ : quadratique)</td>
+<td>$X_n\xrightarrow{m}X$, $X_n\xrightarrow{m.q.}X$</td>
+<td>$E\big[|X_n-X|^k\big]\to0$</td>
+</tr>
+<tr>
+<td>En probabilité</td>
+<td>$X_n\xrightarrow{p}X$</td>
+<td>$\forall\epsilon>0,\ P(|X_n-X|\ge\epsilon)\to0$</td>
+</tr>
+<tr>
+<td>Presque sûre</td>
+<td>$X_n\xrightarrow{p.s.}X$</td>
+<td>$P\big(\lim_nX_n=X\big)=1$</td>
+</tr>
+<tr>
+<td>En loi</td>
+<td>$X_n\xrightarrow{L}X$</td>
+<td>$F_{X_n}(t)\to F_X(t)$ en tout point de continuité de $F_X$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+La convergence en moyenne et en probabilité n'exige pas l'indépendance des $X_n$.
+
+<h2 id="tchebychev">2. Inégalités de Markov et de Bienaymé-Tchebychev</h2>
+
+<Thm>
+
+<b>Markov.</b> Si $X\ge0$ et $a>0$ : $\ P(X\ge a)\le\dfrac{E[X]}{a}$. Plus généralement, si $|X|^r$ a une espérance, $P(|X|^r\ge a)\le\dfrac{E[|X|^r]}{a}$.
+
+</Thm>
+
+<Thm>
+
+<b>Bienaymé-Tchebychev.</b> Si $X$ a une variance $\sigma_X^2$, pour tout $k>0$ :
+
+$$
+P\big(|X-E[X]|>k\sigma_X\big)\le\frac1{k^2},\qquad\text{ou}\qquad P\big(|X-E[X]|>k\big)\le\frac{\sigma_X^2}{k^2}.
+$$
+
+</Thm>
+
+Ces bornes sont valables pour <b>toute</b> loi, donc souvent larges : pour une gaussienne, $P(|X-m|>2\sigma)\approx0{,}0455$ alors que Tchebychev donne seulement $\le0{,}25$.
+
+<h2 id="moyenne-proba">3. Convergence en moyenne et en probabilité</h2>
+
+<Thm>
+
+Si $E[X_n]\to c$ et $\operatorname{var}(X_n)\to0$, alors $X_n\xrightarrow{p}c$.
+
+</Thm>
+
+<b>Démonstration.</b> D'après Tchebychev, $P(|X_n-E[X_n]|>k)\le\frac{\operatorname{var}(X_n)}{k^2}\to0$, et $E[X_n]\to c$ donne $P(|X_n-c|>k)\to0$.
+
+<Thm>
+
+$X_n\xrightarrow{m.q.}c\ \Longleftrightarrow\ \big(E[X_n]\to c\ \text{ et }\ \operatorname{var}(X_n)\to0\big)$.
+
+</Thm>
+
+La preuve est une décomposition biais-variance : $E\big[(X_n-c)^2\big]=\operatorname{var}(X_n)+\big(E[X_n]-c\big)^2$.
+
+<h3 id="implications">Implications entre les modes</h3>
+
+$$
+\text{p.s.}\ \Longrightarrow\ \text{en probabilité}\ \Longrightarrow\ \text{en loi},\qquad\text{m.q.}\ \Longrightarrow\ \text{en moyenne}\ \Longrightarrow\ \text{en probabilité}.
+$$
+
+L'implication de la convergence en moyenne ($k=1$ ou $2$) vers la convergence en probabilité découle de Markov : $P(|X_n-X|\ge a)\le\frac{E[|X_n-X|^k]}{a^k}$. <b>Aucune réciproque n'est vraie en général.</b> Cas particulier utile : si la limite est une <b>constante</b>, la convergence en loi équivaut à la convergence en probabilité.
+
+<h3 id="contre-exemples">Deux suites à connaître</h3>
+
+<b>Exemple 1.</b> $P(Y_n=n^2)=\frac1n$ et $P(Y_n=0)=1-\frac1n$.
+
+- Pour tout $\epsilon>0$ et $n\ge1$ (avec $n^2\ge\epsilon$), $P(Y_n\ge\epsilon)=\frac1n\to0$ : $Y_n\xrightarrow{p}0$.
+- Mais $E[Y_n]=n^2\cdot\frac1n=n\to\infty$ : pas de convergence en moyenne. Et $\operatorname{var}(Y_n)=n^3-n^2=n^2(n-1)$ : pas de convergence en moyenne quadratique.
+
+<b>Exemple 2.</b> $P(Z_n=1)=\frac1{n^2}$ et $P(Z_n=0)=1-\frac1{n^2}$. Ici $E[Z_n]=\frac1{n^2}\to0$, $E[Z_n^2]=\frac1{n^2}\to0$ : $Z_n\to0$ en moyenne, en moyenne quadratique et en probabilité. Elle converge aussi presque sûrement (Borel-Cantelli, section suivante).
+
+<Piege>
+
+« Converge en probabilité » ne dit rien sur la moyenne : une valeur rare mais énorme (comme $n^2$ avec probabilité $\frac1n$) casse la convergence en moyenne sans empêcher celle en probabilité.
+
+</Piege>
+
+<h2 id="ps">4. Convergence presque sûre</h2>
+
+$X_n\xrightarrow{p.s.}X$ signifie que l'ensemble $\{\omega\in\Omega:\ \lim_nX_n(\omega)=X(\omega)\}$ est un événement de probabilité $1$ : presque toute trajectoire converge.
+
+<Thm>
+
+<b>Condition suffisante (Borel-Cantelli).</b> Si pour tout $\epsilon>0$, la série $\sum_{n\ge1}P(|X_n-X|>\epsilon)$ converge, alors $X_n\xrightarrow{p.s.}X$.
+
+</Thm>
+
+Application à l'exemple 2 : $\sum\frac1{n^2}<\infty$ (série de Riemann d'exposant $2>1$), donc $Z_n\xrightarrow{p.s.}0$. Pour l'exemple 1, $\sum\frac1n$ diverge : le critère ne s'applique pas.
+
+Rappels utiles : $\sum\frac1{n^\alpha}$ converge si et seulement si $\alpha>1$. Règle de d'Alembert pour $u_n\ge0$ : si $\lim\frac{u_{n+1}}{u_n}=l$, la série converge pour $l<1$, diverge pour $l>1$, et on ne peut pas conclure pour $l=1$.
+
+<h2 id="loi">5. Convergence en loi</h2>
+
+Trois caractérisations équivalentes de $X_n\xrightarrow{L}X$ :
+
+1. $\lim_nF_{X_n}(t)=F_X(t)$ en tout point $t$ où $F_X$ est continue ;
+2. $\lim_n\phi_{X_n}(w)=\phi_X(w)$ pour tout $w$ (fonctions caractéristiques) ;
+3. $\lim_nE[g(X_n)]=E[g(X)]$ pour toute fonction $g$ continue bornée.
+
+<h3 id="exemple-poisson">Exemple : de la binomiale à Poisson</h3>
+
+Soit $X_n\sim\mathcal B\big(n,p_n=\frac\lambda n\big)$. Sa fonction caractéristique est
+
+$$
+\phi_{X_n}(w)=\big[p_ne^{iw}+1-p_n\big]^n=\Big[1+\frac{\lambda}{n}\big(e^{iw}-1\big)\Big]^n\ \xrightarrow[n\to\infty]{}\ e^{\lambda(e^{iw}-1)},
+$$
+
+qui est la fonction caractéristique de la loi de Poisson $\mathcal P(\lambda)$. Donc $X_n\xrightarrow{L}\mathcal P(\lambda)$. Vérification numérique pour $\lambda=2$, $n=2000$ : $P(X_n=0,1,2,3)=0{,}1352;\ 0{,}2707;\ 0{,}2708;\ 0{,}1805$ contre $0{,}1353;\ 0{,}2707;\ 0{,}2707;\ 0{,}1804$ pour Poisson.
+
+<h3 id="exemple-max">Exemple : le maximum d'uniformes (examen 2025)</h3>
+
+Soient $U_1,\dots,U_n$ indépendantes uniformes sur $[0,1]$, $M_n=\max(U_1,\dots,U_n)$ et $X_n=n(1-M_n)$.
+
+- $F_{M_n}(x)=P(M_n\le x)=x^n$ pour $x\in[0,1]$ (toutes les $U_i\le x$, par indépendance).
+- $F_{X_n}(x)=P\big(M_n\ge1-\frac xn\big)=1-\big(1-\frac xn\big)^n$ pour $0\le x\le n$.
+- Quand $n\to\infty$, $\big(1-\frac xn\big)^n\to e^{-x}$, donc $F_{X_n}(x)\to1-e^{-x}$ : $X_n\xrightarrow{L}X\sim\mathcal E(1)$ (loi exponentielle de paramètre $1$).
+
+Vérification par simulation ($n=200$) : $P(X_n\le1)=0{,}633$ contre $1-e^{-1}=0{,}632$.
+
+<h2 id="grands-nombres">6. Lois des grands nombres</h2>
+
+Soit $(X_n)$ une suite de variables <b>indépendantes et de même loi</b> (i.i.d.) d'espérance $m$, et $M_n=\frac1n\sum_{k=1}^nX_k$.
+
+<Thm>
+
+<b>Loi faible des grands nombres</b> : $M_n\xrightarrow{p}m$. <b>Loi forte</b> : $M_n\xrightarrow{p.s.}m$.
+
+</Thm>
+
+La loi faible se prouve avec la section 3 : $E[M_n]=m$ et $\operatorname{var}(M_n)=\frac{\sigma^2}{n}\to0$ (si la variance existe).
+
+<h2 id="tlc">7. Théorème de la limite centrale</h2>
+
+<Thm>
+
+Soit $(X_n)$ i.i.d. de moyenne $m$ et de variance $\sigma^2$, et $S_n=\sum_{k=1}^nX_k$. Alors
+
+$$
+U_n=\frac{S_n-nm}{\sigma\sqrt n}\ \xrightarrow{L}\ U\sim\mathcal N(0,1).
+$$
+
+</Thm>
+
+On l'utilise sous la forme : $S_n\approx\mathcal N(nm,\ n\sigma^2)$ et $M_n\approx\mathcal N\big(m,\ \frac{\sigma^2}n\big)$ pour $n$ grand.
+
+<b>Exemple.</b> Somme de $12$ uniformes sur $[0,1]$ : $m=\frac12$, $\sigma^2=\frac1{12}$, donc $S_{12}-6$ est approximativement $\mathcal N(0,1)$. Simulation : $P(S_{12}-6\le1)=0{,}839$ contre $0{,}841$ pour la gaussienne.
+
+<b>Exemple : sondage.</b> Pour estimer une proportion $p$ avec une marge de $3\ \%$ à $95\ \%$ de confiance, on veut $1{,}96\sqrt{\frac{p(1-p)}{n}}\le0{,}03$. Dans le pire cas $p=\frac12$ : $n\ge\big(\frac{1{,}96\times0{,}5}{0{,}03}\big)^2\approx1067$ personnes.
+
+<h2 id="methodes">8. Méthodes à retenir</h2>
+
+1. <b>Convergence en probabilité vers une constante.</b> Calculer $E[X_n]$ et $\operatorname{var}(X_n)$ : moyenne vers $c$ et variance vers $0$ suffisent.
+2. <b>Convergence en moyenne quadratique.</b> Calculer $E\big[(X_n-X)^2\big]=\operatorname{var}+\text{biais}^2$.
+3. <b>Convergence presque sûre.</b> Chercher $\sum P(|X_n-X|>\epsilon)<\infty$ (Borel-Cantelli).
+4. <b>Convergence en loi.</b> Soit calculer $F_{X_n}(t)$ puis sa limite (maximum, minimum), soit calculer $\phi_{X_n}(w)$ puis sa limite (sommes).
+5. <b>Contre-exemple de non-convergence en moyenne.</b> Construire une valeur grande de faible probabilité, comme $n^2$ avec probabilité $\frac1n$.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="pr2" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="pr2" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/proba/cours/chap5-convergence.pdf" titre="Chapitre 5 de F. Abdelkefi : convergence d'une suite de variables aléatoires">diapositives du 14 novembre 2024, 14 pages.</Ressource>
+
+</Ressources>

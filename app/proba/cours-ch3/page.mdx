@@ -1,0 +1,270 @@
+export const metadata = {
+  title: "Ch. 3 — Processus aléatoires",
+  description: "Cours de F. Abdelkefi, Sup'Com · processus aléatoires, moments, stationnarité (SSS, SSL), ergodicité, densité spectrale de puissance, bruit blanc",
+};
+
+# Chapitre 3 — Introduction aux processus aléatoires
+
+<p className="sub">Cours de F. Abdelkefi, Sup'Com (29 novembre 2024) · définition, lois temporelles, moments, stationnarité, ergodicité, densité spectrale de puissance</p>
+
+<h2 id="definition">1. Qu'est-ce qu'un processus aléatoire ?</h2>
+
+<Def>
+
+Un <b>processus aléatoire</b> (PA, ou processus stochastique) est une famille $\{X(t,\omega)\}$ de variables aléatoires indexée par le temps $t\in T$, où $\omega$ est un élément d'un espace de probabilité $(\Omega,\mathcal A,P)$ :
+
+$$
+X:\ T\times\Omega\to\mathbb R\ (\text{ou }\mathbb C,\ \mathbb R^N\dots),\qquad (t,\omega)\mapsto X(t,\omega)=X_t(\omega)=X(t).
+$$
+
+</Def>
+
+- $T=\mathbb Z$ : processus à <b>temps discret</b> ; $T=\mathbb R$ : processus à <b>temps continu</b>.
+- Pour $t=t_0$ fixé, $\omega\mapsto X(t_0,\omega)$ est une variable aléatoire : la <b>$t_0$-section</b>.
+- Pour $\omega=\omega_0$ fixé, $t\mapsto X(t,\omega_0)$ est une fonction du temps : la <b>trajectoire</b> (ou réalisation).
+
+Exemple : l'onde reçue $X(t,\omega)=A(\omega)\cos\big(2\pi f_0t+\varphi(\omega)\big)$ où l'amplitude $A$ et la phase $\varphi$ sont aléatoires.
+
+<h2 id="lois">2. Lois temporelles et processus gaussien</h2>
+
+Un processus est caractérisé par ses <b>lois temporelles</b> : pour tout $n$ et tous instants $t_1,\dots,t_n$, la fonction de répartition conjointe
+
+$$
+F_X(x_1,\dots,x_n;t_1,\dots,t_n)=P\big(X(t_1)\le x_1,\dots,X(t_n)\le x_n\big),
+$$
+
+et la densité conjointe $p_X=\frac{\partial^nF_X}{\partial x_1\cdots\partial x_n}$ quand elle existe. L'ordre $1$ est $F_X(x;t)$, l'ordre $2$ est $F_X(x_1,x_2;t_1,t_2)$.
+
+<Def>
+
+Un processus est <b>gaussien</b> si pour tous instants $(t_1,\dots,t_n)$, le vecteur $\big(X(t_1),\dots,X(t_n)\big)^T$ est un vecteur gaussien.
+
+</Def>
+
+En pratique ces lois sont rarement connues et on ne dispose que d'un nombre fini d'échantillons : on travaille avec des <b>moments</b>.
+
+<h2 id="moments">3. Moments statistiques</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Grandeur</th>
+<th>Définition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Moyenne</td>
+<td>$m_X(t)=E[X(t)]$</td>
+</tr>
+<tr>
+<td>Autocorrélation</td>
+<td>$R_{XX}(t_1,t_2)=E\big[X(t_1)X(t_2)^*\big]$</td>
+</tr>
+<tr>
+<td>Autocovariance</td>
+<td>$R^c_{XX}(t_1,t_2)=\operatorname{cov}\big(X(t_1),X(t_2)\big)=R_{XX}(t_1,t_2)-m_X(t_1)m_X(t_2)^*$</td>
+</tr>
+<tr>
+<td>Intercorrélation de $X$ et $Y$</td>
+<td>$R_{XY}(t_1,t_2)=E\big[X(t_1)Y(t_2)^*\big]$</td>
+</tr>
+<tr>
+<td>Intercovariance</td>
+<td>$R^c_{XY}(t_1,t_2)=R_{XY}(t_1,t_2)-m_X(t_1)m_Y(t_2)^*$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+Un processus est <b>centré</b> si $m_X=0$.
+
+<Thm>
+
+<b>Propriétés de l'autocorrélation.</b>
+
+1. $R_{XX}(t,t)=\operatorname{var}X(t)+|m_X(t)|^2\ge|m_X(t)|^2$.
+2. Symétrie hermitienne : $R_{XX}(t_1,t_2)=R_{XX}(t_2,t_1)^*$.
+3. Inégalité de Schwarz : $|R_{XX}(t_1,t_2)|^2\le R_{XX}(t_1,t_1)\,R_{XX}(t_2,t_2)$.
+4. Caractère non négatif : $\sum_{i,j}\lambda_i\lambda_j^*R_{XX}(t_i,t_j)\ge0$ pour tous instants et tous scalaires $\lambda_i$.
+
+</Thm>
+
+La propriété 4 vient de $E\big[|\sum_i\lambda_iX(t_i)|^2\big]\ge0$ ; la propriété 3 de la positivité du déterminant de la matrice $2\times2$ de ces moments.
+
+<h3 id="ex-affine">Exemple : une droite aléatoire</h3>
+
+Soit $X(t)=a+bt$ avec $a\sim\mathcal N(m_a,\sigma_a^2)$ et $b\sim\mathcal N(m_b,\sigma_b^2)$. Alors $m_X(t)=m_a+m_bt$ et
+
+$$
+R_{XX}(t_1,t_2)=E[a^2]+(t_1+t_2)E[ab]+t_1t_2E[b^2]=\sigma_a^2+m_a^2+\big(\operatorname{cov}(a,b)+m_am_b\big)(t_1+t_2)+(\sigma_b^2+m_b^2)\,t_1t_2,
+$$
+
+$$
+R^c_{XX}(t_1,t_2)=\sigma_a^2+\operatorname{cov}(a,b)\,(t_1+t_2)+\sigma_b^2\,t_1t_2 .
+$$
+
+La moyenne dépend de $t$ : ce processus n'est pas stationnaire.
+
+<h2 id="stationnarite">4. Stationnarité</h2>
+
+<Def>
+
+<b>Stationnarité au sens strict (SSS).</b> Toutes les lois temporelles sont invariantes par translation du temps :
+
+$$
+f_X(x_1,\dots,x_n;t_1,\dots,t_n)=f_X(x_1,\dots,x_n;t_1+\tau,\dots,t_n+\tau),\qquad\forall\tau.
+$$
+
+</Def>
+
+<Def>
+
+<b>Stationnarité au sens large (SSL)</b>, ou à l'ordre $2$ : 
+
+1. $m_X(t)=m_X$ ne dépend pas du temps ;
+2. $R_{XX}(t_1,t_2)=R_{XX}(\tau)$ ne dépend que de $\tau=t_2-t_1$.
+
+</Def>
+
+On a $R_{XX}(\tau)=R^c_{XX}(\tau)+|m_X|^2$. <b>SSS $\Rightarrow$ SSL</b> (si les moments d'ordre 2 existent), mais la réciproque est fausse en général. Elle est vraie pour un <b>processus gaussien</b>, dont la loi est entièrement déterminée par la moyenne et la covariance.
+
+<Thm>
+
+<b>Propriétés d'un processus SSL.</b>
+
+1. $R_{XX}(\tau)=R_{XX}(-\tau)^*$ ; si $X$ est réel, $R_{XX}$ est <b>paire</b>.
+2. Positivité : $\sum_{k,m}a_ka_m^*R_{XX}(m-k)\ge0$.
+3. Inégalité de Cauchy : $|R_{XX}(\tau)|\le R_{XX}(0)$.
+4. $R_{XX}(0)=E[|X(t)|^2]$ est la <b>puissance</b> du processus.
+
+</Thm>
+
+<Piege>
+
+Le cours énonce aussi $\lim_{\tau\to\infty}R_{XX}(\tau)=|m_X|^2$, vrai quand $X(t)$ et $X(t+\tau)$ deviennent décorrélées pour $\tau$ grand (processus « à mémoire courte »). Ce n'est <b>pas général</b> : l'exemple ci-dessous a $R_{XX}(\tau)=\cos(\omega\tau)$, qui n'a pas de limite.
+
+</Piege>
+
+<h3 id="ex-cossin">Exemple : $a\cos\omega t+b\sin\omega t$</h3>
+
+Soit $X(t)=a\cos(\omega t)+b\sin(\omega t)$, avec $a,b$ non corrélées, centrées, de variance $1$. Alors $E[X(t)]=0$ et
+
+$$
+R_{XX}(t,t+\tau)=\cos(\omega t)\cos(\omega(t+\tau))+\sin(\omega t)\sin(\omega(t+\tau))=\cos(\omega\tau).
+$$
+
+Le processus est SSL (ordre $1$ et $2$), de puissance $R_{XX}(0)=1$.
+
+<h3 id="ex-cosphase">Exemple : $a\cos(2\pi f_0t+\theta)$ (TD 5)</h3>
+
+Soit $X(t)=a\cos(2\pi f_0t+\theta)$ avec $a,f_0$ constants et $\theta$ de fonction caractéristique $\Phi(u)=E[e^{iu\theta}]$.
+
+- Moyenne : $m_X(t)=a\,\operatorname{Re}\big(e^{i2\pi f_0t}\Phi(1)\big)$, constante pour tout $t$ si et seulement si $\Phi(1)=0$.
+- Autocorrélation : $R_{XX}(t,t+\tau)=\frac{a^2}{2}\Big[\cos(2\pi f_0\tau)+\operatorname{Re}\big(e^{i2\pi f_0(2t+\tau)}\Phi(2)\big)\Big]$, qui ne dépend que de $\tau$ si et seulement si $\Phi(2)=0$.
+
+$X(t)$ est donc SSL si et seulement si $\Phi(1)=0$ et $\Phi(2)=0$. C'est le cas pour $\theta$ uniforme sur $[0,2\pi]$ (alors $\Phi(u)=0$ pour tout entier $u\neq0$), et $R_{XX}(\tau)=\frac{a^2}{2}\cos(2\pi f_0\tau)$.
+
+<h2 id="ergodicite">5. Ergodicité</h2>
+
+En pratique, on n'observe <b>qu'une seule trajectoire</b> $x(t,\omega_0)$. Peut-on en déduire les moments statistiques ? On définit les <b>moyennes temporelles</b> :
+
+$$
+\overline{x(t,\omega_0)}=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}x(t,\omega_0)\,dt,\qquad \overline{x(t,\omega_0)\,x^*(t+\tau,\omega_0)}=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}x(t,\omega_0)\,x^*(t+\tau,\omega_0)\,dt,
+$$
+
+(somme $\frac1{2N+1}\sum_{n=-N}^N$ en temps discret). Ce sont des variables aléatoires, car elles dépendent de la trajectoire.
+
+<Def>
+
+Un processus est <b>ergodique au second ordre</b> si, presque sûrement,
+
+$$
+\overline{x(t,\omega)}=m_X\qquad\text{et}\qquad\overline{x(t,\omega)\,x^*(t+\tau,\omega)}=R_{XX}(\tau).
+$$
+
+</Def>
+
+Un processus ergodique est nécessairement SSL.
+
+<b>Exemple non ergodique.</b> $X(t)=A$, avec $A$ centrée non nulle : $m_X=0$ mais la moyenne temporelle vaut $A\neq0$.
+
+<b>Exemple ergodique pour la moyenne.</b> $X_n=a\cos(2\pi f_0n+\theta)$ avec $\theta$ uniforme sur $[0,2\pi]$ et $f_0\notin\mathbb Z$ : la moyenne temporelle tend vers $0=m_X$ (les cosinus se compensent), donc le processus est ergodique pour la moyenne. Si $f_0\in\mathbb Z$, $X_n=a\cos\theta$ est constant et la moyenne temporelle vaut $a\cos\theta\neq0$ : pas d'ergodicité.
+
+<h2 id="dsp">6. Densité spectrale de puissance</h2>
+
+La puissance d'un processus SSL est $P_X=E[|X(t)|^2]=R_{XX}(0)=R^c_{XX}(0)+|m_X|^2$. S'il est de plus ergodique, elle est égale à la puissance de la trajectoire (moyenne temporelle de $|x|^2$). La valeur efficace est $X_{\text{eff}}=\sqrt{P_X}$.
+
+<Thm>
+
+<b>Wiener-Khintchine.</b> La densité spectrale de puissance (DSP) d'un processus SSL est la transformée de Fourier de son autocorrélation :
+
+$$
+S_{XX}(f)=\int_{\mathbb R}R_{XX}(\tau)\,e^{-j2\pi f\tau}\,d\tau\quad(\text{temps continu}),\qquad S_{XX}(f)=\sum_{n\in\mathbb Z}R_{XX}(n)\,e^{-j2\pi fn}\quad(\text{temps discret}).
+$$
+
+</Thm>
+
+L'unité de la DSP est le watt par hertz. En temps discret, $S_{XX}$ est périodique de période $1$ et $R_{XX}(n)=\int_{-1/2}^{1/2}S_{XX}(f)e^{j2\pi fn}df$.
+
+La puissance se retrouve par intégration :
+
+$$
+P_X=R_{XX}(0)=\int\Big(S^c_{XX}(f)+|m_X|^2\,\delta(f)\Big)df=\int S^c_{XX}(f)\,df+|m_X|^2 .
+$$
+
+<b>Propriété.</b> Si $X$ est réel, $R_{XX}$ est paire et $S_{XX}(f)=S_{XX}(-f)\ge0$ ; si $X$ est complexe, $S_{XX}(f)\ge0$.
+
+<h3 id="bruit-blanc">Bruit blanc</h3>
+
+Un <b>bruit blanc</b> à temps discret est un processus centré $(X(n))$ de variance $\sigma^2$ dont les valeurs à des instants distincts sont non corrélées : $R_{XX}(n_1,n_2)=\sigma^2\delta(n_2-n_1)$. Sa DSP est constante :
+
+$$
+S_{XX}(f)=\sum_nR_{XX}(n)e^{-j2\pi fn}=\sigma^2\qquad\forall f .
+$$
+
+<h3 id="ex-modulation">Exemple : processus modulé (TD 5)</h3>
+
+Soit $Y(t)=r\,X(t)\cos(2\pi f_pt+\varphi)$ où $X(t)$ est SSL centré, d'autocorrélation $R_{XX}$ et de DSP $S_{XX}$, $\varphi$ uniforme sur $[0,2\pi]$ indépendante de $X$, et $r,f_p$ constants.
+
+- $m_Y=r\,E[X]\,E[\cos(2\pi f_pt+\varphi)]=0$.
+- $R_{YY}(t,t+\tau)=r^2R_{XX}(\tau)\,E\big[\cos(2\pi f_pt+\varphi)\cos(2\pi f_p(t+\tau)+\varphi)\big]=\dfrac{r^2}{2}\,R_{XX}(\tau)\cos(2\pi f_p\tau)$.
+- $S_{YY}(f)=\dfrac{r^2}{4}\Big[S_{XX}(f-f_p)+S_{XX}(f+f_p)\Big]$ : le spectre est translaté en $\pm f_p$ (multiplication par $\cos$ en temps, convolution avec deux Dirac en fréquence).
+
+<h3 id="filtrage">Complément : filtrage linéaire</h3>
+
+Si $X$ est SSL, de moyenne $m_X$ et de DSP $S_{XX}$, et passe dans un filtre linéaire invariant de réponse en fréquence $H(f)$, la sortie $Y$ est SSL, avec
+
+$$
+m_Y=H(0)\,m_X,\qquad S_{YY}(f)=|H(f)|^2\,S_{XX}(f).
+$$
+
+(Ce complément ne figure pas dans les diapositives du cours ; c'est le résultat standard de la théorie du signal.)
+
+<h2 id="methodes">7. Méthodes à retenir</h2>
+
+1. <b>Un processus est-il SSL ?</b> Calculer $m_X(t)$ (constante ?) puis $R_{XX}(t,t+\tau)$ (indépendante de $t$ ?). Pour $a\cos(2\pi f_0t+\theta)$, tout se ramène à $\Phi(1)$ et $\Phi(2)$.
+2. <b>Étudier l'ergodicité.</b> Calculer la moyenne temporelle sur une trajectoire et la comparer à $m_X$ ; si elle dépend de $\omega$, pas d'ergodicité.
+3. <b>DSP.</b> Calculer $R_{XX}(\tau)$ puis sa transformée de Fourier ; pour un modulé, translater en $\pm f_p$ avec le facteur $\frac{r^2}{4}$.
+4. <b>Contrôles.</b> $R_{XX}(0)\ge|R_{XX}(\tau)|$, parité pour un processus réel, $S_{XX}\ge0$.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="pr3" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="pr3" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/proba/cours/pa1-introduction-processus.pdf" titre="Chapitre 1 (processus) de F. Abdelkefi : introduction aux processus aléatoires">diapositives du 29 novembre 2024, 20 pages.</Ressource>
+
+</Ressources>
