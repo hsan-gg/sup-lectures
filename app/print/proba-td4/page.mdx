@@ -1,0 +1,413 @@
+export const metadata = {
+  title: "TD 4 de probabilités — corrigé",
+};
+
+# TD 4 — Loi gaussienne et convergence — corrigé
+
+<p className="sub">Probabilités INDP1 (Sup'Com). Corrigé rédigé à partir de l'énoncé et vérifié numériquement (matrices, intégrales, simulations).</p>
+
+<h2 id="partie1">Partie I — Étude de la loi gaussienne</h2>
+
+<Exercice page="proba/td4" id="p1ex1">
+
+<h3 id="p1ex1">Exercice 1 (examen 2011) — Vecteur gaussien dégénéré</h3>
+
+<Enonce>
+
+$X$ gaussien centré de $\mathbb R^3$, de covariance $A=\begin{pmatrix}2&2&-2\\2&5&1\\-2&1&5\end{pmatrix}$. Densité ? $a$ tel que $X_1$ et $X_2-aX_1$ soient indépendantes ; loi conditionnelle de $X_2$ sachant $X_1$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $\det A=2(25-1)-2(10+2)+(-2)(2+10)=48-24-24=0$ : $A$ n'est pas inversible (rang $2$), donc $X$ <b>n'admet pas de densité</b>.
+
+<b>2.(a)</b> $(X_1,Y)=(X_1,X_2-aX_1)$ est un vecteur gaussien (transformation linéaire de $X$). Ses composantes sont indépendantes si et seulement si elles sont décorrélées : $\operatorname{cov}(X_1,Y)=C_{12}-aC_{11}=2-2a=0$, donc $a=1$. Alors $Y=X_2-X_1$ et $\operatorname{var}(Y)=5+2-2\cdot2=3$. Ainsi $(X_1,Y)\sim\mathcal N\big(0,\operatorname{diag}(2,3)\big)$.
+
+<b>2.(b)</b> $X_2=X_1+Y$ avec $Y$ indépendante de $X_1$. Pour tout $t$ :
+
+$$
+E\big[e^{itX_2}\mid X_1\big]=e^{itX_1}\,E\big[e^{itY}\mid X_1\big]=e^{itX_1}\,E\big[e^{itY}\big]=e^{itX_1}\,e^{-3t^2/2}.
+$$
+
+On reconnaît la fonction caractéristique conditionnelle d'une loi $\mathcal N(x_1,3)$ : $X_2\mid X_1=x_1\sim\mathcal N(x_1,\,3)$.
+
+<Reponse>Pas de densité ($\det A=0$) ; $a=1$ ; $(X_1,X_2-X_1)\sim\mathcal N(0,\operatorname{diag}(2,3))$ ; $X_2\mid X_1=x_1\sim\mathcal N(x_1,3)$.</Reponse>
+
+<Methode>Calculer le déterminant pour la densité ; rendre indépendantes deux variables gaussiennes en annulant leur covariance ; passer par la fonction caractéristique pour les lois conditionnelles.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td4" id="p1ex2">
+
+<h3 id="p1ex2">Exercice 2 (examen 2009) — Couple gaussien</h3>
+
+<Enonce>
+
+$f_{(X,Y)}(x,y)=C\,e^{-(3x^2+2xy+3y^2)/8}$. Montrer que $(X,Y)$ est gaussien, de covariance $D=\frac12\begin{pmatrix}3&-1\\-1&3\end{pmatrix}$ ; en déduire $C$ ; lois de $X$ et $Y$ ; $U=X+Y$ et $V=X-Y$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> L'exposant est une forme quadratique : $-\frac{3x^2+2xy+3y^2}{8}=-\frac12\,z^TMz$ avec $z=(x,y)^T$ et $M=\frac14\begin{pmatrix}3&1\\1&3\end{pmatrix}$, symétrique définie positive. La densité est donc celle d'un vecteur gaussien centré de covariance $D=M^{-1}$ :
+
+$$
+D=4\cdot\frac18\begin{pmatrix}3&-1\\-1&3\end{pmatrix}=\frac12\begin{pmatrix}3&-1\\-1&3\end{pmatrix}.
+$$
+
+La constante est $C=\dfrac{1}{2\pi\sqrt{\det D}}$ avec $\det D=\frac94-\frac14=2$, soit $C=\dfrac{1}{2\pi\sqrt2}\approx0{,}1125$.
+
+<b>2.</b> $X\sim\mathcal N(0,\tfrac32)$ et $Y\sim\mathcal N(0,\tfrac32)$ ; $\operatorname{cov}(X,Y)=-\tfrac12\neq0$. Comme $(X,Y)$ est un vecteur gaussien, la covariance non nulle montre que $X$ et $Y$ <b>ne sont pas indépendantes</b>.
+
+<b>3.</b> $(U,V)^T=A(X,Y)^T$ avec $A=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ : c'est un vecteur gaussien centré de covariance
+
+$$
+ADA^T=\begin{pmatrix}2&0\\0&4\end{pmatrix}
+$$
+
+(vérifié numériquement). $U\sim\mathcal N(0,2)$ et $V\sim\mathcal N(0,4)$, et $\operatorname{cov}(U,V)=\operatorname{var}X-\operatorname{var}Y=0$ : $U$ et $V$ sont <b>indépendantes</b>.
+
+<Reponse>$C=\frac{1}{2\pi\sqrt2}$ ; $X,Y\sim\mathcal N(0,\frac32)$, $\operatorname{cov}=-\frac12$, dépendantes ; $(U,V)\sim\mathcal N(0,\operatorname{diag}(2,4))$, indépendantes.</Reponse>
+
+<Methode>Identifier $C^{-1}$ à partir de la forme quadratique de l'exposant ; pour $(U,V)=A(X,Y)$, calculer $ACA^T$ : une matrice diagonale donne l'indépendance.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td4" id="p1ex3">
+
+<h3 id="p1ex3">Exercice 3 — Fonction caractéristique et lois conditionnelles</h3>
+
+<Enonce>
+
+(1) $\varphi_X(w)=e^{iw^TE[X]}e^{-\frac12w^TC_Xw}$. (2) $n=4$, $C_X=\begin{pmatrix}4&1&0&0\\1&5&2&1\\0&2&4&0\\0&1&0&2\end{pmatrix}$ : densité de $(X_1,X_3,X_4)$. (3) $Y_1=X_1+X_3$, $Y_2=X_1-X_3$ : loi de $(Y_1,Y_2)$, indépendance, fonction caractéristique, loi de $Y_1+2Y_2$ sachant $X_4$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Pour $w\in\mathbb R^n$, $w^TX$ est une combinaison linéaire des composantes : c'est une gaussienne scalaire de moyenne $w^TE[X]$ et de variance $w^TC_Xw$. Donc $\varphi_X(w)=E\big[e^{i\,w^TX}\big]$ est la fonction caractéristique de cette gaussienne prise en $1$ : $e^{i\,w^TE[X]}\,e^{-\frac12w^TC_Xw}$.
+
+<b>2.</b> Le sous-vecteur $(X_1,X_3,X_4)$ est gaussien centré, de covariance (lignes et colonnes $1,3,4$ de $C_X$) :
+
+$$
+\begin{pmatrix}4&0&0\\0&4&0\\0&0&2\end{pmatrix},\qquad\det=32.
+$$
+
+La covariance est diagonale : les trois composantes sont indépendantes et
+
+$$
+f(x_1,x_3,x_4)=\frac{1}{(2\pi)^{3/2}\sqrt{32}}\exp\Big(-\frac{x_1^2}{8}-\frac{x_3^2}{8}-\frac{x_4^2}{4}\Big).
+$$
+
+<b>3.</b> $(Y_1,Y_2)$ est une transformation linéaire de $(X_1,X_3)$ : gaussien centré. $\operatorname{var}Y_1=4+4=8$, $\operatorname{var}Y_2=4+4=8$, $\operatorname{cov}(Y_1,Y_2)=\operatorname{var}X_1-\operatorname{var}X_3=0$. Donc $(Y_1,Y_2)\sim\mathcal N\big(0,8I_2\big)$ et $Y_1,Y_2$ sont indépendantes. Sa fonction caractéristique est
+
+$$
+\varphi_{(Y_1,Y_2)}(w_1,w_2)=\exp\big(-4w_1^2-4w_2^2\big).
+$$
+
+Enfin $Y_1+2Y_2=3X_1-X_3$, et $\operatorname{cov}(3X_1-X_3,X_4)=3C_{14}-C_{34}=0$ : elle est indépendante de $X_4$ (vecteur gaussien), donc sa loi conditionnelle est sa loi marginale : $\operatorname{var}(3X_1-X_3)=9\cdot4+4-0=40$, soit $\mathcal N(0,40)$.
+
+<Reponse>Densité produit $\frac{1}{(2\pi)^{3/2}\sqrt{32}}e^{-x_1^2/8-x_3^2/8-x_4^2/4}$ ; $(Y_1,Y_2)\sim\mathcal N(0,8I_2)$, indépendantes, $\varphi=e^{-4w_1^2-4w_2^2}$ ; $Y_1+2Y_2\mid X_4\sim\mathcal N(0,40)$.</Reponse>
+
+<Methode>Extraire le sous-bloc de $C_X$ pour un sous-vecteur ; une covariance nulle entre une combinaison linéaire et $X_4$ donne une loi conditionnelle égale à la loi marginale.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td4" id="p1ex4">
+
+<h3 id="p1ex4">Exercice 4 — Espérance conditionnelle gaussienne</h3>
+
+<Enonce>
+
+$X=(X_1,X_2,X_3,X_4)$ gaussien centré de covariance $C_X=\begin{pmatrix}2&1&0&1\\1&1&0&1\\0&0&1&0\\1&1&0&2\end{pmatrix}$ (la matrice doit être symétrique : $C_{34}=C_{43}=0$). Que dire de $X_3$ et $(X_1,X_2,X_4)$ ? Loi de $(X_1,X_2)$ et $E[X_1\mid X_2]$ ; même question pour $(X_2,X_4)$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>Remarque sur l'énoncé.</b> Le coefficient $(3,4)$ est imprimé « $2$ » alors que $(4,3)=0$ ; une matrice de covariance étant symétrique, on lit $C_{34}=C_{43}=0$. Avec cette lecture, les valeurs propres sont $0{,}268;\ 1;\ 1;\ 3{,}732$, toutes positives : c'est bien une covariance.
+
+<b>1.</b> La troisième ligne et colonne ne contiennent que $C_{33}=1$ : $X_3$ est décorrélée de $X_1,X_2,X_4$. Le vecteur étant gaussien, $X_3$ est <b>indépendante</b> de $(X_1,X_2,X_4)$.
+
+<b>2.</b> $(X_1,X_2)\sim\mathcal N\Big(0,\begin{pmatrix}2&1\\1&1\end{pmatrix}\Big)$ et, pour un couple gaussien centré, $E[X_1\mid X_2]=\dfrac{C_{12}}{C_{22}}X_2=X_2$.
+
+<b>3.</b> $(X_2,X_4)\sim\mathcal N\Big(0,\begin{pmatrix}1&1\\1&2\end{pmatrix}\Big)$, avec $E[X_2\mid X_4]=\dfrac{C_{24}}{C_{44}}X_4=\dfrac{X_4}{2}$ (et $E[X_4\mid X_2]=X_2$).
+
+<Reponse>$X_3$ indépendante de $(X_1,X_2,X_4)$ ; $E[X_1\mid X_2]=X_2$ ; $E[X_2\mid X_4]=\frac12X_4$.</Reponse>
+
+<Methode>Dans un vecteur gaussien centré, $E[X_i\mid X_j]=\frac{C_{ij}}{C_{jj}}X_j$ ; toute ligne ne contenant que le terme diagonal signale une composante indépendante des autres.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td4" id="p1ex5">
+
+<h3 id="p1ex5">Exercice 5 — Standard téléphonique</h3>
+
+<Enonce>
+
+1000 postes, 50 lignes ; aux heures de pointe, chaque poste est occupé en moyenne 2,5 minutes (sur l'heure). Probabilité de saturation des lignes à un instant quelconque de l'heure chargée.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+À un instant donné, chaque poste est occupé avec la probabilité $p=\frac{2{,}5}{60}=\frac1{24}\approx0{,}0417$, indépendamment des autres. Le nombre de postes occupés est $N\sim\mathcal B\big(1000,\tfrac1{24}\big)$, de moyenne $41{,}67$ et d'écart-type $6{,}32$. Les lignes sont saturées si au moins $50$ postes sont occupés :
+
+$$
+P(N\ge50)=0{,}1096\quad\text{(calcul exact de la loi binomiale).}
+$$
+
+Approximation par le théorème de la limite centrale, avec correction de continuité : $P\Big(Z\ge\frac{49{,}5-41{,}67}{6{,}32}\Big)=P(Z\ge1{,}24)\approx0{,}108$. Sans correction ($49{,}5\to50$), on trouverait $0{,}094$, moins précis.
+
+<Reponse>$P(\text{saturation})=P(N\ge50)\approx0{,}11$ (exact $0{,}1096$ ; limite centrale avec correction : $0{,}108$).</Reponse>
+
+<Methode>Modéliser par une binomiale, puis approcher par $\mathcal N(np,np(1-p))$ avec correction de continuité $\pm\frac12$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<h2 id="partie2">Partie II — Convergence d'une suite de variables aléatoires</h2>
+
+<Exercice page="proba/td4" id="p2ex1">
+
+<h3 id="p2ex1">Exercice 1 — Somme de variables à deux valeurs</h3>
+
+<Enonce>
+
+$X_n$ indépendantes, $P(X_n=0)=P(X_n=2^{-n})=\frac12$, $Z_n=\sum_{k=1}^nX_k$. Montrer que $Z_n$ converge en loi vers la loi uniforme sur $[0,1]$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+On utilise les fonctions caractéristiques. $\varphi_{X_k}(w)=\frac12\big(1+e^{iw/2^k}\big)$ et, par indépendance, $\varphi_{Z_n}(w)=\prod_{k=1}^n\frac12\big(1+e^{iw/2^k}\big)$.
+
+Avec l'identité $1+e^{iu}=\dfrac{e^{2iu}-1}{e^{iu}-1}$ pour $u=w/2^k$, le produit se <b>télescope</b> :
+
+$$
+\prod_{k=1}^n\big(1+e^{iw/2^k}\big)=\prod_{k=1}^n\frac{e^{iw/2^{k-1}}-1}{e^{iw/2^k}-1}=\frac{e^{iw}-1}{e^{iw/2^n}-1}.
+$$
+
+Donc $\varphi_{Z_n}(w)=\dfrac{e^{iw}-1}{2^n\big(e^{iw/2^n}-1\big)}$. Comme $2^n\big(e^{iw/2^n}-1\big)\to iw$ quand $n\to\infty$,
+
+$$
+\varphi_{Z_n}(w)\ \longrightarrow\ \frac{e^{iw}-1}{iw},
+$$
+
+qui est la fonction caractéristique de la loi uniforme sur $[0,1]$. Donc $Z_n\xrightarrow{L}\mathcal U[0,1]$.
+
+(Autre lecture : $Z_n$ est uniforme sur les $2^n$ nombres $\frac{j}{2^n}$, $0\le j<2^n$ — les écritures binaires de longueur $n$ —, donc $F_{Z_n}(t)\to t$ sur $[0,1]$.)
+
+<Reponse>$\varphi_{Z_n}(w)\to\frac{e^{iw}-1}{iw}$ : $Z_n\xrightarrow{L}\mathcal U[0,1]$.</Reponse>
+
+<Methode>Calculer la fonction caractéristique d'une somme indépendante comme un produit, puis chercher un télescopage ou un équivalent.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td4" id="p2ex2">
+
+<h3 id="p2ex2">Exercice 2 — Binomiale vers Poisson</h3>
+
+<Enonce>
+
+$X_n\sim\mathcal B(n,\frac\lambda n)$. Montrer que $X_n$ converge en loi vers la loi de Poisson de paramètre $\lambda$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+$$
+\varphi_{X_n}(w)=\Big[1-\frac\lambda n+\frac\lambda ne^{iw}\Big]^n=\Big[1+\frac{\lambda}{n}\big(e^{iw}-1\big)\Big]^n=\exp\Big(n\ln\Big[1+\frac{\lambda}{n}\big(e^{iw}-1\big)\Big]\Big).
+$$
+
+Pour $n$ grand, $\ln(1+u)=u+O(u^2)$ avec $u=\frac\lambda n(e^{iw}-1)$, donc $n\ln(\cdots)=\lambda(e^{iw}-1)+O(\frac1n)$ et
+
+$$
+\varphi_{X_n}(w)\longrightarrow e^{\lambda(e^{iw}-1)},
+$$
+
+fonction caractéristique de $\mathcal P(\lambda)$. Vérification numérique ($\lambda=2$, $n=2000$) : $P(X_n=0,1,2,3)=0{,}1352;\ 0{,}2707;\ 0{,}2708;\ 0{,}1805$ contre $0{,}1353;\ 0{,}2707;\ 0{,}2707;\ 0{,}1804$.
+
+<Reponse>$X_n\xrightarrow{L}\mathcal P(\lambda)$.</Reponse>
+
+<Methode>Écrire la fonction caractéristique de la binomiale, passer au logarithme et développer au premier ordre.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td4" id="p2ex3">
+
+<h3 id="p2ex3">Exercice 3 — Loi conditionnelle uniforme</h3>
+
+<Enonce>
+
+$X\sim\mathcal E(\lambda)$ et $Y\mid X=x\sim\mathcal U[x,x+1]$. (1) $E[Y]$ ; (2) $\operatorname{var}(Y)$ ; (3) pour $Y_1,\dots,Y_n$ i.i.d. de loi $Y$ : limite en probabilité de $T_n=\frac1n\sum(Y_i-\frac12)$ et limite en loi de $W_n=\frac1{\sqrt n}\sum(Y_i-\frac12-\frac1\lambda)$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $E[Y\mid X]=X+\frac12$, donc $E[Y]=E[X]+\frac12=\frac1\lambda+\frac12$.
+
+<b>2.</b> Loi de la variance totale : $\operatorname{var}(Y)=E\big[\operatorname{var}(Y\mid X)\big]+\operatorname{var}\big(E[Y\mid X]\big)=\frac1{12}+\operatorname{var}(X)=\frac1{12}+\frac1{\lambda^2}$.
+
+<b>3.</b> Les $Y_i-\frac12$ sont i.i.d. d'espérance $\frac1\lambda$. Par la loi (faible) des grands nombres, $T_n\xrightarrow{p}\dfrac1\lambda$ (constante). Les variables $Y_i-\frac12-\frac1\lambda$ sont centrées, de variance $\sigma^2=\frac1{12}+\frac1{\lambda^2}$ : par le théorème de la limite centrale,
+
+$$
+W_n\xrightarrow{L}\mathcal N\Big(0,\ \frac1{12}+\frac1{\lambda^2}\Big),\qquad m=0,\ \ \sigma^2=\frac1{12}+\frac1{\lambda^2}.
+$$
+
+Simulation ($\lambda=1{,}5$) : $E[Y]=1{,}166$ (théorie $1{,}167$) et $\operatorname{var}Y=0{,}526$ (théorie $0{,}528$).
+
+<Reponse>$E[Y]=\frac1\lambda+\frac12$ ; $\operatorname{var}Y=\frac1{12}+\frac1{\lambda^2}$ ; $T_n\xrightarrow{p}\frac1\lambda$ ; $W_n\xrightarrow{L}\mathcal N\big(0,\frac1{12}+\frac1{\lambda^2}\big)$.</Reponse>
+
+<Methode>Espérance et variance conditionnelles pour les moments de $Y$ ; loi des grands nombres pour la limite en probabilité, théorème de la limite centrale pour la limite en loi.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td4" id="p2ex4">
+
+<h3 id="p2ex4">Exercice 4 — Moyenne et variance empiriques</h3>
+
+<Enonce>
+
+$X_i$ i.i.d., $E[X_i]=m$, $\operatorname{var}=\sigma^2$, $M_n=\frac1n\sum X_i$, $S_n^2=\frac1n\sum(X_i-M_n)^2$. Calculer $E[M_n]$, $\operatorname{var}(M_n)$ ; montrer $S_n^2=\frac1n\sum X_i^2-M_n^2$ ; montrer que $S_n^2\to\sigma^2$ presque sûrement.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $E[M_n]=m$ et, par indépendance, $\operatorname{var}(M_n)=\frac1{n^2}\cdot n\sigma^2=\frac{\sigma^2}{n}$.
+
+<b>2.</b> En développant : $\frac1n\sum(X_i-M_n)^2=\frac1n\sum X_i^2-2M_n\cdot\frac1n\sum X_i+M_n^2=\frac1n\sum X_i^2-2M_n^2+M_n^2=\frac1n\sum X_i^2-M_n^2$.
+
+<b>3.</b> Les $X_i^2$ sont i.i.d. d'espérance $E[X^2]=\sigma^2+m^2$. La loi forte des grands nombres donne $\frac1n\sum X_i^2\xrightarrow{p.s.}\sigma^2+m^2$ et $M_n\xrightarrow{p.s.}m$, donc $M_n^2\to m^2$ presque sûrement. Alors
+
+$$
+S_n^2=\frac1n\sum X_i^2-M_n^2\ \xrightarrow{p.s.}\ \sigma^2+m^2-m^2=\sigma^2.
+$$
+
+<Reponse>$E[M_n]=m$, $\operatorname{var}(M_n)=\frac{\sigma^2}n$ ; $S_n^2\xrightarrow{p.s.}\sigma^2$.</Reponse>
+
+<Methode>Réécrire la variance empirique avec $\overline{X^2}-\overline X^2$, puis appliquer deux fois la loi forte (aux $X_i$ et aux $X_i^2$) et la continuité de $x\mapsto x^2$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td4" id="p2ex5">
+
+<h3 id="p2ex5">Exercice 5 — Loi de Pareto</h3>
+
+<Enonce>
+
+$P(X>x)=x^{-\lambda}$ pour $x>1$. Densités de $X$ et de $Y=\ln X$ ; limite presque sûre de $(X_1\cdots X_n)^{1/n}$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $F_X(x)=1-x^{-\lambda}$ pour $x>1$, donc $f_X(x)=\lambda x^{-\lambda-1}\,\mathbf 1_{]1,+\infty[}(x)$. Pour $Y=\ln X$ (à valeurs dans $]0,+\infty[$) : $P(Y>y)=P(X>e^y)=e^{-\lambda y}$, donc $f_Y(y)=\lambda e^{-\lambda y}\mathbf 1_{\mathbb R_+}(y)$ : $Y\sim\mathcal E(\lambda)$.
+
+<b>2.</b> $(X_1\cdots X_n)^{1/n}=\exp\Big(\frac1n\sum_{i=1}^n\ln X_i\Big)$. Les $\ln X_i$ sont i.i.d. de loi $\mathcal E(\lambda)$, d'espérance $\frac1\lambda$. Par la loi forte, $\frac1n\sum\ln X_i\xrightarrow{p.s.}\frac1\lambda$, puis par continuité de l'exponentielle,
+
+$$
+(X_1\cdots X_n)^{1/n}\xrightarrow{p.s.}e^{1/\lambda}.
+$$
+
+<Reponse>$f_X=\lambda x^{-\lambda-1}$ sur $]1,\infty[$ ; $\ln X\sim\mathcal E(\lambda)$ ; $(X_1\cdots X_n)^{1/n}\to e^{1/\lambda}$ presque sûrement.</Reponse>
+
+<Methode>Passer au logarithme pour transformer un produit en somme, appliquer la loi forte, puis revenir par continuité.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td4" id="p2ex6">
+
+<h3 id="p2ex6">Exercice 6 (examen 2011) — Binomiale générale et moyenne pondérée gaussienne</h3>
+
+<Enonce>
+
+(1) $np_n\to\lambda$ et $X_n\sim\mathcal B(n,p_n)$ : convergence en loi vers $\mathcal P(\lambda)$. (2) $X_k$ i.i.d. $\mathcal N(0,1)$ : limite en loi de $Y_n=\frac1n\sum_{k=1}^n\sqrt k\,X_k$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $\varphi_{X_n}(w)=\big[1+p_n(e^{iw}-1)\big]^n=\exp\big(n\ln[1+p_n(e^{iw}-1)]\big)$. Comme $p_n\to0$ (car $np_n\to\lambda$), $n\ln[1+p_n(e^{iw}-1)]=np_n(e^{iw}-1)+O(np_n^2)\to\lambda(e^{iw}-1)$. Donc $X_n\xrightarrow{L}\mathcal P(\lambda)$.
+
+<b>2.</b> (On lit $Y_n=\frac1n\sum_{k=1}^n\sqrt k\,X_k$.) $Y_n$ est une combinaison linéaire de gaussiennes indépendantes : $Y_n\sim\mathcal N(0,\sigma_n^2)$ avec
+
+$$
+\sigma_n^2=\frac1{n^2}\sum_{k=1}^nk=\frac{n+1}{2n}\ \longrightarrow\ \frac12 .
+$$
+
+La fonction caractéristique $e^{-\sigma_n^2w^2/2}\to e^{-w^2/4}$ : $Y_n\xrightarrow{L}\mathcal N\big(0,\frac12\big)$.
+
+<Reponse>$X_n\xrightarrow{L}\mathcal P(\lambda)$ ; $Y_n\xrightarrow{L}\mathcal N(0,\frac12)$.</Reponse>
+
+<Methode>Pour des gaussiennes indépendantes, la limite en loi se lit sur la variance ; sinon, passer par la fonction caractéristique.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td4" id="p2ex7">
+
+<h3 id="p2ex7">Exercice 7 (examen 2009) — Loi gamma</h3>
+
+<Enonce>
+
+$\Gamma(a)=\int_0^\infty e^{-x}x^{a-1}dx$ et $f_{a,\lambda}(x)=\frac{\lambda^a}{\Gamma(a)}e^{-\lambda x}x^{a-1}\mathbf 1_{\mathbb R_+}(x)$. Densité ; $\Gamma(a+1)=a\Gamma(a)$ ; moments ; sommes et rapports de gammas indépendantes ; lien avec $\mathcal N(0,1)$ et $\chi^2$ ; convergence de $\frac{Z_n-n}{\sqrt{2n}}$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $f_{a,\lambda}\ge0$ et, avec $u=\lambda x$, $\int_0^\infty\frac{\lambda^a}{\Gamma(a)}e^{-\lambda x}x^{a-1}dx=\frac1{\Gamma(a)}\int_0^\infty e^{-u}u^{a-1}du=1$.
+
+<b>2.</b> Par intégration par parties, $\Gamma(a+1)=\big[-e^{-x}x^a\big]_0^\infty+a\int_0^\infty e^{-x}x^{a-1}dx=a\,\Gamma(a)$. Avec $\Gamma(1)=1$, on obtient $\Gamma(n)=(n-1)!$ pour $n\in\mathbb N^*$.
+
+<b>3.</b> $E[X]=\frac{\Gamma(a+1)}{\lambda\Gamma(a)}=\frac a\lambda$ et $E[X^2]=\frac{\Gamma(a+2)}{\lambda^2\Gamma(a)}=\frac{a(a+1)}{\lambda^2}$, donc $\operatorname{var}(X)=\frac{a}{\lambda^2}$.
+
+<b>4.(a)</b> Densité conjointe de $X\sim G(a,\lambda)$ et $Y\sim G(b,\lambda)$ : $\frac{\lambda^{a+b}}{\Gamma(a)\Gamma(b)}e^{-\lambda(x+y)}x^{a-1}y^{b-1}$. Le changement de variables $u=x+y$, $v=\frac{x}{x+y}$ (donc $x=uv$, $y=u(1-v)$, jacobien $u$) donne
+
+$$
+\frac{\lambda^{a+b}}{\Gamma(a)\Gamma(b)}\,e^{-\lambda u}\,u^{a+b-1}\,v^{a-1}(1-v)^{b-1}\qquad(u>0,\ 0<v<1),
+$$
+
+qui se factorise : $X+Y\sim G(a+b,\lambda)$ et $\frac X{X+Y}$ suit la loi bêta de densité $\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}v^{a-1}(1-v)^{b-1}$, <b>indépendantes</b>.
+
+<b>4.(b)</b> Une exponentielle de paramètre $\lambda$ est $G(1,\lambda)$ ; par récurrence avec (a), $S_n=\sum_{i=1}^nX_i\sim G(n,\lambda)$ (loi d'Erlang).
+
+<b>5.</b> Pour $Y\sim\mathcal N(0,1)$ et $z>0$, la densité de $Y^2$ est $\frac{1}{\sqrt{2\pi}}z^{-1/2}e^{-z/2}$. Elle est de la forme $f_{1/2,1/2}(z)=\frac{(1/2)^{1/2}}{\Gamma(1/2)}z^{-1/2}e^{-z/2}$ si $\frac{1}{\sqrt2\,\Gamma(1/2)}=\frac1{\sqrt{2\pi}}$, soit $\Gamma(\tfrac12)=\sqrt\pi$ ; donc $Y^2\sim G(\tfrac12,\tfrac12)$.
+
+<b>6.</b> Par (4.a) répété, $Z_n=\sum_{i=1}^nY_i^2\sim G\big(\frac n2,\frac12\big)$ (loi du $\chi^2$ à $n$ degrés de liberté).
+
+<b>7.</b> $E[Z_n]=\frac{n/2}{1/2}=n$ et $\operatorname{var}(Z_n)=\frac{n/2}{1/4}=2n$.
+
+<b>8.</b> $Z_n$ est la somme de $n$ variables $Y_i^2$ i.i.d., d'espérance $1$ et de variance $2$. Par le théorème de la limite centrale, $\dfrac{Z_n-n}{\sqrt{2n}}\xrightarrow{L}\mathcal N(0,1)$.
+
+<Reponse>$\Gamma(n)=(n-1)!$ ; $E=\frac a\lambda$, $\operatorname{var}=\frac a{\lambda^2}$ ; $X+Y\sim G(a+b,\lambda)$ indépendante de $\frac X{X+Y}\sim$ bêta$(a,b)$ ; $Y^2\sim G(\frac12,\frac12)$, $\Gamma(\frac12)=\sqrt\pi$ ; $Z_n\sim G(\frac n2,\frac12)$, $E=n$, $\operatorname{var}=2n$ ; $\frac{Z_n-n}{\sqrt{2n}}\xrightarrow{L}\mathcal N(0,1)$.</Reponse>
+
+<Methode>Pour sommes et rapports de variables positives indépendantes, faire le changement de variables $u=x+y$, $v=\frac x{x+y}$ et factoriser ; pour les limites de sommes i.i.d., calculer moyenne et variance puis appliquer le théorème de la limite centrale.</Methode>
+
+</Corrige>
+
+</Exercice>

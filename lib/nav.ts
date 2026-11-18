@@ -60,6 +60,8 @@ export const proba: Subject = {
     { href: "/proba/cours-ch3", label: "Ch. 3 — Processus aléatoires", title: "Ch. 3 — Introduction aux processus aléatoires", group: "Cours" },
     { href: "/proba/cours-ch4", label: "Ch. 4 — Processus de Poisson", title: "Ch. 4 — Processus de Poisson", group: "Cours" },
     { href: "/proba/cours-ch5", label: "Ch. 5 — Chaînes de Markov", title: "Ch. 5 — Chaînes de Markov", group: "Cours" },
+    { href: "/proba/td4", label: "TD 4 — Gaussienne, convergence", title: "TD 4 — Loi gaussienne et convergence", group: "TD" },
+    { href: "/proba/td5", label: "TD 5 — Processus", title: "TD 5 — Processus stochastiques", group: "TD" },
   ],
 };
 

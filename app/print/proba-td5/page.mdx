@@ -1,0 +1,493 @@
+export const metadata = {
+  title: "TD 5 de probabilités — corrigé",
+};
+
+# TD 5 — Processus stochastiques — corrigé
+
+<p className="sub">Probabilités INDP1 (Sup'Com, 2021/2022). L'énoncé saute l'exercice 3. Corrigé rédigé à partir de l'énoncé et vérifié numériquement.</p>
+
+<Exercice page="proba/td5" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Cosinus à phase aléatoire</h3>
+
+<Enonce>
+
+$X(t)=a\cos(2\pi f_0t+\theta)$, $\theta$ de fonction caractéristique $\Phi$. Montrer que $X$ est SSL si et seulement si $\Phi(1)=0$ et $\Phi(2)=0$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>Moyenne.</b> $E[X(t)]=a\operatorname{Re}\big(e^{i2\pi f_0t}E[e^{i\theta}]\big)=a\operatorname{Re}\big(e^{i2\pi f_0t}\Phi(1)\big)$. Cette fonction de $t$ est constante pour tout $t$ si et seulement si $\Phi(1)=0$ (sinon c'est une sinusoïde d'amplitude $a|\Phi(1)|\neq0$).
+
+<b>Autocorrélation.</b> $\cos A\cos B=\frac12[\cos(A-B)+\cos(A+B)]$ avec $A=2\pi f_0t+\theta$ et $B=2\pi f_0(t+\tau)+\theta$ :
+
+$$
+R_{XX}(t,t+\tau)=\frac{a^2}{2}\Big[\cos(2\pi f_0\tau)+\operatorname{Re}\big(e^{i2\pi f_0(2t+\tau)}\,\Phi(2)\big)\Big].
+$$
+
+Elle ne dépend que de $\tau$ pour tout $t$ si et seulement si $\Phi(2)=0$.
+
+Donc $X$ est SSL si et seulement si $\Phi(1)=\Phi(2)=0$. Dans ce cas $R_{XX}(\tau)=\frac{a^2}{2}\cos(2\pi f_0\tau)$.
+
+<Reponse>SSL $\Longleftrightarrow\Phi(1)=0$ et $\Phi(2)=0$ ; alors $m_X=0$ et $R_{XX}(\tau)=\frac{a^2}2\cos(2\pi f_0\tau)$.</Reponse>
+
+<Methode>Passer en exponentielles complexes : les termes en $e^{i\theta}$ et $e^{i2\theta}$ ont pour espérance $\Phi(1)$ et $\Phi(2)$, qui doivent s'annuler pour supprimer la dépendance en $t$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td5" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Ergodicité pour la moyenne (temps discret)</h3>
+
+<Enonce>
+
+$X_n=a\cos(2\pi f_0n+\theta)$, $\theta$ uniforme sur $[0,2\pi]$ : ergodicité pour la moyenne.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>Moyenne statistique.</b> $m_X=E[X_n]=0$ ($\theta$ uniforme : $\Phi(1)=0$).
+
+<b>Moyenne temporelle</b> sur une trajectoire : $\overline x=\lim_{N\to\infty}\frac1{2N+1}\sum_{n=-N}^Na\cos(2\pi f_0n+\theta)=a\operatorname{Re}\Big(e^{i\theta}\lim\frac1{2N+1}\sum_{n=-N}^Ne^{i2\pi f_0n}\Big)$. Si $f_0\notin\mathbb Z$, la somme géométrique $\sum_{n=-N}^Ne^{i2\pi f_0n}=\frac{\sin((2N+1)\pi f_0)}{\sin\pi f_0}$ est bornée, donc divisée par $2N+1$ elle tend vers $0$ : $\overline x=0=m_X$.
+
+Le processus est donc <b>ergodique pour la moyenne si $f_0\notin\mathbb Z$</b>. Si $f_0\in\mathbb Z$, $X_n=a\cos\theta$ est constant et $\overline x=a\cos\theta\neq m_X$ : pas d'ergodicité.
+
+<Reponse>Ergodique pour la moyenne si $f_0\notin\mathbb Z$ (moyenne temporelle $0=m_X$) ; non ergodique si $f_0\in\mathbb Z$.</Reponse>
+
+<Methode>Calculer la moyenne temporelle par somme géométrique, la comparer à $m_X$ ; si elle dépend de $\theta$, il n'y a pas ergodicité.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td5" id="ex4">
+
+<h3 id="ex4">Exercice 4 — Processus modulé</h3>
+
+<Enonce>
+
+$Y(t)=rX(t)\cos(\omega_pt+\varphi)$, $X$ SSL centré (autocorrélation $R_{XX}$, DSP $S_{XX}$), $\varphi$ uniforme sur $[0,2\pi]$ indépendante de $X$. Calculer $m_Y$, $R_{YY}$, $S_{YY}$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+Notons $f_p=\frac{\omega_p}{2\pi}$.
+
+<b>Moyenne.</b> Par indépendance, $m_Y=r\,E[X(t)]\,E[\cos(\omega_pt+\varphi)]=0$.
+
+<b>Autocorrélation.</b> $R_{YY}(t,t+\tau)=r^2E[X(t)X(t+\tau)]\,E\big[\cos(\omega_pt+\varphi)\cos(\omega_p(t+\tau)+\varphi)\big]$ et, pour $\varphi$ uniforme, le dernier facteur vaut $\frac12\cos(\omega_p\tau)$. Donc
+
+$$
+R_{YY}(\tau)=\frac{r^2}{2}\,R_{XX}(\tau)\cos(\omega_p\tau),
+$$
+
+indépendante de $t$ : $Y$ est SSL.
+
+<b>DSP.</b> Comme $\cos(\omega_p\tau)\leftrightarrow\frac12[\delta(f-f_p)+\delta(f+f_p)]$ et que le produit devient une convolution :
+
+$$
+S_{YY}(f)=\frac{r^2}{4}\Big[S_{XX}(f-f_p)+S_{XX}(f+f_p)\Big].
+$$
+
+<Reponse>$m_Y=0$ ; $R_{YY}(\tau)=\frac{r^2}2R_{XX}(\tau)\cos(\omega_p\tau)$ ; $S_{YY}(f)=\frac{r^2}{4}\big[S_{XX}(f-f_p)+S_{XX}(f+f_p)\big]$.</Reponse>
+
+<Methode>Séparer les facteurs indépendants dans l'espérance ; une multiplication par un cosinus translate la DSP en $\pm f_p$ avec le facteur $\frac{r^2}{4}$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td5" id="ex5">
+
+<h3 id="ex5">Exercice 5 — Cosinus à phase uniforme</h3>
+
+<Enonce>
+
+$X(t)=r\cos(2\pi ft+\phi)$, $\phi$ uniforme sur $[-\pi,\pi]$. (1) SSL ? (2) Ergodicité (de $X$ ; l'énoncé écrit $Y(t)$).
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $\phi$ uniforme sur $[-\pi,\pi]$ : $\Phi(1)=\Phi(2)=0$ (exercice 1). Donc $m_X=0$ et $R_{XX}(\tau)=\frac{r^2}2\cos(2\pi f\tau)$ : $X$ est SSL.
+
+<b>2.</b> Pour $f\neq0$, la moyenne temporelle d'une trajectoire est nulle : $\lim\frac1{2T}\int_{-T}^Tr\cos(2\pi ft+\phi_0)dt=0=m_X$. La corrélation temporelle vaut
+
+$$
+\lim_{T\to\infty}\frac1{2T}\int_{-T}^Tr^2\cos(2\pi ft+\phi_0)\cos(2\pi f(t+\tau)+\phi_0)\,dt=\frac{r^2}2\cos(2\pi f\tau)=R_{XX}(\tau),
+$$
+
+car le terme en $\cos(2\pi f(2t+\tau)+2\phi_0)$ a une moyenne temporelle nulle. Le processus est <b>ergodique au second ordre</b>.
+
+<Reponse>SSL : $m_X=0$, $R_{XX}(\tau)=\frac{r^2}2\cos(2\pi f\tau)$ ; ergodique (moyenne et autocorrélation temporelles égales aux statistiques) pour $f\neq0$.</Reponse>
+
+<Methode>Moyenne statistique et temporelle se comparent directement : pour un cosinus de fréquence non nulle, les termes oscillants se moyennent à $0$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td5" id="ex6">
+
+<h3 id="ex6">Exercice 6 — DSP d'une autocorrélation gaussienne</h3>
+
+<Enonce>
+
+$R_{XX}(\tau)=A^2e^{-\lambda\tau^2}$, $\lambda>0$ (l'énoncé écrit $e^{-\lambda|\tau|^2}$). DSP de $X$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+La transformée de Fourier d'une gaussienne est une gaussienne : $\int_{\mathbb R}e^{-\lambda\tau^2}e^{-j2\pi f\tau}d\tau=\sqrt{\dfrac\pi\lambda}\,e^{-\pi^2f^2/\lambda}$. Par Wiener-Khintchine,
+
+$$
+S_{XX}(f)=A^2\sqrt{\frac\pi\lambda}\;e^{-\pi^2f^2/\lambda}.
+$$
+
+Contrôle ($\lambda=1{,}3$) : intégrale numérique $1{,}5545$ en $f=0$ et $0{,}7850$ en $f=0{,}3$, identiques à la formule (pour $A=1$). La puissance est $R_{XX}(0)=A^2=\int S_{XX}(f)df$.
+
+<Reponse>$S_{XX}(f)=A^2\sqrt{\pi/\lambda}\,e^{-\pi^2f^2/\lambda}$.</Reponse>
+
+<Methode>Reconnaître la paire de Fourier gaussienne $e^{-\lambda\tau^2}\leftrightarrow\sqrt{\pi/\lambda}\,e^{-\pi^2f^2/\lambda}$ ; contrôler $\int S=R(0)$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td5" id="ex7">
+
+<h3 id="ex7">Exercice 7 — Variables indépendantes</h3>
+
+<Enonce>
+
+$X(n)$ indépendantes, de même moyenne $\mu$ et variance $\sigma^2$. (1) $R_{XX}(n_1,n_2)$ ; $X$ est-il SSL ? (2) $Y(n)=\frac1nX(n-1)$ est-il SSL ?
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Pour $n_1\ne n_2$ : $E[X(n_1)X(n_2)]=\mu^2$ ; pour $n_1=n_2$ : $E[X(n)^2]=\sigma^2+\mu^2$. Donc
+
+$$
+R_{XX}(n_1,n_2)=\mu^2+\sigma^2\,\delta(n_1-n_2).
+$$
+
+La moyenne est constante ($\mu$) et $R_{XX}$ ne dépend que de $n_2-n_1$ : $X$ est <b>SSL</b> (bruit blanc de moyenne $\mu$).
+
+<b>2.</b> $m_Y(n)=\frac{\mu}{n}$ dépend de $n$ dès que $\mu\neq0$ : $Y$ n'est <b>pas SSL</b> (même pour $\mu=0$, $R_{YY}(n_1,n_2)=\frac{\sigma^2}{n_1^2}\delta(n_1-n_2)$ dépend de $n_1$ et non de $n_2-n_1$ seul, donc $Y$ n'est SSL dans aucun cas).
+
+<Reponse>$R_{XX}(n_1,n_2)=\mu^2+\sigma^2\delta(n_1-n_2)$, $X$ SSL ; $Y(n)=\frac1nX(n-1)$ non SSL.</Reponse>
+
+<Methode>Séparer $n_1=n_2$ et $n_1\ne n_2$ ; un facteur $\frac1n$ déterministe détruit la stationnarité.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td5" id="ex8">
+
+<h3 id="ex8">Exercice 8 — Processus gaussien de DSP donnée</h3>
+
+<Enonce>
+
+$X(t)$ centré, SSL, gaussien, de DSP $S_{XX}(f)=\frac{2\pi|f|}{1+(2\pi f)^4}$. (1) Variance instantanée ; (2) loi d'ordre 2.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> La variance (puissance d'un processus centré) est $\operatorname{var}X(t)=R_{XX}(0)=\int_{\mathbb R}S_{XX}(f)\,df=2\int_0^\infty\frac{2\pi f}{1+(2\pi f)^4}df$. Avec $u=(2\pi f)^2$, $du=8\pi^2f\,df$ :
+
+$$
+\operatorname{var}X(t)=2\cdot\frac{2\pi}{8\pi^2}\int_0^\infty\frac{du}{1+u^2}=\frac{1}{2\pi}\cdot\frac\pi2=\frac14 .
+$$
+
+(Intégration numérique : $0{,}24999\approx\frac14$.)
+
+<b>2.</b> Pour deux instants $t$ et $t+\tau$, $\big(X(t),X(t+\tau)\big)$ est un vecteur gaussien centré (le processus est gaussien), de covariance
+
+$$
+\begin{pmatrix}\frac14&R_{XX}(\tau)\\R_{XX}(\tau)&\frac14\end{pmatrix},\qquad R_{XX}(\tau)=\int_{\mathbb R}S_{XX}(f)\cos(2\pi f\tau)\,df=2\int_0^\infty\frac{2\pi f\cos(2\pi f\tau)}{1+(2\pi f)^4}\,df .
+$$
+
+Cette intégrale n'a pas d'expression élémentaire ; numériquement $R_{XX}(0{,}5)\approx0{,}185$, $R_{XX}(1)\approx0{,}094$, $R_{XX}(2)\approx-0{,}028$.
+
+<Reponse>$\operatorname{var}X(t)=\frac14$ ; $(X(t),X(t+\tau))\sim\mathcal N\Big(0,\begin{pmatrix}\frac14&R_{XX}(\tau)\\R_{XX}(\tau)&\frac14\end{pmatrix}\Big)$ avec $R_{XX}$ la transformée de Fourier inverse de $S_{XX}$.</Reponse>
+
+<Methode>La variance est l'aire sous la DSP ; la loi d'ordre 2 d'un processus gaussien SSL est entièrement fixée par la variance et $R_{XX}(\tau)$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td5" id="ex9">
+
+<h3 id="ex9">Exercice 9 — Autobus</h3>
+
+<Enonce>
+
+Arrivées d'autobus : processus de Poisson d'intensité $\lambda=4$ par heure. Chaque bus s'arrête $\tau=1$ min. Un passager arrivant à l'instant $\theta$ monte si un bus est là ; sinon il attend $\tau'=5$ min puis part à pied si aucun bus n'est arrivé. Situation où il rentre à pied ; probabilités.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Un bus est à l'arrêt à l'instant $\theta$ s'il est arrivé dans $[\theta-\tau,\theta]$. Le passager rentre à pied s'il n'y a pas de bus à l'arrêt à $\theta$ <b>et</b> aucune arrivée dans $]\theta,\theta+\tau']$, c'est-à-dire s'il n'y a aucune arrivée de bus dans $[\theta-\tau,\theta+\tau']$ :
+
+$$
+\{N_{\theta+\tau'}-N_{\theta-\tau}=0\}.
+$$
+
+<b>2.</b> Cet intervalle a pour durée $\tau+\tau'=6$ min $=0{,}1$ h, donc $N\sim\mathcal P(4\times0{,}1)=\mathcal P(0{,}4)$ et
+
+$$
+P(\text{à pied})=e^{-\lambda(\tau+\tau')}=e^{-0{,}4}\approx0{,}670.
+$$
+
+<b>3.</b> $P(\text{prend le bus})=1-e^{-0{,}4}\approx0{,}330$.
+
+<Reponse>À pied : aucune arrivée de bus dans $[\theta-\tau,\theta+\tau']$, probabilité $e^{-0{,}4}\approx0{,}670$ ; il prend le bus avec la probabilité $1-e^{-0{,}4}\approx0{,}330$.</Reponse>
+
+<Methode>Traduire la situation en « aucune arrivée sur un intervalle » (probabilité $e^{-\lambda\times\text{durée}}$), en convertissant les durées dans l'unité de $\lambda$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td5" id="ex10">
+
+<h3 id="ex10">Exercice 10 — Conditionnement par le total</h3>
+
+<Enonce>
+
+Poisson, $\lambda=2$ par minute. Sachant que 4 véhicules sont passés en 3 minutes, probabilité que 3 soient passés dans les deux premières minutes.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+Les accroissements sont indépendants : $N(2)\sim\mathcal P(4)$ et $N(3)-N(2)\sim\mathcal P(2)$. Sachant $N(3)=4$, chaque véhicule est dans les deux premières minutes avec la probabilité $\frac23$ (rapport des durées), indépendamment des autres : $N(2)\mid N(3)=4\sim\mathcal B\big(4,\frac23\big)$. Donc
+
+$$
+P\big(N(2)=3\mid N(3)=4\big)=\binom43\Big(\frac23\Big)^3\frac13=\frac{32}{81}\approx0{,}395 .
+$$
+
+Vérification directe : $\frac{P(N(2)=3)P(N(1)=1)}{P(N(3)=4)}=\frac{e^{-4}\frac{4^3}{3!}\cdot e^{-2}2}{e^{-6}\frac{6^4}{4!}}=\frac{32}{81}$.
+
+<Reponse>$\dfrac{32}{81}\approx0{,}395$.</Reponse>
+
+<Methode>Sachant le total sur $[0,t]$, la répartition entre deux sous-intervalles est binomiale de paramètre égal au rapport des durées ; le débit $\lambda$ disparaît.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td5" id="ex11">
+
+<h3 id="ex11">Exercice 11 — Pannes d'un réseau</h3>
+
+<Enonce>
+
+$\lambda=0{,}25\ \mathrm h^{-1}$. (1) Pannes en moyenne toutes les $4$ h ; (2) $P$(au plus une panne sur $[16\mathrm h,24\mathrm h]$) ; (3) loi et densité du temps entre pannes ; (4) $P(T\le5\ \mathrm h)$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $E[N(4)]=\lambda\times4=1$ : une panne toutes les $4$ heures en moyenne (c'est $\frac1\lambda=4$ h).
+
+<b>2.</b> L'intervalle $[16,24]$ dure $8$ h : $N\sim\mathcal P(0{,}25\times8)=\mathcal P(2)$ et $P(N\le1)=e^{-2}(1+2)=3e^{-2}\approx0{,}406$.
+
+<b>3.</b> Le temps entre deux pannes consécutives suit une loi exponentielle de paramètre $\lambda$ : $f_T(t)=\lambda e^{-\lambda t}\mathbf 1_{\mathbb R_+}(t)=0{,}25\,e^{-0{,}25t}$.
+
+<b>4.</b> $P(T\le5)=1-e^{-0{,}25\times5}=1-e^{-1{,}25}\approx0{,}713$.
+
+<Reponse>$1$ panne par $4$ h ; $3e^{-2}\approx0{,}406$ ; $T\sim\mathcal E(0{,}25)$ ; $P(T\le5)=1-e^{-1{,}25}\approx0{,}713$.</Reponse>
+
+<Methode>Durée $\times\lambda$ pour le paramètre de Poisson ; $F_T(t)=1-e^{-\lambda t}$ pour les temps d'attente.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td5" id="ex12">
+
+<h3 id="ex12">Exercice 12 — Voitures sur une route</h3>
+
+<Enonce>
+
+Poisson, $\lambda=\frac16$ par seconde. (1) $P$(deux voitures dans chacune de deux périodes disjointes de 6 s) ; (2) piéton qui exige un intervalle de 4 s : $P$(il doit attendre) ; (3) radar : 5 voitures par heure en excès de vitesse, $P$(une prise dans le premier quart d'heure) sachant que 2 ont été prises en 1 heure.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Chaque période de $6$ s donne $N\sim\mathcal P(6\cdot\frac16)=\mathcal P(1)$ ; les deux périodes étant disjointes, les nombres de voitures sont indépendants :
+
+$$
+P=\Big(e^{-1}\frac{1^2}{2!}\Big)^2=\frac{e^{-2}}{4}\approx0{,}0338 .
+$$
+
+(Si l'on comprend « deux voitures au total sur les deux périodes », on utilise $N(12)\sim\mathcal P(2)$ et $P(N=2)=2e^{-2}\approx0{,}271$.)
+
+<b>2.</b> Le piéton doit attendre si le temps $T$ entre deux voitures est inférieur à $4$ s : $T\sim\mathcal E(\frac16)$, donc $P(T<4)=1-e^{-4/6}=1-e^{-2/3}\approx0{,}487$.
+
+<b>3.</b> Sachant $N(1\,\mathrm h)=2$, le nombre de voitures du premier quart d'heure suit $\mathcal B\big(2,\frac14\big)$ (rapport des durées). La probabilité qu'<b>exactement une</b> ait été prise est $2\cdot\frac14\cdot\frac34=\frac38=0{,}375$ ; qu'<b>au moins une</b> ait été prise, $1-\big(\frac34\big)^2=\frac7{16}\approx0{,}438$. Le débit de $5$ par heure n'intervient pas.
+
+<Reponse>$\frac{e^{-2}}4\approx0{,}034$ ; $1-e^{-2/3}\approx0{,}487$ ; $\frac38$ (exactement une) ou $\frac7{16}$ (au moins une).</Reponse>
+
+<Methode>Intervalles disjoints : produit ; temps entre deux événements : exponentielle ; conditionnement par le total : binomiale de paramètre le rapport des durées.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td5" id="ex13">
+
+<h3 id="ex13">Exercice 13 — Train ou voiture</h3>
+
+<Enonce>
+
+Un ouvrier ne prend jamais le train deux jours de suite ; s'il a pris la voiture la veille, il prend la voiture ou le train avec autant de chances. États, chaîne de Markov, matrice de transition (régularité), probabilité de prendre le train à long terme.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Espace des états $S=\{T,V\}$ ($T$ : train, $V$ : voiture).
+
+<b>2.</b> Le choix du lendemain ne dépend que du mode utilisé aujourd'hui (jamais deux trains de suite ; sinon pile ou face) : c'est la propriété de Markov, et les probabilités ne dépendent pas du jour : chaîne homogène.
+
+<b>3.</b> $P(T\to V)=1$, $P(V\to V)=P(V\to T)=\frac12$ :
+
+$$
+\Pi=\begin{pmatrix}0&1\\\frac12&\frac12\end{pmatrix},\qquad \Pi^2=\begin{pmatrix}\frac12&\frac12\\\frac14&\frac34\end{pmatrix}.
+$$
+
+$\Pi^2$ a tous ses termes strictement positifs : $\Pi$ est <b>régulière</b>.
+
+<b>4.</b> La loi stationnaire $p=(p_T,p_V)$ vérifie $p=p\Pi$ : $p_T=\frac12p_V$ et $p_T+p_V=1$, d'où $p=\big(\frac13,\frac23\big)$ (formule des deux états avec $a=1$, $b=\frac12$). Vérifié par $\Pi^{60}$ dont les lignes valent $(0{,}333;\ 0{,}667)$.
+
+<Reponse>$\Pi=\begin{pmatrix}0&1\\\frac12&\frac12\end{pmatrix}$, régulière ; à long terme l'ouvrier prend le train avec la probabilité $\frac13$.</Reponse>
+
+<Methode>Écrire la matrice ligne par ligne (état de départ), vérifier la régularité par une puissance, puis résoudre $p=p\Pi$ avec $\sum p_i=1$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td5" id="ex14">
+
+<h3 id="ex14">Exercice 14 — Ruine du joueur</h3>
+
+<Enonce>
+
+A possède 1 DT et B 2 DT. Pièce équilibrée : à chaque lancer, le perdant donne 1 DT. Le jeu s'arrête quand l'un ne peut plus payer. $X_n$ est la fortune de A. Propriété de Markov, espace d'états, $P(\text{A gagne à }n=2)$, loi stationnaire.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Propriété de Markov : $P(X_{n+1}=x_{n+1}\mid X_0=x_0,\dots,X_n=x_n)=P(X_{n+1}=x_{n+1}\mid X_n=x_n)$.
+
+<b>2.</b> $X_{n+1}=X_n\pm1$ selon le lancer (indépendant du passé) tant que $0<X_n<3$ ; $X_{n+1}=X_n$ si $X_n\in\{0,3\}$. La loi de $X_{n+1}$ ne dépend que de $X_n$ : chaîne de Markov homogène d'espace d'états $S=\{0,1,2,3\}$, de matrice
+
+$$
+\Pi=\begin{pmatrix}1&0&0&0\\\frac12&0&\frac12&0\\0&\frac12&0&\frac12\\0&0&0&1\end{pmatrix}
+$$
+
+($0$ et $3$ sont absorbants).
+
+<b>3.</b> Avec $p_0=(0,1,0,0)$, $p_1=(\frac12,0,\frac12,0)$ puis $p_2=p_1\Pi=\big(\frac12,\frac14,0,\frac14\big)$. A a gagné à $n=2$ s'il possède les $3$ DT : $P(X_2=3)=\frac14$.
+
+<b>4.</b> Les états $0$ et $3$ étant absorbants, <b>toute</b> loi $(\alpha,0,0,1-\alpha)$ est stationnaire : il n'y a pas unicité. La chaîne partant de $1$ converge vers $\big(\frac23,0,0,\frac13\big)$ : A est ruiné avec la probabilité $\frac23$ et gagne avec $\frac13$ (vérifié : $p_0\Pi^{200}$).
+
+<Reponse>$S=\{0,1,2,3\}$ ; $P(X_2=3)=\frac14$ ; lois stationnaires $(\alpha,0,0,1-\alpha)$, et la loi limite depuis $X_0=1$ est $(\frac23,0,0,\frac13)$.</Reponse>
+
+<Methode>Reconnaître une marche aléatoire avec deux états absorbants ; la probabilité de gagner est proportionnelle à la fortune initiale ($\frac13$ ici pour 1 DT sur 3).</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td5" id="ex15">
+
+<h3 id="ex15">Exercice 15 — Nombre de six</h3>
+
+<Enonce>
+
+$X_n$ est le nombre de fois où l'on a obtenu la face 6 jusqu'à l'instant $n$ (dé non pipé, lancers indépendants). Relation de récurrence, chaîne de Markov et états, matrice de transition, $p_0$, $p_1$, états stationnaires.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $X_n=X_{n-1}+B_n$ où $B_n=\mathbf 1_{\{\text{face }6\text{ au lancer }n\}}\sim\mathcal B\big(\frac16\big)$, indépendante du passé.
+
+<b>2.</b> La loi de $X_n$ sachant le passé ne dépend que de $X_{n-1}$ : chaîne de Markov homogène, d'espace d'états $S=\mathbb N$.
+
+<b>3.</b> $P(X_n=k+1\mid X_{n-1}=k)=\frac16$ et $P(X_n=k\mid X_{n-1}=k)=\frac56$.
+
+<b>4.</b> La matrice de transition (infinie) est bidiagonale :
+
+$$
+Q=\begin{pmatrix}\frac56&\frac16&0&\cdots\\0&\frac56&\frac16&\ddots\\0&0&\frac56&\ddots\\\vdots&&&\ddots\end{pmatrix}.
+$$
+
+<b>5.</b> À l'instant $0$ aucun lancer n'a eu lieu : $p_0=(1,0,0,\dots)$.
+
+<b>6.</b> $p_1=p_0Q=\big(\frac56,\frac16,0,\dots\big)$.
+
+<b>7.</b> Une loi stationnaire vérifierait $p_k=\frac56p_k+\frac16p_{k-1}$, soit $p_k=p_{k-1}$ pour $k\ge1$ et $p_0=\frac56p_0$, donc $p_0=0$ puis $p_k=0$ pour tout $k$ : aucune loi de probabilité. <b>Il n'y a pas de loi stationnaire</b> ($X_n\to+\infty$ presque sûrement : tous les états sont transitoires).
+
+<Reponse>$S=\mathbb N$ ; $Q$ bidiagonale ($\frac56$ sur la diagonale, $\frac16$ au-dessus) ; $p_0=(1,0,\dots)$, $p_1=(\frac56,\frac16,0,\dots)$ ; pas de loi stationnaire.</Reponse>
+
+<Methode>Un compteur qui ne fait qu'augmenter est une chaîne transitoire : résoudre $p=pQ$ force $p=0$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td5" id="ex16">
+
+<h3 id="ex16">Exercice 16 — Maximum de lancers d'un dé pipé</h3>
+
+<Enonce>
+
+Dé pipé à 4 faces de probabilités $p_1,\dots,p_4$. $X_n$ est le maximum des $n$ premiers lancers. Chaîne de Markov, états, matrice de transition, $p_1$, $p_3$, loi stationnaire.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+Notons $F_i=p_1+\dots+p_i$ et $Y_{n+1}$ le $(n+1)$-ième lancer.
+
+<b>1.</b> $X_{n+1}=\max(X_n,Y_{n+1})$ avec $Y_{n+1}$ indépendante du passé : la loi de $X_{n+1}$ ne dépend que de $X_n$ : chaîne de Markov homogène.
+
+<b>2.</b> Espace des états $S=\{1,2,3,4\}$.
+
+<b>3.</b> De l'état $i$ : on y reste si $Y\le i$ (probabilité $F_i$), on passe à $j>i$ si $Y=j$ (probabilité $p_j$) :
+
+$$
+Q=\begin{pmatrix}F_1&p_2&p_3&p_4\\0&F_2&p_3&p_4\\0&0&F_3&p_4\\0&0&0&1\end{pmatrix}.
+$$
+
+<b>4.</b> $X_1=Y_1$ : $p_1=(p_1,p_2,p_3,p_4)$ (le vecteur d'état à l'instant $1$ est la loi du dé).
+
+<b>5.</b> $P(X_3\le j)=P(\text{les trois lancers}\le j)=F_j^3$, donc $P(X_3=j)=F_j^3-F_{j-1}^3$, soit $p_3=p_1Q^2=\big(F_1^3,\ F_2^3-F_1^3,\ F_3^3-F_2^3,\ 1-F_3^3\big)$. Pour $(p_1,\dots,p_4)=(0{,}1;\,0{,}2;\,0{,}3;\,0{,}4)$ : $p_3=(0{,}001;\ 0{,}026;\ 0{,}189;\ 0{,}784)$ (vérifié par produit matriciel).
+
+<b>6.</b> L'état $4$ est absorbant et les états $1,2,3$ sont transitoires si $p_4>0$ ; $p=p\,Q$ force $p_1=p_2=p_3=0$ : la <b>loi stationnaire est unique</b>, $p=(0,0,0,1)$, et $Q^n\to$ matrice dont toutes les lignes valent $(0,0,0,1)$ (maximum de plus en plus grand).
+
+<Reponse>$Q$ triangulaire supérieure ci-dessus ; $p_1=(p_1,p_2,p_3,p_4)$ ; $p_3=(F_1^3,F_2^3-F_1^3,F_3^3-F_2^3,1-F_3^3)$ ; loi stationnaire unique $(0,0,0,1)$ si $p_4>0$.</Reponse>
+
+<Methode>Pour un maximum cumulé, $P(X_n\le j)=F_j^n$ ; la matrice est triangulaire et l'état maximal est absorbant.</Methode>
+
+</Corrige>
+
+</Exercice>

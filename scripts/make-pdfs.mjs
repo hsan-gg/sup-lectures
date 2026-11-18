@@ -28,6 +28,8 @@ const targets = {
   "signal/exam-2012": { page: "/print/exam-2012", pdf: "public/pdf/signal/exam/exam-2012-corrige.pdf" },
   "signal/exam-hatem": { page: "/print/exam-hatem", pdf: "public/pdf/signal/exam/exam-hatem-corrige.pdf" },
   "signal/td3-hatem": { page: "/print/td3-hatem", pdf: "public/pdf/signal/td/td3-hatem-corrige.pdf" },
+  "proba/td4": { page: "/print/proba-td4", pdf: "public/pdf/proba/td/td4-corrige.pdf" },
+  "proba/td5": { page: "/print/proba-td5", pdf: "public/pdf/proba/td/td5-corrige.pdf" },
   "signal/td3": { page: "/print/td3", pdf: "public/pdf/signal/td/td3-corrige.pdf" },
 };
 const wanted = process.argv.slice(2);
