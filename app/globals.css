@@ -1726,3 +1726,45 @@ a.tile:focus-visible {
 .hljs-punctuation {
   color: var(--ink-2);
 }
+
+/* ---------- sessions de terminal (CLI Cisco, Packet Tracer) ---------- */
+.prose pre:has(code.language-cisco) {
+  position: relative;
+  padding: 38px 18px 14px;
+  background: #14181f;
+  color: #d7dae0;
+  border: 1px solid #2a3140;
+  border-left: 1px solid #2a3140;
+  border-radius: var(--radius);
+}
+.prose pre:has(code.language-cisco)::before {
+  content: "● ● ●   Terminal — CLI";
+  position: absolute;
+  inset: 0 0 auto 0;
+  padding: 8px 14px;
+  background: #1f2531;
+  border-bottom: 1px solid #2a3140;
+  border-radius: var(--radius) var(--radius) 0 0;
+  color: #8b95a7;
+  font: 500 11.5px/1.4 var(--font-code);
+  letter-spacing: 0.04em;
+}
+.prose pre code.language-cisco {
+  color: #d7dae0;
+}
+code.language-cisco .hljs-meta {
+  color: #7ee787;
+  font-weight: 600;
+}
+code.language-cisco .hljs-keyword {
+  color: #79c0ff;
+}
+code.language-cisco .hljs-type {
+  color: #d2a8ff;
+}
+code.language-cisco .hljs-number {
+  color: #ffa657;
+}
+code.language-cisco .hljs-comment {
+  color: #8b949e;
+}

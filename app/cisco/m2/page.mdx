@@ -44,27 +44,27 @@ Retour : `exit` remonte d'un niveau, `end` ou Ctrl+Z revient directement au mode
 <h2 id="configuration-de-base-dun-switch">Configuration de base d'un switch</h2>
 
 ```cisco
-Switch> enable
-Switch# configure terminal
-Switch(config)# hostname S1
-S1(config)# enable secret class
-S1(config)# line console 0
-S1(config-line)# password cisco
-S1(config-line)# login
-S1(config-line)# exit
-S1(config)# line vty 0 15
-S1(config-line)# password cisco
-S1(config-line)# login
-S1(config-line)# exit
-S1(config)# service password-encryption
-S1(config)# banner motd #Acces reserve#
-S1(config)# interface vlan 1
-S1(config-if)# ip address 192.168.1.2 255.255.255.0
-S1(config-if)# no shutdown
-S1(config-if)# exit
-S1(config)# ip default-gateway 192.168.1.1
-S1(config)# end
-S1# copy running-config startup-config
+Switch>enable
+Switch#configure terminal
+Switch(config)#hostname S1
+S1(config)#enable secret class
+S1(config)#line console 0
+S1(config-line)#password cisco
+S1(config-line)#login
+S1(config-line)#exit
+S1(config)#line vty 0 15
+S1(config-line)#password cisco
+S1(config-line)#login
+S1(config-line)#exit
+S1(config)#service password-encryption
+S1(config)#banner motd #Acces reserve#
+S1(config)#interface vlan 1
+S1(config-if)#ip address 192.168.1.2 255.255.255.0
+S1(config-if)#no shutdown
+S1(config-if)#exit
+S1(config)#ip default-gateway 192.168.1.1
+S1(config)#end
+S1#copy running-config startup-config
 ```
 - `enable secret` est chiffré, `enable password` ne l'est pas (et `enable secret` l'emporte s'il existe).
 - `service password-encryption` chiffre faiblement les mots de passe des lignes dans `running-config`.

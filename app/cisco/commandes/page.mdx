@@ -105,14 +105,15 @@ export const metadata = {
 <h2 id="securite">Sécurité</h2>
 
 ```cisco
-ip domain-name exemple.local
-crypto key generate rsa modulus 1024
-username admin secret Pass123
-line vty 0 4
- transport input ssh
- login local
- exec-timeout 5 0
-login block-for 120 attempts 3 within 60
+R1(config)#ip domain-name exemple.local
+R1(config)#crypto key generate rsa modulus 1024
+R1(config)#username admin secret Pass123
+R1(config)#line vty 0 4
+R1(config-line)#transport input ssh
+R1(config-line)#login local
+R1(config-line)#exec-timeout 5 0
+R1(config-line)#exit
+R1(config)#login block-for 120 attempts 3 within 60
 ```
 
 Sur un switch : `shutdown` sur les ports inutilisés ; SSH plutôt que Telnet.

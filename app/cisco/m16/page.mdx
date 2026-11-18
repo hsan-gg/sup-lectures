@@ -28,17 +28,17 @@ Acteurs : script kiddies, hackers (white, grey, black hat), hacktivistes, crimin
 <h2 id="securiser-les-equipements">Sécuriser les équipements</h2>
 
 ```cisco
-R1(config)# enable secret Cisco123
-R1(config)# service password-encryption
-R1(config)# security passwords min-length 10
-R1(config)# login block-for 120 attempts 3 within 60
-R1(config)# ip domain-name exemple.local
-R1(config)# crypto key generate rsa modulus 1024
-R1(config)# username admin secret Pass123
-R1(config)# line vty 0 4
-R1(config-line)# transport input ssh
-R1(config-line)# login local
-R1(config-line)# exec-timeout 5 0
+R1(config)#enable secret Cisco123
+R1(config)#service password-encryption
+R1(config)#security passwords min-length 10
+R1(config)#login block-for 120 attempts 3 within 60
+R1(config)#ip domain-name exemple.local
+R1(config)#crypto key generate rsa modulus 1024
+R1(config)#username admin secret Pass123
+R1(config)#line vty 0 4
+R1(config-line)#transport input ssh
+R1(config-line)#login local
+R1(config-line)#exec-timeout 5 0
 ```
 Pour sécuriser un switch : désactiver les ports inutilisés (`shutdown`), SSH à la place de Telnet, mots de passe forts, sécurité de port.
 

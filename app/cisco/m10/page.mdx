@@ -10,31 +10,31 @@ export const metadata = {
 <h2 id="configuration-initiale">Configuration initiale</h2>
 
 ```cisco
-Router> enable
-Router# configure terminal
-Router(config)# hostname R1
-R1(config)# enable secret class
-R1(config)# line console 0
-R1(config-line)# password cisco
-R1(config-line)# login
-R1(config-line)# exit
-R1(config)# line vty 0 4
-R1(config-line)# password cisco
-R1(config-line)# login
-R1(config-line)# exit
-R1(config)# service password-encryption
-R1(config)# banner motd #Acces reserve#
-R1(config)# end
-R1# copy running-config startup-config
+Router>enable
+Router#configure terminal
+Router(config)#hostname R1
+R1(config)#enable secret class
+R1(config)#line console 0
+R1(config-line)#password cisco
+R1(config-line)#login
+R1(config-line)#exit
+R1(config)#line vty 0 4
+R1(config-line)#password cisco
+R1(config-line)#login
+R1(config-line)#exit
+R1(config)#service password-encryption
+R1(config)#banner motd #Acces reserve#
+R1(config)#end
+R1#copy running-config startup-config
 ```
 
 <h2 id="interfaces-ipv4">Interfaces IPv4</h2>
 
 ```cisco
-R1(config)# interface gigabitethernet 0/0
-R1(config-if)# description LAN 192.168.10.0/24
-R1(config-if)# ip address 192.168.10.1 255.255.255.0
-R1(config-if)# no shutdown
+Router(config)#interface gigabitethernet 0/0
+Router(config-if)#description LAN 192.168.10.0/24
+Router(config-if)#ip address 192.168.10.1 255.255.255.0
+Router(config-if)#no shutdown
 ```
 - Une interface de routeur est <b>désactivée par défaut</b> : `no shutdown`.
 - Chaque interface du routeur doit être dans un <b>réseau différent</b>.
@@ -44,11 +44,11 @@ R1(config-if)# no shutdown
 <h2 id="interfaces-ipv6">Interfaces IPv6</h2>
 
 ```cisco
-R1(config)# ipv6 unicast-routing
-R1(config)# interface gigabitethernet 0/0
-R1(config-if)# ipv6 address 2001:db8:acad:1::1/64
-R1(config-if)# ipv6 address fe80::1 link-local
-R1(config-if)# no shutdown
+Router(config)#ipv6 unicast-routing
+Router(config)#interface gigabitethernet 0/0
+Router(config-if)#ipv6 address 2001:db8:acad:1::1/64
+Router(config-if)#ipv6 address fe80::1 link-local
+Router(config-if)#no shutdown
 ```
 `ipv6 unicast-routing` active le routage IPv6 (et les annonces RA) ; une adresse link-local fixe facilite la lecture des tables.
 

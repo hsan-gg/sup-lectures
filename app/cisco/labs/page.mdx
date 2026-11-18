@@ -11,7 +11,7 @@ export const metadata = {
 
 - Packet Tracer est gratuit avec un compte NetAcad (cours « Introduction à Packet Tracer »). Équipements : routeur 1941 (interfaces `GigabitEthernet0/0` et `0/1`, module HWIC-2T pour les ports série), switch 2960 (`FastEthernet0/1…`), PC et serveur génériques.
 - Câbles : <b>droit</b> pour PC–switch et switch–routeur, <b>croisé</b> pour PC–routeur ou switch–switch (l'option « Automatically Choose Connection Type » règle cela), <b>série DCE</b> entre routeurs, <b>console</b> pour l'administration.
-- Coller un script : onglet CLI de l'équipement, appuyer sur Entrée pour arriver à l'invite, puis coller. Les lignes commençant par `!` sont des commentaires.
+- Coller un script : onglet CLI de l'équipement, appuyer sur Entrée pour arriver à l'invite, puis coller. Les blocs ci-dessous montrent la session telle qu'elle apparaît à l'écran, <b>avec les invites</b> (`S1(config)#`, `R1(config-if)#`…) ; ne collez pas les invites : copiez les commandes seules depuis le <a href="/cisco/pt/labs-ccna1.txt">fichier texte</a>. Les lignes commençant par `!` sont des commentaires.
 - Chaque lab se fait d'abord <b>de mémoire</b>, puis on compare au script. Les scripts sont aussi téléchargeables : <a href="/cisco/pt/labs-ccna1.txt">tous les scripts en un fichier texte</a>.
 
 <h2 id="lab1">Lab 1 (M2) : Configuration de base d'un switch</h2>
@@ -46,29 +46,29 @@ PC1 ---(droit)--- S1 (Fa0/1)
 <b>Configuration de S1.</b>
 
 ```cisco
-enable
-configure terminal
-hostname S1
-no ip domain-lookup
-enable secret class
-line console 0
- password cisco
- login
- logging synchronous
- exit
-line vty 0 15
- password cisco
- login
- exit
-service password-encryption
-banner motd #Acces reserve aux personnes autorisees#
-interface vlan 1
- ip address 192.168.1.2 255.255.255.0
- no shutdown
- exit
-ip default-gateway 192.168.1.1
-end
-copy running-config startup-config
+Switch>enable
+Switch#configure terminal
+Switch(config)#hostname S1
+S1(config)#no ip domain-lookup
+S1(config)#enable secret class
+S1(config)#line console 0
+S1(config-line)#password cisco
+S1(config-line)#login
+S1(config-line)#logging synchronous
+S1(config-line)#exit
+S1(config)#line vty 0 15
+S1(config-line)#password cisco
+S1(config-line)#login
+S1(config-line)#exit
+S1(config)#service password-encryption
+S1(config)#banner motd #Acces reserve aux personnes autorisees#
+S1(config)#interface vlan 1
+S1(config-if)#ip address 192.168.1.2 255.255.255.0
+S1(config-if)#no shutdown
+S1(config-if)#exit
+S1(config)#ip default-gateway 192.168.1.1
+S1(config)#end
+S1#copy running-config startup-config
 ```
 
 <b>Vérifications.</b>
@@ -114,33 +114,33 @@ PC1, PC2 -- S1 -- R1(G0/0)      R1(G0/1) -- S2 -- PC3
 <b>Configuration de R1.</b>
 
 ```cisco
-enable
-configure terminal
-hostname R1
-no ip domain-lookup
-enable secret class
-line console 0
- password cisco
- login
- logging synchronous
- exit
-line vty 0 4
- password cisco
- login
- exit
-service password-encryption
-banner motd #Acces reserve#
-interface gigabitethernet 0/0
- description LAN 1
- ip address 192.168.10.1 255.255.255.0
- no shutdown
- exit
-interface gigabitethernet 0/1
- description LAN 2
- ip address 192.168.20.1 255.255.255.0
- no shutdown
- end
-copy running-config startup-config
+Router>enable
+Router#configure terminal
+Router(config)#hostname R1
+R1(config)#no ip domain-lookup
+R1(config)#enable secret class
+R1(config)#line console 0
+R1(config-line)#password cisco
+R1(config-line)#login
+R1(config-line)#logging synchronous
+R1(config-line)#exit
+R1(config)#line vty 0 4
+R1(config-line)#password cisco
+R1(config-line)#login
+R1(config-line)#exit
+R1(config)#service password-encryption
+R1(config)#banner motd #Acces reserve#
+R1(config)#interface gigabitethernet 0/0
+R1(config-if)#description LAN 1
+R1(config-if)#ip address 192.168.10.1 255.255.255.0
+R1(config-if)#no shutdown
+R1(config-if)#exit
+R1(config)#interface gigabitethernet 0/1
+R1(config-if)#description LAN 2
+R1(config-if)#ip address 192.168.20.1 255.255.255.0
+R1(config-if)#no shutdown
+R1(config-if)#end
+R1#copy running-config startup-config
 ```
 
 <b>Vérifications.</b>
@@ -187,51 +187,51 @@ PC-A, PC-B -- R1(G0/0, G0/1)  R1(S0/0/0) ==WAN1== R2(S0/0/0)  R2(G0/0) -- PC-C
 <b>Configuration de R1.</b>
 
 ```cisco
-enable
-configure terminal
-hostname R1
-interface gigabitethernet 0/0
- description LAN A
- ip address 192.168.50.1 255.255.255.192
- no shutdown
- exit
-interface gigabitethernet 0/1
- description LAN B
- ip address 192.168.50.65 255.255.255.224
- no shutdown
- exit
-interface serial 0/0/0
- description WAN 1 vers R2
- ip address 192.168.50.113 255.255.255.252
- clock rate 64000
- no shutdown
- exit
-! option (au-delà du programme ITN) : route statique vers le LAN C
-ip route 192.168.50.96 255.255.255.240 192.168.50.114
-end
-copy running-config startup-config
+Router>enable
+Router#configure terminal
+Router(config)#hostname R1
+R1(config)#interface gigabitethernet 0/0
+R1(config-if)#description LAN A
+R1(config-if)#ip address 192.168.50.1 255.255.255.192
+R1(config-if)#no shutdown
+R1(config-if)#exit
+R1(config)#interface gigabitethernet 0/1
+R1(config-if)#description LAN B
+R1(config-if)#ip address 192.168.50.65 255.255.255.224
+R1(config-if)#no shutdown
+R1(config-if)#exit
+R1(config)#interface serial 0/0/0
+R1(config-if)#description WAN 1 vers R2
+R1(config-if)#ip address 192.168.50.113 255.255.255.252
+R1(config-if)#clock rate 64000
+R1(config-if)#no shutdown
+R1(config-if)#exit
+R1(config)#! option (au-delà du programme ITN) : route statique vers le LAN C
+R1(config)#ip route 192.168.50.96 255.255.255.240 192.168.50.114
+R1(config)#end
+R1#copy running-config startup-config
 ```
 
 <b>Configuration de R2.</b>
 
 ```cisco
-enable
-configure terminal
-hostname R2
-interface gigabitethernet 0/0
- description LAN C
- ip address 192.168.50.97 255.255.255.240
- no shutdown
- exit
-interface serial 0/0/0
- description WAN 1 vers R1
- ip address 192.168.50.114 255.255.255.252
- no shutdown
- exit
-! option : route par défaut vers R1 (couvre les LAN A et B)
-ip route 0.0.0.0 0.0.0.0 192.168.50.113
-end
-copy running-config startup-config
+Router>enable
+Router#configure terminal
+Router(config)#hostname R2
+R2(config)#interface gigabitethernet 0/0
+R2(config-if)#description LAN C
+R2(config-if)#ip address 192.168.50.97 255.255.255.240
+R2(config-if)#no shutdown
+R2(config-if)#exit
+R2(config)#interface serial 0/0/0
+R2(config-if)#description WAN 1 vers R1
+R2(config-if)#ip address 192.168.50.114 255.255.255.252
+R2(config-if)#no shutdown
+R2(config-if)#exit
+R2(config)#! option : route par défaut vers R1 (couvre les LAN A et B)
+R2(config)#ip route 0.0.0.0 0.0.0.0 192.168.50.113
+R2(config)#end
+R2#copy running-config startup-config
 ```
 
 <b>Vérifications.</b>
@@ -275,21 +275,21 @@ PC1 -- S1 -- R1(G0/0)      R1(G0/1) -- S2 -- PC2
 <b>Configuration de R1.</b>
 
 ```cisco
-enable
-configure terminal
-hostname R1
-ipv6 unicast-routing
-interface gigabitethernet 0/0
- ipv6 address 2001:db8:acad:1::1/64
- ipv6 address fe80::1 link-local
- no shutdown
- exit
-interface gigabitethernet 0/1
- ipv6 address 2001:db8:acad:2::1/64
- ipv6 address fe80::1 link-local
- no shutdown
- end
-copy running-config startup-config
+Router>enable
+Router#configure terminal
+Router(config)#hostname R1
+R1(config)#ipv6 unicast-routing
+R1(config)#interface gigabitethernet 0/0
+R1(config-if)#ipv6 address 2001:db8:acad:1::1/64
+R1(config-if)#ipv6 address fe80::1 link-local
+R1(config-if)#no shutdown
+R1(config-if)#exit
+R1(config)#interface gigabitethernet 0/1
+R1(config-if)#ipv6 address 2001:db8:acad:2::1/64
+R1(config-if)#ipv6 address fe80::1 link-local
+R1(config-if)#no shutdown
+R1(config-if)#end
+R1#copy running-config startup-config
 ```
 
 <b>Vérifications.</b>
@@ -446,21 +446,21 @@ Topologie du lab 2
 <b>Configuration de R1.</b>
 
 ```cisco
-enable
-configure terminal
-ip domain-name exemple.local
-username admin secret Pass123
-crypto key generate rsa modulus 1024
-ip ssh version 2
-line vty 0 4
- transport input ssh
- login local
- exec-timeout 5 0
- exit
-login block-for 120 attempts 3 within 60
-security passwords min-length 10
-end
-copy running-config startup-config
+Router>enable
+Router#configure terminal
+Router(config)#ip domain-name exemple.local
+Router(config)#username admin secret Pass123
+Router(config)#crypto key generate rsa modulus 1024
+Router(config)#ip ssh version 2
+Router(config)#line vty 0 4
+Router(config-line)#transport input ssh
+Router(config-line)#login local
+Router(config-line)#exec-timeout 5 0
+Router(config-line)#exit
+Router(config)#login block-for 120 attempts 3 within 60
+Router(config)#security passwords min-length 10
+Router(config)#end
+Router#copy running-config startup-config
 ```
 
 <b>Vérifications.</b>
