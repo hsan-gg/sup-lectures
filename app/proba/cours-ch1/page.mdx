@@ -1,0 +1,259 @@
+export const metadata = {
+  title: "Ch. 1 — Loi gaussienne",
+  description: "Cours de F. Abdelkefi, Sup'Com · variable gaussienne, vecteurs gaussiens, densité, fonction caractéristique, linéarité, indépendance et décorrélation",
+};
+
+# Chapitre 1 — Étude de la loi gaussienne
+
+<p className="sub">Cours de F. Abdelkefi, Sup'Com (novembre 2024) · variable gaussienne, vecteurs gaussiens, densité, fonction caractéristique, linéarité, indépendance et décorrélation</p>
+
+<h2 id="scalaire">1. Variable aléatoire gaussienne réelle</h2>
+
+<Def>
+
+Une variable aléatoire réelle $X$ est <b>gaussienne</b> (ou <b>normale</b>) de moyenne $m$ et de variance $\sigma^2$, notée $X\sim\mathcal N(m,\sigma^2)$, si elle admet la densité
+
+$$
+f_X(x)=\frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-m)^2}{2\sigma^2}},\qquad x\in\mathbb R.
+$$
+
+</Def>
+
+<h3 id="centree-reduite">Loi centrée réduite et fonction de répartition</h3>
+
+La variable $X_r=\dfrac{X-m}{\sigma}$ suit $\mathcal N(0,1)$, de densité $\frac1{\sqrt{2\pi}}e^{-x^2/2}$. Sa fonction de répartition $F_{X_r}(t)=\frac1{\sqrt{2\pi}}\int_{-\infty}^te^{-x^2/2}dx$ vérifie la symétrie
+
+$$
+F_{X_r}(-t)+F_{X_r}(t)=1.
+$$
+
+Pour $X\sim\mathcal N(m,\sigma^2)$ :
+
+$$
+F_X(t)=\frac12\Big[1+\operatorname{erf}\Big(\frac{t-m}{\sigma\sqrt2}\Big)\Big],\qquad \operatorname{erf}(x)=\frac2{\sqrt\pi}\int_0^xe^{-u^2}du.
+$$
+
+<GaussBell />
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Intervalle</th>
+<th>Probabilité</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$[m-\sigma,\ m+\sigma]$</td>
+<td>$\approx0{,}683$</td>
+</tr>
+<tr>
+<td>$[m-2\sigma,\ m+2\sigma]$</td>
+<td>$\approx0{,}954$</td>
+</tr>
+<tr>
+<td>$[m-3\sigma,\ m+3\sigma]$</td>
+<td>$\approx0{,}997$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+Ces valeurs sont $\operatorname{erf}(k/\sqrt2)$ pour $k=1,2,3$ (calculées : $0{,}6827$, $0{,}9545$ et $0{,}9973$).
+
+<h3 id="carac-scalaire">Fonction caractéristique</h3>
+
+<Thm>
+
+Si $X\sim\mathcal N(m,\sigma^2)$ :
+
+$$
+\Phi_X(w)=E\big[e^{iwX}\big]=e^{imw}\,e^{-\sigma^2w^2/2},\qquad w\in\mathbb R.
+$$
+
+</Thm>
+
+C'est l'outil le plus rapide pour les sommes de variables indépendantes : la fonction caractéristique d'une somme est le produit des fonctions caractéristiques.
+
+<b>Conséquences.</b>
+
+- Si $X_1\sim\mathcal N(m_1,\sigma_1^2)$ et $X_2\sim\mathcal N(m_2,\sigma_2^2)$ sont indépendantes, alors $X_1+X_2\sim\mathcal N(m_1+m_2,\ \sigma_1^2+\sigma_2^2)$ : les moyennes et les variances s'ajoutent.
+- Pour $a\neq0$, $aX+b\sim\mathcal N(am+b,\ a^2\sigma^2)$.
+- Pour $X\sim\mathcal N(0,\sigma^2)$, tous les moments impairs sont nuls et $E[X^4]=3\sigma^4$.
+
+<Piege>
+
+La somme de deux gaussiennes n'est gaussienne <b>que si elles sont indépendantes</b> (ou plus généralement conjointement gaussiennes, voir section 2). Les variances s'ajoutent, pas les écarts-types.
+
+</Piege>
+
+<h2 id="vecteur">2. Vecteur gaussien</h2>
+
+<h3 id="definitions">Deux définitions équivalentes</h3>
+
+<Def>
+
+Un vecteur aléatoire $X=(X_1,\dots,X_n)^T$ est un <b>vecteur gaussien</b> si toute combinaison linéaire de ses composantes, $\sum_{j=1}^na_jX_j$ avec $a_j\in\mathbb R$, suit une loi gaussienne.
+
+</Def>
+
+De façon équivalente, $X$ est la <b>transformée orthogonale</b> d'un vecteur $Z$ à composantes gaussiennes indépendantes : $X=UZ$ avec $U^{-1}=U^T$.
+
+On note $X\sim\mathcal N(m_X,C_X)$, avec $m_X=E[X]$ et $C_X=E\big[(X-m_X)(X-m_X)^T\big]$. La matrice de covariance $C_X$ est symétrique et positive.
+
+<h3 id="densite">Densité</h3>
+
+<Thm>
+
+Si $C_X$ est <b>inversible</b>, $X$ a pour densité
+
+$$
+f_X(x)=\frac{1}{\sqrt{\det(2\pi C_X)}}\,\exp\Big(-\tfrac12(x-m_X)^TC_X^{-1}(x-m_X)\Big)=\frac{1}{(2\pi)^{n/2}(\det C_X)^{1/2}}\,e^{-\frac12(x-m_X)^TC_X^{-1}(x-m_X)}.
+$$
+
+</Thm>
+
+Cas particulier : des composantes <b>indépendantes</b> $X_k\sim\mathcal N(m_k,\sigma_k^2)$ ont une covariance diagonale $C_X=\operatorname{diag}(\sigma_1^2,\dots,\sigma_n^2)$ et la densité est le produit des densités marginales.
+
+<Piege>
+
+Si $\det C_X=0$, le vecteur gaussien <b>n'a pas de densité</b> : il vit dans un sous-espace de dimension inférieure à $n$ (une combinaison linéaire des composantes est constante). La fonction caractéristique, elle, existe toujours.
+
+</Piege>
+
+<h3 id="carac-vecteur">Fonction caractéristique</h3>
+
+<Thm>
+
+Un vecteur gaussien est entièrement défini par sa fonction caractéristique :
+
+$$
+\Phi_X(w)=E\big[e^{iw^TX}\big]=e^{\,i\,m_X^Tw}\,e^{-\frac12w^TC_Xw},\qquad w\in\mathbb R^n.
+$$
+
+</Thm>
+
+Pour lire $m_X$ et $C_X$ sur une fonction caractéristique : le terme linéaire en $w$ donne la moyenne, le terme quadratique est $-\frac12w^TC_Xw$.
+
+<h3 id="lineaire">Linéarité et lois marginales</h3>
+
+<Thm>
+
+Toute transformation linéaire d'un vecteur gaussien est un vecteur gaussien : si $X\sim\mathcal N(m_X,C_X)$ et $A\in\mathcal M_{p,n}(\mathbb R)$, alors
+
+$$
+AX\sim\mathcal N\big(Am_X,\ AC_XA^T\big).
+$$
+
+</Thm>
+
+Conséquences :
+
+- Toute composante d'un vecteur gaussien est gaussienne : $X_k\sim\mathcal N\big(m_X(k),\,C_X(k,k)\big)$.
+- Tout sous-vecteur d'un vecteur gaussien est un vecteur gaussien.
+- Des gaussiennes <b>indépendantes</b> forment un vecteur gaussien.
+
+<Piege>
+
+La réciproque est fausse : $n$ variables gaussiennes ne forment pas nécessairement un vecteur gaussien. Il faut qu'elles soient <b>conjointement</b> gaussiennes. Voir le contre-exemple de la section 3.
+
+</Piege>
+
+<h2 id="independance">3. Décorrélation et indépendance</h2>
+
+L'indépendance implique la décorrélation, mais la réciproque est fausse en général.
+
+<Thm>
+
+Les composantes $X_1,\dots,X_n$ d'un <b>même vecteur gaussien</b> sont indépendantes si et seulement si elles sont décorrélées ($C_X$ diagonale).
+
+</Thm>
+
+<h3 id="contre-exemple">Contre-exemple : gaussiennes décorrélées mais dépendantes</h3>
+
+Soient $X\sim\mathcal N(0,\sigma^2)$ et $W$ uniforme sur $\{-1,1\}$, indépendante de $X$, et $Y=WX$.
+
+- $Y\sim\mathcal N(0,\sigma^2)$ : par symétrie de la loi de $X$, $WX$ a la même loi que $X$.
+- $E[XY]=E[WX^2]=E[X^2]\,E[W]=0$ : $X$ et $Y$ sont décorrélées.
+- Pourtant $|Y|=|X|$ : $X$ et $Y$ sont <b>dépendantes</b>, donc $(X,Y)$ n'est pas un vecteur gaussien.
+
+<h2 id="conditionnelle">4. Loi conditionnelle et indépendance par projection</h2>
+
+Pour un vecteur gaussien $(X_1,X_2)^T$ de moyenne $(m_1,m_2)$ et de covariance $\begin{pmatrix}C_{11}&C_{12}\\C_{12}&C_{22}\end{pmatrix}$, on construit une variable indépendante de $X_1$ en retirant la partie de $X_2$ « expliquée » par $X_1$ :
+
+$$
+Y=X_2-aX_1,\qquad a=\frac{C_{12}}{C_{11}}\ \Longrightarrow\ \operatorname{cov}(X_1,Y)=C_{12}-aC_{11}=0.
+$$
+
+Comme $(X_1,Y)$ est un vecteur gaussien décorrélé, $X_1$ et $Y$ sont <b>indépendantes</b>. On en déduit la loi conditionnelle :
+
+$$
+X_2\mid X_1=x_1\ \sim\ \mathcal N\Big(m_2+\frac{C_{12}}{C_{11}}(x_1-m_1),\ \ C_{22}-\frac{C_{12}^2}{C_{11}}\Big).
+$$
+
+La moyenne conditionnelle est affine en $x_1$ et la variance conditionnelle ne dépend pas de $x_1$.
+
+<h2 id="exemples">5. Exemples traités</h2>
+
+<h3 id="ex-degenere">Un vecteur sans densité (TD : examen 2011)</h3>
+
+Soit $X$ un vecteur gaussien centré de $\mathbb R^3$ de covariance
+
+$$
+A=\begin{pmatrix}2&2&-2\\2&5&1\\-2&1&5\end{pmatrix}.
+$$
+
+<b>Densité ?</b> Le déterminant vaut $2(25-1)-2(10+2)-2(2+10)=48-24-24=0$ : $A$ n'est pas inversible (rang 2), donc $X$ n'a pas de densité.
+
+<b>Variable indépendante de $X_1$.</b> $a=\frac{C_{12}}{C_{11}}=\frac22=1$, donc $Y=X_2-X_1$ est indépendante de $X_1$, avec $\operatorname{var}(Y)=5+2-2\cdot2=3$. Ainsi $(X_1,Y)\sim\mathcal N\big(0,\operatorname{diag}(2,3)\big)$.
+
+<b>Loi conditionnelle.</b> $X_2=X_1+Y$ avec $Y$ indépendante de $X_1$, donc $X_2\mid X_1=x_1\sim\mathcal N(x_1,\,3)$.
+
+<h3 id="ex-carac">Lire une fonction caractéristique (examen 2024)</h3>
+
+Soit $S=(X,Y,Z)^T$ de fonction caractéristique $\Phi_S(w)=\exp\big(-w_1^2-w_2^2-2w_3^2+2w_1w_2\big)$.
+
+Il n'y a pas de terme linéaire : $m_S=0$. Le terme quadratique vaut $-\frac12w^TC_Sw$, donc $w^TC_Sw=2w_1^2+2w_2^2+4w_3^2-4w_1w_2$ et
+
+$$
+C_S=\begin{pmatrix}2&-2&0\\-2&2&0\\0&0&4\end{pmatrix}.
+$$
+
+$S$ est un vecteur gaussien $\mathcal N(0,C_S)$. $X$ et $Z$ sont décorrélées ($C_{13}=0$), donc <b>indépendantes</b> puisque $(X,Z)$ est un sous-vecteur gaussien. Enfin $\operatorname{var}(X+Y)=2+2-4=0$ : $X=-Y$ presque sûrement, et $C_S$ n'est pas inversible (valeurs propres $0,4,4$).
+
+<h3 id="ex-densite">Retrouver la covariance depuis une densité</h3>
+
+Une densité de la forme $f(x,y)=K\,e^{-\frac{3x^2+2xy+3y^2}{8}}$ s'écrit $e^{-\frac12z^TC^{-1}z}$ avec $C^{-1}=\frac14\begin{pmatrix}3&1\\1&3\end{pmatrix}$. On inverse :
+
+$$
+C=\begin{pmatrix}\tfrac32&-\tfrac12\\-\tfrac12&\tfrac32\end{pmatrix},\qquad K=\frac1{2\pi\sqrt{\det C}}=\frac1{2\pi\sqrt2}\approx0{,}1125.
+$$
+
+<h2 id="methodes">6. Méthodes à retenir</h2>
+
+1. <b>Le vecteur a-t-il une densité ?</b> Calculer $\det C_X$ : non nul, oui ; nul, non.
+2. <b>Deux composantes sont-elles indépendantes ?</b> Dans un vecteur gaussien, vérifier que leur covariance est nulle.
+3. <b>Rendre deux variables indépendantes.</b> Remplacer $X_2$ par $X_2-\frac{C_{12}}{C_{11}}X_1$.
+4. <b>Loi d'une combinaison $U=a^TX$.</b> $U\sim\mathcal N(a^Tm_X,\ a^TC_Xa)$.
+5. <b>Loi d'un couple $(X_1,U)$.</b> Appliquer $AX$ avec la matrice $A$ qui empile les deux lignes : moyenne $Am_X$, covariance $AC_XA^T$.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="pr1" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="pr1" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/proba/cours/chap4-loi-gaussienne.pdf" titre="Chapitre 4 de F. Abdelkefi : étude de la loi gaussienne">diapositives du 8 novembre 2024, 9 pages.</Ressource>
+
+</Ressources>

@@ -50,7 +50,16 @@ export const signal: Subject = {
   ],
 };
 
-export const subjects: Subject[] = [signal];
+export const proba: Subject = {
+  slug: "proba",
+  name: "Probabilités",
+  pages: [
+    { href: "/proba", label: "Accueil Probabilités", title: "Probabilités", group: "Accueil" },
+    { href: "/proba/cours-ch1", label: "Ch. 1 — Loi gaussienne", title: "Ch. 1 — Étude de la loi gaussienne", group: "Cours" },
+  ],
+};
+
+export const subjects: Subject[] = [signal, proba];
 
 export type Period = {
   id: string;
@@ -66,7 +75,7 @@ export const periods: Period[] = [
     label: "S1 · P2",
     subjects: [
       { name: "Théorie du signal", slug: "signal", icon: "∿" },
-      { name: "Probabilités", icon: "🎲" },
+      { name: "Probabilités", slug: "proba", icon: "🎲" },
       { name: "Réseaux IP", icon: "🌐" },
       { name: "Antennes", icon: "📡" },
       { name: "Systèmes d'exploitation", icon: "🐧" },

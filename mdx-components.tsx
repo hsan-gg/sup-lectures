@@ -23,6 +23,7 @@ import {
 import { Quiz } from "@/components/quiz/Quiz";
 import { Flashcards } from "@/components/quiz/Flashcards";
 import { Frequence } from "@/components/Frequence";
+import { GaussBell } from "@/components/figures/Gauss";
 import { SolTools } from "@/components/SolTools";
 import { Maitrise } from "@/components/Maitrise";
 import { ConvolutionDemo } from "@/components/demos/ConvolutionDemo";
@@ -44,6 +45,7 @@ const components: MDXComponents = {
   Ressource,
   Ressources,
   Frequence,
+  GaussBell,
   Lacune,
   Enonce,
   Exercice,
