@@ -4,7 +4,7 @@ export const metadata = {
 
 # TD 2 compléments — corrigé
 
-<p className="sub">Quantification optimale (H. Boujemaa) et exercice d'échantillonnage de l'examen 2012.</p>
+<p className="sub">Quantification optimale (H. Boujemaa), exercice d'échantillonnage de l'examen 2012 et TD d'échantillonnage de R. Abdelfattah.</p>
 
 <Exercice page="signal/td2-complements" id="q1">
 
@@ -174,3 +174,36 @@ $x(t)$ de bande $B$, échantillonné à $f_E=3B$ ; puis $y(t)=x(t)\cos(2\pi f_0t
 
 </Exercice>
 
+<Exercice page="signal/td2-complements" id="riadh">
+
+<h3 id="riadh">TD d'échantillonnage (R. Abdelfattah)</h3>
+
+<Enonce>
+
+QCM : filtre anti-repliement ; spectre d'un signal périodique réel. Puis $s(t)=a_0+a_1\cos(2\pi f_1t)+a_2\cos(2\pi\,3f_1t)$ avec $f_1=20$ Hz, $a_0=1$, $a_1=2$, $a_2=1$, échantillonné à $F_e=100$ Hz pendant $0{,}2$ s.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>QCM 1 : réponse c.</b> Le filtre anti-repliement est un filtre passe-bas <b>analogique</b>, placé avant l'échantillonneur, de fréquence de coupure inférieure à $F_e/2$.
+
+<b>QCM 2 : réponses b et c.</b> Un signal continu périodique a un spectre de raies (discret) ; s'il est réel, son module est pair.
+
+<b>1.</b> Oui : les fréquences $0$, $20$ et $60$ Hz sont des multiples de $f_1=20$ Hz, donc $s$ est périodique de période $T=1/f_1=50$ ms.
+
+<b>2.</b> $S(f)=\delta(f)+\delta(f-20)+\delta(f+20)+\tfrac12\delta(f-60)+\tfrac12\delta(f+60)$.
+
+<b>3.</b> $T_e=10$ ms et $0{,}2$ s donnent 20 échantillons : $s_n(t)=\sum_{n=0}^{19}s(nT_e)\,\delta(t-nT_e)=s(t)\,\Sha_{T_e}(t)\operatorname{rect}\big(\tfrac{t-0{,}1}{0{,}2}\big)$. Son spectre est $S_n(f)=\frac1{T_e}\sum_k\big(S*W\big)(f-kF_e)$, où $W(f)=0{,}2\operatorname{sinc}(0{,}2f)\,e^{-j\pi\cdot0{,}2f}$ est la TF de la fenêtre d'observation.
+
+<b>4.</b> Entre $-F_e$ et $F_e$, à un facteur $1/T_e$ près et à la largeur des raies près : $|S|$ a des raies de hauteur 1 en $0$ et $\pm20$ Hz, et $\frac12$ en $\pm60$ Hz. $|S_n|$ a en plus les répliques décalées de $\pm100$ Hz : hauteur 1 en $\pm80$ et $\pm100$ Hz, et $\frac12$ en $\pm40$ Hz (réplique de la raie de $60$ Hz).
+
+<b>5.</b> Quatre artéfacts : (i) le spectre devient <b>périodique</b> de période $F_e$ ; (ii) la raie de $60$ Hz dépasse $F_e/2=50$ Hz et se <b>replie</b> en $|60-100|=40$ Hz ; (iii) la fenêtre de $0{,}2$ s <b>élargit</b> chaque raie en un sinc de largeur $1/0{,}2=5$ Hz ; (iv) les lobes secondaires du sinc créent de la <b>fuite spectrale</b> entre les raies.
+
+<Reponse>QCM : c ; b et c. $s$ est périodique ($T=50$ ms) ; $S_n$ est périodique de période $100$ Hz, la raie de $60$ Hz se replie à $40$ Hz, et les raies sont élargies par la fenêtre de $0{,}2$ s.</Reponse>
+
+<Methode>Dessiner le spectre, le répliquer tous les $F_e$, repérer les raies au-delà de $F_e/2$ (repliement), puis tenir compte de la durée d'observation (largeur $1/T_{\text{obs}}$).</Methode>
+
+</Corrige>
+
+</Exercice>

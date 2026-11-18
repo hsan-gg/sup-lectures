@@ -333,9 +333,112 @@ définie sur une <b>région de convergence</b> (RDC) de la forme d'un anneau $r_
 </table>
 </TableWrap>
 
-<b>Propriétés</b> : retard $x[n-k]\to z^{-k}X(z)$ ; $a^nx[n]\to X(z/a)$ ; $nx[n]\to -z\,X'(z)$ ; convolution $\to$ produit.
+<h3 id="tz-proprietes">Propriétés</h3>
 
-<b>Inversion</b> : on décompose en éléments simples en $z^{-1}$, puis on choisit pour chaque pôle la séquence causale ou anti-causale selon la RDC. Une séquence <b>causale</b> a une RDC <b>extérieure</b> au plus grand pôle ; une séquence anti-causale a une RDC intérieure au plus petit pôle.
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Opération</th>
+<th>Séquence</th>
+<th>Transformée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linéarité</td>
+<td>$ax[n]+by[n]$</td>
+<td>$aX(z)+bY(z)$</td>
+</tr>
+<tr>
+<td>Retard</td>
+<td>$x[n-k]$</td>
+<td>$z^{-k}X(z)$</td>
+</tr>
+<tr>
+<td>Multiplication par $a^n$</td>
+<td>$a^nx[n]$</td>
+<td>$X(z/a)$ (RDC multipliée par $|a|$)</td>
+</tr>
+<tr>
+<td>Dérivation en $z$</td>
+<td>$nx[n]$</td>
+<td>$-z\,X'(z)$</td>
+</tr>
+<tr>
+<td>Renversement</td>
+<td>$x[-n]$</td>
+<td>$X(1/z)$ (RDC inversée)</td>
+</tr>
+<tr>
+<td>Conjugaison</td>
+<td>$x^*[n]$</td>
+<td>$X^*(z^*)$</td>
+</tr>
+<tr>
+<td>Convolution</td>
+<td>$(x*y)[n]$</td>
+<td>$X(z)\,Y(z)$</td>
+</tr>
+<tr>
+<td>Valeur initiale (signal causal)</td>
+<td>$x[0]$</td>
+<td>$\lim_{z\to\infty}X(z)$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="tz-inversion">Inversion : trois méthodes</h3>
+
+<b>Une séquence causale a une RDC extérieure au plus grand pôle ; une séquence anti-causale, une RDC intérieure au plus petit pôle.</b> La RDC choisit donc la séquence parmi toutes celles qui ont la même fraction.
+
+1. <b>Éléments simples</b> (la plus utilisée) : on décompose en fractions $\frac{A}{1-pz^{-1}}$, puis on lit chaque terme dans la table selon la RDC.
+2. <b>Division selon les puissances de $z^{-1}$</b> (signal causal) : le développement en série $X(z)=\sum x[n]z^{-n}$ donne directement les coefficients. Exemple : $X(z)=\frac{1+z^{-1}}{1-0{,}5z^{-1}}$ pour $|z|>0{,}5$ donne $x[0]=1$, $x[1]=1{,}5$, $x[2]=0{,}75$, $x[3]=0{,}375,\dots$, soit $x[n]=1{,}5\,(0{,}5)^{n-1}$ pour $n\ge1$.
+3. <b>Résidus</b> : $x[n]=\frac1{2\pi j}\oint X(z)\,z^{n-1}\,dz$ sur un contour fermé de la RDC qui entoure l'origine ; pour un signal causal, on somme les résidus de $X(z)z^{n-1}$ en tous les pôles. Exemple : $X(z)=\frac{z}{z-a}$ donne $X(z)z^{n-1}=\frac{z^n}{z-a}$, de résidu $a^n$ en $a$ pour $n\ge0$, d'où $x[n]=a^nu[n]$.
+
+<h3 id="tz-exemple">Exemple : une fraction, trois signaux</h3>
+
+$$
+X(z)=\frac{1}{1-3z^{-1}+2z^{-2}}=\frac{1}{(1-z^{-1})(1-2z^{-1})}=\frac{-1}{1-z^{-1}}+\frac{2}{1-2z^{-1}}.
+$$
+
+Les pôles sont $1$ et $2$ : trois RDC possibles, donc trois signaux.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>RDC</th>
+<th>Signal</th>
+<th>Nature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$|z|>2$</td>
+<td>$x[n]=(2^{n+1}-1)\,u[n]$</td>
+<td>causal</td>
+</tr>
+<tr>
+<td>$1<|z|<2$</td>
+<td>$x[n]=-u[n]-2^{n+1}\,u[-n-1]$</td>
+<td>bilatéral</td>
+</tr>
+<tr>
+<td>$|z|<1$</td>
+<td>$x[n]=(1-2^{n+1})\,u[-n-1]$</td>
+<td>anti-causal</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+On vérifie que chacun satisfait $x[n]-3x[n-1]+2x[n-2]=\delta[n]$. Seul le premier est causal ; aucun n'est stable sauf si la RDC contient le cercle unité, ce qui n'est vrai ici que pour $1<|z|<2$ : c'est le signal bilatéral.
+
+<h3 id="tz-laplace">Lien avec Laplace</h3>
+
+La TZ est au temps discret ce que la transformée de Laplace est au temps continu : avec $z=e^{sT_e}$, le demi-plan gauche ($\operatorname{Re}s<0$) devient l'intérieur du cercle unité. Un système causal est stable si tous ses pôles sont dans le demi-plan gauche en continu, et à l'intérieur du cercle unité en discret.
 
 <Piege>
 
@@ -430,3 +533,14 @@ Le signe de l'exponentielle est inversé : la TFD directe utilise $W_N=e^{-j2\pi
 Le <a href="/signal/resume-ch4">résumé du chapitre 4</a> reprend l'essentiel avec les méthodes, les pièges, la fréquence aux examens et des ressources externes.
 
 </Note>
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/signal/cours/siala-cours-complet.pdf#page=294" titre="Cours complet de M. Siala (chapitre 4 : pages 294 à 327)">s'arrête aux propriétés de la TFD ; la FFT et la TZ viennent des autres supports.</Ressource>
+<Ressource type="cours" href="/pdf/signal/cours/hatem-support-de-cours.pdf#page=35" titre="Support de cours de H. Boujemaa (chapitre 3 : TFD et transformée en Z)">avec deux TD.</Ressource>
+<Ressource type="cours" href="/pdf/signal/cours/hatem-seance-4-tftd-tfd.pdf" titre="Séance 4 de H. Boujemaa : TFTD et TFD">diapositives.</Ressource>
+<Ressource type="cours" href="/pdf/signal/cours/riadh-cours-2025.pdf#page=33" titre="Cours 2025 de R. Abdelfattah (chapitre 4 : TFD et transformée en Z)">inversion de la TZ par éléments simples, résidus et inversion de la variable.</Ressource>
+
+</Ressources>

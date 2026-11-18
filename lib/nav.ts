@@ -40,6 +40,7 @@ export const signal: Subject = {
     { href: "/signal/exam-2015", label: "2015", title: "Examen 2015", group: "Examens" },
     { href: "/signal/exam-2014", label: "2014", title: "Examen 2014", group: "Examens" },
     { href: "/signal/exam-2013", label: "2013", title: "Examen 2013", group: "Examens" },
+    { href: "/signal/exam-hatem", label: "Hatem", title: "Examen de H. Boujemaa (page 2)", group: "Examens" },
     { href: "/signal/exam-2012", label: "2012", title: "Examen 2012", group: "Examens" },
     { href: "/signal/resume", label: "Vue d'ensemble et statistiques", title: "Résumés et statistiques d'examens", group: "Résumés" },
     { href: "/signal/resume-ch1", label: "Ch. 1 — Introduction", title: "Résumé du chapitre 1", group: "Résumés" },

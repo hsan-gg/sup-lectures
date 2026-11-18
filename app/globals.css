@@ -361,11 +361,22 @@ kbd {
   position: sticky;
   top: 72px;
   align-self: start;
-  max-height: calc(100vh - 88px);
-  overflow: auto;
   font-family: var(--font-ui);
   font-size: 15px;
-  scrollbar-width: thin;
+}
+/* le menu ne défile pas : sur écran bas, on le resserre pour qu'il tienne */
+@media (max-height: 820px) and (min-width: 901px) {
+  .sidebar {
+    top: 64px;
+    font-size: 14px;
+  }
+  .sidebar li a {
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+  .sidebar-h {
+    margin-top: 10px;
+  }
 }
 .sidebar-toggle {
   display: none;
@@ -1465,7 +1476,6 @@ a.tile:focus-visible {
   }
   .sidebar {
     position: static;
-    max-height: none;
   }
   .sidebar-toggle {
     display: block;

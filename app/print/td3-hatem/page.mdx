@@ -1,0 +1,83 @@
+export const metadata = {
+  title: "TD 3 de H. Boujemaa — corrigé",
+};
+
+# TD 3 de H. Boujemaa — corrigé
+
+<p className="sub">Exercice 1 du TD « Travaux dirigés en Traitement du Signal : TD3 » et quatre TFTD classiques résolues à la main dans le Drive. Résultats vérifiés numériquement.</p>
+
+<Exercice page="signal/td3-hatem" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Répéter chaque échantillon</h3>
+
+<Enonce>
+
+On crée $y(n)$ de longueur $2N$ en répétant chaque échantillon de $x(n)$ deux fois. (1) Quelle expression convient ? (2) Longueur de la TFD de $y$ ; (3) $Y(k)$ en fonction de $X(k)$ pour $0\le k\le N-1$, puis pour le reste.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> L'expression correcte est $y(n)=x\big(\tfrac n2\big)$ si $n$ est pair et $y(n)=x\big(\tfrac{n-1}2\big)$ si $n$ est impair, soit $y(2p)=y(2p+1)=x(p)$.
+
+<b>2.</b> $y$ a $2N$ échantillons : sa TFD se calcule sur $2N$ points.
+
+<b>3.</b> On pose $W=e^{-j2\pi/(2N)}$. On sépare les indices pairs et impairs :
+
+$$
+Y(k)=\sum_{p=0}^{N-1}x(p)\,W^{2pk}+\sum_{p=0}^{N-1}x(p)\,W^{(2p+1)k}=\big(1+W^{k}\big)\sum_{p=0}^{N-1}x(p)\,e^{-j2\pi pk/N}.
+$$
+
+<b>a.</b> Pour $0\le k\le N-1$ : $Y(k)=X(k)\,(1+W^k)$.
+
+<b>b.</b> Non, cela ne décrit que la moitié de la TFD de $y$ : il y a $2N$ valeurs $Y(k)$.
+
+<b>c.</b> Pour $k=k'+N$ avec $0\le k'\le N-1$ : $X$ est $N$-périodique, donc $X(k'+N)=X(k')$, et $W^{k'+N}=W^{k'}W^{N}=-W^{k'}$ car $W^N=e^{-j\pi}$. Donc $Y(k'+N)=X(k')\,(1-W^{k'})$.
+
+<Reponse>$Y(k)=X(k)\,(1+W^k)$ pour $0\le k\le N-1$ et $Y(k+N)=X(k)\,(1-W^k)$, avec $W=e^{-j2\pi/(2N)}$.</Reponse>
+
+<Methode>Séparer les indices pairs et impairs (comme dans la FFT), utiliser la $N$-périodicité de $X$ et $W^N=-1$ pour obtenir la seconde moitié.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td3-hatem" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Quatre TFTD classiques</h3>
+
+<Enonce>
+
+Calculer la TFTD de $\cos(2\pi f_0n+\varphi)$, de la porte de $M+1$ points, de $(n+1)a^nu(n)$ ($|a|<1$), et la TFTD inverse du filtre idéal $X(f)=1$ pour $|f|\le f_0$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>Cosinus.</b> $\cos(2\pi f_0n+\varphi)=\frac12e^{j\varphi}e^{j2\pi f_0n}+\frac12e^{-j\varphi}e^{-j2\pi f_0n}$ et $\sum_ne^{-j2\pi n(f-f_0)}=\sum_k\delta(f-f_0-k)$ (peigne de période 1). Donc
+
+$$
+X(f)=\frac{e^{j\varphi}}{2}\sum_k\delta(f-f_0-k)+\frac{e^{-j\varphi}}{2}\sum_k\delta(f+f_0-k).
+$$
+
+<b>Porte de $M+1$ points</b> ($x(n)=1$ pour $0\le n\le M$). Somme géométrique :
+
+$$
+X(f)=\sum_{n=0}^{M}e^{-j2\pi fn}=\frac{1-e^{-j2\pi f(M+1)}}{1-e^{-j2\pi f}}=e^{-j\pi fM}\,\frac{\sin\pi f(M+1)}{\sin\pi f}.
+$$
+
+<b>$(n+1)a^nu(n)$.</b> $\sum_{n\ge0}a^ne^{-j2\pi fn}=\frac{1}{1-ae^{-j2\pi f}}$ et $(n+1)a^n=\frac{d}{da}\big(a^{n+1}\big)$, donc
+
+$$
+X(f)=\frac{d}{da}\Big[\frac{a}{1-ae^{-j2\pi f}}\Big]=\frac{1}{\big(1-ae^{-j2\pi f}\big)^2}.
+$$
+
+<b>Filtre idéal.</b> $x(n)=\int_{-f_0}^{f_0}e^{j2\pi fn}df=\dfrac{\sin(2\pi f_0n)}{\pi n}=2f_0\operatorname{sinc}(2f_0n)$, avec $x(0)=2f_0$.
+
+<Reponse>Cosinus : deux peignes de Dirac. Porte : $e^{-j\pi fM}\frac{\sin\pi f(M+1)}{\sin\pi f}$. $(n+1)a^nu(n)$ : $\frac1{(1-ae^{-j2\pi f})^2}$. Filtre idéal : $x(n)=2f_0\operatorname{sinc}(2f_0n)$.</Reponse>
+
+<Methode>Ramener chaque signal à une exponentielle ou à une somme géométrique ; pour un facteur $(n+1)$, dériver par rapport à $a$.</Methode>
+
+</Corrige>
+
+</Exercice>

@@ -1,0 +1,115 @@
+export const metadata = {
+  title: "Examen de H. Boujemaa (page 2) — corrigé",
+};
+
+# Examen de H. Boujemaa (page 2) — corrigé
+
+<p className="sub">Seule la page 2 du sujet figure dans le Drive (exercices 2 et 3) : l'année et l'exercice 1 sont inconnus. Corrigé rédigé à partir de l'énoncé et vérifié numériquement (TFTD tronquée, FFT comparée à celle de NumPy).</p>
+
+<Exercice page="signal/exam-hatem" id="ex2">
+
+<h3 id="ex2">Exercice 2 — TFTD et translation (5 pts)</h3>
+
+<Enonce>
+
+$X(\nu)=-j\,e^{-j2\pi\nu K}$ pour $0<\nu<\frac12$ et $j\,e^{-j2\pi\nu K}$ pour $-\frac12<\nu<0$. (1) Propriété de translation de la TFTD ; (2) $X(\nu)$ en fonction de la TFTD d'un signal $y(n)$ ; (3) $y(n)$ ; (4) $x(n)$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Un retard de $n_0$ échantillons multiplie la TFTD par une exponentielle : $x[n-n_0]\ \longleftrightarrow\ e^{-j2\pi\nu n_0}X(\nu)$.
+
+<b>2.</b> On met l'exponentielle en facteur : $X(\nu)=e^{-j2\pi\nu K}\,Y(\nu)$ avec
+
+$$
+Y(\nu)=\begin{cases}-j&0<\nu<\frac12\\ +j&-\frac12<\nu<0\end{cases}=-j\operatorname{sgn}(\nu).
+$$
+
+D'après la question 1, $x(n)=y(n-K)$.
+
+<b>3.</b> $y(n)=\int_{-1/2}^{1/2}Y(\nu)e^{j2\pi\nu n}d\nu=-j\int_0^{1/2}e^{j2\pi\nu n}d\nu+j\int_{-1/2}^{0}e^{j2\pi\nu n}d\nu$. Pour $n\neq0$ :
+
+$$
+y(n)=-j\,\frac{e^{j\pi n}-1}{j2\pi n}+j\,\frac{1-e^{-j\pi n}}{j2\pi n}=\frac{2-e^{j\pi n}-e^{-j\pi n}}{2\pi n}=\frac{1-\cos\pi n}{\pi n}.
+$$
+
+Donc $y(n)=\dfrac{2}{\pi n}$ si $n$ est impair, et $y(n)=0$ si $n$ est pair (y compris $y(0)=0$ : l'intégrale de $Y$ est nulle, $Y$ étant impaire).
+
+<b>4.</b> $x(n)=y(n-K)=\dfrac{1-\cos\pi(n-K)}{\pi(n-K)}$ : $x(n)=\dfrac{2}{\pi(n-K)}$ si $n-K$ est impair, $0$ sinon.
+
+<Reponse>$x(n)=\dfrac{2}{\pi(n-K)}$ pour $n-K$ impair et $x(n)=0$ pour $n-K$ pair (déphaseur de $\pm\pi/2$, ou transformateur de Hilbert discret, retardé de $K$).</Reponse>
+
+<Methode>Mettre en facteur l'exponentielle de retard, reconnaître $-j\operatorname{sgn}(\nu)$, puis intégrer la TFTD inverse en deux morceaux ; contrôler le cas $n=0$ par parité.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/exam-hatem" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Formulation de Cooley-Tukey de la FFT (7 pts)</h3>
+
+<Enonce>
+
+Première partie, $N=4$ : $n=2n_1+n_0$ et $k=2k_1+k_0$ avec $n_i,k_i\in\{0,1\}$. Deuxième partie, $N=8$ : même étude avec trois bits.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+On note $W_N=e^{-j2\pi/N}$.
+
+<b>Partie 1, $N=4$.</b>
+
+<b>1.</b> $X(k)=\sum_{n=0}^{3}x(n)\,W_4^{nk}$.
+
+<b>2.</b> Avec $n=2n_1+n_0$ et $k=2k_1+k_0$, $nk=4n_1k_1+2n_1k_0+2n_0k_1+n_0k_0$, et $W_4^{4n_1k_1}=1$. Donc
+
+$$
+X(k_1,k_0)=\sum_{n_0=0}^{1}y(k_0,n_0)\,W_4^{\,n_0(2k_1+k_0)},\qquad y(k_0,n_0)=\sum_{n_1=0}^{1}x(n_1,n_0)\,W_4^{2n_1k_0}.
+$$
+
+Ici $y(k_0,n_0)$ est une TFD à 2 points : $y(0,n_0)=x(0,n_0)+x(1,n_0)$ et $y(1,n_0)=x(0,n_0)-x(1,n_0)$, puisque $W_4^2=-1$.
+
+<b>Partie 2, $N=8$.</b>
+
+<b>3.</b> Avec $n=4n_2+2n_1+n_0$ et $k=4k_2+2k_1+k_0$ : $X(k)=\sum_{n_0}\sum_{n_1}\sum_{n_2}x(n_2,n_1,n_0)\,W_8^{nk}$.
+
+<b>4.</b> On développe le produit :
+
+$$
+nk=16n_2k_2+8n_2k_1+4n_2k_0+8n_1k_2+4n_1k_1+2n_1k_0+4n_0k_2+2n_0k_1+n_0k_0.
+$$
+
+Comme $W_8^8=1$, les termes $16n_2k_2$, $8n_2k_1$ et $8n_1k_2$ disparaissent. On regroupe par $n_0$, $n_1$, $n_2$ :
+
+$$
+X(k)=\sum_{n_0=0}^{1}W_8^{\,n_0(4k_2+2k_1+k_0)}\sum_{n_1=0}^{1}W_8^{\,n_1(4k_1+2k_0)}\sum_{n_2=0}^{1}x(n_2,n_1,n_0)\,W_8^{\,4k_0n_2},
+$$
+
+d'où $\alpha=4$, $\beta=2$ et $\gamma=1$.
+
+<b>5.</b> On calcule de l'intérieur vers l'extérieur, avec trois équations :
+
+$$
+x_1(k_0,n_1,n_0)=\sum_{n_2}x(n_2,n_1,n_0)\,W_8^{4k_0n_2}=x(0,n_1,n_0)+(-1)^{k_0}x(1,n_1,n_0),
+$$
+
+$$
+x_2(k_0,k_1,n_0)=\sum_{n_1}x_1(k_0,n_1,n_0)\,W_8^{\,n_1(4k_1+2k_0)},
+$$
+
+$$
+X(k_2,k_1,k_0)=\sum_{n_0}x_2(k_0,k_1,n_0)\,W_8^{\,n_0(4k_2+2k_1+k_0)}.
+$$
+
+Chaque étape coûte $N$ sorties de 2 termes : $\log_2N=3$ étages au lieu d'une somme de $N$ termes par sortie. Les bits de $k$ sortent dans l'ordre inverse ($k_0$ en premier), d'où la « permutation par inversion de bits ».
+
+<Reponse>$N=4$ : $X(k_1,k_0)=\sum_{n_0}y(k_0,n_0)W_4^{n_0(2k_1+k_0)}$. $N=8$ : $\alpha=4$, $\beta=2$, $\gamma=1$, et le calcul se fait en 3 étages de TFD à 2 points avec facteurs de rotation.</Reponse>
+
+<Methode>Écrire les indices en binaire, développer $nk$, supprimer les termes multiples de $N$ dans l'exposant, puis regrouper par bit : chaque somme sur un bit est un papillon.</Methode>
+
+</Corrige>
+
+</Exercice>
