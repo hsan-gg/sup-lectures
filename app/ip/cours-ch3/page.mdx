@@ -160,6 +160,66 @@ Le routeur <b>sépare les domaines de diffusion</b> : une diffusion limitée ($2
 
 </Note>
 
+<h2 id="approfondir">5. Pour aller plus loin, en détail</h2>
+
+<h3 id="liste-sr">Lister tous les sous-réseaux d'un bloc</h3>
+
+$192.168.1.0/24$ coupé en $8$ sous-réseaux ($3$ bits empruntés, $/27$, blocs de $32$) : $192.168.1.0$, $.32$, $.64$, $.96$, $.128$, $.160$, $.192$, $.224$. Chaque sous-réseau a $30$ machines : le premier va de $.1$ à $.30$ (diffusion $.31$), le deuxième de $.33$ à $.62$ (diffusion $.63$), et ainsi de suite. Avec $b$ bits empruntés, les sous-réseaux sont les multiples de la taille du bloc $256/2^b$ dans l'octet concerné.
+
+<h3 id="vlsm-pas">VLSM pas à pas (examen 2023 : $194.168.20.0/22$)</h3>
+
+Le bloc $/22$ couvre $194.168.20.0$ à $194.168.23.255$ ($1024$ adresses). Besoins : $400,\ 200,\ 100,\ 50,\ 30$ machines et quatre liaisons de $2$ adresses.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Réseau</th>
+<th>Calcul</th>
+<th>Sous-réseau attribué</th>
+<th>Reste libre à partir de</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>LAN 2 ($400$)</td><td>$2^9-2=510\ge400$, $/23$</td><td>$194.168.20.0/23$ ($20.0$–$21.255$)</td><td>$194.168.22.0$</td></tr>
+<tr><td>2</td><td>LAN 4 ($200$)</td><td>$2^8-2=254\ge200$, $/24$</td><td>$194.168.22.0/24$</td><td>$194.168.23.0$</td></tr>
+<tr><td>3</td><td>LAN 1 ($100$)</td><td>$2^7-2=126\ge100$, $/25$</td><td>$194.168.23.0/25$</td><td>$194.168.23.128$</td></tr>
+<tr><td>4</td><td>LAN 3 ($50$)</td><td>$2^6-2=62\ge50$, $/26$</td><td>$194.168.23.128/26$</td><td>$194.168.23.192$</td></tr>
+<tr><td>5</td><td>LAN 5 ($30$)</td><td>$2^5-2=30\ge30$, $/27$</td><td>$194.168.23.192/27$</td><td>$194.168.23.224$</td></tr>
+<tr><td>6</td><td>4 WAN ($2$)</td><td>$2^2-2=2$, $/30$ ($4$ adresses chacun)</td><td>$.224/30$, $.228/30$, $.232/30$, $.236/30$</td><td>$194.168.23.240$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Contrôle : $512+256+128+64+32+16=1008\le1024$ ; il reste $16$ adresses ($194.168.23.240$ à $.255$). Interfaces des routeurs : $194.168.20.1$ (LAN 2), $.22.1$ (LAN 4), $.23.1$ (LAN 1), $.23.129$ (LAN 3), $.23.193$ (LAN 5), puis les deux adresses utilisables de chaque $/30$ (par exemple $.225$ et $.226$ pour le premier WAN).
+
+<Note>
+
+Exactitude du cas limite : $30$ machines tiennent <b>exactement</b> dans un $/27$ ($2^5-2=30$) ; avec $31$ machines il faudrait un $/26$.
+
+</Note>
+
+<h3 id="decision">Décision de routage, pas à pas</h3>
+
+Soit le routeur R1 de la table du cours : $192.168.10.0/24$ et $192.168.11.0/24$ connectés (`C`), $209.165.200.224/30$ connecté, et deux routes `D` vers $10.1.1.0/24$ et $10.1.2.0/24$ via $209.165.200.226$. Un paquet arrive avec la destination $10.1.2.7$ :
+
+1. le routeur compare cette adresse à chaque ligne en appliquant le masque de la ligne ($192.168.10.0/24$ : non ; … ; $10.1.2.0/24$ : oui) ;
+2. la ligne retenue donne le saut suivant $209.165.200.226$ et l'interface de sortie `Serial0/0/0` ;
+3. il décrémente le TTL, recalcule la somme de contrôle, résout par ARP l'adresse MAC du saut suivant si la sortie est Ethernet (ici liaison série : pas de MAC) et envoie le paquet.
+
+Si plusieurs lignes correspondent, on retient la plus précise (masque le plus long) ; s'il n'y en a aucune et qu'il n'y a pas de route par défaut, le paquet est détruit et un message ICMP « réseau inaccessible » est renvoyé. Pour une destination directement connectée, le routeur fait lui-même l'ARP de la machine et la remet dans une trame.
+
+<Piege>
+
+Le choix de la ligne par le masque le plus long est la règle standard d'IP ; le cours ne l'énonce pas explicitement. Une route par défaut ($0.0.0.0/0$) a le masque le plus court possible : elle n'est utilisée que si rien d'autre ne correspond.
+
+</Piege>
+
+<h3 id="plan-2025">Autre exemple : $192.168.0.0/21$ (examen 2025)</h3>
+
+Besoins $350,\ 250,\ 150,\ 100$ et une liaison : $/23$ ($192.168.0.0$ à $1.255$), $/24$ ($2.0$), $/24$ ($3.0$), $/25$ ($4.0$ à $4.127$), $/30$ ($4.128$ à $4.131$). Total $1156$ adresses sur $2048$ ; il reste $192.168.4.132$ à $192.168.7.255$ pour la croissance.
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>

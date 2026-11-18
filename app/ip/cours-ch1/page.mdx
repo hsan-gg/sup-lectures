@@ -264,6 +264,97 @@ Ethernet commuté par rapport à Ethernet partagé : plus de bande passante par 
 
 </Note>
 
+<h2 id="approfondir">9. Pour aller plus loin, en détail</h2>
+
+<h3 id="demo64">Pourquoi $2t_p$ ? Le pire cas</h3>
+
+A émet à l'instant $0$ ; son signal met $t_p$ à atteindre B, la station la plus éloignée. B, qui n'entend rien, commence à émettre juste avant $t_p$ : la collision a lieu chez B presque à l'instant $t_p$, et le signal brouillé met encore $t_p$ à revenir vers A, soit à $2t_p$. Si A a déjà fini d'émettre à ce moment, elle croit sa trame bien partie. Il faut donc $t_e\ge2t_p$. Avec $t_e=512/10^7=51{,}2\ \mu\text{s}$ et $V=10^8$ m/s, la distance maximale est $V\,t_e/2=2560$ m (la norme impose en pratique des limites plus strictes à cause des répéteurs et des délais d'électronique).
+
+<h3 id="exemple-csma">Exemple complet de diagramme (série Ethernet, exercice 4)</h3>
+
+Trames de $4$ slots ; A1 demandée à $t=0$, A2 et B1 à $t=5$, C1 à $t=10$, C2 à $t=21$ ; tirages A : $0{,}6,\ 0{,}8,\ 0{,}2,\ 0{,}5$ ; B : $0{,}8,\ 0{,}1$ ; C : $0{,}6,\ 0{,}3$.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Slots</th>
+<th>Événement</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$0$–$4$</td><td>A1 émise</td></tr>
+<tr><td>$5$–$6$</td><td>A2 et B1 émettent ensemble (canal libre) : collision ; A tire $\lfloor2\times0{,}6\rfloor=1$, B tire $\lfloor2\times0{,}8\rfloor=1$</td></tr>
+<tr><td>$7$–$8$</td><td>nouvelle collision ; A tire $\lfloor4\times0{,}8\rfloor=3$, B tire $\lfloor4\times0{,}1\rfloor=0$</td></tr>
+<tr><td>$8$–$12$</td><td>B1 émise (C1 demandée à $10$ attend ; A attend jusqu'à $11$ puis trouve le canal occupé)</td></tr>
+<tr><td>$12$–$13$</td><td>A2 et C1 émettent ensemble : collision ; A tire $\lfloor8\times0{,}2\rfloor=1$ (3e tirage), C tire $\lfloor2\times0{,}6\rfloor=1$ (1er tirage)</td></tr>
+<tr><td>$14$–$15$</td><td>collision ; A tire $\lfloor16\times0{,}5\rfloor=8$, C tire $\lfloor4\times0{,}3\rfloor=1$</td></tr>
+<tr><td>$16$–$20$</td><td>C1 émise</td></tr>
+<tr><td>$21$–$25$</td><td>C2 émise (A prête à $23$, canal occupé)</td></tr>
+<tr><td>$25$–$29$</td><td>A2 émise : fin à $t=29$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Utilisation $=20/29\approx69\ \%$ (5 trames de 4 slots sur 29). L'ordre final B1, C1, C2, A2 montre que CSMA/CD n'est pas équitable : A2 était demandée la première.
+
+<h3 id="exemple-switch">Exemple pas à pas : apprentissage d'un switch (série Ethernet, exercice 7)</h3>
+
+Switch à $4$ ports, table vide ; sept trames (adresses abrégées par leurs deux derniers chiffres).
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Trame</th>
+<th>Entrée</th>
+<th>Dest. / Source</th>
+<th>Apprentissage</th>
+<th>Décision</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>P1</td><td>diffusion / 22</td><td>22 $\to$ P1</td><td>inondation (P2, P3, P4)</td></tr>
+<tr><td>2</td><td>P3</td><td>22 / 11</td><td>11 $\to$ P3</td><td>22 connue : envoi sur P1</td></tr>
+<tr><td>3</td><td>P2</td><td>diffusion / 66</td><td>66 $\to$ P2</td><td>inondation (P1, P3, P4)</td></tr>
+<tr><td>4</td><td>P2</td><td>11 / 66</td><td>66 déjà vue sur P2</td><td>11 connue : envoi sur P3</td></tr>
+<tr><td>5</td><td>P3</td><td>99 / 55</td><td>55 $\to$ P3</td><td>99 inconnue : inondation (P1, P2, P4)</td></tr>
+<tr><td>6</td><td>P4</td><td>diffusion / 77</td><td>77 $\to$ P4</td><td>inondation (P1, P2, P3)</td></tr>
+<tr><td>7</td><td>P3</td><td>22 / 33</td><td>33 $\to$ P3</td><td>22 connue : envoi sur P1</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Table finale : $22\to$ P1, $11\to$ P3, $66\to$ P2, $55\to$ P3, $77\to$ P4, $33\to$ P3. Trois adresses ($11$, $55$, $33$) sur P3 : un hub ou un switch est derrière ce port.
+
+<h3 id="cables">Câblage UTP : droit ou croisé ?</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Liaison</th>
+<th>Câble</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>station $\leftrightarrow$ hub ou switch</td><td>droit</td></tr>
+<tr><td>station $\leftrightarrow$ station (un seul segment Ethernet)</td><td>croisé</td></tr>
+<tr><td>hub/switch $\leftrightarrow$ hub/switch de même type</td><td>croisé (règle générale : équipements de même nature)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Note>
+
+Le cours ne rappelle que le câble droit pour 10BaseT (station–hub) ; le câble croisé pour relier deux hôtes est la réponse attendue au QCM (question 9). Les liaisons entre équipements de même nature sont une règle générale du câblage, pas un point détaillé du cours.
+
+</Note>
+
+<h3 id="tampons">Tampons et duplex d'un switch</h3>
+
+Un switch peut mettre les trames en attente <b>par port</b> (une file par port d'entrée : une trame en tête de file bloque celles qui la suivent si son port de sortie est occupé) ou en <b>mémoire partagée</b> (un seul tampon commun, alloué dynamiquement : les trames sont transmises sans attendre les autres ports, et on peut relayer entre ports de débits différents, par exemple de $1000$ vers $100$ Mb/s). Chaque port est en <b>half duplex</b> (un seul sens à la fois, CSMA/CD actif) ou en <b>full duplex</b> (émission et réception simultanées, pas de collision) ; un port relié à un hub est forcément en half duplex.
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>

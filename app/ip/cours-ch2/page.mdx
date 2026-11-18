@@ -255,6 +255,61 @@ Une adresse « valide » n'est pas seulement quatre octets entre $0$ et $255$ : 
 
 <b>Statique</b> : l'administrateur saisit adresse, masque, passerelle par défaut (cas des serveurs, routeurs). <b>Dynamique</b> : <b>DHCP</b>, méthode privilégiée sur les grands réseaux, car elle réduit la charge d'administration et élimine presque toutes les erreurs de saisie. On vérifie la configuration avec les commandes du système (par exemple `ipconfig` sous Windows, `ip a` sous Linux).
 
+<h2 id="approfondir">8. Pour aller plus loin, en détail</h2>
+
+<h3 id="binaire">Conversion et ET logique, pas à pas</h3>
+
+$192.168.10.10$ en binaire : $192=11000000$, $168=10101000$, $10=00001010$, soit
+
+$$
+11000000.10101000.00001010.00001010.
+$$
+
+Exemple de calcul d'adresse réseau : $172.16.97.130$ avec le masque $255.255.254.0$ ($/23$). Seul le 3e octet est délicat : $97=01100001_2$, masque $254=11111110_2$ ; ET bit à bit : $01100000_2=96$. Les autres octets : $172\wedge255=172$, $16\wedge255=16$, $130\wedge0=0$. Réseau : $172.16.96.0$. Diffusion : mettre à $1$ tous les bits d'hôte (dernier bit du 3e octet et tout le 4e) : $172.16.97.255$.
+
+Autre exemple, avec la coupure dans le 3e octet : $148.56.64.0/22$ : $64=01000000_2$, masque $252=11111100_2$ ; les $6$ bits de gauche du 3e octet sont réseau ; les $2$ derniers et le 4e octet sont hôte ($10$ bits) ; les adresses du réseau vont de $01000000$ à $01000011$ dans le 3e octet, soit de $64$ à $67$.
+
+<h3 id="checksum">La somme de contrôle de l'en-tête</h3>
+
+On additionne tous les mots de $16$ bits de l'en-tête (le champ somme valant $0$ au calcul), on replie les retenues au-dessus de $16$ bits, puis on prend le complément à $1$ ; le résultat est placé dans le champ. À la réception, la somme de tous les mots <b>y compris le champ somme</b> doit donner $\texttt{FFFF}$. Vérification sur l'en-tête du TD 2 (exercice 4) : $\texttt{4500}+\texttt{0028}+\texttt{0C39}+\texttt{0000}+\texttt{1E06}+\texttt{8077}+\texttt{C009}+\texttt{C80B}+\texttt{C009}+\texttt{C801}=\texttt{3FFFC}$, et $\texttt{3}+\texttt{FFFC}=\texttt{FFFF}$ : en-tête valide. Comme le TTL change à chaque routeur, chaque routeur recalcule ce champ.
+
+<h3 id="frag-detail">Fragmentation : exemple chiffré</h3>
+
+Paquet de $4000$ octets ($20$ d'en-tête, $3980$ de données), MTU $1500$ : chaque fragment peut porter au plus $1480$ octets de données (multiple de $8$ ; $1480=185\times8$).
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Fragment</th>
+<th>Données</th>
+<th>Longueur totale</th>
+<th>Décalage</th>
+<th>MF</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>$1480$</td><td>$1500$</td><td>$0$</td><td>$1$</td></tr>
+<tr><td>2</td><td>$1480$</td><td>$1500$</td><td>$185$</td><td>$1$</td></tr>
+<tr><td>3</td><td>$1020$</td><td>$1040$</td><td>$370$</td><td>$0$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le décalage d'un fragment est le nombre d'octets de données déjà envoyés, divisé par $8$ : $1480/8=185$ puis $2960/8=370$. Les trois fragments portent la même identification ; la destination les réassemble. Si le bit DF (interdiction de fragmenter) est à $1$ et que le paquet est trop grand, le routeur le détruit et envoie ICMP « destination inaccessible, code 4 ».
+
+<h3 id="nat">NAT et PAT</h3>
+
+Une adresse privée n'est pas routée sur Internet. Un routeur de bordure fait du <b>NAT</b> (<i>Network Address Translation</i>) : il remplace l'adresse source privée par une adresse publique à l'aller et fait l'inverse au retour. Avec le <b>PAT</b> (<i>Port Address Translation</i>), une seule adresse publique sert à de nombreuses machines : le routeur distingue les connexions par le numéro de port de transport. C'est la seule situation où les adresses IP changent en cours de route.
+
+<h3 id="dhcp">DHCP en bref</h3>
+
+Le client n'a pas encore d'adresse : il diffuse une demande de configuration ; un serveur DHCP propose une adresse avec son masque, sa passerelle et sa durée de bail ; le client accepte et le serveur confirme. Le cours ne détaille pas ces échanges : on retient que DHCP attribue dynamiquement adresse, masque et passerelle et évite les erreurs de saisie.
+
+<h3 id="multicast-mac">Multidiffusion et adresse MAC</h3>
+
+Une adresse IP de classe D se traduit en adresse MAC en prenant le préfixe `01-00-5E` suivi des $23$ derniers bits de l'adresse IP : $224.0.0.5\to$ `01-00-5E-00-00-05`. Les cartes réseau abonnées au groupe acceptent cette trame, les autres l'ignorent : la multidiffusion réduit le trafic par rapport à une diffusion.
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>

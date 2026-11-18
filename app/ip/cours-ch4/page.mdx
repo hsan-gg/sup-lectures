@@ -155,6 +155,95 @@ Cas d'un ping vers un réseau distant (examen 2023, exercice 3) avec caches ARP 
 
 Les <b>tables des switchs</b> se remplissent au passage (adresses source vues sur chaque port) ; les <b>tables ARP</b> contiennent uniquement les voisins directs : celle de A1 ne contient que la passerelle, celle de B2 que l'interface G0/1, celle de R1 A1 et B2.
 
+<h2 id="approfondir">5. Pour aller plus loin, en détail</h2>
+
+<h3 id="saut-par-saut">Un paquet, trois trames : exemple complet (examen 2024)</h3>
+
+Réseau : PC1 $200.10.10.2$ et PC2 $200.10.10.3$ sur le réseau $200.10.10.0/24$ ; RT1 : Fa0/0 $200.10.10.1$ (MAC `…:FF`) et Fa0/1 $200.20.20.1$ (MAC `…:EE`) ; PC3 $200.20.20.2$ (MAC `…:33`) ; PC1 a la MAC `…:11` (préfixe commun `00:60:3E:10:20`). PC1 envoie un paquet à PC3, tous les caches ARP étant vides.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>MAC source</th>
+<th>MAC destination</th>
+<th>IP source</th>
+<th>IP destination</th>
+<th>Contenu</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>`…:11`</td><td>`FF:FF:FF:FF:FF:FF`</td><td>–</td><td>–</td><td>requête ARP : qui a $200.10.10.1$ ?</td></tr>
+<tr><td>2</td><td>`…:FF`</td><td>`…:11`</td><td>–</td><td>–</td><td>réponse ARP : $200.10.10.1$ est à `…:FF`</td></tr>
+<tr><td>3</td><td>`…:11`</td><td>`…:FF`</td><td>$200.10.10.2$</td><td>$200.20.20.2$</td><td>le paquet (TTL $t$) vers la passerelle</td></tr>
+<tr><td>4</td><td>`…:EE`</td><td>`FF:FF:FF:FF:FF:FF`</td><td>–</td><td>–</td><td>requête ARP de RT1 : qui a $200.20.20.2$ ?</td></tr>
+<tr><td>5</td><td>`…:33`</td><td>`…:EE`</td><td>–</td><td>–</td><td>réponse ARP de PC3</td></tr>
+<tr><td>6</td><td>`…:EE`</td><td>`…:33`</td><td>$200.10.10.2$</td><td>$200.20.20.2$</td><td>le même paquet, TTL $t-1$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+À lire sur ce tableau : les <b>adresses IP ne changent pas</b> aux étapes 3 et 6, les <b>adresses MAC changent</b> à chaque réseau ; les requêtes ARP (étapes 1 et 4) sont des diffusions limitées à leur réseau ; PC2 reçoit la requête de l'étape 1 mais ne répond pas, PC3 ne voit jamais l'étape 1. Caches après l'échange : PC1 ($200.10.10.1\to$ `…:FF`), RT1 ($200.10.10.2\to$ `…:11` et $200.20.20.2\to$ `…:33`), PC3 ($200.20.20.1\to$ `…:EE`).
+
+<h3 id="icmp-detail">Décoder un message ICMP (TD 3)</h3>
+
+Dans la trace du ping, le message écho commence par `08 00 3a 6b 03 33 00 00 …` : type $8$ (echo request), code $0$, somme de contrôle $\texttt{3a6b}$, identifiant $\texttt{0333}$ (propre au processus `ping`, recopié dans la réponse), numéro de séquence $\texttt{0000}$ (augmente à chaque requête). La réponse commence par `00 00 42 6b 03 33 00 00 …` : type $0$, même identifiant et même séquence, et la somme de contrôle vaut $\texttt{426b}=\texttt{3a6b}+\texttt{0800}$ : en passant du type $8$ au type $0$ le mot `0800` disparaît de la somme, donc la somme de contrôle augmente de $\texttt{0800}$, le reste étant identique.
+
+<h3 id="traceroute">Traceroute pas à pas</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Sonde</th>
+<th>TTL à l'envoi</th>
+<th>Qui répond ?</th>
+<th>Message</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>$1$</td><td>1er routeur (TTL tombe à $0$)</td><td>ICMP type $11$, code $0$</td></tr>
+<tr><td>2</td><td>$2$</td><td>2e routeur</td><td>ICMP type $11$, code $0$</td></tr>
+<tr><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+<tr><td>$n$</td><td>$n$</td><td>la destination</td><td>echo reply (type $0$) pour une sonde en echo request</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Chaque message « temps dépassé » contient l'en-tête IP et les $64$ premiers bits de la sonde, et son adresse source est celle du routeur : en lisant ces adresses dans l'ordre on obtient la route suivie. Le cours précise que `ping -R` fait un travail voisin en enregistrant dans le paquet les adresses des routeurs traversés.
+
+<h3 id="codes-3">Tous les codes de « destination inaccessible » du cours</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Signification</th>
+<th>Code</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$0$</td><td>réseau inaccessible</td><td>$7$</td><td>machine destination inconnue</td></tr>
+<tr><td>$1$</td><td>machine inaccessible</td><td>$8$</td><td>machine source isolée</td></tr>
+<tr><td>$2$</td><td>protocole inaccessible</td><td>$9$</td><td>communication avec le réseau interdite administrativement</td></tr>
+<tr><td>$3$</td><td>port inaccessible</td><td>$10$</td><td>communication avec la machine interdite administrativement</td></tr>
+<tr><td>$4$</td><td>fragmentation nécessaire mais DF positionné</td><td>$11$</td><td>réseau inaccessible pour ce type de service</td></tr>
+<tr><td>$5$</td><td>échec de la route source</td><td>$12$</td><td>machine inaccessible pour ce type de service</td></tr>
+<tr><td>$6$</td><td>réseau destination inconnu</td><td></td><td></td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="arp-cas">Cas particuliers d'ARP à connaître</h3>
+
+- <b>Même réseau :</b> ARP porte sur l'IP de la destination. <b>Réseau distant :</b> ARP porte sur l'IP de la passerelle.
+- <b>Le routeur apprend aussi :</b> en recevant une requête ARP, une machine enregistre la correspondance IP–MAC de l'émetteur (c'est pourquoi la table ARP de RT1 contient PC1 sans qu'il l'ait demandé).
+- <b>Liaison série entre routeurs :</b> pas d'adresse MAC, donc pas d'ARP sur ce lien.
+- <b>Un switch ne regarde pas le contenu :</b> la requête ARP est pour lui une trame de diffusion ordinaire, inondée sur tous les ports.
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
