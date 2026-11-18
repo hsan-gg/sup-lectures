@@ -6,6 +6,8 @@ export type RenderedQuestion = {
   kind: string;
   q: string;
   choices: string[];
+  /** texte brut des choix, pour le nom accessible des boutons */
+  choicesPlain: string[];
   answer: number;
   explain: string;
   diagnostics?: string[];
@@ -124,7 +126,8 @@ export function QuizClient({ id, title, questions }: { id: string; title: string
               <span className="choice-letter" aria-hidden="true">
                 {LETTERS[k]}
               </span>
-              <span dangerouslySetInnerHTML={{ __html: c }} />
+              <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: c }} />
+              <span className="sr-only">{`Réponse ${LETTERS[k]} : ${q.choicesPlain[k]}`}</span>
             </button>
           );
         })}

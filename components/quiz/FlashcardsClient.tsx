@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type Card = { front: string; back: string };
+type Card = { front: string; back: string; frontPlain: string; backPlain: string };
 
 /** Deck de flashcards : on retourne la carte, puis on la classe « je savais » / « à revoir ». */
 export function FlashcardsClient({ title, cards }: { title: string; cards: Card[] }) {
@@ -49,15 +49,15 @@ export function FlashcardsClient({ title, cards }: { title: string; cards: Card[
             type="button"
             className={`flashcard${flipped ? " is-flipped" : ""}`}
             onClick={() => setFlipped((f) => !f)}
-            aria-label={flipped ? "Carte retournée : cliquer pour revoir la question" : "Cliquer pour retourner la carte"}
+            aria-label={flipped ? `Réponse : ${card.backPlain}. Cliquer pour revoir la question` : `Question : ${card.frontPlain}. Cliquer pour retourner la carte`}
           >
             <span className="fc-side fc-front" aria-hidden={flipped}>
               <span className="fc-tag">Question</span>
-              <span dangerouslySetInnerHTML={{ __html: card.front }} />
+              <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: card.front }} />
             </span>
             <span className="fc-side fc-back" aria-hidden={!flipped}>
               <span className="fc-tag">Réponse</span>
-              <span dangerouslySetInnerHTML={{ __html: card.back }} />
+              <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: card.back }} />
             </span>
           </button>
           <div className="quiz-nav">

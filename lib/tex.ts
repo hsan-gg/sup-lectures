@@ -42,3 +42,23 @@ export function tex(input: string): string {
 function text(s: string) {
   return escapeHtml(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
 }
+
+const SYMBOLS: Record<string, string> = {
+  le: "inférieur ou égal à", leq: "inférieur ou égal à", ge: "supérieur ou égal à", geq: "supérieur ou égal à",
+  neq: "différent de", approx: "environ", infty: "infini", to: "tend vers", Rightarrow: "implique", Longrightarrow: "implique",
+  Leftrightarrow: "équivaut à", Longleftrightarrow: "équivaut à", cdot: "fois", times: "fois", pm: "plus ou moins", sum: "somme",
+  int: "intégrale", frac: "", dfrac: "", tfrac: "", sqrt: "racine", mathbb: "", mathbf: "", mathcal: "", operatorname: "", text: "", mathrm: "",
+  left: "", right: "", big: "", Big: "", quad: " ", qquad: " ", displaystyle: "", xrightarrow: "tend vers", sim: "suit", in: "dans",
+};
+
+/** Version lisible par un lecteur d'écran d'une chaîne mêlant texte et LaTeX (nom accessible des boutons à formules). */
+export function plainText(input: string): string {
+  return input
+    .replace(/\$+/g, "")
+    .replace(/\\([A-Za-z]+)/g, (_, c: string) => ` ${SYMBOLS[c] ?? c} `)
+    .replace(/\^/g, " puissance ")
+    .replace(/_/g, " indice ")
+    .replace(/[{}\\]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}

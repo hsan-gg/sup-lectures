@@ -39,6 +39,7 @@ En ligne de commande : `npx vercel` (aperçu) puis `npx vercel --prod`.
 ```
 app/                    pages ; une page = un dossier avec page.mdx (ou page.tsx)
   signal/               théorie du signal : cours-ch1…4, resume, resume-ch1…4, td1…3, exam-AAAA, examens
+  proba/                probabilités : cours-ch1…5, resume, resume-ch1…5, td4, td5, exam-AAAA, examens
   print/                sources MDX des corrigés PDF (non indexées, hors navigation)
 components/
   mdx/blocks.tsx        <Def> <Thm> <Piege> <Note> <Exercice> <Corrige> <Indices> <Indice>
@@ -48,14 +49,15 @@ components/
   quiz/                 <Quiz id="ch1" /> et <Flashcards id="ch1" />
   demos/                démos interactives (SVG) : convolution, autocorrélation, Fourier,
                         repliement, TFD/Dirichlet, quantificateur, Lloyd-Max
-content/quiz, content/cards   questions et cartes (TypeScript, LaTeX entre $…$)
+content/quiz, content/cards   questions et cartes (TypeScript, LaTeX entre $…$) : ch1…4 (signal), pr1…5 (probabilités)
+content/examens*.ts     classement par thème des exercices d'examen (statistiques des résumés)
 lib/nav.ts              ordre des pages (barre latérale, précédent/suivant, progression)
 scripts/build-index.mjs index de recherche + liste des exercices (lancé avant dev et build)
 scripts/check-mdx.mjs   contrôle des fichiers MDX
 scripts/make-pdfs.mjs   imprime app/print/* en PDF (Chromium) dans public/pdf/
 scripts/serve.mjs       sert out/ en local (`npm run preview` : build puis serveur)
 public/signal/          figures
-public/pdf/signal/      énoncés copiés du Drive et corrigés PDF générés
+public/pdf/<matière>/   énoncés copiés du Drive et corrigés PDF générés
 ```
 
 ### TD et examens en PDF

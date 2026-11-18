@@ -594,13 +594,6 @@ kbd {
 .prose .katex-display > .katex > .katex-html {
   display: block;
 }
-.res {
-  display: inline-block;
-  background: var(--green-soft);
-  border: 1px solid var(--green);
-  border-radius: 4px;
-  padding: 0 6px;
-}
 
 /* tableaux */
 .table-wrap {

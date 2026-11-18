@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Aller au contenu
         </a>
         <header className="topbar">
-          <Link href="/" className="brand">
+          <Link href="/" className="brand" aria-label="Sup'Com Révisions, accueil">
             <span className="brand-mark" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 26 26">
                 <rect x="1" y="1" width="24" height="24" rx="4" fill="none" stroke="currentColor" strokeWidth="1.5" />
