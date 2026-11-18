@@ -1,0 +1,41 @@
+export const metadata = {
+  title: "Module 17 — Construire un petit réseau",
+  description: "CCNA 1 (Cisco ITN), module 17 : Build a Small Network. Points à retenir, commandes, pièges et quiz.",
+};
+
+# Module 17 — Construire un petit réseau
+
+<p className="sub">CCNA 1 · Introduction to Networks · Module 17 : Build a Small Network. Équipements et protocoles d'un petit réseau, croissance, vérification et dépannage. Recoupe tous les modules précédents.</p>
+
+<h2 id="petit-reseau">Petit réseau</h2>
+
+Un routeur, quelques switchs, un point d'accès, peu de serveurs. Conception : adressage planifié (utiliser des plages par type d'équipement), redondance minimale, protocoles courants (HTTP, SMTP, DNS, DHCP) et applications en temps réel (voix, vidéo) en tenant compte de la QoS. Pour <b>grandir</b> : documenter, analyser le trafic, prévoir la bande passante et les équipements.
+
+<h2 id="commandes-de-verification">Commandes de vérification</h2>
+
+- Hôte Windows : `ipconfig /all`, `ping`, `tracert`, `arp -a`, `nslookup`, `netstat`.
+- IOS : `show ip interface brief`, `show ip route`, `show interfaces`, `show running-config`, `show version`, `show cdp neighbors` (voisins directs), `show vlan brief`, `show mac address-table`.
+- Utiliser `show running-config | section interface` ou `| include` pour filtrer.
+
+<h2 id="methode-de-depannage">Méthode de dépannage</h2>
+
+Identifier le problème ; établir une théorie ; tester ; planifier et corriger ; vérifier ; documenter. Approches : <b>de bas en haut</b> (physique vers application), <b>de haut en bas</b>, <b>diviser pour régner</b> (commencer à la couche du milieu, par exemple le ping).
+
+<h2 id="pannes-frequentes">Pannes fréquentes</h2>
+
+- <b>Passerelle par défaut</b> absente ou fausse : l'hôte joint son LAN mais pas les autres réseaux.
+- <b>Duplex mismatch :</b> lien actif, débit très faible, collisions tardives.
+- <b>Masque ou adresse erronés</b> : l'hôte croit un voisin distant ou inversement.
+- <b>Interface désactivée</b> (`no shutdown` manquant), câble faux (droit ou croisé).
+- <b>DNS</b> : on joint l'adresse IP mais pas le nom.
+
+<h2 id="pieges">Pièges</h2>
+
+- Tester dans l'ordre : sa propre adresse, la passerelle, un hôte distant par IP, un hôte distant par nom.
+- Sauvegarder la configuration avant et après un changement.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Cinq questions de type examen. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cn17" />

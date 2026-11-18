@@ -1,0 +1,37 @@
+export const metadata = {
+  title: "Module 9 — Résolution d'adresse",
+  description: "CCNA 1 (Cisco ITN), module 9 : Address Resolution. Points à retenir, commandes, pièges et quiz.",
+};
+
+# Module 9 — Résolution d'adresse
+
+<p className="sub">CCNA 1 · Introduction to Networks · Module 9 : Address Resolution. ARP (IPv4) et découverte de voisins (IPv6). Voir le chapitre 4 du cours Sup'Com pour le détail et les trames décodées.</p>
+
+<h2 id="mac-et-ip">MAC et IP</h2>
+
+Pour envoyer, il faut l'adresse IP (logique, bout en bout) et l'adresse MAC (physique, locale). <b>ARP</b> trouve la MAC d'une IP du même réseau ; pour une destination distante, l'hôte résout l'IP de la <b>passerelle</b>.
+
+<h2 id="fonctionnement-darp">Fonctionnement d'ARP</h2>
+
+- <b>Requête ARP</b> : diffusion (`FF:FF:FF:FF:FF:FF`) « qui a cette IP ? » ; <b>réponse ARP</b> : monodiffusion avec l'adresse MAC.
+- Le <b>cache ARP</b> mémorise les correspondances (durée limitée, quelques minutes) : `arp -a` (hôte), `show ip arp` (routeur), `arp -d` pour effacer.
+- Les routeurs ne transmettent pas les diffusions ARP.
+
+<h2 id="securite">Sécurité</h2>
+
+La <b>falsification ARP</b> (ARP spoofing) : un attaquant répond de façon mensongère pour se faire passer pour la passerelle. Les switchs peuvent inspecter ARP pour s'en protéger. Les diffusions ARP excessives peuvent aussi dégrader un réseau.
+
+<h2 id="ipv6-decouverte-de-voisins">IPv6 : découverte de voisins</h2>
+
+IPv6 n'utilise pas ARP : ICMPv6 envoie une <b>sollicitation de voisin</b> (NS) en multidiffusion et reçoit une <b>annonce de voisin</b> (NA). Même idée : trouver la MAC d'une adresse sur le lien.
+
+<h2 id="pieges">Pièges</h2>
+
+- Le message ARP n'est pas encapsulé dans IP : il va directement dans une trame (type `0806`).
+- La table ARP et la table MAC du switch sont deux choses différentes : la première associe IP et MAC, la seconde MAC et port.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Cinq questions de type examen. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cn9" />

@@ -1,0 +1,57 @@
+export const metadata = {
+  title: "Module 4 — Couche physique",
+  description: "CCNA 1 (Cisco ITN), module 4 : Physical Layer. Points à retenir, commandes, pièges et quiz.",
+};
+
+# Module 4 — Couche physique
+
+<p className="sub">CCNA 1 · Introduction to Networks · Module 4 : Physical Layer. Supports cuivre, fibre et sans fil, câblage UTP, termes de performance (bande passante, débit, débit utile, latence). Questions de reconnaissance : quel câble, pour quelle liaison.</p>
+
+<h2 id="r-le-et-notions-de-performance">Rôle et notions de performance</h2>
+
+- La couche physique transporte les <b>bits</b> sur le support : composants physiques (supports, connecteurs, cartes), codage (NRZ, Manchester), signalisation et modulation.
+- <b>Bande passante</b> : capacité théorique (bit/s). <b>Débit</b> (<i>throughput</i>) : débit mesuré, inférieur à la bande passante. <b>Débit utile</b> (<i>goodput</i>) : données applicatives utiles, sans en-têtes ni retransmissions. <b>Latence</b> : délai de transmission.
+- Unités : kb/s, Mb/s, Gb/s (puissances de $10^3$ en réseau).
+
+<h2 id="c-ble-cuivre">Câble cuivre</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>UTP (paires torsadées non blindées)</td><td>le plus courant en LAN ; connecteur RJ-45 ; 100 m maximum ; sensible aux interférences (EMI, RFI) et à la diaphonie</td></tr>
+<tr><td>STP (blindé)</td><td>meilleure protection, plus cher et plus rigide</td></tr>
+<tr><td>Coaxial</td><td>câble TV et large bande</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+- <b>Câble droit</b> (même norme T568A ou T568B aux deux bouts) : hôte vers switch, switch vers routeur. <b>Câble croisé</b> (T568A d'un côté, T568B de l'autre) : équipements de même nature (switch–switch, hôte–hôte, routeur–hôte). Auto-MDIX sur les équipements récents corrige un mauvais choix.
+- <b>Câble console</b> (rollover) : poste d'administration vers port console.
+- Causes de dégradation : diaphonie, bruit électromagnétique, atténuation (distance), qualité des connecteurs.
+
+<h2 id="fibre-optique">Fibre optique</h2>
+
+- Transporte la lumière : pas d'interférence électromagnétique, très haut débit, longue distance, plus chère.
+- <b>Monomode</b> (cœur fin, laser, plusieurs dizaines de km) et <b>multimode</b> (cœur plus large, LED, quelques centaines de mètres).
+- Connecteurs : ST, SC, LC (paire pour émettre et recevoir).
+
+<h2 id="sans-fil">Sans fil</h2>
+
+Wi-Fi (IEEE 802.11), Bluetooth (802.15), WiMAX (802.16). Limites : zone de couverture, interférences, sécurité de l'accès (partage du support), CSMA/CA.
+
+<h2 id="pieges">Pièges</h2>
+
+- Débit mesuré et bande passante ne sont pas la même chose ; le débit utile est le plus faible des trois.
+- Fibre : pas de croisement, la paire émission/réception doit s'inverser aux deux bouts.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Cinq questions de type examen. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cn4" />

@@ -1,0 +1,76 @@
+export const metadata = {
+  title: "Module 3 — Protocoles et modèles",
+  description: "CCNA 1 (Cisco ITN), module 3 : Protocols and Models. Points à retenir, commandes, pièges et quiz.",
+};
+
+# Module 3 — Protocoles et modèles
+
+<p className="sub">CCNA 1 · Introduction to Networks · Module 3 : Protocols and Models. Rôle des protocoles, suites TCP/IP, normalisation, modèles OSI et TCP/IP, encapsulation et adresses utilisées à chaque couche. Le noyau théorique de tout l'examen.</p>
+
+<h2 id="les-protocoles">Les protocoles</h2>
+
+Un protocole définit : le <b>codage</b> du message, son <b>format et encapsulation</b>, sa <b>taille</b>, son <b>synchronisme</b> (contrôle de flux, délai de réponse, méthode d'accès) et ses <b>options de remise</b> : monodiffusion (un), multidiffusion (un groupe), diffusion (tous).
+
+<h2 id="suite-tcp-ip">Suite TCP/IP</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Couche TCP/IP</th>
+<th>Exemples</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Application</td><td>HTTP, HTTPS, DNS, DHCP, SMTP, FTP, TFTP, Telnet, SSH</td></tr>
+<tr><td>Transport</td><td>TCP (fiable, avec connexion), UDP (sans connexion)</td></tr>
+<tr><td>Internet</td><td>IPv4, IPv6, ICMP, NAT, protocoles de routage</td></tr>
+<tr><td>Accès réseau</td><td>Ethernet, WLAN, ARP (à la frontière), PPP</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="organismes-de-normalisation">Organismes de normalisation</h2>
+
+IEEE (802.3 Ethernet, 802.11 Wi-Fi), IETF (RFC), ICANN et IANA (noms de domaine, adresses, ports), ISO (modèle OSI), ITU, TIA/EIA (câblage). Un standard ouvert favorise l'interopérabilité entre fabricants.
+
+<h2 id="modeles-osi-et-tcp-ip">Modèles OSI et TCP/IP</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>OSI</th>
+<th>TCP/IP</th>
+<th>PDU</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>7 Application, 6 Présentation, 5 Session</td><td>Application</td><td>données</td></tr>
+<tr><td>4 Transport</td><td>Transport</td><td>segment (TCP) ou datagramme (UDP)</td></tr>
+<tr><td>3 Réseau</td><td>Internet</td><td>paquet</td></tr>
+<tr><td>2 Liaison de données</td><td rowspan="2">Accès réseau</td><td>trame</td></tr>
+<tr><td>1 Physique</td><td>bits</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Moyen mnémotechnique (de 7 à 1) : <i>All People Seem To Need Data Processing</i>.
+
+<h2 id="encapsulation-et-adresses">Encapsulation et adresses</h2>
+
+- À l'émission, chaque couche ajoute son en-tête (encapsulation) ; à la réception, la couche retire le sien (désencapsulation).
+- <b>Même réseau :</b> adresse MAC destination = celle de l'hôte. <b>Réseau distant :</b> adresse MAC destination = celle de la passerelle, adresse IP destination = celle de l'hôte lointain.
+- Les <b>ports</b> (couche transport) désignent le service ; les <b>adresses IP</b> (couche réseau) désignent la machine ; les <b>adresses MAC</b> (couche liaison) désignent l'interface sur le lien.
+
+<h2 id="pieges">Pièges</h2>
+
+- L'ARP est classé tantôt en couche 2, tantôt en couche 3 : retenir qu'il relie les deux.
+- Les PDU : segment (4), paquet (3), trame (2). On ne dit pas « paquet » pour la couche 2.
+- Un routeur change les adresses MAC à chaque saut, jamais les adresses IP (hors NAT).
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Cinq questions de type examen. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cn3" />

@@ -109,7 +109,34 @@ export const ip: Subject = {
   ],
 };
 
-export const subjects: Subject[] = [signal, proba, ip];
+export const cisco: Subject = {
+  slug: "cisco",
+  name: "CCNA 1 (Cisco)",
+  pages: [
+    { href: "/cisco", label: "Accueil CCNA 1", title: "CCNA 1 — Introduction to Networks", group: "Accueil" },
+    { href: "/cisco/m1", label: "M1 — Les réseaux aujourd'hui", title: "Module 1 — Les réseaux aujourd'hui", group: "Cours", track: true },
+    { href: "/cisco/m2", label: "M2 — Configuration de base d'un switch et des terminaux", title: "Module 2 — Configuration de base d'un switch et des terminaux", group: "Cours", track: true },
+    { href: "/cisco/m3", label: "M3 — Protocoles et modèles", title: "Module 3 — Protocoles et modèles", group: "Cours", track: true },
+    { href: "/cisco/m4", label: "M4 — Couche physique", title: "Module 4 — Couche physique", group: "Cours", track: true },
+    { href: "/cisco/m5", label: "M5 — Systèmes de numération", title: "Module 5 — Systèmes de numération", group: "Cours", track: true },
+    { href: "/cisco/m6", label: "M6 — Couche liaison de données", title: "Module 6 — Couche liaison de données", group: "Cours", track: true },
+    { href: "/cisco/m7", label: "M7 — Commutation Ethernet", title: "Module 7 — Commutation Ethernet", group: "Cours", track: true },
+    { href: "/cisco/m8", label: "M8 — Couche réseau", title: "Module 8 — Couche réseau", group: "Cours", track: true },
+    { href: "/cisco/m9", label: "M9 — Résolution d'adresse", title: "Module 9 — Résolution d'adresse", group: "Cours", track: true },
+    { href: "/cisco/m10", label: "M10 — Configuration de base d'un routeur", title: "Module 10 — Configuration de base d'un routeur", group: "Cours", track: true },
+    { href: "/cisco/m11", label: "M11 — Adressage IPv4", title: "Module 11 — Adressage IPv4", group: "Cours", track: true },
+    { href: "/cisco/m12", label: "M12 — Adressage IPv6", title: "Module 12 — Adressage IPv6", group: "Cours", track: true },
+    { href: "/cisco/m13", label: "M13 — ICMP", title: "Module 13 — ICMP", group: "Cours", track: true },
+    { href: "/cisco/m14", label: "M14 — Couche transport", title: "Module 14 — Couche transport", group: "Cours", track: true },
+    { href: "/cisco/m15", label: "M15 — Couche application", title: "Module 15 — Couche application", group: "Cours", track: true },
+    { href: "/cisco/m16", label: "M16 — Fondamentaux de la sécurité réseau", title: "Module 16 — Fondamentaux de la sécurité réseau", group: "Cours", track: true },
+    { href: "/cisco/m17", label: "M17 — Construire un petit réseau", title: "Module 17 — Construire un petit réseau", group: "Cours", track: true },
+    { href: "/cisco/examen", label: "Préparer l'examen", title: "Préparer l'examen CCNA 1", group: "Résumés" },
+    { href: "/cisco/commandes", label: "Aide-mémoire IOS", title: "Aide-mémoire des commandes", group: "Résumés" },
+  ],
+};
+
+export const subjects: Subject[] = [signal, proba, ip, cisco];
 
 export type Period = {
   id: string;
@@ -132,6 +159,7 @@ export const periods: Period[] = [
       { name: "Algorithmique", icon: "🧩" },
       { name: "Programmation C", icon: "{ }" },
       { name: "Anglais", icon: "Aa" },
+      { name: "CCNA 1 (Cisco)", slug: "cisco", icon: "🔌" },
     ],
   },
 ];

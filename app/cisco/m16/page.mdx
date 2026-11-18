@@ -1,0 +1,54 @@
+export const metadata = {
+  title: "Module 16 — Fondamentaux de la sécurité réseau",
+  description: "CCNA 1 (Cisco ITN), module 16 : Network Security Fundamentals. Points à retenir, commandes, pièges et quiz.",
+};
+
+# Module 16 — Fondamentaux de la sécurité réseau
+
+<p className="sub">CCNA 1 · Introduction to Networks · Module 16 : Network Security Fundamentals. Acteurs de menace, vulnérabilités, types d'attaques, mesures d'atténuation (AAA, pare-feu, sécurité des terminaux) et sécurisation des équipements.</p>
+
+<h2 id="menaces-et-attaquants">Menaces et attaquants</h2>
+
+Acteurs : script kiddies, hackers (white, grey, black hat), hacktivistes, criminels, États. Menaces : vol d'informations, perte ou altération de données, vol d'identité, interruption de service.
+
+<h2 id="types-dattaques">Types d'attaques</h2>
+
+- <b>Logiciels malveillants :</b> virus (nécessite une action), ver (se propage seul), cheval de Troie (déguisé), rançongiciel, logiciel espion.
+- <b>Reconnaissance :</b> balayage de ports et de réseau.
+- <b>Accès :</b> force brute de mots de passe, hameçonnage, interception (<i>man in the middle</i>).
+- <b>Déni de service (DoS, DDoS) :</b> saturer un serveur ou un lien.
+
+<h2 id="attenuation">Atténuation</h2>
+
+- <b>Défense en profondeur :</b> pare-feu, IPS, antivirus, correctifs, sauvegardes.
+- <b>AAA :</b> <b>A</b>uthentification (qui es-tu ?), <b>A</b>utorisation (que peux-tu faire ?), <b>A</b>ccounting (comptabilité : traçabilité des actions).
+- <b>Pare-feu :</b> filtrage de paquets, état des connexions, application, proxy.
+- <b>Terminaux :</b> antivirus, pare-feu personnel, gestion des correctifs.
+
+<h2 id="securiser-les-equipements">Sécuriser les équipements</h2>
+
+```
+R1(config)# enable secret Cisco123
+R1(config)# service password-encryption
+R1(config)# security passwords min-length 10
+R1(config)# login block-for 120 attempts 3 within 60
+R1(config)# ip domain-name exemple.local
+R1(config)# crypto key generate rsa modulus 1024
+R1(config)# username admin secret Pass123
+R1(config)# line vty 0 4
+R1(config-line)# transport input ssh
+R1(config-line)# login local
+R1(config-line)# exec-timeout 5 0
+```
+Pour sécuriser un switch : désactiver les ports inutilisés (`shutdown`), SSH à la place de Telnet, mots de passe forts, sécurité de port.
+
+<h2 id="pieges">Pièges</h2>
+
+- Un ver se propage sans action de l'utilisateur ; un virus attend qu'on l'exécute.
+- L'accès à distance sécurisé exige SSH <b>et</b> un nom de domaine et des clés RSA générées.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Cinq questions de type examen. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cn16" />

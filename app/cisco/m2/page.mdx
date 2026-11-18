@@ -1,0 +1,90 @@
+export const metadata = {
+  title: "Module 2 — Configuration de base d'un switch et des terminaux",
+  description: "CCNA 1 (Cisco ITN), module 2 : Basic Switch and End Device Configuration. Points à retenir, commandes, pièges et quiz.",
+};
+
+# Module 2 — Configuration de base d'un switch et des terminaux
+
+<p className="sub">CCNA 1 · Introduction to Networks · Module 2 : Basic Switch and End Device Configuration. Accès à Cisco IOS, modes de commande, configuration initiale d'un switch (nom, mots de passe, bannière, adresse de gestion), enregistrement de la configuration. Très présent au Packet Tracer final.</p>
+
+<h2 id="acceder-a-lios">Accéder à l'IOS</h2>
+
+- <b>Console</b> (câble console, hors bande, sans configuration préalable) ; <b>SSH</b> (chiffré, recommandé) ; <b>Telnet</b> (texte clair, déconseillé).
+- Un switch peut être administré à distance par une adresse IP sur l'interface virtuelle `interface vlan 1` (SVI) ; sans cette adresse, seule la console fonctionne.
+
+<h2 id="modes-de-commande">Modes de commande</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Invite</th>
+<th>Accès</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Utilisateur (user EXEC)</td><td>`Switch>`</td><td>mode d'arrivée, commandes limitées</td></tr>
+<tr><td>Privilégié (privileged EXEC)</td><td>`Switch#`</td><td>`enable`</td></tr>
+<tr><td>Configuration globale</td><td>`Switch(config)#`</td><td>`configure terminal`</td></tr>
+<tr><td>Configuration de ligne</td><td>`Switch(config-line)#`</td><td>`line console 0` ou `line vty 0 15`</td></tr>
+<tr><td>Configuration d'interface</td><td>`Switch(config-if)#`</td><td>`interface fastethernet 0/1`</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Retour : `exit` remonte d'un niveau, `end` ou Ctrl+Z revient directement au mode privilégié, `disable` revient au mode utilisateur.
+
+<h2 id="aide-et-raccourcis">Aide et raccourcis</h2>
+
+- `?` liste les commandes possibles ; `show ?` liste les mots qui suivent `show` ; `sh` ou `conf t` : abréviations tant qu'elles sont non ambiguës ; Tab complète.
+- Flèche haut : commande précédente. Ctrl+A début de ligne, Ctrl+E fin, Ctrl+C annule, Ctrl+Z quitte la configuration, Ctrl+Shift+6 interrompt un ping ou un traceroute.
+- Messages d'erreur : `% Incomplete command` (il manque un mot), `% Invalid input detected` (faute de frappe), `% Ambiguous command` (abréviation trop courte).
+
+<h2 id="configuration-de-base-dun-switch">Configuration de base d'un switch</h2>
+
+```
+Switch> enable
+Switch# configure terminal
+Switch(config)# hostname S1
+S1(config)# enable secret class
+S1(config)# line console 0
+S1(config-line)# password cisco
+S1(config-line)# login
+S1(config-line)# exit
+S1(config)# line vty 0 15
+S1(config-line)# password cisco
+S1(config-line)# login
+S1(config-line)# exit
+S1(config)# service password-encryption
+S1(config)# banner motd #Acces reserve#
+S1(config)# interface vlan 1
+S1(config-if)# ip address 192.168.1.2 255.255.255.0
+S1(config-if)# no shutdown
+S1(config-if)# exit
+S1(config)# ip default-gateway 192.168.1.1
+S1(config)# end
+S1# copy running-config startup-config
+```
+- `enable secret` est chiffré, `enable password` ne l'est pas (et `enable secret` l'emporte s'il existe).
+- `service password-encryption` chiffre faiblement les mots de passe des lignes dans `running-config`.
+- Sans `login`, le mot de passe de la ligne n'est jamais demandé.
+- La SVI est désactivée par défaut : `no shutdown` est indispensable.
+
+<h2 id="enregistrer-et-verifier">Enregistrer et vérifier</h2>
+
+- <b>running-config</b> est en RAM (perdue au redémarrage), <b>startup-config</b> est en NVRAM : `copy running-config startup-config` (ou `write memory`) enregistre. `erase startup-config` puis `reload` remet à zéro.
+- Vérifier : `show running-config`, `show startup-config`, `show ip interface brief`, `show interfaces`, `show version`.
+- Terminaux : configurer l'adresse IP, le masque et la passerelle par défaut sur l'hôte ; tester avec `ping`.
+
+<h2 id="pieges">Pièges</h2>
+
+- Une adresse IP sur le switch ne sert pas à commuter, seulement à l'administrer à distance.
+- Oublier `login` sur les lignes vty, ou `no shutdown` sur la SVI.
+- Oublier d'enregistrer : après un redémarrage, tout est perdu.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Cinq questions de type examen. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cn2" />

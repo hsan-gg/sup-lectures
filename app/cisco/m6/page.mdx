@@ -1,0 +1,37 @@
+export const metadata = {
+  title: "Module 6 — Couche liaison de données",
+  description: "CCNA 1 (Cisco ITN), module 6 : Data Link Layer. Points à retenir, commandes, pièges et quiz.",
+};
+
+# Module 6 — Couche liaison de données
+
+<p className="sub">CCNA 1 · Introduction to Networks · Module 6 : Data Link Layer. Sous-couches LLC et MAC, topologies, duplex, méthodes d'accès au support (CSMA/CD, CSMA/CA) et structure d'une trame. Voir aussi le chapitre 1 du cours de réseaux Sup'Com.</p>
+
+<h2 id="r-le">Rôle</h2>
+
+La couche 2 permet aux couches supérieures d'accéder au support, encapsule les paquets en <b>trames</b>, contrôle le placement sur le support et détecte les erreurs. <b>LLC</b> (sous-couche haute) dialogue avec la couche réseau ; <b>MAC</b> (sous-couche basse) délimite les trames, adresse et contrôle l'accès.
+
+<h2 id="topologies">Topologies</h2>
+
+<b>Physiques :</b> point à point, étoile (la plus courante), étoile étendue, bus, anneau, maillée. <b>Logiques :</b> point à point (liaisons WAN entre deux nœuds), accès multiple (plusieurs nœuds partagent le support). WAN : point à point, hub-and-spoke (étoile), maillage ; LAN : étoile, étoile étendue.
+
+<h2 id="duplex-et-acces-au-support">Duplex et accès au support</h2>
+
+- <b>Half duplex</b> : un seul sens à la fois (CSMA/CD). <b>Full duplex</b> : deux sens simultanés, aucune collision.
+- <b>Accès par contention</b> : <b>CSMA/CD</b> (Ethernet half duplex : écoute, détection de collision, backoff), <b>CSMA/CA</b> (Wi-Fi : évite la collision, accusé de réception).
+- <b>Accès contrôlé</b> : jeton, un nœud à la fois (Token Ring, FDDI).
+
+<h2 id="trame">Trame</h2>
+
+En-tête (adresses, type, contrôle), données (le paquet), <b>fin de trame</b> (FCS, contrôle d'erreur par CRC). Les champs typiques : délimiteurs de début et de fin, adressage, type, contrôle, données, détection d'erreur. Les adresses de couche 2 n'ont de sens que sur le lien local.
+
+<h2 id="pieges">Pièges</h2>
+
+- Le full duplex supprime les collisions : CSMA/CD n'est alors plus utilisé.
+- Le Wi-Fi utilise CSMA/<b>CA</b> (évitement), Ethernet half duplex CSMA/<b>CD</b> (détection).
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Cinq questions de type examen. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cn6" />

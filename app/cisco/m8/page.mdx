@@ -1,0 +1,41 @@
+export const metadata = {
+  title: "Module 8 — Couche réseau",
+  description: "CCNA 1 (Cisco ITN), module 8 : Network Layer. Points à retenir, commandes, pièges et quiz.",
+};
+
+# Module 8 — Couche réseau
+
+<p className="sub">CCNA 1 · Introduction to Networks · Module 8 : Network Layer. IPv4 et IPv6 (paquets, limites d'IPv4), routage d'un hôte, composants et démarrage d'un routeur, table de routage. Voir le chapitre 2 et le chapitre 3 du cours Sup'Com.</p>
+
+<h2 id="caracteristiques-dip">Caractéristiques d'IP</h2>
+
+Sans connexion, au mieux (<i>best effort</i>), indépendant du support. L'unité maximale de transmission (MTU) du lien limite la taille des paquets : trop grand, le paquet est fragmenté. [En-tête IPv4 détaillé](/ip/cours-ch2).
+
+<h2 id="ipv4-limites">IPv4 : limites</h2>
+
+Épuisement des adresses ($2^{32}$ au total), tables de routage Internet très grandes, manque de connectivité de bout en bout (NAT). IPv6 résout ces trois points.
+
+<h2 id="ipv6">IPv6</h2>
+
+Adresse de $128$ bits ; en-tête de longueur fixe ($40$ octets, moins de champs : pas de somme de contrôle, pas de fragmentation par les routeurs). Champs : version, classe de trafic, étiquette de flux, longueur des données, en-tête suivant, limite de sauts (équivalent du TTL), source, destination.
+
+<h2 id="routage-dun-h-te">Routage d'un hôte</h2>
+
+Un hôte envoie directement si la destination est sur son réseau ; sinon il passe par la <b>passerelle par défaut</b>. Sa table contient : le bouclage, le réseau local, la route par défaut. Affichage : `route print` ou `netstat -r` (Windows), `ip route` (Linux).
+
+<h2 id="le-routeur">Le routeur</h2>
+
+- <b>Composants :</b> CPU ; RAM (running-config, table de routage, cache ARP) ; ROM (programme de démarrage) ; NVRAM (startup-config) ; flash (image de l'IOS).
+- <b>Démarrage :</b> POST, chargement du programme d'amorçage, localisation et chargement de l'IOS (flash), chargement de la startup-config (sinon assistant de configuration).
+- <b>Table de routage :</b> origine (`C` connecté, `L` local, `S` statique, `O` OSPF, `D` EIGRP, `R` RIP), réseau et masque, distance administrative et métrique, saut suivant, interface. Affichage : `show ip route`. Principe : le routeur retient la route au <b>masque le plus long</b> ; à défaut, la route par défaut ; à défaut, il détruit le paquet. [Détail sur le routage](/ip/cours-ch3).
+
+<h2 id="pieges">Pièges</h2>
+
+- La passerelle apparaît dans l'adresse MAC de la trame, jamais comme destination IP.
+- La limite de sauts d'IPv6 est l'équivalent exact du TTL d'IPv4.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Cinq questions de type examen. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cn8" />

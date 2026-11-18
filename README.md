@@ -40,6 +40,7 @@ En ligne de commande : `npx vercel` (aperçu) puis `npx vercel --prod`.
 app/                    pages ; une page = un dossier avec page.mdx (ou page.tsx)
   signal/               théorie du signal : cours-ch1…4, resume, resume-ch1…4, td1…3, exam-AAAA, examens
   proba/                probabilités : cours-ch1…5, resume, resume-ch1…5, td4, td5, exam-AAAA, examens
+  cisco/                CCNA 1 (NetAcad ITN) : m1…m17, examen, commandes
   ip/                   réseaux locaux et IP : cours-ch1…4, resume, resume-ch1…4, td1…3, qcm, exam-AAAA, examens
   print/                sources MDX des corrigés PDF (non indexées, hors navigation)
 components/
@@ -50,7 +51,7 @@ components/
   quiz/                 <Quiz id="ch1" /> et <Flashcards id="ch1" />
   demos/                démos interactives (SVG) : convolution, autocorrélation, Fourier,
                         repliement, TFD/Dirichlet, quantificateur, Lloyd-Max
-content/quiz, content/cards   questions et cartes (TypeScript, LaTeX entre $…$) : ch1…4 (signal), pr1…5 (probabilités), ip1…4 (réseaux IP)
+content/quiz, content/cards   questions et cartes (TypeScript, LaTeX entre $…$) : ch1…4 (signal), pr1…5 (probabilités), ip1…4 (réseaux IP), cisco.ts (cn1…cn17)
 content/examens*.ts     classement par thème des exercices d'examen (statistiques des résumés)
 lib/nav.ts              ordre des pages (barre latérale, précédent/suivant, progression)
 scripts/build-index.mjs index de recherche + liste des exercices (lancé avant dev et build)

@@ -1,0 +1,60 @@
+export const metadata = {
+  title: "Module 1 — Les réseaux aujourd'hui",
+  description: "CCNA 1 (Cisco ITN), module 1 : Networking Today. Points à retenir, commandes, pièges et quiz.",
+};
+
+# Module 1 — Les réseaux aujourd'hui
+
+<p className="sub">CCNA 1 · Introduction to Networks · Module 1 : Networking Today. Composants d'un réseau, types de réseaux, connexions Internet, réseaux fiables, tendances et menaces de sécurité. Module surtout lexical : les questions portent sur des définitions précises.</p>
+
+<h2 id="composants-dun-reseau">Composants d'un réseau</h2>
+
+- <b>Hôtes</b> (terminaux) : ordinateurs, imprimantes, téléphones IP, caméras. Un hôte qui fournit des ressources est un <b>serveur</b>, celui qui les demande un <b>client</b> ; un même appareil peut jouer les deux rôles (poste à poste, <i>peer-to-peer</i>).
+- <b>Équipements intermédiaires</b> : switchs, routeurs, points d'accès, pare-feu. Ils relient les hôtes, choisissent les chemins et régénèrent ou filtrent les signaux.
+- <b>Supports</b> : câble cuivre, fibre optique, sans fil.
+- <b>Interface et port</b> : une carte réseau (NIC) est une interface ; le port est la prise physique.
+- <b>Topologies</b> : le schéma <b>physique</b> montre l'emplacement des équipements et des câbles, le schéma <b>logique</b> montre les adresses et les ports.
+
+<h2 id="types-de-reseaux-et-connexions">Types de réseaux et connexions</h2>
+
+- <b>LAN</b> : zone géographique réduite, administré par une seule entité, haut débit. <b>WAN</b> : grande zone, plusieurs fournisseurs, débit plus faible.
+- <b>Internet</b> : interconnexion mondiale de réseaux ; <b>intranet</b> : réseau privé d'une organisation ; <b>extranet</b> : accès contrôlé pour des partenaires.
+- <b>Connexions domestiques :</b> câble, DSL, cellulaire, satellite, ligne commutée. <b>Connexions d'entreprise :</b> ligne louée dédiée, Metro Ethernet, DSL professionnel, satellite.
+- <b>Réseau convergé :</b> voix, vidéo et données sur une même infrastructure.
+
+<h2 id="reseaux-fiables-les-quatre-exigences">Réseaux fiables : les quatre exigences</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Exigence</th>
+<th>Idée</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Tolérance aux pannes</td><td>chemins redondants : une panne n'interrompt pas le service</td></tr>
+<tr><td>Évolutivité</td><td>le réseau grandit sans dégrader les performances</td></tr>
+<tr><td>Qualité de service (QoS)</td><td>trafic prioritaire (voix, vidéo) traité avant le reste en cas de congestion</td></tr>
+<tr><td>Sécurité</td><td>confidentialité, intégrité, disponibilité</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="tendances-et-securite">Tendances et sécurité</h2>
+
+- <b>Tendances :</b> BYOD (apportez votre équipement), collaboration en ligne, vidéo, cloud (public, privé, hybride, communautaire), courant porteur en ligne, haut débit sans fil.
+- <b>Menaces :</b> logiciels malveillants (virus, vers, chevaux de Troie), attaque zero-day, attaque par déni de service, interception de données, vol d'identité.
+- <b>Protections :</b> antivirus, pare-feu, listes de contrôle d'accès (ACL), systèmes de prévention d'intrusion (IPS), VPN.
+
+<h2 id="pieges">Pièges</h2>
+
+- Confondre <b>intranet</b> (interne) et <b>extranet</b> (partenaires).
+- QoS : elle ne crée pas de bande passante, elle ordonne le trafic.
+- Les réseaux de petites entreprises n'ont pas besoin de routeur dédié aux services dans tous les cas : ne pas généraliser.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Cinq questions de type examen. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cn1" />

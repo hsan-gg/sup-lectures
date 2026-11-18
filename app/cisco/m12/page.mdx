@@ -1,0 +1,59 @@
+export const metadata = {
+  title: "Module 12 — Adressage IPv6",
+  description: "CCNA 1 (Cisco ITN), module 12 : IPv6 Addressing. Points à retenir, commandes, pièges et quiz.",
+};
+
+# Module 12 — Adressage IPv6
+
+<p className="sub">CCNA 1 · Introduction to Networks · Module 12 : IPv6 Addressing. Représentation et compression des adresses, types, configuration statique et dynamique (SLAAC, DHCPv6), sous-réseaux. Beaucoup de questions de lecture d'adresses.</p>
+
+<h2 id="representation">Représentation</h2>
+
+$128$ bits en $8$ groupes de $4$ chiffres hexadécimaux séparés par `:`. <b>Règles de compression :</b> (1) supprimer les zéros de tête de chaque groupe ; (2) remplacer <b>une seule</b> suite de groupes entièrement nuls par `::`. Exemple : `2001:0DB8:0000:0000:0000:0000:0000:0001` devient `2001:db8::1`.
+
+<h2 id="types-dadresses">Types d'adresses</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Préfixe</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Globale (GUA)</td><td>`2000::/3`</td><td>routable sur Internet</td></tr>
+<tr><td>Link-local (LLA)</td><td>`FE80::/10`</td><td>sur le lien seulement, obligatoire sur chaque interface</td></tr>
+<tr><td>Unique locale (ULA)</td><td>`FC00::/7`</td><td>privée, non routée sur Internet</td></tr>
+<tr><td>Multidiffusion</td><td>`FF00::/8`</td><td>`FF02::1` tous les nœuds, `FF02::2` tous les routeurs</td></tr>
+<tr><td>Bouclage</td><td>`::1/128`</td><td>la machine elle-même</td></tr>
+<tr><td>Non spécifiée</td><td>`::/128`</td><td>adresse inconnue (au démarrage)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+IPv6 n'a <b>pas de diffusion</b> : elle est remplacée par la multidiffusion.
+
+<h2 id="structure-dune-gua">Structure d'une GUA</h2>
+
+Préfixe global (souvent $/48$ attribué au site), <b>identifiant de sous-réseau</b> (jusqu'à $/64$), <b>identifiant d'interface</b> ($64$ bits). Le $/64$ est la taille normale d'un LAN. Avec un préfixe $/48$, il y a $16$ bits pour numéroter les sous-réseaux : $2^{16}=65536$.
+
+<h2 id="configuration">Configuration</h2>
+
+- <b>Statique :</b> `ipv6 address 2001:db8:acad:1::1/64`.
+- <b>SLAAC</b> : l'hôte construit son adresse avec le préfixe annoncé par le routeur (message RA) et son identifiant d'interface (EUI-64 ou aléatoire).
+- <b>DHCPv6 sans état</b> (SLAAC + serveur pour DNS) ou <b>avec état</b> (le serveur attribue l'adresse).
+- <b>EUI-64</b> : insérer `FFFE` au milieu de l'adresse MAC et inverser le 7e bit du premier octet. Exemple : MAC `00:50:56:12:34:56` donne `0250:56FF:FE12:3456`.
+
+<h2 id="pieges">Pièges</h2>
+
+- Un seul `::` par adresse.
+- Une interface a toujours une adresse link-local, même sans adresse globale.
+- Pas de diffusion en IPv6.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Cinq questions de type examen. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cn12" />

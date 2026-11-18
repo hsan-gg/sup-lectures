@@ -1,0 +1,75 @@
+export const metadata = {
+  title: "Module 10 — Configuration de base d'un routeur",
+  description: "CCNA 1 (Cisco ITN), module 10 : Basic Router Configuration. Points à retenir, commandes, pièges et quiz.",
+};
+
+# Module 10 — Configuration de base d'un routeur
+
+<p className="sub">CCNA 1 · Introduction to Networks · Module 10 : Basic Router Configuration. Configurer un routeur (nom, mots de passe, interfaces IPv4 et IPv6, passerelle des hôtes) et vérifier. Cœur des Packet Tracer.</p>
+
+<h2 id="configuration-initiale">Configuration initiale</h2>
+
+```
+Router> enable
+Router# configure terminal
+Router(config)# hostname R1
+R1(config)# enable secret class
+R1(config)# line console 0
+R1(config-line)# password cisco
+R1(config-line)# login
+R1(config-line)# exit
+R1(config)# line vty 0 4
+R1(config-line)# password cisco
+R1(config-line)# login
+R1(config-line)# exit
+R1(config)# service password-encryption
+R1(config)# banner motd #Acces reserve#
+R1(config)# end
+R1# copy running-config startup-config
+```
+
+<h2 id="interfaces-ipv4">Interfaces IPv4</h2>
+
+```
+R1(config)# interface gigabitethernet 0/0
+R1(config-if)# description LAN 192.168.10.0/24
+R1(config-if)# ip address 192.168.10.1 255.255.255.0
+R1(config-if)# no shutdown
+```
+- Une interface de routeur est <b>désactivée par défaut</b> : `no shutdown`.
+- Chaque interface du routeur doit être dans un <b>réseau différent</b>.
+- Interface de bouclage : `interface loopback 0`, utile pour les tests.
+- Interface série : `clock rate 64000` côté DCE.
+
+<h2 id="interfaces-ipv6">Interfaces IPv6</h2>
+
+```
+R1(config)# ipv6 unicast-routing
+R1(config)# interface gigabitethernet 0/0
+R1(config-if)# ipv6 address 2001:db8:acad:1::1/64
+R1(config-if)# ipv6 address fe80::1 link-local
+R1(config-if)# no shutdown
+```
+`ipv6 unicast-routing` active le routage IPv6 (et les annonces RA) ; une adresse link-local fixe facilite la lecture des tables.
+
+<h2 id="verification">Vérification</h2>
+
+- `show ip interface brief` : état de toutes les interfaces ; `show ipv6 interface brief` pour IPv6.
+- `show interfaces` : état physique et protocole, erreurs ; `show ip route` : routes connectées (`C`) et locales (`L`) ; `show running-config` ; `show version`.
+- États : <b>up/up</b> normal ; <b>up/down</b> (couche 2, ex. encapsulation ou horloge) ; <b>down/down</b> (couche 1, câble absent) ; <b>administratively down</b> (interface non activée par `no shutdown`).
+
+<h2 id="passerelle-des-h-tes-et-des-switchs">Passerelle des hôtes et des switchs</h2>
+
+Les PC et le switch doivent avoir pour passerelle par défaut l'adresse de l'interface du routeur située sur leur réseau (`ip default-gateway` sur un switch de couche 2).
+
+<h2 id="pieges">Pièges</h2>
+
+- `administratively down` : il manque `no shutdown`.
+- Deux interfaces dans le même réseau : refus de la commande.
+- Passerelle de l'hôte d'un autre réseau que l'hôte : pas de sortie du réseau local.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Cinq questions de type examen. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cn10" />

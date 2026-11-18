@@ -1,0 +1,75 @@
+export const metadata = {
+  title: "Module 14 — Couche transport",
+  description: "CCNA 1 (Cisco ITN), module 14 : Transport Layer. Points à retenir, commandes, pièges et quiz.",
+};
+
+# Module 14 — Couche transport
+
+<p className="sub">CCNA 1 · Introduction to Networks · Module 14 : Transport Layer. TCP et UDP, numéros de ports, établissement de connexion, fiabilité, contrôle de flux. Les numéros de ports usuels sont à connaître par cœur.</p>
+
+<h2 id="r-le">Rôle</h2>
+
+Suivre les conversations individuelles, segmenter les données et les réassembler, identifier l'application par un <b>numéro de port</b>, assurer éventuellement la fiabilité. Une connexion est identifiée par le <b>socket</b> : adresse IP et port de chaque côté.
+
+<h2 id="tcp-et-udp">TCP et UDP</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>TCP</th>
+<th>UDP</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Connexion</td><td>oui (poignée de main en trois temps)</td><td>non</td></tr>
+<tr><td>Fiabilité</td><td>accusés de réception, retransmission, ordre</td><td>aucune (au mieux)</td></tr>
+<tr><td>En-tête</td><td>$20$ octets minimum</td><td>$8$ octets</td></tr>
+<tr><td>Usages</td><td>web, courrier, fichiers, SSH</td><td>DNS, DHCP, voix, vidéo, streaming</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="ports">Ports</h2>
+
+<b>Connus</b> $0$–$1023$, <b>enregistrés</b> $1024$–$49151$, <b>dynamiques/privés</b> $49152$–$65535$ (ports sources côté client).
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Service</th>
+<th>Port</th>
+<th>Service</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>20/21</td><td>FTP (TCP)</td><td>67/68</td><td>DHCP (UDP)</td></tr>
+<tr><td>22</td><td>SSH (TCP)</td><td>69</td><td>TFTP (UDP)</td></tr>
+<tr><td>23</td><td>Telnet (TCP)</td><td>80</td><td>HTTP (TCP)</td></tr>
+<tr><td>25</td><td>SMTP (TCP)</td><td>110</td><td>POP3 (TCP)</td></tr>
+<tr><td>53</td><td>DNS (UDP, TCP)</td><td>143</td><td>IMAP (TCP)</td></tr>
+<tr><td>161</td><td>SNMP (UDP)</td><td>443</td><td>HTTPS (TCP)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="fonctionnement-de-tcp">Fonctionnement de TCP</h2>
+
+- <b>Poignée de main :</b> SYN, SYN-ACK, ACK. <b>Fermeture :</b> FIN et ACK de chaque côté.
+- <b>Fiabilité :</b> numéros de séquence, accusés de réception, retransmission après délai.
+- <b>Contrôle de flux :</b> la <b>taille de fenêtre</b> annoncée par le récepteur limite les données en vol. <b>Contrôle de congestion :</b> l'émetteur réduit son débit si des segments se perdent.
+- Les ports : le client choisit un port source dynamique, le serveur écoute sur un port connu.
+
+<h2 id="pieges">Pièges</h2>
+
+- Le DNS utilise surtout UDP $53$ (TCP $53$ pour les grosses réponses et les transferts de zone).
+- UDP n'est pas « mauvais » : il est préféré quand le retard compte plus que la perte (voix).
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Cinq questions de type examen. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cn14" />

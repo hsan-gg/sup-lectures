@@ -1,0 +1,42 @@
+export const metadata = {
+  title: "Module 7 — Commutation Ethernet",
+  description: "CCNA 1 (Cisco ITN), module 7 : Ethernet Switching. Points à retenir, commandes, pièges et quiz.",
+};
+
+# Module 7 — Commutation Ethernet
+
+<p className="sub">CCNA 1 · Introduction to Networks · Module 7 : Ethernet Switching. Trame Ethernet, adresses MAC, table d'adresses du switch, méthodes de commutation, domaines de collision et de diffusion, duplex. Recouvre le chapitre 1 du cours Sup'Com.</p>
+
+<h2 id="trame-ethernet">Trame Ethernet</h2>
+
+Préambule et SFD ($8$ octets), destination ($6$), source ($6$), type ($2$), données ($46$ à $1500$), FCS ($4$) : <b>$64$ à $1518$ octets</b> hors préambule. Moins de $64$ : fragment de collision ; plus de $1518$ : trop longue (<i>giant</i>). Détails : [chapitre 1 du cours](/ip/cours-ch1).
+
+<h2 id="adresses-mac">Adresses MAC</h2>
+
+$48$ bits : OUI ($24$ bits, constructeur) + numéro de série ($24$ bits). Monodiffusion, diffusion `FF-FF-FF-FF-FF-FF`, multidiffusion IPv4 `01-00-5E-xx-xx-xx`, multidiffusion IPv6 `33-33-xx-xx-xx-xx`.
+
+<h2 id="table-dadresses-mac-du-switch">Table d'adresses MAC du switch</h2>
+
+Le switch <b>apprend</b> avec l'adresse <b>source</b> (une entrée par adresse, avec le port d'arrivée) et <b>décide</b> avec l'adresse <b>destination</b> : port connu, un seul port ; inconnue ou diffusion, <b>inondation</b> sur tous les ports sauf celui d'entrée ; même port, la trame est filtrée. Affichage : `show mac address-table` ; effacement : `clear mac address-table dynamic`.
+
+<h2 id="methodes-de-commutation">Méthodes de commutation</h2>
+
+<b>Store-and-forward</b> : reçoit toute la trame, contrôle le FCS, puis transmet (détecte les erreurs, utilisée par défaut). <b>Cut-through</b> : transmet dès la lecture de l'adresse destination (<i>fast-forward</i>, latence minimale) ou après $64$ octets (<i>fragment-free</i>).
+
+<h2 id="domaines-et-parametres">Domaines et paramètres</h2>
+
+- Un switch crée <b>un domaine de collision par port</b> ; tous les ports sont dans <b>un même domaine de diffusion</b> (sans VLAN). Un routeur sépare les domaines de diffusion.
+- <b>Duplex et vitesse</b> : négociation automatique ; une incompatibilité (un côté full, l'autre half) provoque des collisions tardives et des performances très faibles. Commandes d'interface : `duplex full`, `speed 100`, `mdix auto`.
+- Un switch ne sépare ni les adresses IP ni les sous-réseaux.
+
+<h2 id="pieges">Pièges</h2>
+
+- Le switch apprend avec la source, il décide avec la destination.
+- Un switch de couche 2 ne bloque pas les diffusions.
+- Duplex mismatch : le lien « monte » mais le débit s'effondre.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Cinq questions de type examen. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cn7" />

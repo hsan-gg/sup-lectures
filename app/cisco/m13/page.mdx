@@ -1,0 +1,50 @@
+export const metadata = {
+  title: "Module 13 — ICMP",
+  description: "CCNA 1 (Cisco ITN), module 13 : ICMP. Points à retenir, commandes, pièges et quiz.",
+};
+
+# Module 13 — ICMP
+
+<p className="sub">CCNA 1 · Introduction to Networks · Module 13 : ICMP. Messages de contrôle et d'erreur, ping et traceroute, ICMPv6. Voir le chapitre 4 du cours Sup'Com.</p>
+
+<h2 id="messages-icmpv4">Messages ICMPv4</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Type</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Echo request / reply</td><td>$8$ / $0$</td><td>`ping`</td></tr>
+<tr><td>Destination inaccessible</td><td>$3$</td><td>code $0$ réseau, $1$ hôte, $2$ protocole, $3$ port</td></tr>
+<tr><td>Temps dépassé</td><td>$11$</td><td>TTL à $0$ (`traceroute`)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+ICMP signale, il ne corrige pas ; il est transporté dans IP (protocole $1$). [Détail](/ip/cours-ch4).
+
+<h2 id="icmpv6">ICMPv6</h2>
+
+Mêmes messages que ICMPv4 (écho, destination inaccessible, temps dépassé) auxquels s'ajoutent : <b>sollicitation de routeur</b> (RS) et <b>annonce de routeur</b> (RA), <b>sollicitation de voisin</b> (NS) et <b>annonce de voisin</b> (NA) (remplace ARP), détection d'adresse dupliquée.
+
+<h2 id="ping-et-traceroute">Ping et traceroute</h2>
+
+- `ping` teste la connectivité : `ping 127.0.0.1` (pile TCP/IP locale), `ping` de sa propre adresse (carte), `ping` de la passerelle (réseau local), `ping` d'un hôte distant.
+- `ping` renvoie : `!` (succès), `.` (délai dépassé) et `U` (destination inaccessible) sur un routeur Cisco.
+- `tracert` (Windows) ou `traceroute` (Linux, IOS) : sondes à TTL croissant ; chaque saut répond « temps dépassé ».
+
+<h2 id="pieges">Pièges</h2>
+
+- Un ping qui échoue ne signifie pas toujours une panne : un pare-feu peut bloquer ICMP.
+- Pour un ping étendu sur IOS : `ping` sans argument.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Cinq questions de type examen. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cn13" />

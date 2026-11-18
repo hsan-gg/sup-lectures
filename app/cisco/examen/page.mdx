@@ -1,0 +1,69 @@
+export const metadata = {
+  title: "Préparer l'examen CCNA 1",
+  description: "Organisation des examens NetAcad (validations, examen final, Packet Tracer), correspondance avec les modules, méthode de révision et erreurs fréquentes.",
+};
+
+# Préparer l'examen CCNA 1
+
+<p className="sub">Plan de travail pour le cours « CCNA : Introduction to Networks » de NetAcad. Le nombre de questions, la durée et la note de passage dépendent de la version du cours et de la session : les consulter dans NetAcad avant l'examen, je ne les donne pas ici.</p>
+
+<h2 id="structure">Structure du cours</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Examen de validation (Checkpoint)</th>
+<th>Modules couverts</th>
+<th>Résumés</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Basic Network Connectivity and Communications</td><td>1 à 3</td><td><a href="/cisco/m1">M1</a>, <a href="/cisco/m2">M2</a>, <a href="/cisco/m3">M3</a></td></tr>
+<tr><td>Ethernet Concepts</td><td>4 à 7</td><td><a href="/cisco/m4">M4</a>, <a href="/cisco/m5">M5</a>, <a href="/cisco/m6">M6</a>, <a href="/cisco/m7">M7</a></td></tr>
+<tr><td>Communicating Between Networks</td><td>8 à 10</td><td><a href="/cisco/m8">M8</a>, <a href="/cisco/m9">M9</a>, <a href="/cisco/m10">M10</a></td></tr>
+<tr><td>IP Addressing</td><td>11 à 13</td><td><a href="/cisco/m11">M11</a>, <a href="/cisco/m12">M12</a>, <a href="/cisco/m13">M13</a></td></tr>
+<tr><td>Network Application Communications</td><td>14 et 15</td><td><a href="/cisco/m14">M14</a>, <a href="/cisco/m15">M15</a></td></tr>
+<tr><td>Building and Securing a Small Network</td><td>16 et 17</td><td><a href="/cisco/m16">M16</a>, <a href="/cisco/m17">M17</a></td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Viennent ensuite : un examen final d'entraînement (<i>practice final</i>), un Packet Tracer d'entraînement, l'enquête de fin de cours, l'examen final officiel et l'évaluation finale sur Packet Tracer (déverrouillée après certaines étapes).
+
+<h2 id="plan">Ordre de travail conseillé</h2>
+
+1. <b>Lire le module sur NetAcad</b> puis le résumé de ce site, puis faire le quiz du module ; refaire les questions manquées le lendemain.
+2. <b>Avant chaque checkpoint :</b> relire les résumés de ses modules, refaire leurs quiz sans regarder les réponses.
+3. <b>Packet Tracer régulièrement :</b> refaire de mémoire la configuration de base d'un switch (module 2) et d'un routeur (module 10), puis un petit réseau avec adressage et passerelles.
+4. <b>Une semaine avant l'examen final :</b> examen final d'entraînement, puis chasse aux erreurs ; relire les pièges des résumés ; apprendre l'aide-mémoire des commandes et les ports.
+
+<h2 id="types">Types de questions</h2>
+
+Choix unique ou multiple, glisser-déposer, appariement, texte à compléter, « hotspot » sur une image, lecture de sorties de commandes, et activités Packet Tracer (configurer ou dépanner). Lire <b>tout</b> l'énoncé : « choisissez deux réponses » est fréquent, et les propositions sont proches.
+
+<h2 id="calculs">À savoir faire vite et sans erreur</h2>
+
+- <b>Binaire, décimal, hexadécimal</b> ([module 5](/cisco/m5)).
+- <b>Sous-réseaux IPv4</b> : réseau, diffusion, plage, nombre d'hôtes, VLSM ([module 11](/cisco/m11) et [cours de réseaux Sup'Com](/ip/cours-ch3)).
+- <b>Compression IPv6</b> et types d'adresses ([module 12](/cisco/m12)).
+- <b>Ports usuels</b> ([module 14](/cisco/m14)).
+- <b>Configuration d'un switch et d'un routeur</b> ([module 2](/cisco/m2), [module 10](/cisco/m10)).
+
+<h2 id="erreurs">Erreurs fréquentes</h2>
+
+- Confondre la commande de configuration et la commande de vérification (`show`).
+- Oublier `no shutdown`, `login` ou l'enregistrement de la configuration.
+- Mélanger PDU et couches : segment, paquet, trame.
+- Réponse « presque vraie » : relire les mots absolus (toujours, uniquement).
+- Packet Tracer : vérifier avec `ping` avant de valider, et regarder les points obtenus.
+
+<h2 id="liens">Ressources</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="https://www.netacad.com/" titre="Cisco Networking Academy (NetAcad)">le cours officiel, ses laboratoires et ses examens.</Ressource>
+
+<Ressource type="simulation" href="https://www.netacad.com/courses/packet-tracer" titre="Cisco Packet Tracer">simulateur de réseaux gratuit, indispensable pour s'entraîner à la configuration.</Ressource>
+
+</Ressources>

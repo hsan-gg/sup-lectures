@@ -1,0 +1,35 @@
+export const metadata = {
+  title: "Module 5 — Systèmes de numération",
+  description: "CCNA 1 (Cisco ITN), module 5 : Number Systems. Points à retenir, commandes, pièges et quiz.",
+};
+
+# Module 5 — Systèmes de numération
+
+<p className="sub">CCNA 1 · Introduction to Networks · Module 5 : Number Systems. Binaire, décimal et hexadécimal : la base de l'adressage IPv4, des masques, des adresses MAC et IPv6. Il faut aller vite et sans erreur.</p>
+
+<h2 id="binaire-et-decimal">Binaire et décimal</h2>
+
+Poids d'un octet : $128,\ 64,\ 32,\ 16,\ 8,\ 4,\ 2,\ 1$. <b>Décimal vers binaire :</b> pour chaque poids, de gauche à droite, mettre $1$ s'il tient dans le reste et soustraire. Exemple : $172=128+32+8+4=10101100_2$ ; $192=11000000_2$ ; $255=11111111_2$.
+
+<b>Binaire vers décimal :</b> additionner les poids des bits à $1$ : $00001010_2=8+2=10$.
+
+<h2 id="hexadecimal">Hexadécimal</h2>
+
+Chiffres $0$ à $9$ puis $A=10,\ B=11,\ C=12,\ D=13,\ E=14,\ F=15$. Un chiffre hexadécimal = $4$ bits (un <i>quartet</i>) : $\text{C}0=1100\ 0000_2=192$ ; $\text{A}8=1010\ 1000_2=168$ ; $\text{FF}=255$. Pour convertir un octet décimal : diviser par $16$ (quotient puis reste) : $168=10\times16+8\to\text{A}8$.
+
+<h2 id="o-on-les-rencontre">Où on les rencontre</h2>
+
+- Adresses IPv4 : $4$ octets en décimal pointé. Masques : bits à $1$ contigus à gauche (11111111.11111111.11111000.00000000 $=255.255.248.0=/21$).
+- Adresses MAC : $48$ bits en $12$ chiffres hexadécimaux. Adresses IPv6 : $128$ bits en $32$ chiffres hexadécimaux.
+- Valeurs de masque à connaître : $128,\ 192,\ 224,\ 240,\ 248,\ 252,\ 254,\ 255$.
+
+<h2 id="pieges">Pièges</h2>
+
+- Ne pas confondre l'hexadécimal `10` ($=16$) et le décimal dix ($=\text{A}$).
+- Un octet va de $0$ à $255$ : $256$ ne tient pas sur $8$ bits.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Cinq questions de type examen. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cn5" />

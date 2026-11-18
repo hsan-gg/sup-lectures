@@ -1,0 +1,137 @@
+export const metadata = {
+  title: "Aide-mémoire des commandes IOS",
+  description: "Commandes Cisco IOS de configuration et de vérification pour le CCNA 1 : modes, switch, routeur, IPv4 et IPv6, sécurité, dépannage.",
+};
+
+# Aide-mémoire des commandes IOS
+
+<p className="sub">Les commandes du cours CCNA 1, regroupées par usage. Les invites sont données entre parenthèses.</p>
+
+<h2 id="modes">Navigation</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>`enable`</td><td>mode utilisateur vers mode privilégié</td></tr>
+<tr><td>`configure terminal`</td><td>privilégié vers configuration globale</td></tr>
+<tr><td>`exit`, `end`, Ctrl+Z</td><td>remonte d'un niveau, revient au mode privilégié</td></tr>
+<tr><td>`disable`</td><td>privilégié vers utilisateur</td></tr>
+<tr><td>`?`, Tab, flèche haut</td><td>aide, complétion, historique</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="base">Configuration de base (switch et routeur)</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>`hostname S1`</td><td>nom de l'équipement</td></tr>
+<tr><td>`enable secret mdp`</td><td>mot de passe du mode privilégié (chiffré)</td></tr>
+<tr><td>`line console 0` puis `password mdp`, `login`</td><td>protège la console</td></tr>
+<tr><td>`line vty 0 15` puis `password mdp`, `login`</td><td>protège l'accès distant</td></tr>
+<tr><td>`service password-encryption`</td><td>chiffre faiblement les mots de passe</td></tr>
+<tr><td>`banner motd #texte#`</td><td>bannière d'avertissement</td></tr>
+<tr><td>`interface vlan 1`, `ip address A M`, `no shutdown`</td><td>adresse de gestion d'un switch</td></tr>
+<tr><td>`ip default-gateway A`</td><td>passerelle d'un switch</td></tr>
+<tr><td>`copy running-config startup-config`</td><td>enregistre la configuration</td></tr>
+<tr><td>`erase startup-config`, `reload`</td><td>remise à zéro</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="interfaces">Interfaces d'un routeur</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Effet</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>`interface gigabitethernet 0/0`</td><td>entre dans l'interface</td></tr>
+<tr><td>`ip address A M`</td><td>adresse IPv4</td></tr>
+<tr><td>`ipv6 address 2001:db8:acad:1::1/64`</td><td>adresse IPv6</td></tr>
+<tr><td>`description texte`</td><td>commentaire</td></tr>
+<tr><td>`no shutdown`</td><td>active l'interface</td></tr>
+<tr><td>`ipv6 unicast-routing`</td><td>active le routage IPv6</td></tr>
+<tr><td>`clock rate 64000`</td><td>horloge côté DCE d'une liaison série</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="verification">Vérification</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Commande</th>
+<th>Affiche</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>`show running-config`, `show startup-config`</td><td>configuration en RAM, en NVRAM</td></tr>
+<tr><td>`show ip interface brief`, `show ipv6 interface brief`</td><td>état et adresse des interfaces</td></tr>
+<tr><td>`show interfaces`</td><td>état détaillé, erreurs, duplex</td></tr>
+<tr><td>`show ip route`</td><td>table de routage (C, L, S, O, D, R)</td></tr>
+<tr><td>`show mac address-table`</td><td>table MAC du switch</td></tr>
+<tr><td>`show ip arp`</td><td>cache ARP du routeur</td></tr>
+<tr><td>`show cdp neighbors`</td><td>voisins Cisco directs</td></tr>
+<tr><td>`show version`, `show vlan brief`</td><td>IOS, mémoire ; VLAN</td></tr>
+<tr><td>`ping`, `traceroute`</td><td>connectivité, chemin</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="hote">Sur un hôte Windows</h2>
+
+`ipconfig /all`, `ping`, `tracert`, `arp -a`, `nslookup`, `netstat`, `route print`.
+
+<h2 id="securite">Sécurité</h2>
+
+```
+ip domain-name exemple.local
+crypto key generate rsa modulus 1024
+username admin secret Pass123
+line vty 0 4
+ transport input ssh
+ login local
+ exec-timeout 5 0
+login block-for 120 attempts 3 within 60
+```
+
+Sur un switch : `shutdown` sur les ports inutilisés ; SSH plutôt que Telnet.
+
+<h2 id="pannes">Interpréter l'état d'une interface</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Status / Protocol</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>up / up</td><td>fonctionne</td></tr>
+<tr><td>up / down</td><td>problème de couche 2 (encapsulation, horloge)</td></tr>
+<tr><td>down / down</td><td>problème de couche 1 (câble, port)</td></tr>
+<tr><td>administratively down</td><td>`no shutdown` manquant</td></tr>
+</tbody>
+</table>
+</TableWrap>

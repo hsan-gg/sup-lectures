@@ -1,0 +1,66 @@
+export const metadata = {
+  title: "Module 11 — Adressage IPv4",
+  description: "CCNA 1 (Cisco ITN), module 11 : IPv4 Addressing. Points à retenir, commandes, pièges et quiz.",
+};
+
+# Module 11 — Adressage IPv4
+
+<p className="sub">CCNA 1 · Introduction to Networks · Module 11 : IPv4 Addressing. Structure d'une adresse, types, adresses privées et spéciales, sous-réseaux, VLSM. Module à fort poids à l'examen. Voir les chapitres 2 et 3 du cours Sup'Com.</p>
+
+<h2 id="structure">Structure</h2>
+
+$32$ bits, partie réseau et partie hôte séparées par le masque (`/n`). Réseau $=$ IP ET masque ; diffusion : bits d'hôte à $1$ ; machines : le reste ; $2^h-2$ machines. [Détails](/ip/cours-ch2).
+
+<h2 id="types-dadresses">Types d'adresses</h2>
+
+- <b>Monodiffusion, diffusion</b> (dirigée ou limitée $255.255.255.255$), <b>multidiffusion</b> ($224.0.0.0$ à $239.255.255.255$).
+- <b>Privées :</b> $10.0.0.0/8$, $172.16.0.0/12$, $192.168.0.0/16$ (NAT pour sortir). <b>Bouclage :</b> $127.0.0.0/8$. <b>Link-local :</b> $169.254.0.0/16$ (APIPA). <b>TEST-NET :</b> $192.0.2.0/24$ pour la documentation.
+- <b>Classes :</b> A $1$–$127$ ($/8$), B $128$–$191$ ($/16$), C $192$–$223$ ($/24$), D multidiffusion, E expérimental. Aujourd'hui on raisonne en <b>sans classe</b> (CIDR).
+
+<h2 id="sous-reseaux">Sous-réseaux</h2>
+
+$b$ bits empruntés : $2^b$ sous-réseaux ; $h$ bits restants : $2^h-2$ hôtes. Taille de bloc dans l'octet de coupure : $256-$ valeur du masque dans cet octet.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Préfixe</th>
+<th>Masque</th>
+<th>Hôtes</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$/25$</td><td>$255.255.255.128$</td><td>$126$</td></tr>
+<tr><td>$/26$</td><td>$255.255.255.192$</td><td>$62$</td></tr>
+<tr><td>$/27$</td><td>$255.255.255.224$</td><td>$30$</td></tr>
+<tr><td>$/28$</td><td>$255.255.255.240$</td><td>$14$</td></tr>
+<tr><td>$/29$</td><td>$255.255.255.248$</td><td>$6$</td></tr>
+<tr><td>$/30$</td><td>$255.255.255.252$</td><td>$2$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Exemple : $192.168.1.0/24$ en $4$ sous-réseaux ($/26$) : $.0$, $.64$, $.128$, $.192$ ; le deuxième va de $192.168.1.65$ à $192.168.1.126$, diffusion $192.168.1.127$.
+
+<h2 id="vlsm-et-plan-dadressage">VLSM et plan d'adressage</h2>
+
+Trier les besoins par taille décroissante, attribuer le plus petit préfixe suffisant à chacun, placer les blocs à la suite ; une liaison point à point entre deux routeurs : $/30$ (ou $/31$ dans les versions récentes du cours). [Exemples complets](/ip/cours-ch3).
+
+<h2 id="conseils-pour-lexamen">Conseils pour l'examen</h2>
+
+- Repérer l'octet de coupure, calculer la taille de bloc, placer les sous-réseaux.
+- Pour $N$ hôtes : trouver $h$ avec $2^h-2\ge N$ ; pour $N$ sous-réseaux : $2^b\ge N$.
+- Vérifier si une adresse est adresse réseau, diffusion ou hôte valide : regarder les bits d'hôte.
+
+<h2 id="pieges">Pièges</h2>
+
+- $172.32.x.x$ n'est pas privée.
+- Un $/25$ offre $126$ machines, pas $128$.
+- Une adresse dont les bits d'hôte sont tous à $0$ est un réseau, tous à $1$ une diffusion.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Cinq questions de type examen. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cn11" />
