@@ -15,11 +15,11 @@
   "dependencies": {
     "@mdx-js/loader": "^3.1.0",
     "@mdx-js/react": "^3.1.0",
-    "@next/mdx": "15.5.4",
+    "@next/mdx": "^15.5.7",
     "katex": "^0.16.22",
-    "next": "15.5.4",
-    "react": "19.1.1",
-    "react-dom": "19.1.1",
+    "next": "^15.5.7",
+    "react": "^19.1.2",
+    "react-dom": "^19.1.2",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0"
   },
@@ -31,10 +31,10 @@
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",
     "eslint": "^9.34.0",
-    "eslint-config-next": "15.5.4",
+    "eslint-config-next": "^15.5.7",
     "typescript": "^5.9.2"
   },
   "engines": {
-    "node": ">=20.9"
+    "node": "22.x"
   }
 }
