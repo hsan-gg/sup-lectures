@@ -21,36 +21,56 @@ export const metadata = {
 
 </Cards>
 
-<h2 id="td">Travaux dirigés corrigés</h2>
-
-<Cards>
-
-<Card href="/signal/td1" titre="TD 1">19 exercices + TD Commun 1 : corrélation, énergie, Fourier, Parseval</Card>
-
-<Card href="/signal/td2" titre="TD 2">8 exercices + 3 problèmes : repliement, passe-bande, IES, Nyquist ; quantification optimale (Boujemaa)</Card>
-
-<Card href="/signal/td3" titre="TD 3">15 exercices : TFTD, TFD, FFT, transformée en Z</Card>
-
-</Cards>
-
-<h2 id="exam">Examens corrigés</h2>
-
-<a href="/signal/examens">Liste complète, de 2012 à 2025</a>, du plus récent au plus ancien. Chaque sujet a son énoncé et son corrigé en PDF ; le corrigé de 2023 signale deux erreurs du corrigé officiel.
-
 <h2 id="resumes">Résumés</h2>
 
+Un résumé par chapitre : l'essentiel en figures et formules, les méthodes, les astuces, les pièges, la fréquence aux examens, des ressources externes et un quiz interactif.
+
 <Cards>
 
-<Card href="/signal/resume" titre="Résumés et statistiques d'examens">Un résumé par chapitre : méthodes, astuces, pièges, fréquence aux examens, ressources externes et quiz interactif.</Card>
+<Card href="/signal/resume-ch1" titre="Résumé du chapitre 1">Énergie et puissance, Dirac, fonctions usuelles, $x(at+b)$</Card>
+
+<Card href="/signal/resume-ch2" titre="Résumé du chapitre 2">Corrélation, convolution, Fourier, paires usuelles, densités spectrales</Card>
+
+<Card href="/signal/resume-ch3" titre="Résumé du chapitre 3">Shannon, répliques, passe-bande, quantification uniforme et Lloyd-Max</Card>
+
+<Card href="/signal/resume-ch4" titre="Résumé du chapitre 4">TFTD, TFD, FFT, transformée en Z</Card>
+
+<Card href="/signal/resume" titre="Statistiques d'examens">Quels thèmes tombent, et dans quels sujets (2012 à 2025)</Card>
 
 </Cards>
 
-Chaque chapitre du cours se termine par un quiz interactif (avec questions charnières), un exemple erroné à corriger et un paquet de flashcards. Chaque TD et chaque examen a son énoncé du Drive et un corrigé PDF avec la réponse encadrée et la méthode à retenir.
+<h2 id="td">Travaux dirigés</h2>
+
+Chaque TD a son énoncé du Drive et son corrigé PDF avec la réponse encadrée et la méthode à retenir.
+
+<Cards>
+
+<Card href="/signal/td1" titre="TD 1">19 exercices et la fiche « TD Commun 1 » : corrélation, énergie, Fourier, Parseval</Card>
+
+<Card href="/signal/td2" titre="TD 2">8 exercices et 3 problèmes (repliement, passe-bande, IES, Nyquist), quantification optimale, TD d'échantillonnage</Card>
+
+<Card href="/signal/td3" titre="TD 3">15 exercices (TFTD, TFD, FFT, transformée en Z) et le TD 3 de H. Boujemaa</Card>
+
+</Cards>
+
+<h2 id="exam">Examens</h2>
+
+Onze sujets de 2012 à 2025 et une page d'examen de H. Boujemaa, chacun avec son énoncé et son corrigé en PDF. Le corrigé de 2023 signale deux erreurs du corrigé officiel. <a href="/signal/examens">Voir la liste complète</a>.
+
+<h2 id="outils">Quiz et démos</h2>
+
+Chaque chapitre du cours se termine par un quiz interactif (avec questions charnières), un exemple erroné à corriger et un paquet de flashcards.
 
 Démos interactives : <a href="/signal/cours-ch2#correlation">autocorrélation de créneaux</a>, <a href="/signal/cours-ch2#convolution">convolution glissante</a>, <a href="/signal/cours-ch2#4-4-signaux-periodiques-et-peigne">TF de la porte, du triangle et de l'exponentielle</a>, <a href="/signal/cours-ch3#echantillonnage">répliques spectrales (passe-bas et passe-bande)</a>, <a href="/signal/cours-ch3#quantif">quantificateur et Lloyd-Max</a>, <a href="/signal/cours-ch4#tfd">TFD et noyau de Dirichlet</a>.
 
 <h2 id="liens">Pour aller plus loin</h2>
 
-- 3Blue1Brown, <i>But what is the Fourier Transform?</i> : l'intuition visuelle de la TF.
-- MIT OCW 6.003 <i>Signals and Systems</i> : cours et exercices corrigés en anglais.
-- Steven W. Smith, <i>The Scientist and Engineer's Guide to DSP</i> (dspguide.com, gratuit) : chapitres sur l'échantillonnage, la TFD et la FFT.
+<Ressources>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=spUNpyF58BY" titre="3Blue1Brown, But what is the Fourier Transform? A visual introduction">l'intuition visuelle de la TF.</Ressource>
+
+<Ressource type="cours" href="https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/" titre="MIT OpenCourseWare 6.003, Signals and Systems">cours et exercices, en anglais.</Ressource>
+
+<Ressource type="livre" href="https://www.dspguide.com/" titre="S. W. Smith, The Scientist and Engineer's Guide to DSP">gratuit en ligne : échantillonnage, TFD et FFT.</Ressource>
+
+</Ressources>
