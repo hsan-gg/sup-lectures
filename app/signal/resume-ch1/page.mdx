@@ -42,7 +42,7 @@ export const metadata = {
 
 ### Classification
 
-Continu ou discret ; déterministe ou aléatoire ; causal (nul pour $t&lt;0$) ; périodique ; pair, impair : $x_p=\frac12[x(t)+x(-t)]$, $x_i=\frac12[x(t)-x(-t)]$. Numériser = échantillonner (réversible si $f_e\ge2f_{\max}$) puis quantifier (irréversible).
+Continu ou discret ; déterministe ou aléatoire ; causal (nul pour $t<0$) ; périodique ; pair, impair : $x_p=\frac12[x(t)+x(-t)]$, $x_i=\frac12[x(t)-x(-t)]$. Numériser = échantillonner (réversible si $f_e\ge2f_{\max}$) puis quantifier (irréversible).
 
 ### Énergie et puissance
 
@@ -71,8 +71,8 @@ $$
 
 ### Fonctions usuelles
 
-- $\operatorname{rect}(t)=1$ pour $|t|&lt;\frac12$
-- $\operatorname{tri}(t)=1-|t|$ pour $|t|&lt;1$
+- $\operatorname{rect}(t)=1$ pour $|t|<\frac12$
+- $\operatorname{tri}(t)=1-|t|$ pour $|t|<1$
 - $\operatorname{sinc}(t)=\frac{\sin\pi t}{\pi t}$, nul aux entiers non nuls
 - $r(t)=t\,\varepsilon(t)$
 - $\operatorname{sgn}=2\varepsilon-1$
@@ -86,7 +86,7 @@ En continu, $x_1+x_2$ est périodique si et seulement si $T_1/T_2\in\mathbb Q$. 
 
 ### Transformation $x(at+b)$
 
-Un point $t_0$ de $x$ va en $t=(t_0-b)/a$ : décalage de $-b/a$, réflexion si $a&lt;0$, compression si $|a|&gt;1$.
+Un point $t_0$ de $x$ va en $t=(t_0-b)/a$ : décalage de $-b/a$, réflexion si $a<0$, compression si $|a|>1$.
 
 <h2 id="methodes">Méthodes</h2>
 
