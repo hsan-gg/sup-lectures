@@ -1,0 +1,862 @@
+export const metadata = {
+  title: "TD 1 — Corrélation, énergie, Fourier",
+  description: "TD commun (Abdelfatteh, Ben Jebara, Besbes, Boujemaa, Chaaben, Cherif, Siala), 19 exercices, plus la fiche « TD Commun 1 » (5 exercices, voir en bas). Convention : .",
+};
+
+# TD 1 — Corrélation, énergie, transformée de Fourier
+
+<p className="sub">TD commun (Abdelfatteh, Ben Jebara, Besbes, Boujemaa, Chaaben, Cherif, Siala), 19 exercices, plus la fiche « TD Commun 1 » (5 exercices, voir en bas). Convention : $\Gamma_{xy}(\tau)=\int x^*(t)\,y(t+\tau)\,dt$.</p>
+
+<SolTools />
+
+<Exercice page="signal/td1" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Porte et créneau impair</h3>
+
+<Enonce>
+
+$x(t)=1$ pour $-1<t<1$ ; $y(t)=1$ pour $0<t<1$ et $-1$ pour $-1<t<0$ (0 ailleurs). (1) Tracer ; (2) énergies ; (3) autocorrélations ; (4) intercorrélation.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Écris $x$ et $y$ avec des portes : $x=\operatorname{rect}(t/2)$, et $y$ comme différence de deux portes de largeur 1 décalées.</Indice>
+
+<Indice>L'énergie vaut $\Gamma(0)$ ; pour les autocorrélations, utilise $\Gamma_{\operatorname{rect}}=\operatorname{tri}$ et développe par bilinéarité.</Indice>
+
+<Indice>Pour $\Gamma_{xy}$, écris $\int_{\tau-1}^{\tau+1}y(u)\,du$ et utilise une primitive de $y$ (elle a une forme de triangle).</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>2.</b> $E_x=\int_{-1}^1 1\,dt=2$ et $E_y=\int_{-1}^1 1\,dt=2$.
+
+<b>3.</b> $x=\operatorname{rect}(t/2)$, donc $\Gamma_{xx}(\tau)=2\operatorname{tri}(\tau/2)=(2-|\tau|)$ pour $|\tau|\le2$.
+
+On écrit $y(t)=\operatorname{rect}(t-\tfrac12)-\operatorname{rect}(t+\tfrac12)$. En développant, avec $\Gamma_{\text{rect}}=\operatorname{tri}$ :
+
+$$
+\Gamma_{yy}(\tau)=2\operatorname{tri}(\tau)-\operatorname{tri}(\tau-1)-\operatorname{tri}(\tau+1)=\begin{cases}2-3|\tau| & |\tau|\le1\\ |\tau|-2 & 1\le|\tau|\le2\\0&\text{sinon}\end{cases}
+$$
+
+On vérifie : $\Gamma_{yy}(0)=2=E_y$, et $\Gamma_{yy}(\pm1)=-1$ (le créneau décalé de 1 est « en opposition »).
+
+<b>4.</b> $\Gamma_{xy}(\tau)=\int_{-1}^{1}y(t+\tau)\,dt=\int_{\tau-1}^{\tau+1}y(u)\,du$. La primitive de $y$ nulle en $-\infty$ vaut $-\operatorname{tri}(u)$, donc :
+
+$$
+\Gamma_{xy}(\tau)=\operatorname{tri}(\tau-1)-\operatorname{tri}(\tau+1).
+$$
+
+Elle est <b>impaire</b> (un signal pair corrélé avec un signal impair), nulle en 0 (les signaux sont orthogonaux), et vaut $\pm1$ en $\tau=\pm1$.
+
+<Figure src="/signal/td1-ex1.png" alt="Signaux et corrélations de l'exercice 1" width={2250} height={450} />
+
+<Reponse>$E_x=E_y=2$ ; $\Gamma_{xx}(\tau)=2\operatorname{tri}(\tau/2)$ ; $\Gamma_{yy}(\tau)=2\operatorname{tri}(\tau)-\operatorname{tri}(\tau-1)-\operatorname{tri}(\tau+1)$ ; $\Gamma_{xy}(\tau)=\operatorname{tri}(\tau-1)-\operatorname{tri}(\tau+1)$</Reponse>
+
+<Methode>Décomposer les signaux en portes, développer les corrélations par bilinéarité avec $\Gamma_{\operatorname{rect}}=\operatorname{tri}$, puis contrôler avec $\Gamma(0)=E$ et la parité.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Porte et rampe</h3>
+
+<Enonce>
+
+$x(t)=1$ et $y(t)=t$ sur $]0,1[$ (0 ailleurs). Autocorrélations et intercorrélation.
+
+</Enonce>
+
+<Indices>
+
+<Indice>$x$ est une porte de largeur 1 : son autocorrélation est un résultat du cours.</Indice>
+
+<Indice>Pour $\Gamma_{yy}$, traite $0\le\tau\le1$ : le recouvrement de $t$ et $t+\tau$ est $[0,1-\tau]$ ; conclus par parité.</Indice>
+
+<Indice>Pour $\Gamma_{xy}(\tau)=\int_0^1 y(t+\tau)\,dt$, sépare les cas $\tau\le0$ et $\tau\ge0$ selon la partie de la rampe recouverte.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+$\Gamma_{xx}(\tau)=\operatorname{tri}(\tau)$.
+
+$\Gamma_{yy}$ : pour $0\le\tau\le1$, $\displaystyle\int_0^{1-\tau}t(t+\tau)\,dt=\frac{(1-\tau)^3}{3}+\frac{\tau(1-\tau)^2}{2}=\frac{(1-\tau)^2(2+\tau)}{6}$. Elle est paire, donc
+
+$$
+\Gamma_{yy}(\tau)=\frac{(1-|\tau|)^2(2+|\tau|)}{6},\quad|\tau|\le1.
+$$
+
+On vérifie : $\Gamma_{yy}(0)=1/3=E_y$.
+
+$\Gamma_{xy}(\tau)=\int_0^1 y(t+\tau)\,dt$ :
+
+$$
+\Gamma_{xy}(\tau)=\begin{cases}\dfrac{(1+\tau)^2}{2}, & -1\le\tau\le0\\[2mm] \dfrac{1-\tau^2}{2}, & 0\le\tau\le1\\[1mm] 0 & \text{sinon}\end{cases}
+$$
+
+Elle n'est ni paire ni impaire, et son maximum vaut $1/2$ en $\tau=0$.
+
+<Reponse>$\Gamma_{xx}=\operatorname{tri}(\tau)$ ; $\Gamma_{yy}(\tau)=\frac{(1-|\tau|)^2(2+|\tau|)}{6}$ ; $\Gamma_{xy}(\tau)=\frac{(1+\tau)^2}{2}$ sur $[-1,0]$ et $\frac{1-\tau^2}{2}$ sur $[0,1]$</Reponse>
+
+<Methode>Calculer une corrélation de signaux à support borné intervalle par intervalle selon le recouvrement, puis vérifier $\Gamma_{yy}(0)=E_y$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Deux sinusoïdes</h3>
+
+<Enonce>
+
+$x(t)=A\sin(2\pi f_0t)$ et $y(t)=\frac A2\cos(2\pi f_0t+\frac\pi4)$. (1) Énergie ou puissance ? (2) $\Gamma_{xy}$ ; (3) $\Gamma_{zz}$ pour $z=x+y$ ; (4) $P_z$.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Signaux périodiques bornés : l'énergie est infinie, on travaille en puissance (moyenne sur une période).</Indice>
+
+<Indice>Pour $\Gamma_{xy}$, transforme $\sin a\cos b$ en somme : seul le terme indépendant de $t$ survit à la moyenne.</Indice>
+
+<Indice>$\Gamma_{zz}=\Gamma_{xx}+\Gamma_{yy}+\Gamma_{xy}+\Gamma_{yx}$ avec $\Gamma_{yx}(\tau)=\Gamma_{xy}(-\tau)$, puis $P_z=\Gamma_{zz}(0)$.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Ce sont des signaux périodiques bornés, donc à <b>puissance finie</b> ($E=\infty$) : $P_x=A^2/2$ et $P_y=A^2/8$.
+
+<b>2.</b> On moyenne sur une période, avec $\omega=2\pi f_0$ : $\sin a\cos b=\frac12[\sin(a+b)+\sin(a-b)]$, et seul le terme $a-b=-(\omega\tau+\pi/4)$ survit à la moyenne :
+
+$$
+\Gamma_{xy}(\tau)=\frac{A^2}{2}\cdot\frac12\sin\!\Big(-\omega\tau-\frac\pi4\Big)=-\frac{A^2}{4}\sin\!\Big(2\pi f_0\tau+\frac\pi4\Big).
+$$
+
+<b>3.</b> $\Gamma_{zz}=\Gamma_{xx}+\Gamma_{yy}+\Gamma_{xy}+\Gamma_{yx}$, avec $\Gamma_{xx}=\frac{A^2}{2}\cos\omega\tau$, $\Gamma_{yy}=\frac{A^2}{8}\cos\omega\tau$ et $\Gamma_{yx}(\tau)=\Gamma_{xy}(-\tau)=\frac{A^2}{4}\sin(\omega\tau-\frac\pi4)$. Donc :
+
+$$
+\Gamma_{xy}+\Gamma_{yx}=\frac{A^2}{4}\Big[\sin(\omega\tau-\tfrac\pi4)-\sin(\omega\tau+\tfrac\pi4)\Big]=-\frac{\sqrt2A^2}{4}\cos\omega\tau,
+$$
+
+$$
+\Gamma_{zz}(\tau)=A^2\Big(\frac58-\frac{\sqrt2}{4}\Big)\cos(2\pi f_0\tau).
+$$
+
+<b>4.</b> $P_z=\Gamma_{zz}(0)=A^2\big(\frac58-\frac{\sqrt2}4\big)\approx0{,}271\,A^2$. Ce n'est pas $P_x+P_y$, car les signaux sont corrélés.
+
+<Reponse>$P_x=A^2/2$, $P_y=A^2/8$ ; $\Gamma_{xy}(\tau)=-\frac{A^2}{4}\sin(2\pi f_0\tau+\frac\pi4)$ ; $\Gamma_{zz}(\tau)=A^2(\frac58-\frac{\sqrt2}4)\cos(2\pi f_0\tau)$ ; $P_z\approx0{,}271\,A^2$</Reponse>
+
+<Methode>Pour des sinusoïdes de même fréquence, moyenner les produits trigonométriques sur une période, sans oublier les termes croisés quand les signaux sont corrélés.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1" id="ex4">
+
+<h3 id="ex4">Exercice 4 — Somme d'harmoniques</h3>
+
+<Enonce>
+
+$x(t)=\sum_{k=1}^N\cos(2\pi kf_0t+\phi_k)$. Période, valeur efficace, facteur de crête pour $\phi_k=0$.
+
+</Enonce>
+
+<Indices>
+
+<Indice>La période d'une somme d'harmoniques est celle du fondamental.</Indice>
+
+<Indice>Des harmoniques de fréquences différentes sont orthogonaux : leurs puissances s'additionnent.</Indice>
+
+<Indice>Pour $\phi_k=0$, tous les cosinus valent 1 au même instant : lequel ?</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> La période est celle du fondamental, $T=1/f_0$ (PPCM des $1/(kf_0)$).
+
+<b>2.</b> Les harmoniques sont orthogonaux sur une période, donc les puissances s'ajoutent : $P_x=N\cdot\frac12$ et $\bar x=\sqrt{N/2}$, quelles que soient les phases.
+
+<b>3.</b> Avec $\phi_k=0$, le maximum est atteint en $t=0$ et vaut $N$, donc $\displaystyle Cr=\frac{N}{\sqrt{N/2}}=\sqrt{2N}$. Le PAPR vaut $2N$ et croît avec $N$, ce qui est exactement le problème du PAPR en OFDM.
+
+<Reponse>$T=1/f_0$ ; $\bar x=\sqrt{N/2}$ ; $Cr=\sqrt{2N}$ (PAPR $=2N$)</Reponse>
+
+<Methode>La puissance d'une somme de sinusoïdes orthogonales est la somme des puissances, et le facteur de crête est le maximum divisé par la valeur efficace.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1" id="ex5">
+
+<h3 id="ex5">Exercice 5 — Signal discret périodique</h3>
+
+<Enonce>
+
+$x(4k)=x(4k+1)=x(4k+2)=1$ et $x(4k+3)=-1$. Énergie ou puissance ? Autocorrélation.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Le signal est périodique : énergie infinie, il faut une puissance calculée sur une période.</Indice>
+
+<Indice>$\Gamma_{xx}(n)=\frac14\sum_{k=0}^3x(k)x(k+n)$ : décale circulairement le motif $[1,1,1,-1]$ et fais le produit terme à terme.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+Le signal est périodique de période $N=4$, donc à puissance : $P_x=\frac14(1+1+1+1)=1$.
+
+$\Gamma_{xx}(n)=\frac14\sum_{k=0}^{3}x(k)x(k+n)$ avec le motif $[1,1,1,-1]$ :
+
+- $n=0$ : $1$ ;
+- $n=1$ : $\frac14(1+1-1-1)=0$ ;
+- $n=2$ : $\frac14(1-1+1-1)=0$ ;
+- $n=3$ : $0$ (par parité et périodicité).
+
+Donc $\Gamma_{xx}(n)=\sum_m\delta(n-4m)$ : ce motif est une séquence à <b>autocorrélation périodique parfaite</b>, utile en synchronisation.
+
+<Reponse>$P_x=1$ ; $\Gamma_{xx}(n)=1$ si $n$ est multiple de 4, $0$ sinon</Reponse>
+
+<Methode>Pour un signal discret périodique, calculer l'autocorrélation comme une corrélation circulaire normalisée sur une période.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1" id="ex6">
+
+<h3 id="ex6">Exercice 6 — Fonction signe et filtre de Hilbert</h3>
+
+<Enonce>
+
+TF de $\operatorname{Sign}(t)=|t|/t$ (avec $\operatorname{Sign}(0)=0$). Trouver $h(t)$ tel que $H(f)=\operatorname{Sign}(f)$.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Calcule la dérivée de $\operatorname{sgn}(t)$ au sens des distributions, et note que sa moyenne est nulle.</Indice>
+
+<Indice>Pour la seconde question, applique la dualité $\mathcal F\{X(t)\}=x(-f)$ au résultat de la première.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $\operatorname{sgn}$ est de moyenne nulle et sa dérivée vaut $2\delta(t)$, donc $\mathcal F\{\operatorname{sgn}\}=\dfrac{2}{j2\pi f}=\dfrac{1}{j\pi f}$.
+
+<b>2.</b> Par dualité, $\mathcal F\{X(t)\}=x(-f)$, donc $\mathcal F\big\{\frac1{j\pi t}\big\}=\operatorname{sgn}(-f)=-\operatorname{sgn}(f)$. D'où
+
+$$
+h(t)=-\frac{1}{j\pi t}=\frac{j}{\pi t}.
+$$
+
+C'est (à $-j$ près) le noyau de la <b>transformée de Hilbert</b> $1/(\pi t)$, dont la réponse fréquentielle est $-j\operatorname{sgn}f$.
+
+<Reponse>$\mathcal F\{\operatorname{sgn}\}=\frac{1}{j\pi f}$ ; $h(t)=\frac{j}{\pi t}$</Reponse>
+
+<Methode>Obtenir la TF d'un signal à saut par dérivation ($x'\leftrightarrow j2\pi fX$), puis une TF « retournée » par dualité.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1" id="ex7">
+
+<h3 id="ex7">Exercice 7 — Trapèze</h3>
+
+<Enonce>
+
+Trapèze pair : il vaut 0 en $\pm b$, monte linéairement jusqu'à $A$ en $\pm a$, avec un plateau sur $[-a,a]$. (1) Propriétés de la TF ; (2) TF par la définition ; (3) TF par les propriétés.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Un signal réel et pair a une TF réelle et paire.</Indice>
+
+<Indice>Dérive deux fois : la dérivée seconde du trapèze est une somme de 4 Dirac.</Indice>
+
+<Indice>Autre voie : le trapèze est la convolution de deux portes, de largeurs $a+b$ et $b-a$.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $x$ est réel et pair, donc $X$ est <b>réelle et paire</b> (le spectre de phase vaut 0 ou $\pi$).
+
+<b>2. Définition.</b> $X(f)=2\int_0^b x(t)\cos(2\pi ft)\,dt$. Une intégration par parties sur la rampe donne le résultat ci-dessous, mais la méthode 3 est bien plus rapide.
+
+<b>3. Dérivée seconde.</b> $x'$ vaut $\frac{A}{b-a}$ sur $[-b,-a]$ et $-\frac{A}{b-a}$ sur $[a,b]$. Donc
+$x''(t)=\frac{A}{b-a}\big[\delta(t+b)-\delta(t+a)-\delta(t-a)+\delta(t-b)\big]$ et $(j2\pi f)^2X(f)=\frac{2A}{b-a}[\cos 2\pi fb-\cos2\pi fa]$, soit :
+
+$$
+X(f)=\frac{A\,[\cos(2\pi fa)-\cos(2\pi fb)]}{2\pi^2f^2(b-a)}=A(a+b)\operatorname{sinc}\big((a+b)f\big)\operatorname{sinc}\big((b-a)f\big).
+$$
+
+La seconde forme vient de $\text{trapèze}=A\operatorname{rect}\!\big(\frac{t}{a+b}\big)*\frac{1}{b-a}\operatorname{rect}\!\big(\frac{t}{b-a}\big)$ et de Plancherel. On vérifie : $X(0)=A(a+b)$, l'aire du trapèze.
+
+<Reponse>$X(f)=\frac{A[\cos(2\pi fa)-\cos(2\pi fb)]}{2\pi^2f^2(b-a)}=A(a+b)\operatorname{sinc}((a+b)f)\operatorname{sinc}((b-a)f)$</Reponse>
+
+<Methode>Pour un signal linéaire par morceaux, dériver jusqu'à obtenir des Dirac ou l'écrire comme convolution de portes, puis contrôler que $X(0)$ vaut l'aire.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1" id="ex8">
+
+<h3 id="ex8">Exercice 8 — Trois créneaux</h3>
+
+<Enonce>
+
+$x(t)=-A$ sur $[-4T,-3T]$, $A$ sur $[-2T,0]$, $-A$ sur $[2T,3T]$. Spectre d'amplitude, autocorrélation, DSE.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Écris $x$ comme somme de trois portes décalées et utilise $\operatorname{rect}(t/\theta)\leftrightarrow\theta\operatorname{sinc}(\theta f)$ avec le facteur de retard.</Indice>
+
+<Indice>Regroupe les deux créneaux $-A$ (centrés en $-3{,}5T$ et $2{,}5T$, symétriques autour de $-T/2$) et utilise $\operatorname{sinc}(2Tf)=\operatorname{sinc}(Tf)\cos(\pi fT)$.</Indice>
+
+<Indice>L'autocorrélation est affine entre les multiples de $T$ : calcule-la seulement en $\tau=kT$ par recouvrement des créneaux ; la DSE vaut $|X(f)|^2$.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Avec des portes décalées :
+
+$$
+X(f)=-AT\operatorname{sinc}(Tf)e^{j7\pi fT}+2AT\operatorname{sinc}(2Tf)e^{j2\pi fT}-AT\operatorname{sinc}(Tf)e^{-j5\pi fT}.
+$$
+
+On a $e^{j7\pi fT}+e^{-j5\pi fT}=2e^{j\pi fT}\cos(6\pi fT)$ et $\operatorname{sinc}(2Tf)=\operatorname{sinc}(Tf)\cos(\pi fT)$, d'où
+
+$$
+X(f)=2AT\operatorname{sinc}(Tf)\,e^{j\pi fT}\big[\cos(\pi fT)e^{j\pi fT}-\cos(6\pi fT)\big],
+$$
+
+$$
+|X(f)|=2AT\,|\operatorname{sinc}(Tf)|\sqrt{\cos^2(\pi fT)-2\cos^2(\pi fT)\cos(6\pi fT)+\cos^2(6\pi fT)}.
+$$
+
+On vérifie : $X(0)=0$, car l'aire totale vaut $-AT+2AT-AT=0$.
+
+<b>2.</b> L'autocorrélation est paire, linéaire par morceaux entre les multiples de $T$, de support $[-7T,7T]$. Ses valeurs (en unités de $A^2T$) sont :
+
+<TableWrap>
+<table>
+<tbody>
+<tr>
+<th>$\tau/T$</th>
+<td>0</td>
+<td>±1</td>
+<td>±2</td>
+<td>±3</td>
+<td>±4</td>
+<td>±5</td>
+<td>±6</td>
+<td>±7</td>
+</tr>
+<tr>
+<th>$\Gamma_{xx}/(A^2T)$</th>
+<td>4</td>
+<td>1</td>
+<td>−1</td>
+<td>−2</td>
+<td>−1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+En 0, on retrouve $E_x=A^2(T+2T+T)=4A^2T$.
+
+<Figure src="/signal/td1-ex8.png" alt="Signal et autocorrélation de l'exercice 8" width={1260} height={450} />
+
+<b>3.</b> $S_{xx}(f)=|X(f)|^2$, l'expression ci-dessus au carré.
+
+<Reponse>$|X(f)|=2AT|\operatorname{sinc}(Tf)|\sqrt{\cos^2(\pi fT)-2\cos^2(\pi fT)\cos(6\pi fT)+\cos^2(6\pi fT)}$ ; $\Gamma_{xx}(kT)/(A^2T)=4,1,-1,-2,-1,0,1,0$ pour $k=0,\dots,7$ ; $S_{xx}=|X|^2$</Reponse>
+
+<Methode>Décomposer en portes décalées pour la TF ; pour l'autocorrélation de créneaux de durées multiples de $T$, calculer les valeurs en $kT$ puis relier par des segments.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1" id="ex9">
+
+<h3 id="ex9">Exercice 9 — Exponentielle causale</h3>
+
+<Enonce>
+
+$x(t)=u(t)e^{-t}$. TF, et en déduire $\int\frac{df}{1+4\pi^2f^2}$.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Calcule $X(f)=\int_0^\infty e^{-t}e^{-j2\pi ft}dt$.</Indice>
+
+<Indice>Reconnais $|X(f)|^2$ dans l'intégrande et applique Parseval.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+$X(f)=\dfrac{1}{1+j2\pi f}$, donc $|X|^2=\dfrac{1}{1+4\pi^2f^2}$. Par Parseval :
+
+$$
+\int_{-\infty}^{\infty}\frac{df}{1+4\pi^2f^2}=\int_0^\infty e^{-2t}dt=\frac12.
+$$
+
+<Reponse>$X(f)=\frac{1}{1+j2\pi f}$ ; $\int\frac{df}{1+4\pi^2f^2}=\frac12$</Reponse>
+
+<Methode>Remplacer une intégrale fréquentielle d'un $|X|^2$ connu par l'énergie calculée en temps (Parseval).</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1" id="ex10">
+
+<h3 id="ex10">Exercice 10 — Classer quatre signaux</h3>
+
+<Enonce>
+
+(a) $e^{-|t|}$, (b) $e^{|t|}$, (c) $(-1)^k$, (d) $\varepsilon[k]2^k$ : énergie, puissance, TF.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Énergie finie implique $P=0$ ; puissance finie non nulle implique $E=\infty$ ; un signal qui diverge n'a ni l'une ni l'autre.</Indice>
+
+<Indice>Pour la TF, $e^{-|t|}$ se calcule directement, et $(-1)^k=e^{j\pi k}$ est une exponentielle discrète de fréquence réduite $\frac12$.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th> </th>
+<th>Énergie</th>
+<th>Puissance</th>
+<th>Transformée</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(a) $e^{-|t|}$</td>
+<td>$1$</td>
+<td>$0$</td>
+<td>$\dfrac{2}{1+4\pi^2f^2}$</td>
+</tr>
+<tr>
+<td>(b) $e^{|t|}$</td>
+<td>$\infty$</td>
+<td>$\infty$</td>
+<td>n'existe pas (ni l'un ni l'autre)</td>
+</tr>
+<tr>
+<td>(c) $(-1)^k=e^{j\pi k}$</td>
+<td>$\infty$</td>
+<td>$1$</td>
+<td>TFTD : $\delta(\nu-\frac12)$, périodisé de période 1</td>
+</tr>
+<tr>
+<td>(d) $2^k\varepsilon[k]$</td>
+<td>$\infty$</td>
+<td>$\infty$</td>
+<td>n'existe pas (la série $\sum 2^ke^{-j2\pi k\nu}$ diverge)</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<p className="sub">Si l'énoncé voulait $2^{-k}\varepsilon[k]$ : $E=\sum4^{-k}=\frac43$, $P=0$, et la TFTD vaut $\frac{1}{1-\frac12e^{-j2\pi\nu}}$.</p>
+
+<Reponse>(a) $E=1$, $P=0$, TF $\frac{2}{1+4\pi^2f^2}$ ; (b) ni énergie ni puissance finies, pas de TF ; (c) $E=\infty$, $P=1$, TFTD $=$ Dirac en $\nu=\frac12$ périodisé ; (d) ni énergie ni puissance finies, pas de TFTD</Reponse>
+
+<Methode>Classer d'abord par l'énergie (intégrale ou somme de $|x|^2$), puis par la puissance moyenne, et réserver la TF au sens des distributions aux signaux à puissance finie.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1" id="ex11">
+
+<h3 id="ex11">Exercice 11 — Autocorrélation de deux points</h3>
+
+<Enonce>
+
+$x[0]=1$, $x[1]=-1$. Construire $R_x[n]$.
+
+</Enonce>
+
+<Indices>
+
+<Indice>$R_x[n]=\sum_kx[k]x[k+n]$ : avec deux points, seuls $n=-1,0,1$ donnent un recouvrement.</Indice>
+
+<Indice>$R_x[0]$ est l'énergie, et $R_x$ est paire.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+$R_x[n]=\sum_kx[k]x[k+n]$ : $R_x[0]=1+1=2$, $R_x[\pm1]=1\cdot(-1)=-1$, et 0 ailleurs. Donc $R_x=[-1,\ \underline{2},\ -1]$.
+
+<Reponse>$R_x=[-1,\ \underline{2},\ -1]$</Reponse>
+
+<Methode>Pour une suite finie, faire glisser une copie sur l'autre et sommer les produits des points qui se recouvrent.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1" id="ex12">
+
+<h3 id="ex12">Exercices 12 et 13 — Signe et porte</h3>
+
+<Enonce>
+
+Énergie et puissance de $\operatorname{sign}(t)$ et de $\Pi(t)$.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Calcule $|x(t)|^2$ et regarde si son intégrale sur $\mathbb R$ est finie.</Indice>
+
+<Indice>Si $E$ est finie, $P=0$ ; sinon, calcule $P=\lim\frac{1}{2T}\int_{-T}^T|x|^2$.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+$|\operatorname{sign}(t)|^2=1$, donc $E=\infty$ et $P=\lim\frac{1}{2T}\int_{-T}^T1=1$ : c'est un signal à puissance.<br /> $\Pi(t)$ : $E=\int_{-1/2}^{1/2}1=1$ et $P=0$ : c'est un signal à énergie.
+
+<Reponse>$\operatorname{sign}$ : $E=\infty$, $P=1$ (signal à puissance) ; $\Pi$ : $E=1$, $P=0$ (signal à énergie)</Reponse>
+
+<Methode>Calculer l'énergie en premier : finie, elle impose une puissance nulle ; infinie, il faut calculer la puissance moyenne.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1" id="ex14">
+
+<h3 id="ex14">Exercice 14 — Intégrales par conservation du produit scalaire</h3>
+
+<Enonce>
+
+Calculer $\int\cos(2\pi f_0t)\operatorname{sinc}(Bt)\,dt$, $\int e^{-a|t|}\operatorname{sinc}(Bt)\,dt$ et $\int\operatorname{sinc}^2(Bt)\,dt$.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Utilise la conservation du produit scalaire : $\int x\,y^*dt=\int X\,Y^*df$.</Indice>
+
+<Indice>$\operatorname{sinc}(Bt)\leftrightarrow\frac1B\operatorname{rect}(f/B)$ : l'intégrale en fréquence se limite à $[-B/2,B/2]$.</Indice>
+
+<Indice>Pour (b), $e^{-a|t|}\leftrightarrow\frac{2a}{a^2+4\pi^2f^2}$, dont une primitive fait apparaître $\arctan$.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+On utilise $\operatorname{sinc}(Bt)\leftrightarrow\frac1B\operatorname{rect}(f/B)$ et $\int x\,y^*dt=\int X\,Y^*df$.
+
+<b>(a)</b> $\displaystyle\int\cos(2\pi f_0t)\operatorname{sinc}(Bt)dt=\int\tfrac12[\delta(f-f_0)+\delta(f+f_0)]\tfrac1B\operatorname{rect}(\tfrac fB)df=\frac1B\operatorname{rect}\Big(\frac{f_0}{B}\Big)$, qui vaut $\frac1B$ si $|f_0|<\frac B2$ et $0$ si $|f_0|>\frac B2$.
+
+<b>(b)</b> $\displaystyle\int\frac{2a}{a^2+4\pi^2f^2}\cdot\frac1B\operatorname{rect}\Big(\frac fB\Big)df=\frac1B\Big[\frac1\pi\arctan\frac{2\pi f}{a}\Big]_{-B/2}^{B/2}=\frac{2}{\pi B}\arctan\Big(\frac{\pi B}{a}\Big).$ (Vérifié numériquement : 0,8038 pour $a=B=1$.)
+
+<b>(c)</b> $\displaystyle\int\operatorname{sinc}^2(Bt)dt=\int\frac{1}{B^2}\operatorname{rect}^2(f/B)df=\frac1B.$
+
+<Reponse>(a) $\frac1B\operatorname{rect}(f_0/B)$ ; (b) $\frac{2}{\pi B}\arctan(\frac{\pi B}{a})$ ; (c) $\frac1B$</Reponse>
+
+<Methode>Transformer une intégrale temporelle difficile en intégrale fréquentielle simple par Parseval, en exploitant le facteur dont la TF est à support borné.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1" id="ex15">
+
+<h3 id="ex15">Exercice 15 — Répétition d'un signal</h3>
+
+<Enonce>
+
+$s(t)$ est nul pour $|t|>T/2$, et $s_r(t)=\sum_ns(t-nT)$. Périodicité et coefficients de Fourier.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Calcule $s_r(t+T)$ par un changement d'indice dans la somme.</Indice>
+
+<Indice>Sur une période $[-T/2,T/2]$, un seul terme de la somme est non nul.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+$s_r(t+T)=\sum_ns(t-(n-1)T)=s_r(t)$, donc $s_r$ est périodique de période $T$. Sur $[-T/2,T/2]$, seul le terme $n=0$ est non nul, d'où
+
+$$
+S_n=\frac1T\int_{-T/2}^{T/2}s(t)e^{-j2\pi nt/T}dt=\frac1T\,S\Big(\frac nT\Big).
+$$
+
+<b>Périodiser en temps revient à échantillonner le spectre</b> (cf. cours, chapitre 2, §4.4).
+
+<Reponse>$s_r$ est $T$-périodique et $S_n=\frac1T S(\frac nT)$</Reponse>
+
+<Methode>Périodiser en temps revient à échantillonner le spectre : les coefficients de Fourier sont les valeurs de la TF du motif en $n/T$, divisées par $T$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1" id="ex16">
+
+<h3 id="ex16">Exercice 16 — Spectre rectangulaire et dérivée</h3>
+
+<Enonce>
+
+$X(\nu)=k$ pour $|\nu|<B$. (a) $x(t)$ ; (b) $k$ pour $E_x=1$ ; (c) $Y$ et $E_y$ pour $y=x'$ ; (d) TF de $R_{xy}$, puis $R_{xy}$.
+
+</Enonce>
+
+<Indices>
+
+<Indice>$X$ est une porte en fréquence : sa TF inverse est un sinus cardinal.</Indice>
+
+<Indice>Calcule les énergies en fréquence (Parseval), avec $Y(\nu)=j2\pi\nu X(\nu)$.</Indice>
+
+<Indice>$S_{xy}=X^*Y$ ; multiplier par $j2\pi\nu$ revient à dériver la fonction temporelle correspondante.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>(a)</b> $X=k\operatorname{rect}(\nu/2B)$, donc $x(t)=2kB\operatorname{sinc}(2Bt)$.
+
+<b>(b)</b> $E_x=\int|X|^2=2Bk^2=1$, donc $k=1/\sqrt{2B}$.
+
+<b>(c)</b> $Y(\nu)=j2\pi\nu X(\nu)$ et $E_y=k^2\int_{-B}^{B}4\pi^2\nu^2d\nu=\frac{1}{2B}\cdot\frac{8\pi^2B^3}{3}=\frac{4\pi^2B^2}{3}$.
+
+<b>(d)</b> $S_{xy}=X^*Y=j2\pi\nu|X|^2=\frac{j2\pi\nu}{2B}\operatorname{rect}(\nu/2B)$. Comme $\frac{1}{2B}\operatorname{rect}(\nu/2B)\leftrightarrow\operatorname{sinc}(2B\tau)=\Gamma_{xx}(\tau)$, la multiplication par $j2\pi\nu$ correspond à une dérivée :
+
+$$
+R_{xy}(\tau)=\frac{d}{d\tau}\operatorname{sinc}(2B\tau)=\frac{\cos(2\pi B\tau)-\operatorname{sinc}(2B\tau)}{\tau}.
+$$
+
+Elle est impaire et vaut 0 en $\tau=0$ : un signal réel est orthogonal à sa dérivée.
+
+<Reponse>$x(t)=2kB\operatorname{sinc}(2Bt)$ ; $k=1/\sqrt{2B}$ ; $E_y=\frac{4\pi^2B^2}{3}$ ; $R_{xy}(\tau)=\frac{\cos(2\pi B\tau)-\operatorname{sinc}(2B\tau)}{\tau}$</Reponse>
+
+<Methode>Travailler en fréquence quand le spectre est simple : Parseval pour les énergies, et dérivation $\leftrightarrow$ multiplication par $j2\pi\nu$ pour les interspectres.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1" id="ex17">
+
+<h3 id="ex17">Exercice 17 — Deux paliers (aussi TD Commun 1, ex. 2)</h3>
+
+<Enonce>
+
+$x(t)=1$ sur $[-2T,0]$, $-2$ sur $[0,T]$. Autocorrélation, énergie, spectre d'amplitude (deux méthodes).
+
+</Enonce>
+
+<Indices>
+
+<Indice>Écris $x=p_1-2p_2$ avec deux portes, puis développe $\Gamma_{xx}$ par bilinéarité.</Indice>
+
+<Indice>L'autocorrélation est paire et affine par morceaux : calcule-la aux multiples de $T$.</Indice>
+
+<Indice>Pour le spectre, soit portes décalées, soit dérivation : $x'$ est une somme de trois Dirac.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>Autocorrélation.</b> On écrit $x=p_1-2p_2$ et $\Gamma_{xx}=\Gamma_{11}+4\Gamma_{22}-2\Gamma_{12}-2\Gamma_{21}$. Pour $\tau\ge0$ (elle est paire) :
+
+$$
+\Gamma_{xx}(\tau)=\begin{cases}6T-7\tau & 0\le\tau\le T\\ -\tau & T\le\tau\le2T\\ 2\tau-6T & 2T\le\tau\le3T\\ 0 & \tau\ge3T\end{cases}
+$$
+
+<b>Énergie</b> : $E_x=\Gamma_{xx}(0)=6T$ (on vérifie : $2T\cdot1+T\cdot4$).
+
+<Figure src="/signal/td1-ex17.png" alt="Signal et autocorrélation de l'exercice 17" width={1260} height={450} />
+
+<b>Spectre, méthode 1</b> (portes décalées) : $X(f)=2T\operatorname{sinc}(2Tf)e^{j2\pi fT}-2T\operatorname{sinc}(Tf)e^{-j\pi fT}$.
+
+<b>Méthode 2</b> (dérivation) : $x'=\delta(t+2T)-3\delta(t)+2\delta(t-T)$, donc $X(f)=\dfrac{e^{j4\pi fT}-3+2e^{-j2\pi fT}}{j2\pi f}$ et
+
+$$
+|X(f)|=\frac{\sqrt{14-12\cos(2\pi fT)-6\cos(4\pi fT)+4\cos(6\pi fT)}}{2\pi|f|}.
+$$
+
+On a $X(0)=0$ (aire nulle).
+
+<Reponse>$\Gamma_{xx}(\tau)=6T-7\tau$, $-\tau$, $2\tau-6T$ sur $[0,T]$, $[T,2T]$, $[2T,3T]$ ; $E_x=6T$ ; $|X(f)|=\frac{\sqrt{14-12\cos(2\pi fT)-6\cos(4\pi fT)+4\cos(6\pi fT)}}{2\pi|f|}$</Reponse>
+
+<Methode>Pour un signal constant par morceaux : portes pour la corrélation, dérivation (sauts en Dirac) pour la TF, avec les contrôles $\Gamma(0)=E$ et $X(0)=$ aire.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1" id="ex18">
+
+<h3 id="ex18">Exercice 18 — Porte et triangle (aussi TD Commun 1, ex. 3)</h3>
+
+<Enonce>
+
+$x=1$ sur $]0,1[$, $y(t)=1-|t|$ sur $]-1,1[$. $\Gamma_x$, $\Gamma_y$ et $a=x*y$.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Une autocorrélation est insensible aux retards : celle de la porte est la même qu'en position centrée.</Indice>
+
+<Indice>Pour $\Gamma_y$, sépare $|\tau|\le1$ et $1\le|\tau|\le2$ selon le recouvrement des deux triangles.</Indice>
+
+<Indice>$a(t)=\int_{t-1}^t y(u)\,du$ : intègre le triangle sur une fenêtre glissante de largeur 1, en distinguant trois cas.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+$\Gamma_x(\tau)=\operatorname{tri}(\tau)$ : la position de la porte ne change rien.
+
+$$
+\Gamma_y(\tau)=\begin{cases}\frac23-\tau^2+\frac{|\tau|^3}{2}, & |\tau|\le1\\[1mm] \frac{(2-|\tau|)^3}{6}, & 1\le|\tau|\le2\\[1mm] 0 & \text{sinon}\end{cases}
+$$
+
+$$
+a(t)=\int_{t-1}^{t}y(u)\,du=\begin{cases}\frac{(1+t)^2}{2}, & -1\le t\le0\\[1mm] \frac12+t-t^2, & 0\le t\le1\\[1mm] \frac{(2-t)^2}{2}, & 1\le t\le2\end{cases}
+$$
+
+Le support est $[-1,2]$, c'est-à-dire $[0,1]+[-1,1]$. Le maximum vaut $3/4$ en $t=1/2$ et l'aire vaut $1\times1=1$ (les aires se multiplient).
+
+<Figure src="/signal/td1-ex18.png" alt="Autocorrélations et convolution de l'exercice 18" width={1800} height={450} />
+
+<Reponse>$\Gamma_x=\operatorname{tri}(\tau)$ ; $\Gamma_y(0)=\frac23$, nulle pour $|\tau|\ge2$ ; $a$ de support $[-1,2]$, maximum $\frac34$ en $t=\frac12$, aire 1</Reponse>
+
+<Methode>Une convolution par une porte est une intégrale sur fenêtre glissante ; contrôler le support (somme des supports) et l'aire (produit des aires).</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1" id="ex19">
+
+<h3 id="ex19">Exercice 19 — Vers le théorème d'échantillonnage</h3>
+
+<Enonce>
+
+TF de $\operatorname{rect}$ ; TFI de $\operatorname{rect}(f)$ et de $G(f)=e^{j2\pi kf/B}\operatorname{rect}(f/B)$ ; $Y(f)=X(f)*\sum_k\delta(f-kB)$ pour $x$ à support spectral $]-\frac B2,\frac B2[$ ; série de Fourier de $Y$ ; reconstruction de $x$.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Utilise la dualité pour $\operatorname{rect}(f)$, puis le changement d'échelle et le théorème du retard pour $G$.</Indice>
+
+<Indice>$Y$ est périodique de période $B$ en fréquence : calcule ses coefficients de Fourier en reconnaissant une TF inverse de $X$.</Indice>
+
+<Indice>Récupère $X=Y\operatorname{rect}(f/B)$ et applique le résultat sur $G$ terme à terme.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>1–2.</b> $\operatorname{rect}(t)\leftrightarrow\operatorname{sinc}(f)$, et par dualité $\mathcal F^{-1}\{\operatorname{rect}(f)\}=\operatorname{sinc}(t)$.
+
+<b>3.</b> $\mathcal F^{-1}\{\operatorname{rect}(f/B)\}=B\operatorname{sinc}(Bt)$, et le facteur $e^{j2\pi f(k/B)}$ avance de $k/B$ : $g(t)=B\operatorname{sinc}(Bt+k)$.
+
+<b>4.</b> $Y(f)=\sum_kX(f-kB)$ : les copies de $X$ sont <b>sans recouvrement</b> et $Y$ est périodique de période $B$. Ses coefficients de Fourier (en fréquence) valent
+
+$$
+c_k=\frac1B\int_{-B/2}^{B/2}Y(f)e^{-j2\pi kf/B}df=\frac1B\int X(f)e^{j2\pi f(-k/B)}df=\frac1B\,x\Big(-\frac kB\Big),\qquad c_{-k}=\frac1B\,x\Big(\frac kB\Big).
+$$
+
+<b>5.</b> $X(f)=Y(f)\operatorname{rect}(f/B)=\sum_kc_ke^{j2\pi kf/B}\operatorname{rect}(f/B)$, donc avec la question 3 :
+
+$$
+x(t)=\sum_kc_k\,B\operatorname{sinc}(Bt+k)=\sum_n x\Big(\frac nB\Big)\operatorname{sinc}(Bt-n).
+$$
+
+<b>Intérêt</b> : c'est la formule d'interpolation de Shannon. Un signal de bande $B$ (au sens $|f|<B/2$) est entièrement déterminé par ses échantillons pris au rythme $B$.
+
+<Reponse>$g(t)=B\operatorname{sinc}(Bt+k)$ ; $c_k=\frac1B x(-\frac kB)$ ; $x(t)=\sum_n x(\frac nB)\operatorname{sinc}(Bt-n)$ (interpolation de Shannon)</Reponse>
+
+<Methode>Développer le spectre périodisé en série de Fourier, puis isoler la bande de base par une porte pour obtenir la formule d'interpolation.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<h2 id="tdc1">Fiche « TD Commun 1 »</h2>
+
+Exercice 1 = <a href="#ex11">ex. 11</a> ; exercice 2 = <a href="#ex17">ex. 17</a> ; exercice 3 = <a href="#ex18">ex. 18</a> (questions 1–2).
+
+<Exercice page="signal/td1" id="tdc1-4">
+
+<h3 id="tdc1-4">TD Commun 1 — Exercices 4 et 5</h3>
+
+<Enonce>
+
+Les figures 1 et 2 ne sont pas présentes dans le PDF partagé (pages blanches). Voici la méthode et les critères à appliquer à tes figures de séance.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Commence par décider si chaque signal est à énergie (support borné) ou à puissance (périodique).</Indice>
+
+<Indice>Pour l'ex. 4, découpe l'axe des $\tau$ aux valeurs où les bords des deux signaux se croisent.</Indice>
+
+<Indice>Pour l'ex. 5, teste chaque courbe : parité, maximum en 0, signe de sa TF.</Indice>
+
+</Indices>
+
+<Corrige label="Méthode">
+
+<b>Ex. 4 (intercorrélation $R_{yx}$).</b> Écris chaque signal comme une combinaison de portes ou de rampes, décide énergie ou puissance (support borné ou signal périodique), puis calcule $R_{yx}(\tau)=\int y^*(t)x(t+\tau)dt$ par recouvrement, intervalle par intervalle, comme dans les ex. 1, 2 et 17. Contrôle : $|R_{yx}|\le\sqrt{E_xE_y}$.
+
+<b>Ex. 5 (reconnaître une autocorrélation).</b> Pour un signal réel, $\Gamma_{xx}$ doit être (1) <b>réelle et paire</b>, (2) <b>maximale en 0</b> ($|\Gamma(\tau)|\le\Gamma(0)$), (3) à TF <b>positive</b> (DSE ou DSP $\ge0$), (4) périodique si le signal l'est. Une courbe non paire, ou qui dépasse sa valeur en 0, est éliminée. Une courbe paire de TF négative quelque part (par exemple une porte $\operatorname{rect}(\tau)$, dont la TF $\operatorname{sinc}$ change de signe) est aussi éliminée.
+
+<Reponse>Figures absentes du PDF, donc pas de résultat chiffré : une autocorrélation réelle doit être paire, maximale en 0 et de TF positive.</Reponse>
+
+<Methode>Vérifier les propriétés nécessaires d'une autocorrélation avant tout calcul, et calculer une intercorrélation par recouvrement intervalle par intervalle.</Methode>
+
+</Corrige>
+
+</Exercice>

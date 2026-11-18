@@ -124,3 +124,15 @@ export function Card({ href, titre, children }: Children & { href: string; titre
 export function TableWrap({ children }: Children) {
   return <div className="table-wrap">{children}</div>;
 }
+
+/** Un PDF affiché dans la page, avec lien de téléchargement. */
+export function PdfDoc({ src, titre }: { src: string; titre: string }) {
+  return (
+    <figure className="pdfdoc">
+      <figcaption>
+        <b>{titre}</b> · <a href={src} download>télécharger</a> · <a href={src} target="_blank" rel="noreferrer">ouvrir dans un onglet</a>
+      </figcaption>
+      <iframe src={src} title={titre} loading="lazy" />
+    </figure>
+  );
+}

@@ -17,7 +17,8 @@ const GREEK = {
 function walk(dir, out = []) {
   for (const f of readdirSync(dir)) {
     const p = join(dir, f);
-    if (statSync(p).isDirectory()) walk(p, out);
+    // app/print = source des corrigés PDF, hors recherche
+    if (statSync(p).isDirectory()) { if (f !== "print") walk(p, out); }
     else if (f === "page.mdx") out.push(p);
   }
   return out;

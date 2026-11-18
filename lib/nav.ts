@@ -26,7 +26,7 @@ export const signal: Subject = {
     { href: "/signal/cours-ch2", label: "Ch. 2 — Signaux continus", title: "Ch. 2 — Signaux continus déterministes", group: "Cours", track: true },
     { href: "/signal/cours-ch3", label: "Ch. 3 — Échantillonnage, quantification", title: "Ch. 3 — Échantillonnage et quantification", group: "Cours", track: true },
     { href: "/signal/cours-ch4", label: "Ch. 4 — Signaux discrets", title: "Ch. 4 — Signaux discrets déterministes", group: "Cours", track: true },
-    { href: "/signal/td1", label: "TD 1 — Corrélation, Fourier", title: "TD 1 — Corrélation, énergie, Fourier", group: "TD", track: true },
+    { href: "/signal/td1", label: "TD 1 — Corrélation, Fourier", title: "TD 1 — Corrélation, énergie, Fourier", group: "TD" },
     { href: "/signal/td2", label: "TD 2 — Échantillonnage", title: "TD 2 — Échantillonnage et quantification", group: "TD", track: true },
     { href: "/signal/td3", label: "TD 3 — TFTD, TFD, TZ", title: "TD 3 — TFTD, TFD, transformée en Z", group: "TD", track: true },
     { href: "/signal/examens", label: "Tous les examens", title: "Examens corrigés", group: "Examens" },

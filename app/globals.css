@@ -1372,6 +1372,23 @@ a.tile:focus-visible {
   border-color: var(--ink);
 }
 
+/* ---------- PDF intégrés ---------- */
+.pdfdoc {
+  margin: 20px 0;
+  font-family: var(--font-ui);
+}
+.pdfdoc figcaption {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+.pdfdoc iframe {
+  width: 100%;
+  height: min(80vh, 900px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sheet);
+}
+
 /* ---------- examen blanc ---------- */
 .timer {
   position: sticky;
