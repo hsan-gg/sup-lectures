@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { IBM_Plex_Mono, IBM_Plex_Sans_Condensed, Source_Serif_4 } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { Search } from "@/components/Search";
@@ -16,7 +16,7 @@ const serif = Source_Serif_4({
   display: "swap",
 });
 
-const sans = IBM_Plex_Sans_Condensed({
+const sans = IBM_Plex_Sans({
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",

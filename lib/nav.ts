@@ -24,7 +24,7 @@ export const signal: Subject = {
     { href: "/signal/cours", label: "Sommaire et formulaire", title: "Cours — sommaire", group: "Cours" },
     { href: "/signal/cours-ch1", label: "Ch. 1 — Introduction", title: "Ch. 1 — Introduction générale", group: "Cours", track: true },
     { href: "/signal/cours-ch2", label: "Ch. 2 — Signaux continus", title: "Ch. 2 — Signaux continus déterministes", group: "Cours", track: true },
-    { href: "/signal/cours-ch3", label: "Ch. 3 — Échantillonnage, quantification", title: "Ch. 3 — Échantillonnage et quantification", group: "Cours", track: true },
+    { href: "/signal/cours-ch3", label: "Ch. 3 — Échantillonnage", title: "Ch. 3 — Échantillonnage et quantification", group: "Cours", track: true },
     { href: "/signal/cours-ch4", label: "Ch. 4 — Signaux discrets", title: "Ch. 4 — Signaux discrets déterministes", group: "Cours", track: true },
     { href: "/signal/td1", label: "TD 1 — Corrélation, Fourier", title: "TD 1 — Corrélation, énergie, Fourier", group: "TD" },
     { href: "/signal/td2", label: "TD 2 — Échantillonnage", title: "TD 2 — Échantillonnage et quantification", group: "TD" },
@@ -45,7 +45,7 @@ export const signal: Subject = {
     { href: "/signal/resume", label: "Vue d'ensemble et statistiques", title: "Résumés et statistiques d'examens", group: "Résumés" },
     { href: "/signal/resume-ch1", label: "Ch. 1 — Introduction", title: "Résumé du chapitre 1", group: "Résumés" },
     { href: "/signal/resume-ch2", label: "Ch. 2 — Signaux continus", title: "Résumé du chapitre 2", group: "Résumés" },
-    { href: "/signal/resume-ch3", label: "Ch. 3 — Échantillonnage, quantification", title: "Résumé du chapitre 3", group: "Résumés" },
+    { href: "/signal/resume-ch3", label: "Ch. 3 — Échantillonnage", title: "Résumé du chapitre 3", group: "Résumés" },
     { href: "/signal/resume-ch4", label: "Ch. 4 — Signaux discrets", title: "Résumé du chapitre 4", group: "Résumés" },
   ],
 };
