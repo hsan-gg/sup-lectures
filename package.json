@@ -17,7 +17,7 @@
     "@mdx-js/loader": "^3.1.0",
     "@mdx-js/react": "^3.1.0",
     "@next/mdx": "^15.5.7",
-    "katex": "^0.16.22",
+    "katex": "0.19.1",
     "next": "^15.5.7",
     "react": "^19.1.2",
     "react-dom": "^19.1.2",
@@ -37,5 +37,9 @@
   },
   "engines": {
     "node": "22.x"
+  },
+  "overrides": {
+    "katex": "$katex",
+    "postcss": "8.5.33"
   }
 }
