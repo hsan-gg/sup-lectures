@@ -1672,3 +1672,57 @@ a.tile:focus-visible {
   color: var(--muted);
   font-size: 12.5px;
 }
+
+/* ---------- blocs de code et coloration syntaxique (highlight.js au build) ---------- */
+.prose pre {
+  margin: 20px 0;
+  padding: 14px 18px;
+  overflow-x: auto;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font: 500 14px/1.6 var(--font-code);
+  tab-size: 2;
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  white-space: pre;
+}
+.hljs-keyword,
+.hljs-built_in,
+.hljs-literal {
+  color: var(--blue);
+  font-weight: 600;
+}
+.hljs-type,
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.function_ {
+  color: var(--green);
+}
+.hljs-string,
+.hljs-char {
+  color: var(--amber);
+}
+.hljs-number,
+.hljs-symbol {
+  color: var(--red);
+}
+.hljs-comment,
+.hljs-quote {
+  color: var(--muted);
+  font-style: italic;
+}
+.hljs-meta,
+.hljs-meta .hljs-keyword,
+.hljs-preprocessor {
+  color: var(--green);
+}
+.hljs-operator,
+.hljs-punctuation {
+  color: var(--ink-2);
+}

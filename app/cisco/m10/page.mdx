@@ -9,7 +9,7 @@ export const metadata = {
 
 <h2 id="configuration-initiale">Configuration initiale</h2>
 
-```
+```cisco
 Router> enable
 Router# configure terminal
 Router(config)# hostname R1
@@ -30,7 +30,7 @@ R1# copy running-config startup-config
 
 <h2 id="interfaces-ipv4">Interfaces IPv4</h2>
 
-```
+```cisco
 R1(config)# interface gigabitethernet 0/0
 R1(config-if)# description LAN 192.168.10.0/24
 R1(config-if)# ip address 192.168.10.1 255.255.255.0
@@ -43,7 +43,7 @@ R1(config-if)# no shutdown
 
 <h2 id="interfaces-ipv6">Interfaces IPv6</h2>
 
-```
+```cisco
 R1(config)# ipv6 unicast-routing
 R1(config)# interface gigabitethernet 0/0
 R1(config-if)# ipv6 address 2001:db8:acad:1::1/64

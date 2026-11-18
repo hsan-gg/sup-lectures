@@ -1,6 +1,9 @@
 import createMDX from "@next/mdx";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import rehypeHighlight from "rehype-highlight";
+import { all } from "lowlight";
+import { ciscoIos } from "./lib/highlight-ios.mjs";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -17,6 +20,8 @@ const withMDX = createMDX({
   options: {
     remarkPlugins: [remarkMath],
     rehypePlugins: [
+      // coloration syntaxique au build (VHDL, C, IOS…) ; les blocs sans langage restent bruts
+      [rehypeHighlight, { languages: { ...all, ciscoIos }, aliases: { ciscoIos: ["ios", "cisco"] } }],
       [
         rehypeKatex,
         {

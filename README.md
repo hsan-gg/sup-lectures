@@ -111,3 +111,7 @@ Corrigé…
 ```
 
 La progression (« maîtrisé ») et les meilleurs scores aux quiz sont stockés dans le navigateur (localStorage).
+
+## Blocs de code
+
+Les blocs ``` avec un langage (`vhdl`, `c`, `cisco`, `tcl`, `text`…) sont colorés au build par `rehype-highlight` ; le langage `cisco` (IOS) est défini dans `lib/highlight-ios.mjs`. Les couleurs suivent le thème clair ou sombre (`.hljs-*` dans `app/globals.css`).

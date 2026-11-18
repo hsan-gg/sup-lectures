@@ -1,17 +1,25 @@
 export const metadata = {
   title: "Ateliers VHDL (Vivado, Basys 3)",
-  description: "Les cinq ateliers de VHDL (Vivado, carte Basys 3) : demi-additionneur, additionneur 4 bits et multiplieur, bascule D, registres et compteur, décodeurs, détecteur de séquence. Solutions VHDL vérifiées par simulation.",
+  description: "Les cinq ateliers de VHDL (Vivado, carte Basys 3) avec leurs solutions complètes en code VHDL coloré : demi-additionneur, additionneur 4 bits et multiplieur, bascule D, registres et compteur, décodeurs, détecteur de séquence. Toutes les solutions ont été simulées avec GHDL.",
 };
 
 # Ateliers VHDL (Vivado, Basys 3)
 
-<p className="sub">Cinq ateliers sur l'environnement Vivado de Xilinx et la carte de test Basys 3 (FPGA `xc7a35tcpg236-1`). Les sujets sont ceux du Drive ; <b>les solutions VHDL ci-dessous sont les miennes</b> et ont été compilées et simulées avec GHDL (VHDL-2008) : ce ne sont pas des corrigés officiels. La synthèse et le téléchargement sur la carte ne sont pas testables ici.</p>
+<p className="sub">Cinq ateliers sur l'environnement Vivado de Xilinx et la carte de test Basys 3 (FPGA `xc7a35tcpg236-1`). Les sujets sont ceux du Drive ; <b>les solutions ci-dessous sont les miennes</b> : chaque fichier est donné en entier, a été compilé et simulé avec GHDL (VHDL-2008) avec un banc de test qui vérifie les sorties par `assert`. Ce ne sont pas des corrigés officiels. La synthèse, le brochage et la programmation de la carte ne sont pas testables ici.</p>
+
+<Note>
+
+Dans Vivado, créez un fichier « design source » par entité et un fichier « simulation source » par banc de test, avec le même nom que l'entité. VHDL ne distingue pas les majuscules des minuscules : `Half_ADD` et `half_add` sont la même entité. Les fichiers lus par les bancs de test (`input_file.txt`) se placent dans le dossier de simulation du projet (`….sim/sim_1/behav/xsim`).
+
+</Note>
 
 <h2 id="atelier1">Atelier 1 — Initiation à Vivado : demi-additionneur et additionneur complet</h2>
 
 <PdfDoc src="/pdf/circuits/atelier/atelier1.pdf" titre="Atelier 1 : initiation à Vivado (3 pages)" />
 
-Création d'un projet RTL (cible `xc7a35tcpg236-1`, langage VHDL), d'une entité `Half_ADD`, simulation avec forçage d'entrées, vue « RTL Analysis », puis `Full_ADD`.
+Étapes du sujet : projet RTL pour la cible `xc7a35tcpg236-1` en VHDL, entité `Half_ADD`, simulation avec forçage des entrées (« Force constant », intervalle de 1000 ns), vue « RTL Analysis » (« Open Elaborated Design »), puis `Full_ADD`. Le demi-additionneur est la brique de base : somme par OU exclusif, retenue par ET ; l'additionneur complet en utilise deux et un OU.
+
+<b>Fichier</b> `half_add.vhd`
 
 ```vhdl
 library IEEE;
@@ -29,7 +37,44 @@ begin
 end Behavioral;
 ```
 
+<b>Fichier</b> `half_add_tb.vhd`
+
 ```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity half_add_tb is
+  -- pas de ports : banc de test
+end half_add_tb;
+
+architecture sim of half_add_tb is
+  signal A, B : std_logic := '0';
+  signal S, C : std_logic;
+begin
+  uut : entity work.half_add port map (A => A, B => B, S => S, C => C);
+
+  stim : process
+  begin
+    A <= '0'; B <= '0'; wait for 10 ns;
+    assert S = '0' and C = '0' report "cas 00 faux" severity error;
+    A <= '0'; B <= '1'; wait for 10 ns;
+    assert S = '1' and C = '0' report "cas 01 faux" severity error;
+    A <= '1'; B <= '0'; wait for 10 ns;
+    assert S = '1' and C = '0' report "cas 10 faux" severity error;
+    A <= '1'; B <= '1'; wait for 10 ns;
+    assert S = '0' and C = '1' report "cas 11 faux" severity error;
+    report "half_add : OK";
+    wait;
+  end process;
+end sim;
+```
+
+<b>Fichier</b> `full_add.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
 entity full_add is
   port (A, B, Cin : in  std_logic;
         S, Cout   : out std_logic);
@@ -47,13 +92,50 @@ begin
 end Structural;
 ```
 
+<b>Fichier</b> `full_add_tb.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity full_add_tb is end full_add_tb;
+
+architecture sim of full_add_tb is
+  signal A, B, Cin, S, Cout : std_logic := '0';
+begin
+  uut : entity work.full_add port map (A => A, B => B, Cin => Cin, S => S, Cout => Cout);
+
+  stim : process
+    variable v : unsigned(2 downto 0);
+    variable total : integer;
+  begin
+    for i in 0 to 7 loop                       -- table de vérité complète
+      v := to_unsigned(i, 3);
+      A <= v(2); B <= v(1); Cin <= v(0);
+      wait for 10 ns;
+      total := to_integer(v(2 downto 2)) + to_integer(v(1 downto 1)) + to_integer(v(0 downto 0));
+      assert to_integer(unsigned'("" & S)) = total mod 2 report "somme fausse" severity error;
+      assert to_integer(unsigned'("" & Cout)) = total / 2 report "retenue fausse" severity error;
+    end loop;
+    report "full_add : OK";
+    wait;
+  end process;
+end sim;
+```
+
 <h2 id="atelier2">Atelier 2 — Logique combinatoire : additionneur 4 bits et multiplieur</h2>
 
 <PdfDoc src="/pdf/circuits/atelier/atelier2.pdf" titre="Atelier 2 : additionneur 4 bits et multiplieur (6 pages)" />
 
-Quatre parties : demi-additionneur avec banc de test, additionneur complet, additionneur 4 bits à propagation de retenue (`rca_4bit`), puis versions avec `numeric_std`. Rappel du sujet : le retard d'un additionneur à $N$ étages vaut $2NT$ si un étage met $2T$.
+Quatre parties : demi-additionneur avec banc de test, additionneur complet, additionneur 4 bits à propagation de retenue (`rca_4bit`, quatre `full_add`), puis versions avec `numeric_std`. Rappel du sujet : si un étage met $2T$, un additionneur à $N$ étages met $2NT$. Les bancs de test lisent un fichier d'entrée et écrivent un fichier de sortie : le format du fichier du sujet n'est pas lisible dans le PDF, j'ai donc choisi une ligne « A B » (deux entiers de 0 à 15) par fichier.
+
+<b>Fichier</b> `rca_4bit.vhd`
 
 ```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
 entity rca_4bit is
   port (A, B : in  std_logic_vector(3 downto 0);
         Cin  : in  std_logic;
@@ -75,77 +157,441 @@ begin
 end Structural;
 ```
 
-Version `numeric_std` (somme sur $5$ bits pour garder la retenue, multiplieur $2\times2$ sur $4$ bits) :
+<b>Fichier</b> `input_file.txt`
 
-```vhdl
-use IEEE.NUMERIC_STD.ALL;
-
-S <= std_logic_vector(resize(unsigned(A), 5) + resize(unsigned(B), 5));   -- additionneur 4 bits
-P <= std_logic_vector(unsigned(A) * unsigned(B));                          -- A, B : 2 bits ; P : 4 bits
+```text
+0 0
+1 1
+7 8
+15 1
+9 9
+15 15
+3 12
 ```
 
-Le banc de test qui lit `input_file.txt` et écrit `output_file.txt` utilise le paquetage `std.textio` (`readline`, `read`, `write`, `writeline`) ; l'énoncé du Drive en donne le squelette. Mes bancs de test, eux, comparent les sorties à la valeur attendue avec `assert` sur toutes les combinaisons : $8$ lignes pour les demi et complet additionneurs, $512$ ($A,B,C_{in}$) pour l'additionneur 4 bits, $16$ pour le multiplieur : aucune erreur.
+<b>Fichier</b> `rca_4bit_tb.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+use STD.TEXTIO.ALL;
+
+-- Lit « A B » (deux entiers de 0 à 15 par ligne) dans input_file.txt
+-- et écrit « A B A+B » dans output_file.txt
+entity rca_4bit_tb is end rca_4bit_tb;
+
+architecture sim of rca_4bit_tb is
+  signal A, B : std_logic_vector(3 downto 0) := (others => '0');
+  signal S    : std_logic_vector(3 downto 0);
+  signal Cin  : std_logic := '0';
+  signal Cout : std_logic;
+begin
+  DUT : entity work.rca_4bit port map (A => A, B => B, Cin => Cin, S => S, Cout => Cout);
+
+  stimulus : process
+    file fin  : text open read_mode  is "input_file.txt";
+    file fout : text open write_mode is "output_file.txt";
+    variable l_in, l_out : line;
+    variable x, y : integer;
+  begin
+    while not endfile(fin) loop
+      readline(fin, l_in);
+      read(l_in, x);
+      read(l_in, y);
+      A <= std_logic_vector(to_unsigned(x, 4));
+      B <= std_logic_vector(to_unsigned(y, 4));
+      wait for 10 ns;
+      assert to_integer(unsigned(Cout & S)) = x + y report "addition fausse" severity error;
+      write(l_out, x); write(l_out, string'(" "));
+      write(l_out, y); write(l_out, string'(" "));
+      write(l_out, to_integer(unsigned(Cout & S)));
+      writeline(fout, l_out);
+    end loop;
+    report "rca_4bit : OK";
+    wait;
+  end process;
+end sim;
+```
+
+<b>Fichier</b> `output_file.txt (produit par la simulation : A, B, A+B)`
+
+```text
+0 0 0
+1 1 2
+7 8 15
+15 1 16
+9 9 18
+15 15 30
+3 12 15
+```
+
+Partie 4 : mêmes circuits avec la bibliothèque `numeric_std` (somme sur 5 bits pour garder la retenue ; multiplieur $2\times2$ sur 4 bits).
+
+<b>Fichier</b> `add_4bit.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity add_4bit is
+  port (A, B : in  std_logic_vector(3 downto 0);
+        S    : out std_logic_vector(4 downto 0));   -- 5 bits : la retenue est conservée
+end add_4bit;
+
+architecture Behavioral of add_4bit is
+begin
+  S <= std_logic_vector(resize(unsigned(A), 5) + resize(unsigned(B), 5));
+end Behavioral;
+```
+
+<b>Fichier</b> `mult_2x2.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity mult_2x2 is
+  port (A, B : in  std_logic_vector(1 downto 0);
+        P    : out std_logic_vector(3 downto 0));
+end mult_2x2;
+
+architecture Behavioral of mult_2x2 is
+begin
+  P <= std_logic_vector(unsigned(A) * unsigned(B));   -- 2 bits x 2 bits = 4 bits
+end Behavioral;
+```
+
+<b>Fichier</b> `mult_tb.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity mult_tb is end mult_tb;
+
+architecture sim of mult_tb is
+  signal A, B : std_logic_vector(1 downto 0) := "00";
+  signal P    : std_logic_vector(3 downto 0);
+  signal A4, B4 : std_logic_vector(3 downto 0) := (others => '0');
+  signal S5   : std_logic_vector(4 downto 0);
+begin
+  M : entity work.mult_2x2 port map (A => A, B => B, P => P);
+  N : entity work.add_4bit port map (A => A4, B => B4, S => S5);
+
+  stim : process
+  begin
+    for x in 0 to 3 loop
+      for y in 0 to 3 loop
+        A <= std_logic_vector(to_unsigned(x, 2));
+        B <= std_logic_vector(to_unsigned(y, 2));
+        wait for 10 ns;
+        assert to_integer(unsigned(P)) = x * y report "produit faux" severity error;
+      end loop;
+    end loop;
+    for x in 0 to 15 loop
+      for y in 0 to 15 loop
+        A4 <= std_logic_vector(to_unsigned(x, 4));
+        B4 <= std_logic_vector(to_unsigned(y, 4));
+        wait for 10 ns;
+        assert to_integer(unsigned(S5)) = x + y report "somme fausse" severity error;
+      end loop;
+    end loop;
+    report "add_4bit et mult_2x2 : OK";
+    wait;
+  end process;
+end sim;
+```
 
 <h2 id="atelier3">Atelier 3 — Logique séquentielle : bascule D, registres, compteur modulo 8</h2>
 
 <PdfDoc src="/pdf/circuits/atelier/atelier3.pdf" titre="Atelier 3 : registre à décalage et compteur modulo 8 (4 pages)" />
 
+La bascule D est décrite par un `process` sensible à `CLK` et `RST` (remise à zéro asynchrone), les registres à décalage par quatre instances de cette bascule, le registre $8\times4$ par des registres de $8$ bits en série. Le compteur modulo 8 est <b>asynchrone</b> : trois bascules JK à front descendant avec $J=K=1$, l'horloge de chaque étage étant la sortie de l'étage précédent.
+
+<b>Fichier</b> `bascule_d.vhd`
+
 ```vhdl
--- bascule D, front montant, remise à zéro asynchrone
-process (CLK, RST)
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity bascule_d is
+  port (D, CLK, RST : in  std_logic;
+        Q           : out std_logic);
+end bascule_d;
+
+architecture Behavioral of bascule_d is
 begin
-  if RST = '1' then
-    Q <= '0';
-  elsif rising_edge(CLK) then
-    Q <= D;
-  end if;
-end process;
-```
-
-```vhdl
--- registre à décalage à droite (4 bits) : le bit série entre à gauche
-r <= SI & r(3 downto 1);
-
--- registre à décalage à gauche : le bit série entre à droite
-r <= r(2 downto 0) & SI;
-
--- registre 8 bits x 4 étages (partie 4) : chaque étage mémorise le précédent
-r0 <= DIN;  r1 <= r0;  r2 <= r1;  r3 <= r2;      -- RESET asynchrone : tous à 0
-```
-
-Compteur modulo 8 asynchrone : trois bascules JK à front descendant avec $J=K=1$, l'horloge de chaque étage étant la sortie de l'étage précédent.
-
-```vhdl
--- bascule JK, front descendant
-process (CLK, RST)
-begin
-  if RST = '1' then
-    q_int <= '0';
-  elsif falling_edge(CLK) then
-    if    J = '0' and K = '0' then q_int <= q_int;
-    elsif J = '0' and K = '1' then q_int <= '0';
-    elsif J = '1' and K = '0' then q_int <= '1';
-    else                           q_int <= not q_int;
+  process (CLK, RST)
+  begin
+    if RST = '1' then                       -- remise à zéro asynchrone
+      Q <= '0';
+    elsif rising_edge(CLK) then             -- front montant
+      Q <= D;
     end if;
-  end if;
-end process;
-
--- compteur : FF0 sur CLK, FF1 sur q0, FF2 sur q1
-FF0 : entity work.jk_ff port map (J => '1', K => '1', CLK => CLK, RST => RST, Q => q0);
-FF1 : entity work.jk_ff port map (J => '1', K => '1', CLK => q0,  RST => RST, Q => q1);
-FF2 : entity work.jk_ff port map (J => '1', K => '1', CLK => q1,  RST => RST, Q => q2);
-Q <= q2 & q1 & q0;
+  end process;
+end Behavioral;
 ```
 
-Simulé : après la remise à zéro, $9$ fronts descendants donnent $1,2,\dots,7,0,1$.
+<b>Fichier</b> `shift_r.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- registre à décalage à droite sur 4 bascules D (front montant)
+entity shift_r is
+  port (CLK, RST, SI : in  std_logic;
+        Q            : out std_logic_vector(3 downto 0));
+end shift_r;
+
+architecture Structural of shift_r is
+  component bascule_d
+    port (D, CLK, RST : in std_logic; Q : out std_logic);
+  end component;
+  signal q_int : std_logic_vector(3 downto 0);
+begin
+  FF3 : bascule_d port map (D => SI,        CLK => CLK, RST => RST, Q => q_int(3));
+  FF2 : bascule_d port map (D => q_int(3),  CLK => CLK, RST => RST, Q => q_int(2));
+  FF1 : bascule_d port map (D => q_int(2),  CLK => CLK, RST => RST, Q => q_int(1));
+  FF0 : bascule_d port map (D => q_int(1),  CLK => CLK, RST => RST, Q => q_int(0));
+  Q <= q_int;
+end Structural;
+```
+
+<b>Fichier</b> `shift_l.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- registre à décalage à gauche sur 4 bascules D (front montant)
+entity shift_l is
+  port (CLK, RST, SI : in  std_logic;
+        Q            : out std_logic_vector(3 downto 0));
+end shift_l;
+
+architecture Structural of shift_l is
+  component bascule_d
+    port (D, CLK, RST : in std_logic; Q : out std_logic);
+  end component;
+  signal q_int : std_logic_vector(3 downto 0);
+begin
+  FF0 : bascule_d port map (D => SI,        CLK => CLK, RST => RST, Q => q_int(0));
+  FF1 : bascule_d port map (D => q_int(0),  CLK => CLK, RST => RST, Q => q_int(1));
+  FF2 : bascule_d port map (D => q_int(1),  CLK => CLK, RST => RST, Q => q_int(2));
+  FF3 : bascule_d port map (D => q_int(2),  CLK => CLK, RST => RST, Q => q_int(3));
+  Q <= q_int;
+end Structural;
+```
+
+<b>Fichier</b> `shift_reg_8x8.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- entrée 8 bits, quatre sorties de 8 bits ; RESET asynchrone force tout à 0
+entity shift_reg_8x8 is
+  port (CLK, RESET : in  std_logic;
+        DIN        : in  std_logic_vector(7 downto 0);
+        Q0, Q1, Q2, Q3 : out std_logic_vector(7 downto 0));
+end shift_reg_8x8;
+
+architecture Behavioral of shift_reg_8x8 is
+  signal r0, r1, r2, r3 : std_logic_vector(7 downto 0);
+begin
+  process (CLK, RESET)
+  begin
+    if RESET = '1' then
+      r0 <= (others => '0');  r1 <= (others => '0');
+      r2 <= (others => '0');  r3 <= (others => '0');
+    elsif rising_edge(CLK) then
+      r0 <= DIN;  r1 <= r0;  r2 <= r1;  r3 <= r2;   -- chaque étage mémorise le précédent
+    end if;
+  end process;
+  Q0 <= r0;  Q1 <= r1;  Q2 <= r2;  Q3 <= r3;
+end Behavioral;
+```
+
+<b>Fichier</b> `input8_file.txt (valeurs de 0 à 255, une par ligne)`
+
+```text
+165
+60
+240
+17
+99
+```
+
+<b>Fichier</b> `shift_tb.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+use STD.TEXTIO.ALL;
+
+-- Teste bascule D, registres 4 bits et registre 8x8 (valeurs lues dans input_file.txt)
+entity shift_tb is end shift_tb;
+
+architecture sim of shift_tb is
+  signal CLK : std_logic := '0';
+  signal RST, D, QD, SI : std_logic := '0';
+  signal QR, QL : std_logic_vector(3 downto 0);
+  signal DIN, O0, O1, O2, O3 : std_logic_vector(7 downto 0) := (others => '0');
+begin
+  CLK <= not CLK after 5 ns;                       -- horloge de période 10 ns
+
+  BD  : entity work.bascule_d     port map (D, CLK, RST, QD);
+  SR  : entity work.shift_r       port map (CLK, RST, SI, QR);
+  SL  : entity work.shift_l       port map (CLK, RST, SI, QL);
+  R88 : entity work.shift_reg_8x8 port map (CLK, RST, DIN, O0, O1, O2, O3);
+
+  stim : process
+    file fin  : text open read_mode  is "input8_file.txt";
+    file fout : text open write_mode is "output_file.txt";
+    variable l_in, l_out : line;
+    variable v : integer;
+    type tab is array (0 to 3) of integer;
+    variable hist : tab := (0, 0, 0, 0);
+  begin
+    RST <= '1'; wait for 12 ns; RST <= '0';
+    -- bascule D
+    D <= '1'; wait until rising_edge(CLK); wait for 1 ns; assert QD = '1' report "bascule D" severity error;
+    D <= '0'; wait until rising_edge(CLK); wait for 1 ns; assert QD = '0' report "bascule D" severity error;
+    -- registres 4 bits : on injecte 1, 0, 1, 1
+    RST <= '1'; wait for 1 ns; RST <= '0'; wait until falling_edge(CLK);
+    for i in 0 to 3 loop
+      if i = 1 then SI <= '0'; else SI <= '1'; end if;
+      wait until rising_edge(CLK);
+    end loop;
+    wait for 1 ns;
+    assert QR = "1101" report "décalage à droite faux" severity error;
+    assert QL = "1011" report "décalage à gauche faux" severity error;
+    -- registre 8x8 : valeurs lues dans le fichier
+    wait until falling_edge(CLK);
+    while not endfile(fin) loop
+      readline(fin, l_in);
+      read(l_in, v);
+      DIN <= std_logic_vector(to_unsigned(v, 8));
+      wait until rising_edge(CLK); wait for 1 ns;
+      hist := (v, hist(0), hist(1), hist(2));
+      assert to_integer(unsigned(O0)) = hist(0) and to_integer(unsigned(O1)) = hist(1)
+         and to_integer(unsigned(O2)) = hist(2) and to_integer(unsigned(O3)) = hist(3)
+         report "registre 8x8 faux" severity error;
+      write(l_out, to_integer(unsigned(O0))); write(l_out, string'(" "));
+      write(l_out, to_integer(unsigned(O1))); write(l_out, string'(" "));
+      write(l_out, to_integer(unsigned(O2))); write(l_out, string'(" "));
+      write(l_out, to_integer(unsigned(O3)));
+      writeline(fout, l_out);
+      wait until falling_edge(CLK);
+    end loop;
+    RST <= '1'; wait for 1 ns;
+    assert O0 = x"00" and O3 = x"00" report "reset asynchrone faux" severity error;
+    report "bascule D, registres : OK";
+    wait;
+  end process;
+end sim;
+```
+
+<b>Fichier</b> `count_8.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- bascule JK sensible au front descendant, remise à zéro asynchrone
+entity jk_ff is
+  port (J, K, CLK, RST : in  std_logic;
+        Q              : out std_logic);
+end jk_ff;
+
+architecture Behavioral of jk_ff is
+  signal q_int : std_logic := '0';
+begin
+  process (CLK, RST)
+  begin
+    if RST = '1' then
+      q_int <= '0';
+    elsif falling_edge(CLK) then
+      if    J = '0' and K = '0' then q_int <= q_int;       -- mémorisation
+      elsif J = '0' and K = '1' then q_int <= '0';         -- remise à 0
+      elsif J = '1' and K = '0' then q_int <= '1';         -- mise à 1
+      else                           q_int <= not q_int;   -- basculement
+      end if;
+    end if;
+  end process;
+  Q <= q_int;
+end Behavioral;
+
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- compteur modulo 8 asynchrone : J = K = 1, l'horloge de chaque étage est la sortie du précédent
+entity count_8 is
+  port (CLK, RST : in  std_logic;
+        Q        : out std_logic_vector(2 downto 0));
+end count_8;
+
+architecture Structural of count_8 is
+  signal q0, q1, q2 : std_logic;
+begin
+  FF0 : entity work.jk_ff port map (J => '1', K => '1', CLK => CLK, RST => RST, Q => q0);
+  FF1 : entity work.jk_ff port map (J => '1', K => '1', CLK => q0,  RST => RST, Q => q1);
+  FF2 : entity work.jk_ff port map (J => '1', K => '1', CLK => q1,  RST => RST, Q => q2);
+  Q <= q2 & q1 & q0;
+end Structural;
+```
+
+<b>Fichier</b> `count_8_tb.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity count_8_tb is end count_8_tb;
+
+architecture sim of count_8_tb is
+  signal CLK : std_logic := '0';
+  signal RST : std_logic := '1';
+  signal Q   : std_logic_vector(2 downto 0);
+begin
+  CLK <= not CLK after 5 ns;
+  DUT : entity work.count_8 port map (CLK => CLK, RST => RST, Q => Q);
+
+  process
+  begin
+    wait for 12 ns;  RST <= '0';
+    wait for 1 ns;
+    assert Q = "000" report "reset faux" severity error;
+    for i in 1 to 9 loop                         -- 9 fronts descendants : 1, 2, ..., 7, 0, 1
+      wait until falling_edge(CLK); wait for 1 ns;
+      assert to_integer(unsigned(Q)) = i mod 8 report "comptage faux" severity error;
+    end loop;
+    report "count_8 : OK";
+    wait;
+  end process;
+end sim;
+```
 
 <h2 id="atelier4">Atelier 4 — Décodeurs et programmation du FPGA</h2>
 
 <PdfDoc src="/pdf/circuits/atelier/atelier4.pdf" titre="Atelier 4 : décodeurs et carte Basys 3 (5 pages)" />
 
-Le décodeur 2 vers 4 du sujet a une validation `G` : `G = 1` éteint toutes les sorties. Le décodeur 3 vers 8 se fait avec deux décodeurs 2 vers 4, le bit de poids fort choisissant lequel est validé.
+Le décodeur 2 vers 4 du sujet a une validation `G` : `G = 1` éteint toutes les sorties. Le décodeur 3 vers 8 se fait avec deux décodeurs 2 vers 4, le bit de poids fort `e_in(2)` choisissant lequel est validé. Pour la carte, le sujet demande d'assigner les broches dans Vivado puis d'enregistrer le fichier de contraintes `IO_Constraints.xdc` ; voici un exemple pour `dec_2x4` (commutateurs SW0 à SW2 en entrée, LED LD0 à LD3 en sortie).
+
+<b>Fichier</b> `dec_2x4.vhd`
 
 ```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- décodeur 2 vers 4 ; G = 1 : toutes les sorties à 0 (validation active à l'état bas)
 entity dec_2x4 is
   port (G     : in  std_logic;
         e_in  : in  std_logic_vector(1 downto 0);
@@ -168,45 +614,224 @@ begin
     end if;
   end process;
 end Behavioral;
-
--- dec_3x8 : deux dec_2x4 ; le premier validé si e_in(2) = 0, le second si e_in(2) = 1
-g_low  <= G or e_in(2);
-g_high <= G or (not e_in(2));
-D0 : entity work.dec_2x4 port map (G => g_low,  e_in => e_in(1 downto 0), s_out => s_out(3 downto 0));
-D1 : entity work.dec_2x4 port map (G => g_high, e_in => e_in(1 downto 0), s_out => s_out(7 downto 4));
 ```
 
-Simulé : les $4$ puis $8$ combinaisons allument bien la sortie d'indice $e\_in$, et `G = 1` éteint tout. La suite du sujet (contraintes `.xdc`, génération du bitstream, programmation de la carte) se fait dans Vivado ; le sujet insiste : un mauvais paramétrage des tensions d'E/S peut endommager la carte.
+<b>Fichier</b> `dec_3x8.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- décodeur 3 vers 8 à partir de deux décodeurs 2 vers 4
+entity dec_3x8 is
+  port (G     : in  std_logic;
+        e_in  : in  std_logic_vector(2 downto 0);
+        s_out : out std_logic_vector(7 downto 0));
+end dec_3x8;
+
+architecture Structural of dec_3x8 is
+  signal g_low, g_high : std_logic;
+begin
+  g_low  <= G or e_in(2);          -- premier décodeur validé si e_in(2) = 0
+  g_high <= G or (not e_in(2));    -- second décodeur validé si e_in(2) = 1
+  D0 : entity work.dec_2x4 port map (G => g_low,  e_in => e_in(1 downto 0), s_out => s_out(3 downto 0));
+  D1 : entity work.dec_2x4 port map (G => g_high, e_in => e_in(1 downto 0), s_out => s_out(7 downto 4));
+end Structural;
+```
+
+<b>Fichier</b> `dec_tb.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity dec_tb is end dec_tb;
+
+architecture sim of dec_tb is
+  signal G : std_logic := '0';
+  signal e2 : std_logic_vector(1 downto 0) := "00";
+  signal e3 : std_logic_vector(2 downto 0) := "000";
+  signal s4 : std_logic_vector(3 downto 0);
+  signal s8 : std_logic_vector(7 downto 0);
+begin
+  D24 : entity work.dec_2x4 port map (G, e2, s4);
+  D38 : entity work.dec_3x8 port map (G, e3, s8);
+
+  process
+  begin
+    for i in 0 to 3 loop
+      e2 <= std_logic_vector(to_unsigned(i, 2)); wait for 10 ns;
+      assert s4 = std_logic_vector(shift_left(to_unsigned(1, 4), i)) report "dec_2x4 faux" severity error;
+    end loop;
+    for i in 0 to 7 loop
+      e3 <= std_logic_vector(to_unsigned(i, 3)); wait for 10 ns;
+      assert s8 = std_logic_vector(shift_left(to_unsigned(1, 8), i)) report "dec_3x8 faux" severity error;
+    end loop;
+    G <= '1'; wait for 10 ns;
+    assert s4 = "0000" and s8 = x"00" report "G = 1 doit éteindre toutes les sorties" severity error;
+    report "décodeurs : OK";
+    wait;
+  end process;
+end sim;
+```
+
+<b>Fichier</b> `IO_Constraints.xdc`
+
+```tcl
+## Basys 3 : commutateurs SW0, SW1, SW2 et LED LD0 à LD3
+set_property -dict { PACKAGE_PIN V17 IOSTANDARD LVCMOS33 } [get_ports {e_in[0]}]
+set_property -dict { PACKAGE_PIN V16 IOSTANDARD LVCMOS33 } [get_ports {e_in[1]}]
+set_property -dict { PACKAGE_PIN W16 IOSTANDARD LVCMOS33 } [get_ports {G}]
+set_property -dict { PACKAGE_PIN U16 IOSTANDARD LVCMOS33 } [get_ports {s_out[0]}]
+set_property -dict { PACKAGE_PIN E19 IOSTANDARD LVCMOS33 } [get_ports {s_out[1]}]
+set_property -dict { PACKAGE_PIN U19 IOSTANDARD LVCMOS33 } [get_ports {s_out[2]}]
+set_property -dict { PACKAGE_PIN V19 IOSTANDARD LVCMOS33 } [get_ports {s_out[3]}]
+```
+
+<Piege>
+
+Les numéros de broches ci-dessus sont ceux que je connais de la Basys 3 ; ils ne sont <b>pas vérifiés</b> ici. Le sujet insiste : un mauvais paramétrage peut endommager la carte. Contrôler chaque broche dans le manuel `Basys3_rm.pdf` ou dans le fichier maître de contraintes de Digilent avant de générer le bitstream.
+
+</Piege>
 
 <h2 id="atelier5">Atelier 5 — Détecteur de séquence 101 (Moore et Mealy)</h2>
 
 <PdfDoc src="/pdf/circuits/atelier/atelier5.pdf" titre="Atelier 5 : machine à états, détecteur de séquence (4 pages)" />
 
-Le code complet de `det_mealy` est dans le [chapitre 5](/circuits/cours-ch5#vhdl). Les entrées du sujet : `din` (flux), `reset`, `CLK` ; sortie `dout` à $1$ si la séquence $101$ est détectée. Le banc de test génère l'horloge, la remise à zéro et le flux dans trois processus ; en simulation avec le flux du cours (`001101100101010100`), Mealy et Moore détectent chacune $4$ occurrences.
+Les entrées du sujet : `din` (flux), `reset`, `CLK` ; sortie `dout` à $1$ si la séquence $101$ est détectée. Mealy : 3 états, sortie fonction de l'état et de l'entrée ; Moore : 4 états, sortie fonction de l'état. Le banc de test crée l'horloge, la remise à zéro et le flux dans trois processus, comme le demande le sujet, et vérifie que les deux machines détectent <b>4</b> occurrences dans le flux du cours (`001101100101010100`).
+
+<b>Fichier</b> `det_mealy.vhd`
 
 ```vhdl
--- génération de l'horloge dans le banc de test (période 10 ns)
-clk_proc : process
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- détecteur de la séquence 101 : machine de Mealy (3 états)
+entity det_mealy is
+  port (CLK, RESET, din : in  std_logic;
+        dout            : out std_logic);
+end det_mealy;
+
+architecture Behavioral of det_mealy is
+  type etat is (A, B, C);               -- A : rien, B : « 1 », C : « 10 »
+  signal e : etat := A;
 begin
-  CLK_TB <= '0'; wait for 5 ns;
-  CLK_TB <= '1'; wait for 5 ns;
-end process;
+  process (CLK)
+  begin
+    if rising_edge(CLK) then
+      if RESET = '1' then
+        e <= A;
+      else
+        case e is
+          when A => if din = '1' then e <= B; else e <= A; end if;
+          when B => if din = '1' then e <= B; else e <= C; end if;
+          when C => if din = '1' then e <= B; else e <= A; end if;
+        end case;
+      end if;
+    end if;
+  end process;
+  -- Mealy : la sortie dépend de l'état ET de l'entrée
+  dout <= '1' when (e = C and din = '1') else '0';
+end Behavioral;
+```
+
+<b>Fichier</b> `det_moore.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- détecteur de la séquence 101 : machine de Moore (4 états)
+entity det_moore is
+  port (CLK, RESET, din : in  std_logic;
+        dout            : out std_logic);
+end det_moore;
+
+architecture Behavioral of det_moore is
+  type etat is (A, B, C, D);            -- D : séquence 101 détectée
+  signal e : etat := A;
+begin
+  process (CLK)
+  begin
+    if rising_edge(CLK) then
+      if RESET = '1' then
+        e <= A;
+      else
+        case e is
+          when A => if din = '1' then e <= B; else e <= A; end if;
+          when B => if din = '1' then e <= B; else e <= C; end if;
+          when C => if din = '1' then e <= D; else e <= A; end if;
+          when D => if din = '1' then e <= B; else e <= C; end if;
+        end case;
+      end if;
+    end if;
+  end process;
+  -- Moore : la sortie ne dépend que de l'état
+  dout <= '1' when e = D else '0';
+end Behavioral;
+```
+
+<b>Fichier</b> `det_tb.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- Banc de test commun aux deux détecteurs (flux du cours : 001101100101010100)
+entity det_tb is end det_tb;
+
+architecture sim of det_tb is
+  signal CLK_TB : std_logic := '0';
+  signal reset_TB, din_TB : std_logic := '0';
+  signal z_mealy, z_moore : std_logic;
+  constant FLUX : std_logic_vector(0 to 17) := "001101100101010100";
+begin
+  DUT1 : entity work.det_mealy port map (CLK => CLK_TB, RESET => reset_TB, din => din_TB, dout => z_mealy);
+  DUT2 : entity work.det_moore port map (CLK => CLK_TB, RESET => reset_TB, din => din_TB, dout => z_moore);
+
+  -- process pour la création du signal CLK (période 10 ns)
+  clk_proc : process
+  begin
+    CLK_TB <= '0'; wait for 5 ns;
+    CLK_TB <= '1'; wait for 5 ns;
+  end process;
+
+  -- process pour la création du signal reset
+  reset_proc : process
+  begin
+    reset_TB <= '1'; wait for 12 ns;
+    reset_TB <= '0'; wait;
+  end process;
+
+  -- process pour la création du signal din, et comptage des détections
+  din_proc : process
+    variable n_mealy, n_moore : integer := 0;
+  begin
+    wait until falling_edge(reset_TB);
+    for i in FLUX'range loop
+      wait until falling_edge(CLK_TB);
+      din_TB <= FLUX(i);
+      wait for 1 ns;
+      if z_mealy = '1' then n_mealy := n_mealy + 1; end if;   -- Mealy : réagit à l'entrée courante
+      wait until rising_edge(CLK_TB); wait for 1 ns;
+      if z_moore = '1' then n_moore := n_moore + 1; end if;   -- Moore : un cycle plus tard
+    end loop;
+    wait until rising_edge(CLK_TB); wait for 1 ns;
+    if z_moore = '1' then n_moore := n_moore + 1; end if;
+    assert n_mealy = 4 and n_moore = 4 report "nombre de détections faux" severity error;
+    report "détecteurs : Mealy " & integer'image(n_mealy) & ", Moore " & integer'image(n_moore) & " : OK";
+    wait;
+  end process;
+end sim;
 ```
 
 <Piege>
 
-Dans les bancs de test et sur la carte, appliquer le `reset` au début, sinon l'état initial est inconnu. Sur la Basys 3, l'horloge est à $100$ MHz : pour observer la sortie à l'œil il faut diviser l'horloge (ou utiliser un bouton comme horloge).
+Sur la Basys 3 l'horloge est à $100$ MHz : à cette fréquence la sortie est invisible à l'œil. Pour observer la détection, utiliser un bouton comme horloge (ou un diviseur de fréquence) ; on brochera alors `CLK` sur ce bouton, `reset` sur un autre, `din` sur un commutateur et `dout` sur une LED. Appliquer le `reset` au début : sinon l'état initial est inconnu.
 
 </Piege>
 
-<h2 id="sources">Sources et bancs de test</h2>
+<h2 id="sources">Rejouer les simulations</h2>
 
-<Ressources>
-
-<Ressource type="cours" href="/vhdl/LISEZMOI.txt" titre="Commandes GHDL pour rejouer les simulations">mode d'emploi des fichiers ci-dessous.</Ressource>
-
-<Ressource type="cours" href="/vhdl/tb_comb.vhd" titre="Banc de test combinatoire (demi, complet, 4 bits, numeric_std, multiplieur)">avec half_add.vhd, full_add.vhd, rca_4bit.vhd et add_mult_numeric.vhd.</Ressource>
-
-<Ressource type="cours" href="/vhdl/tb_seq.vhd" titre="Banc de test séquentiel (bascule D, registres, compteur, décodeurs, détecteurs)">avec bascule_d.vhd, shift_reg.vhd, count_8.vhd, decod.vhd et detecteurs.vhd.</Ressource>
-
-</Ressources>
+Avec GHDL (dans Docker ou installé), pour chaque banc : `ghdl -a --std=08 fichiers.vhd`, `ghdl -e --std=08 banc`, `ghdl -r --std=08 banc`. Exemple pour l'atelier 2 : `ghdl -a --std=08 half_add.vhd full_add.vhd rca_4bit.vhd rca_4bit_tb.vhd` puis `ghdl -e --std=08 rca_4bit_tb` et `ghdl -r --std=08 rca_4bit_tb` (avec `input_file.txt` dans le dossier courant). Les fichiers sont aussi dans le dossier `public/vhdl/at` du dépôt.
