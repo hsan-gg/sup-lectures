@@ -1,0 +1,160 @@
+export const metadata = {
+  title: "Examen 2022-2023",
+  description: "Abdelfattah, Besbes, Belhadjslama, Boubaker · 1 h 30. Corrigé complété à partir du corrigé officiel.",
+};
+
+# Examen 2022-2023 — session principale
+
+<p className="sub">Abdelfattah, Besbes, Belhadjslama, Boubaker · 1 h 30. Corrigé complété à partir du corrigé officiel.</p>
+
+
+<Exercice page="signal/exam-2022" id="q">
+
+<h3 id="q">I. Questions de cours (5 pts)</h3>
+
+<Indices>
+
+<Indice>Pour l'allure d'une intercorrélation, regardez les symétries des deux signaux puis faites glisser l'un sur l'autre.</Indice>
+
+<Indice>La TF d'une convolution est le produit des TF, et $\operatorname{sinc}\leftrightarrow\operatorname{rect}$.</Indice>
+
+<Indice>Une corrélation est un produit scalaire : développez $\|x-y_\tau\|^2$. Pour classer un signal : temps continu ou discret, déterministe ou aléatoire, scalaire ou vectoriel ?</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> (a) $x_1$ est un triangle sur $[0,2]$ (sommet 2 en $t=1$) et $x_2$ un créneau biphasé ($+\frac12$ sur $[0,1]$, $-\frac12$ sur $[1,2]$). L'intercorrélation est <b>impaire</b> (un signal pair et un signal impair autour de $t=1$), nulle en 0, de support $[-2,2]$, avec un extremum positif et un extremum négatif.<br /> (b) $x_1=3e^{-\alpha t}u(t)$ et $x_2=\operatorname{rect}$ sur $[0,2]$. $\Gamma_{12}(\tau)=\int_{-\tau}^{2-\tau}x_1$ est nulle pour $\tau\ge2$, croît jusqu'à son maximum en $\tau=0$, puis décroît exponentiellement pour $\tau<0$.
+
+<Figure src="/signal/ex22-corr.png" alt="Allures des intercorrélations" width={1650} height={450} />
+
+<b>2.</b> $\operatorname{sinc}*\operatorname{sinc}$ a pour TF $\operatorname{rect}\cdot\operatorname{rect}$ : c'est un <b>rectangle</b> (c).
+
+<b>3.</b> $\Gamma_{xy}(\tau)=\langle x,y_\tau\rangle$ est un produit scalaire, proportionnel à la projection de $y_\tau$ sur $x$. Il est maximal quand les formes coïncident (Cauchy-Schwarz) et nul quand elles sont orthogonales. De plus, $\|x-y_\tau\|^2=E_x+E_y-2\Re\,\Gamma_{xy}(\tau)$ : un maximum de corrélation correspond à un minimum de distance.
+
+<b>4.</b> Les mesures sont <b>échantillonnées</b> (à temps discret), le phénomène est <b>aléatoire</b>, et le signal est <b>vectoriel</b> (multicapteur) : 24 villes × 3 grandeurs, soit 72 composantes.
+
+<Reponse>(1a) intercorrélation impaire de support $[-2,2]$ ; (1b) nulle pour $\tau\ge2$, maximale en $\tau=0$, décroissance exponentielle pour $\tau\le0$ ; (2) un rectangle (c) ; (3) maximum de corrélation = minimum de distance ; (4) signal échantillonné, aléatoire, vectoriel à 72 composantes.</Reponse>
+
+<Methode>Prévoir l'allure d'une corrélation ou d'une convolution par les symétries, le support et le glissement graphique, avant tout calcul.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/exam-2022" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Signe, signal analytique, échantillonnage (8 pts)</h3>
+
+<Indices>
+
+<Indice>Dérivez $\operatorname{sign}(t)$ au sens des distributions, puis utilisez $x'\leftrightarrow j2\pi fX(f)$.</Indice>
+
+<Indice>Un signal est réel si et seulement si $X(-f)=X^*(f)$ ; pour $h$, appliquez la dualité au résultat de la question 1.</Indice>
+
+<Indice>Après filtrage par $H$, le spectre n'occupe plus qu'une bande : vérifiez si des répliques espacées de $f_e=f_{\max}$ se chevauchent.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> (a) $|\operatorname{sign}|^2=1$, donc $P=1$. (b) $\operatorname{sign}'=2\delta(t)$. (c) $x'\leftrightarrow j2\pi fX(f)$. (d) $j2\pi f\,S(f)=2$ et la valeur moyenne est nulle, donc $S(f)=\dfrac{1}{j\pi f}$.
+
+<b>2.</b> (a) $H(f)=\frac12(1+\operatorname{sign}f)$ est l'échelon en fréquence : 0 pour $f<0$, $\frac12$ en 0, 1 pour $f>0$.<br />
+(b) <b>Non</b> : $H(-f)\ne H^*(f)$ (pas de symétrie hermitienne), donc $h$ est complexe.<br />
+(c) Dualité : $X(t)\leftrightarrow x(-f)$.<br />
+(d) $\mathcal F^{-1}\{\operatorname{sign}f\}=\frac{j}{\pi t}$ (TD 1, ex. 6), d'où
+
+$$
+h(t)=\frac12\delta(t)+\frac{j}{2\pi t}=\frac12\Big(\delta(t)-\frac{1}{j\pi t}\Big).
+$$
+
+<b>3.</b> (a) $x$ est réel : $X(-f)=X^*(f)$, $|X|$ est pair et la phase impaire. (b) Deux bandes $[f_{\min},f_{\max}]$ et $[-f_{\max},-f_{\min}]$. (c) $f_e\ge2f_{\max}$.
+
+<b>4.</b> (a) $Y=HX$ : $Y(f)=X(f)$ pour $f>0$ et $0$ pour $f<0$. C'est le <b>signal analytique</b>, à une moitié près. (b) Une seule bande, $[f_{\min},f_{\max}]$.<br /> (c) Shannon « classique » (support dans $[-f_{\max},f_{\max}]$) donne $f_e\ge2f_{\max}$. Mais comme le spectre n'occupe qu'une bande de largeur $f_{\max}-f_{\min}$, une fréquence plus faible suffit, comme on le voit en 5.
+
+<b>5.</b> (a) $Y_e(f)=f_e\sum_kY(f-kf_e)$. (b) Avec $f_e=f_{\max}$, les répliques occupent $[f_{\min}+kf_{\max},\,(k+1)f_{\max}]$ et sont <b>disjointes</b>, car la largeur $f_{\max}-f_{\min}<f_{\max}$. (c) <b>Oui</b> : un filtre passe-bande complexe sur $[f_{\min},f_{\max}]$, de gain $T_e$, isole $Y$. Un signal à spectre unilatéral se contente de $f_e\ge$ largeur occupée.
+
+<Reponse>$P=1$, $S(f)=\frac{1}{j\pi f}$ ; $h(t)=\frac12\delta(t)+\frac{j}{2\pi t}$, complexe ; pour $x$ réel, $f_e\ge2f_{\max}$ ; pour $y$ (signal analytique à $\frac12$ près), $f_e=f_{\max}$ suffit, avec un passe-bande complexe de gain $T_e$.</Reponse>
+
+<Methode>Un signal à spectre unilatéral n'exige qu'une fréquence d'échantillonnage égale à la largeur de bande occupée : il suffit que les répliques ne se chevauchent pas.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/exam-2022" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Quantification d'une source uniforme (4 pts)</h3>
+
+<Enonce>
+
+$x(n)$ uniforme sur $[-\sqrt3,\sqrt3]$.
+
+</Enonce>
+
+<Indices>
+
+<Indice>La puissance d'une loi uniforme centrée de largeur $\Delta$ vaut $\Delta^2/12$.</Indice>
+
+<Indice>Pour une densité constante, que donnent la règle du centroïde et celle du plus proche voisin ?</Indice>
+
+<Indice>Avec $N$ niveaux, $q=2\sqrt3/N$ et l'erreur est uniforme sur $[-q/2,q/2]$.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $P_x=\frac{(2\sqrt3)^2}{12}=1$.
+
+<b>2.</b> Le quantificateur <b>uniforme</b> est optimal : pour une densité constante, le centroïde est le milieu de l'intervalle, et la règle du plus proche voisin place les seuils au milieu des niveaux.
+
+<b>3.</b> $q=\dfrac{2\sqrt3}{N}$, $s_i=-\sqrt3+iq$ ($i=0..N$) et $y_i=-\sqrt3+(i+\frac12)q$ ($i=0..N-1$).
+
+<b>4.</b> (a) $e\in[-\frac q2,\frac q2]$. (b) $e$ est uniforme sur cet intervalle. (c) $P_e=\dfrac{q^2}{12}=\dfrac1{N^2}$. (d) $\text{RSB}=\dfrac{P_x}{P_e}=N^2=2^{2R}$, soit environ $6{,}02R$ dB.
+
+<Reponse>$P_x=1$ ; quantificateur uniforme optimal, $q=2\sqrt3/N$ ; $P_e=1/N^2$ ; $\text{RSB}=N^2=2^{2R}$, soit $\approx6{,}02R$ dB.</Reponse>
+
+<Methode>Pour une source uniforme : quantificateur uniforme, $P_e=q^2/12$, et chaque bit supplémentaire apporte environ 6 dB.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/exam-2022" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Lire un spectre (3 pts)</h3>
+
+<Enonce>
+
+$X(f)=\dfrac{1-\rho}{1-\rho e^{-j2\pi fT}}$, $\rho\in]0,1[$ ; sur la figure, $|X(5\text{ Hz})|=0{,}05$.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Remplacez $f$ par $f+1/T$ dans $X(f)$.</Indice>
+
+<Indice>Spectre périodique : signal à temps discret ; spectre continu sans raies : signal non périodique.</Indice>
+
+<Indice>Évaluez $X$ en $f=\frac1{2T}$, où $e^{-j2\pi fT}=-1$, puis isolez $\rho$.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $X(f+1/T)=X(f)$ : la période vaut $1/T$.
+
+<b>2.</b> (a) Le spectre est périodique, donc le signal est <b>échantillonné</b>, à $f_e=1/T$ (10 Hz pour $T=0{,}1$ s). On a en fait $x[n]=(1-\rho)\rho^nu[n]$.<br /> (b) Le spectre est continu, sans raies : le signal n'est <b>pas périodique</b>.
+
+<b>3.</b> En $f=\frac1{2T}$, $e^{-j\pi}=-1$, donc $\big|X(\frac1{2T})\big|=\dfrac{1-\rho}{1+\rho}=m$ et $\rho=\dfrac{1-m}{1+m}$.
+
+<b>4.</b> $m=0{,}05$ donne $\rho=\frac{0{,}95}{1{,}05}=\frac{19}{21}\approx0{,}905$.
+
+<Reponse>période $1/T$ ; signal échantillonné ($f_e=1/T$) et non périodique ; $\rho=\frac{1-m}{1+m}=\frac{19}{21}\approx0{,}905$.</Reponse>
+
+<Methode>Pour lire un paramètre sur un spectre, choisir une fréquence où l'expression se simplifie, y lire le module, puis inverser la relation.</Methode>
+
+</Corrige>
+
+</Exercice>

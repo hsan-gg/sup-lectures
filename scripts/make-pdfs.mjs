@@ -15,6 +15,17 @@ const targets = {
   "signal/td1-commun1": { page: "/print/td1-commun1", pdf: "public/pdf/signal/td/td1-commun1-corrige.pdf" },
   "signal/td2": { page: "/print/td2", pdf: "public/pdf/signal/td/td2-corrige.pdf" },
   "signal/td2-complements": { page: "/print/td2-complements", pdf: "public/pdf/signal/td/td2-complements-corrige.pdf" },
+  "signal/exam-2025": { page: "/print/exam-2025", pdf: "public/pdf/signal/exam/exam-2025-corrige.pdf" },
+  "signal/exam-2023": { page: "/print/exam-2023", pdf: "public/pdf/signal/exam/exam-2023-corrige.pdf" },
+  "signal/exam-2022": { page: "/print/exam-2022", pdf: "public/pdf/signal/exam/exam-2022-corrige.pdf" },
+  "signal/exam-2021": { page: "/print/exam-2021", pdf: "public/pdf/signal/exam/exam-2021-corrige.pdf" },
+  "signal/exam-2018": { page: "/print/exam-2018", pdf: "public/pdf/signal/exam/exam-2018-corrige.pdf" },
+  "signal/exam-2017": { page: "/print/exam-2017", pdf: "public/pdf/signal/exam/exam-2017-corrige.pdf" },
+  "signal/exam-2016": { page: "/print/exam-2016", pdf: "public/pdf/signal/exam/exam-2016-corrige.pdf" },
+  "signal/exam-2015": { page: "/print/exam-2015", pdf: "public/pdf/signal/exam/exam-2015-corrige.pdf" },
+  "signal/exam-2014": { page: "/print/exam-2014", pdf: "public/pdf/signal/exam/exam-2014-corrige.pdf" },
+  "signal/exam-2013": { page: "/print/exam-2013", pdf: "public/pdf/signal/exam/exam-2013-corrige.pdf" },
+  "signal/exam-2012": { page: "/print/exam-2012", pdf: "public/pdf/signal/exam/exam-2012-corrige.pdf" },
   "signal/td3": { page: "/print/td3", pdf: "public/pdf/signal/td/td3-corrige.pdf" },
 };
 const wanted = process.argv.slice(2);

@@ -1,0 +1,198 @@
+export const metadata = {
+  title: "Examen 2021-2022",
+  description: "Abdelfattah, Besbes, Boujemaa, Siala · 1 h 30. QCM : cocher toutes les réponses justes.",
+};
+
+# Examen 2021-2022 — session principale
+
+<p className="sub">Abdelfattah, Besbes, Boujemaa, Siala · 1 h 30. QCM : cocher toutes les réponses justes.</p>
+
+
+<Exercice page="signal/exam-2021" id="q">
+
+<h3 id="q">I. QCM (5 pts)</h3>
+
+<Indices>
+
+<Indice>Une autocorrélation est paire et maximale en 0 : $|\Gamma(\tau)|\le\Gamma(0)$.</Indice>
+
+<Indice>Fenêtrer un signal, c'est multiplier dans le temps, donc convoluer les spectres ; et « $N$ bits » signifie $2^N$ niveaux.</Indice>
+
+<Indice>Discrétiser dans un domaine rend périodique dans l'autre ; un signal déterministe n'est pas forcément à énergie finie.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+1. <b>(c) et (d)</b>. (a) n'est pas paire. (b) a des lobes latéraux plus hauts que la valeur en 0, ce qui viole $|\Gamma(\tau)|\le\Gamma(0)$. (c) est discrète, paire, avec un maximum en 0. (d) est un sinus cardinal pair de maximum en 0 (l'autocorrélation d'un signal à spectre rectangulaire).
+2. <b>(c)</b>. Le cosinus fenêtré a pour TF $\frac12[\delta(f\mp f_0)]*T\operatorname{sinc}(fT)$ : deux sinc en $\pm f_0$.
+3. <b>(a) et (b)</b>. Pour une source uniforme, Lloyd-Max converge vers l'uniforme. (c) est faux : « $N$ bits » signifie $2^N$ niveaux.
+4. <b>(b)</b>. Déterministe signifie entièrement spécifié par une expression. Il n'a pas forcément une énergie finie (par exemple $\cos$), n'est pas forcément quantifié (numérique), et ne porte pas forcément d'information.
+5. <b>(c) et (d)</b>. En fréquence réduite, la TFTD est continue et périodique de période 1.
+
+<Reponse>1 : (c) et (d) ; 2 : (c) ; 3 : (a) et (b) ; 4 : (b) ; 5 : (c) et (d).</Reponse>
+
+<Methode>Tester chaque proposition contre une propriété du cours (parité, maximum en 0, dualité discret/périodique, définitions) et cocher toutes celles qui la respectent.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/exam-2021" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Trois créneaux (5 pts)</h3>
+
+<Enonce>
+
+$x=1$ sur $[-5,-3]$ ms, $2$ sur $[-1,1]$ ms, $1$ sur $[3,5]$ ms.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Décomposez $x$ en somme de portes de largeur 2 ms translatées et pondérées.</Indice>
+
+<Indice>Chaque translation de $t_0$ multiplie la TF par $e^{-j2\pi ft_0}$ ; regroupez les deux exponentielles conjuguées en un cosinus.</Indice>
+
+<Indice>Pour $R_x$, faites glisser $x$ sur lui-même : les créneaux espacés de 4 ms se recouvrent pour $\tau=\pm4$ et $\pm8$ ms.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>1–2.</b> $x(t)=\operatorname{rect}_a(t+4)+2\operatorname{rect}_a(t)+\operatorname{rect}_a(t-4)$ avec $a=2$ ms ($\operatorname{rect}_a$ vaut 1 sur $|t|<a/2$).
+
+<b>3.</b> $x(t-t_0)\leftrightarrow X(f)e^{-j2\pi ft_0}$. <b>4.</b> $\operatorname{rect}_a\leftrightarrow a\operatorname{sinc}(af)$.
+
+<b>5.</b> $X(f)=2\operatorname{sinc}(2f)\big[2+e^{j8\pi f}+e^{-j8\pi f}\big]=4\operatorname{sinc}(2f)\big[1+\cos(8\pi f)\big]=8\operatorname{sinc}(2f)\cos^2(4\pi f)$, avec $t$ en ms et $f$ en kHz.
+
+<b>6.</b> $E=2(1)+2(4)+2(1)=12$ (en V²·ms) et $P=0$.
+
+<b>7.</b> L'autocorrélation est paire, linéaire par morceaux entre les multiples de 2 ms :
+
+<TableWrap>
+<table>
+<tbody>
+<tr>
+<th>$\tau$ (ms)</th>
+<td>0</td>
+<td>±1</td>
+<td>±2</td>
+<td>±3</td>
+<td>±4</td>
+<td>±5</td>
+<td>±6</td>
+<td>±7</td>
+<td>±8</td>
+<td>±9</td>
+<td>±10</td>
+</tr>
+<tr>
+<th>$R_x$</th>
+<td>12</td>
+<td>6</td>
+<td>0</td>
+<td>4</td>
+<td>8</td>
+<td>4</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+Les pics en $\pm4$ ms (hauteur $2\times1\times2\times2=8$) et $\pm8$ ms (hauteur 2) viennent du recouvrement des créneaux espacés de 4 ms.
+
+<Figure src="/signal/ex21-rx.png" alt="x(t) et son autocorrélation" width={1650} height={450} />
+
+<Reponse>$X(f)=8\operatorname{sinc}(2f)\cos^2(4\pi f)$ ($t$ en ms, $f$ en kHz) ; $E=12$, $P=0$ ; $R_x$ vaut 12 en 0, 8 en $\pm4$ ms, 2 en $\pm8$ ms, et s'annule en $\pm2$, $\pm6$, $\pm10$ ms.</Reponse>
+
+<Methode>Écrire le signal comme somme de motifs élémentaires translatés : la TF s'obtient par linéarité et retard, l'autocorrélation par glissement des motifs les uns sur les autres.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/exam-2021" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Quantification à 1 bit d'une densité en cosinus (6 pts)</h3>
+
+<Enonce>
+
+$p_X(x)=\frac\pi4\cos\frac{\pi x}2$ sur $[-1,1]$.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Exploitez la parité de $p_X$ : intégrez sur $[0,1]$ et multipliez par 2 ; les intégrales $\int x^k\cos$ se font par parties.</Indice>
+
+<Indice>Pour l'optimal, appliquez les conditions de Lloyd-Max (niveaux aux centroïdes, seuils au milieu) ; la symétrie impose $s_1=0$ et $c_0=-c_1$.</Indice>
+
+<Indice>Avec des niveaux aux centroïdes, $(\sigma_E^2)_o=\sigma_X^2-c_1^2$ ; comparez ensuite les deux RSB en dB.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>1°.</b> $\sigma_X^2=2\int_0^1x^2p_X=1-\dfrac{8}{\pi^2}\approx0{,}1894$.
+
+<b>2°.</b> $\sigma_E^2=\int(x-Q(x))^2p_X\,dx=\int_{s_0}^{s_1}(x-c_0)^2p_X+\int_{s_1}^{s_2}(x-c_1)^2p_X$.
+
+<b>3°.</b> Uniforme : $s=\{-1,0,1\}$ et $c=\{-\frac12,\frac12\}$. Par symétrie, $(\sigma_E^2)_u=2\int_0^1(x-\frac12)^2p_X=2\Big(\frac1\pi-\frac4{\pi^2}+\frac18\Big)=\frac2\pi-\frac8{\pi^2}+\frac14\approx0{,}0761$. D'où $\text{RSB}_u\approx2{,}49$, soit <b>3,96 dB</b>.
+
+<b>4°.</b> Optimal : $s_0=-1$, $s_2=1$ ; par parité, $s_1=0$ et $c_0=-c_1$.
+
+<b>5°.</b> (a–b) $c_1=\dfrac{\int_0^1xp_X}{\int_0^1p_X}=\dfrac{\frac12(1-\frac2\pi)}{\frac12}=1-\dfrac2\pi\approx0{,}3634$.<br /> (c) $(\sigma_E^2)_o=\sigma_X^2-c_1^2=\dfrac4\pi\Big(1-\dfrac3\pi\Big)\approx0{,}0574$.<br /> (d) $\text{RSB}_o\approx3{,}30$, soit <b>5,19 dB</b>.
+
+<b>6°.</b> Gain : $10\log_{10}\frac{0{,}0761}{0{,}0574}\approx$ <b>1,22 dB</b>.
+
+<Reponse>$\sigma_X^2=1-8/\pi^2\approx0{,}189$ ; uniforme : $(\sigma_E^2)_u\approx0{,}0761$, RSB $\approx3{,}96$ dB ; optimal : $c_1=1-2/\pi\approx0{,}363$, $(\sigma_E^2)_o\approx0{,}0574$, RSB $\approx5{,}19$ dB ; gain $\approx1{,}22$ dB.</Reponse>
+
+<Methode>Pour une densité symétrique, se ramener à une demi-cellule, placer le niveau au centroïde $E[X\mid X\in\text{cellule}]$ et calculer la distorsion comme $\sigma_X^2-E[Q^2]$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/exam-2021" id="ex3">
+
+<h3 id="ex3">Exercice 3 — TFD et périodicité (4 pts)</h3>
+
+<Enonce>
+
+$x_1=\{1,0,0,1\}$ ($N=4$) et $x_2=\{1,0,0,1,1,0,0,1\}$ ($N=8$).
+
+</Enonce>
+
+<Indices>
+
+<Indice>Écrivez la TFD avec les seuls termes non nuls : $X[k]=\sum_nx[n]W_N^{kn}$.</Indice>
+
+<Indice>Factorisez $1+W^a=W^{a/2}(W^{-a/2}+W^{a/2})$ pour faire apparaître un cosinus.</Indice>
+
+<Indice>Pour $x_2$, notez que $x_2[n+4]=x_2[n]$ et que $1+W_8^{4k}=1+(-1)^k$.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>a.</b> $X_1[k]=1+W_4^{3k}=1+e^{j\pi k/2}=2\cos\Big(\dfrac{\pi k}{4}\Big)e^{j\pi k/4}$, d'où $X_1=[2,\,1+j,\,0,\,1-j]$.
+
+<b>b.</b> $X_2[k]=(1+W_8^{3k})(1+W_8^{4k})=\big(1+(-1)^k\big)\cdot2\cos\Big(\dfrac{3\pi k}{8}\Big)e^{-j3\pi k/8}$.
+
+<b>c.</b> $X_2[2m]=2X_1[m]$ et $X_2[2m+1]=0$.
+
+<b>d.</b> $x_2$ est $x_1$ répété deux fois. Sur 8 points, il est périodique de période 4 : seules les harmoniques multiples de $2/8=1/4$ (les indices pairs) existent, et la somme sur deux périodes double l'amplitude.
+
+<Reponse>$X_1=[2,1+j,0,1-j]$ ; $X_2[2m]=2X_1[m]$ et $X_2[2m+1]=0$, soit $X_2=[4,0,2+2j,0,0,0,2-2j,0]$.</Reponse>
+
+<Methode>Répéter $L$ fois une suite de $N$ points annule les coefficients de TFD d'indice non multiple de $L$ et multiplie les autres par $L$.</Methode>
+
+</Corrige>
+
+</Exercice>

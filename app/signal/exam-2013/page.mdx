@@ -3,130 +3,16 @@ export const metadata = {
   description: "Abdelfattah, Ben Jebara, Besbes, Boujemaa, Cherif · 1 h 30 · Ex. 1 : 7 pts, Ex. 2 : 6 pts, Ex. 3 : 7 pts. Corrigé rédigé et vérifié numériquement.",
 };
 
-# Devoir — mars 2013
+# Devoir mars 2013
 
 <p className="sub">Abdelfattah, Ben Jebara, Besbes, Boujemaa, Cherif · 1 h 30 · Ex. 1 : 7 pts, Ex. 2 : 6 pts, Ex. 3 : 7 pts. Corrigé rédigé et vérifié numériquement.</p>
 
-<SolTools />
+## Énoncé
 
-<Exercice page="signal/exam-2013" id="ex1">
+<PdfDoc src="/pdf/signal/exam/exam-2013-enonce.pdf" titre="Devoir mars 2013 (énoncé)" />
 
-<h3 id="ex1">Exercice 1 — Créneau biphasé</h3>
+## Corrigé
 
-<Enonce>
+<PdfDoc src="/pdf/signal/exam/exam-2013-corrige.pdf" titre="Devoir mars 2013 — corrigé avec méthodes" />
 
-$x=1$ sur $[-t_0,0]$ et $-1$ sur $[0,t_0]$.
-
-</Enonce>
-
-<Indices>
-
-<Indice>L'énergie se lit directement : $|x|^2=1$ sur un intervalle de longueur $2t_0$.</Indice>
-
-<Indice>Écris $x$ comme différence de deux portes décalées : l'autocorrélation d'une combinaison de portes est une combinaison de triangles.</Indice>
-
-<Indice>Pour (5), applique Parseval à $|X(f)|^2$ : l'intégrale demandée est une fraction de l'énergie.</Indice>
-
-</Indices>
-
-<Corrige label="Corrigé">
-
-<b>1.</b> $E=2t_0$.
-
-<b>2.</b> Propriétés : réelle et paire, maximum $E$ en 0, $|\Gamma(\tau)|\le\Gamma(0)$, TF égale à $|X|^2\ge0$, support doublé.
-
-<b>3.</b> $\Gamma(\tau)=2t_0\operatorname{tri}(\tau/t_0)-t_0\operatorname{tri}\big(\frac{\tau-t_0}{t_0}\big)-t_0\operatorname{tri}\big(\frac{\tau+t_0}{t_0}\big)$, soit
-
-$$
-\Gamma(\tau)=\begin{cases}2t_0-3|\tau| & |\tau|\le t_0\\ |\tau|-2t_0 & t_0\le|\tau|\le2t_0\end{cases}
-$$
-
-On retrouve $\Gamma(0)=2t_0=E$. ✔
-
-<b>4.</b> $X(f)=t_0\operatorname{sinc}(ft_0)\big(e^{j\pi ft_0}-e^{-j\pi ft_0}\big)=\dfrac{2j\sin^2(\pi ft_0)}{\pi f}$.
-
-<b>5.</b> $|X|^2=\dfrac{4\sin^4(\pi ft_0)}{\pi^2f^2}$, et par Parseval $4I=E=2t_0$, donc $\boxed{I=t_0/2}$ (avec $\tau=t_0$ dans l'énoncé).
-
-<Reponse>$E=2t_0$ ; $\Gamma(\tau)=2t_0-3|\tau|$ pour $|\tau|\le t_0$ et $|\tau|-2t_0$ pour $t_0\le|\tau|\le2t_0$ ; $X(f)=\frac{2j\sin^2(\pi ft_0)}{\pi f}$ ; $I=t_0/2$</Reponse>
-
-<Methode>Décomposer en portes décalées (triangles pour l'autocorrélation, sinc pour la TF), puis utiliser Parseval pour évaluer une intégrale.</Methode>
-
-</Corrige>
-
-</Exercice>
-
-<Exercice page="signal/exam-2013" id="ex2">
-
-<h3 id="ex2">Exercice 2 — Deux signaux discrets</h3>
-
-<Enonce>
-
-$x(n)=\delta(n)-0{,}5\delta(n-1)$ et $y(n)=0{,}5^{|n|}$.
-
-</Enonce>
-
-<Indices>
-
-<Indice>L'énergie discrète est $\sum|x(n)|^2$ ; pour $y$, isole $n=0$ et reconnais une série géométrique de raison $0{,}25$.</Indice>
-
-<Indice>Pour $R_x$, fais glisser la suite à deux points sur elle-même ; pour $R_y$, sépare les indices selon le signe de $k$ et de $k+n$.</Indice>
-
-<Indice>Pour $R_{xy}(n)=\sum_kx(k)y(k+n)$, seuls $k=0$ et $k=1$ contribuent.</Indice>
-
-</Indices>
-
-<Corrige label="Corrigé">
-
-<b>2.</b> $E_x=1{,}25$ et $E_y=1+2\sum_{n\ge1}0{,}25^n=\frac53$ : deux signaux à énergie.
-
-<b>3.</b> $R_x=[-0{,}5,\ \underline{1{,}25},\ -0{,}5]$.<br /> $R_y(n)=0{,}5^{|n|}\Big(\dfrac53+|n|\Big)$ ; pour $a^{|n|}$ en général, $R(n)=a^{|n|}\big(\frac{1+a^2}{1-a^2}+|n|\big)$. Valeurs : $1{,}667$, $1{,}333$, $0{,}917$, $0{,}583$…<br /> $R_{xy}(n)=y(n)-0{,}5\,y(n+1)$, qui vaut $0{,}75\cdot0{,}5^n$ pour $n\ge0$ et $0$ pour $n<0$. $x$ « blanchit » la partie causale de $y$.
-
-<Reponse>$E_x=1{,}25$, $E_y=\frac53$ ; $R_x=[-0{,}5;\ \underline{1{,}25};\ -0{,}5]$ ; $R_y(n)=0{,}5^{|n|}(\frac53+|n|)$ ; $R_{xy}(n)=0{,}75\cdot0{,}5^nu(n)$</Reponse>
-
-<Methode>Exploiter la durée finie d'un signal pour réduire l'intercorrélation à quelques termes, et les séries géométriques pour les signaux exponentiels.</Methode>
-
-</Corrige>
-
-</Exercice>
-
-<Exercice page="signal/exam-2013" id="ex3">
-
-<h3 id="ex3">Exercice 3 — Fenêtres rectangulaire et de Hann</h3>
-
-<Enonce>
-
-$x(n)=4e^{j2\pi n/5}$ ; $w_r$ = porte de 10 points ; $w_h=0{,}5(1-\cos(2\pi n/10))$.
-
-</Enonce>
-
-<Indices>
-
-<Indice>La TFTD d'une exponentielle complexe est un Dirac périodisé ; le fenêtrage la convolue avec la TFTD de la fenêtre.</Indice>
-
-<Indice>La TFD sur 10 points échantillonne la TFTD en $\nu=k/10$ : la fréquence $\frac15$ tombe-t-elle sur la grille ?</Indice>
-
-<Indice>Écris la fenêtre de Hann comme somme de trois exponentielles : son spectre est une combinaison de trois noyaux de Dirichlet décalés de $0$ et $\pm\frac1{10}$.</Indice>
-
-</Indices>
-
-<Corrige label="Corrigé">
-
-<b>1.</b> $X(\nu)=4\,\delta(\nu-\frac15)$ (périodisé de période 1).
-
-<b>2.</b> $X_r(\nu)=4\,e^{-j9\pi(\nu-\frac15)}\dfrac{\sin(10\pi(\nu-\frac15))}{\sin(\pi(\nu-\frac15))}$ : un noyau de Dirichlet centré en $1/5$.
-
-<b>3.</b> $X_r[k]=X_r(k/10)$, et $\frac15=\frac2{10}$ tombe <b>exactement sur un point</b> de la grille : $X_r[k]=40\,\delta[k-2]$, une seule raie.
-
-<b>4.</b> $w_h=\frac12-\frac14e^{j2\pi n/10}-\frac14e^{-j2\pi n/10}$ (sur les 10 points), donc $X_h(\nu)=\frac12X_r(\nu)-\frac14X_r(\nu-\frac1{10})-\frac14X_r(\nu+\frac1{10})$.
-
-<b>5.</b> $X_h[k]=20\,\delta[k-2]-10\,\delta[k-1]-10\,\delta[k-3]$.
-
-<b>6.</b> La fenêtre rectangulaire donne une raie unique (fréquence sur la grille) mais des lobes secondaires hauts dès qu'on sort de la grille. La fenêtre de Hann étale l'énergie sur 3 points (lobe principal deux fois plus large) mais réduit fortement les lobes secondaires (−31 dB contre −13 dB) : c'est le compromis entre résolution et fuite spectrale.
-
-<Reponse>$X_r[k]=40\delta[k-2]$ ; $X_h[k]=20\delta[k-2]-10\delta[k-1]-10\delta[k-3]$ ; Hann : lobe principal deux fois plus large, lobes secondaires à −31 dB au lieu de −13 dB</Reponse>
-
-<Methode>Fenêtrer revient à convoluer les spectres ; une fenêtre somme de cosinus se traite par modulation, puis on échantillonne sur la grille de la TFD.</Methode>
-
-</Corrige>
-
-</Exercice>
+<PdfDoc src="/pdf/signal/exam/exam-2013-corrige-officiel.pdf" titre="Corrigé officiel (Drive)" />

@@ -1,0 +1,53 @@
+export const metadata = {
+  title: "Examen 2014 (ex. 3)",
+  description: "Seul l'exercice 3 figure dans le fichier partagé.",
+};
+
+# Examen 2014 — exercice 3 (échantillonnage réel)
+
+<p className="sub">Seul l'exercice 3 figure dans le fichier partagé.</p>
+
+<Lacune>
+
+Seul l'exercice 3 de cet examen figure dans le fichier partagé : les autres exercices ne sont pas disponibles et ne sont donc pas traités ici.
+
+</Lacune>
+
+
+<Exercice page="signal/exam-2014" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Échantillonnage par une porte de largeur $\theta$</h3>
+
+<Enonce>
+
+$x(t)$ réel de bande $[-F,F]$, $F_e=1/T_e>2F$. L'échantillonnage réel multiplie $x$ par $w(t)$, une suite de portes de largeur $\theta$ qui démarrent en $kT_e$. Données : $\operatorname{sinc}(1/3)=0{,}827$ et $\operatorname{sinc}(2/3)=0{,}4135$.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Une suite périodique de portes s'écrit comme la convolution d'une porte par un peigne $\Sha_{T_e}$.</Indice>
+
+<Indice>La TF du peigne $\Sha_{T_e}$ est $F_e\Sha_{F_e}$ ; multiplie par la TF de la porte décalée, avec le facteur de phase $e^{-j\pi f\theta}$.</Indice>
+
+<Indice>Multiplier $x$ par $w$ convolue $X$ par $W$, qui est une somme de Dirac : chaque Dirac recopie $X$ avec un poids.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $w(t)=\sum_k\operatorname{rect}\Big(\dfrac{t-kT_e-\theta/2}{\theta}\Big)=\operatorname{rect}\Big(\dfrac{t-\theta/2}{\theta}\Big)*\Sha_{T_e}(t)$.
+
+<b>2.</b> $W(f)=\theta\operatorname{sinc}(f\theta)e^{-j\pi f\theta}\cdot F_e\Sha_{F_e}(f)=\dfrac{\theta}{T_e}\sum_n\operatorname{sinc}\Big(\dfrac{n\theta}{T_e}\Big)e^{-j\pi n\theta/T_e}\,\delta(f-nF_e)$.
+
+<b>3.</b> $X_e(f)=X*W=\dfrac{\theta}{T_e}\sum_n\operatorname{sinc}\Big(\dfrac{n\theta}{T_e}\Big)e^{-j\pi n\theta/T_e}\,X(f-nF_e)$. Chaque réplique est intacte, simplement pondérée : c'est l'échantillonnage <b>naturel</b>.
+
+<b>4.</b> Pour $\theta=T_e/3$ : poids $\frac13\,|\operatorname{sinc}(n/3)|$, soit $0{,}333$ ($n=0$), $0{,}276$ ($n=\pm1$), $0{,}138$ ($n=\pm2$), $0$ ($n=\pm3$), puis $0{,}069$ ($n=\pm4$)…<br /> Pour $\theta=T_e$ : $w\equiv1$, les poids valent $\operatorname{sinc}(n)=\delta_n$ et $X_e=X$. On n'a pas échantillonné du tout, ce qui est logique.
+
+<Reponse>$X_e(f)=\frac{\theta}{T_e}\sum_n\operatorname{sinc}(\frac{n\theta}{T_e})e^{-j\pi n\theta/T_e}X(f-nF_e)$ ; pour $\theta=T_e/3$, poids $0{,}333$ ; $0{,}276$ ; $0{,}138$ ; $0$ ; $0{,}069$ ($n=0$ à $\pm4$) ; pour $\theta=T_e$, $X_e=X$</Reponse>
+
+<Methode>Écrire la fonction d'échantillonnage comme un motif convolué à un peigne, passer en fréquence (produit par un peigne), puis convoluer avec $X$.</Methode>
+
+</Corrige>
+
+</Exercice>
