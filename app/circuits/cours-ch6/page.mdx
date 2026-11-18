@@ -1,0 +1,179 @@
+export const metadata = {
+  title: "Ch. 6 — Logique programmable et FPGA",
+  description: "Cours de M. Cherif, O. Ben Rhouma, F. Belakhdher (Sup'Com, 2024) · ASIC, PLD, CPLD, FPGA, LUT et CLB chez Xilinx, ALM chez Altera, blocs DSP, SoPC, flot de conception, configuration.",
+};
+
+# Chapitre 6 — Logique programmable et FPGA
+
+<p className="sub">Dernière partie du cours de M. Cherif, O. Ben Rhouma et F. Belakhdher : évolution des architectures numériques, circuits reconfigurables (PAL, CPLD, FPGA), architectures Xilinx et Altera, blocs DSP, systèmes sur puce programmable et outils de CAO. Les ordres de grandeur sont ceux du cours.</p>
+
+<h2 id="evolution">1. Évolution des architectures numériques</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Famille</th>
+<th>Exemples</th>
+<th>Remarque</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Logique standard</td><td>séries 74xx (TTL), 40xx (CMOS), SSI, MSI, VLSI</td><td>développement long, coût de réalisation important, projets complexes difficiles à gérer</td></tr>
+<tr><td>ASIC</td><td>circuit intégré spécifique, fondeur de silicium</td><td>coût très important, rentable seulement pour de très gros volumes</td></tr>
+<tr><td>Processeurs</td><td>CPU, microcontrôleurs, DSP</td><td>logiciel exécuté sur une architecture fixe</td></tr>
+<tr><td>Circuits programmables</td><td>PLD, CPLD, FPGA</td><td>le circuit est configuré par l'utilisateur</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+On ne travaille plus au niveau de la porte mais du <b>système</b> : le concept de <b>single chip</b>. Implanté sur un ASIC, on parle de <b>SoC</b> (System on Chip) ; sur un composant programmable (FPGA), de <b>SoPC</b> (System on Programmable Chip). Les contraintes sont hétérogènes : temps de mise sur le marché, coût de développement et de production, performance, consommation et dissipation thermique, sûreté de fonctionnement, sécurité, conditions d'utilisation.
+
+Pour gagner du temps, on réutilise des <b>composants virtuels (IP)</b>, développés en interne ou achetés : compression vidéo (MPEG, H.264), contrôleurs de périphériques (USB, TCP/IP, SATA, PCI), fonctions mathématiques (FFT, Viterbi, FIR), processeurs (MicroBlaze, ARM).
+
+<h2 id="reconfigurables">2. Circuits reconfigurables</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Famille</th>
+<th>Ordre de grandeur (cours)</th>
+<th>Structure</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>PLD / PAL</td><td>$100$ à $200$ portes</td><td>plan ET programmable suivi d'un plan OU figé ; sorties éventuellement inverseuses, 3 états, registres</td></tr>
+<tr><td>CPLD</td><td>$5$ à $100$ milliers de portes</td><td>macrocellules simples autour d'une matrice d'interconnexion (ex. Altera MAX II : $240$ à $2200$ macrocellules ; Xilinx CoolRunner-II : $32$ à $512$)</td></tr>
+<tr><td>FPGA</td><td>plus de $1$ million de portes</td><td>nombreux blocs logiques et réseau d'interconnexion non centralisé</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="programmation">Technologies de programmation</h3>
+
+- <b>Fusibles</b> (technologie bipolaire) et <b>anti-fusibles</b> (CMOS) : programmables <b>une seule fois</b>.
+- <b>EEPROM / Flash :</b> effaçables électriquement (CMOS), reprogrammables.
+- <b>SRAM :</b> reprogrammable à volonté, sans source extérieure supplémentaire, mais <b>volatile</b> : la configuration est rechargée à chaque mise sous tension. C'est la technologie des FPGA du cours.
+
+<h3 id="pal">Structure PAL et P-term</h3>
+
+Une fonction logique de $n$ variables s'écrit comme une <b>somme de produits</b> : le plan ET (programmable) forme des produits <i>(P-terms)</i> des entrées et de leurs compléments ; le plan OU (figé) en fait la somme. Exemple du cours avec adresse $A_1A_0$ : une fonction $f(A_1,A_0)=\sum f(i)\,m_i$ se programme en connectant les mintermes voulus. Une <b>macrocellule</b> ajoute à cette somme de produits une bascule D et une logique de sortie.
+
+<h2 id="xilinx">3. FPGA : architecture Xilinx</h2>
+
+Un FPGA est un réseau de <b>blocs logiques</b> entourés de <b>blocs d'entrée-sortie</b> et reliés par un <b>réseau d'interconnexion</b>. Dans un FPGA SRAM, la configuration (le <b>bitstream</b>) est stockée dans une mémoire SRAM enterrée dans le circuit.
+
+<h3 id="lut">LUT et CLB</h3>
+
+<Def>
+
+Une <b>LUT</b> (<i>Look-Up Table</i>, table de correspondance) à $n$ entrées est une mémoire de $2^n$ bits qui stocke le résultat d'une fonction logique pour toutes les combinaisons des entrées : c'est un arbre de multiplexeurs dont les entrées de données sont des points mémoire SRAM, les entrées de la LUT servant de sélection.
+
+</Def>
+
+- Une LUT à $4$ entrées contient $2^4=16$ bits et réalise <b>toute</b> équation logique à $4$ entrées ; on peut aussi l'utiliser comme additionneur $1$ bit, mémoire de $16$ bits ou registre à décalage. Une équation à plus de $4$ entrées demande plusieurs LUT interconnectées.
+- Le <b>CLB</b> (<i>Configurable Logic Block</i>) est l'élément logique de base de Xilinx. Il est formé de cellules élémentaires (<i>slices</i> : SLICEL pour la logique, SLICEM qui peut aussi servir de mémoire RAM ou de registre à décalage de $32$ bits).
+- Un slice contient des LUT couplées à des <b>bascules</b> (logique séquentielle), des <b>multiplexeurs</b> à fonctions étendues et des <b>chaînes de retenue</b> (<i>carry</i>) pour les additions rapides. Exemple de la famille citée : $4$ générateurs de fonctions (LUT), $8$ éléments de stockage, $8$ multiplexeurs étendus.
+- La taille des LUT a augmenté d'une génération à l'autre de FPGA (le cours montre cette évolution).
+
+<h3 id="interconnexion">Interconnexion</h3>
+
+Chaque CLB est relié au réseau par des <b>matrices de commutation</b> (<i>switch matrix</i>, plusieurs transistors de commutation par point). Les lignes sont de plusieurs longueurs : lignes simples, <b>lignes doubles</b> (couvrent deux CLB) et <b>lignes longues</b> (traversent tous les CLB) pour les signaux globaux (horloge, remise à zéro). Les outils réalisent le <b>placement</b> (où mettre chaque fonction) puis le <b>routage</b> (quelles connexions utiliser).
+
+<h3 id="altera">Architecture Altera</h3>
+
+L'élément logique d'Altera est l'<b>ALM</b> (<i>Adaptive Logic Module</i>) ; un <b>LAB</b> (<i>Logic Array Block</i>) regroupe $8$ ALM (famille Stratix). C'est l'équivalent du CLB de Xilinx.
+
+<h2 id="dsp">4. Blocs DSP</h2>
+
+Les applications de calcul intensif (traitement du signal, vidéo, communications numériques) sont gourmandes en multiplications et accumulations (MAC). Les réaliser avec des LUT est inefficace : beaucoup de LUT et des délais de routage qui allongent le chemin critique. Les FPGA intègrent donc des <b>blocs DSP</b> dédiés (<b>DSP48</b> chez Xilinx, blocs DSP chez Altera) : multiplieur et accumulateur câblés.
+
+<h2 id="sopc">5. Systèmes sur puce programmable</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>SoC (ASIC)</th>
+<th>SoPC (FPGA)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Performances et intégration</td><td>élevées</td><td>moindres ($\approx10$ millions de portes), consommation plus élevée</td></tr>
+<tr><td>Évolution du système</td><td>difficile</td><td>reconfigurable en quelques ms</td></tr>
+<tr><td>Volumes, coût</td><td>grands volumes ; fabrication et test longs et coûteux</td><td>prototypage et développement rapides</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Noms : SoPC (Altera), SoRC (Xilinx), CSoC.
+
+<h3 id="cores">Processeurs dans un FPGA</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Soft-core</th>
+<th>Hard-core</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Nature</td><td>processeur décrit en VHDL, mis dans la logique du FPGA</td><td>processeur gravé dans le silicium du FPGA</td></tr>
+<tr><td>Exemples</td><td>MicroBlaze et PicoBlaze (Xilinx), Nios II (Altera), Plasma (MIPS), Leon-3 (SPARC)</td><td>PowerPC (Virtex-5), puis ARM (Virtex-7) ; la gamme Zynq-7000 intègre un double cœur ARM Cortex-A9</td></tr>
+<tr><td>Atouts</td><td>modifiable, portable d'un FPGA à l'autre</td><td>performances élevées (plus de $400$ MHz), taille optimale, OS et compilateurs courants</td></tr>
+<tr><td>Limites</td><td>performances en retrait, dépend des ressources du FPGA</td><td>quasi non modifiable, approche non durable, FPGA plus chers</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le processeur gère le contrôle et les périphériques (Ethernet) ; les accélérateurs matériels dans la logique programmable font les calculs. Les blocs sont reliés par un bus (CoreConnect d'IBM avec PLB, OPB et DCR, utilisé par Xilinx EDK ; AMBA ; Wishbone d'OpenCores).
+
+<h2 id="flot">6. Flot de conception et configuration</h2>
+
+<b>HDL (VHDL ou Verilog)</b> $\to$ <b>synthèse</b> $\to$ <b>netlist</b> $\to$ <b>mapping</b> (association aux LUT et bascules) $\to$ <b>placement</b> $\to$ <b>routage</b> $\to$ <b>bitstream</b> (configuration de tous les éléments programmables). Outils cités : Vivado (Xilinx, atelier 1 à 5), Quartus Prime (Altera).
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Mode de configuration</th>
+<th>Principe</th>
+<th>Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Master</td><td>le FPGA charge lui-même le bitstream depuis une mémoire externe (EPROM), en série ou en parallèle</td><td>production (carte autonome)</td></tr>
+<tr><td>Slave</td><td>un acteur extérieur envoie le bitstream au FPGA</td><td>développement</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+L'horloge arrive de l'extérieur sur des entrées spécialisées puis est distribuée par un <b>arbre d'horloge</b> qui minimise les retards d'arrivée aux bascules les plus éloignées. Pour de très gros volumes, le même design peut passer du FPGA à l'ASIC.
+
+<Piege>
+
+FPGA SRAM : à la mise sous tension, le circuit est <b>vide</b> tant que le bitstream n'est pas chargé. Un FPGA basé sur anti-fusibles, lui, n'est programmable qu'une fois.
+
+</Piege>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cc6" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="cc6" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/circuits/cours/cours-vhdl-fsm-fpga.pdf" titre="Cours : langage VHDL, machines à états, FPGA (septembre 2024)">la partie « FPGA et Xilinx » : architectures, LUT, CLB, DSP, SoPC, outils de CAO.</Ressource>
+
+</Ressources>

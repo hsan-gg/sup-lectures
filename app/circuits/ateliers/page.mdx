@@ -1,0 +1,212 @@
+export const metadata = {
+  title: "Ateliers VHDL (Vivado, Basys 3)",
+  description: "Les cinq ateliers de VHDL (Vivado, carte Basys 3) : demi-additionneur, additionneur 4 bits et multiplieur, bascule D, registres et compteur, décodeurs, détecteur de séquence. Solutions VHDL vérifiées par simulation.",
+};
+
+# Ateliers VHDL (Vivado, Basys 3)
+
+<p className="sub">Cinq ateliers sur l'environnement Vivado de Xilinx et la carte de test Basys 3 (FPGA `xc7a35tcpg236-1`). Les sujets sont ceux du Drive ; <b>les solutions VHDL ci-dessous sont les miennes</b> et ont été compilées et simulées avec GHDL (VHDL-2008) : ce ne sont pas des corrigés officiels. La synthèse et le téléchargement sur la carte ne sont pas testables ici.</p>
+
+<h2 id="atelier1">Atelier 1 — Initiation à Vivado : demi-additionneur et additionneur complet</h2>
+
+<PdfDoc src="/pdf/circuits/atelier/atelier1.pdf" titre="Atelier 1 : initiation à Vivado (3 pages)" />
+
+Création d'un projet RTL (cible `xc7a35tcpg236-1`, langage VHDL), d'une entité `Half_ADD`, simulation avec forçage d'entrées, vue « RTL Analysis », puis `Full_ADD`.
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity half_add is
+  port (A, B : in  std_logic;
+        S, C : out std_logic);
+end half_add;
+
+architecture Behavioral of half_add is
+begin
+  S <= A xor B;   -- somme
+  C <= A and B;   -- retenue
+end Behavioral;
+```
+
+```vhdl
+entity full_add is
+  port (A, B, Cin : in  std_logic;
+        S, Cout   : out std_logic);
+end full_add;
+
+architecture Structural of full_add is
+  component half_add
+    port (A, B : in std_logic; S, C : out std_logic);
+  end component;
+  signal s1, c1, c2 : std_logic;
+begin
+  HA1 : half_add port map (A => A,  B => B,   S => s1, C => c1);
+  HA2 : half_add port map (A => s1, B => Cin, S => S,  C => c2);
+  Cout <= c1 or c2;
+end Structural;
+```
+
+<h2 id="atelier2">Atelier 2 — Logique combinatoire : additionneur 4 bits et multiplieur</h2>
+
+<PdfDoc src="/pdf/circuits/atelier/atelier2.pdf" titre="Atelier 2 : additionneur 4 bits et multiplieur (6 pages)" />
+
+Quatre parties : demi-additionneur avec banc de test, additionneur complet, additionneur 4 bits à propagation de retenue (`rca_4bit`), puis versions avec `numeric_std`. Rappel du sujet : le retard d'un additionneur à $N$ étages vaut $2NT$ si un étage met $2T$.
+
+```vhdl
+entity rca_4bit is
+  port (A, B : in  std_logic_vector(3 downto 0);
+        Cin  : in  std_logic;
+        S    : out std_logic_vector(3 downto 0);
+        Cout : out std_logic);
+end rca_4bit;
+
+architecture Structural of rca_4bit is
+  component full_add
+    port (A, B, Cin : in std_logic; S, Cout : out std_logic);
+  end component;
+  signal c : std_logic_vector(4 downto 0);   -- c(0) = Cin, c(4) = Cout
+begin
+  c(0) <= Cin;
+  gen : for i in 0 to 3 generate
+    FA : full_add port map (A => A(i), B => B(i), Cin => c(i), S => S(i), Cout => c(i + 1));
+  end generate;
+  Cout <= c(4);
+end Structural;
+```
+
+Version `numeric_std` (somme sur $5$ bits pour garder la retenue, multiplieur $2\times2$ sur $4$ bits) :
+
+```vhdl
+use IEEE.NUMERIC_STD.ALL;
+
+S <= std_logic_vector(resize(unsigned(A), 5) + resize(unsigned(B), 5));   -- additionneur 4 bits
+P <= std_logic_vector(unsigned(A) * unsigned(B));                          -- A, B : 2 bits ; P : 4 bits
+```
+
+Le banc de test qui lit `input_file.txt` et écrit `output_file.txt` utilise le paquetage `std.textio` (`readline`, `read`, `write`, `writeline`) ; l'énoncé du Drive en donne le squelette. Mes bancs de test, eux, comparent les sorties à la valeur attendue avec `assert` sur toutes les combinaisons : $8$ lignes pour les demi et complet additionneurs, $512$ ($A,B,C_{in}$) pour l'additionneur 4 bits, $16$ pour le multiplieur : aucune erreur.
+
+<h2 id="atelier3">Atelier 3 — Logique séquentielle : bascule D, registres, compteur modulo 8</h2>
+
+<PdfDoc src="/pdf/circuits/atelier/atelier3.pdf" titre="Atelier 3 : registre à décalage et compteur modulo 8 (4 pages)" />
+
+```vhdl
+-- bascule D, front montant, remise à zéro asynchrone
+process (CLK, RST)
+begin
+  if RST = '1' then
+    Q <= '0';
+  elsif rising_edge(CLK) then
+    Q <= D;
+  end if;
+end process;
+```
+
+```vhdl
+-- registre à décalage à droite (4 bits) : le bit série entre à gauche
+r <= SI & r(3 downto 1);
+
+-- registre à décalage à gauche : le bit série entre à droite
+r <= r(2 downto 0) & SI;
+
+-- registre 8 bits x 4 étages (partie 4) : chaque étage mémorise le précédent
+r0 <= DIN;  r1 <= r0;  r2 <= r1;  r3 <= r2;      -- RESET asynchrone : tous à 0
+```
+
+Compteur modulo 8 asynchrone : trois bascules JK à front descendant avec $J=K=1$, l'horloge de chaque étage étant la sortie de l'étage précédent.
+
+```vhdl
+-- bascule JK, front descendant
+process (CLK, RST)
+begin
+  if RST = '1' then
+    q_int <= '0';
+  elsif falling_edge(CLK) then
+    if    J = '0' and K = '0' then q_int <= q_int;
+    elsif J = '0' and K = '1' then q_int <= '0';
+    elsif J = '1' and K = '0' then q_int <= '1';
+    else                           q_int <= not q_int;
+    end if;
+  end if;
+end process;
+
+-- compteur : FF0 sur CLK, FF1 sur q0, FF2 sur q1
+FF0 : entity work.jk_ff port map (J => '1', K => '1', CLK => CLK, RST => RST, Q => q0);
+FF1 : entity work.jk_ff port map (J => '1', K => '1', CLK => q0,  RST => RST, Q => q1);
+FF2 : entity work.jk_ff port map (J => '1', K => '1', CLK => q1,  RST => RST, Q => q2);
+Q <= q2 & q1 & q0;
+```
+
+Simulé : après la remise à zéro, $9$ fronts descendants donnent $1,2,\dots,7,0,1$.
+
+<h2 id="atelier4">Atelier 4 — Décodeurs et programmation du FPGA</h2>
+
+<PdfDoc src="/pdf/circuits/atelier/atelier4.pdf" titre="Atelier 4 : décodeurs et carte Basys 3 (5 pages)" />
+
+Le décodeur 2 vers 4 du sujet a une validation `G` : `G = 1` éteint toutes les sorties. Le décodeur 3 vers 8 se fait avec deux décodeurs 2 vers 4, le bit de poids fort choisissant lequel est validé.
+
+```vhdl
+entity dec_2x4 is
+  port (G     : in  std_logic;
+        e_in  : in  std_logic_vector(1 downto 0);
+        s_out : out std_logic_vector(3 downto 0));
+end dec_2x4;
+
+architecture Behavioral of dec_2x4 is
+begin
+  process (G, e_in)
+  begin
+    if G = '1' then
+      s_out <= "0000";
+    else
+      case e_in is
+        when "00"   => s_out <= "0001";
+        when "01"   => s_out <= "0010";
+        when "10"   => s_out <= "0100";
+        when others => s_out <= "1000";
+      end case;
+    end if;
+  end process;
+end Behavioral;
+
+-- dec_3x8 : deux dec_2x4 ; le premier validé si e_in(2) = 0, le second si e_in(2) = 1
+g_low  <= G or e_in(2);
+g_high <= G or (not e_in(2));
+D0 : entity work.dec_2x4 port map (G => g_low,  e_in => e_in(1 downto 0), s_out => s_out(3 downto 0));
+D1 : entity work.dec_2x4 port map (G => g_high, e_in => e_in(1 downto 0), s_out => s_out(7 downto 4));
+```
+
+Simulé : les $4$ puis $8$ combinaisons allument bien la sortie d'indice $e\_in$, et `G = 1` éteint tout. La suite du sujet (contraintes `.xdc`, génération du bitstream, programmation de la carte) se fait dans Vivado ; le sujet insiste : un mauvais paramétrage des tensions d'E/S peut endommager la carte.
+
+<h2 id="atelier5">Atelier 5 — Détecteur de séquence 101 (Moore et Mealy)</h2>
+
+<PdfDoc src="/pdf/circuits/atelier/atelier5.pdf" titre="Atelier 5 : machine à états, détecteur de séquence (4 pages)" />
+
+Le code complet de `det_mealy` est dans le [chapitre 5](/circuits/cours-ch5#vhdl). Les entrées du sujet : `din` (flux), `reset`, `CLK` ; sortie `dout` à $1$ si la séquence $101$ est détectée. Le banc de test génère l'horloge, la remise à zéro et le flux dans trois processus ; en simulation avec le flux du cours (`001101100101010100`), Mealy et Moore détectent chacune $4$ occurrences.
+
+```vhdl
+-- génération de l'horloge dans le banc de test (période 10 ns)
+clk_proc : process
+begin
+  CLK_TB <= '0'; wait for 5 ns;
+  CLK_TB <= '1'; wait for 5 ns;
+end process;
+```
+
+<Piege>
+
+Dans les bancs de test et sur la carte, appliquer le `reset` au début, sinon l'état initial est inconnu. Sur la Basys 3, l'horloge est à $100$ MHz : pour observer la sortie à l'œil il faut diviser l'horloge (ou utiliser un bouton comme horloge).
+
+</Piege>
+
+<h2 id="sources">Sources et bancs de test</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/vhdl/LISEZMOI.txt" titre="Commandes GHDL pour rejouer les simulations">mode d'emploi des fichiers ci-dessous.</Ressource>
+
+<Ressource type="cours" href="/vhdl/tb_comb.vhd" titre="Banc de test combinatoire (demi, complet, 4 bits, numeric_std, multiplieur)">avec half_add.vhd, full_add.vhd, rca_4bit.vhd et add_mult_numeric.vhd.</Ressource>
+
+<Ressource type="cours" href="/vhdl/tb_seq.vhd" titre="Banc de test séquentiel (bascule D, registres, compteur, décodeurs, détecteurs)">avec bascule_d.vhd, shift_reg.vhd, count_8.vhd, decod.vhd et detecteurs.vhd.</Ressource>
+
+</Ressources>

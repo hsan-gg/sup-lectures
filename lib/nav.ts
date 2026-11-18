@@ -136,7 +136,37 @@ export const cisco: Subject = {
   ],
 };
 
-export const subjects: Subject[] = [signal, proba, ip, cisco];
+export const circuits: Subject = {
+  slug: "circuits",
+  name: "Circuits et systèmes numériques",
+  pages: [
+    { href: "/circuits", label: "Accueil Circuits", title: "Circuits et systèmes numériques", group: "Accueil" },
+    { href: "/circuits/cours-ch1", label: "Ch. 1 — Logique combinatoire", title: "Ch. 1 — Logique combinatoire", group: "Cours", track: true },
+    { href: "/circuits/cours-ch2", label: "Ch. 2 — Logique séquentielle", title: "Ch. 2 — Logique séquentielle", group: "Cours", track: true },
+    { href: "/circuits/cours-ch3", label: "Ch. 3 — VHDL : fondements", title: "Ch. 3 — Le langage VHDL : fondements", group: "Cours", track: true },
+    { href: "/circuits/cours-ch4", label: "Ch. 4 — VHDL : modélisation", title: "Ch. 4 — VHDL : processus, composants et test bench", group: "Cours", track: true },
+    { href: "/circuits/cours-ch5", label: "Ch. 5 — Machines à états", title: "Ch. 5 — Machines à états finis (Moore, Mealy)", group: "Cours", track: true },
+    { href: "/circuits/cours-ch6", label: "Ch. 6 — FPGA", title: "Ch. 6 — Logique programmable et FPGA", group: "Cours", track: true },
+    { href: "/circuits/td1", label: "TD 1 — Combinatoire", title: "TD 1 — Logique combinatoire", group: "TD" },
+    { href: "/circuits/td2", label: "TD 2 — Séquentielle", title: "TD 2 — Logique séquentielle", group: "TD" },
+    { href: "/circuits/recueil", label: "Recueil de logique", title: "Recueil d'exercices de logique combinatoire", group: "TD" },
+    { href: "/circuits/ateliers", label: "Ateliers VHDL", title: "Ateliers VHDL (Vivado, Basys 3)", group: "TD" },
+    { href: "/circuits/examens", label: "Tous les examens", title: "Examens corrigés", group: "Examens" },
+    { href: "/circuits/exam-2025", label: "2025/26", title: "Examen 2025/2026", group: "Examens" },
+    { href: "/circuits/exam-2024-10", label: "oct. 2024", title: "Examen du 21 octobre 2024", group: "Examens" },
+    { href: "/circuits/exam-2024", label: "janv. 2024", title: "Examen du 5 janvier 2024", group: "Examens" },
+    { href: "/circuits/exam-2023", label: "janv. 2023", title: "Examen du 6 janvier 2023", group: "Examens" },
+    { href: "/circuits/resume", label: "Vue d'ensemble et statistiques", title: "Résumés et statistiques d'examens", group: "Résumés" },
+    { href: "/circuits/resume-ch1", label: "Ch. 1 — Combinatoire", title: "Résumé du chapitre 1", group: "Résumés" },
+    { href: "/circuits/resume-ch2", label: "Ch. 2 — Séquentielle", title: "Résumé du chapitre 2", group: "Résumés" },
+    { href: "/circuits/resume-ch3", label: "Ch. 3 — VHDL : fondements", title: "Résumé du chapitre 3", group: "Résumés" },
+    { href: "/circuits/resume-ch4", label: "Ch. 4 — VHDL : modélisation", title: "Résumé du chapitre 4", group: "Résumés" },
+    { href: "/circuits/resume-ch5", label: "Ch. 5 — Machines à états", title: "Résumé du chapitre 5", group: "Résumés" },
+    { href: "/circuits/resume-ch6", label: "Ch. 6 — FPGA", title: "Résumé du chapitre 6", group: "Résumés" },
+  ],
+};
+
+export const subjects: Subject[] = [signal, proba, ip, cisco, circuits];
 
 export type Period = {
   id: string;
@@ -154,6 +184,7 @@ export const periods: Period[] = [
       { name: "Théorie du signal", slug: "signal", icon: "∿" },
       { name: "Probabilités", slug: "proba", icon: "🎲" },
       { name: "Réseaux IP", slug: "ip", icon: "🌐" },
+      { name: "Circuits numériques", slug: "circuits", icon: "⚡" },
       { name: "Antennes", icon: "📡" },
       { name: "Systèmes d'exploitation", icon: "🐧" },
       { name: "Algorithmique", icon: "🧩" },

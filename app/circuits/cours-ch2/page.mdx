@@ -1,0 +1,186 @@
+export const metadata = {
+  title: "Ch. 2 — Logique séquentielle",
+  description: "Bascules D et JK, tables de transition, analyse et synthèse de compteurs synchrones, registres à décalage et à chargement parallèle.",
+};
+
+# Chapitre 2 — Logique séquentielle
+
+<p className="sub">Circuits et systèmes numériques, INDP1 · bascules, compteurs synchrones, registres. Méthodes du TD 2 et des examens ; chaque compteur analysé ici a été simulé pour vérifier son cycle.</p>
+
+<h2 id="bascules">1. Bascules</h2>
+
+Un circuit <b>séquentiel</b> a des sorties qui dépendent de l'état mémorisé. En <b>synchrone</b>, toutes les bascules changent d'état au même front de l'horloge $H$ ; $Q^-$ (ou $Q_t$) est l'état avant le front, $Q^+$ (ou $Q_{t+1}$) l'état après.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Bascule</th>
+<th>Équation</th>
+<th>Comportement</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>D</td><td>$Q^+=D$</td><td>recopie $D$ au front actif</td></tr>
+<tr><td>T</td><td>$Q^+=T\oplus Q$</td><td>$T=1$ : inverse l'état ; $T=0$ : mémorise</td></tr>
+<tr><td>JK</td><td>$Q^+=J\overline{Q}+\overline{K}Q$</td><td>$J=K=0$ : mémorise ; $J=0,K=1$ : remise à $0$ ; $J=1,K=0$ : mise à $1$ ; $J=K=1$ : inverse</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="excitation">Table de transition (d'excitation) de la bascule JK</h3>
+
+Elle donne les entrées à appliquer pour obtenir un changement voulu, X signalant une valeur indifférente :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>$Q^-$</th>
+<th>$Q^+$</th>
+<th>$J$</th>
+<th>$K$</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$0$</td><td>$0$</td><td>$0$</td><td>X</td></tr>
+<tr><td>$0$</td><td>$1$</td><td>$1$</td><td>X</td></tr>
+<tr><td>$1$</td><td>$0$</td><td>X</td><td>$1$</td></tr>
+<tr><td>$1$</td><td>$1$</td><td>X</td><td>$0$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Pour une bascule D : $D=Q^+$.
+
+<Note>
+
+Les « front montant » et « front descendant » changent seulement l'instant où l'état est pris en compte : les équations de $J$ et $K$ sont les mêmes.
+
+</Note>
+
+<h2 id="analyse">2. Analyser un compteur synchrone</h2>
+
+1. <b>Écrire les équations</b> $J_i$ et $K_i$ lues sur le schéma.
+2. Dresser la <b>table de succession</b> : pour chaque état $(Q_2Q_1Q_0)$ calculer $J_i,K_i$ puis l'état suivant avec $Q^+=J\overline{Q}+\overline{K}Q$.
+3. Partir de l'état initial et suivre jusqu'au retour : le <b>cycle</b> et le <b>modulo</b> (nombre d'états du cycle).
+4. Tracer le <b>chronogramme</b> : l'état change au front actif de $H$ ; chaque sortie est un créneau dont la période est un multiple de celle de l'horloge.
+5. Examiner les états <b>hors cycle</b> : le compteur est <b>auto-démarrant</b> s'ils rejoignent le cycle.
+
+<h3 id="exemples-analyse">Exemples vérifiés</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Compteur</th>
+<th>Équations</th>
+<th>Cycle</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>TD 2, ex. 2</td><td>$J_0=\overline{Q_1}+\overline{Q_2},\ K_0=1$ ; $J_1=Q_0,\ K_1=Q_0+Q_2$ ; $J_2=Q_0Q_1,\ K_2=Q_1$</td><td>$0\to1\to2\to3\to4\to5\to6\to0$ : <b>modulo 7</b> ; l'état $7$ revient à $0$</td></tr>
+<tr><td>TD 2, ex. 3 (et examen oct. 2024)</td><td>$J_A=K_A=1$ ; $J_B=K_B=Q_AQ_D'$ ; $J_C=K_C=Q_AQ_B$ ; $J_D=Q_AQ_BQ_C,\ K_D=Q_A$</td><td>$0\to1\to\dots\to9\to0$ : <b>modulo 10</b> (décade) ; les états $10$ à $15$ rejoignent le cycle</td></tr>
+<tr><td>Examen janv. 2023</td><td>$J_0=K_0=1$ ; $J_1=K_1=Q_0$ ; $J_2=Q_0Q_1\overline{Q_3},\ K_2=Q_0Q_1$ ; $J_3=Q_0Q_1Q_2,\ K_3=Q_0Q_1$</td><td>$0\to1\to\dots\to11\to0$ : <b>modulo 12</b> ; les états $12$ à $15$ rejoignent le cycle</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Note>
+
+Dans la décade du TD 2 exercice 3, l'état $7=0111$ passe à $8=1000$ parce que $J_D=K_D=1$ (bascule D inversée), ce qui explique le « saut » de trois bits d'un coup. Pour retomber à $0$ après $9=1001$ : $J_B=Q_A\overline{Q_D}=0$ et $J_C=0$ gardent $B$ et $C$ à $0$, $K_D=Q_A=1$ remet $D$ à $0$.
+
+</Note>
+
+<h2 id="synthese">3. Synthèse d'un compteur synchrone</h2>
+
+1. <b>Cycle voulu</b> et nombre de bascules : $n$ bascules pour $N$ états avec $2^{n-1}<N\le2^n$.
+2. <b>Table des transitions</b> : pour chaque état, l'état suivant puis, avec la table d'excitation, les valeurs de $J_i$ et $K_i$ (X quand c'est indifférent). Les états hors cycle sont des cases indifférentes.
+3. <b>Karnaugh</b> de chaque entrée en profitant des X.
+4. <b>Vérifier l'auto-démarrage</b> : calculer l'état suivant des états hors cycle.
+
+Exemple (TD 2, exercice 1) : cycle $1\to3\to4\to6\to7\to1$ en binaire $Q_2Q_1Q_0$ : $001\to011\to100\to110\to111\to001$.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>État</th>
+<th>$Q_2Q_1Q_0$</th>
+<th>Suivant</th>
+<th>$J_2K_2$</th>
+<th>$J_1K_1$</th>
+<th>$J_0K_0$</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>$001$</td><td>$011$</td><td>$0\mathrm{X}$</td><td>$1\mathrm{X}$</td><td>$\mathrm{X}0$</td></tr>
+<tr><td>3</td><td>$011$</td><td>$100$</td><td>$1\mathrm{X}$</td><td>$\mathrm{X}1$</td><td>$\mathrm{X}1$</td></tr>
+<tr><td>4</td><td>$100$</td><td>$110$</td><td>$\mathrm{X}0$</td><td>$1\mathrm{X}$</td><td>$0\mathrm{X}$</td></tr>
+<tr><td>6</td><td>$110$</td><td>$111$</td><td>$\mathrm{X}0$</td><td>$\mathrm{X}0$</td><td>$1\mathrm{X}$</td></tr>
+<tr><td>7</td><td>$111$</td><td>$001$</td><td>$\mathrm{X}1$</td><td>$\mathrm{X}1$</td><td>$\mathrm{X}0$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Résultat : $J_2=Q_1$, $K_2=Q_0$, $J_1=1$, $K_1=Q_0$, $J_0=Q_1$, $K_0=\overline{Q_2}\,Q_1$.
+
+<h3 id="multifonction">Compteur à commandes $a$ et $b$</h3>
+
+Le sujet demande : $a=0,b=0$ remise à $0$ ; $a\ne b$ cycle ci-dessus ; $a=1,b=1$ blocage (mémorisation). Avec $x=a\oplus b$ et $r=\overline{a}\,\overline{b}$ :
+
+$$
+\begin{aligned}
+J_2&=Q_1\,x, & K_2&=Q_0\,x+r,\\
+J_1&=x, & K_1&=Q_0\,x+r,\\
+J_0&=Q_1\,x, & K_0&=\overline{Q_2}\,Q_1\,x+r.
+\end{aligned}
+$$
+
+Vérification : $r=1$ force $J=0,K=1$ (remise à $0$) ; $a=b=1$ donne $x=0,r=0$ : toutes les entrées à $0$, l'état est mémorisé ; sinon on retrouve les équations du cycle. Les états $0$, $2$ et $5$ rejoignent le cycle en un ou deux coups d'horloge ($0\to2\to7$, $5\to3$) : le compteur est auto-démarrant.
+
+<h3 id="moteur">Compteur à bascules D : moteur pas à pas (examen janv. 2024)</h3>
+
+Quatre bobines $Q_1Q_2Q_3Q_4$ alimentées selon huit positions (demi-pas) : $1000,\ 1100,\ 0100,\ 0110,\ 0010,\ 0011,\ 0001,\ 1001$. Avec des bascules D, $D_i$ est la valeur suivante de $Q_i$ ; les $8$ états inutilisés sont indifférents. Karnaugh :
+
+- sens direct : $D_1=\overline{Q_2}\,\overline{Q_3}$, $D_2=\overline{Q_3}\,\overline{Q_4}$, $D_3=\overline{Q_1}\,\overline{Q_4}$, $D_4=\overline{Q_1}\,\overline{Q_2}$ ;
+- sens inverse : $D_1=\overline{Q_3}\,\overline{Q_4}$, $D_2=\overline{Q_1}\,\overline{Q_4}$, $D_3=\overline{Q_1}\,\overline{Q_2}$, $D_4=\overline{Q_2}\,\overline{Q_3}$ ;
+- commande $C$ ($1$ : sens direct) : $D_1=\overline{Q_3}\,(C\,\overline{Q_2}+\overline{C}\,\overline{Q_4})$, $D_2=\overline{Q_4}\,(C\,\overline{Q_3}+\overline{C}\,\overline{Q_1})$, $D_3=\overline{Q_1}\,(C\,\overline{Q_4}+\overline{C}\,\overline{Q_2})$, $D_4=\overline{Q_2}\,(C\,\overline{Q_1}+\overline{C}\,\overline{Q_3})$.
+
+Ces équations (corrigé du Drive) ont été vérifiées sur les huit positions, dans les deux sens.
+
+<h2 id="registres">4. Registres</h2>
+
+Un <b>registre</b> est un ensemble de bascules D de même horloge.
+
+- <b>Décalage à droite :</b> $D_i=Q_{i-1}$ avec l'entrée série $E_S$ sur $D_0$ ; les bits avancent d'un rang par front d'horloge (un décalage d'un rang à droite divise un entier non signé par $2$).
+- <b>Chargement parallèle ou décalage</b> avec un multiplexeur $2\to1$ devant chaque bascule : $D_i=S\,E_i+\overline{S}\,Q_{i-1}$ et $D_0=S\,E_0+\overline{S}\,E_S$. Avec $S=1$ chargement parallèle, $S=0$ décalage (TD 2 exercice 4 et examen oct. 2024).
+- <b>Multiplexeur $2\to1$ :</b> $Y=S\,A+\overline{S}\,B$ : $S=1$ choisit $A$, $S=0$ choisit $B$.
+
+<Piege>
+
+Dans un registre, tous les bits changent <b>en même temps</b> au front de l'horloge : on ne peut donc pas écrire $Q_1^+=Q_0^+$, mais $Q_1^+=Q_0$ (valeur avant le front). Dans un chronogramme, lire les entrées juste avant le front.
+
+</Piege>
+
+<h2 id="compteurs-async">5. Compteur asynchrone (en cascade)</h2>
+
+Dans un compteur <b>asynchrone</b>, l'horloge de chaque bascule est la sortie de la précédente. Avec des bascules JK à front descendant et $J=K=1$, la bascule $i+1$ bascule quand $Q_i$ passe de $1$ à $0$ : on obtient un compteur binaire modulo $2^n$. Les sorties ne changent pas toutes au même instant (propagation) : c'est l'objet de l'atelier 3.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cc2" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="cc2" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/circuits/td/td2-corrige-officiel.pdf" titre="TD 2 corrigé (logique séquentielle)">compteur multifonction, compteurs à bascules JK, registre à décalage.</Ressource>
+
+</Ressources>

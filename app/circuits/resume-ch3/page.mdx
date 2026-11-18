@@ -1,0 +1,73 @@
+export const metadata = {
+  title: "Résumé du chapitre 3 — VHDL : fondements",
+  description: "Formules, méthodes, astuces, pièges, ressources externes et quiz du chapitre 3.",
+};
+
+# Résumé du chapitre 3 — VHDL : fondements
+
+<p className="sub">Aucun sujet du Drive ne contient de VHDL ; la matière est surtout mise en pratique dans les ateliers. Retenir la structure et les règles syntaxiques.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Notion</th>
+<th>À retenir</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Entité</td><td>boîte noire : ports `in` / `out`, pas de `;` après le dernier port</td></tr>
+<tr><td>Architecture</td><td>déclarations avant `begin`, instructions après</td></tr>
+<tr><td>Signal</td><td>`<=`, fil entre processus</td></tr>
+<tr><td>Variable</td><td>`:=`, valeur immédiate, dans un processus</td></tr>
+<tr><td>`std_logic`</td><td>9 valeurs ; en synthèse : `'0'`, `'1'`, `'Z'`</td></tr>
+<tr><td>Implicite / explicite</td><td>combinatoire / séquentiel (`process`)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+```vhdl
+entity porte_et is
+  port (e1, e2 : in std_logic; s : out std_logic);
+end porte_et;
+architecture A of porte_et is
+begin
+  s <= e1 and e2;
+end A;
+```
+
+<h2 id="essentiel">L'essentiel</h2>
+
+- Entité + architecture ; bibliothèque `IEEE.STD_LOGIC_1164.ALL` pour `std_logic`.
+- Cinq concepts : entité, architecture, processus, signal, variable.
+- Comportemental (ce que fait le circuit) ou structurel (comment il est construit).
+- Flot : saisie, simulation, synthèse (netlist), placement et routage, bitstream.
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Lister les entrées et sorties, choisir leurs types, écrire l'entité.
+2. Choisir l'écriture : une équation concurrente pour du combinatoire simple, un `process` pour du séquentiel.
+3. Vérifier avec un banc de test (non synthétisable).
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Un `;` après le dernier port.
+- Déclarer un signal après `begin`.
+- Croire que `'1' and '0'` vaut `'Z'` (une diapositive du cours le dit à tort) : c'est `'0'`.
+- Penser qu'un VHDL s'exécute comme un programme : les processus sont parallèles.
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="simulation" href="https://ghdl.github.io/ghdl/" titre="GHDL">simulateur VHDL libre.</Ressource>
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/VHDL" titre="Wikipédia, VHDL" />
+<Ressource type="simulation" href="https://www.edaplayground.com/" titre="EDA Playground" />
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="cc3" />

@@ -1,0 +1,73 @@
+export const metadata = {
+  title: "Résumé du chapitre 1 — Logique combinatoire",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens, ressources externes et quiz du chapitre 1.",
+};
+
+# Résumé du chapitre 1 — Logique combinatoire
+
+<p className="sub">La logique combinatoire est tombée dans trois des quatre sujets : un petit problème (table de vérité, Karnaugh, multiplexeurs) ou un additionneur. La méthode est toujours : table, Karnaugh, schéma.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Besoin</th>
+<th>Outil</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Décrire un circuit</td><td>table de vérité ($2^n$ lignes)</td></tr>
+<tr><td>Simplifier</td><td>Karnaugh : rectangles de $1,2,4,8$ cases</td></tr>
+<tr><td>Fonction avec un multiplexeur</td><td>sélection par les variables, entrées $=$ table (ou $0,1,x,\overline{x}$)</td></tr>
+<tr><td>Somme de deux bits</td><td>$S=A\oplus B\oplus C_{in}$, $C_{out}=AB+C_{in}(A\oplus B)$</td></tr>
+<tr><td>Soustraction</td><td>$R=\overline{A}B$ ; additionneur/soustracteur : $R=B(A\oplus C)$</td></tr>
+<tr><td>De Morgan</td><td>$\overline{A+B}=\overline{A}\,\overline{B}$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="essentiel">L'essentiel</h2>
+
+- Première forme canonique : somme de mintermes ($F=1$) ; seconde : produit de maxtermes ($F=0$).
+- Majoritaire à $3$ variables : $AB+AC+BC$ ; à $4$ (au moins $3$ à $1$) : $ABC+ABD+ACD+BCD$.
+- Multiplieur $2\times2$ : $P_0=a_0b_0$, $P_1=a_1b_0\oplus a_0b_1$, $P_2=a_1b_1\oplus a_1b_0a_0b_1$, $P_3=a_1a_0b_1b_0$.
+- Additionneur $N$ bits en cascade : retard $2NT$.
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Problème posé en mots</b> (contrôle de qualité) : nommer les variables et le sens de $0$ et $1$, écrire la table, une sortie par colonne.
+2. <b>Karnaugh :</b> grouper les $1$ (ou les $0$ pour une forme conjonctive), utiliser les X seulement s'ils agrandissent un groupe.
+3. <b>Avec un multiplexeur :</b> $2^{n-1}\to1$ pour $n$ variables : regarder, pour chaque valeur des variables de sélection, si $f$ vaut $0$, $1$, la variable restante ou son complément.
+4. <b>Additionneur/soustracteur :</b> partir des tables des deux fonctions et chercher le OU exclusif commandé par $C$.
+
+<h2 id="astuces">Astuces</h2>
+
+- Un OU exclusif commandé par $C$ complémente ou non son autre entrée.
+- Vérifier une simplification en testant deux ou trois lignes de la table.
+- Les sorties d'un classement (A, B, C) sont exclusives : leur somme vaut $1$ pour chaque ligne.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Un groupe de $3$ cases n'existe pas.
+- Oublier les groupes qui bouclent sur les bords du tableau.
+- Le corrigé du TD 1 (exercice 5, question 3) a une coquille ($\overline{C}$ au lieu de $C$).
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="circuits" themes={["comb", "arith"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Table_de_Karnaugh" titre="Wikipédia, Table de Karnaugh" />
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Multiplexeur" titre="Wikipédia, Multiplexeur" />
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Additionneur" titre="Wikipédia, Additionneur" />
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="cc1" />

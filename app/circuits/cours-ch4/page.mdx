@@ -1,0 +1,229 @@
+export const metadata = {
+  title: "Ch. 4 — VHDL : processus, composants et test bench",
+  description: "Cours de M. Cherif, O. Ben Rhouma, F. Belakhdher (Sup'Com, 2024) · processus implicites et explicites, when/else, case, vecteurs, additionneurs, composants, généricité, test bench.",
+};
+
+# Chapitre 4 — VHDL : processus, composants et test bench
+
+<p className="sub">Suite du cours de M. Cherif, O. Ben Rhouma et F. Belakhdher : modélisation comportementale et structurelle, additionneurs 8 bits, composants et instanciation, généricité, banc de test. Tous les exemples de ce chapitre ont été compilés et simulés avec GHDL.</p>
+
+<h2 id="processus">1. Processus implicite et processus explicite</h2>
+
+<b>Implicite :</b> une affectation concurrente est recalculée à chaque changement d'un de ses opérandes. <b>Explicite :</b> le bloc `process` est exécuté quand un signal de sa <b>liste de sensibilité</b> change ; ses instructions s'exécutent dans l'ordre.
+
+```vhdl
+-- implicite
+S <= A xor B;
+
+-- explicite (même fonction)
+process (A, B)
+begin
+  S <= A xor B;
+end process;
+```
+
+<Piege>
+
+Dans un processus <b>combinatoire</b>, la liste de sensibilité doit contenir <b>tous</b> les signaux lus (sinon la simulation ne réagit pas à leur changement et ne correspond plus au circuit synthétisé). Et chaque sortie doit être affectée dans <b>tous</b> les cas : un `if` sans `else` crée un verrou (<i>latch</i>), c'est-à-dire de la mémoire non voulue.
+
+</Piege>
+
+<h2 id="equivalences">2. Équivalences : multiplexeur 4 vers 1</h2>
+
+Les deux écritures décrivent le même multiplexeur :
+
+```vhdl
+-- processus implicite : when ... else
+S <= E(0) when sel = "00" else
+     E(1) when sel = "01" else
+     E(2) when sel = "10" else
+     E(3);
+
+-- processus explicite : case ... when
+process (E, sel)
+begin
+  case sel is
+    when "00"   => S <= E(0);
+    when "01"   => S <= E(1);
+    when "10"   => S <= E(2);
+    when others => S <= E(3);
+  end case;
+end process;
+```
+
+`when … else` (et `with … select`) décrit implicitement les multiplexeurs et les conditions simples. `case … when` est plus verbeux mais permet des conditions plus riches. Le <b>`when others`</b> est <b>obligatoire</b> : `std_logic` a $9$ valeurs, donc `sel` peut valoir `"0U"`, `"XZ"`… et le cas `"11"` doit être traité explicitement ou par `others`.
+
+<h2 id="vecteurs">3. Manipuler les vecteurs</h2>
+
+- <b>Scalaire :</b> `A(0)`, `A(1)`… accès bit par bit.
+- <b>Tranches :</b> `A(3 downto 2)` et `A(1 downto 0)` : deux moitiés traitées séparément.
+- <b>Agrégation et concaténation :</b> `z <= x & y;`, `(others => '0')` pour tout mettre à $0$.
+- <b>Traitement groupé :</b> `S <= A and B;` opère bit à bit sur tout le vecteur (mêmes tailles).
+
+<h2 id="additionneurs">4. Additionneurs 8 bits</h2>
+
+Avec le paquetage `IEEE.NUMERIC_STD`, on convertit les vecteurs en nombres (`unsigned` pour un entier positif, `signed` pour un entier relatif) :
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity add8 is
+  port (A, B : in  std_logic_vector(7 downto 0);
+        S    : out std_logic_vector(8 downto 0));   -- 9 bits pour la retenue
+end add8;
+
+architecture A of add8 is
+begin
+  -- sans extension : la retenue serait perdue (somme sur 8 bits)
+  S <= std_logic_vector(('0' & unsigned(A)) + ('0' & unsigned(B)));
+end A;
+```
+
+Si l'on additionne `unsigned(A) + unsigned(B)` sans étendre, le résultat reste sur $8$ bits : `x"FF" + x"01"` donne `x"00"`. Pour récupérer le bit de retenue, il faut <b>étendre manuellement les opérandes</b> (concaténer `'0'` à gauche, ou `resize(…, 9)`) : `x"FF" + x"01"` donne alors `"100000000"` (vérifié en simulation).
+
+<Note>
+
+Le cours rappelle d'utiliser `numeric_std` (standard IEEE). Les paquetages `std_logic_arith` et `std_logic_unsigned` de Synopsys, souvent vus dans d'anciens exemples, ne sont pas normalisés.
+
+</Note>
+
+<h2 id="composants">5. Composants et instanciation</h2>
+
+Un <b>composant</b> est un sous-système VHDL instancié dans un système de niveau supérieur ; l'<b>instanciation</b> consiste à l'inclure dans le système. On le déclare dans la zone de déclarations, puis on l'utilise après `begin` avec un `port map` (association par nom `=>` ou par position).
+
+```vhdl
+architecture Structural of full_add is
+  component half_add
+    port (A, B : in std_logic; S, C : out std_logic);
+  end component;
+  signal s1, c1, c2 : std_logic;           -- fils internes
+begin
+  HA1 : half_add port map (A => A,  B => B,   S => s1, C => c1);
+  HA2 : half_add port map (A => s1, B => Cin, S => S,  C => c2);
+  Cout <= c1 or c2;
+end Structural;
+```
+
+Un additionneur complet est ainsi deux demi-additionneurs et un OU. Pour un additionneur 4 bits (ripple carry), on instancie quatre `full_add` avec un `for … generate` :
+
+```vhdl
+c(0) <= Cin;
+gen : for i in 0 to 3 generate
+  FA : full_add port map (A => A(i), B => B(i), Cin => c(i), S => S(i), Cout => c(i + 1));
+end generate;
+Cout <= c(4);
+```
+
+(`generate` est aussi un processus implicite.) Simulés sur les $2\times16\times16$ combinaisons de $A$, $B$ et $C_{in}$ : résultats exacts.
+
+<h2 id="generique">6. Généricité</h2>
+
+Pour rendre le code réutilisable : utiliser des <b>constantes</b> (`constant`) dont dépendent les tailles, et des <b>paramètres génériques</b> spécifiés à l'instanciation.
+
+```vhdl
+entity xor_n is
+  generic (N : integer := 4);
+  port (A, B : in  std_logic_vector(N - 1 downto 0);
+        S    : out std_logic_vector(N - 1 downto 0));
+end xor_n;
+architecture A of xor_n is
+begin
+  S <= A xor B;
+end A;
+
+-- instanciation d'une version 6 bits
+X6 : entity work.xor_n generic map (N => 6) port map (xa, xb, xs);
+```
+
+<h2 id="testbench">7. Test bench</h2>
+
+Un <b>banc de test</b> (<i>test bench</i>) valide un circuit appelé <b>DUT</b> (<i>Device Under Test</i>) ou UUT. Il n'a <b>ni entrées ni sorties</b>, n'est <b>pas synthétisable</b> et ne sert qu'à la simulation. Il crée les <b>stimuli</b> (signaux d'entrée) dans un `process` avec des instructions d'attente (`wait for`), générés à la main, par des boucles ou par lecture de fichiers.
+
+```vhdl
+entity tb_half_adder is
+  -- pas de ports
+end tb_half_adder;
+
+architecture behavior of tb_half_adder is
+  component half_add
+    port (A, B : in std_logic; S, C : out std_logic);
+  end component;
+  signal A_tb, B_tb : std_logic := '0';
+  signal SUM_tb, CARRY_tb : std_logic;
+begin
+  uut : half_add port map (A => A_tb, B => B_tb, S => SUM_tb, C => CARRY_tb);
+
+  stim_proc : process
+  begin
+    A_tb <= '0'; B_tb <= '0'; wait for 10 ns;
+    A_tb <= '0'; B_tb <= '1'; wait for 10 ns;
+    A_tb <= '1'; B_tb <= '0'; wait for 10 ns;
+    A_tb <= '1'; B_tb <= '1'; wait for 10 ns;
+    wait;                        -- fin de la simulation
+  end process;
+end behavior;
+```
+
+On ajoute des `assert` pour que le banc <b>vérifie lui-même</b> les sorties (sinon on lit les chronogrammes à l'œil) :
+
+```vhdl
+assert SUM_tb = '1' and CARRY_tb = '0' report "cas 01 faux" severity error;
+```
+
+<h2 id="signal-variable">8. Signal ou variable ?</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Signal (`<=`)</th>
+<th>Variable (`:=`)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Rôle</td><td>fil entre processus, sortie de bascule</td><td>variable locale à un processus</td></tr>
+<tr><td>Mise à jour</td><td>à la <b>fin</b> du processus (valeur lue par les autres instructions : l'ancienne)</td><td><b>immédiate</b></td></tr>
+<tr><td>Déclaration</td><td>dans l'architecture, avant `begin`</td><td>dans le processus</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Exemple vérifié : dans un processus sensible au front, `s1 <= X; s2 <= s1;` fabrique un registre à deux étages ($s_2$ reçoit l'ancienne valeur de $s_1$), alors que `v1 := X; v2 := v1;` donne la même valeur aux deux variables dès le premier front. Pour décrire des bascules, on affecte donc des <b>signaux</b>.
+
+<h2 id="bascule">9. Modèle d'une bascule D</h2>
+
+```vhdl
+process (CLK, RST)
+begin
+  if RST = '1' then                -- remise à zéro asynchrone
+    Q <= '0';
+  elsif rising_edge(CLK) then      -- front montant
+    Q <= D;
+  end if;
+end process;
+```
+
+Seuls CLK et RST sont dans la liste de sensibilité : le processus ne réagit ni à `D` ni à un changement quelconque, ce qui décrit bien une bascule. `falling_edge(CLK)` pour le front descendant.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cc4" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="cc4" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/circuits/cours/cours-vhdl-fsm-fpga.pdf" titre="Cours : langage VHDL, machines à états, FPGA (septembre 2024)">processus, équivalences, additionneurs, composants, généricité, test bench.</Ressource>
+
+<Ressource type="cours" href="/circuits/ateliers" titre="Ateliers 1, 2 et 3">mêmes notions en pratique, avec les solutions VHDL simulées.</Ressource>
+
+</Ressources>

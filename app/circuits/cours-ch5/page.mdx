@@ -1,0 +1,203 @@
+export const metadata = {
+  title: "Ch. 5 — Machines à états finis",
+  description: "Cours de M. Cherif, O. Ben Rhouma, F. Belakhdher (Sup'Com, 2024) · machines de Medvedev, Moore et Mealy, méthode de synthèse, détecteur de séquence 101, écriture en VHDL.",
+};
+
+# Chapitre 5 — Machines à états finis
+
+<p className="sub">Cours de M. Cherif, O. Ben Rhouma et F. Belakhdher : machines à états (<i>Finite State Machine</i>, FSM), modèles de Medvedev, Moore et Mealy, synthèse d'Huffman-Mealy, détecteur de la séquence 101 et écriture en VHDL. Les équations (par programme) et les codes (par simulation GHDL) de ce chapitre ont été vérifiés.</p>
+
+<h2 id="definition">1. Définition</h2>
+
+Une machine à états décrit un système séquentiel dont l'évolution est plus complexe que celle d'un compteur ou d'un registre. Elle passe d'un <b>état</b> à l'autre selon les séquences d'entrée qu'elle reçoit, à partir d'un <b>état initial</b> fixé. Elle est caractérisée par un vecteur d'entrée, un vecteur de sortie et une séquence d'états. On la retrouve dans les circuits numériques, les automatismes industriels, les processeurs (partie contrôle) et les programmes (distributeurs, feux piétons, programmateur de machine à laver).
+
+On la représente par un <b>graphe d'états</b> : chaque état est un cercle avec son nom, chaque transition un arc orienté étiqueté par la condition d'entrée ; la valeur de la sortie est notée après un « / » sur l'arc (Mealy) ou dans le cercle (Moore). De chaque état partent au plus $2^n$ arcs pour $n$ entrées.
+
+<h2 id="modeles">2. Trois modèles</h2>
+
+Dans toutes les machines, la mémorisation de l'état est <b>synchrone</b> (registre de bascules commandé par l'horloge). Les modèles diffèrent par la manière de former la sortie :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Modèle</th>
+<th>État futur</th>
+<th>Sortie</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><b>Medvedev</b> (séquenceur)</td><td>$F(e,Q)$</td><td>la sortie est l'état lui-même : $S_i=Q_i$ (sorties des bascules)</td></tr>
+<tr><td><b>Moore</b></td><td>$F(e,Q)$</td><td>$S=G(Q)$ : dépend de l'état présent seulement ; change donc au front d'horloge</td></tr>
+<tr><td><b>Mealy</b></td><td>$F(e,Q)$</td><td>$S=G(e,Q)$ : dépend de l'état et de l'entrée ; peut changer dès que l'entrée change, sans attendre l'horloge</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Piege>
+
+Une diapositive intitule « machine de Mealy : asynchrone » et « Moore : synchrone ». Les deux machines ont un registre d'état <b>synchrone</b> ; ce qui est « asynchrone » chez Mealy, c'est que la <b>sortie</b> dépend directement de l'entrée et peut donc varier entre deux fronts d'horloge. Retenir : Moore = sortie fonction de l'état seul, Mealy = sortie fonction de l'état et de l'entrée.
+
+</Piege>
+
+<h3 id="medvedev">Exemple : séquenceur (Medvedev) modulo 8 avec remise à zéro</h3>
+
+Compteur $0\to1\to\dots\to7\to0$ si $C=0$ ; retour à $000$ si $C=1$. Avec des bascules D, $D_i=Q_i^+$ :
+
+$$
+D_2=\overline{C}\,\big(Q_2\oplus Q_1Q_0\big),\qquad D_1=\overline{C}\,\big(Q_1\oplus Q_0\big),\qquad D_0=\overline{C}\,\overline{Q_0}.
+$$
+
+(Vérifié sur les $16$ combinaisons de $C$ et $Q$.)
+
+<h2 id="synthese">3. Méthode de synthèse d'Huffman-Mealy</h2>
+
+1. <b>Modélisation du cahier des charges :</b> graphe d'états, puis <b>table d'état</b>.
+2. <b>Codage des états :</b> on affecte un code binaire à chaque état ($n$ bascules pour $N$ états avec $2^{n-1}<N\le2^n$).
+3. <b>Synthèse :</b> équations des entrées des bascules et des sorties (Karnaugh ; les codes inutilisés sont des X).
+4. <b>Réalisation :</b> schéma (registre de bascules + logique combinatoire de séquencement + logique de sortie).
+
+<h2 id="detecteur">4. Exemple : détecteur de la séquence 101</h2>
+
+On observe un flux binaire $x$ ; la sortie $z$ doit valoir $1$ quand les trois derniers bits sont $1,0,1$ (les séquences peuvent se chevaucher). Flux du cours :
+
+<TableWrap>
+<table>
+<tbody>
+<tr><td>$x$</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>$z$</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="mealy">Machine de Mealy (3 états)</h3>
+
+États : A (rien reconnu), B (on a reçu « 1 »), C (on a reçu « 10 »). La sortie vaut $1$ sur la transition de C vers B quand $x=1$ (le dernier $1$ vient d'être lu) : la détection est immédiate, sans état supplémentaire.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>État</th>
+<th>Code $Q_1Q_0$</th>
+<th>Suivant si $x=0$</th>
+<th>Suivant si $x=1$</th>
+<th>$z$ si $x=0$ / $x=1$</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>A</td><td>$00$</td><td>A</td><td>B</td><td>$0\ /\ 0$</td></tr>
+<tr><td>B</td><td>$01$</td><td>C</td><td>B</td><td>$0\ /\ 0$</td></tr>
+<tr><td>C</td><td>$10$</td><td>A</td><td>B</td><td>$0\ /\ 1$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Karnaugh : $D_0=x$ (l'état suivant est B, de code $01$, exactement quand $x=1$, sinon A ou C de bit $0$ égal à $0$), $D_1=Q_0\,\overline{x}$ (on atteint C depuis B sur un $0$), $z=Q_1\,x$.
+
+<h3 id="moore">Machine de Moore (4 états)</h3>
+
+La sortie ne dépend que de l'état : il faut un état supplémentaire D (« 101 détecté », sortie $1$), donc un cycle de plus avant que $z$ passe à $1$.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>État</th>
+<th>Code $Q_1Q_0$</th>
+<th>Suivant si $x=0$</th>
+<th>Suivant si $x=1$</th>
+<th>$z$</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>A</td><td>$00$</td><td>A</td><td>B</td><td>$0$</td></tr>
+<tr><td>B</td><td>$01$</td><td>C</td><td>B</td><td>$0$</td></tr>
+<tr><td>C</td><td>$10$</td><td>A</td><td>D</td><td>$0$</td></tr>
+<tr><td>D</td><td>$11$</td><td>C</td><td>B</td><td>$1$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Équations : $D_0=x$, $D_1=Q_0\,\overline{x}+Q_1\,\overline{Q_0}\,x$, $z=Q_1Q_0$ (vérifiées sur les $8$ combinaisons $Q,x$).
+
+<Note>
+
+<b>Mealy ou Moore ?</b> Mealy réagit plus tôt (au moment où le dernier bit est lu) et utilise moins d'états ; Moore réagit un cycle plus tard et demande un état de plus, mais ses sorties sont stables et synchronisées sur l'horloge (pas d'aléas dus aux entrées).
+
+</Note>
+
+<h2 id="vhdl">5. Écriture en VHDL</h2>
+
+On déclare un <b>type énuméré</b> pour les états et un signal d'état ; on sépare la <b>mémorisation et la transition</b> (processus sensible à l'horloge) de la <b>sortie</b>.
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity det_mealy is
+  port (CLK, RESET, din : in  std_logic;
+        dout            : out std_logic);
+end det_mealy;
+
+architecture Behavioral of det_mealy is
+  type etat is (A, B, C);               -- A : rien, B : "1", C : "10"
+  signal e : etat := A;
+begin
+  process (CLK)
+  begin
+    if rising_edge(CLK) then
+      if RESET = '1' then
+        e <= A;
+      else
+        case e is
+          when A => if din = '1' then e <= B; else e <= A; end if;
+          when B => if din = '1' then e <= B; else e <= C; end if;
+          when C => if din = '1' then e <= B; else e <= A; end if;
+        end case;
+      end if;
+    end if;
+  end process;
+  -- Mealy : la sortie dépend de l'état ET de l'entrée
+  dout <= '1' when (e = C and din = '1') else '0';
+end Behavioral;
+```
+
+Pour la machine de <b>Moore</b>, quatre états `A, B, C, D` ; les transitions sont celles du tableau ci-dessus et la sortie ne dépend que de l'état :
+
+```vhdl
+  type etat is (A, B, C, D);
+  -- ...
+  when C => if din = '1' then e <= D; else e <= A; end if;
+  when D => if din = '1' then e <= B; else e <= C; end if;
+  -- ...
+  dout <= '1' when e = D else '0';
+```
+
+Simulation sur le flux du cours (`001101100101010100`) : les deux machines détectent <b>4</b> occurrences ; la sortie de Mealy se lit avec l'entrée courante, celle de Moore un cycle plus tard (vérifié avec GHDL ; atelier 5).
+
+<Piege>
+
+Oublier le `RESET` : l'état initial est alors inconnu (`'U'` en simulation, état quelconque dans le circuit). Les transitions doivent aussi couvrir <b>tous</b> les états et toutes les valeurs de l'entrée.
+
+</Piege>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cc5" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="cc5" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/circuits/cours/cours-vhdl-fsm-fpga.pdf" titre="Cours : langage VHDL, machines à états, FPGA (septembre 2024)">machines à états, Medvedev, Moore, Mealy, synthèse, écriture en VHDL.</Ressource>
+
+<Ressource type="cours" href="/pdf/circuits/atelier/atelier5.pdf" titre="Atelier 5 : détecteur de séquence (Moore et Mealy) sur Basys 3" />
+
+</Ressources>

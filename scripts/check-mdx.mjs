@@ -32,8 +32,10 @@ for (const file of walk("app")) {
   const lines = src.split("\n");
   let inDisplay = false;
   let inExport = false;
+  let inFence = false;
   const stack = [];
-  lines.forEach((raw, k) => {
+  lines.forEach((rawLine, k) => {
+    let raw = rawLine;
     const n = k + 1;
     if (raw.startsWith("export ")) inExport = !raw.trim().endsWith(";");
     else if (inExport) {
@@ -41,6 +43,11 @@ for (const file of walk("app")) {
       return;
     }
     if (raw.startsWith("export ")) return;
+    if (raw.trim().startsWith("```")) {
+      inFence = !inFence;
+      return;
+    }
+    if (inFence) return;
     if (raw.trim() === "$$") {
       inDisplay = !inDisplay;
       return;
@@ -49,6 +56,7 @@ for (const file of walk("app")) {
       if (raw.trim() === "") report(file, n, "ligne vide dans un bloc $$");
       return;
     }
+    raw = raw.replace(/`[^`]*`/g, "C");
     const dollars = (raw.replace(/\\\$/g, "").match(/\$/g) ?? []).length;
     if (dollars % 2) report(file, n, "nombre impair de $");
     let rest = raw.replace(/\$\$[^$]+\$\$|\$[^$]+\$/g, "M");

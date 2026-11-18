@@ -1,14 +1,16 @@
 import { frequences, exercices, nbSujets, type Theme } from "@/content/examens";
 import { frequencesProba, exercicesProba, nbSujetsProba, type ThemeProba } from "@/content/examens-proba";
+import { frequencesCircuits, exercicesCircuits, nbSujetsCircuits, type ThemeCircuits } from "@/content/examens-circuits";
 import { frequencesIp, exercicesIp, nbSujetsIp, type ThemeIp } from "@/content/examens-ip";
 
 type Rows = { theme: string; label: string; exercices: unknown[]; annees: (string | number)[] }[];
 
 /** Fréquence des thèmes dans les exercices d'examen (données : content/examens*.ts). */
-export function Frequence({ themes, source = "signal" }: { themes?: (Theme | ThemeProba | ThemeIp)[]; source?: "signal" | "proba" | "ip" }) {
+export function Frequence({ themes, source = "signal" }: { themes?: (Theme | ThemeProba | ThemeIp | ThemeCircuits)[]; source?: "signal" | "proba" | "ip" | "circuits" }) {
   const data = {
     signal: { all: frequences(), rows: frequences(themes as Theme[] | undefined), nbEx: exercices.length, nbSu: nbSujets, periode: "2012 à 2025, certains partiels" },
     proba: { all: frequencesProba(), rows: frequencesProba(themes as ThemeProba[] | undefined), nbEx: exercicesProba.length, nbSu: nbSujetsProba, periode: "2013 à 2025" },
+    circuits: { all: frequencesCircuits(), rows: frequencesCircuits(themes as ThemeCircuits[] | undefined), nbEx: exercicesCircuits.length, nbSu: nbSujetsCircuits, periode: "2023 à 2026, parties numériques" },
     ip: { all: frequencesIp(), rows: frequencesIp(themes as ThemeIp[] | undefined), nbEx: exercicesIp.length, nbSu: nbSujetsIp, periode: "2021 à 2025" },
   }[source];
   const all: Rows = data.all;

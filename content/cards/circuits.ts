@@ -1,0 +1,96 @@
+import type { CardDeck } from "@/content/types";
+
+const r = String.raw;
+
+export const circuitsCards: Record<string, CardDeck> = {
+  cc1: {
+    title: "Flashcards — chapitre 1 (logique combinatoire)",
+    cards: [
+      { front: r`Première forme canonique`, back: r`Somme de mintermes (lignes où $F=1$)` },
+      { front: r`Seconde forme canonique`, back: r`Produit de maxtermes (lignes où $F=0$)` },
+      { front: r`Absorption`, back: r`$A+AB=A$ ; $A+\overline{A}B=A+B$` },
+      { front: r`De Morgan`, back: r`$\overline{A+B}=\overline{A}\,\overline{B}$ ; $\overline{AB}=\overline{A}+\overline{B}$` },
+      { front: r`Règle de Karnaugh`, back: r`Rectangles de $2^k$ cases ; chaque groupe élimine $k$ variables` },
+      { front: r`Multiplexeur $2^n\to1$`, back: r`$S=E_i$ avec $i$ la valeur de la sélection` },
+      { front: r`Additionneur complet`, back: r`$S=A\oplus B\oplus C_{in}$ ; $C_{out}=AB+C_{in}(A\oplus B)$` },
+      { front: r`Demi-soustracteur`, back: r`$D=A\oplus B$ ; $R=\overline{A}B$` },
+      { front: r`Additionneur/soustracteur ($C=0$ : $+$, $C=1$ : $-$)`, back: r`$S=R_e\oplus A\oplus B$ ; $R_s=B(A\oplus C)+R_e(A\oplus B\oplus C)$` },
+      { front: r`Multiplieur $2\times2$`, back: r`$P_0=a_0b_0$ ; $P_1=a_1b_0\oplus a_0b_1$ ; $P_2=a_1b_1\oplus a_1b_0a_0b_1$ ; $P_3=a_1a_0b_1b_0$` },
+    ],
+  },
+  cc2: {
+    title: "Flashcards — chapitre 2 (logique séquentielle)",
+    cards: [
+      { front: r`Bascule D`, back: r`$Q^+=D$` },
+      { front: r`Bascule JK`, back: r`$Q^+=J\overline{Q}+\overline{K}Q$` },
+      { front: r`JK : $0\to0$, $0\to1$`, back: r`$(J,K)=(0,\mathrm{X})$ ; $(1,\mathrm{X})$` },
+      { front: r`JK : $1\to0$, $1\to1$`, back: r`$(J,K)=(\mathrm{X},1)$ ; $(\mathrm{X},0)$` },
+      { front: r`Nombre de bascules pour $N$ états`, back: r`$n$ tel que $2^{n-1}<N\le2^n$` },
+      { front: r`Compteur $1\to3\to4\to6\to7\to1$`, back: r`$J_2=Q_1,\ K_2=Q_0,\ J_1=1,\ K_1=Q_0,\ J_0=Q_1,\ K_0=\overline{Q_2}Q_1$` },
+      { front: r`Décade (modulo $10$)`, back: r`$J_B=K_B=Q_A\overline{Q_D}$, $J_C=K_C=Q_AQ_B$, $J_D=Q_AQ_BQ_C$, $K_D=Q_A$` },
+      { front: r`Registre : chargement ou décalage`, back: r`$D_i=S\,E_i+\overline{S}\,Q_{i-1}$` },
+      { front: r`Compteur auto-démarrant`, back: r`Les états hors cycle rejoignent le cycle` },
+      { front: r`Compteur asynchrone`, back: r`L'horloge de chaque bascule est la sortie de la précédente` },
+    ],
+  },
+  cc3: {
+    title: "Flashcards — chapitre 3 (VHDL : fondements)",
+    cards: [
+      { front: r`Entité`, back: r`Vue externe : nom et ports ($\texttt{in}$, $\texttt{out}$)` },
+      { front: r`Architecture`, back: r`Vue interne : déclarations avant $\texttt{begin}$, instructions après` },
+      { front: r`$\texttt{\textless =}$ et $\texttt{:=}$`, back: r`Affectation d'un signal / d'une variable` },
+      { front: r`$\texttt{std\_logic}$`, back: r`$9$ valeurs ; synthèse : $\texttt{'0'}$, $\texttt{'1'}$, $\texttt{'Z'}$` },
+      { front: r`$\texttt{std\_logic\_vector(3 downto 0)}$`, back: r`Vecteur de $4$ bits, bit de poids fort en $3$` },
+      { front: r`Processus implicite`, back: r`Affectation concurrente : logique combinatoire` },
+      { front: r`Processus explicite`, back: r`Bloc $\texttt{process}$ : séquentiel, liste de sensibilité` },
+      { front: r`Modèle comportemental / structurel`, back: r`Ce que fait le circuit / comment il est construit (composants)` },
+      { front: r`Concaténation`, back: r`$\texttt{z \textless = x \& y;}$ : bits de $\texttt{x}$ puis de $\texttt{y}$` },
+      { front: r`Flot de conception`, back: r`Saisie, simulation, synthèse (netlist), placement, routage, bitstream` },
+    ],
+  },
+  cc4: {
+    title: "Flashcards — chapitre 4 (VHDL : modélisation)",
+    cards: [
+      { front: r`Multiplexeur implicite`, back: r`$\texttt{when … else}$ ou $\texttt{with … select}$` },
+      { front: r`Multiplexeur explicite`, back: r`$\texttt{case … when … others}$ dans un $\texttt{process}$` },
+      { front: r`Front montant`, back: r`$\texttt{rising\_edge(CLK)}$ ; $\texttt{falling\_edge(CLK)}$ pour le front descendant` },
+      { front: r`Retenue d'un additionneur 8 bits`, back: r`Étendre les opérandes à $9$ bits ($\texttt{'0' \&}$ ou $\texttt{resize}$)` },
+      { front: r`Instanciation`, back: r`$\texttt{label : composant port map (A =\textgreater  a, …)}$` },
+      { front: r`Répétition`, back: r`$\texttt{for i in 0 to 3 generate … end generate;}$` },
+      { front: r`Généricité`, back: r`$\texttt{generic (N : integer := 4)}$ puis $\texttt{generic map (N =\textgreater  6)}$` },
+      { front: r`Banc de test`, back: r`Entité sans ports, DUT instancié, stimuli dans un processus, $\texttt{wait;}$ final` },
+      { front: r`Signal ou variable`, back: r`Signal mis à jour à la fin du processus, variable immédiate` },
+      { front: r`Verrou involontaire`, back: r`$\texttt{if}$ sans $\texttt{else}$ dans un processus combinatoire` },
+    ],
+  },
+  cc5: {
+    title: "Flashcards — chapitre 5 (machines à états)",
+    cards: [
+      { front: r`Machine de Moore`, back: r`Sortie fonction de l'état présent seulement` },
+      { front: r`Machine de Mealy`, back: r`Sortie fonction de l'état présent et de l'entrée` },
+      { front: r`Machine de Medvedev`, back: r`Séquenceur : sorties $=$ sorties des bascules` },
+      { front: r`Registre d'état`, back: r`Synchrone dans tous les modèles` },
+      { front: r`Méthode d'Huffman-Mealy`, back: r`Graphe et table, codage, synthèse des entrées, réalisation` },
+      { front: r`Détecteur de 101 : états`, back: r`Mealy : 3 états (A, B, C) ; Moore : 4 (A, B, C, D)` },
+      { front: r`Détecteur 101 Mealy`, back: r`$D_0=x$, $D_1=Q_0\overline{x}$, $z=Q_1x$` },
+      { front: r`Détecteur 101 Moore`, back: r`$D_0=x$, $D_1=Q_0\overline{x}+Q_1\overline{Q_0}x$, $z=Q_1Q_0$` },
+      { front: r`VHDL d'une FSM`, back: r`Type énuméré, processus d'horloge pour l'état, sortie en concurrent` },
+      { front: r`Moore ou Mealy ?`, back: r`Mealy réagit plus tôt ; Moore a des sorties stables et synchrones` },
+    ],
+  },
+  cc6: {
+    title: "Flashcards — chapitre 6 (FPGA)",
+    cards: [
+      { front: r`ASIC`, back: r`Circuit spécifique ; coût très élevé, grands volumes` },
+      { front: r`PLD / CPLD / FPGA`, back: r`$100$–$200$ portes ; $5$–$100$ k ; plus de $1$ M (ordres de grandeur du cours)` },
+      { front: r`LUT à $n$ entrées`, back: r`Mémoire de $2^n$ bits ; réalise toute fonction de $n$ variables` },
+      { front: r`CLB (Xilinx), ALM (Altera)`, back: r`Élément logique de base : LUT, bascules, multiplexeurs, retenue` },
+      { front: r`SRAM`, back: r`Reprogrammable à volonté, volatile` },
+      { front: r`Anti-fusible`, back: r`Programmable une seule fois (CMOS)` },
+      { front: r`Bloc DSP`, back: r`Multiplieur et accumulateur câblés (DSP48 chez Xilinx)` },
+      { front: r`Soft-core / hard-core`, back: r`Processeur décrit en VHDL / gravé dans le silicium` },
+      { front: r`Flot de conception`, back: r`HDL, synthèse, netlist, mapping, placement, routage, bitstream` },
+      { front: r`Configuration master / slave`, back: r`Le FPGA charge lui-même depuis une mémoire / un acteur extérieur envoie le bitstream` },
+    ],
+  },
+};

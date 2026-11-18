@@ -1,0 +1,64 @@
+export const metadata = {
+  title: "Résumé du chapitre 5 — Machines à états",
+  description: "Formules, méthodes, astuces, pièges, ressources externes et quiz du chapitre 5.",
+};
+
+# Résumé du chapitre 5 — Machines à états
+
+<p className="sub">Moore, Mealy et Medvedev : la différence tient à la sortie. Le détecteur de séquence 101 sert d'exemple de référence (atelier 5).</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Modèle</th>
+<th>Sortie</th>
+<th>Détecteur 101</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Medvedev</td><td>$S=Q$ (état)</td><td>séquenceur, compteur</td></tr>
+<tr><td>Moore</td><td>$S=G(Q)$</td><td>4 états, sortie un cycle plus tard</td></tr>
+<tr><td>Mealy</td><td>$S=G(e,Q)$</td><td>3 états, détection immédiate</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="essentiel">L'essentiel</h2>
+
+- Mémorisation de l'état synchrone dans tous les modèles.
+- Mealy : la sortie peut changer entre deux fronts d'horloge (elle dépend de l'entrée).
+- Synthèse : graphe, table, codage, équations, réalisation.
+- Détecteur 101 : Mealy $D_0=x$, $D_1=Q_0\overline{x}$, $z=Q_1x$ ; Moore $D_0=x$, $D_1=Q_0\overline{x}+Q_1\overline{Q_0}x$, $z=Q_1Q_0$.
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Un état par préfixe utile de la séquence ; vérifier le chevauchement.
+2. Tableau d'état (état suivant et sortie pour chaque entrée) puis codage.
+3. Karnaugh pour les entrées des bascules D et pour la sortie.
+4. VHDL : type énuméré, processus d'horloge pour l'état, affectation concurrente de la sortie.
+
+<h2 id="astuces">Astuces</h2>
+
+- Mealy a un état de moins que Moore pour la même détection.
+- Compter les bascules : $n$ avec $2^{n-1}<N\le2^n$.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- « Mealy asynchrone » (diapositive) : le registre d'état est synchrone, c'est la sortie qui dépend directement de l'entrée.
+- Oublier le reset ou une transition.
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Machine_de_Moore" titre="Wikipédia, Machine de Moore" />
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Machine_de_Mealy" titre="Wikipédia, Machine de Mealy" />
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="cc5" />

@@ -1,0 +1,61 @@
+export const metadata = {
+  title: "Résumé du chapitre 6 — FPGA",
+  description: "Formules, méthodes, astuces, pièges, ressources externes et quiz du chapitre 6.",
+};
+
+# Résumé du chapitre 6 — FPGA
+
+<p className="sub">Chapitre de culture technique : vocabulaire, architecture d'un FPGA et flot de conception.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Terme</th>
+<th>À retenir</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>ASIC</td><td>circuit spécifique, coût très élevé, grands volumes</td></tr>
+<tr><td>PLD / CPLD / FPGA</td><td>$100$–$200$ portes / $5$–$100$ k portes / plus de $1$ M portes</td></tr>
+<tr><td>LUT à $n$ entrées</td><td>mémoire de $2^n$ bits</td></tr>
+<tr><td>CLB (Xilinx) / ALM (Altera)</td><td>élément logique de base</td></tr>
+<tr><td>SRAM</td><td>reprogrammable mais volatile</td></tr>
+<tr><td>Bitstream</td><td>configuration du FPGA</td></tr>
+<tr><td>Soft-core / hard-core</td><td>processeur en VHDL / gravé dans le silicium</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="essentiel">L'essentiel</h2>
+
+- SoC (ASIC) : performant mais figé ; SoPC (FPGA) : reconfigurable, prototypage rapide, intégration moindre.
+- Un FPGA : blocs logiques, blocs d'E/S, interconnexions programmables, blocs DSP et mémoires.
+- Flot : HDL, synthèse, netlist, mapping, placement, routage, bitstream.
+- Configuration : master (le FPGA charge depuis une mémoire, production) ou slave (chargé de l'extérieur, développement).
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Combien de LUT4 pour une fonction de plus de $4$ entrées ? Plusieurs, interconnectées.
+2. Choisir la cible : volumes élevés $\to$ ASIC ; prototype ou volumes faibles $\to$ FPGA ; calcul intensif $\to$ blocs DSP.
+3. Soft-core pour la flexibilité, hard-core pour la performance.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- LUT à $n$ entrées : $2^n$ bits (pas $n^2$).
+- SRAM $\neq$ non volatile.
+- Anti-fusible : programmable une seule fois.
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Field-programmable_gate_array" titre="Wikipédia, FPGA" />
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="cc6" />

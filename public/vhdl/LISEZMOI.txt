@@ -1,0 +1,4 @@
+Sources VHDL des ateliers et du cours (simulés avec GHDL, VHDL-2008).
+Exemple : ghdl -a --std=08 half_add.vhd full_add.vhd rca_4bit.vhd add_mult_numeric.vhd tb_comb.vhd && ghdl -e --std=08 tb_comb && ghdl -r --std=08 tb_comb
+Séquentiel : bascule_d.vhd shift_reg.vhd count_8.vhd decod.vhd detecteurs.vhd tb_seq.vhd (top : tb_seq)
+Chapitre 4 : ch4.vhd (top : tb_ch4) ; banc du demi-additionneur : tb_half_adder.vhd (avec half_add.vhd)

@@ -1,0 +1,172 @@
+export const metadata = {
+  title: "Ch. 3 — Le langage VHDL : fondements",
+  description: "Cours de M. Cherif, O. Ben Rhouma, F. Belakhdher (Sup'Com, 2024) · définition de VHDL, entité et architecture, types std_logic, affectations, instructions concurrentes et séquentielles, flot de conception.",
+};
+
+# Chapitre 3 — Le langage VHDL : fondements
+
+<p className="sub">Cours « Circuits et systèmes numériques, partie 2 : langage VHDL » de M. Cherif, O. Ben Rhouma et F. Belakhdher (Sup'Com, septembre 2024). Les codes de ce chapitre ont été compilés et simulés avec GHDL.</p>
+
+<h2 id="introduction">1. Qu'est-ce que le VHDL ?</h2>
+
+<b>VHDL</b> (<i>VHSIC Hardware Description Language</i>, VHSIC : Very High Speed Integrated Circuit) est un langage de <b>description matérielle</b> : il décrit la structure et le comportement de systèmes numériques destinés à être <b>simulés</b> puis <b>implantés</b> dans un ASIC (circuit intégré spécifique) ou un FPGA (circuit programmable). Il a été développé à partir de 1983 par le département de la Défense américain, sur la base d'Ada, et normalisé IEEE 1076 (1987, 1993, 200x). L'autre langage courant est Verilog (IEEE 1364, proche du C).
+
+<Note>
+
+VHDL <b>n'est pas un langage de programmation</b> : un programme logiciel s'exécute ligne par ligne, une description VHDL décrit des circuits qui fonctionnent <b>en parallèle</b>. Un processus n'« appelle » pas un autre : il est connecté à lui par des signaux, comme des fils.
+
+</Note>
+
+<h2 id="concepts">2. Les cinq concepts de base</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Entité (<i>entity</i>)</td><td>vue externe d'un système : la « boîte noire » et ses ports</td></tr>
+<tr><td>Architecture</td><td>vue interne : ce que contient la boîte</td></tr>
+<tr><td>Processus (<i>process</i>)</td><td>élément de calcul de base du simulateur ; les processus s'exécutent en parallèle</td></tr>
+<tr><td>Signal</td><td>représente un fil d'interconnexion entre processus</td></tr>
+<tr><td>Variable</td><td>objet qui retient une valeur pendant la durée d'un processus</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Une entité doit toujours être associée à au moins une architecture. Un fichier porte le nom de l'entité (`my_fct.vhd`).
+
+<h2 id="entite">3. Entité et ports</h2>
+
+```vhdl
+entity my_fct is
+  port ( A : in  bit;
+         B : in  bit;
+         S : in  bit;
+         X : out bit;
+         Y : out bit );      -- pas de « ; » après la dernière déclaration
+end my_fct;
+```
+
+- Modes : `in` (entrée), `out` (sortie), `inout` (bidirectionnel), `buffer` (sortie relue). Le cours utilise `in` et `out`.
+- L'ordre des ports est libre, mais il compte pour une association par position dans un `port map`.
+- Le dernier port n'est pas suivi d'un point-virgule ; la parenthèse fermante l'est.
+
+<h3 id="types">Types</h3>
+
+- `bit` : `'0'` ou `'1'` ; `bit_vector` : bus de bits ; `boolean` : `FALSE`, `TRUE` ; `integer` : entier sur $32$ bits ; `character`.
+- <b>`std_logic`</b> (bibliothèque `IEEE.std_logic_1164`) : type de référence pour la synthèse et la simulation, à <b>9 valeurs</b> :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Valeur</th>
+<th>Sens</th>
+<th>Valeur</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>`'0'`</td><td>$0$ fort</td><td>`'L'`</td><td>$0$ faible</td></tr>
+<tr><td>`'1'`</td><td>$1$ fort</td><td>`'H'`</td><td>$1$ faible</td></tr>
+<tr><td>`'Z'`</td><td>haute impédance</td><td>`'W'`</td><td>inconnu faible</td></tr>
+<tr><td>`'U'`</td><td>non initialisé</td><td>`'-'`</td><td>indifférent</td></tr>
+<tr><td>`'X'`</td><td>inconnu (conflit de pilotes)</td><td></td><td></td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+En <b>synthèse</b> on ne retient en pratique que `'0'`, `'1'` et `'Z'` ; les autres valeurs servent en <b>simulation</b> à détecter des erreurs (signal jamais initialisé : `'U'`, deux pilotes en conflit : `'X'`).
+
+- `std_logic_vector(3 downto 0)` : vecteur de $4$ bits indicés de $3$ (poids fort) à $0$ ; `(0 to 3)` indexe dans l'autre sens. L'écriture `downto` est la convention usuelle.
+
+Avant l'entité on déclare les bibliothèques :
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+```
+
+<h2 id="architecture">4. Architecture et affectations</h2>
+
+```vhdl
+architecture nom_arch of nom_entite is
+  -- déclarations : signaux, constantes, composants (avant begin)
+begin
+  -- instructions concurrentes (après begin)
+end nom_arch;
+```
+
+- <b>Avant `begin`</b> : zone de déclaration (les signaux internes ne peuvent être déclarés qu'ici). <b>Après `begin`</b> : partie « exécutable ». Toute instruction se termine par `;`. Les commentaires commencent par `--`.
+- <b>Affectation d'un signal :</b> `<=`. <b>Affectation d'une variable :</b> `:=` (valeur immédiate). Les opérateurs `and`, `or`, `nand`, `nor`, `xor`, `not` sont prédéfinis ; `&` concatène des vecteurs.
+
+```vhdl
+architecture Behavioral of half_add is
+begin
+  S <= A xor B;   -- la somme est un OU exclusif
+  C <= A and B;   -- la retenue est un ET
+end Behavioral;
+```
+
+Une affectation concurrente `c <= a and b;` est évaluée en permanence : la valeur de `c` suit dynamiquement `a and b`, comme une porte ET câblée. Concaténation : si `x = "1010"` et `y = "1100"`, alors `z <= x & y;` donne `z = "10101100"` ($4$ bits de `x` suivis des $4$ bits de `y`).
+
+<Piege>
+
+Une diapositive du cours affirme que pour `a <= '1'` et `b <= '0'` on obtient `c <= 'Z'` avec `c <= a and b`. C'est inexact : la fonction ET de la bibliothèque donne `'1' and '0' = '0'` ; `'Z'` n'apparaît que si un signal est piloté en haute impédance. (Vérifié en simulation.)
+
+</Piege>
+
+<h2 id="processus-implicite-explicite">5. Instructions concurrentes et séquentielles</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Concurrentes (processus implicite)</th>
+<th>Séquentielles (processus explicite)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Où</td><td>directement dans l'architecture</td><td>à l'intérieur d'un `process`</td></tr>
+<tr><td>Exécution</td><td>« en même temps », à chaque changement d'un opérande</td><td>les unes après les autres, dans l'ordre</td></tr>
+<tr><td>Instructions</td><td>`<=`, `when … else`, `with … select`, `generate`</td><td>`if`, `case`, boucles, `wait`</td></tr>
+<tr><td>Usage typique</td><td>logique combinatoire simple</td><td>logique séquentielle (horloge, ordre), comportements complexes</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+À retenir : <b>implicite $\to$ combinatoire</b> (le signal suit directement une expression), <b>explicite $\to$ séquentiel</b> (on contrôle l'horloge et l'ordre). Au sein d'un `process`, les instructions sont exécutées dans l'ordre ; entre processus, tout est parallèle.
+
+<h2 id="modeles">6. Modèles comportemental et structurel</h2>
+
+- <b>Comportemental :</b> décrit <i>ce que fait</i> le circuit, par des algorithmes (`process`, `if`, `case`, boucles). C'est la description du fonctionnement logique.
+- <b>Structurel :</b> décrit <i>comment il est construit</i> : interconnexion de composants (portes, bascules, modules) par `component` et `port map`.
+
+Les deux approches se combinent dans un même projet. Elles correspondent à deux vues d'un même module : le comportemental pour décrire une fonction simple, le structurel pour assembler des blocs (voir le chapitre 4).
+
+<h2 id="flot">7. Du code au circuit</h2>
+
+Le flot de conception : <b>saisie</b> VHDL $\to$ <b>simulation fonctionnelle</b> (test bench) $\to$ <b>synthèse</b> (production d'une <i>netlist</i> : liste de composants logiques et de leurs connexions) $\to$ placement et routage $\to$ génération du fichier de configuration du FPGA (<i>bitstream</i>). La partie de VHDL qui sert à tester (test bench, `wait for`, lecture de fichiers) n'est <b>pas synthétisable</b>.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cc3" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="cc3" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/circuits/cours/cours-vhdl-fsm-fpga.pdf" titre="Cours : langage VHDL, machines à états, FPGA (septembre 2024)">157 diapositives ; le VHDL occupe les premières, puis viennent les machines à états et les FPGA.</Ressource>
+
+</Ressources>

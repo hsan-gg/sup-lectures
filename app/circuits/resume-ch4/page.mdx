@@ -1,0 +1,70 @@
+export const metadata = {
+  title: "Résumé du chapitre 4 — VHDL : modélisation",
+  description: "Formules, méthodes, astuces, pièges, ressources externes et quiz du chapitre 4.",
+};
+
+# Résumé du chapitre 4 — VHDL : modélisation
+
+<p className="sub">Processus, multiplexeurs, additionneurs, composants et banc de test : les ateliers 1 à 4 en pratique.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Besoin</th>
+<th>Écriture</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Multiplexeur</td><td>`when … else` ou `case … when … others`</td></tr>
+<tr><td>Bascule</td><td>`process (CLK)` + `rising_edge(CLK)`</td></tr>
+<tr><td>Additionneur avec retenue</td><td>étendre les opérandes (`resize` ou `'0' &`)</td></tr>
+<tr><td>Sous-circuit</td><td>`component` puis `port map`</td></tr>
+<tr><td>N instances</td><td>`for … generate`</td></tr>
+<tr><td>Largeur paramétrable</td><td>`generic (N : integer := 4)`</td></tr>
+<tr><td>Test</td><td>banc sans ports, `wait for`, `assert`</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="essentiel">L'essentiel</h2>
+
+- Un processus se réveille quand un signal de sa liste de sensibilité change.
+- `case` exige `when others` (`std_logic` a $9$ valeurs).
+- Signal : mis à jour à la fin du processus ; variable : immédiat.
+- `numeric_std` : `unsigned`, `signed`, conversions `to_integer`, `to_unsigned`.
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Mux :</b> `when … else` pour une condition simple, `case` pour plusieurs branches.
+2. <b>Séquentiel :</b> processus sensible à `CLK` (et `RST` si asynchrone), `rising_edge`, affectations de signaux.
+3. <b>Structurel :</b> déclarer le composant, des signaux internes, instancier avec `port map` par nom.
+4. <b>Banc de test :</b> instancier le DUT, générer l'horloge et les stimuli dans des processus, vérifier avec `assert`.
+
+<h2 id="astuces">Astuces</h2>
+
+- Associer par nom (`A => sa`) plutôt que par position.
+- Un banc qui vérifie lui-même (`assert`) évite de lire les chronogrammes.
+- Pour boucler sur des bits : `for i in 0 to 3 generate`.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Liste de sensibilité incomplète dans un processus combinatoire.
+- `if` sans `else` : un verrou (<i>latch</i>) non voulu.
+- Additionner sur $8$ bits et attendre une retenue.
+- Mélanger `:=` et `<=`.
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="simulation" href="https://ghdl.github.io/ghdl/" titre="GHDL">tester les bancs de test du cours.</Ressource>
+<Ressource type="simulation" href="https://www.edaplayground.com/" titre="EDA Playground" />
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="cc4" />

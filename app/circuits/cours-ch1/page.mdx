@@ -1,0 +1,143 @@
+export const metadata = {
+  title: "Ch. 1 — Logique combinatoire",
+  description: "Rappels et méthodes de logique combinatoire : algèbre de Boole, formes canoniques, Karnaugh, multiplexeurs, décodeurs, additionneurs, soustracteurs, multiplieur.",
+};
+
+# Chapitre 1 — Logique combinatoire
+
+<p className="sub">Circuits et systèmes numériques, INDP1 · partie 1 du cours (la partie 2 du support du Drive est le VHDL). Ce chapitre rassemble les méthodes utilisées dans le TD 1, le recueil d'exercices et les examens ; les résultats chiffrés ont été vérifiés par programme.</p>
+
+<h2 id="boole">1. Variables, fonctions et algèbre de Boole</h2>
+
+Une <b>fonction logique</b> de $n$ variables binaires est entièrement décrite par sa <b>table de vérité</b> ($2^n$ lignes). Opérateurs : ET ($A\cdot B$), OU ($A+B$), NON ($\overline{A}$), OU exclusif ($A\oplus B=\overline{A}B+A\overline{B}$), NON-ET et NON-OU.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Loi</th>
+<th>Forme</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Éléments neutres et absorbants</td><td>$A+0=A$, $A\cdot1=A$, $A+1=1$, $A\cdot0=0$</td></tr>
+<tr><td>Idempotence, complément</td><td>$A+A=A$, $A\cdot A=A$, $A+\overline{A}=1$, $A\cdot\overline{A}=0$</td></tr>
+<tr><td>Absorption</td><td>$A+AB=A$, $A(A+B)=A$, $A+\overline{A}B=A+B$</td></tr>
+<tr><td>Distributivité (double)</td><td>$A(B+C)=AB+AC$, $A+BC=(A+B)(A+C)$</td></tr>
+<tr><td>De Morgan</td><td>$\overline{A+B}=\overline{A}\,\overline{B}$, $\overline{AB}=\overline{A}+\overline{B}$</td></tr>
+<tr><td>Consensus</td><td>$AB+\overline{A}C+BC=AB+\overline{A}C$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Note>
+
+Pour <b>complémenter une expression</b> sans la simplifier : échanger ET et OU et complémenter chaque variable (De Morgan), en conservant l'ordre des priorités.
+
+</Note>
+
+<h2 id="canoniques">2. Formes canoniques</h2>
+
+- <b>Première forme canonique</b> (somme de produits) : somme des <b>mintermes</b>, un produit de toutes les variables pour chaque ligne où $F=1$. Notation $F=\sum m(\dots)$.
+- <b>Seconde forme canonique</b> (produit de sommes) : produit des <b>maxtermes</b>, une somme de toutes les variables (complémentées) pour chaque ligne où $F=0$. Notation $F=\prod M(\dots)$.
+
+Exemple : le circuit majoritaire sur 3 variables ($Y=1$ si au moins deux entrées valent $1$) vaut $1$ aux lignes $011,101,110,111$, soit $Y=\sum m(3,5,6,7)$.
+
+<h2 id="karnaugh">3. Simplification par tableau de Karnaugh</h2>
+
+1. Remplir le tableau (ordre de Gray des lignes et des colonnes : $00,01,11,10$).
+2. Regrouper les $1$ en <b>rectangles de $2^k$ cases</b>, les plus grands possibles, en s'aidant des bords qui se touchent (le tableau est un tore) et des cases <b>indifférentes</b> (X) utilisées seulement si elles agrandissent un groupe.
+3. Chaque groupe donne un produit où ne restent que les variables constantes sur le groupe ; $F$ est la somme des produits.
+4. Pour une forme <b>conjonctive</b>, regrouper les $0$ : on obtient $\overline{F}$ simplifiée, puis on complémente (ou on lit les sommes).
+
+Exemples vérifiés :
+
+- <b>Majoritaire à 3 variables :</b> $Y=AB+AC+BC$.
+- <b>Majoritaire à 4 variables</b> ($Y=1$ si au moins trois entrées valent $1$) : $Y=AB(C+D)+CD(A+B)=ABC+ABD+ACD+BCD$.
+- <b>Contrôle de qualité de boîtes</b> (poids $P$, diamètre $D$, hauteur $H$ ; $1$ = correct) : $A=P(D+H)$ ; $B=P\overline{D}\,\overline{H}+\overline{P}(D+H)$ ; $C=\overline{P}\,\overline{D}\,\overline{H}$. Les trois sorties sont exclusives : exactement une vaut $1$ pour chaque combinaison.
+- <b>Reste de la division par 4</b> d'un nombre $x=(x_3x_2x_1x_0)_2$ : $r=x\bmod4=(x_1x_0)_2$, donc $r_1=x_1$ et $r_0=x_0$ (examen 2023) : les deux bits de poids faible suffisent.
+
+<Piege>
+
+Un groupe doit contenir $1$, $2$, $4$, $8$… cases, jamais $3$ ou $6$. Ne pas oublier les groupes qui « font le tour » du tableau, et ne pas utiliser une case indifférente qui n'agrandit aucun groupe.
+
+</Piege>
+
+<h2 id="mux">4. Multiplexeurs et décodeurs</h2>
+
+<Def>
+
+Un <b>multiplexeur</b> $2^n\to1$ possède $2^n$ entrées de données $E_i$, $n$ entrées de sélection et une sortie : $S=E_i$ où $i$ est la valeur binaire de la sélection. Un <b>décodeur</b> $n\to2^n$ met à $1$ une seule de ses $2^n$ sorties, celle dont l'indice est la valeur de l'entrée (avec éventuellement une entrée de validation).
+
+</Def>
+
+<h3 id="realiser-mux">Réaliser une fonction avec un multiplexeur</h3>
+
+1. Un multiplexeur $2^n\to1$ réalise <b>toute</b> fonction de $n$ variables : on place les variables sur la sélection et on met sur chaque entrée $E_i$ la valeur de la table de vérité ($0$ ou $1$).
+2. Pour économiser des variables, un multiplexeur $2^{n-1}\to1$ réalise une fonction de $n$ variables : on sélectionne avec $n-1$ variables et chaque entrée reçoit $0$, $1$, la dernière variable ou son complément.
+
+Exemple (TD 1, exercice 2) : $f(a,b,c)=\overline{a}+\overline{b}\,\overline{c}$. Table : $f=1$ pour $abc=000,001,010,011,100$. Avec un multiplexeur $8\to1$ (sélection $abc$) : $E=(1,1,1,1,1,0,0,0)$. Avec un multiplexeur $4\to1$ (sélection $ab$) : $E_{00}=1$, $E_{01}=1$, $E_{10}=\overline{c}$, $E_{11}=0$.
+
+Exemple (additionneur complet avec deux multiplexeurs $8\to1$, examen 2025/26) : sélection $ABC$, somme $S=A\oplus B\oplus C$ : $E=(0,1,1,0,1,0,0,1)$ ; retenue : $E=(0,0,0,1,0,1,1,1)$.
+
+<h2 id="additionneurs">5. Arithmétique combinatoire</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Circuit</th>
+<th>Équations</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Demi-additionneur</td><td>$S=A\oplus B$, $C=AB$</td></tr>
+<tr><td>Additionneur complet</td><td>$S=A\oplus B\oplus C_{in}$, $C_{out}=AB+C_{in}(A\oplus B)$ (deux demi-additionneurs et un OU)</td></tr>
+<tr><td>Demi-soustracteur ($A-B$)</td><td>$D=A\oplus B$, $R=\overline{A}B$ (emprunt)</td></tr>
+<tr><td>Demi-additionneur/soustracteur (commande $C$)</td><td>$S=A\oplus B$, $R=B\,(A\oplus C)$ : $C=0$ addition, $C=1$ soustraction</td></tr>
+<tr><td>Additionneur/soustracteur complet</td><td>$S=R_e\oplus A\oplus B$, $R_s=B\,(A\oplus C)+R_e\,(A\oplus B\oplus C)$</td></tr>
+<tr><td>Multiplieur $2\times2$</td><td>$P_0=a_0b_0$, $P_1=a_1b_0\oplus a_0b_1$, $P_2=a_1b_1\oplus(a_1b_0\cdot a_0b_1)$, $P_3=a_1b_1\cdot a_1b_0\cdot a_0b_1$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Un additionneur à propagation de retenue (<i>ripple carry</i>) de $N$ bits met $N$ additionneurs complets en cascade, la retenue de sortie de l'étage $i$ étant la retenue d'entrée de l'étage $i+1$. Si chaque étage met $2T$ à répondre, le retard est $2NT$ : il croît linéairement avec $N$. Le TD construit l'additionneur/soustracteur 4 bits en cascadant quatre cellules « additionneur/soustracteur complet » : la retenue (ou l'emprunt) de sortie $R_s$ de l'étage $i$ alimente $R_e$ de l'étage $i+1$, avec la même commande $C$ sur tous les étages. Variante usuelle (complément à $2$) : $A-B=A+\overline{B}+1$, obtenue en faisant passer $B$ par des OU exclusifs commandés par $C$ et en prenant $C$ comme retenue d'entrée de l'étage 0.
+
+<Note>
+
+Les formules ci-dessus (soustracteur, multiplieur, majoritaire, additionneur à multiplexeurs) ont été vérifiées sur toute leur table de vérité. Le multiplieur par la méthode des produits partiels : $(a_1a_0)\times(b_1b_0)=a_1b_1\,2^2+(a_1b_0+a_0b_1)\,2^1+a_0b_0$, ce qui explique la structure en demi-additionneurs.
+
+</Note>
+
+<Piege>
+
+TD 1, exercice 5, question 3 : le corrigé du Drive écrit $S_3=\overline{S_1}\,\overline{S_0}\,\overline{C}+\ldots$ puis la ligne suivante $\overline{A}BC+AB+A\overline{B}C$ : le premier terme doit être $\overline{S_1}\,\overline{S_0}\,C$ ($\overline{S_1}\,\overline{S_0}=B\overline{A}$). Le corrigé de l'examen 2025/26 écrit correctement $C$.
+
+</Piege>
+
+<h2 id="methode-synthese">6. Méthode générale de synthèse</h2>
+
+1. Traduire l'énoncé en <b>table de vérité</b> (nommer les entrées et les sorties, fixer le sens de chaque valeur).
+2. Simplifier chaque sortie (Karnaugh).
+3. Dessiner le <b>logigramme</b> (ET, OU, NON) ou le convertir en portes NON-ET seules (De Morgan : $\overline{\overline{AB}\ \overline{CD}}=AB+CD$) ou NON-OU seules.
+4. Vérifier sur quelques lignes de la table.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="cc1" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="cc1" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/circuits/cours/recueil-logique-combinatoire.pdf" titre="Recueil d'exercices sur les propriétés des variables et fonctions logiques">énoncés (formes canoniques, Karnaugh à 3, 4 et 5 variables, logigrammes) puis corrigés, 18 pages.</Ressource>
+
+<Ressource type="cours" href="/pdf/circuits/td/td1-corrige-officiel.pdf" titre="TD 1 corrigé (logique combinatoire)">majoritaire, multiplexeurs, additionneur/soustracteur, multiplieur, contrôle de qualité.</Ressource>
+
+</Ressources>

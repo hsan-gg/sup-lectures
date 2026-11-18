@@ -1,0 +1,34 @@
+export const metadata = {
+  title: "Examen du 5 janvier 2024",
+  description: "Commande d'un moteur pas à pas à huit positions avec quatre bascules D : table de séquencement, équations, deux sens de rotation et commande de sens.",
+};
+
+# Examen du 5 janvier 2024
+
+<p className="sub">Circuits et fonctions électroniques, INDP1, 1 h 30, sans documents. Partie 1 (10 points) : circuits et opérateurs numériques, commande d'un moteur pas à pas ; partie 2 (10 points) : circuits analogiques (non traitée ici). Le corrigé du Drive de la partie numérique est une image.</p>
+
+## Énoncé
+
+<PdfDoc src="/pdf/circuits/exam/exam-2024-enonce.pdf" titre="Examen du 5 janvier 2024 (énoncé, 7 pages)" />
+
+## Corrigé de la partie numérique (Drive)
+
+<Figure src="/pdf/circuits/exam/exam-2024-corrige-numerique.jpg" alt="Corrigé manuscrit de la partie numérique : table de la bascule D, séquence des huit positions, tables de Karnaugh des entrées D1 à D4 dans les deux sens de rotation, équations globales avec la commande C">Corrigé de la partie numérique du Drive (image).</Figure>
+
+## Énoncé de la partie numérique et solution
+
+Un rotor aimanté et quatre bobines $B_1\dots B_4$ commandées par les sorties $Q_i$ de quatre bascules D (front montant), câblées en compteur synchrone ; la rotation se fait sur $8$ positions.
+
+1. Table de transition de la bascule D : $Q^-\to Q^+$ égal à $D$ ($0\to0$ : $D=0$ ; $0\to1$ : $D=1$ ; $1\to0$ : $D=0$ ; $1\to1$ : $D=1$).
+2. Séquence $Q_1Q_2Q_3Q_4$ en sens direct ($Q_4$ de poids faible) : $1000,\ 1100,\ 0100,\ 0110,\ 0010,\ 0011,\ 0001,\ 1001$, puis retour à $1000$ (positions P1 à P8).
+3. Équations (huit états utilisés, les autres indifférents) : $D_1=\overline{Q_2}\,\overline{Q_3}$, $D_2=\overline{Q_3}\,\overline{Q_4}$, $D_3=\overline{Q_1}\,\overline{Q_4}$, $D_4=\overline{Q_1}\,\overline{Q_2}$.
+4. Sens inverse : $D_1=\overline{Q_3}\,\overline{Q_4}$, $D_2=\overline{Q_1}\,\overline{Q_4}$, $D_3=\overline{Q_1}\,\overline{Q_2}$, $D_4=\overline{Q_2}\,\overline{Q_3}$.
+5. Avec la commande $C$ ($1$ : direct) : $D_1=\overline{Q_3}\,(C\,\overline{Q_2}+\overline{C}\,\overline{Q_4})$, $D_2=\overline{Q_4}\,(C\,\overline{Q_3}+\overline{C}\,\overline{Q_1})$, $D_3=\overline{Q_1}\,(C\,\overline{Q_4}+\overline{C}\,\overline{Q_2})$, $D_4=\overline{Q_2}\,(C\,\overline{Q_1}+\overline{C}\,\overline{Q_3})$.
+
+La séquence et les équations du corrigé ont été relues sur l'image puis vérifiées par programme sur les huit positions dans les deux sens.
+
+<Note>
+
+La séquence des huit positions vient de la figure de l'énoncé (non reproduite dans le texte) et du corrigé : elle correspond à un fonctionnement en demi-pas. Méthode : écrire la table des $8$ transitions, remplir un Karnaugh par bascule en mettant des X sur les $8$ états inutilisés.
+
+</Note>

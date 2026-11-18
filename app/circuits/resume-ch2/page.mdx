@@ -1,0 +1,85 @@
+export const metadata = {
+  title: "Résumé du chapitre 2 — Logique séquentielle",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens, ressources externes et quiz du chapitre 2.",
+};
+
+# Résumé du chapitre 2 — Logique séquentielle
+
+<p className="sub">Les compteurs à bascules JK tombent à chaque examen : analyser un compteur donné (équations, table de succession, cycle) ou en synthétiser un.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Bascule</th>
+<th>Équation</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>D</td><td>$Q^+=D$</td></tr>
+<tr><td>JK</td><td>$Q^+=J\overline{Q}+\overline{K}Q$</td></tr>
+<tr><td>T</td><td>$Q^+=T\oplus Q$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>$Q^-\to Q^+$</th>
+<th>$J$</th>
+<th>$K$</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$0\to0$</td><td>$0$</td><td>X</td></tr>
+<tr><td>$0\to1$</td><td>$1$</td><td>X</td></tr>
+<tr><td>$1\to0$</td><td>X</td><td>$1$</td></tr>
+<tr><td>$1\to1$</td><td>X</td><td>$0$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="essentiel">L'essentiel</h2>
+
+- $J=K=1$ : la bascule change d'état à chaque front ; $J=K=0$ : elle mémorise.
+- Compteur modulo $N$ avec $n$ bascules : $2^{n-1}<N\le2^n$.
+- Décalage : $D_i=Q_{i-1}$ ; chargement ou décalage : $D_i=S\,E_i+\overline{S}\,Q_{i-1}$.
+- Compteurs rencontrés : modulo 7 (TD 2 ex. 2), modulo 10 (ex. 3), modulo 12 (examen 2023), cycle $1\to3\to4\to6\to7$ (ex. 1).
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Analyse :</b> lire $J_i,K_i$ ; pour chaque état calculer $J_i,K_i$ puis $Q^+$ ; suivre le cycle ; en déduire le modulo.
+2. <b>Synthèse :</b> table des transitions, entrées $J,K$ avec la table d'excitation, Karnaugh de chaque entrée, vérifier les états hors cycle.
+3. <b>Chronogramme :</b> changer l'état au front actif ; $Q_0$ bascule à chaque front, $Q_1$ tous les deux fronts selon les équations.
+4. <b>Multifonction :</b> déterminer les entrées pour chaque cas de $(a,b)$ puis les regrouper avec $a\oplus b$ et $\overline{a}\,\overline{b}$.
+
+<h2 id="astuces">Astuces</h2>
+
+- Quand la bascule garde $0$ : $J=0$, $K$ indifférent ; quand elle garde $1$ : $K=0$, $J$ indifférent.
+- Les états hors cycle sont des cases indifférentes pour Karnaugh, mais vérifier ensuite qu'ils rejoignent le cycle.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Calculer l'état suivant avec les valeurs <b>avant</b> le front pour toutes les bascules.
+- Front montant ou descendant : même équation, seul l'instant change.
+- Oublier de revenir au premier état : le modulo est le nombre d'états du cycle.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="circuits" themes={["cptr", "reg"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Bascule_(circuit_logique)" titre="Wikipédia, Bascule (circuit logique)">D, JK, T et leurs équations.</Ressource>
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="cc2" />

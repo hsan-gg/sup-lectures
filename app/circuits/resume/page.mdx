@@ -1,0 +1,54 @@
+export const metadata = {
+  title: "Résumés et statistiques d'examens",
+  description: "Un résumé par chapitre avec méthodes, astuces, pièges, ressources externes et quiz, et la fréquence des thèmes dans les examens de 2023 à 2026.",
+};
+
+# Résumés et statistiques d'examens
+
+<p className="sub">Un résumé par chapitre : l'essentiel, les méthodes, les astuces, les pièges, la fréquence aux examens, des ressources externes et un quiz interactif.</p>
+
+<Cards>
+
+<Card href="/circuits/resume-ch1" titre="Ch. 1 — Combinatoire">Boole, Karnaugh, multiplexeurs, arithmétique</Card>
+
+<Card href="/circuits/resume-ch2" titre="Ch. 2 — Séquentielle">Bascules, compteurs, registres</Card>
+
+<Card href="/circuits/resume-ch3" titre="Ch. 3 — VHDL : fondements">Entité, architecture, types</Card>
+
+<Card href="/circuits/resume-ch4" titre="Ch. 4 — VHDL : modélisation">Processus, composants, test bench</Card>
+
+<Card href="/circuits/resume-ch5" titre="Ch. 5 — Machines à états">Moore, Mealy, détecteur 101</Card>
+
+<Card href="/circuits/resume-ch6" titre="Ch. 6 — FPGA">LUT, CLB, flot de conception</Card>
+
+</Cards>
+
+<h2 id="frequence">Ce qui tombe à l'examen</h2>
+
+<Frequence source="circuits" />
+
+Sur les 4 sujets du Drive, les <b>compteurs synchrones</b> tombent dans chacun (quatre sujets sur quatre, à raison d'un à deux exercices) et la logique combinatoire (tables, multiplexeurs, qualité) dans trois d'entre eux ; les registres à décalage une fois (octobre 2024) et l'arithmétique combinatoire une fois (2025/26). Aucun sujet du Drive ne contient de VHDL, de machine à états ou de FPGA : ces chapitres sont a priori évalués en atelier, ce que je ne peux pas vérifier. Quatre sujets sont une base mince : ce sont des constats sur le passé.
+
+<Note>
+
+Les exercices des examens de 2024/25 et 2025/26 sont ceux des TD 1 et 2, mot pour mot. Refaire les TD, c'est refaire les examens.
+
+</Note>
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="simulation" href="https://ghdl.github.io/ghdl/" titre="GHDL">simulateur VHDL libre : compiler et simuler les codes du cours sans Vivado.</Ressource>
+
+<Ressource type="simulation" href="https://www.edaplayground.com/" titre="EDA Playground">simulation VHDL et Verilog dans le navigateur.</Ressource>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Table_de_Karnaugh" titre="Wikipédia, Table de Karnaugh" />
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/VHDL" titre="Wikipédia, VHDL" />
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Field-programmable_gate_array" titre="Wikipédia, FPGA" />
+
+</Ressources>
+
+Les liens ont été ouverts le 18 novembre 2026 ; je n'ai pas évalué leur contenu en détail et n'ai pas cherché de vidéo en français.
