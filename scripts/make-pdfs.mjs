@@ -14,6 +14,7 @@ const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 // Cible : "signal/td1" -> page /print/td1 -> public/pdf/signal/td/td1-corrige.pdf
 const targets = {
   "signal/td1": { page: "/print/td1", pdf: "public/pdf/signal/td/td1-corrige.pdf" },
+  "signal/td1-commun1": { page: "/print/td1-commun1", pdf: "public/pdf/signal/td/td1-commun1-corrige.pdf" },
 };
 const wanted = process.argv.slice(2);
 const list = wanted.length ? wanted : Object.keys(targets);

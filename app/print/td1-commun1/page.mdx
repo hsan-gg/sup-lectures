@@ -1,0 +1,166 @@
+export const metadata = {
+  title: "TD Commun 1 — fiche (corrigé)",
+};
+
+# TD Commun 1 — corrigé
+
+<p className="sub">Fiche « TD Commun en Traitement du Signal » (Sup'Com) : exercices 1 à 5. Convention : $\Gamma_{xy}(\tau)=\int x^*(t)\,y(t+\tau)\,dt$.</p>
+
+<Exercice page="signal/td1-commun1" id="ex11">
+
+<h3 id="ex11">TD Commun 1 — Exercice 1</h3>
+
+<Enonce>
+
+$x[0]=1$, $x[1]=-1$. Construire $R_x[n]$.
+
+</Enonce>
+
+<Indices>
+
+<Indice>$R_x[n]=\sum_kx[k]x[k+n]$ : avec deux points, seuls $n=-1,0,1$ donnent un recouvrement.</Indice>
+
+<Indice>$R_x[0]$ est l'énergie, et $R_x$ est paire.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+$R_x[n]=\sum_kx[k]x[k+n]$ : $R_x[0]=1+1=2$, $R_x[\pm1]=1\cdot(-1)=-1$, et 0 ailleurs. Donc $R_x=[-1,\ \underline{2},\ -1]$.
+
+<Reponse>$R_x=[-1,\ \underline{2},\ -1]$</Reponse>
+
+<Methode>Pour une suite finie, faire glisser une copie sur l'autre et sommer les produits des points qui se recouvrent.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1-commun1" id="ex17">
+
+<h3 id="ex17">TD Commun 1 — Exercice 2</h3>
+
+<Enonce>
+
+$x(t)=1$ sur $[-2T,0]$, $-2$ sur $[0,T]$. Autocorrélation, énergie, spectre d'amplitude (deux méthodes).
+
+</Enonce>
+
+<Indices>
+
+<Indice>Écris $x=p_1-2p_2$ avec deux portes, puis développe $\Gamma_{xx}$ par bilinéarité.</Indice>
+
+<Indice>L'autocorrélation est paire et affine par morceaux : calcule-la aux multiples de $T$.</Indice>
+
+<Indice>Pour le spectre, soit portes décalées, soit dérivation : $x'$ est une somme de trois Dirac.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+<b>Autocorrélation.</b> On écrit $x=p_1-2p_2$ et $\Gamma_{xx}=\Gamma_{11}+4\Gamma_{22}-2\Gamma_{12}-2\Gamma_{21}$. Pour $\tau\ge0$ (elle est paire) :
+
+$$
+\Gamma_{xx}(\tau)=\begin{cases}6T-7\tau & 0\le\tau\le T\\ -\tau & T\le\tau\le2T\\ 2\tau-6T & 2T\le\tau\le3T\\ 0 & \tau\ge3T\end{cases}
+$$
+
+<b>Énergie</b> : $E_x=\Gamma_{xx}(0)=6T$ (on vérifie : $2T\cdot1+T\cdot4$).
+
+<Figure src="/signal/td1-ex17.png" alt="Signal et autocorrélation de l'exercice 17" width={1260} height={450} />
+
+<b>Spectre, méthode 1</b> (portes décalées) : $X(f)=2T\operatorname{sinc}(2Tf)e^{j2\pi fT}-2T\operatorname{sinc}(Tf)e^{-j\pi fT}$.
+
+<b>Méthode 2</b> (dérivation) : $x'=\delta(t+2T)-3\delta(t)+2\delta(t-T)$, donc $X(f)=\dfrac{e^{j4\pi fT}-3+2e^{-j2\pi fT}}{j2\pi f}$ et
+
+$$
+|X(f)|=\frac{\sqrt{14-12\cos(2\pi fT)-6\cos(4\pi fT)+4\cos(6\pi fT)}}{2\pi|f|}.
+$$
+
+On a $X(0)=0$ (aire nulle).
+
+<Reponse>$\Gamma_{xx}(\tau)=6T-7\tau$, $-\tau$, $2\tau-6T$ sur $[0,T]$, $[T,2T]$, $[2T,3T]$ ; $E_x=6T$ ; $|X(f)|=\frac{\sqrt{14-12\cos(2\pi fT)-6\cos(4\pi fT)+4\cos(6\pi fT)}}{2\pi|f|}$</Reponse>
+
+<Methode>Pour un signal constant par morceaux : portes pour la corrélation, dérivation (sauts en Dirac) pour la TF, avec les contrôles $\Gamma(0)=E$ et $X(0)=$ aire.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1-commun1" id="ex18">
+
+<h3 id="ex18">TD Commun 1 — Exercice 3</h3>
+
+<Enonce>
+
+$x=1$ sur $]0,1[$, $y(t)=1-|t|$ sur $]-1,1[$. $\Gamma_x$, $\Gamma_y$ et $a=x*y$.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Une autocorrélation est insensible aux retards : celle de la porte est la même qu'en position centrée.</Indice>
+
+<Indice>Pour $\Gamma_y$, sépare $|\tau|\le1$ et $1\le|\tau|\le2$ selon le recouvrement des deux triangles.</Indice>
+
+<Indice>$a(t)=\int_{t-1}^t y(u)\,du$ : intègre le triangle sur une fenêtre glissante de largeur 1, en distinguant trois cas.</Indice>
+
+</Indices>
+
+<Corrige label="Corrigé">
+
+$\Gamma_x(\tau)=\operatorname{tri}(\tau)$ : la position de la porte ne change rien.
+
+$$
+\Gamma_y(\tau)=\begin{cases}\frac23-\tau^2+\frac{|\tau|^3}{2}, & |\tau|\le1\\[1mm] \frac{(2-|\tau|)^3}{6}, & 1\le|\tau|\le2\\[1mm] 0 & \text{sinon}\end{cases}
+$$
+
+$$
+a(t)=\int_{t-1}^{t}y(u)\,du=\begin{cases}\frac{(1+t)^2}{2}, & -1\le t\le0\\[1mm] \frac12+t-t^2, & 0\le t\le1\\[1mm] \frac{(2-t)^2}{2}, & 1\le t\le2\end{cases}
+$$
+
+Le support est $[-1,2]$, c'est-à-dire $[0,1]+[-1,1]$. Le maximum vaut $3/4$ en $t=1/2$ et l'aire vaut $1\times1=1$ (les aires se multiplient).
+
+<Figure src="/signal/td1-ex18.png" alt="Autocorrélations et convolution de l'exercice 18" width={1800} height={450} />
+
+<Reponse>$\Gamma_x=\operatorname{tri}(\tau)$ ; $\Gamma_y(0)=\frac23$, nulle pour $|\tau|\ge2$ ; $a$ de support $[-1,2]$, maximum $\frac34$ en $t=\frac12$, aire 1</Reponse>
+
+<Methode>Une convolution par une porte est une intégrale sur fenêtre glissante ; contrôler le support (somme des supports) et l'aire (produit des aires).</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td1-commun1" id="tdc1-4">
+
+<h3 id="tdc1-4">TD Commun 1 — Exercices 4 et 5</h3>
+
+<Enonce>
+
+Les figures 1 et 2 ne sont pas présentes dans le PDF partagé (pages blanches). Voici la méthode et les critères à appliquer à tes figures de séance.
+
+</Enonce>
+
+<Indices>
+
+<Indice>Commence par décider si chaque signal est à énergie (support borné) ou à puissance (périodique).</Indice>
+
+<Indice>Pour l'ex. 4, découpe l'axe des $\tau$ aux valeurs où les bords des deux signaux se croisent.</Indice>
+
+<Indice>Pour l'ex. 5, teste chaque courbe : parité, maximum en 0, signe de sa TF.</Indice>
+
+</Indices>
+
+<Corrige label="Méthode">
+
+<b>Ex. 4 (intercorrélation $R_{yx}$).</b> Écris chaque signal comme une combinaison de portes ou de rampes, décide énergie ou puissance (support borné ou signal périodique), puis calcule $R_{yx}(\tau)=\int y^*(t)x(t+\tau)dt$ par recouvrement, intervalle par intervalle, comme dans les ex. 1, 2 et 17. Contrôle : $|R_{yx}|\le\sqrt{E_xE_y}$.
+
+<b>Ex. 5 (reconnaître une autocorrélation).</b> Pour un signal réel, $\Gamma_{xx}$ doit être (1) <b>réelle et paire</b>, (2) <b>maximale en 0</b> ($|\Gamma(\tau)|\le\Gamma(0)$), (3) à TF <b>positive</b> (DSE ou DSP $\ge0$), (4) périodique si le signal l'est. Une courbe non paire, ou qui dépasse sa valeur en 0, est éliminée. Une courbe paire de TF négative quelque part (par exemple une porte $\operatorname{rect}(\tau)$, dont la TF $\operatorname{sinc}$ change de signe) est aussi éliminée.
+
+<Reponse>Figures absentes du PDF, donc pas de résultat chiffré : une autocorrélation réelle doit être paire, maximale en 0 et de TF positive.</Reponse>
+
+<Methode>Vérifier les propriétés nécessaires d'une autocorrélation avant tout calcul, et calculer une intercorrélation par recouvrement intervalle par intervalle.</Methode>
+
+</Corrige>
+
+</Exercice>
+

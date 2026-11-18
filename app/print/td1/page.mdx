@@ -1,11 +1,11 @@
 export const metadata = {
   title: "TD 1 — Corrélation, énergie, Fourier",
-  description: "TD commun (Abdelfatteh, Ben Jebara, Besbes, Boujemaa, Chaaben, Cherif, Siala), 19 exercices, plus la fiche « TD Commun 1 » (5 exercices, voir en bas). Convention : .",
+  description: "TD commun (Abdelfatteh, Ben Jebara, Besbes, Boujemaa, Chaaben, Cherif, Siala), 19 exercices. Convention : .",
 };
 
 # TD 1 — Corrélation, énergie, transformée de Fourier
 
-<p className="sub">TD commun (Abdelfatteh, Ben Jebara, Besbes, Boujemaa, Chaaben, Cherif, Siala), 19 exercices, plus la fiche « TD Commun 1 » (5 exercices, voir en bas). Convention : $\Gamma_{xy}(\tau)=\int x^*(t)\,y(t+\tau)\,dt$.</p>
+<p className="sub">TD commun (Abdelfatteh, Ben Jebara, Besbes, Boujemaa, Chaaben, Cherif, Siala), 19 exercices. Convention : $\Gamma_{xy}(\tau)=\int x^*(t)\,y(t+\tau)\,dt$.</p>
 
 <SolTools />
 
@@ -818,44 +818,6 @@ $$
 <Reponse>$g(t)=B\operatorname{sinc}(Bt+k)$ ; $c_k=\frac1B x(-\frac kB)$ ; $x(t)=\sum_n x(\frac nB)\operatorname{sinc}(Bt-n)$ (interpolation de Shannon)</Reponse>
 
 <Methode>Développer le spectre périodisé en série de Fourier, puis isoler la bande de base par une porte pour obtenir la formule d'interpolation.</Methode>
-
-</Corrige>
-
-</Exercice>
-
-<h2 id="tdc1">Fiche « TD Commun 1 »</h2>
-
-Exercice 1 = <a href="#ex11">ex. 11</a> ; exercice 2 = <a href="#ex17">ex. 17</a> ; exercice 3 = <a href="#ex18">ex. 18</a> (questions 1–2).
-
-<Exercice page="signal/td1" id="tdc1-4">
-
-<h3 id="tdc1-4">TD Commun 1 — Exercices 4 et 5</h3>
-
-<Enonce>
-
-Les figures 1 et 2 ne sont pas présentes dans le PDF partagé (pages blanches). Voici la méthode et les critères à appliquer à tes figures de séance.
-
-</Enonce>
-
-<Indices>
-
-<Indice>Commence par décider si chaque signal est à énergie (support borné) ou à puissance (périodique).</Indice>
-
-<Indice>Pour l'ex. 4, découpe l'axe des $\tau$ aux valeurs où les bords des deux signaux se croisent.</Indice>
-
-<Indice>Pour l'ex. 5, teste chaque courbe : parité, maximum en 0, signe de sa TF.</Indice>
-
-</Indices>
-
-<Corrige label="Méthode">
-
-<b>Ex. 4 (intercorrélation $R_{yx}$).</b> Écris chaque signal comme une combinaison de portes ou de rampes, décide énergie ou puissance (support borné ou signal périodique), puis calcule $R_{yx}(\tau)=\int y^*(t)x(t+\tau)dt$ par recouvrement, intervalle par intervalle, comme dans les ex. 1, 2 et 17. Contrôle : $|R_{yx}|\le\sqrt{E_xE_y}$.
-
-<b>Ex. 5 (reconnaître une autocorrélation).</b> Pour un signal réel, $\Gamma_{xx}$ doit être (1) <b>réelle et paire</b>, (2) <b>maximale en 0</b> ($|\Gamma(\tau)|\le\Gamma(0)$), (3) à TF <b>positive</b> (DSE ou DSP $\ge0$), (4) périodique si le signal l'est. Une courbe non paire, ou qui dépasse sa valeur en 0, est éliminée. Une courbe paire de TF négative quelque part (par exemple une porte $\operatorname{rect}(\tau)$, dont la TF $\operatorname{sinc}$ change de signe) est aussi éliminée.
-
-<Reponse>Figures absentes du PDF, donc pas de résultat chiffré : une autocorrélation réelle doit être paire, maximale en 0 et de TF positive.</Reponse>
-
-<Methode>Vérifier les propriétés nécessaires d'une autocorrélation avant tout calcul, et calculer une intercorrélation par recouvrement intervalle par intervalle.</Methode>
 
 </Corrige>
 
