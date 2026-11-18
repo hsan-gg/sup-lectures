@@ -1,0 +1,104 @@
+export const metadata = {
+  title: "Ch. 2 — Antennes élémentaires et adaptation",
+  description: "Doublet de Hertz, dipôle court, dipôle demi-onde, monopole sur plan de masse, antenne patch ; résistance de rayonnement ; adaptation par réactance série et ligne quart d'onde.",
+};
+
+# Chapitre 2 — Antennes élémentaires et adaptation
+
+<p className="sub">Reconstitué d'après les TD 2 et 3 et les examens du Drive (le support de cours n'y est pas). Les directivités, résistances de rayonnement et ouvertures ont été recalculées numériquement.</p>
+
+<h2 id="hertz">1. Doublet de Hertz</h2>
+
+Un <b>doublet de Hertz</b> est un fil très court de longueur $h\ll\lambda$ parcouru par un courant uniforme $I_0$. Selon l'axe $z$, son champ lointain est
+
+$$
+E_\theta=j\,\frac{60\pi}{\lambda}\,\frac{e^{-jkr}}{r}\,h\,I_0\,\sin\theta\qquad(k=2\pi/\lambda).
+$$
+
+- Diagramme en $\sin\theta$ : <b>nul sur l'axe</b>, maximum dans le plan perpendiculaire (plan horizontal si le doublet est vertical), <b>omnidirectionnel</b> dans ce plan. Intensité $U\propto\sin^2\theta$.
+- Directivité $D=1{,}5$ ($1{,}76$ dBi), ouverture à mi-puissance $90^{\circ}$.
+- Résistance de rayonnement : $R_r=80\pi^2\left(\dfrac{h}{\lambda}\right)^2$ (par exemple $7{,}9\ \Omega$ pour $h=\lambda/10$).
+
+<h2 id="court">2. Dipôle court à courant triangulaire</h2>
+
+Un dipôle de longueur $h$ avec $I=I_0\left(1-\dfrac{2|z|}{h}\right)$ pour $-\dfrac h2<z<\dfrac h2$ rayonne un champ <b>moitié</b> de celui du doublet de Hertz ; la puissance est donc divisée par $4$ :
+
+$$
+R_r=20\pi^2\left(\frac{h}{\lambda}\right)^2.
+$$
+
+(TD 2, exercice 2 : $20\pi^2(h/\lambda)^2$.) Pour $h=\lambda/10$, $R_r=1{,}97\ \Omega$.
+
+<h2 id="demi-onde">3. Dipôle demi-onde</h2>
+
+Longueur $L=\lambda/2$, courant sinusoïdal, maximal au point d'alimentation. Champ lointain :
+
+$$
+E_\theta=j\,\frac{60\,I_0}{r}\,e^{-jkr}\,\frac{\cos\!\left(\frac{\pi}{2}\cos\theta\right)}{\sin\theta}.
+$$
+
+Résultats vérifiés par intégration numérique : directivité $D=1{,}64$ ($2{,}15$ dBi), résistance de rayonnement $R_r=73{,}1\ \Omega$, ouverture à mi-puissance $78^{\circ}$, nul sur l'axe. Son impédance d'entrée est $Z_{in}\approx73{,}2+j42{,}5\ \Omega$ ; on le raccourcit légèrement pour annuler la partie réactive. Le gain est $2{,}15$ dBi s'il est sans pertes.
+
+Relation courant–puissance : avec $I_0$ amplitude du courant, $P_{ray}=\tfrac12R_rI_0^2$ et la densité maximale à la distance $r$ est $S_{max}=\dfrac{D\,P_{ray}}{4\pi r^2}=\dfrac{D\,R_r\,I_0^2}{8\pi r^2}$. TD 2, exercice 4 : $S_{max}=50\ \mu\text{W/m}^2$ à $1$ km donne $I_0^2=\dfrac{8\pi r^2S_{max}}{D\,R_r}=10{,}5$, soit $I_0=3{,}24$ A (réponse B ; en valeur efficace on trouverait $2{,}29$ A).
+
+<h2 id="monopole">4. Monopôle sur plan de masse</h2>
+
+Par la <b>méthode des images</b>, un conducteur parfait se remplace par l'image des sources. Un monopôle vertical de hauteur $\lambda/4$ sur un plan de masse équivaut à un dipôle demi-onde dans le demi-espace supérieur : même diagramme, <b>moitié de la puissance</b> donc moitié de la résistance de rayonnement ($R_r\approx36{,}6\ \Omega$) et directivité doublée ($D=3{,}28$, $5{,}2$ dBi). Un dipôle <b>horizontal</b> à la distance $d$ d'un plan de masse parfait est équivalent à <b>deux dipôles</b> de même nature alimentés en <b>opposition de phase</b> (déphasage de $\pi$), distants de $2d$ : le champ est le produit du diagramme du dipôle par un facteur de réseau (TD 3, exercice 2 ; voir le [chapitre 3](/antennes/cours-ch3)).
+
+<h2 id="patch">5. Antenne patch (microbande)</h2>
+
+Antenne imprimée, plane, compacte, à faible profil, de gain typique $5$ à $8$ dBi, utilisée aux fréquences élevées (Wi-Fi, $5$G à $28$ GHz). Son champ lointain, dans le demi-espace supérieur, est de la forme $E=\dfrac{A_0}{r}f(\theta,\varphi)$ avec $f=\sin\theta\sin^{p}\varphi$ pour $0\le\varphi\le\pi$ et $0$ sinon. Résultats vérifiés (TD 2 et examens) :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Champ</th>
+<th>Directivité</th>
+<th>$R_r$</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$130\,\dfrac{I_0}{r}\sin\theta\sin^2\varphi$</td><td>$8$ ($9$ dBi)</td><td>$70{,}4\ \Omega\approx70\ \Omega$</td></tr>
+<tr><td>$136\,\dfrac{I_0}{r}\sin\theta\sin^{3/2}\varphi$</td><td>$7{,}07\approx7$</td><td>$87{,}2\ \Omega\approx88\ \Omega$ (le TD annonce $88$)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Méthode : $P_{ray}=\dfrac{1}{\eta}\displaystyle\int E^2r^2d\Omega=\dfrac{A_0^2}{\eta}\int_0^{\pi}\sin^3\theta\,d\theta\int_0^{\pi}\sin^{2p}\varphi\,d\varphi$ avec $\displaystyle\int_0^{\pi}\sin^3\theta\,d\theta=\tfrac43$, puis $R_r=P_{ray}/I_{eff}^2$ ($I_0$ valeur efficace dans l'énoncé).
+
+<Piege>
+
+L'énoncé du TD 2 (exercice 3) et de l'examen 2023 dit « $130\,\sin\theta\sin\varphi$ » dans le texte extrait du PDF : avec $\sin\varphi$ à la puissance $1$ on obtient $R_r=93{,}9\ \Omega$, qui n'est pas dans les choix $50,60,70,80\ \Omega$ ; avec $\sin^2\varphi$ on obtient $70{,}4\ \Omega$ ($70\ \Omega$). L'exposant est donc très probablement $2$ ; vérifier sur le sujet.
+
+</Piege>
+
+<h2 id="adaptation">6. Adaptation d'impédance</h2>
+
+<b>Résonance :</b> si $Z_{in}=R+jX$, on annule $X$ par un élément en série : une inductance si $X<0$, un condensateur si $X>0$. Exemple (rattrapage 2018) : dipôle demi-onde $Z_{in}=73{,}2+j42{,}5\ \Omega$ sur ligne $75\ \Omega$ à $100$ MHz.
+
+- $\Gamma=\dfrac{Z_{in}-75}{Z_{in}+75}$ : $|\Gamma|=0{,}276$, argument $76{,}4^{\circ}$ ; $\text{ROS}=1{,}76$.
+- Réactance positive (inductive) : il faut un <b>condensateur</b> de réactance $-42{,}5\ \Omega$ : $C=\dfrac{1}{2\pi f\,42{,}5}=37{,}4$ pF.
+- Après résonance : $Z_{in}=73{,}2\ \Omega$, $\Gamma=-0{,}012$, $\text{ROS}=1{,}02$. Alimenté par $20$ dBm via $50\ \Omega$ : $|\Gamma|=0{,}188$, puissance $100\,(1-0{,}0355)=96{,}4$ mW $=19{,}84$ dBm ; PIRE $=19{,}84+2{,}15=22$ dBm.
+
+<b>Ligne quart d'onde :</b> pour adapter une résistance $R$ à une ligne $Z_0$, insérer une ligne de $\lambda/4$ d'impédance $Z_t=\sqrt{Z_0R}$. Exemple (rattrapage 2018 ; examen 2021) : antenne en $\cos^4\theta$ de $R_r=25{,}13\ \Omega$ sur $50\ \Omega$ : $S_{11}=\dfrac{25{,}13-50}{75{,}13}=-0{,}33$, $\text{ROS}=2$ ; ligne quart d'onde de $Z_t=\sqrt{25{,}13\cdot50}=35{,}4\ \Omega$ (le corrigé donne $35{,}5\ \Omega$).
+
+<b>Bilan de puissance (examen 2021, exercice 1)</b> avec $U=\dfrac{50}{\pi}I_0^2\cos^4\theta$ : $P_{ray}=20I_0^2$, d'où $R_r=2\cdot20=40\ \Omega$ ($I_0$ courant crête) et $D=10$. Avec $R_p=2\ \Omega$ : rendement $\dfrac{40}{42}=0{,}952$, $G=9{,}52$ ($9{,}79$ dBi). Sur $50\ \Omega$ : $\Gamma=\dfrac{42-50}{92}=-0{,}087$, $\text{ROS}=1{,}19$ ; pour $P=0$ dBm ($1$ mW) : réfléchie $7{,}6\ \mu$W, rayonnée $945\ \mu$W, dissipée $47\ \mu$W.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="an2" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="an2" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/antennes/td/td2-corrige.pdf" titre="TD 2 corrigé (18 pages)">résistance de rayonnement, antenne patch, dipôles.</Ressource>
+
+</Ressources>

@@ -1,0 +1,55 @@
+export const metadata = {
+  title: "Résumé du chapitre 1 — Paramètres d'une antenne",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens et quiz du chapitre 1.",
+};
+
+# Résumé du chapitre 1 — Paramètres d'une antenne
+
+<p className="sub">Les calculs de directivité, de gain, de résistance de rayonnement et de ROS reviennent à chaque examen, souvent en QCM avec justification.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Grandeur</th>
+<th>Formule</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Densité de puissance</td><td>$S=E^2/\eta$, $\eta=377\ \Omega$ ; $H=E/\eta$</td></tr>
+<tr><td>Intensité</td><td>$U=r^2S$ (W/sr)</td></tr>
+<tr><td>Puissance rayonnée</td><td>$P_{ray}=\oint U\,d\Omega$ ; sphère $=4\pi$ sr</td></tr>
+<tr><td>Directivité</td><td>$D=4\pi U_{max}/P_{ray}$ ; $\cos^n$ sur l'hémisphère : $2(n+1)$</td></tr>
+<tr><td>Gain, efficacité</td><td>$G=\eta D$ ; $\eta=R_r/(R_r+R_p)$</td></tr>
+<tr><td>ROS, réflexion</td><td>$\Gamma=\frac{Z_{in}-Z_0}{Z_{in}+Z_0}$ ; $\text{ROS}=\frac{1+|\Gamma|}{1-|\Gamma|}$ ; $-10$ dB $\Rightarrow10\ \%$ réfléchi</td></tr>
+<tr><td>Surface effective</td><td>$A_e=\frac{\lambda^2}{4\pi}G$</td></tr>
+<tr><td>PLF</td><td>$|\hat\rho_w\cdot\hat\rho_a|^2$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Directivité d'un diagramme donné :</b> intégrer $U\sin\theta$ sur la sphère (zéro hors de l'hémisphère éclairé), $D=4\pi U_{max}/P_{ray}$.
+2. <b>Ouverture à mi-puissance :</b> résoudre $U(\theta)=U_{max}/2$ (ou le champ $=0{,}707$), doubler l'angle.
+3. <b>$R_r$ à partir de $U$ :</b> $R_r=2P_{ray}/I_0^2$ pour un courant crête $I_0$ (ou $P_{ray}/I_{eff}^2$).
+4. <b>Puissance rayonnée réelle :</b> puissance $\times\,(1-|\Gamma|^2)\times\eta_{ray}$.
+5. <b>PLF :</b> normaliser les deux vecteurs de polarisation, produit scalaire, carré.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Efficacité de rayonnement et efficacité d'adaptation sont deux facteurs distincts.
+- « $-10$ dB » est $|\Gamma|^2=0{,}1$, pas $|\Gamma|=0{,}1$.
+- Champ efficace ou champ maximal : $E_{max}=\sqrt2E_{eff}$ ; relire l'énoncé (« valeur maximale », « efficace »).
+- Le dBi se compare à l'isotrope, le dBd au dipôle : $G_{dBi}=G_{dBd}+2{,}15$.
+- Directivité en valeur linéaire ou en dB : $10$ linéaire vaut $10$ dB.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="antennes" themes={["param", "pol", "datasheet"]} />
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="an1" />

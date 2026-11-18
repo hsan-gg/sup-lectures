@@ -1,0 +1,51 @@
+export const metadata = {
+  title: "Résumé du chapitre 4 — Bilan de liaison",
+  description: "Formules, méthodes, pièges, fréquence aux examens et quiz du chapitre 4.",
+};
+
+# Résumé du chapitre 4 — Bilan de liaison
+
+<p className="sub">Le bilan de liaison tombe presque chaque année : puissance rayonnée, PIRE, densité, puissance reçue, marge sous la pluie.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Besoin</th>
+<th>Formule</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>PIRE</td><td>$P_{dBm}+G_{dBi}-$ pertes</td></tr>
+<tr><td>Densité, champ</td><td>$S=\text{PIRE}/(4\pi r^2)$ ; $E=\sqrt{30\,\text{PIRE}}/r$</td></tr>
+<tr><td>Espace libre</td><td>$L_p=32{,}4+20\log f_{MHz}+20\log d_{km}$</td></tr>
+<tr><td>Friis</td><td>$P_r=P_tG_tG_r(\lambda/4\pi r)^2$</td></tr>
+<tr><td>Surface effective</td><td>$P_r=S\,A_e$</td></tr>
+<tr><td>Pluie</td><td>dB/km $\times$ longueur du lien</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Convertir en dBm et dBi dès le début ($20$ W $=43$ dBm).
+2. Ajouter les gains, retrancher toutes les pertes : câbles, désadaptation $-10\log(1-|\Gamma|^2)$, polarisation, dépointage, pluie, espace libre.
+3. Comparer à la sensibilité : marge $=P_r-$ sensibilité (positive : lien maintenu).
+4. Retrouver un gain ou une puissance manquante en inversant le bilan.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Pluie : multiplier par la longueur de la liaison.
+- Distance en km et fréquence en MHz dans la formule en dB.
+- dBi et dBd.
+- Ne pas oublier le câble entre l'émetteur et l'antenne.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="antennes" themes={["liaison"]} />
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="an4" />

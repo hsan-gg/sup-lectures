@@ -170,7 +170,39 @@ export const circuits: Subject = {
   ],
 };
 
-export const subjects: Subject[] = [signal, proba, ip, cisco, circuits];
+export const antennes: Subject = {
+  slug: "antennes",
+  name: "Antennes",
+  pages: [
+    { href: "/antennes", label: "Accueil Antennes", title: "Antennes", group: "Accueil" },
+    { href: "/antennes/cours-ch1", label: "Ch. 1 — Paramètres", title: "Ch. 1 — Paramètres d'une antenne", group: "Cours", track: true },
+    { href: "/antennes/cours-ch2", label: "Ch. 2 — Antennes élémentaires", title: "Ch. 2 — Antennes élémentaires et adaptation", group: "Cours", track: true },
+    { href: "/antennes/cours-ch3", label: "Ch. 3 — Réseaux", title: "Ch. 3 — Réseaux d'antennes", group: "Cours", track: true },
+    { href: "/antennes/cours-ch4", label: "Ch. 4 — Bilan de liaison", title: "Ch. 4 — Bilan de liaison radio", group: "Cours", track: true },
+    { href: "/antennes/td1", label: "TD 1 — Paramètres", title: "TD 1 — Paramètres et rayonnement", group: "TD" },
+    { href: "/antennes/td2", label: "TD 2 — Antennes élémentaires", title: "TD 2 — Résistance de rayonnement et antennes élémentaires", group: "TD" },
+    { href: "/antennes/td3", label: "TD 3 — Réseaux", title: "TD 3 — Réseaux d'antennes", group: "TD" },
+    { href: "/antennes/examens", label: "Tous les examens", title: "Examens corrigés", group: "Examens" },
+    { href: "/antennes/exam-2025", label: "2025", title: "Examen de janvier 2025", group: "Examens" },
+    { href: "/antennes/exam-2024", label: "2024", title: "Examen du 9 mars 2024", group: "Examens" },
+    { href: "/antennes/exam-2023", label: "2023", title: "Examen du 7 mars 2023", group: "Examens" },
+    { href: "/antennes/exam-2022", label: "2022", title: "Examen du 8 mars 2022", group: "Examens" },
+    { href: "/antennes/exam-2021", label: "2021", title: "Examen du 13 avril 2021", group: "Examens" },
+    { href: "/antennes/exam-2020", label: "2020", title: "Examen 2020", group: "Examens" },
+    { href: "/antennes/exam-2019", label: "2019", title: "Examen du 27 juin 2019", group: "Examens" },
+    { href: "/antennes/exam-2018", label: "2018", title: "Examen du 28 mai 2018", group: "Examens" },
+    { href: "/antennes/exam-2018c", label: "2018 rat.", title: "Rattrapage du 22 juin 2018", group: "Examens" },
+    { href: "/antennes/exam-2017", label: "2017", title: "Examen du 22 mai 2017", group: "Examens" },
+    { href: "/antennes/exam-2016", label: "2016", title: "Examen 2016", group: "Examens" },
+    { href: "/antennes/resume", label: "Vue d'ensemble et statistiques", title: "Résumés et statistiques d'examens", group: "Résumés" },
+    { href: "/antennes/resume-ch1", label: "Ch. 1", title: "Résumé du chapitre 1", group: "Résumés" },
+    { href: "/antennes/resume-ch2", label: "Ch. 2", title: "Résumé du chapitre 2", group: "Résumés" },
+    { href: "/antennes/resume-ch3", label: "Ch. 3", title: "Résumé du chapitre 3", group: "Résumés" },
+    { href: "/antennes/resume-ch4", label: "Ch. 4", title: "Résumé du chapitre 4", group: "Résumés" },
+  ],
+};
+
+export const subjects: Subject[] = [signal, proba, ip, cisco, circuits, antennes];
 
 export type Period = {
   id: string;
@@ -189,7 +221,7 @@ export const periods: Period[] = [
       { name: "Probabilités", slug: "proba", icon: "🎲" },
       { name: "Réseaux IP", slug: "ip", icon: "🌐" },
       { name: "Circuits numériques", slug: "circuits", icon: "⚡" },
-      { name: "Antennes", icon: "📡" },
+      { name: "Antennes", slug: "antennes", icon: "📡" },
       { name: "Systèmes d'exploitation", icon: "🐧" },
       { name: "Algorithmique", icon: "🧩" },
       { name: "Programmation C", icon: "{ }" },

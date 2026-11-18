@@ -1,0 +1,71 @@
+export const metadata = {
+  title: "Ch. 4 — Bilan de liaison radio",
+  description: "PIRE, champ et densité de puissance, équation de Friis, affaiblissement en espace libre, pluie, désadaptation, dépointage, exemples chiffrés d'examens.",
+};
+
+# Chapitre 4 — Bilan de liaison radio
+
+<p className="sub">Du émetteur au récepteur : puissance rayonnée, PIRE, champ à distance, affaiblissement, puissance reçue et marge. Reconstitué d'après les examens du Drive ; chaque exemple chiffré a été recalculé.</p>
+
+<h2 id="pire">1. Puissance rayonnée et PIRE</h2>
+
+- Puissance rayonnée : $P_{ray}=P_{émetteur}\ \times$ (pertes de câble) $\times\ (1-|\Gamma|^2)\times\eta_{ray}$. En dB : on retranche chaque perte.
+- <b>PIRE</b> (puissance isotrope rayonnée équivalente, <i>EIRP</i>) : $\text{PIRE}=P_{ray}\,D=P_{alim}\,G$ ; en dB : $\text{PIRE}_{dBm}=P_{dBm}+G_{dBi}-\text{pertes}$. C'est la puissance qu'il faudrait à une antenne isotrope pour produire la même densité dans la direction du maximum. La <b>PAR</b> (ERP) compare au dipôle : $\text{PAR}=\text{PIRE}-2{,}15$ dB.
+- <b>Densité de puissance</b> à la distance $r$ dans la direction du maximum : $S=\dfrac{\text{PIRE}}{4\pi r^2}$. <b>Champ efficace</b> : $E=\sqrt{\eta S}=\dfrac{\sqrt{30\,\text{PIRE}}}{r}$ ; champ magnétique $H=E/\eta$.
+
+Exemple (examens 2022 et 2025) : un point d'accès Wi-Fi émet $13$ dBm ($20$ mW) avec une antenne de $8$ dBi ($6{,}31$) : à $10$ m, $S=\dfrac{0{,}02\times6{,}31}{4\pi\cdot100}=1{,}0\times10^{-4}$ W/m², $E=0{,}194$ V/m, $H=E/377=0{,}515$ mA/m, soit $-5{,}76$ dB(mA/m) ($54{,}2$ dB$\mu$A/m) : la réponse « $-5{,}7$ dBmA/m ».
+
+<h2 id="friis">2. Équation de Friis</h2>
+
+Puissance reçue entre deux antennes de gains $G_t$ et $G_r$ à la distance $r$ (espace libre, alignées, polarisations adaptées) :
+
+$$
+P_r=P_t\,G_t\,G_r\left(\frac{\lambda}{4\pi r}\right)^2,\qquad
+P_{r,dBm}=P_{t,dBm}+G_{t,dBi}+G_{r,dBi}-L_{p}-\text{(autres pertes)},
+$$
+
+avec l'<b>affaiblissement en espace libre</b>
+
+$$
+L_p=20\log\frac{4\pi r}{\lambda}=32{,}4+20\log f_{MHz}+20\log d_{km}\ \ (\text{dB})
+$$
+
+(le terme $32{,}44$ est vérifié ; examen 2025, question 3). Autres pertes à ajouter : câbles et connecteurs (dB), désadaptation $-10\log(1-|\Gamma|^2)$, polarisation (PLF), <b>dépointage</b> des antennes, <b>pluie</b> (dB/km $\times$ distance), obstacles. De façon équivalente, $P_r=S\,A_e$ avec $A_e=\dfrac{G_r\lambda^2}{4\pi}$ (chapitre 1).
+
+<Piege>
+
+Le terme de pluie s'exprime en dB/km et se multiplie par la <b>longueur de la liaison</b> : $10$ dB/km sur $2$ km donnent $20$ dB, pas $10$.
+
+</Piege>
+
+<h2 id="exemples">3. Exemples d'examens</h2>
+
+<b>Examen 2025 : Yagi de $6$ dBd à $900$ MHz, antenne parabolique de $1$ m, $2$ km.</b> $G=6+2{,}15=8{,}15$ dBi. Émetteur $2$ W $=33$ dBm ; câble de $2$ m à $0{,}5$ dB/m : $-1$ dB ; désadaptation ($55\ \Omega$ sur $75\ \Omega$) : $|\Gamma|=0{,}154$, $-0{,}10$ dB. Puissance rayonnée : $33-1-0{,}1=31{,}9$ dBm ; PIRE $=31{,}9+8{,}15=40$ dBm $=10$ W (« montrer que la PIRE est égale à $40$ dBm » : vérifié, $40{,}06$). Densité à $2$ km : $S=\dfrac{10}{4\pi\,(2000)^2}=2{,}0\times10^{-7}$ W/m². Surface de la parabole : $A_e=0{,}6\times\dfrac{\pi\cdot1^2}{4}=0{,}471$ m². Puissance reçue : $S\,A_e=9{,}5\times10^{-8}$ W $=-40{,}2$ dBm. Sous l'averse ($10$ dB/km $\times2$ km $=20$ dB) : $-60{,}2$ dBm, supérieure à la sensibilité $-80$ dBm : <b>le lien est maintenu</b> (marge $19{,}8$ dB).
+
+<b>Examen 2021 : liaison en bande X, $10$ GHz, $10$ km, gains $27$ et $30$ dBi, $|\Gamma_r|=0{,}2$.</b> $\lambda=3$ cm. (1) Antenne à ouverture circulaire : $G=\eta_a(\pi d/\lambda)^2\Rightarrow d=\dfrac\lambda\pi\sqrt{G/\eta_a}=0{,}276$ m pour $G=27$ dBi et $\eta_a=0{,}6$. (2) $P_t=2$ W : $S=\dfrac{P_tG_t}{4\pi r^2}=8{,}0\times10^{-7}$ W/m², $E=\sqrt{\eta S}=17{,}3$ mV/m ; $P_r=P_tG_tG_r\left(\dfrac{\lambda}{4\pi r}\right)^2(1-0{,}2^2)=-42{,}6$ dBm. (3) Pluie de $6$ dB/km $\times10$ km $=60$ dB : $-102{,}6$ dBm, inférieure à $-80$ dBm : <b>le lien ne fonctionne plus</b>.
+
+<b>Examen 2022 : $860$ MHz, $20$ W, antenne de $15$ dBi, $5$ km.</b> $20$ W $=43$ dBm ; $\text{PIRE}=43+15=58$ dBm. $L_p=32{,}4+58{,}7+14{,}0=105{,}1$ dB ; pluie $4\times5=20$ dB ; dépointage $2$ dB : pertes totales $127{,}1$ dB. Pour une sensibilité de $-60$ dBm : $G_r=-60-58+127{,}1=9{,}1$ dBi.
+
+<b>Rattrapage 2018 : bond de $4$ km à $36$ GHz, paraboles de $50$ cm, $\eta=0{,}7$, $P_r\ge-50$ dBm, pluie de $10$ dB/km.</b> $\lambda=8{,}33$ mm, $G=0{,}7(\pi d/\lambda)^2=43{,}96$ dBi ; $L_p=135{,}6$ dB ; pluie $40$ dB ; $P_t=-50+135{,}6+40-2\times43{,}96=37{,}7$ dBm $=5{,}9$ W.
+
+<h2 id="champ">4. Antenne isotrope et sensibilité</h2>
+
+Source isotrope : $S=\dfrac{P}{4\pi r^2}$. TD 1, exercice 3 : $E_{eff}=5$ V/m à $100$ m donne $S=\dfrac{E^2}{\eta}=0{,}0663$ W/m² et $P=4\pi r^2S=8{,}33$ kW. TD 1, exercice 4 : $U_{max}=200$ mW/sr avec $\eta=0{,}9$ : pour $P_{in}=125{,}66$ mW, $G=\dfrac{4\pi U_{max}}{P_{in}}=20$ et $D=22{,}2$ ; pour $P_{ray}=125{,}66$ mW, $D=20$ et $G=18$.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="an4" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="an4" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/antennes/td/td1-corrige.pdf" titre="TD 1 corrigé : densité de puissance et directivité" />
+
+</Ressources>

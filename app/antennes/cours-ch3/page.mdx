@@ -1,0 +1,118 @@
+export const metadata = {
+  title: "Ch. 3 — Réseaux d'antennes",
+  description: "Facteur de réseau, deux sources, alignement uniforme, phase progressive, dépointage, ouverture, nombre de sources, lobes secondaires, multiplication des diagrammes, plan de masse.",
+};
+
+# Chapitre 3 — Réseaux d'antennes
+
+<p className="sub">Un <b>réseau</b> est un ensemble d'éléments rayonnants arrangés géométriquement (forme) et électriquement (alimentation : amplitudes et phases). Chapitre reconstitué d'après le TD 3 et les examens ; les résultats numériques ont été recalculés.</p>
+
+<h2 id="deux-sources">1. Deux sources isotropes</h2>
+
+Deux sources isotropes sur l'axe $z$, séparées de $d$, de même amplitude, la seconde en <b>retard</b> de phase $\varphi$ (ou avance, selon le sens de l'énoncé). En champ lointain, la différence de trajet vers la direction $\theta$ (mesuré par rapport à l'axe du réseau) est $d\cos\theta$, soit un déphasage $kd\cos\theta$. Le champ total est
+
+$$
+E=E_1\left(1+e^{j\psi}\right)=2E_1\,e^{j\psi/2}\cos\frac{\psi}{2},\qquad \psi=kd\cos\theta+\varphi,\qquad k=\frac{2\pi}{\lambda}.
+$$
+
+Le diagramme en champ est donc $|\cos(\psi/2)|$.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>$d$</th>
+<th>$\varphi$</th>
+<th>Diagramme $|\cos(\psi/2)|$</th>
+<th>Ouverture à mi-puissance</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$\lambda/2$</td><td>$0$</td><td>$\left|\cos\left(\frac\pi2\cos\theta\right)\right|$ : maximum à $\theta=90^{\circ}$, nuls sur l'axe</td><td>$60^{\circ}$</td></tr>
+<tr><td>$\lambda/4$</td><td>$0$</td><td>$\left|\cos\left(\frac\pi4\cos\theta\right)\right|$ : maximum à $90^{\circ}$, pas de nul</td><td>$90^{\circ}$</td></tr>
+<tr><td>$\lambda$</td><td>$0$</td><td>$\left|\cos(\pi\cos\theta)\right|$ : plusieurs maximums</td><td>$29^{\circ}$ (lobe à $90^{\circ}$)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Plus $d$ est grand, plus les lobes sont étroits, mais des lobes de réseau (maximums supplémentaires) apparaissent dès que $d\ge\lambda$.
+
+<h2 id="multiplication">2. Principe de multiplication des diagrammes</h2>
+
+Pour un réseau d'éléments <b>identiques</b> et identiquement orientés, le champ total est le produit du champ d'un élément par le <b>facteur de réseau</b> $F$ (qui ne dépend que de la géométrie et de l'alimentation) :
+
+$$
+E_{total}(\theta)=E_{élément}(\theta)\times F(\theta).
+$$
+
+Exemples : deux doublets de Hertz verticaux espacés de $d$ le long de $y$ : $\sin\theta\times$ facteur à deux sources ; deux doublets horizontaux alimentés avec un déphasage $\phi$ (examen 2021) : $E\propto\cos\theta\ \cos\left[\tfrac12\,(kd\cos\theta+\phi)\right]$.
+
+<Note>
+
+Exemple (examen 2022, exercice 1) : trois sources isotropes équiphases espacées de $d$, d'amplitudes $E_0$, $2E_0$ et $E_0$. En prenant la source centrale pour référence, $E=E_0e^{-jkr}/r\,\big(2+e^{jkd\cos\theta}+e^{-jkd\cos\theta}\big)=\dfrac{E_0e^{-jkr}}{r}\,\big(2+2\cos(kd\cos\theta)\big)=\dfrac{4E_0e^{-jkr}}{r}\cos^2\!\left(\dfrac{kd}{2}\cos\theta\right)$ (formule de l'énoncé). C'est le carré du diagramme de deux sources : amplitudes en $1,2,1$ (binomiales) donnent des lobes secondaires plus faibles.
+
+</Note>
+
+<h2 id="uniforme">3. Alignement uniforme de $N$ sources</h2>
+
+$N$ sources isotropes équidistantes de $d$, de <b>même amplitude</b> et de <b>phase progressive</b> $\varphi$ (chaque source déphasée de $\varphi$ par rapport à la précédente). Facteur de réseau :
+
+$$
+F(\theta)=\frac{1}{N}\,\left|\frac{\sin\left(N\psi/2\right)}{\sin\left(\psi/2\right)}\right|,\qquad \psi=kd\cos\theta+\varphi.
+$$
+
+(Dans les sujets où $\theta$ est mesuré par rapport à la <b>verticale</b> et l'alignement est horizontal : $\psi=kd\sin\theta+\varphi$.)
+
+- <b>Direction du maximum :</b> $\psi=0$, soit $\cos\theta_0=-\dfrac{\varphi}{kd}$ (par rapport à l'axe du réseau). $\varphi=0$ : rayonnement <b>transversal</b> (<i>broadside</i>, perpendiculaire à l'axe) ; $\varphi=\mp kd$ : rayonnement <b>longitudinal</b> (<i>end-fire</i>).
+- <b>Dépointage (balayage) :</b> changer $\varphi$ pivote le lobe sans changer le réseau physique ; c'est le principe des antennes à balayage électronique. Exemple (examen 2025, question 1) : $N=6$, $d=0{,}6\lambda$, maximum à $50^{\circ}$ de l'axe : $\varphi=-kd\cos50^{\circ}=-2\pi\cdot0{,}6\cdot0{,}643=-138{,}8^{\circ}$ (réponse $-139^{\circ}$). En changeant le déphasage, le gain maximal ne change pas (ou diminue légèrement) : seule la direction change.
+- <b>Ouverture à mi-puissance</b> en rayonnement transversal : $\Delta\theta_{3dB}\approx\dfrac{0{,}886\,\lambda}{N\,d}$ (radians) ; <b>largeur entre premiers nuls</b> : $\Delta\theta_{nuls}\approx\dfrac{2\lambda}{N\,d}$.
+- <b>Lobes secondaires :</b> le premier est à environ $-13{,}26$ dB du lobe principal quand $N$ est grand (sinus cardinal) ; vérifié : $-11{,}3$ dB pour $N=4$, $-12{,}4$ dB pour $N=6$, $-13{,}0$ dB pour $N=11$. Pour les réduire : <b>pondérer les amplitudes</b> (Chebyshev, binomial) au prix d'un lobe principal plus large.
+- <b>Gain :</b> $N$ sources isotropes équiphases espacées de $\lambda/2$ ont une directivité $D=N$ (vérifié pour $N=4,6,11,20$). $N$ éléments identiques de gain $G_e$ alimentés en phase et en amplitude égales donnent $G=N\,G_e$ : $8$ éléments de $8$ dBi donnent $8+10\log8=17$ dBi.
+
+<h3 id="n-sources">Dimensionner un alignement (examens 2024 et TD 3)</h3>
+
+Cahier des charges : $f=10$ GHz ($\lambda=3$ cm), ouverture $10^{\circ}$, sources espacées de $\lambda/2=1{,}5$ cm, en phase.
+
+1. $\Delta\theta_{3dB}=\dfrac{0{,}886\lambda}{Nd}\le10^{\circ}=0{,}1745$ rad $\Rightarrow N\ge\dfrac{0{,}886}{0{,}5\times0{,}1745}=10{,}15$, donc $N_{min}=\mathbf{11}$ ($9{,}2^{\circ}$ pour $N=11$, $10{,}15^{\circ}$ pour $N=10$).
+2. Longueur de l'alignement : $(N-1)\dfrac\lambda2=10\times1{,}5=\mathbf{15}$ cm.
+3. Niveau des lobes secondaires : environ $-13$ dB (réseau uniforme).
+4. Direction $\theta=20^{\circ}$ avec $\psi=\pi\sin\theta+\varphi=0$ : $\varphi=-\pi\sin20^{\circ}=-61{,}6^{\circ}$.
+5. Pour contrôler la direction : des déphaseurs (balayage de phase) ; pour réduire les lobes secondaires : une loi d'amplitude décroissante vers les extrémités.
+
+<h2 id="colineaires">4. Dipôles colinéaires et réseau vertical</h2>
+
+Quatre dipôles demi-onde colinéaires (sur l'axe $z$) espacés de $S=0{,}82\lambda$, alimentés en phase et en amplitude (examen 2023, exercice 2) :
+
+$$
+R(\theta)=\left|\frac{\cos\left(\frac\pi2\cos\theta\right)}{\sin\theta}\ \cos(0{,}82\pi\cos\theta)\ \cos(1{,}64\pi\cos\theta)\right|.
+$$
+
+C'est le diagramme du dipôle multiplié par le facteur de réseau à $4$ sources $\propto\cos(u/2)\cos(u)$ avec $u=kS\cos\theta=1{,}64\pi\cos\theta$. Résultats vérifiés : longueur totale $3S+\lambda/2=2{,}96\lambda=0{,}987$ m à $900$ MHz ; directivité $D=6{,}64$ ($8{,}2$ dBi) ; diagramme omnidirectionnel dans le plan horizontal (symétrie de révolution autour de l'axe), directif dans le plan vertical (lobe étroit, d'où son usage possible en station de base de réseau cellulaire). Pour <b>incliner</b> le faisceau de $-8^{\circ}$ par rapport à l'horizontale (éviter de rayonner vers le ciel), on prend $\theta_0=98^{\circ}$ (axe vertical) : $\varphi=-kS\cos98^{\circ}=+41{,}1^{\circ}$ (le signe dépend de la convention d'avance de phase).
+
+<h2 id="plan-masse">5. Dipôle devant un plan de masse</h2>
+
+Un dipôle à la distance $d$ d'un plan conducteur parfait équivaut, par la méthode des images, à deux dipôles de même nature alimentés avec un déphasage $\pi$ et distants de $2d$ : $F=2j\sin(kd\cos\alpha)$ où $\alpha$ est l'angle par rapport à la normale au plan, pour un dipôle parallèle au plan. Pour $d=\lambda/8$, le lobe se concentre du côté opposé au plan ; pour $d=\lambda/4$ le gain dans la direction normale est maximal ($\sin(\pi/2)=1$).
+
+<Piege>
+
+Ne pas confondre l'angle par rapport à <b>l'axe du réseau</b> ($\cos\theta$) et l'angle par rapport à la <b>verticale</b> avec un alignement horizontal ($\sin\theta$). Les sujets d'examen (2024 : « $\theta$ défini par rapport à la verticale ») choisissent l'une ou l'autre : relire la figure avant d'écrire $\psi$.
+
+</Piege>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="an3" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="an3" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/antennes/td/td3-corrige.pdf" titre="TD 3 corrigé (22 pages)">deux sources, dipôles colinéaires, alignement uniforme à 10 GHz.</Ressource>
+
+</Ressources>

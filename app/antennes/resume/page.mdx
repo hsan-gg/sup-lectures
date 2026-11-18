@@ -1,0 +1,44 @@
+export const metadata = {
+  title: "Résumés et statistiques d'examens",
+  description: "Un résumé par chapitre avec méthodes, pièges, ressources et quiz, et la fréquence des thèmes dans les examens d'antennes de 2017 à 2025.",
+};
+
+# Résumés et statistiques d'examens
+
+<Cards>
+
+<Card href="/antennes/resume-ch1" titre="Ch. 1 — Paramètres">Directivité, gain, ouverture, ROS, polarisation</Card>
+
+<Card href="/antennes/resume-ch2" titre="Ch. 2 — Antennes élémentaires">Hertz, dipôles, patch, adaptation</Card>
+
+<Card href="/antennes/resume-ch3" titre="Ch. 3 — Réseaux">Facteur de réseau, N sources</Card>
+
+<Card href="/antennes/resume-ch4" titre="Ch. 4 — Bilan de liaison">PIRE, Friis, pluie</Card>
+
+</Cards>
+
+<h2 id="frequence">Ce qui tombe à l'examen</h2>
+
+<Frequence source="antennes" />
+
+Sur les 10 sujets classés (2017 à 2025), les <b>paramètres</b> (directivité, gain, résistance de rayonnement) et le <b>bilan de liaison</b> tombent presque chaque année, les <b>réseaux</b> et la <b>lecture d'une fiche technique</b> (diagrammes, $S_{11}$, impédance) très souvent ; la polarisation apparaît surtout en QCM. Les mêmes calculs reviennent d'un sujet à l'autre : antenne en $\cos^n\theta$ avec $D=2(n+1)$, $R_r=8\pi$, rendement et PIRE, alignement de $11$ sources à $10$ GHz (sujets 2024 et TD 3), Yagi de $48+2\ \Omega$ sur $75\ \Omega$ (2022 et 2023).
+
+<Note>
+
+Les exercices se répètent d'une année à l'autre : refaire les sujets 2021 à 2025 couvre l'essentiel. Le sujet de 2016 est un scan non classé.
+
+</Note>
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="https://ocw.mit.edu/courses/6-013-electromagnetics-and-applications-spring-2009/" titre="MIT OpenCourseWare 6.013, Electromagnetics and Applications">rayonnement et antennes, en anglais.</Ressource>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Antenne_(radio%C3%A9lectricit%C3%A9)" titre="Wikipédia, Antenne (radioélectricité)" />
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Directivit%C3%A9_(antenne)" titre="Wikipédia, Directivité" />
+
+</Ressources>
+
+Les liens ont été ouverts le 18 novembre 2026 ; je n'ai pas évalué leur contenu en détail.

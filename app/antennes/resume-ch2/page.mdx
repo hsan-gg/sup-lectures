@@ -1,0 +1,52 @@
+export const metadata = {
+  title: "Résumé du chapitre 2 — Antennes élémentaires",
+  description: "Formules, méthodes, pièges, fréquence aux examens et quiz du chapitre 2.",
+};
+
+# Résumé du chapitre 2 — Antennes élémentaires
+
+<p className="sub">Doublet de Hertz, dipôles, patch et adaptation : ces résultats servent de données dans presque tous les exercices.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Antenne</th>
+<th>$D$</th>
+<th>$R_r$</th>
+<th>Ouverture</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Doublet de Hertz ($h\ll\lambda$)</td><td>$1{,}5$ ($1{,}76$ dBi)</td><td>$80\pi^2(h/\lambda)^2$</td><td>$90^{\circ}$</td></tr>
+<tr><td>Dipôle court (courant triangulaire)</td><td>$1{,}5$</td><td>$20\pi^2(h/\lambda)^2$</td><td>$90^{\circ}$</td></tr>
+<tr><td>Dipôle demi-onde</td><td>$1{,}64$ ($2{,}15$ dBi)</td><td>$73{,}1\ \Omega$</td><td>$78^{\circ}$</td></tr>
+<tr><td>Monopôle $\lambda/4$ sur plan de masse</td><td>$3{,}28$ ($5{,}2$ dBi)</td><td>$36{,}6\ \Omega$</td><td>—</td></tr>
+<tr><td>Patch</td><td>$\approx7$ à $8$</td><td>$70$ à $90\ \Omega$ selon le diagramme</td><td>—</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Champ d'un doublet vertical :</b> $E=j\frac{60\pi}{\lambda}\frac{e^{-jkr}}{r}hI_0\sin\theta$, nul sur l'axe.
+2. <b>Résonance :</b> annuler $X_{in}$ par un condensateur (si $X>0$) ou une inductance (si $X<0$) en série.
+3. <b>Adaptation par ligne quart d'onde :</b> $Z_t=\sqrt{Z_0R}$.
+4. <b>Patch :</b> $R_r=\frac{A_0^2}{\eta}\int\sin^3\theta\,d\theta\int\sin^{2p}\varphi\,d\varphi$ avec $\int_0^\pi\sin^3\theta\,d\theta=\frac43$.
+5. <b>Plan de masse :</b> méthode des images (deux sources en opposition de phase pour un dipôle parallèle).
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- $R_{in}=R_r+R_p$ : la résistance d'entrée n'est pas la résistance de rayonnement.
+- Dans $P_{ray}=\frac12R_rI_0^2$, $I_0$ est un courant crête ; avec un courant efficace, pas de facteur $\frac12$.
+- Un monopôle a la moitié de la résistance et le double de la directivité du dipôle équivalent.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="antennes" themes={["elem"]} />
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="an2" />

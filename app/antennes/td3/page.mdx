@@ -1,0 +1,29 @@
+export const metadata = {
+  title: "TD 3 — Réseaux d'antennes",
+  description: "Énoncé et corrigé du TD 3 d'antennes : deux sources isotropes, dipôle devant un plan de masse, dipôles colinéaires, réseaux verticaux, alignement uniforme à 10 GHz, QCM.",
+};
+
+# TD 3 — Réseaux d'antennes
+
+<p className="sub">Sept exercices (INDP1, R. Barrak, 2025-2026) : champ de deux sources isotropes, dipôle devant un plan de masse, multiplication des diagrammes, deux doublets de Hertz, alignements de dipôles demi-onde, antenne directive à $10$ GHz, QCM sur le gain d'un réseau.</p>
+
+## Énoncé
+
+<PdfDoc src="/pdf/antennes/td/td3-enonce.pdf" titre="TD 3 (énoncé, 9 pages)" />
+
+## Corrigé
+
+<PdfDoc src="/pdf/antennes/td/td3-corrige.pdf" titre="TD 3 corrigé du Drive (22 pages)" />
+
+## Résultats vérifiés
+
+- <b>Exercice 1 :</b> deux sources isotropes, $d=\lambda/2$ en phase : $E=2E_1|\cos(\frac\pi2\cos\theta)|$ ; maximum à $\theta=90^{\circ}$, nuls sur l'axe, ouverture $60^{\circ}$ ([chapitre 3](/antennes/cours-ch3)).
+- <b>Exercice 6 :</b> $f=10$ GHz, ouverture $10^{\circ}$, $d=\lambda/2$ : $N_{min}=11$ (ouverture $9{,}2^{\circ}$ ; avec $N=10$ : $10{,}15^{\circ}$), longueur $10\times1{,}5=15$ cm, lobes secondaires $\approx-13$ dB ; direction $\theta=20^{\circ}$ : $\varphi=-\pi\sin20^{\circ}=-61{,}6^{\circ}$ (le sujet mesure $\theta$ depuis la verticale).
+- <b>Exercice 7, QCM :</b> $8$ éléments de $8$ dBi alimentés identiquement : $8+10\log8=17$ dBi (réponse A, $17$ dBi) ; en faisant varier le déphasage, la direction du maximum change (réponse C) ; un réseau a un gain plus élevé que chacun de ses éléments (réponse C).
+- <b>Exercice 5 :</b> alignements de $2$ puis $4$ dipôles demi-onde colinéaires espacés de $H$, alimentés en phase : champ $=$ diagramme du dipôle $\times$ facteur de réseau à $2$ ou $4$ sources (formules données dans l'énoncé) ; avec $H=\lambda/2$, vérifier gain et ouverture en intégrant le diagramme ([chapitre 3](/antennes/cours-ch3#colineaires), exemple de $4$ dipôles : $D=6{,}64$ pour $S=0{,}82\lambda$).
+
+<Note>
+
+Les exercices 3 et 4 (dipôles colinéaires, deux doublets en quadrature) sont aussi des exercices d'examen : voir les examens de 2018 (ex. 5) et de 2021 (ex. 4).
+
+</Note>

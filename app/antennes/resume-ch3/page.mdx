@@ -1,0 +1,52 @@
+export const metadata = {
+  title: "Résumé du chapitre 3 — Réseaux d'antennes",
+  description: "Formules, méthodes, pièges, fréquence aux examens et quiz du chapitre 3.",
+};
+
+# Résumé du chapitre 3 — Réseaux d'antennes
+
+<p className="sub">Deux sources, alignement de $N$ sources, dépointage et nombre de sources minimal : questions de cours et exercices à calculs courts.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Besoin</th>
+<th>Formule</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Deux sources</td><td>$E=2E_1\left|\cos\frac\psi2\right|$, $\psi=kd\cos\theta+\varphi$</td></tr>
+<tr><td>$N$ sources</td><td>$F=\frac1N\left|\frac{\sin(N\psi/2)}{\sin(\psi/2)}\right|$</td></tr>
+<tr><td>Direction du maximum</td><td>$\psi=0$ : $\cos\theta_0=-\varphi/(kd)$</td></tr>
+<tr><td>Ouverture (transversal)</td><td>$\Delta\theta_{3dB}\approx0{,}886\lambda/(Nd)$ ; entre nuls $\approx2\lambda/(Nd)$</td></tr>
+<tr><td>Lobes secondaires</td><td>premier à $\approx-13$ dB</td></tr>
+<tr><td>Gain d'un réseau</td><td>$G=NG_e$ (éléments identiques en phase)</td></tr>
+<tr><td>Multiplication</td><td>champ $=$ élément $\times$ facteur de réseau</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Écrire $\psi$ avec l'angle de la figure (axe du réseau : $\cos\theta$ ; verticale avec alignement horizontal : $\sin\theta$).
+2. Maximum : $\psi=0$ ; nuls : zéros du numérateur.
+3. $N_{min}$ : $N\ge0{,}886\lambda/(d\,\Delta\theta)$ puis arrondir à l'entier supérieur ; longueur $(N-1)d$.
+4. Dépointage : $\varphi=-kd\cos\theta_0$ (ou $-kd\sin\theta_0$).
+5. Pour baisser les lobes secondaires : pondérer les amplitudes ; pour tourner le faisceau : des déphaseurs.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- $d\ge\lambda$ : lobes de réseau.
+- Arrondir $N$ vers le haut (l'ouverture doit être inférieure ou égale à celle demandée).
+- Le déphasage change la direction, pas le gain.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="antennes" themes={["reseau"]} />
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="an3" />

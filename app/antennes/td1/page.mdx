@@ -1,0 +1,29 @@
+export const metadata = {
+  title: "TD 1 — Paramètres et rayonnement",
+  description: "Énoncé et corrigé du TD 1 d'antennes (quiz 1 et 2, diagramme de rayonnement, densité de puissance, directivité et gain) avec résultats vérifiés.",
+};
+
+# TD 1 — Paramètres et rayonnement
+
+<p className="sub">Antennes, INDP1 (R. Barrak, 2025-2026) : deux quiz de vocabulaire (quiz 1 et 2), puis cinq exercices : lecture d'un diagramme, antenne en $\sin$ ou $\cos^n$, champ d'une antenne isotrope, directivité et gain, dipôle demi-onde. Le corrigé du Drive (32 pages) rappelle le cours à chaque question.</p>
+
+## Énoncé
+
+<PdfDoc src="/pdf/antennes/td/td1-enonce.pdf" titre="TD 1 (énoncé, 12 pages)" />
+
+## Corrigé
+
+<PdfDoc src="/pdf/antennes/td/td1-corrige.pdf" titre="TD 1 corrigé du Drive (32 pages)" />
+
+## Résultats vérifiés
+
+- <b>Exercice 3 :</b> source isotrope, $E_{eff}=5$ V/m à $100$ m : $S=E^2/\eta=0{,}0663$ W/m² ; $P=4\pi r^2S=8{,}33$ kW.
+- <b>Exercice 4 :</b> $U_{max}=200$ mW/sr, rendement $0{,}9$. (1) $P_{in}=125{,}66$ mW : $G=4\pi U_{max}/P_{in}=20$, $D=G/0{,}9=22{,}2$ ; (2) $P_{ray}=125{,}66$ mW : $D=20$, $G=0{,}9\times20=18$.
+- <b>Exercice 2 :</b> pour une densité en $\cos^n\theta$ sur l'hémisphère supérieur, $D_{max}=2(n+1)$ et $\theta_{3dB}=\arccos(2^{-1/n})$ ([chapitre 1](/antennes/cours-ch1#cosn)). Résistance de rayonnement : $R_r=2P_{ray}/I_0^2$ pour un courant d'amplitude $I_0$.
+- <b>Quiz :</b> la directivité est le rapport de l'intensité de rayonnement à celle d'une source isotrope <i>de même puissance rayonnée</i> ; le gain tient compte des pertes ($G=\eta D$) ; l'efficacité est $R_r/(R_r+R_p)$.
+
+<Note>
+
+Les exercices 1 et 5 reposent sur des figures et un tableau de mesures du PDF : se reporter au corrigé du Drive.
+
+</Note>

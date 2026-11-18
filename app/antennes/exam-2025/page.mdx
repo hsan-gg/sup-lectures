@@ -1,0 +1,24 @@
+export const metadata = {
+  title: "Examen de janvier 2025",
+  description: "Examen de janvier 2025 d'antennes : sujet, corrigé et solutions recalculées.",
+};
+
+# Examen de janvier 2025
+
+<p className="sub">Antennes, INDP1, 1 h 30 (R. Barrak, F. Choubani, Z. Harouni) : QCM de 10 questions (10 points) et un exercice sur une antenne Yagi (10 points). Le Drive ne contient que l'énoncé (scanné) : solutions recalculées ci-dessous.</p>
+
+## Énoncé
+
+<PdfDoc src="/pdf/antennes/exam/exam-2025-enonce.pdf" titre="Examen de janvier 2025 (énoncé scanné)" />
+
+## Solutions et points clés
+
+- <b>Q1 :</b> $N=6$, $d=0{,}6\lambda$, maximum à $50^{\circ}$ de l'axe : $\varphi=-kd\cos50^{\circ}=-138{,}8^{\circ}$ : réponse c ($-139^{\circ}$).
+- <b>Q3 :</b> $L_p=32{,}4+20\log(f_{MHz}\,d_{km})$ : réponse a.
+- <b>Q5 :</b> Wi-Fi $13$ dBm, $8$ dBi, $10$ m : $H=0{,}515$ mA/m $=-5{,}76$ dB(mA/m) : réponse c ($-5{,}7$ dBmA/m).
+- <b>Q6 :</b> $|\Gamma|=-10$ dB signifie $|\Gamma|^2=0{,}1$ : $10\ \%$ de la puissance perdue (réfléchie) : réponse d.
+- <b>Q7 :</b> alignement uniforme, rayonnement transversal : largeur entre premiers nuls $\approx2\lambda/(Nd)$ (formule du chapitre 3).
+- <b>Q9 :</b> onde $E_0(\hat y+3\hat z)$ captée par un dipôle selon $y$ : $\text{PLF}=1/10$, soit $10$ dB : réponse b.
+- <b>Q10 :</b> $P=20I_0^2\cos^4\theta\sin^2\varphi/r^2$ (« $\cos^{10}$ » est une erreur de lecture du scan) : $P_{ray}=4\pi I_0^2$, $R_r=2P_{ray}/I_0^2=8\pi=25{,}1\ \Omega$ : réponse b.
+- <b>Q2, Q4, Q8 :</b> non résolues de façon certaine (Q2 : le calcul à partir de la résistance de rayonnement d'un monopôle court ne retombe sur aucun des choix proposés ; Q4 et Q8 : espacement lu de façon incertaine sur le scan). Pour Q8, deux sources espacées de $\lambda$ donnent une ouverture de $29^{\circ}$.
+- <b>Exercice, partie II (Yagi, $900$ MHz, $2$ km) :</b> puissance rayonnée $33-1-0{,}1=31{,}9$ dBm, PIRE $40$ dBm, $S=2{,}0\times10^{-7}$ W/m², $A_e=0{,}471$ m², $P_r=-40{,}2$ dBm ; sous $20$ dB de pluie : $-60{,}2$ dBm $>-80$ dBm, lien maintenu ([chapitre 4](/antennes/cours-ch4#exemples)). La partie I (type de rayonnement, bande passante, gain, ouvertures, réjection) se lit sur les figures du sujet : gain $=6$ dBd $=8{,}15$ dBi.

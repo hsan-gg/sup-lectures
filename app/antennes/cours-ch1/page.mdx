@@ -1,0 +1,138 @@
+export const metadata = {
+  title: "Ch. 1 — Paramètres d'une antenne",
+  description: "Diagramme de rayonnement, intensité, directivité, gain, efficacité, ouverture, lobes, bande passante, impédance, résistance de rayonnement, ROS, polarisation, surface effective.",
+};
+
+# Chapitre 1 — Paramètres d'une antenne
+
+<p className="sub">Antennes, INDP1, cours de R. Barrak et F. Choubani. Le Drive ne contient pas le support de cours, seulement les TD et les examens : ce chapitre est reconstitué à partir de ces documents (quiz et corrigés des TD, énoncés d'examens). Toutes les valeurs numériques ont été recalculées.</p>
+
+<h2 id="rayonnement">1. Rayonner et recevoir</h2>
+
+Une antenne transforme une onde guidée (dans la ligne) en onde se propageant dans l'espace libre (émission), et inversement (réception) ; elle <b>concentre</b> l'énergie dans certaines directions et la supprime dans d'autres. Un rayonnement exige un <b>courant variable dans le temps</b> et une <b>charge accélérée</b> (discontinuité, courbure du fil). Par <b>réciprocité</b>, les caractéristiques d'une antenne sont les mêmes en émission et en réception. Familles : <b>filaires</b> (dipôle, hélice, Yagi, log-périodique), <b>à ouverture</b> (cornet, parabole, Cassegrain), <b>imprimées</b> (microbande ou patch). Une antenne mal adaptée à sa ligne crée une onde réfléchie : l'onde incidente et l'onde réfléchie forment une <b>onde stationnaire</b>.
+
+<h2 id="grandeurs">2. Grandeurs de rayonnement</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Grandeur</th>
+<th>Définition</th>
+<th>Unité</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Densité de puissance (vecteur de Poynting)</td><td>$S=\dfrac{E^2}{\eta}$ avec $E$ efficace et $\eta=120\pi\approx377\ \Omega$ ; $H=\dfrac{E}{\eta}$</td><td>W/m²</td></tr>
+<tr><td>Intensité de rayonnement</td><td>$U(\theta,\varphi)=r^2S$</td><td>W/sr</td></tr>
+<tr><td>Puissance rayonnée</td><td>$P_{ray}=\displaystyle\oint U\,d\Omega=\int_0^{2\pi}\!\!\int_0^{\pi}U\sin\theta\,d\theta\,d\varphi$</td><td>W</td></tr>
+<tr><td>Source isotrope</td><td>$U_0=\dfrac{P_{ray}}{4\pi}$ ; $S=\dfrac{P_{ray}}{4\pi r^2}$</td><td></td></tr>
+<tr><td>Directivité</td><td>$D(\theta,\varphi)=\dfrac{4\pi\,U(\theta,\varphi)}{P_{ray}}$ ; $D_{max}=\dfrac{4\pi\,U_{max}}{P_{ray}}$</td><td>sans unité, ou dBi</td></tr>
+<tr><td>Efficacité de rayonnement</td><td>$\eta_{ray}=\dfrac{R_r}{R_r+R_p}=\dfrac{P_{ray}}{P_{acceptée}}$</td><td></td></tr>
+<tr><td>Gain</td><td>$G=\eta_{ray}\,D$</td><td>sans unité, ou dBi</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le <b>stéradian</b> mesure l'angle solide : la sphère entière vaut $4\pi$ sr. Le dBi compare à l'antenne isotrope ; le dBd compare au dipôle demi-onde : $G_{dBi}=G_{dBd}+2{,}15$. À un point lointain, le champ efficace vaut
+
+$$
+E=\frac{\sqrt{30\,P_{ray}\,D}}{r}=\frac{\sqrt{30\,P_{in}\,G}}{r}\quad(\text{en V/m, } P\text{ en W, } r\text{ en m}),
+$$
+
+(vérifié : pour une source isotrope, $E=\sqrt{\eta\,P_{ray}/(4\pi)}/r$).
+
+<h3 id="cosn">Antenne en $\cos^n\theta$</h3>
+
+Si $U=B_0\cos^n\theta$ dans l'hémisphère supérieur et $0$ ailleurs (symétrique en $\varphi$) : $P_{ray}=2\pi B_0\displaystyle\int_0^{\pi/2}\cos^n\theta\sin\theta\,d\theta=\dfrac{2\pi B_0}{n+1}$, donc
+
+$$
+D_{max}=2\,(n+1).
+$$
+
+Pour $n=4$ : $D_{max}=10$ ($10$ dBi) ; l'<b>ouverture à mi-puissance</b> vérifie $\cos^n\theta=\tfrac12$ : $\theta_{3dB}=\arccos(2^{-1/n})$, soit $32{,}77^{\circ}$ pour $n=4$, donc une ouverture totale de $65{,}5^{\circ}$. Avec en plus un facteur $\sin^2\varphi$ ($U\propto\cos^4\theta\sin^2\varphi$), $D_{max}=20$ ($13$ dBi) et $\theta_{3dB}$ dans le plan $\varphi=\pi/2$ est toujours $65{,}5^{\circ}$.
+
+<h2 id="diagramme">3. Diagramme de rayonnement</h2>
+
+C'est la représentation de $U$, du champ ou du gain en fonction de la direction (polaire ou cartésien). On le donne dans deux plans orthogonaux : le plan <b>E</b> (qui contient le champ électrique) et le plan <b>H</b>.
+
+- <b>Lobe principal</b> (direction de rayonnement maximal), <b>lobes secondaires</b>, lobe arrière.
+- <b>Ouverture à mi-puissance</b> (<i>HPBW</i>, $\theta_{3dB}$) : séparation angulaire entre les deux directions où la puissance vaut la moitié du maximum ($-3$ dB), soit $0{,}707$ du champ.
+- <b>Niveau des lobes secondaires</b> (SLL) : rapport en dB du lobe principal au premier lobe secondaire (réjection) ; <b>protection arrière</b> : rapport du gain avant au gain arrière.
+- <b>Omnidirectionnel</b> : rayonnement constant dans un plan (ex. un dipôle vertical dans le plan horizontal), pour la diffusion ou la radio mobile ; <b>directif</b> : un lobe étroit (liaison point à point).
+
+<h2 id="impedance">4. Impédance, adaptation, ROS</h2>
+
+L'impédance d'entrée $Z_{in}=R_{in}+jX_{in}$ ; sa partie réelle comprend la <b>résistance de rayonnement</b> $R_r$ (puissance rayonnée : $P_{ray}=\tfrac12R_rI_0^2$ avec $I_0$ le courant crête, ou $R_rI_{eff}^2$) et la <b>résistance de pertes</b> $R_p$ : $R_{in}=R_r+R_p$. En général $R_r\ne R_{in}$. À la résonance, $X_{in}=0$.
+
+Pour une ligne d'impédance caractéristique $Z_0$ :
+
+$$
+\Gamma=S_{11}=\frac{Z_{in}-Z_0}{Z_{in}+Z_0},\qquad \text{ROS}=\frac{1+|\Gamma|}{1-|\Gamma|},\qquad P_{acceptée}=(1-|\Gamma|^2)\,P_{incidente}.
+$$
+
+Un coefficient de réflexion de $-10$ dB signifie $|\Gamma|^2=0{,}1$ : $10\ \%$ de la puissance est réfléchie, $90\ \%$ acceptée. Exemple vérifié : $R_r=25\ \Omega$, $R_p=5\ \Omega$ sur $50\ \Omega$ : $\Gamma=\dfrac{30-50}{30+50}=-0{,}25$.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>$|\Gamma|$</th>
+<th>$|\Gamma|^2$ (puissance réfléchie)</th>
+<th>ROS</th>
+<th>$S_{11}$ en dB</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$0{,}1$</td><td>$1\ \%$</td><td>$1{,}22$</td><td>$-20$</td></tr>
+<tr><td>$0{,}316$</td><td>$10\ \%$</td><td>$1{,}92$</td><td>$-10$</td></tr>
+<tr><td>$0{,}5$</td><td>$25\ \%$</td><td>$3$</td><td>$-6$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+La <b>bande passante</b> est la bande de fréquences où les performances sont conformes à la spécification, en pratique là où $S_{11}<-10$ dB (ROS $<2$).
+
+<Piege>
+
+Ne pas confondre efficacité de <b>rayonnement</b> ($R_r/(R_r+R_p)$, pertes ohmiques) et efficacité d'<b>adaptation</b> ($1-|\Gamma|^2$, désadaptation) : la puissance rayonnée est le produit des deux, par la puissance disponible. Exemple (examens 2022 et 2023) : Yagi $R_r=48\ \Omega$, $R_p=2\ \Omega$ alimentée par $100$ mW ($20$ dBm) via un câble de $75\ \Omega$ : $\Gamma=\dfrac{50-75}{50+75}=-0{,}2$, $1-|\Gamma|^2=0{,}96$, $\eta_{ray}=0{,}96$, donc $P_{ray}=100\times0{,}96\times0{,}96=92{,}2$ mW $=19{,}64$ dBm (et non $19{,}82$ dBm si l'on oublie la désadaptation).
+
+</Piege>
+
+<h2 id="polarisation">5. Polarisation</h2>
+
+La polarisation est la courbe décrite par l'extrémité du vecteur champ électrique en un point fixe, dans le plan perpendiculaire à la propagation.
+
+- <b>Linéaire</b> : deux composantes orthogonales en phase ou en opposition ($0$ ou multiples de $180^{\circ}$).
+- <b>Circulaire</b> : deux composantes orthogonales de <b>même amplitude</b> en <b>quadrature</b> ($90^{\circ}$).
+- <b>Elliptique</b> : le cas général (par exemple même amplitude déphasées de $45^{\circ}$).
+
+Le <b>facteur de pertes par polarisation</b> (PLF) mesure la désadaptation entre l'onde incidente (vecteur unitaire $\hat\rho_w$) et l'antenne réceptrice ($\hat\rho_a$) : $\text{PLF}=|\hat\rho_w\cdot\hat\rho_a|^2$. Exemples vérifiés : onde $\vec E=E_0(\hat y+3\hat z)$ captée par un dipôle selon $y$ : $\text{PLF}=\frac{1}{10}$, soit $10$ dB de perte (examen 2025) ; onde $E_0(\hat x+2\hat z)$ captée par un doublet vertical (selon $z$) : $\text{PLF}=\frac45$, soit $0{,}97$ dB de perte (examen 2024).
+
+<h2 id="surface-effective">6. Surface effective et longueur effective</h2>
+
+Quand l'antenne reçoit, la puissance disponible à ses bornes est $P_r=S\,A_e$ avec $S$ la densité de puissance de l'onde plane incidente :
+
+$$
+A_e=\frac{\lambda^2}{4\pi}\,G\quad(\text{sans pertes : }G=D).
+$$
+
+Exemples : un fil court sans pertes ($D=1{,}5$) de $10$ cm à $100$ MHz ($\lambda=3$ m) : $A_e=1{,}5\cdot\dfrac{9}{4\pi}=1{,}07\ \text{m}^2$ (examen 2022) ; $A_e=9\ \text{m}^2$ à $3$ GHz ($\lambda=0{,}1$ m) donne $D=\dfrac{4\pi A_e}{\lambda^2}=11\,310$, soit $40{,}5$ dBi (examen 2020, à vérifier avec le sujet). Pour une antenne à ouverture circulaire de diamètre $d$ et d'efficacité d'ouverture $\eta_a$ : $A_e=\eta_a\,\dfrac{\pi d^2}{4}$ et $G=\eta_a\left(\dfrac{\pi d}{\lambda}\right)^2$.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="an1" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="an1" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/antennes/td/td1-corrige.pdf" titre="TD 1 corrigé : quiz 1 et 2, diagramme, densité de puissance, directivité">32 pages, avec les rappels de cours en commentaire.</Ressource>
+
+</Ressources>
