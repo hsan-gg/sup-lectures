@@ -7,6 +7,12 @@ export const metadata = {
 
 <p className="sub">Seul l'exercice 3 figure dans le fichier partagé. Le corrigé officiel manuscrit n'est pas lisible ; ce corrigé est rédigé à partir de la figure.</p>
 
+<Lacune>
+
+Seul l'exercice 3 de cet examen figure dans le fichier partagé : les autres exercices ne sont pas disponibles et ne sont donc pas traités ici.
+
+</Lacune>
+
 <SolTools />
 
 <Exercice page="signal/exam-2017" id="ex3">
@@ -18,6 +24,16 @@ export const metadata = {
 La figure montre des raies espacées de $1/T_0$, d'enveloppe en sinus cardinal de hauteur $\tau$ en 0 et de premiers zéros en $\pm1/\tau$, avec 4 intervalles entre 0 et $1/\tau$. On demande : (1) la période ; (2) $X(f)$ avec sinc et un peigne ; (3) $x(t)$ ; (4) la puissance de deux façons, puis $Q=\sum_{n\in\mathbb N}\operatorname{sinc}^2(n/4)$.
 
 </Enonce>
+
+<Indices>
+
+<Indice>Les raies sont espacées de $1/T_0$ : compte combien d'espacements tiennent entre 0 et le premier zéro de l'enveloppe.</Indice>
+
+<Indice>Un spectre de raies d'enveloppe sinc est celui d'un train de portes : $X_n=\frac{A\tau}{T_0}\operatorname{sinc}(n\tau/T_0)$.</Indice>
+
+<Indice>Pour $Q$, calcule la puissance dans le temps puis par Parseval, et utilise la parité de $\operatorname{sinc}^2$.</Indice>
+
+</Indices>
 
 <Corrige label="Corrigé">
 
@@ -38,6 +54,10 @@ Q=\sum_{n\ge0}\operatorname{sinc}^2\Big(\frac n4\Big)=\frac{4+1}{2}=\boxed{\frac
 $$
 
 <p className="sub">Si l'on prend $\mathbb N=\{1,2,\dots\}$, $Q=3/2$. Vérifié numériquement : la somme sur $\mathbb Z$ converge vers 4,000.</p>
+
+<Reponse>$T_0=4\tau$ ; $x(t)=4\tau\sum_k\operatorname{rect}(\frac{t-4k\tau}{\tau})$ ; $P=4\tau^2$ ; $Q=\frac52$ (ou $\frac32$ si $\mathbb N$ exclut 0)</Reponse>
+
+<Methode>Identifier le train de portes à partir de l'enveloppe et de l'espacement des raies, puis égaler les deux expressions de la puissance.</Methode>
 
 </Corrige>
 

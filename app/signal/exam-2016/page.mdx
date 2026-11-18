@@ -19,6 +19,16 @@ $x_a(t)=2\cos(100\pi t)+5\sin(250\pi t+\frac\pi6)-4\cos(380\pi t)+16\sin(600\pi 
 
 </Enonce>
 
+<Indices>
+
+<Indice>Lis chaque pulsation $\omega=2\pi f$ pour obtenir les fréquences ; Shannon impose $f_e\ge2f_{\max}$.</Indice>
+
+<Indice>Écris chaque sinus en cosinus avec $\sin\theta=\cos(\theta-\frac\pi2)$, et un signe moins comme une phase $\pi$ ; un cosinus d'amplitude $A$ donne deux raies d'amplitude $A/2$.</Indice>
+
+<Indice>L'échantillonnage périodise le spectre avec la période $f_e$ et multiplie les raies par $f_e$.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 <b>1.</b> Les fréquences sont 50, 125, 190 et 300 Hz, donc $f_{e\min}=2\times300=600$ Hz.
@@ -57,6 +67,10 @@ $x_a(t)=2\cos(100\pi t)+5\sin(250\pi t+\frac\pi6)-4\cos(380\pi t)+16\sin(600\pi 
 
 Le signal échantillonné reproduit ces raies (multipliées par $f_e$) autour de chaque $kf_e$ : en $\pm f+1800k$. Il n'y a pas de repliement, car $300<900$ Hz.
 
+<Reponse>$f_{e\min}=600$ Hz ; raies en 50, 125, 190 et 300 Hz, d'amplitudes 1 ; 2,5 ; 2 ; 8 et de phases $0$, $-\frac\pi3$, $\pi$, $-\frac\pi4$, répétées autour de $1800k$ Hz sans repliement</Reponse>
+
+<Methode>Mettre chaque composante sous forme de cosinus pour lire amplitude et phase, puis périodiser le spectre avec le pas $f_e$.</Methode>
+
 </Corrige>
 
 </Exercice>
@@ -70,6 +84,16 @@ Le signal échantillonné reproduit ces raies (multipliées par $f_e$) autour de
 $x=+1$ sur $[-200,0]$ et $-1$ sur $[0,200]$ ; $y$ est un triangle de sommet 1 en 0 et de base $[-200,200]$.
 
 </Enonce>
+
+<Indices>
+
+<Indice>Dérive $x$ : les sauts donnent des Dirac dont la TF est immédiate ; remonte ensuite à $X$ en divisant par $j2\pi f$.</Indice>
+
+<Indice>Le triangle $y$ est proportionnel à la primitive de $x$ : vérifie la pente sur $[-200,0]$.</Indice>
+
+<Indice>L'aire de $x$ est nulle : la TF de la primitive n'a pas de terme en $\delta(f)$.</Indice>
+
+</Indices>
 
 <Corrige label="Corrigé">
 
@@ -85,6 +109,10 @@ $$
 
 <b>4.</b> L'aire de $x$ est nulle, donc $Y=\dfrac{X}{j2\pi f\Delta}=\dfrac{\sin^2(200\pi f)}{200\pi^2f^2}=200\operatorname{sinc}^2(200f)$. On retrouve bien la TF du triangle $\operatorname{tri}(t/200)$. ✔
 
+<Reponse>$X(f)=\frac{2j\sin^2(200\pi f)}{\pi f}$ ; $y(t)=\frac1{200}\int_{-\infty}^tx(u)du$ ; $Y(f)=200\operatorname{sinc}^2(200f)$</Reponse>
+
+<Methode>Dériver un signal affine par morceaux jusqu'à obtenir des Dirac, puis revenir en fréquence en divisant par $j2\pi f$.</Methode>
+
 </Corrige>
 
 </Exercice>
@@ -93,6 +121,16 @@ $$
 
 <h3 id="ex3">Exercice 3 — Direction d'arrivée par intercorrélation</h3>
 
+<Indices>
+
+<Indice>Fais un schéma : l'onde plane arrive avec un angle $\theta$ et le second capteur la reçoit après un trajet supplémentaire.</Indice>
+
+<Indice>Le second signal est une copie retardée du premier : l'intercorrélation est l'autocorrélation décalée de $t_0$.</Indice>
+
+<Indice>Le maximum d'une autocorrélation est en 0 : il suffit de lire la position du pic.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 <b>1.</b> La différence de trajet vaut $d\sin\theta$ ($\theta$ mesuré par rapport à la normale à l'axe des capteurs), donc $t_0=\dfrac{d\sin\theta}{V}$.
@@ -100,6 +138,10 @@ $$
 <b>2.</b> $R_{12}(\tau)=\int x(t)\,x(t-t_0+\tau)\,dt=\Gamma_{xx}(\tau-t_0)=\operatorname{tri}(\tau-t_0)$ : un triangle de sommet 1 en $\tau=t_0$, de base $[t_0-1,t_0+1]$.
 
 <b>3.</b> On repère l'abscisse du maximum de $R_{12}$, ce qui donne $t_0$, puis $\theta=\arcsin\big(\frac{Vt_0}{d}\big)$. Il faut $|Vt_0|\le d$.
+
+<Reponse>$t_0=\frac{d\sin\theta}{V}$ ; $R_{12}(\tau)=\operatorname{tri}(\tau-t_0)$, pic en $\tau=t_0$ ; $\theta=\arcsin(\frac{Vt_0}{d})$</Reponse>
+
+<Methode>Ramener le retard géométrique à un décalage de l'autocorrélation et le mesurer par la position du maximum de l'intercorrélation.</Methode>
 
 </Corrige>
 

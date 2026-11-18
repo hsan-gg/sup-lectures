@@ -13,6 +13,16 @@ export const metadata = {
 
 <h3 id="ex1">Exercice 1 — Vitesse de propagation dans un câble (6,5 pts)</h3>
 
+<Indices>
+
+<Indice>Le signal reçu est le signal émis retardé du temps de propagation $\tau=L/v$ ; l'intercorrélation d'un signal avec sa version retardée est son autocorrélation décalée.</Indice>
+
+<Indice>L'autocorrélation d'une porte de durée $T$ est un triangle de base $2T$ et de sommet $T$ ; le train d'impulsions s'écrit comme une convolution par un peigne $\Sha_{\tau_0}$.</Indice>
+
+<Indice>La TF d'une convolution est le produit des TF, et $\mathcal F\{\Sha_{\tau_0}\}=\frac1{\tau_0}\Sha_{1/\tau_0}$ : le spectre devient une suite de raies pondérées par $\mathcal F\{I_0\}(n/\tau_0)$.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 <b>1.</b> $I_L(t)=I_0(t-\tau)$, avec $I_0=\operatorname{rect}\big(\frac{t-T/2}{T}\big)$ (1 sur $[0,T]$).
@@ -33,6 +43,10 @@ $$
 
 On obtient des raies espacées de $1/\tau_0$, sous une enveloppe en sinc.
 
+<Reponse>$\Gamma_{I_0I_L}(\theta)=T\operatorname{tri}\big(\frac{\theta-\tau}{T}\big)$, pic en $\theta=\tau$ d'où $v=L/\tau$ ; $E_{I_0}=T$, $P_I=T/\tau_0$ ; spectre de $I$ : raies en $n/\tau_0$ de poids $\frac{T}{\tau_0}\operatorname{sinc}\big(\frac{nT}{\tau_0}\big)e^{-j\pi nT/\tau_0}$.</Reponse>
+
+<Methode>Pour mesurer un retard, on intercorrèle le signal reçu avec le signal émis et on repère l'abscisse du maximum (inégalité de Cauchy-Schwarz).</Methode>
+
 </Corrige>
 
 </Exercice>
@@ -46,6 +60,16 @@ On obtient des raies espacées de $1/\tau_0$, sous une enveloppe en sinc.
 Amplitude dans $\pm8$ V, filtre anti-repliement $f_c=5$ kHz, 7 bits ; signal observé sur $[0;0{,}5]$ ms.
 
 </Enonce>
+
+<Indices>
+
+<Indice>Le filtre anti-repliement fixe la fréquence maximale du signal ; le théorème de Shannon donne alors la plus petite fréquence d'échantillonnage.</Indice>
+
+<Indice>Le pas d'un quantificateur à $n$ bits sur une plage de largeur $A$ vaut $q=A/2^n$ ; une erreur uniforme sur $[-q/2,q/2]$ a pour puissance $q^2/12$.</Indice>
+
+<Indice>Regardez où tombent les échantillons par rapport aux seuils $-8+iq$ et aux niveaux $-8+(i+\frac12)q$ du quantificateur midrise.</Indice>
+
+</Indices>
 
 <Corrige label="Corrigé">
 
@@ -78,6 +102,12 @@ Amplitude dans $\pm8$ V, filtre anti-repliement $f_c=5$ kHz, 7 bits ; signal obs
 </table>
 </TableWrap>
 
+<Lacune>
+
+Les échantillons de la question 2 ont été lus à l'œil sur la figure de l'énoncé et arrondis à 0,5 V : ils sont approximatifs, et le corrigé officiel manuscrit n'a pas pu être relu pour les confirmer. Les résultats des questions 5 et 6 dépendent de cette lecture.
+
+</Lacune>
+
 <b>3.</b> $q=\dfrac{16}{2^7}=0{,}125$ V.
 
 <b>4.</b> Pour une source uniforme, $D=\dfrac{q^2}{12}\approx1{,}30\cdot10^{-3}$ V².
@@ -88,6 +118,10 @@ Amplitude dans $\pm8$ V, filtre anti-repliement $f_c=5$ kHz, 7 bits ; signal obs
 
 <b>7.</b> $5\text{ s}\times10^4\text{ éch/s}\times8\text{ bits}=4\cdot10^5$ bits $=50\,000$ octets, soit environ 48,8 Ko (avec 1 Ko = 1024 o).
 
+<Reponse>$f_e=10$ kHz ($T_e=0{,}1$ ms) ; $q=0{,}125$ V ; $D=q^2/12\approx1{,}30\cdot10^{-3}$ V² ; sur les échantillons, erreur $\pm q/2$ et EQM $\approx3{,}9\cdot10^{-3}$ V² ; +6 dB par bit ; 50 000 octets ($\approx48{,}8$ Ko).</Reponse>
+
+<Methode>Fixer $f_e$ par Shannon, en déduire le pas $q=A/2^n$, puis estimer la distorsion par $q^2/12$ et le volume par durée × $f_e$ × nombre de bits.</Methode>
+
 </Corrige>
 
 </Exercice>
@@ -95,6 +129,16 @@ Amplitude dans $\pm8$ V, filtre anti-repliement $f_c=5$ kHz, 7 bits ; signal obs
 <Exercice page="signal/exam-2018" id="ex3">
 
 <h3 id="ex3">Exercice 3 — Deux TFD réelles avec une seule FFT (6 pts)</h3>
+
+<Indices>
+
+<Indice>Conjuguez la définition de la TFD, puis remplacez $k$ par $-k$ et utilisez la périodicité $N$ de $X$.</Indice>
+
+<Indice>Les parties réelle et imaginaire de $x=x_1+jx_2$ s'expriment avec $x$ et $x^*$ ; appliquez-leur le résultat de la question 1.</Indice>
+
+<Indice>Pour la suite de longueur $2N$, séparez les indices pairs et impairs (décimation temporelle) : chaque moitié a une TFD à $N$ points.</Indice>
+
+</Indices>
 
 <Corrige label="Corrigé">
 
@@ -113,6 +157,10 @@ Y(k)=X_1(k\bmod N)+W_{2N}^{\,k}\,X_2(k\bmod N),\qquad k=0,\dots,2N-1,
 $$
 
 c'est-à-dire $Y(k)=X_1(k)+W_{2N}^kX_2(k)$ et $Y(k+N)=X_1(k)-W_{2N}^kX_2(k)$ pour $k<N$. Une seule FFT à $N$ points (complexe) donne donc la TFD à $2N$ points d'une suite réelle.
+
+<Reponse>$\text{TFD}\{x^*\}(k)=X^*(N-k)$ ; $X_1(k)=\frac12[X(k)+X^*(N-k)]$, $X_2(k)=\frac1{2j}[X(k)-X^*(N-k)]$ ; $Y(k)=X_1(k)+W_{2N}^kX_2(k)$ et $Y(k+N)=X_1(k)-W_{2N}^kX_2(k)$ pour $0\le k\le N-1$.</Reponse>
+
+<Methode>Deux suites réelles se rangent en parties réelle et imaginaire d'une suite complexe : une seule FFT, puis la symétrie hermitienne sépare les deux TFD.</Methode>
 
 </Corrige>
 

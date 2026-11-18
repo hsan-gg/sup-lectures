@@ -19,6 +19,16 @@ $x(t)=1$ pour $|t|<T/2$ ; $y(t)=\operatorname{sinc}(t/T)$ ; $g(t)=\int r(u)\,p(u
 
 </Enonce>
 
+<Indices>
+
+<Indice>Rappelle la définition $\Gamma_{xx}(\tau)=\int x^*(t)x(t+\tau)dt$ et le lien entre autocorrélation et densité spectrale d'énergie.</Indice>
+
+<Indice>Utilise $\operatorname{rect}\leftrightarrow\operatorname{sinc}$ et $\operatorname{rect}*\operatorname{rect}=\operatorname{tri}$ ; pour $y$, passe en fréquence où $|Y(f)|^2$ est une porte.</Indice>
+
+<Indice>Pour $g$, fais le changement de variable $u\to u+t_0$ : tu dois reconnaître une autocorrélation décalée.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 <b>1.</b> Propriétés : $\Gamma$ est réelle et paire, $\Gamma(0)=E_x$ en est le maximum, et $\Gamma(\tau)=x(-\tau)*x(\tau)$.
@@ -34,6 +44,10 @@ $x(t)=1$ pour $|t|<T/2$ ; $y(t)=\operatorname{sinc}(t/T)$ ; $g(t)=\int r(u)\,p(u
 <b>6–7.</b> $\Gamma_{xx}(\tau)=T\operatorname{tri}(\tau/T)$ et $\Gamma_{yy}(\tau)=\mathcal F^{-1}\{T^2\operatorname{rect}(fT)\}=T\operatorname{sinc}(\tau/T)$.
 
 <b>8.</b> $g(t)=\int p(u-t_0)\,p(u-t)\,du=\Gamma_{pp}(t-t_0)$. Pour $p=x$, $g(t)=T\operatorname{tri}\big(\frac{t-t_0}T\big)$ ; pour $p=y$, $g(t)=T\operatorname{sinc}\big(\frac{t-t_0}T\big)$. Dans les deux cas, le maximum est atteint en $t=t_0$ : on mesure le retard sur le pic (c'est le <b>filtrage adapté</b>). La distance vaut $c\,t_0/2$.
+
+<Reponse>$E_x=E_y=T$ ; $\Gamma_{xx}(\tau)=T\operatorname{tri}(\tau/T)$, $\Gamma_{yy}(\tau)=T\operatorname{sinc}(\tau/T)$ ; $g(t)=\Gamma_{pp}(t-t_0)$, maximal en $t=t_0$, d'où la distance $ct_0/2$</Reponse>
+
+<Methode>Calculer les autocorrélations via $|X(f)|^2$ et reconnaître la sortie du filtre adapté comme une autocorrélation décalée dont le pic donne le retard.</Methode>
 
 </Corrige>
 

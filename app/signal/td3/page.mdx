@@ -19,6 +19,16 @@ export const metadata = {
 
 </Enonce>
 
+<Indices>
+
+<Indice>Pour chaque signal, repère d'abord son support : une porte décalée se traite avec la formule de la porte et la propriété de retard.</Indice>
+
+<Indice>Pour (2), écris $\sin(\omega_0n+\varphi)$ avec Euler, puis utilise $\sum_{n\ge0}q^n=\frac{1}{1-q}$ avec $q=ae^{\pm j\omega_0}e^{-j2\pi\nu}$, valable pour $|a|<1$.</Indice>
+
+<Indice>Une porte de $L$ points commençant en $n_0$ a pour TFTD $e^{-j2\pi n_0\nu}e^{-j\pi(L-1)\nu}\frac{\sin(\pi L\nu)}{\sin(\pi\nu)}$.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 <b>1.</b> $x(n)=-1$ pour $n\in\{-2,-1,0,1\}$, et 0 ailleurs. C'est une porte de 4 points centrée en $-\frac12$ :
@@ -35,6 +45,10 @@ $$
 
 <b>3.</b> On décale de $N$ une porte de $N$ points : $X(\nu)=e^{-j2\pi N\nu}\cdot e^{-j\pi(N-1)\nu}\dfrac{\sin(\pi N\nu)}{\sin(\pi\nu)}=e^{-j\pi(3N-1)\nu}\dfrac{\sin(\pi N\nu)}{\sin(\pi\nu)}$.
 
+<Reponse>(1) $X(\nu)=-e^{j\pi\nu}\frac{\sin(4\pi\nu)}{\sin(\pi\nu)}$ ; (2) $X(\nu)=A\frac{\sin\varphi+a\sin(\omega_0-\varphi)e^{-j2\pi\nu}}{1-2a\cos\omega_0e^{-j2\pi\nu}+a^2e^{-j4\pi\nu}}$ ; (3) $X(\nu)=e^{-j\pi(3N-1)\nu}\frac{\sin(\pi N\nu)}{\sin(\pi\nu)}$</Reponse>
+
+<Methode>Ramener chaque signal à une porte décalée ou à une série géométrique, puis appliquer la propriété de retard et la formule du noyau de Dirichlet.</Methode>
+
 </Corrige>
 
 </Exercice>
@@ -48,6 +62,16 @@ $$
 (1) $X(\nu)=\cos(10\pi\nu)$ ; (2) $X(\nu)=[3+2\cos2\pi\nu+4\cos4\pi\nu]\cos(\pi\nu)e^{-j\pi\nu}$.
 
 </Enonce>
+
+<Indices>
+
+<Indice>Écris les cosinus comme des sommes d'exponentielles : chaque terme $e^{-j2\pi n_0\nu}$ correspond à $\delta(n-n_0)$.</Indice>
+
+<Indice>Pour (2), remarque que $\cos(\pi\nu)e^{-j\pi\nu}=\frac12(1+e^{-j2\pi\nu})$ : c'est la TFTD d'une moyenne de deux impulsions.</Indice>
+
+<Indice>Un produit de TFTD correspond à une convolution des suites : convolue les coefficients du crochet avec $\frac12[\delta(n)+\delta(n-1)]$.</Indice>
+
+</Indices>
 
 <Corrige label="Corrigé">
 
@@ -82,6 +106,10 @@ $$
 
 La suite est symétrique autour de $n=\frac12$, ce qui correspond à la phase linéaire $e^{-j\pi\nu}$.
 
+<Reponse>(1) $x(n)=\frac12\delta(n+5)+\frac12\delta(n-5)$ ; (2) $x(n)=1;\ 1{,}5;\ 2;\ 2;\ 1{,}5;\ 1$ pour $n=-2,\dots,3$</Reponse>
+
+<Methode>Identifier les coefficients d'un polynôme trigonométrique en $e^{-j2\pi\nu}$ ; un produit de tels polynômes se traduit par une convolution des suites.</Methode>
+
 </Corrige>
 
 </Exercice>
@@ -96,9 +124,21 @@ TFTD inverse de $Y(\nu)=X(4\nu)$.
 
 </Enonce>
 
+<Indices>
+
+<Indice>Écris $X(4\nu)=\sum_mx(m)e^{-j2\pi m(4\nu)}$ et compare à la définition $\sum_ny(n)e^{-j2\pi n\nu}$.</Indice>
+
+<Indice>Pose $n=4m$ : quels indices $n$ apparaissent dans la somme ?</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 $X(4\nu)=\sum_mx(m)e^{-j2\pi(4m)\nu}$, donc $y(n)=x(n/4)$ si $4\mid n$, et 0 sinon. C'est un <b>suréchantillonnage par 4</b> (insertion de 3 zéros) : le spectre est comprimé et répété 4 fois sur $[0,1[$.
+
+<Reponse>$y(n)=x(n/4)$ si $4\mid n$, 0 sinon : suréchantillonnage par 4 (insertion de 3 zéros)</Reponse>
+
+<Methode>Changer de variable dans la somme de la TFTD pour identifier directement les échantillons du nouveau signal.</Methode>
 
 </Corrige>
 
@@ -114,11 +154,25 @@ $N=4M$, $X(k)=0{,}5$ pour $k=M$ et $k=3M$, 0 sinon. (1) $x(n)$ ; (2) $Y(k)$ pour
 
 </Enonce>
 
+<Indices>
+
+<Indice>Utilise la TFD inverse $x(n)=\frac1N\sum_kX(k)W_N^{-nk}$, qui ne comporte ici que deux termes.</Indice>
+
+<Indice>Avec $N=4M$ : $e^{j2\pi Mn/N}=e^{j\pi n/2}$ et $e^{j2\pi3Mn/N}=e^{-j\pi n/2}$.</Indice>
+
+<Indice>Pour (2), que vaut $\cos(\pi n)$ ? Le signal $y$ obtenu est-il constant ?</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 <b>1.</b> $x(n)=\frac1N\big[0{,}5e^{j2\pi Mn/N}+0{,}5e^{j2\pi3Mn/N}\big]=\frac{1}{2N}\big[e^{j\pi n/2}+e^{-j\pi n/2}\big]=\dfrac1N\cos\dfrac{\pi n}{2}$.
 
 <b>2.</b> $x(2n)=\frac1N\cos(\pi n)=\frac{(-1)^n}{N}$, donc $y(n)=\frac1N$ est constant sur $n=0,\dots,2M-1$. Sa TFD sur $2M$ points vaut $Y(k)=2M\cdot\frac1N\,\delta(k)=\frac12\,\delta(k)$.
+
+<Reponse>$x(n)=\frac1N\cos\frac{\pi n}2$ ; $Y(k)=\frac12\delta(k)$ (TFD sur $2M$ points)</Reponse>
+
+<Methode>Reconnaître deux raies symétriques comme un cosinus, puis simplifier le signal transformé avant de calculer sa TFD.</Methode>
 
 </Corrige>
 
@@ -134,6 +188,14 @@ Montrer que $N\sum x(n)y^*(n)=\sum X(k)Y^*(k)$, puis en déduire $N\sum|x(n)|^2=
 
 </Enonce>
 
+<Indices>
+
+<Indice>Remplace $X(k)$ et $Y^*(k)$ par leurs définitions, puis échange l'ordre des sommes.</Indice>
+
+<Indice>La somme sur $k$ de $W_N^{(n-m)k}$ est géométrique : que vaut-elle selon que $n=m$ ou non ?</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 $$
@@ -141,6 +203,10 @@ $$
 $$
 
 Avec $y=x$, on obtient $\sum|X(k)|^2=N\sum|x(n)|^2$. Le point clé est l'orthogonalité des exponentielles : $\sum_{k=0}^{N-1}W_N^{mk}=N$ si $m\equiv0\,[N]$, et 0 sinon.
+
+<Reponse>$\sum_kX(k)Y^*(k)=N\sum_nx(n)y^*(n)$, et pour $y=x$ : $\sum_k|X(k)|^2=N\sum_n|x(n)|^2$</Reponse>
+
+<Methode>Développer les deux TFD, échanger les sommes et conclure par l'orthogonalité des exponentielles $W_N^{mk}$.</Methode>
 
 </Corrige>
 
@@ -155,6 +221,16 @@ Avec $y=x$, on obtient $\sum|X(k)|^2=N\sum|x(n)|^2$. Le point clé est l'orthogo
 $F_0=[0,0,1,1]$ ; $F_1=[0,0,-j,\frac{\sqrt2}{2}(-1+j)]$ ; $W_8^k=[1,\frac{\sqrt2}{2}(1-j),-j,-\frac{\sqrt2}2(1+j)]$. (1) $X_8(k)$ ; (2) $k_1,k_2$ tels que $x(n)=\frac14e^{j2\pi k_1n/8}+\frac14e^{j2\pi k_2n/8}$.
 
 </Enonce>
+
+<Indices>
+
+<Indice>Une FFT radix 2 à décimation temporelle combine la TFD des échantillons pairs ($F_0$) et celle des impairs ($F_1$) par des papillons.</Indice>
+
+<Indice>Papillon : $X(k)=F_0(k)+W_8^kF_1(k)$ et $X(k+4)=F_0(k)-W_8^kF_1(k)$ pour $k=0,\dots,3$.</Indice>
+
+<Indice>Une fois $X_8$ connue, écris $x(n)=\frac18\sum_kX(k)e^{j2\pi kn/8}$ et repère les indices des raies non nulles.</Indice>
+
+</Indices>
 
 <Corrige label="Corrigé">
 
@@ -201,6 +277,10 @@ Papillon : $X(k)=F_0(k)+W_8^kF_1(k)$ et $X(k+4)=F_0(k)-W_8^kF_1(k)$ pour $k=0..3
 
 $X_8=[0,0,0,2,0,0,2,0]$, donc $x(n)=\frac18[2e^{j2\pi3n/8}+2e^{j2\pi6n/8}]$ : $\boxed{k_1=3,\ k_2=6}$.
 
+<Reponse>$X_8=[0,0,0,2,0,0,2,0]$ ; $k_1=3$ et $k_2=6$</Reponse>
+
+<Methode>Appliquer les papillons de la FFT, puis lire les raies non nulles dans la TFD inverse.</Methode>
+
 </Corrige>
 
 </Exercice>
@@ -215,6 +295,16 @@ $X_8=[0,0,0,2,0,0,2,0]$, donc $x(n)=\frac18[2e^{j2\pi3n/8}+2e^{j2\pi6n/8}]$ : $\
 
 </Enonce>
 
+<Indices>
+
+<Indice>Pars de $a^nu(n)\leftrightarrow\frac{1}{1-az^{-1}}$ ($|z|>|a|$) et de la propriété $nx(n)\leftrightarrow-z\frac{dX}{dz}$.</Indice>
+
+<Indice>Pour (3) et (4), décompose en termes géométriques (Euler pour le sinus) ; la RDC est l'intersection des RDC.</Indice>
+
+<Indice>Pour (5), traite séparément la partie causale et la partie anti-causale $2^n$, $n\le-1$, qui converge pour $|z|<2$.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 1. $\dfrac{1}{(1-z^{-1})^2}$, pour $|z|>1$ (dérivée de la série géométrique).
@@ -222,6 +312,10 @@ $X_8=[0,0,0,2,0,0,2,0]$, donc $x(n)=\frac18[2e^{j2\pi3n/8}+2e^{j2\pi6n/8}]$ : $\
 3. $\dfrac{1}{1-az^{-1}}+\dfrac{1}{1-a^{-1}z^{-1}}$, pour $|z|>\max(|a|,1/|a|)$.
 4. $\dfrac{a\sin\omega_0\,z^{-1}(1-a^2z^{-2})}{(1-2a\cos\omega_0z^{-1}+a^2z^{-2})^2}$, pour $|z|>|a|$.
 5. La partie causale donne $\frac{1}{1-\frac13z^{-1}}$ ($|z|>\frac13$). La partie anti-causale, $2^n$ pour $n\le-1$, donne $\sum_{m\ge1}(z/2)^m=\frac{z}{2-z}$ ($|z|<2$). Au total : $X(z)=\dfrac{1}{1-\frac13z^{-1}}+\dfrac{z}{2-z}$ sur l'anneau $\frac13<|z|<2$.
+
+<Reponse>(1) $\frac{1}{(1-z^{-1})^2}$, $|z|>1$ ; (2) $\frac{z^{-1}(1+z^{-1})}{(1-z^{-1})^3}$, $|z|>1$ ; (3) $\frac{1}{1-az^{-1}}+\frac{1}{1-a^{-1}z^{-1}}$, $|z|>\max(|a|,1/|a|)$ ; (4) $\frac{a\sin\omega_0z^{-1}(1-a^2z^{-2})}{(1-2a\cos\omega_0z^{-1}+a^2z^{-2})^2}$, $|z|>|a|$ ; (5) $\frac{1}{1-\frac13z^{-1}}+\frac{z}{2-z}$, $\frac13<|z|<2$</Reponse>
+
+<Methode>Décomposer en signaux géométriques causaux ou anti-causaux, dériver en $z$ pour les facteurs $n$, puis intersecter les RDC.</Methode>
 
 </Corrige>
 
@@ -236,6 +330,16 @@ $X_8=[0,0,0,2,0,0,2,0]$, donc $x(n)=\frac18[2e^{j2\pi3n/8}+2e^{j2\pi6n/8}]$ : $\
 (1) $\frac{1-\frac12z^{-1}}{1+\frac34z^{-1}+\frac18z^{-2}}$, $|z|>\frac12$ ; (2) $\frac{1-az^{-1}}{z^{-1}-a}$, $|z|>\frac1a$ ; (3) $\frac{z^3-2z}{z-2}$, $x$ défini pour $n\le0$.
 
 </Enonce>
+
+<Indices>
+
+<Indice>Pour (1), factorise le dénominateur et décompose en éléments simples en $z^{-1}$.</Indice>
+
+<Indice>Pour (2), mets $X$ sous la forme $c\,\frac{1-az^{-1}}{1-bz^{-1}}$ et choisis le développement causal imposé par la RDC.</Indice>
+
+<Indice>Pour (3), divise d'abord $z^3-2z$ par $z-2$, puis développe $\frac{4}{z-2}$ en puissances positives de $z$ (signal anti-causal, $|z|<2$).</Indice>
+
+</Indices>
 
 <Corrige label="Corrigé">
 
@@ -259,6 +363,10 @@ $$
 x(0)=0,\quad x(-1)=1,\quad x(-2)=\tfrac12,\quad x(-m)=-2^{1-m}\ \ (m\ge3).
 $$
 
+<Reponse>(1) $x(n)=[4(-\frac12)^n-3(-\frac14)^n]u(n)$ ; (2) $x(0)=-\frac1a$, $x(n)=(a^2-1)a^{-n-1}$ pour $n\ge1$ ; (3) $x(0)=0$, $x(-1)=1$, $x(-2)=\frac12$, $x(-m)=-2^{1-m}$ pour $m\ge3$</Reponse>
+
+<Methode>Éléments simples ou division euclidienne, puis choix du développement (causal ou anti-causal) dicté par la RDC.</Methode>
+
 </Corrige>
 
 </Exercice>
@@ -273,6 +381,16 @@ $x_1=(\frac12)^nu(n)+(\frac14)^nu(n)$ et $x_2=(-\frac14)^nu(n)-(\frac12)^nu(-n-1
 
 </Enonce>
 
+<Indices>
+
+<Indice>Calcule la TZ de chaque terme avec sa RDC : $a^nu(n)$ et $-a^nu(-n-1)$ ont la même expression mais des RDC complémentaires.</Indice>
+
+<Indice>Réduis au même dénominateur en $z$ (et non en $z^{-1}$) pour lire pôles et zéros, y compris un éventuel zéro en 0.</Indice>
+
+<Indice>La TFTD existe si le cercle unité $|z|=1$ est dans la RDC.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 $X_1(z)=\dfrac{1}{1-\frac12z^{-1}}+\dfrac{1}{1-\frac14z^{-1}}=\dfrac{2-\frac34z^{-1}}{(1-\frac12z^{-1})(1-\frac14z^{-1})}$ : pôles $\frac12,\frac14$, zéros $\frac38$ et $0$, RDC $|z|>\frac12$ (extérieur d'un disque, signal causal).
@@ -280,6 +398,10 @@ $X_1(z)=\dfrac{1}{1-\frac12z^{-1}}+\dfrac{1}{1-\frac14z^{-1}}=\dfrac{2-\frac34z^
 $X_2(z)=\dfrac{1}{1+\frac14z^{-1}}+\dfrac{1}{1-\frac12z^{-1}}=\dfrac{2-\frac14z^{-1}}{(1+\frac14z^{-1})(1-\frac12z^{-1})}$ : pôles $-\frac14,\frac12$, zéros $\frac18$ et $0$, RDC $\frac14<|z|<\frac12$ (anneau, signal bilatéral). Le terme $-a^nu(-n-1)$ a la même expression que $a^nu(n)$, mais une RDC intérieure.
 
 Le cercle unité n'est pas dans la RDC de $X_2$ : sa TFTD n'existe pas. Il est dans celle de $X_1$.
+
+<Reponse>$X_1$ : pôles $\frac12,\frac14$, zéros $0,\frac38$, RDC $|z|>\frac12$ ; $X_2$ : pôles $-\frac14,\frac12$, zéros $0,\frac18$, RDC $\frac14<|z|<\frac12$, pas de TFTD pour $x_2$</Reponse>
+
+<Methode>TZ terme à terme, intersection des RDC, puis test du cercle unité pour l'existence de la TFTD.</Methode>
 
 </Corrige>
 
@@ -295,6 +417,16 @@ $X(z)=\dfrac{1+2z^{-1}+z^{-2}}{1-3z^{-1}+2z^{-2}}$.
 
 </Enonce>
 
+<Indices>
+
+<Indice>Les degrés en $z^{-1}$ du numérateur et du dénominateur sont égaux : extrais d'abord une constante.</Indice>
+
+<Indice>Factorise $1-3z^{-1}+2z^{-2}=(1-z^{-1})(1-2z^{-1})$ et calcule les résidus en $z^{-1}=1$ et $z^{-1}=\frac12$.</Indice>
+
+<Indice>Chaque terme $\frac{B}{1-pz^{-1}}$ donne $Bp^nu(n)$ si $|z|>|p|$, et $-Bp^nu(-n-1)$ si $|z|<|p|$.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 Les degrés sont égaux, d'où une constante $c=\frac12$ (rapport des termes en $z^{-2}$). Le dénominateur vaut $(1-z^{-1})(1-2z^{-1})$, et les résidus sont $A=\frac{(1+1)^2}{1-2}=-4$ et $B=\frac{(1+2)^2}{1-1/2}\Big|_{z^{-1}=1/2}=\frac{2{,}25}{0{,}5}=4{,}5$. On vérifie $c+A+B=1=X(\infty)$.
@@ -304,6 +436,10 @@ X(z)=\frac12-\frac{4}{1-z^{-1}}+\frac{4{,}5}{1-2z^{-1}}\ \xrightarrow{\ |z|>2\ (
 $$
 
 <p className="sub">Avec la RDC $1<|z|<2$, le dernier terme devient $-4{,}5\cdot2^nu(-n-1)$. Avec $|z|<1$, les deux termes deviennent anti-causaux.</p>
+
+<Reponse>$X(z)=\frac12-\frac{4}{1-z^{-1}}+\frac{4{,}5}{1-2z^{-1}}$ ; cas causal : $x(n)=\frac12\delta(n)-4u(n)+4{,}5\cdot2^nu(n)$</Reponse>
+
+<Methode>Division (constante), éléments simples, puis inversion terme à terme selon la RDC choisie.</Methode>
 
 </Corrige>
 
@@ -319,6 +455,16 @@ $x[k]=(-1)^k$ pour $0\le k\le2N-1$. Énergie, TZ et RDC, TFTD, valeur de $E_2=\i
 
 </Enonce>
 
+<Indices>
+
+<Indice>L'énergie d'une suite de $2N$ termes de module 1 se calcule sans aucune transformée.</Indice>
+
+<Indice>$X(z)$ est une somme géométrique finie de raison $-z^{-1}$ ; pour la TFTD, factorise les demi-angles au numérateur et au dénominateur.</Indice>
+
+<Indice>Pour $E_2$, applique Parseval $\int_{-1/2}^{1/2}|X(\nu)|^2d\nu=E$ et compare $\sin^2(N\pi\nu)$ à $\sin^2(2\pi N'\nu)$ : distingue $N$ pair et $N$ impair.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 <b>1.</b> $E=2N$.
@@ -328,6 +474,10 @@ $x[k]=(-1)^k$ pour $0\le k\le2N-1$. Énergie, TZ et RDC, TFTD, valeur de $E_2=\i
 <b>3.</b> $X(\nu)=\dfrac{1-e^{-j4\pi N\nu}}{1+e^{-j2\pi\nu}}=j\,e^{-j\pi(2N-1)\nu}\dfrac{\sin(2\pi N\nu)}{\cos(\pi\nu)}$.
 
 <b>4.</b> Par Parseval, $\int_{-1/2}^{1/2}\frac{\sin^2(2\pi N\nu)}{\cos^2(\pi\nu)}d\nu=E=2N$. Pour l'intégrale écrite avec $\sin^2(N\pi\nu)$ : si $N$ est pair, on applique le résultat avec $N/2$ et $E_2=N$ ; si $N$ est impair, l'intégrale <b>diverge</b> en $\nu=\pm\frac12$. Vérifié numériquement : 2, 4, 6 pour $N=2,4,6$, et divergence pour $N=3$.
+
+<Reponse>$E=2N$ ; $X(z)=\frac{1-z^{-2N}}{1+z^{-1}}$, RDC $\mathbb C^*$ ; $X(\nu)=je^{-j\pi(2N-1)\nu}\frac{\sin(2\pi N\nu)}{\cos(\pi\nu)}$ ; $E_2=N$ si $N$ est pair, intégrale divergente si $N$ est impair</Reponse>
+
+<Methode>Somme géométrique finie pour la TZ et la TFTD, puis Parseval pour ramener l'intégrale à une énergie.</Methode>
 
 </Corrige>
 
@@ -343,6 +493,14 @@ $\tilde X[n]=\mathrm{TFD}\{X[k]\}$. (1) $x$ en fonction de $\tilde X$ ; (2) TFD 
 
 </Enonce>
 
+<Indices>
+
+<Indice>Remplace $X[k]$ par sa définition dans $\tilde X[n]=\sum_kX[k]W_N^{kn}$, puis utilise l'orthogonalité des $W_N^{mk}$.</Indice>
+
+<Indice>Pour (2), seuls les indices pairs de $y$ sont non nuls : écris $Y[k]=\sum_mx[m]W_{2N}^{2mk}$ et simplifie $W_{2N}^2$.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 <b>1.</b> $\tilde X[n]=\sum_kX[k]W_N^{kn}=N\,x[-n]$, donc $x[n]=\frac1N\tilde X[(N-n)\bmod N]$. Appliquer deux fois la TFD retourne le signal (au facteur $N$ près).
@@ -350,6 +508,10 @@ $\tilde X[n]=\mathrm{TFD}\{X[k]\}$. (1) $x$ en fonction de $\tilde X$ ; (2) TFD 
 <b>2.</b> $Y[k]=\sum_{m=0}^{N-1}x[m]W_{2N}^{2mk}=\sum_mx[m]W_N^{mk}=X[k\bmod N]$ pour $k=0..2N-1$. Le spectre est <b>répété deux fois</b> : l'insertion de zéros crée une image spectrale, que l'on enlève par un filtre passe-bas pour interpoler.
 
 <b>3.</b> Oui : $Y(\nu)=X(2\nu)$, de période $\frac12$ (cf. ex. 3 avec un facteur 2).
+
+<Reponse>$x[n]=\frac1N\tilde X[(N-n)\bmod N]$ ; $Y[k]=X[k\bmod N]$ pour $k=0,\dots,2N-1$ ; $Y(\nu)=X(2\nu)$</Reponse>
+
+<Methode>Développer la double transformée et utiliser l'orthogonalité ; pour l'insertion de zéros, réindexer la somme sur les seuls échantillons non nuls.</Methode>
 
 </Corrige>
 
@@ -359,12 +521,26 @@ $\tilde X[n]=\mathrm{TFD}\{X[k]\}$. (1) $x$ en fonction de $\tilde X$ ; (2) TFD 
 
 <h3 id="ex13">Exercice 13 — Quatre TZ inverses</h3>
 
+<Indices>
+
+<Indice>Pour chaque fraction, cherche un développement en série connu : géométrique, logarithme $-\ln(1-u)=\sum_{n\ge1}\frac{u^n}{n}$, ou dérivée de la série géométrique.</Indice>
+
+<Indice>La RDC fixe le sens du développement : puissances de $z^{-1}$ à l'extérieur d'un disque, puissances de $z$ à l'intérieur.</Indice>
+
+<Indice>Pour (3), sépare un terme causal et un terme anti-causal, tous deux valables sur l'anneau $|a|<|z|<\frac1{|a|}$.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 1. $\dfrac{z^{N-1}-z^{-N}}{1-z^{-1}}=\sum_{n=-(N-1)}^{N-1}z^{-n}$, donc $x[n]=1$ pour $|n|\le N-1$ : une porte centrée de $2N-1$ points.
 2. $-\ln(1-az^{-1})=\sum_{n\ge1}\frac{a^n}{n}z^{-n}$ pour $|z|>a$, donc $x[n]=\dfrac{a^n}{n}u(n-1)$.
 3. $\dfrac{(1-a^2)z}{(z-a)(1-az)}=\dfrac{1}{1-az^{-1}}+\dfrac{az}{1-az}$ sur $|a|<|z|<\frac1{|a|}$, donc $x[n]=a^{|n|}$.
 4. $\dfrac{1}{(z-\alpha)^2}=\dfrac{1}{\alpha^2}\sum_{m\ge0}(m+1)\Big(\dfrac z\alpha\Big)^m$ pour $|z|<|\alpha|$, donc $x[n]=(1-n)\,\alpha^{n-2}$ pour $n\le0$, et 0 sinon.
+
+<Reponse>(1) $x[n]=1$ pour $|n|\le N-1$ ; (2) $x[n]=\frac{a^n}{n}u(n-1)$ ; (3) $x[n]=a^{|n|}$ ; (4) $x[n]=(1-n)\alpha^{n-2}$ pour $n\le0$, 0 sinon</Reponse>
+
+<Methode>Lire le coefficient de $z^{-n}$ dans le développement en série valable sur la RDC.</Methode>
 
 </Corrige>
 
@@ -373,6 +549,16 @@ $\tilde X[n]=\mathrm{TFD}\{X[k]\}$. (1) $x$ en fonction de $\tilde X$ ; (2) TFD 
 <Exercice page="signal/td3" id="ex14">
 
 <h3 id="ex14">Exercice 14 — Table de TZ</h3>
+
+<Indices>
+
+<Indice>Écris chaque cosinus ou sinus avec Euler pour te ramener à des signaux $a^ne^{\pm jwn}u(n)$.</Indice>
+
+<Indice>Additionne les deux séries géométriques et réduis au même dénominateur $1-2az^{-1}\cos w+a^2z^{-2}$.</Indice>
+
+<Indice>Pour les signaux en $|n|$, sépare $n\ge0$ et $n<0$ (sans compter deux fois $n=0$) et intersecte les RDC.</Indice>
+
+</Indices>
 
 <Corrige label="Corrigé">
 
@@ -427,6 +613,10 @@ $\tilde X[n]=\mathrm{TFD}\{X[k]\}$. (1) $x$ en fonction de $\tilde X$ ; (2) TFD 
 
 Méthode : Euler ($\cos wn=\frac{e^{jwn}+e^{-jwn}}2$) et la série géométrique, puis on réduit au même dénominateur. Pour un signal bilatéral, la RDC est l'intersection des deux RDC.
 
+<Reponse>Dénominateur commun $1-2az^{-1}\cos w+a^2z^{-2}$ ; $a^{|n|}\leftrightarrow\frac{1-a^2}{(1-az^{-1})(1-az)}$ sur $|a|<|z|<\frac1{|a|}$ ; $(1-a^n)u(n)\leftrightarrow\frac{(1-a)z^{-1}}{(1-z^{-1})(1-az^{-1})}$</Reponse>
+
+<Methode>Euler et série géométrique, réduction au même dénominateur, puis intersection des RDC pour les signaux bilatéraux.</Methode>
+
 </Corrige>
 
 </Exercice>
@@ -434,6 +624,16 @@ Méthode : Euler ($\cos wn=\frac{e^{jwn}+e^{-jwn}}2$) et la série géométrique
 <Exercice page="signal/td3" id="ex15">
 
 <h3 id="ex15">Exercice 15 — Porte discrète : TZ et TFTD</h3>
+
+<Indices>
+
+<Indice>La porte causale de $N$ points est une somme géométrique finie de raison $z^{-1}$.</Indice>
+
+<Indice>La durée est finie : quelle est la RDC ? Contient-elle le cercle unité ?</Indice>
+
+<Indice>Pour la TFTD, factorise $e^{-j\pi N\nu}$ au numérateur et $e^{-j\pi\nu}$ au dénominateur pour faire apparaître des sinus.</Indice>
+
+</Indices>
 
 <Corrige label="Corrigé">
 
@@ -446,6 +646,10 @@ Méthode : Euler ($\cos wn=\frac{e^{jwn}+e^{-jwn}}2$) et la série géométrique
 <b>5.</b> La phase est <b>linéaire</b>, $-\pi(N-1)\nu$, avec des sauts de $\pi$ à chaque changement de signe du noyau de Dirichlet ($\nu=k/N$, $k\notin N\mathbb Z$).
 
 <Figure src="/signal/td3-ex15.png" alt="Module et phase de la TFTD d'une porte discrète" width={1650} height={450} />
+
+<Reponse>$X(z)=\frac{1-z^{-N}}{1-z^{-1}}$ sur $\mathbb C^*$ ; $X(\nu)=e^{-j\pi(N-1)\nu}\frac{\sin(\pi N\nu)}{\sin(\pi\nu)}$, phase linéaire $-\pi(N-1)\nu$ avec des sauts de $\pi$</Reponse>
+
+<Methode>Somme géométrique finie, évaluation sur le cercle unité, puis factorisation par les demi-angles.</Methode>
 
 </Corrige>
 

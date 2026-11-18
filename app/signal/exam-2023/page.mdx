@@ -19,6 +19,16 @@ export const metadata = {
 
 </Enonce>
 
+<Indices>
+
+<Indice>Convoler deux portes : faites glisser l'une sur l'autre et mesurez l'aire du recouvrement.</Indice>
+
+<Indice>Réécrivez $x$ avec la convention du cours ($\operatorname{sinc}(x)=\sin(\pi x)/(\pi x)$) ; $\operatorname{sinc}^2\leftrightarrow\operatorname{tri}$, et échantillonner périodise le spectre avec un facteur $\nu_e$.</Indice>
+
+<Indice>Convoler avec une porte revient à intégrer sur une fenêtre glissante.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 <b>1.</b> Un <b>triangle</b> (b).
@@ -28,6 +38,10 @@ export const metadata = {
 <b>3.</b> (a) Créneau $+\frac12/-\frac12$ sur $[0,2]$, convolé avec la porte unité sur $[0,5]$ : la sortie est la primitive glissante. On obtient un <b>triangle</b> de sommet $\frac12$ en $t=1$ sur $[0,2]$, puis un triangle <b>opposé</b> sur $[5,7]$. Si le pointillé est un échelon, seul le premier triangle subsiste.<br /> (b) Exponentielle décroissante convolée avec un triangle sur $[0,2]$ : une bosse lissée commençant en 0, de maximum vers $t\approx1{,}6$, suivie d'une décroissance exponentielle pour $t>2$.
 
 <Figure src="/signal/ex23-conv.png" alt="Allures des convolutions (a) et (b)" width={1650} height={450} />
+
+<Reponse>(1) un triangle (b) ; (2) triangles de demi-base $\nu_0$ et de hauteur 3 centrés en $3k\nu_0$, sans repliement ; (3a) triangle de sommet $\frac12$ en $t=1$ puis triangle opposé de sommet $-\frac12$ en $t=6$ ; (3b) bosse lissée puis décroissance exponentielle.</Reponse>
+
+<Methode>Pour une convolution graphique, retourner un signal, le faire glisser, et suivre l'aire du produit en fonction du décalage.</Methode>
 
 </Corrige>
 
@@ -43,6 +57,16 @@ $x(t)=s(t)+a\,s(t-d)$.
 
 </Enonce>
 
+<Indices>
+
+<Indice>Développez $R_x(\tau)=\int x^*(t)x(t+\tau)dt$ par bilinéarité : quatre termes.</Indice>
+
+<Indice>Chaque terme croisé est $R_s$ décalé de $\pm d$, et $R_s$ est maximal en 0.</Indice>
+
+<Indice>Pour le spectre, utilisez Wiener-Khintchine avec $X(f)=S(f)(1+ae^{-j2\pi fd})$.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 <b>1.</b> $R_x(\tau)=(1+a^2)R_s(\tau)+a\,R_s(\tau-d)+a\,R_s(\tau+d)$.
@@ -52,6 +76,10 @@ $x(t)=s(t)+a\,s(t-d)$.
 <b>3.</b> $\mathcal F\{R_x\}=|X(f)|^2=|S(f)|^2\,\big(1+a^2+2a\cos2\pi fd\big)=|S(f)|^2\,|1+ae^{-j2\pi fd}|^2$. L'écho crée des « franges » de période $1/d$ dans le spectre.
 
 <b>4.</b> Si $s$ est $T$-périodique, $R_s(\tau+T)=R_s(\tau)$, et $R_x$, combinaison de translatés de $R_s$, est aussi $T$-périodique (avec des moyennes temporelles, car le signal est à puissance).
+
+<Reponse>$R_x(\tau)=(1+a^2)R_s(\tau)+aR_s(\tau-d)+aR_s(\tau+d)$ ; pics latéraux en $\pm d$, de rapport $\frac{a}{1+a^2}$ au pic central ; $|X|^2=|S|^2(1+a^2+2a\cos2\pi fd)$ ; $R_x$ est $T$-périodique si $s$ l'est.</Reponse>
+
+<Methode>Un écho se lit sur l'autocorrélation : la position des pics secondaires donne le retard, leur hauteur relative donne l'atténuation.</Methode>
 
 </Corrige>
 
@@ -66,6 +94,16 @@ $x(t)=s(t)+a\,s(t-d)$.
 Les échantillons impairs sont multipliés par $(1-\varepsilon)$. On veut montrer que $\hat X(f)=(1-\frac\varepsilon2)X(f)+\frac\varepsilon2[X(f-\frac{f_e}2)+X(f+\frac{f_e}2)]$ sur $|f|<\frac{1}{2T_e}$.
 
 </Enonce>
+
+<Indices>
+
+<Indice>Écrivez la somme sur les indices impairs comme la somme sur tous les indices moins celle sur les indices pairs.</Indice>
+
+<Indice>Un peigne de période $2T_e$ a pour TF un peigne de période $f_e/2$ et de poids $f_e/2$.</Indice>
+
+<Indice>Dans la bande $|f|<f_e/2$, ne gardez que les répliques qui y empiètent : $k=0$ dans la première somme, $k=0,\pm1$ dans la seconde.</Indice>
+
+</Indices>
 
 <Corrige label="Corrigé">
 
@@ -90,6 +128,10 @@ $$
 
 <b>5.</b> Avec $H=T_e$ sur $|f|<f_e/2$ : dans la première somme seul $k=0$ reste ; dans la seconde, $k=0$ et $k=\pm1$ empiètent. D'où $\hat X=(1-\varepsilon)X+\frac\varepsilon2[X+X(f-\frac{f_e}2)+X(f+\frac{f_e}2)]$, ce qui donne bien le résultat annoncé. Le défaut crée un <b>repliement parasite</b> autour de $\pm f_e/2$, d'amplitude $\varepsilon/2$.
 
+<Reponse>$y_e=x\,[(1-\varepsilon)\Sha_{T_e}+\varepsilon\Sha_{2T_e}]$ ; $\hat X(f)=(1-\frac\varepsilon2)X(f)+\frac\varepsilon2[X(f-\frac{f_e}2)+X(f+\frac{f_e}2)]$ : repliement parasite d'amplitude $\varepsilon/2$ autour de $\pm f_e/2$.</Reponse>
+
+<Methode>Modéliser un défaut périodique d'échantillonnage par une combinaison de peignes de périodes différentes, puis repérer les répliques supplémentaires dans le spectre.</Methode>
+
 </Corrige>
 
 </Exercice>
@@ -103,6 +145,16 @@ $$
 $f_X(x)=x^2/9$ sur $[0,3]$. Niveaux $y_0,y_1$ et seuil $x_1$.
 
 </Enonce>
+
+<Indices>
+
+<Indice>Conditions de Lloyd-Max : chaque niveau est le centroïde de sa cellule, et le seuil est le milieu des deux niveaux.</Indice>
+
+<Indice>Calculez $\int_a^bx^3/9\,dx$ et $\int_a^bx^2/9\,dx$ : vous trouvez $y_0=\frac34x_1$ ; reportez $y_0$ et $y_1$ dans $x_1=\frac{y_0+y_1}2$.</Indice>
+
+<Indice>Pour le RSB, intégrez $(x-y_i)^2x^2/9$ sur chaque cellule et divisez $P_x$ par la somme ; en itération, recalculez les centroïdes puis le seuil.</Indice>
+
+</Indices>
 
 <Corrige label="Corrigé">
 
@@ -167,6 +219,10 @@ Le corrigé officiel donne des RSB de 6,8 (8,3 dB) et 1,125 (0,5 dB), ce qui est
 
 (b) Chaque itération fait baisser la distorsion. On converge vers la racine de $2x^3+6x^2+18x-81=0$, $x_1^*\approx2{,}074$, avec un gain d'environ 3 dB sur l'uniforme. Les niveaux et seuils des itérations coïncident avec le corrigé officiel.
 
+<Reponse>$2x_1^3+6x_1^2+18x_1-81=0$ ; $P_x=5{,}4$ ; pour $x_1=1{,}5$ : $y_0=1{,}125$, $y_1=\frac{135}{56}\approx2{,}411$, RSB $\approx15{,}4$ dB ; uniforme : $\approx14{,}4$ dB ; Lloyd-Max converge vers $x_1^*\approx2{,}074$, $y_0\approx1{,}556$, $y_1\approx2{,}593$, RSB $\approx17{,}3$ dB.</Reponse>
+
+<Methode>Alterner centroïdes (niveaux) et milieux (seuils) jusqu'à convergence ; à chaque étape la distorsion décroît, et le point fixe vérifie les deux conditions à la fois.</Methode>
+
 </Corrige>
 
 </Exercice>
@@ -181,6 +237,16 @@ $N=4$, $g[k]=x[2k]$, $h[k]=x[2k+1]$, $G=[2,0]$, $H=[0,2]$.
 
 </Enonce>
 
+<Indices>
+
+<Indice>Décimation temporelle : la TFD à 4 points se reconstruit à partir des TFD à 2 points des échantillons pairs et impairs.</Indice>
+
+<Indice>$X[n]=G[n]+W_4^nH[n]$ et $X[n+2]=G[n]-W_4^nH[n]$, avec $W_4=-j$ ; pour l'énergie, Parseval : $\sum|x|^2=\frac1N\sum|X|^2$.</Indice>
+
+<Indice>Une TFDI à 2 points : $g[0]=\frac{G[0]+G[1]}2$, $g[1]=\frac{G[0]-G[1]}2$ ; réentrelacez $g$ (indices pairs) et $h$ (indices impairs).</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 <b>1.</b> $X[n]=G[n]+W_4^nH[n]$ et $X[n+2]=G[n]-W_4^nH[n]$ avec $W_4=-j$, d'où $X=[2,\,-2j,\,2,\,2j]$.
@@ -188,6 +254,10 @@ $N=4$, $g[k]=x[2k]$, $h[k]=x[2k+1]$, $G=[2,0]$, $H=[0,2]$.
 <b>2.</b> $E=\frac14\sum|X|^2=\frac{4+4+4+4}4=4$.
 
 <b>3.</b> $g=\text{TFDI}(G)=[1,1]$ et $h=[1,-1]$, donc $x=[1,1,1,-1]$. On vérifie : $E=4$. ✔
+
+<Reponse>$X=[2,-2j,2,2j]$ ; $E=4$ ; $x=[1,1,1,-1]$.</Reponse>
+
+<Methode>Papillon de la FFT : combiner les TFD des sous-suites paire et impaire avec le facteur $W_N^n$, et contrôler par Parseval.</Methode>
 
 </Corrige>
 

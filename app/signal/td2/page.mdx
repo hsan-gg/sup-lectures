@@ -19,6 +19,14 @@ $g(t)=A\cos(2\pi f_0t)$. Spectre du signal échantillonné pour $f_s=f_0$, $2f_0
 
 </Enonce>
 
+<Indices>
+
+<Indice>Le spectre échantillonné vaut $f_s\sum_kG(f-kf_s)$ : chaque raie $\pm f_0$ est recopiée tous les $f_s$.</Indice>
+
+<Indice>Pour chaque $f_s$, liste les raies $\pm f_0+kf_s$ et regarde lesquelles tombent dans $[-f_s/2,f_s/2]$.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 $G_e(f)=f_s\sum_kG(f-kf_s)=\frac{Af_s}{2}\sum_k\big[\delta(f-f_0-kf_s)+\delta(f+f_0-kf_s)\big]$ : ce sont des raies en $\pm f_0+kf_s$.
@@ -28,6 +36,10 @@ $G_e(f)=f_s\sum_kG(f-kf_s)=\frac{Af_s}{2}\sum_k\big[\delta(f-f_0-kf_s)+\delta(f+
 - $f_s=3f_0$ : raies en $\pm f_0,\pm2f_0,\pm4f_0,\dots$ Dans $[-1{,}5f_0;\,1{,}5f_0]$, seules les raies $\pm f_0$ sont présentes, donc la reconstruction est correcte.
 
 <Figure src="/signal/td2-ex1.png" alt="Raies spectrales pour fs = f0, 2f0, 3f0" width={1950} height={420}>La zone bleutée est l'intervalle de Nyquist.</Figure>
+
+<Reponse>$f_s=f_0$ : échantillons constants (on voit un continu) ; $f_s=2f_0$ : cas limite de Nyquist ; $f_s=3f_0$ : seules les raies $\pm f_0$ dans la bande, reconstruction correcte</Reponse>
+
+<Methode>Placer les répliques des raies tous les $f_s$, puis lire ce qui tombe dans l'intervalle de Nyquist pour prévoir le signal reconstruit.</Methode>
 
 </Corrige>
 
@@ -43,11 +55,23 @@ $g(t)=10\cos(20\pi t)\cos(200\pi t)$ échantillonné à 250 Hz. Spectre, puis fr
 
 </Enonce>
 
+<Indices>
+
+<Indice>Transforme le produit de cosinus en somme pour faire apparaître les fréquences présentes.</Indice>
+
+<Indice>Place les raies $\pm f+250k$ et repère la première raie repliée au-dessus de $f_{\max}$.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 $g=5\cos(2\pi\,90t)+5\cos(2\pi\,110t)$, avec des raies en $\pm90$ et $\pm110$ Hz. Après échantillonnage, on obtient des raies en $\pm90+250k$ et $\pm110+250k$ ; sur $[0,250]$ : 90, 110, 140, 160 Hz.
 
 On a $f_{\max}=110\le125$, donc pas de repliement. Le filtre idéal doit garder 110 et couper 140 : $\boxed{110\text{ Hz}<f_c<140\text{ Hz}}$, typiquement $f_c=f_s/2=125$ Hz.
+
+<Reponse>Raies à 90, 110, 140, 160 Hz sur $[0,250]$ ; $110\text{ Hz}<f_c<140\text{ Hz}$</Reponse>
+
+<Methode>Écrire le signal comme somme de sinusoïdes, puis placer la coupure entre la plus haute fréquence utile et la première réplique.</Methode>
 
 </Corrige>
 
@@ -63,9 +87,21 @@ $g_1=10\cos(100\pi t)$ et $g_2=10\cos(50\pi t)$, échantillonnés à $f_s=75$ Hz
 
 </Enonce>
 
+<Indices>
+
+<Indice>Écris les échantillons $g_i(n/f_s)$ avec la fréquence réduite $f/f_s$.</Indice>
+
+<Indice>Utilise la périodicité en $n$ : $\cos(2\pi n-\theta)=\cos\theta$.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 $g_1(n)=10\cos\big(2\pi\frac{50}{75}n\big)=10\cos\big(2\pi n-\frac{2\pi n}{3}\big)=10\cos\frac{2\pi n}{3}$ et $g_2(n)=10\cos\big(2\pi\frac{25}{75}n\big)=10\cos\frac{2\pi n}{3}$. Les deux suites sont identiques. 50 Hz dépasse $f_s/2=37{,}5$ Hz et se replie en $75-50=25$ Hz : c'est l'<b>aliasing</b>.
+
+<Reponse>Mêmes échantillons $10\cos(2\pi n/3)$ : 50 Hz se replie en 25 Hz (aliasing)</Reponse>
+
+<Methode>Deux fréquences donnent les mêmes échantillons si elles sont égales, au signe près, à un multiple de $f_s$ près.</Methode>
 
 </Corrige>
 
@@ -81,6 +117,16 @@ $G(f)=1-|f|$ sur $[-1,1]$ Hz, échantillonné à $f_s=1{,}5$ Hz, puis passe-bas 
 
 </Enonce>
 
+<Indices>
+
+<Indice>Écris $\sum_kG(f-1{,}5k)$ et compare $f_s$ à $2f_{\max}$.</Indice>
+
+<Indice>Sur $[0,1]$, détermine quelles répliques sont non nulles : seulement $k=0$, ou aussi $k=1$ ?</Indice>
+
+<Indice>Là où deux répliques se superposent, additionne deux fonctions affines.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 On a $T_sG_e(f)=\sum_kG(f-1{,}5k)$ et $f_s<2f_{\max}=2$ Hz, donc il y a recouvrement.
@@ -93,6 +139,10 @@ G_r(f)=\begin{cases}1-|f| & |f|\le0{,}5\\0{,}5 & 0{,}5\le|f|\le1\\0&|f|>1\end{ca
 $$
 
 <Figure src="/signal/td2-ex4.png" alt="Répliques et spectre reconstruit" width={1650} height={435} />
+
+<Reponse>$G_r(f)=1-|f|$ pour $|f|\le0{,}5$, $0{,}5$ pour $0{,}5\le|f|\le1$, $0$ au-delà</Reponse>
+
+<Methode>En cas de sous-échantillonnage, sommer les répliques présentes dans la bande du filtre de reconstruction, intervalle par intervalle.</Methode>
 
 </Corrige>
 
@@ -108,6 +158,14 @@ $X(f)=1$ pour $|f|<100$ Hz. (1) $x(t)$ ; (2) tracé ; (3) spectre échantillonn�
 
 </Enonce>
 
+<Indices>
+
+<Indice>La TF inverse d'une porte de largeur 200 Hz est un sinus cardinal.</Indice>
+
+<Indice>Compare $F_e$ à $2\times100$ Hz et dessine les répliques $\operatorname{rect}((f-kF_e)/200)$.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 <b>1–2.</b> $x(t)=200\operatorname{sinc}(200t)$ : un sinus cardinal de hauteur 200 en 0, avec des zéros en $t=k/200$ s.
@@ -121,6 +179,10 @@ $X(f)=1$ pour $|f|<100$ Hz. (1) $x(t)$ ; (2) tracé ; (3) spectre échantillonn�
 <Figure src="/signal/td2-ex5.png" alt="Spectres échantillonnés pour 150, 200, 250 Hz" width={1950} height={420} />
 
 <b>4.</b> Avec $F_e=250$ Hz, un passe-bas réaliste de coupure entre 100 et 150 Hz suffit. À 200 Hz, il faudrait un filtre idéal (coupure infiniment raide) ; à 150 Hz, c'est impossible.
+
+<Reponse>$x(t)=200\operatorname{sinc}(200t)$ ; 150 Hz : recouvrement ; 200 Hz : cas limite ; 250 Hz : répliques disjointes, reconstruction simple</Reponse>
+
+<Methode>Comparer $F_e$ à $2f_{\max}$ et regarder la bande de garde $F_e-2f_{\max}$, qui fixe la raideur exigée du filtre.</Methode>
 
 </Corrige>
 
@@ -136,6 +198,14 @@ Code NRZ ($+1$ pour « 1 », $-1$ pour « 0 »), 3 bits par échantillon, quanti
 
 </Enonce>
 
+<Indices>
+
+<Indice>Avec $F_e=1/(3T_b)$, chaque échantillon correspond à un groupe de 3 bits.</Indice>
+
+<Indice>Convertis chaque triplet en entier, puis en niveau du quantificateur uniforme.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 Les lignes pointillées découpent le train en groupes de $3T_b$, soit un échantillon chacun. On lit :
@@ -149,6 +219,10 @@ c'est-à-dire les indices de niveau $1,2,3,4,5,6$ : une <b>rampe croissante</b>.
 Avec un quantificateur midrise sur $[-V,V]$ et $\Delta=2V/8$, le niveau $i$ vaut $c_i=-V+(i+\frac12)\Delta$, d'où $x_e(n)=-\frac58V,-\frac38V,-\frac18V,\frac18V,\frac38V,\frac58V$.
 
 <Figure src="/signal/td2-ex6.png" alt="Signal décodé : une rampe" width={1050} height={420}>Lecture du chronogramme : les bits 0 0 1 0 1 0 0 1 1 1 0 0 1 0 1 1 1 0, groupés par 3.</Figure>
+
+<Reponse>Indices $1,2,3,4,5,6$ : une rampe croissante, $x_e(n)$ de $-\frac58V$ à $\frac58V$ par pas de $\frac V4$</Reponse>
+
+<Methode>Regrouper les bits par mots de $R$ bits, convertir chaque mot en indice de niveau, puis en valeur reconstruite du quantificateur.</Methode>
 
 </Corrige>
 
@@ -164,6 +238,16 @@ Signal triangulaire de 20 s : $+1$ en $t=0$, $-1$ en 5 s, $+1$ en 10 s, etc. (p�
 
 </Enonce>
 
+<Indices>
+
+<Indice>Le triangle passe de $1$ à $-1$ en 5 s : pente $-0{,}4$ par seconde ; calcule les valeurs aux instants pairs.</Indice>
+
+<Indice>4 niveaux sur $[-1,1]$ : $\Delta=0{,}5$, niveaux au milieu des intervalles.</Indice>
+
+<Indice>Chaque niveau se code sur 2 bits, en binaire naturel du plus bas au plus haut.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 <b>Échantillons</b> ($t=0,2,\dots,20$) : $1,\ 0{,}2,\ -0{,}6,\ -0{,}6,\ 0{,}2,\ 1,\ 0{,}2,\ -0{,}6,\ -0{,}6,\ 0{,}2,\ 1$.
@@ -177,6 +261,10 @@ $$
 $$
 
 <Figure src="/signal/td2-ex7.png" alt="Triangle, échantillons et signal quantifié" width={1650} height={480} />
+
+<Reponse>Échantillons $1;\ 0{,}2;\ -0{,}6;\ -0{,}6;\ 0{,}2;\ 1;\dots$ quantifiés en $0{,}75$, $0{,}25$, $-0{,}75$ ; bits $11\,10\,00\,00\,10\,11\,10\,00\,00\,10\,11$ (22 bits)</Reponse>
+
+<Methode>Enchaîner les trois étapes : lire les échantillons, appliquer la règle de décision par seuils, puis coder l'indice du niveau.</Methode>
 
 </Corrige>
 
@@ -192,9 +280,21 @@ Débit 36 kbit/s, $f_{\max}=3{,}2$ kHz. Trouver $f_e$ et le nombre de bits par �
 
 </Enonce>
 
+<Indices>
+
+<Indice>Shannon impose $f_e\ge2f_{\max}$.</Indice>
+
+<Indice>Le débit vaut $R\,f_e$ : déduis-en une borne supérieure sur $R$.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 Il faut $f_e\ge6{,}4$ kHz et $R\,f_e=36\,000$, donc $R=36\,000/f_e\le5{,}625$. Le plus grand entier est $\boxed{R=5\text{ bits}}$, d'où $\boxed{f_e=7{,}2\text{ kHz}}$ (et un SNR d'environ 30 dB). $R=4$ avec $f_e=9$ kHz marche aussi, mais avec une moins bonne résolution.
+
+<Reponse>$R=5$ bits par échantillon, $f_e=7{,}2$ kHz</Reponse>
+
+<Methode>Combiner la contrainte de Shannon et la relation débit $=R\,f_e$, puis prendre le plus grand nombre entier de bits compatible.</Methode>
 
 </Corrige>
 
@@ -209,6 +309,16 @@ Il faut $f_e\ge6{,}4$ kHz et $R\,f_e=36\,000$, donc $R=36\,000/f_e\le5{,}625$. L
 Spectre en deux triangles de demi-largeur $B$ centrés en $\pm F_0$. (1) Shannon ; (2) $F_E=F_0/2$ : $x_E$, $X_E$, allure, condition sur $B$ ; (3) $F_0=6B$ ; (4) filtre passe-bas, puis reconstruction par $g(t)=2h(t)\cos(2\pi F_0t)$.
 
 </Enonce>
+
+<Indices>
+
+<Indice>Pour Shannon, la fréquence maximale du signal est $F_0+B$.</Indice>
+
+<Indice>Avec $F_E=F_0/2$, $\pm F_0$ sont des multiples de $F_E$ : regarde où tombent les deux lobes décalés.</Indice>
+
+<Indice>Pour la reconstruction, $g$ est un passe-bande centré en $\pm F_0$ ; utilise la symétrie de chaque lobe autour de $F_0$.</Indice>
+
+</Indices>
 
 <Corrige label="Corrigé">
 
@@ -228,6 +338,10 @@ La superposition des deux lobes au même endroit vient de $F_0/F_E=2$ entier. El
 
 </Piege>
 
+<Reponse>$F_E\ge2(F_0+B)$ ; condition $B\le F_0/4$ ; pour $F_0=6B$, lobes de hauteur 2 en $3kB$ ; reconstruction par passe-bande, gain normalisé par $1/(2F_E)$</Reponse>
+
+<Methode>Échantillonnage passe-bande : vérifier que les répliques décalées de $kF_E$ ne se chevauchent pas, puis reconstruire avec un passe-bande au lieu d'un passe-bas.</Methode>
+
 </Corrige>
 
 </Exercice>
@@ -241,6 +355,16 @@ La superposition des deux lobes au même endroit vient de $F_0/F_E=2$ entier. El
 Bande $B$, $f_e>8B$. L'échantillonneur met à 0 un échantillon sur 4 : $y(4kT_e)=0$. Spectres de $x_e$ et $y_e$, puis choix de $H$ pour retrouver $x$.
 
 </Enonce>
+
+<Indices>
+
+<Indice>Écris l'échantillonneur défaillant comme une multiplication par $\Sha_{T_e}-\Sha_{4T_e}$.</Indice>
+
+<Indice>La TF de $\Sha_{4T_e}$ crée des répliques tous les $f_e/4$ : regroupe celles qui tombent sur les multiples de $f_e$.</Indice>
+
+<Indice>Il faut garder la réplique centrale seule et compenser son gain.</Indice>
+
+</Indices>
 
 <Corrige label="Corrigé">
 
@@ -264,6 +388,10 @@ $$
 
 c'est un passe-bas de coupure entre $B$ et $f_e/4-B$, de gain $4T_e/3$.
 
+<Reponse>Répliques tous les $f_e/4$, de hauteur $\frac{3}{4T_e}$ en $kf_e$ et $-\frac1{4T_e}$ ailleurs ; $H$ passe-bas de gain $\frac{4T_e}{3}$, de coupure entre $B$ et $f_e/4-B$</Reponse>
+
+<Methode>Modéliser un échantillonnage irrégulier par une combinaison de peignes, puis choisir le filtre qui isole et renormalise la réplique en bande de base.</Methode>
+
 </Corrige>
 
 </Exercice>
@@ -277,6 +405,16 @@ c'est un passe-bas de coupure entre $B$ et $f_e/4-B$, de gain $4T_e/3$.
 $x(t)=\sum_ka_kg(t-kT)$, canal $f$, $h_c=f*g$, échantillonnage à $T$, puis questions (1) à (3) : voir l'énoncé.
 
 </Enonce>
+
+<Indices>
+
+<Indice>Échantillonner $h_c$ en $kT$ donne un canal discret : $y=a*h$, et il n'y a pas d'IES si et seulement si $h[k]=h[0]\delta[k]$.</Indice>
+
+<Indice>Passe en fréquence par la formule de Poisson pour obtenir le critère de Nyquist ; écris le trapèze comme convolution de deux portes.</Indice>
+
+<Indice>Pour l'égaliseur, factorise $1+\frac{z+z^{-1}}{4}$ avec un pôle dans le cercle unité et l'autre à l'extérieur.</Indice>
+
+</Indices>
 
 <Corrige label="Corrigé">
 
@@ -318,6 +456,10 @@ $$
 Réalisation stable : une récursion <b>causale</b> $v[k]=y[k]+p_1v[k-1]$, puis une récursion <b>anti-causale</b> (calculée à rebours) $u[k]=p_1u[k+1]+(8-4\sqrt3)\,v[k]$. Une récursion directe $u[k+1]=4y[k]-4u[k]-u[k-1]$ serait instable, à cause du pôle $p_2$ hors du cercle unité.<br />
 (e) $K(\nu)=\dfrac{1}{1+\frac12\cos2\pi\nu}=\dfrac{2}{2+\cos2\pi\nu}$ : elle vaut $2/3$ en $\nu=0$ ou $1$, et $2$ en $\nu=1/2$ (symétrique autour de $1/2$). L'égaliseur relève les fréquences que le canal atténue.
 
+<Reponse>$\sum_nH_c(f-\frac nT)=T\,h[0]$ ; $h_c(t)=\operatorname{sinc}(\frac tT)\operatorname{sinc}(\Delta f_2t)$ ; $h[\pm1]=\frac14$ ; $K(z)=\frac{8-4\sqrt3}{(1-p_1z^{-1})(1-p_1z)}$ avec $p_1=-2+\sqrt3$ ; $K(\nu)=\frac{2}{2+\cos2\pi\nu}$</Reponse>
+
+<Methode>Traduire l'absence d'IES en $h[k]=h[0]\delta[k]$, puis par Poisson en somme de répliques constante ; égaliser par l'inverse en séparant parties causale et anti-causale pour la stabilité.</Methode>
+
 </Corrige>
 
 </Exercice>
@@ -333,6 +475,16 @@ Réalisation stable : une récursion <b>causale</b> $v[k]=y[k]+p_1v[k-1]$, puis 
 $p_X$ triangulaire sur $[-a,a]$ de sommet $1/a$, seuil central 0. (1) $p_X$ ; (2) niveaux optimaux ; (3) RSB ; (4) quantificateur uniforme ; (5) comparaison.
 
 </Enonce>
+
+<Indices>
+
+<Indice>Normalise : l'aire du triangle vaut 1, d'où la hauteur $1/a$.</Indice>
+
+<Indice>Le niveau optimal de chaque cellule est son centroïde (moyenne conditionnelle).</Indice>
+
+<Indice>Calcule $D=\mathbb E[(X-\hat X)^2]$ en développant, avec $\mathbb E[X^2]$ et $\mathbb E|X|$.</Indice>
+
+</Indices>
 
 <Corrige label="Corrigé">
 
@@ -350,6 +502,10 @@ $$
 
 <b>5.</b> L'optimal gagne $10\log_{10}(3/2)=1{,}76$ dB : il rapproche les niveaux de 0, là où la densité est forte.
 
+<Reponse>Optimal : niveaux $\pm\frac a3$, RSB $=3$ (4,77 dB) ; uniforme : niveaux $\pm\frac a2$, RSB $=2$ (3,01 dB) ; gain de 1,76 dB</Reponse>
+
+<Methode>À seuils fixés, prendre les centroïdes comme niveaux, puis comparer les distorsions en développant $\mathbb E[(X-c)^2]$ sur chaque cellule.</Methode>
+
 </Corrige>
 
 </Exercice>
@@ -363,6 +519,16 @@ $$
 $p_X(x)=e^{-x}$ pour $x\ge0$, $N=2$, $s_0=0$, $s_2=+\infty$. Conditions d'optimalité, $\mathbb E[X^2]$, $c_0$ et $c_1$ en fonction de $s_1$, équation de $s_1$, distorsion.
 
 </Enonce>
+
+<Indices>
+
+<Indice>Les deux conditions de Lloyd-Max : seuil au milieu des niveaux, niveau au centroïde de sa cellule.</Indice>
+
+<Indice>Pour $c_1$ sur $[s_1,+\infty[$, pense à l'absence de mémoire de l'exponentielle.</Indice>
+
+<Indice>Égaler $c_0=2s_1-c_1$ et l'expression du centroïde donne une équation transcendante en $s_1$, à résoudre numériquement.</Indice>
+
+</Indices>
 
 <Corrige label="Corrigé">
 
@@ -386,6 +552,10 @@ $$
 
 On trouve le même SNR que la laplacienne à 4 niveaux du cours, ce qui est logique : $|X|$ y suit cette exponentielle.
 
+<Reponse>$\mathbb E[X^2]=2$ ; $c_1=s_1+1$ ; $s_1\approx1{,}5936$, $c_0\approx0{,}5936$, $c_1\approx2{,}5936$ ; $D\approx0{,}3524$, SNR $\approx7{,}54$ dB</Reponse>
+
+<Methode>Exprimer les conditions de Lloyd-Max en fonction du seul seuil inconnu, puis résoudre numériquement l'équation obtenue.</Methode>
+
 </Corrige>
 
 </Exercice>
@@ -400,6 +570,16 @@ $f_X(x)=|x|/2$ pour $|x|\le1$ et $1-|x|/2$ pour $1\le|x|\le2$ (deux triangles de
 
 </Enonce>
 
+<Indices>
+
+<Indice>Vérifie l'aire, puis calcule $P_x=\int x^2f_X$ par symétrie sur $[0,2]$.</Indice>
+
+<Indice>Pour l'uniforme, calcule la distorsion cellule par cellule (ne suppose pas $\Delta^2/12$ sans le vérifier).</Indice>
+
+<Indice>Pour Lloyd-Max, calcule les centroïdes de $[0,1]$ et $[1,2]$, puis les nouveaux seuils : changent-ils ?</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 <b>1.</b> On vérifie l'aire : $2\big(\frac14+\frac14\big)=1$.
@@ -409,6 +589,10 @@ $f_X(x)=|x|/2$ pour $|x|\le1$ et $1-|x|/2$ pour $1\le|x|\le2$ (deux triangles de
 <b>3.</b> Uniforme : $\Delta=1$, seuils $-2,-1,0,1,2$, niveaux $\pm\frac12,\pm\frac32$. On trouve $D=\Delta^2/12=1/12$ (vérifié par intégration) et $\text{SNR}=\frac{7/6}{1/12}=14$, soit 11,46 dB.
 
 <b>4.</b> Itération 1 (centroïdes) : sur $[0,1]$, $c=\frac{\int x\cdot x/2}{\int x/2}=\frac{1/6}{1/4}=\frac23$ ; sur $[1,2]$, $c=\frac{\int x(1-x/2)}{\int(1-x/2)}=\frac{1/3}{1/4}=\frac43$. Nouveaux seuils : $0$ et $\pm\frac{2/3+4/3}{2}=\pm1$, inchangés. L'itération 2 donne donc <b>les mêmes valeurs</b> : l'algorithme a convergé.<br /> $D=\frac1{18}$, $\text{SNR}=21$, soit 13,22 dB : un gain de <b>1,76 dB</b> sur l'uniforme.
+
+<Reponse>$P_x=\frac76$ ; uniforme : $D=\frac1{12}$, SNR $=14$ (11,46 dB) ; Lloyd-Max : niveaux $\pm\frac23,\pm\frac43$, convergé dès la première itération, $D=\frac1{18}$, SNR $=21$ (13,22 dB)</Reponse>
+
+<Methode>Alterner centroïdes et seuils milieux jusqu'à stabilité, en calculant la distorsion cellule par cellule.</Methode>
 
 </Corrige>
 
@@ -424,6 +608,14 @@ $x(t)$ de bande $B$, échantillonné à $f_E=3B$ ; puis $y(t)=x(t)\cos(2\pi f_0t
 
 </Enonce>
 
+<Indices>
+
+<Indice>Compare $f_E$ à $2B$ pour $x$, puis repère le support de $Y$ (translaté de $\pm4B$).</Indice>
+
+<Indice>Décale les deux lobes de $Y$ de multiples de $3B$ et ramène-les dans $[0,3B]$.</Indice>
+
+</Indices>
+
 <Corrige label="Corrigé">
 
 <b>1.</b> Les répliques de $X$ sont centrées en $3kB$, disjointes, avec des trous de largeur $B$.
@@ -433,6 +625,10 @@ $x(t)$ de bande $B$, échantillonné à $f_E=3B$ ; puis $y(t)=x(t)\cos(2\pi f_0t
 <b>3.</b> On décale de multiples de $3B$. Le lobe $[3B,5B]$ décalé de $-3B$ donne $[0,2B]$, centré en $B$. Le lobe $[-5B,-3B]$ décalé de $+6B$ donne $[B,3B]$, centré en $2B$. Ces deux bandes <b>se chevauchent sur $[B,2B]$</b> : il y a repliement.
 
 <b>4.</b> L'interpolation idéale est <b>impossible</b>. Il faudrait $f_E\ge10B$ (Shannon) ou, en passe-bande, $k_{\max}=\lfloor3B/2B\rfloor=1$ et $f_E\in[5B,6B]$.
+
+<Reponse>$x$ : pas de repliement ; $y$ : les lobes se chevauchent sur $[B,2B]$, l'interpolation idéale est impossible (il faudrait $f_E\ge10B$, ou $f_E\in[5B,6B]$ en passe-bande)</Reponse>
+
+<Methode>Pour un signal modulé, translater chaque lobe du spectre de multiples de $f_E$ et vérifier l'absence de chevauchement sur une période.</Methode>
 
 </Corrige>
 
