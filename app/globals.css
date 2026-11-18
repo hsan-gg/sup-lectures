@@ -1576,12 +1576,28 @@ a.tile:focus-visible {
   .fiche h2 {
     margin-top: 0;
   }
-  .ex,
   .callout,
   .demo,
+  .reponse,
+  .methode,
   figure,
   table {
     break-inside: avoid;
+  }
+  /* un exercice peut couper entre deux pages : sinon de grands vides, et le cadre est tronqué */
+  .ex {
+    break-inside: auto;
+    border: 0;
+    border-top: 1px solid #999;
+    border-radius: 0;
+    box-shadow: none;
+    background: none;
+    padding: 8pt 0 0;
+    margin: 0 0 14pt;
+  }
+  .ex h3,
+  details.sol > summary {
+    break-after: avoid;
   }
   details.sol > summary::before {
     display: none;
