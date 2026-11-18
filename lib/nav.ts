@@ -48,15 +48,32 @@ export const signal: Subject = {
 
 export const subjects: Subject[] = [signal];
 
-export const upcoming = [
-  "Probabilités",
-  "Réseaux IP",
-  "Antennes",
-  "Systèmes d'exploitation",
-  "Algorithmique",
-  "Programmation C",
-  "Anglais",
+export type Period = {
+  id: string;
+  label: string;
+  subjects: { name: string; slug?: string; icon: string }[];
+};
+
+/** Un `slug` indique une matière disponible ; sans slug, la tuile est « bientôt ». */
+export const periods: Period[] = [
+  { id: "s1p1", label: "S1 · P1", subjects: [] },
+  {
+    id: "s1p2",
+    label: "S1 · P2",
+    subjects: [
+      { name: "Théorie du signal", slug: "signal", icon: "∿" },
+      { name: "Probabilités", icon: "🎲" },
+      { name: "Réseaux IP", icon: "🌐" },
+      { name: "Antennes", icon: "📡" },
+      { name: "Systèmes d'exploitation", icon: "🐧" },
+      { name: "Algorithmique", icon: "🧩" },
+      { name: "Programmation C", icon: "{ }" },
+      { name: "Anglais", icon: "Aa" },
+    ],
+  },
 ];
+
+export const defaultPeriod = "s1p2";
 
 export function findPage(pathname: string) {
   const clean = pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";

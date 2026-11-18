@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { IBM_Plex_Mono, IBM_Plex_Sans_Condensed, Source_Serif_4 } from "next/font/google";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import { Search } from "@/components/Search";
 import { ThemeToggle, themeScript } from "@/components/ThemeToggle";
+import { PeriodNav } from "@/components/Periods";
 import { PrintHelper } from "@/components/PrintHelper";
 
 const serif = Source_Serif_4({
@@ -59,9 +61,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </svg>
             </span>
             <span className="brand-txt">
-              Sup&apos;Com <b>Révisions</b> <span className="brand-sub">INDP1 · S1 P2</span>
+              Sup&apos;Com <b>Révisions</b>
             </span>
           </Link>
+          <Suspense>
+            <PeriodNav />
+          </Suspense>
           <div className="topbar-tools">
             <Search />
             <ThemeToggle />

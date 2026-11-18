@@ -16,26 +16,6 @@ function keysFor(href: string) {
   return [k, ...(exercises[k] ?? []).map((id) => `${k}#${id}`)];
 }
 
-export function ProgressBar({ subject }: { subject: Subject }) {
-  const store = useProgress();
-  const keys = subject.pages.filter((p) => p.track).flatMap((p) => keysFor(p.href));
-  const done = keys.filter((k) => store[k]).length;
-  const pct = keys.length ? Math.round((100 * done) / keys.length) : 0;
-  return (
-    <div className="progress">
-      <div className="progress-txt">
-        <span>Progression</span>
-        <span>
-          {done} / {keys.length} · {pct} %
-        </span>
-      </div>
-      <div className="progress-track" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Progression de la matière">
-        <span style={{ width: `${pct}%` }} />
-      </div>
-    </div>
-  );
-}
-
 function PageDot({ href }: { href: string }) {
   const store = useProgress();
   const keys = keysFor(href);
@@ -60,7 +40,6 @@ export function Sidebar({ subject }: { subject: Subject }) {
       </button>
       <nav ref={nav} className="sidebar-nav" aria-label={subject.name}>
         <p className="sidebar-subject">{subject.name}</p>
-        <ProgressBar subject={subject} />
         {groups.map((g) => {
           const pages = subject.pages.filter((p) => p.group === g);
           if (!pages.length) return null;
