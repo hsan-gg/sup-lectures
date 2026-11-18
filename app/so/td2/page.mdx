@@ -1,0 +1,25 @@
+export const metadata = {
+  title: "TD 2 — Introduction aux systèmes d'exploitation",
+  description: "TD 2 d'architecture et systèmes d'exploitation : définitions, fonctions d'un SE, démarrage d'un ordinateur, QCM, avec corrigé du Drive.",
+};
+
+# TD 2 — Introduction aux systèmes d'exploitation
+
+<p className="sub">Trois exercices : définitions (donnée, information, informatique, système informatique, logiciel de base et d'application, SE, fonctions, types de SE), explication du démarrage d'un ordinateur, QCM (sortie du compilateur, éléments indispensables au démarrage, étape de décodage).</p>
+
+## Énoncé et corrigé
+
+<PdfDoc src="/pdf/so/td/td2-corrige.pdf" titre="TD 2 : énoncé et corrigé (7 pages)" />
+
+## Points à retenir
+
+- <b>Fonctions d'un SE :</b> processus, mémoire, fichiers, entrées/sorties, utilisateurs et sécurité, matériel, réseau ([chapitre 2](/so/cours-ch2)).
+- <b>Un SE multi-utilisateurs peut être mono-tâche</b> en théorie (plusieurs comptes, une tâche à la fois) ; les SE actuels sont multi-tâches.
+- <b>Démarrage :</b> alimentation, firmware BIOS/UEFI (POST), amorçage du MBR, chargeur d'amorçage, noyau, initialisation (pilotes, services), environnement utilisateur ([chapitre 2](/so/cours-ch2#demarrage)).
+- <b>QCM :</b> la sortie du compilateur est le <b>code objet</b> (l'éditeur de liens produit ensuite l'exécutable) ; l'ordinateur ne peut pas démarrer sans <b>système d'exploitation</b> (le firmware s'exécute mais signale l'absence de SE) ; l'étape qui traduit l'instruction en commandes est le <b>décodage</b>.
+
+<Piege>
+
+Dans le corrigé du QCM (question 1), l'explication appelle « code lié » la sortie de l'édition de liens tout en disant qu'il « n'est pas directement exécutable » : après l'édition de liens on obtient bien un programme exécutable. Le code <b>objet</b> est la sortie du compilateur (réponse d).
+
+</Piege>

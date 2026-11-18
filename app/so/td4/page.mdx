@@ -1,0 +1,18 @@
+export const metadata = {
+  title: "TD 4 — Gestion de la mémoire",
+  description: "TD 4 d'architecture et systèmes d'exploitation : remplacement de pages FIFO, LRU, seconde chance, taille d'une table de pages, traduction d'adresses ; corrigé du Drive et résultats vérifiés.",
+};
+
+# TD 4 — Gestion de la mémoire
+
+<p className="sub">Deux exercices : remplacement de pages sur une suite de $23$ références avec $3$ cadres (FIFO, LRU, seconde chance), puis une mémoire virtuelle paginée (cadres, entrée de table, taille de la mémoire virtuelle, adresses, traduction).</p>
+
+## Énoncé et corrigé
+
+<PdfDoc src="/pdf/so/td/td4-corrige.pdf" titre="TD 4 : énoncé et corrigé (6 pages)" />
+
+## Résultats vérifiés
+
+<b>Exercice 1 :</b> suite de pages $0,0,0,1,0,3,1,0,1,5,0,1,4,0,1,0,3,1,0,6,6,0,0$ ; FIFO $10$ défauts ($43{,}48\ \%$), LRU $7$ ($30{,}43\ \%$), seconde chance $7$ ($30{,}43\ \%$), OPT $7$ : le corrigé est exact (le tableau de la seconde chance y est incomplet : seul le résultat $7/23$ y figure).
+
+<b>Exercice 2 :</b> $2\ \text{Go}/64\ \text{Ko}=2^{15}$ cadres ; entrée $=15+1=16$ bits ; $128\ \text{Ko}/2\ \text{octets}=2^{16}$ entrées ; mémoire virtuelle $2^{16}\times64\ \text{Ko}=4$ Go ; adresse logique de $32$ bits. Adresse $1024$ : page $0$, cadre $0$ $\to1024$ ; adresse $65540$ : page $1$, déplacement $4$, cadre $2$ présent $\to131076$ (le corrigé du Drive s'arrête avant le calcul de cette seconde adresse). Détail du cours : [chapitre 4](/so/cours-ch4#exemples-pagination).

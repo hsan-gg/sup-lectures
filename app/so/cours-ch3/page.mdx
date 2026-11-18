@@ -1,0 +1,119 @@
+export const metadata = {
+  title: "Ch. 3 — Processus et ordonnancement",
+  description: "Processus, files d'attente, critères d'ordonnancement, FCFS, SJF, priorité, tourniquet, plusieurs processeurs, entrées/sorties, diagrammes de Gantt et exemples vérifiés.",
+};
+
+# Chapitre 3 — Processus et ordonnancement
+
+<p className="sub">Le support de cours du Drive ne contient que les chapitres 1 et 2 ; ce chapitre est reconstitué d'après le plan du cours, les TD 2 et 3, les exercices complémentaires et les examens. Tous les diagrammes et moyennes ont été recalculés avec un simulateur.</p>
+
+<h2 id="notions">1. Processus et ordonnancement</h2>
+
+Un <b>processus</b> est un programme en cours d'exécution (le chapitre 2 donne ses états et son BCP). L'<b>ordonnanceur</b> choisit, parmi les processus prêts, celui qui reçoit le CPU. La <b>commutation de contexte</b> sauvegarde l'état du processus sortant et charge celui du processus entrant ; elle a un coût (supposé nul dans la plupart des exercices). Un ordonnancement est <b>non préemptif</b> (un processus garde le CPU jusqu'à la fin de sa rafale ou une demande d'E/S) ou <b>préemptif</b> (le noyau peut lui retirer le CPU : fin de quantum, arrivée d'un processus plus prioritaire).
+
+<h3 id="criteres">Critères et formules</h3>
+
+Pour un processus $P_i$ : <b>temps de séjour</b> (temps de rotation, de réponse dans les TD) $T_{séj}=t_{fin}-t_{arrivée}$ ; <b>temps d'attente</b> $T_{att}=T_{séj}-T_{exécution}$ (pour un processus sans E/S) ; moyennes $\text{TSM}=\dfrac1N\sum T_{séj}$ et $\text{TAM}=\dfrac1N\sum T_{att}$ ; <b>taux d'occupation du CPU</b> $=\dfrac{\text{temps CPU utile}}{\text{durée totale}}$. On trace un <b>diagramme de Gantt</b> : une barre par processus et par intervalle d'occupation du CPU.
+
+<h2 id="algorithmes">2. Algorithmes</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Algorithme</th>
+<th>Règle</th>
+<th>Points à retenir</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>FCFS (premier arrivé, premier servi)</td><td>ordre d'arrivée, sans préemption</td><td>simple ; <b>effet de convoi</b> : un long processus retarde tous les autres</td></tr>
+<tr><td>SJF (plus court d'abord)</td><td>le plus court temps d'exécution parmi les prêts, sans préemption</td><td>minimise le temps d'attente moyen <b>si tous les travaux sont soumis en même temps</b> ; risque de famine pour les longs</td></tr>
+<tr><td>Priorité fixe</td><td>la plus forte priorité d'abord (un petit numéro = forte priorité dans les TD)</td><td>famine des faibles priorités (remède : vieillissement)</td></tr>
+<tr><td>Tourniquet (Round Robin)</td><td>file FIFO, chaque processus reçoit le CPU pendant au plus un <b>quantum</b> $q$ puis retourne en queue</td><td>équitable, adapté au temps partagé ; quantum trop grand $\to$ FCFS, trop petit $\to$ trop de commutations</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="exemples">Exemples vérifiés</h3>
+
+<b>Comparer FCFS et SJF (travaux simultanés, durées $1,3,2,2,3,4$) :</b> FCFS donne $\text{TSM}=\dfrac{1+4+6+8+11+15}{6}=7{,}5$ ; SJF (ordre $P1,P3,P4,P2,P5,P6$) donne $\dfrac{1+3+5+8+11+15}{6}=7{,}17$. (Le corrigé du Drive écrit $6{,}16$ pour SJF : l'addition $1+8+3+5+11+15=43$ divisée par $6$ vaut $7{,}17$.)
+
+<b>SJF et dates d'arrivée :</b> $P1$ ($2$, arrivé à $0$), $P2$ ($4$, à $0$), $P3,P4,P5$ ($1$ chacun, à $3$) : en ordre d'arrivée Gantt $P1,P2,P3,P4,P5$ finissant à $2,6,7,8,9$, $\text{TAM}=2{,}8$ ; si tous arrivent à $0$, SJF donne $P3,P4,P5,P1,P2$ avec $\text{TAM}=2{,}2$ : SJF n'est optimal que si tous les travaux sont soumis ensemble.
+
+<b>TD 3, exercice 1</b> ($P1(1,2,2)$, $P2(2,6,4)$, $P3(3,10,3)$, $P4(4,4,5)$, $P5(5,12,1)$ : arrivée, durée, priorité), moyennes sur les $5$ processus :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Politique</th>
+<th>Ordre de service</th>
+<th>TSM</th>
+<th>TAM</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>FCFS</td><td>P1, P2, P3, P4, P5</td><td>$14{,}8$</td><td>$8{,}0$</td></tr>
+<tr><td>SJF</td><td>P1, P2, P4, P3, P5</td><td>$13{,}6$</td><td>$6{,}8$</td></tr>
+<tr><td>Priorité fixe (sans préemption)</td><td>P1, P3, P5, P2, P4</td><td>$18{,}4$</td><td>$11{,}6$</td></tr>
+<tr><td>Tourniquet $q=2$</td><td>P1, P2, P3, P4, P5, P2, P3, P4, P5, …</td><td>$18{,}4$</td><td>$11{,}6$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>TD 3, exercice 2</b> ($P1(0,10,2)$, $P2(2,8,1)$, $P3(3,3,3)$, $P4(10,4,2)$, $P5(12,1,3)$, $P6(15,4,1)$), temps d'attente moyen : FCFS $9{,}67$ ; SJF $5{,}83$ (ordre $P1,P3,P5,P4,P6,P2$) ; priorité simple $10{,}5$ (ordre $P1,P2,P6,P4,P3,P5$). SJF est le meilleur, la priorité fait attendre $P3$ et $P5$ de faible priorité.
+
+<Piege>
+
+Convention du tourniquet : quand un processus arrive <b>au même instant</b> où un autre quitte le CPU pour la fin de son quantum, le nouvel arrivant se place <b>avant</b> le processus préempté dans la file. Elle change les résultats : énoncer la convention choisie. Le sujet impose parfois ses propres priorités d'événements (fin de quantum avant fin d'E/S avant arrivée de nouveaux processus).
+
+</Piege>
+
+<h2 id="es">3. Processus avec entrées/sorties et plusieurs processeurs</h2>
+
+Un processus alterne <b>rafales CPU</b> et <b>rafales d'E/S</b> (par exemple $4$ unités de CPU, $2$ d'E/S, $2$ de CPU). Lors d'une demande d'E/S il quitte le CPU et attend dans la file du périphérique ; à la fin de l'E/S il retourne dans la file des prêts, jamais directement sur le CPU. Règles habituelles : la fin d'un quantum ne suspend le processus que si la file des prêts n'est pas vide ; une demande d'E/S à la fin du quantum libère le CPU ; une seule E/S à la fois par périphérique (les suivantes attendent).
+
+<b>Exemple vérifié (examen 2017) :</b> deux CPU, tourniquet $q=3$, une unité d'E/S. $A$ arrive à $0$ ($4$ CPU, $2$ E/S, $2$ CPU), $B$ à $2$ ($3$ CPU, $4$ E/S, $2$ CPU), $C$ à $3{,}5$ ($5$ CPU). Résultat :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Ressource</th>
+<th>Occupation (début, fin, processus)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>CPU1</td><td>$(0,4,A)$ $(4,9,C)$ $(10,12,B)$</td></tr>
+<tr><td>CPU2</td><td>$(2,5,B)$ $(6,8,A)$</td></tr>
+<tr><td>E/S</td><td>$(4,6,A)$ $(6,10,B)$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Temps de séjour : $A=8$, $B=12-2=10$, $C=9-3{,}5=5{,}5$ ; $\text{TSM}=7{,}83$. Taux d'occupation (durée $12$) : CPU1 $=11/12=91{,}7\ \%$ ($4+5+2$ ; le CPU1 est inactif de $9$ à $10$), CPU2 $=5/12=41{,}7\ \%$. Le corrigé du Drive annonce $100\ \%$ pour le CPU1 : c'est une erreur ($12$ au lieu de $11$ unités d'occupation).
+
+<b>Exemple vérifié (examen 2022) :</b> un CPU, tourniquet $q=3$ ms, un disque en FIFO ; $P1$ : $4$ CPU, $7$ E/S, $2$ CPU, $1$ E/S, $1$ CPU ; $P2$ : $4,1,2,7,1$ ; $P3$ : $2,4,2$ ; $P4$ : $8$ CPU ; tous arrivés à $0$ dans l'ordre $P1$ à $P4$. Occupation du CPU : $P1\,[0,3]$, $P2\,[3,6]$, $P3\,[6,8]$, $P4\,[8,11]$, $P1\,[11,12]$, $P2\,[12,13]$, $P4\,[13,16]$, $P3\,[16,18]$, $P4\,[18,20]$, $P1\,[20,22]$, $P2\,[22,24]$, $P1\,[24,25]$, $P2\,[31,32]$. Fins : $P3=18$, $P4=20$, $P1=25$, $P2=32$ ; $\text{TSM}=23{,}75$ ms ; taux d'occupation $26/32=81{,}25\ \%$ ($26$ ms de CPU au total).
+
+<b>TD 3, exercice 5 (tourniquet $q=100$ ms avec E/S parallèles) :</b> $P1$ ($400$ ms), $P2$ ($40$ ms, E/S de $250$ ms toutes les $10$ ms), $P3$ ($300$ ms), $P4$ ($60$ ms, E/S de $180$ ms toutes les $20$ ms), prêts dans l'ordre. Simulation : $P3$ finit à $660$ ms, $P1$ à $760$ ms, $P4$ à $780$ ms, $P2$ à $1060$ ms.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="so3" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="so3" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/so/td/td3-enonce.pdf" titre="TD 3 : processus et ordonnancement (énoncé, 5 pages)" />
+
+<Ressource type="cours" href="/pdf/so/td/complement-ordonnancement-corrige.pdf" titre="Exercices complémentaires corrigés sur l'ordonnancement (7 pages)">issus d'un autre établissement, avec corrigés.</Ressource>
+
+</Ressources>

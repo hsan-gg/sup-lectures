@@ -1,0 +1,131 @@
+export const metadata = {
+  title: "Ch. 1 — Architecture des ordinateurs",
+  description: "Cours de W. Zemzem (Sup'Com, 2026-2027) · modèle de von Neumann, processeur, registres, bus, mémoire, exécution d'un programme, pile, entrées/sorties, interruptions, DMA.",
+};
+
+# Chapitre 1 — Architecture des ordinateurs
+
+<p className="sub">Cours « Architecture et systèmes d'exploitation » de W. Zemzem, Sup'Com (2026-2027), chapitre 1. Les exemples chiffrés ont été recalculés.</p>
+
+<h2 id="systeme">1. Système informatique et programme</h2>
+
+Un système informatique réunit une partie <b>matérielle</b> (processeur, mémoire, bus, périphériques) et une partie <b>logicielle</b> : programmes système (SE, pilotes, utilitaires) et programmes d'application. Un <b>programme</b> est un ensemble d'instructions et de données, chargé en mémoire principale en langage machine (binaire) ; le processeur exécute ses instructions dans un ordre précis, que les instructions de branchement peuvent modifier. Catégories d'instructions : affectation, arithmétiques, logiques, branchement (conditionnel ou non), entrées/sorties.
+
+<h2 id="von-neumann">2. Modèle de von Neumann</h2>
+
+Principe (1945) : <b>une mémoire unique</b> conserve à la fois les instructions et les données. Autour : l'unité centrale (unité de contrôle, UAL, accumulateur), la mémoire principale, les entrées/sorties, reliées par des <b>bus</b>. La <b>carte mère</b> (le « chef d'orchestre ») porte le processeur, la mémoire, les connecteurs d'extension et de stockage, et leurs bus et chipset.
+
+<h2 id="processeur">3. Le processeur</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>UAL</td><td>opérations arithmétiques (entiers, flottants) et logiques ; résultat dans l'accumulateur, indicateurs du PSW mis à jour</td></tr>
+<tr><td>Unité de contrôle</td><td>récupère et décode les instructions, commande l'UAL ; contient CO, RA, RI, décodeur, horloge</td></tr>
+<tr><td>ACC (accumulateur)</td><td>résultat des opérations ; opérande implicite : `ADD P` signifie $ACC\leftarrow ACC+P$</td></tr>
+<tr><td>CO (compteur ordinal, PC)</td><td>adresse de la prochaine instruction ; incrémenté après chaque chargement, rechargé par un branchement</td></tr>
+<tr><td>RI (registre d'instruction)</td><td>instruction en cours de traitement</td></tr>
+<tr><td>RA (MAR) et RD (MBR)</td><td>adresse de la case mémoire accédée ; donnée ou instruction en transit</td></tr>
+<tr><td>PSW (registre d'état)</td><td>indicateurs : signe S, zéro Z, parité P, retenue C, débordement O, interruptions I ; contient aussi le mode (noyau ou utilisateur)</td></tr>
+<tr><td>SP (pointeur de pile)</td><td>adresse du sommet de la pile (LIFO)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Exemple du cours : $5+(-5)=0$ met $Z=1$ ; une instruction « saut si zéro » peut alors changer le déroulement du programme.
+
+<h3 id="bus">Les bus</h3>
+
+<b>Bus d'adresses</b> ($n$ fils $\to2^n$ adresses, unidirectionnel), <b>bus de données</b> (bidirectionnel), <b>bus de commande</b> (type d'action : lecture, écriture, et synchronisation). L'<b>horloge</b> rythme le processeur : une action élémentaire par top (de $740$ kHz pour l'Intel 4004 de 1971 à $3$–$5$ GHz aujourd'hui).
+
+<Piege>
+
+Dans le TD 1 (exercice 1, question 2), le corrigé du Drive désigne le « registre d'instruction (ou compteur de programme) » comme stockant l'adresse de l'instruction en cours. Dans le cours, ce sont <b>deux registres distincts</b> : le <b>CO</b> contient l'adresse de la <b>prochaine</b> instruction, le <b>RI</b> l'instruction <b>elle-même</b>, en cours d'exécution.
+
+</Piege>
+
+<h2 id="memoire">4. La mémoire</h2>
+
+Une mémoire de $n$ bits d'adresse référence au plus $2^n$ cases ; écriture = enregistrer, lecture = récupérer.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Niveau</th>
+<th>Temps d'accès</th>
+<th>Capacité</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Registres</td><td>moins de $1$ ns</td><td>moins de $1$ Ko</td></tr>
+<tr><td>Cache (L1 à L3)</td><td>$1$ à $20$ ns</td><td>Ko à dizaines de Mo</td></tr>
+<tr><td>RAM</td><td>$50$ à $100$ ns</td><td>$8$ à $64$ Go</td></tr>
+<tr><td>SSD</td><td>$\approx0{,}1$ ms</td><td>centaines de Go à To</td></tr>
+<tr><td>Disque dur (HDD)</td><td>$5$ à $10$ ms</td><td>$1$ à $20$ To</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+- <b>Cache :</b> petite mémoire très rapide entre processeur et RAM ; <b>principe de localité</b> : temporelle (une donnée récente sera réutilisée : variable de boucle) et spatiale (les données voisines seront utilisées : éléments d'un tableau).
+- <b>RAM</b> (mémoire vive) : volatile ; <b>DRAM</b> (condensateur + transistor, rafraîchissement, plus lente, peu chère, mémoire principale) contre <b>SRAM</b> (bascule d'environ $6$ transistors, très rapide, chère, caches).
+- <b>ROM</b> (non volatile, lecture seule) : ROM, PROM, EPROM, EEPROM, flash (BIOS ou UEFI, clés USB, SSD).
+- <b>Mémoires de masse :</b> SSD (flash, rapide, sans pièce mobile, plus cher au Go) et HDD (plateaux magnétiques, plus lent, moins cher).
+
+<h2 id="programme-memoire">5. Exécution d'un programme</h2>
+
+Le SE charge le programme en mémoire, lance son exécution, l'isole des autres et libère la mémoire à la fin. Un programme en mémoire comprend : <b>TEXT</b> (code, taille fixe), <b>DATA</b> (variables globales et statiques), <b>HEAP</b> (tas : allocation dynamique, `malloc`, croît vers les adresses hautes) et <b>STACK</b> (pile des appels de fonctions, croît vers le bas) ; pile et tas croissent l'un vers l'autre.
+
+<h3 id="pile">La pile</h3>
+
+À chaque appel de fonction, un <b>cadre</b> est empilé (adresse de retour, paramètres, variables locales) ; au retour il est dépilé et l'adresse de retour est rechargée dans le CO. La pile sert aussi à évaluer une expression en notation postfixée : nombre lu $\to$ on empile ; opérateur lu $\to$ on dépile deux valeurs, on calcule, on empile. Exemple vérifié : $5\times(6+2)$ s'écrit `5 6 2 + ×` : piles $[5]$, $[5,6]$, $[5,6,2]$, puis $+$ donne $[5,8]$, puis $\times$ donne $[40]$.
+
+<h3 id="cycle">Cycle d'exécution</h3>
+
+1. <b>Recherche :</b> $RA\leftarrow CO$, lecture, $RI\leftarrow RD$, $CO\leftarrow CO+1$.
+2. <b>Décodage</b> et recherche de l'opérande : $RA\leftarrow$ adresse de l'opérande, $RD\leftarrow M[RA]$.
+3. <b>Exécution</b> par l'UAL, résultat dans ACC ou en mémoire, mise à jour du PSW.
+4. Retour à la phase 1 ; pour un branchement, $CO\leftarrow$ adresse de destination (sans incrément).
+
+Exemple du cours : programme `IN L ; LOAD L ; ADD P ; STORE S ; OUT S` avec $P=10000001$ en `0100` et $L$ en `0101`. Si l'utilisateur saisit $L=4$ : après `LOAD L`, $ACC=4$ ; après `ADD P`, $ACC=4+10000001=10000005$ ; `STORE S` écrit $10000005$ en `0102` ; `OUT S` l'envoie à l'écran. Adressage indirect (`LOAD [[2000]]`) : une instruction, <b>trois accès mémoire</b> (instruction, pointeur, opérande).
+
+<h2 id="es">6. Entrées/sorties</h2>
+
+Le processeur dialogue avec un <b>contrôleur d'E/S</b> (registres de données, d'état et de commande), jamais directement avec le périphérique ; côté logiciel, un <b>pilote</b>. Deux façons d'attendre : la <b>scrutation</b> (le processeur lit l'état en boucle : attente active, gaspillage) et l'<b>interruption</b> (le processeur lance l'E/S et fait autre chose ; le contrôleur le prévient) : c'est ce qui rend possible la multiprogrammation.
+
+<b>Interruption :</b> signal qui suspend le programme en cours pour exécuter une routine de traitement, testé à la fin de chaque cycle d'instruction : (1) signal reçu, (2) sauvegarde du contexte (CO, PSW, registres), (3) exécution de la routine, (4) restauration et reprise. Types : <b>matérielles</b> (périphérique, horloge), <b>logicielles</b> (appels système), <b>exceptions</b> (division par zéro, accès interdit, défaut de page).
+
+<b>DMA :</b> le processeur indique au contrôleur DMA l'adresse mémoire, la taille et le sens ; le DMA transfère sans le processeur et envoie <b>une seule interruption</b> à la fin.
+
+<h2 id="au-dela">7. Au-delà de von Neumann et histoire</h2>
+
+- <b>Multicœur :</b> plusieurs cœurs (UAL, UC, registres, caches L1/L2) sur une puce, cache L3 partagé ; le SE répartit les tâches.
+- <b>CPU et GPU :</b> CPU généraliste séquentiel (4 à 16 cœurs complexes), GPU massivement parallèle (1000 à 20 000 cœurs simples) pour graphisme, IA, calcul scientifique ; le CPU pilote, les données transitent par le bus PCIe.
+- <b>Histoire :</b> ENIAC (1945, environ $17\,500$ tubes à vide), transistor (1947), circuits intégrés (1958-1960), Intel 4004 (1971, $2\,300$ transistors), IBM PC (1981), Internet et cloud, mobile. <b>Loi de Moore</b> (1965) : le nombre de transistors double environ tous les deux ans (limites physiques aujourd'hui).
+- <b>Quantique :</b> qubit en superposition ; accélération pour certains problèmes seulement ; à la mesure, un seul résultat.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="so1" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="so1" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/so/cours/ch1-architecture-des-ordinateurs.pdf" titre="Cours, chapitre 1 : architecture des ordinateurs (65 pages)">diapositives de W. Zemzem, 2026-2027.</Ressource>
+
+<Ressource type="cours" href="/pdf/so/cours/resume-amir-abbes.pdf" titre="Résumé SE d'Amir Abbes (4 pages)">fichier du Drive dont le texte est filigrané : à lire dans le PDF.</Ressource>
+
+</Ressources>

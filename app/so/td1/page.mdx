@@ -1,0 +1,24 @@
+export const metadata = {
+  title: "TD 1 — Architecture des ordinateurs",
+  description: "TD 1 d'architecture et systèmes d'exploitation (questions de cours et QCM sur le processeur, la mémoire, les bus) avec corrigé du Drive et erreur signalée.",
+};
+
+# TD 1 — Architecture des ordinateurs
+
+<p className="sub">Deux exercices : neuf questions de cours (rôle du processeur, du registre d'instruction, RAM contre ROM, UAL, bus, horloge, cache, ordinateur quantique, carte mère) puis un QCM de $11$ questions sur le processeur et la mémoire. Le fichier du Drive contient l'énoncé et le corrigé.</p>
+
+## Énoncé et corrigé
+
+<PdfDoc src="/pdf/so/td/td1-corrige.pdf" titre="TD 1 : énoncé et corrigé (6 pages)" />
+
+## Points à retenir
+
+- <b>Exercice 2 :</b> l'unité de contrôle décide des opérations (réponse b) ; la RAM stocke programmes et données en cours d'exécution (b) ; la mémoire à rafraîchir est la DRAM (a) ; la RAM garde les données temporairement (a) ; pour lire une case, le CPU place l'adresse dans le MAR (a) ; le bus de données déplace les données entre processeur et mémoire (d) ; l'accumulateur reçoit le résultat (d). La question 11 (« lequel n'est pas un type de mémoire : DRAM, SRAM, ROM, FRAM ») est mal posée : les quatre sont des types de mémoire (FRAM est la mémoire ferroélectrique) ; vérifier la réponse attendue dans le fichier.
+- <b>DRAM et SRAM :</b> voir le [chapitre 1](/so/cours-ch1#memoire) : la SRAM est rapide, chère, peu dense (caches) ; la DRAM lente, dense, à rafraîchir (mémoire principale).
+- <b>Questions 5 et 6 :</b> les données circulent par le bus de données, les adresses par le bus d'adresses ; l'horloge synchronise le fonctionnement.
+
+<Piege>
+
+Question 2 de l'exercice 1 : le corrigé confond le « registre d'instruction » et le « compteur de programme ». Le <b>CO</b> (compteur ordinal, PC) contient l'adresse de la <b>prochaine</b> instruction ; le <b>RI</b> contient l'instruction en cours. Le corrigé dit aussi que « la SRAM consomme plus d'énergie » : c'est vrai en fonctionnement mais pas en veille, et le cours se limite à « très rapide, chère, peu dense ».
+
+</Piege>

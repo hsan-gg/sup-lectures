@@ -1,0 +1,44 @@
+export const metadata = {
+  title: "Résumés et statistiques d'examens",
+  description: "Un résumé par chapitre avec méthodes, pièges, ressources et quiz, et la fréquence des thèmes dans les examens de 2017 à 2025.",
+};
+
+# Résumés et statistiques d'examens
+
+<Cards>
+
+<Card href="/so/resume-ch1" titre="Ch. 1 — Architecture">Registres, cycle d'exécution, mémoire</Card>
+
+<Card href="/so/resume-ch2" titre="Ch. 2 — Introduction aux SE">Noyau, appels système, états</Card>
+
+<Card href="/so/resume-ch3" titre="Ch. 3 — Ordonnancement">FCFS, SJF, priorité, tourniquet</Card>
+
+<Card href="/so/resume-ch4" titre="Ch. 4 — Mémoire">Pagination, remplacement</Card>
+
+</Cards>
+
+<h2 id="frequence">Ce qui tombe à l'examen</h2>
+
+<Frequence source="so" />
+
+Sur les 4 sujets disponibles, l'<b>ordonnancement</b> (tourniquet avec entrées/sorties) tombe <b>à chaque examen</b> et la <b>pagination</b> en 2017 et 2022 ; les sujets de 2024 et 2025 n'existent que sous forme de copies annotées, donc leur contenu est partiel (interruption et commutation, composants du processeur). Quatre sujets sont une base statistique mince.
+
+<Note>
+
+Pour s'entraîner : refaire à la main un tourniquet avec E/S (examens 2017 et 2022, TD 3) et une traduction d'adresse paginée (examens 2017 et 2022, TD 4).
+
+</Note>
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="livre" href="https://pages.cs.wisc.edu/~remzi/OSTEP/" titre="Operating Systems: Three Easy Pieces (OSTEP)">livre libre en anglais : ordonnancement, mémoire virtuelle, pagination.</Ressource>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Ordonnancement_dans_les_syst%C3%A8mes_d%27exploitation" titre="Wikipédia, Ordonnancement dans les systèmes d'exploitation" />
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Pagination_(informatique)" titre="Wikipédia, Pagination" />
+
+</Ressources>
+
+Ces liens sont donnés de mémoire et n'ont pas été ouverts : à vérifier.

@@ -1,0 +1,139 @@
+export const metadata = {
+  title: "Ch. 2 — Introduction aux systèmes d'exploitation",
+  description: "Cours de W. Zemzem (Sup'Com, 2026-2027) · rôles du SE, noyau, modes utilisateur et noyau, appels système, interruption et commutation de processus, BCP, états, démarrage, historique.",
+};
+
+# Chapitre 2 — Introduction aux systèmes d'exploitation
+
+<p className="sub">Cours « Architecture et systèmes d'exploitation » de W. Zemzem, Sup'Com (2026-2027), chapitre 2.</p>
+
+<h2 id="role">1. Rôle du système d'exploitation</h2>
+
+Deux rôles complémentaires :
+
+1. <b>Machine virtuelle :</b> il cache la complexité du matériel et offre une machine plus simple (le disque vu comme des fichiers qu'on ouvre, lit, écrit, ferme). Machine réelle $=$ CPU $+$ MP $+$ périphériques ; machine abstraite $=$ machine réelle $+$ SE ; machine utilisable $=$ machine abstraite $+$ applications.
+2. <b>Gestionnaire de ressources :</b> il partage le processeur, la mémoire et les périphériques entre programmes et utilisateurs, et arbitre les conflits.
+
+Modèle en couches : chaque couche offre des services à celle du dessus et utilise ceux de celle du dessous ; de haut en bas : IHM, interpréteur de commandes, gestion des fichiers, des E/S, de la mémoire, des processus, ordonnancement, gestion des interruptions. Le <b>noyau</b> est la partie fondamentale, résidente en mémoire centrale ; les applications ne l'atteignent que par les <b>appels système</b>.
+
+<h2 id="fonctions">2. Fonctionnalités de base</h2>
+
+- <b>Processeur :</b> un <b>processus</b> est un programme en cours d'exécution ; le SE choisit celui qui passe sur le CPU (objectifs : CPU occupé, part équitable).
+- <b>Mémoire :</b> répartir la RAM entre processus, l'étendre avec le disque (mémoire virtuelle).
+- <b>Entrées/sorties :</b> un pilote par type de périphérique, traitement des erreurs.
+- <b>Fichiers :</b> unité logique de stockage indépendante du support ; arborescence ; systèmes de fichiers : NTFS (Windows), ext4 (Linux), APFS (macOS, iOS), FAT32 et exFAT (clés USB).
+- <b>Protection :</b> isolation des processus ; droits d'accès propriétaire, groupe, autres en lecture, écriture, exécution ; exemple `-rw-r----- alice rapport.pdf` : propriétaire `rw`, groupe `r`, autres aucun droit.
+- <b>Dialogue :</b> ligne de commande (shell) ou interface graphique, toutes deux par appels système.
+- <b>Qualités :</b> fiabilité, efficacité, facilité d'emploi, adaptabilité.
+
+<h2 id="noyau">3. Le noyau : deux modes de fonctionnement</h2>
+
+Sans protection, un bug écraserait la mémoire du SE, un programme monopoliserait le processeur ou lirait les fichiers des autres. Deux niveaux de privilège, mémorisés dans le <b>PSW</b> :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Mode utilisateur (esclave)</th>
+<th>Mode noyau (superviseur, maître)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Qui s'exécute</td><td>les applications</td><td>le noyau et les pilotes</td></tr>
+<tr><td>Matériel</td><td>aucun accès direct</td><td>accès complet</td></tr>
+<tr><td>Instructions</td><td>ordinaires seulement</td><td>toutes, y compris les <b>instructions privilégiées</b> (arrêter le processeur, modifier les tables de mémoire des processus)</td></tr>
+<tr><td>Mémoire</td><td>sa propre zone</td><td>toute la mémoire</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le matériel refuse une instruction privilégiée en mode utilisateur (<b>exception</b>). Mode noyau $\ne$ administrateur : un administrateur (root) a des droits élevés mais ses programmes restent en mode utilisateur.
+
+On passe en mode noyau dans trois cas : <b>interruption matérielle</b>, <b>exception</b> et <b>appel système</b> (instruction `trap` ou `syscall`) ; le CO et le PSW sont sauvegardés, la routine du noyau s'exécute, puis retour.
+
+<h3 id="appel-systeme">Appel système</h3>
+
+C'est une demande faite au noyau pour un service ou une ressource protégée. Catégories (Linux) : fichiers et E/S (`open`, `read`, `write`, `close`), processus (`fork`, `exec`, `exit`, `kill`), mémoire (`brk`), réseau (`send`, `recv`). Exemple : `printf("Bonjour")` dans la bibliothèque libc devient `write(1, "Bonjour", 7)`.
+
+<b>Scénario d'affichage :</b> (1) le CPU exécute le code en mode utilisateur, (2) `printf` prépare l'appel système, (3) `trap` passe en mode noyau, (4) le noyau vérifie les paramètres, (5) le pilote de l'écran configure le contrôleur, (6) le contrôleur affiche (éventuellement avec le DMA), (7) soit le processus P est mis en attente et l'ordonnanceur donne le CPU à un autre processus Q (cas 1), soit le CPU attend par scrutation (cas 2) ; (8) à la fin, le contrôleur envoie une interruption ; (9) le CPU sauvegarde CO et PSW du processus en cours, (10) le noyau acquitte, fait passer P à « prêt » et l'ordonnanceur choisit le suivant, (11) CO et PSW du processus élu sont restaurés et on revient en mode utilisateur.
+
+<h2 id="commutation">4. Interruption et commutation de processus</h2>
+
+Le <b>contexte</b> d'un processus (CO, PSW, registres) est sauvegardé dans son <b>BCP</b> (bloc de contrôle du processus) puis restauré à chaque commutation : (1) sauvegarde du contexte du processus sortant dans son BCP, (2) choix du nouveau processus par l'ordonnanceur, (3) chargement de son contexte.
+
+<b>Le BCP</b> contient : identificateur, état, priorité, droits d'accès, pointeur vers la table des pages, pointeur vers la table des descripteurs de fichiers ouverts, contexte (CO, PSW, registres), pointeur vers le BCP suivant. Les BCP sont rangés dans une table en mémoire centrale, chaînés en <b>files d'attente</b> (file des prêts, files d'attente de périphériques) : changer d'état, c'est déplacer le BCP d'une file à une autre.
+
+<h3 id="etats">Les cinq états d'un processus</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>État</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Nouveau</td><td>créé, identificateur construit, ressources pas encore allouées</td></tr>
+<tr><td>Prêt</td><td>toutes les ressources sauf le CPU : il attend d'être choisi</td></tr>
+<tr><td>En exécution</td><td>sur le CPU (un seul par processeur)</td></tr>
+<tr><td>En attente (bloqué)</td><td>attend des données ou une ressource (fin d'E/S)</td></tr>
+<tr><td>Terminé</td><td>fin normale, erreur ou arrêt forcé (`kill`) ; ressources libérées</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Transitions : nouveau $\to$ prêt ; prêt $\to$ en exécution (élu) ; en exécution $\to$ prêt (fin de quantum ou préemption) ; en exécution $\to$ en attente (demande d'E/S) ; en attente $\to$ <b>prêt</b> (fin d'E/S : jamais directement en exécution) ; en exécution $\to$ terminé.
+
+<h2 id="demarrage">5. Démarrage</h2>
+
+À la mise sous tension le processeur démarre à une adresse fixe où se trouve le <b>firmware</b> (BIOS ou UEFI) qui teste le matériel de base (POST) et cherche un périphérique d'amorçage ; le code d'amorçage du MBR (premier secteur) lance le <b>chargeur d'amorçage</b> qui copie le noyau du disque en mémoire. Le noyau (mode noyau) initialise mémoire, ordonnanceur et tables, détecte le matériel et charge les pilotes, monte le système de fichiers racine ; puis (mode utilisateur) lance le premier processus (`init` ou `systemd` sous Linux, `smss` sous Windows), les services et l'ouverture de session.
+
+<h2 id="historique">6. Historique</h2>
+
+À chaque étape : un besoin, une solution, une limite.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Solution</th>
+<th>Limite</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Sans SE, puis traitement par lots (années 1950)</td><td>un moniteur enchaîne les jobs d'un lot</td><td>un seul programme en mémoire, CPU inactif pendant chaque E/S</td></tr>
+<tr><td>Multiprogrammation (1960)</td><td>plusieurs programmes en mémoire ; à chaque E/S le CPU passe à un autre (fin d'E/S par interruption)</td><td>pas d'interaction ; un programme peu sensible aux E/S monopolise le CPU</td></tr>
+<tr><td>Temps partagé (TSS, 1960-70)</td><td>CPU alloué à tour de rôle pendant un quantum, interruption d'horloge</td><td>protéger les utilisateurs les uns des autres (naissance d'Unix)</td></tr>
+<tr><td>PC (années 1980)</td><td>interface graphique, convivialité</td><td>—</td></tr>
+<tr><td>SE réseau / réparti</td><td>réseau : chaque machine a son SE et l'utilisateur sait où sont les ressources ; réparti : un seul SE sur plusieurs machines, ressources transparentes</td><td>—</td></tr>
+<tr><td>Aujourd'hui</td><td>serveurs et cloud (virtualisation, conteneurs), postes de travail, mobiles (Android, iOS), embarqué et temps réel (réponse en temps borné)</td><td>—</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Note>
+
+Quiz du cours : une instruction privilégiée en mode utilisateur déclenche une exception (vrai) ; le mode noyau n'est pas réservé aux administrateurs (faux) ; après un `trap`, c'est le code du <b>noyau</b> qui s'exécute en mode noyau (le code de l'application, non) ; pendant que le contrôleur affiche, le CPU peut exécuter un autre processus (vrai) ; interruption matérielle et appel système font tous deux passer en mode noyau (vrai). À la fin de son quantum, un processus passe à « prêt », pas à « en attente ».
+
+</Note>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="so2" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="so2" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/so/cours/ch2-introduction-aux-se.pdf" titre="Cours, chapitre 2 : introduction aux systèmes d'exploitation (37 pages)" />
+
+</Ressources>

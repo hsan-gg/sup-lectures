@@ -202,7 +202,34 @@ export const antennes: Subject = {
   ],
 };
 
-export const subjects: Subject[] = [signal, proba, ip, cisco, circuits, antennes];
+export const so: Subject = {
+  slug: "so",
+  name: "Architecture et systèmes d'exploitation",
+  pages: [
+    { href: "/so", label: "Accueil Systèmes", title: "Architecture et systèmes d'exploitation", group: "Accueil" },
+    { href: "/so/cours-ch1", label: "Ch. 1 — Architecture", title: "Ch. 1 — Architecture des ordinateurs", group: "Cours", track: true },
+    { href: "/so/cours-ch2", label: "Ch. 2 — Introduction aux SE", title: "Ch. 2 — Introduction aux systèmes d'exploitation", group: "Cours", track: true },
+    { href: "/so/cours-ch3", label: "Ch. 3 — Processus, ordonnancement", title: "Ch. 3 — Processus et ordonnancement", group: "Cours", track: true },
+    { href: "/so/cours-ch4", label: "Ch. 4 — Mémoire", title: "Ch. 4 — Gestion de la mémoire", group: "Cours", track: true },
+    { href: "/so/td1", label: "TD 1 — Architecture", title: "TD 1 — Architecture des ordinateurs", group: "TD" },
+    { href: "/so/td2", label: "TD 2 — Introduction aux SE", title: "TD 2 — Introduction aux systèmes d'exploitation", group: "TD" },
+    { href: "/so/td3", label: "TD 3 — Ordonnancement", title: "TD 3 — Processus et ordonnancement", group: "TD" },
+    { href: "/so/td4", label: "TD 4 — Mémoire", title: "TD 4 — Gestion de la mémoire", group: "TD" },
+    { href: "/so/complements", label: "Exercices complémentaires", title: "Exercices complémentaires corrigés", group: "TD" },
+    { href: "/so/examens", label: "Tous les examens", title: "Examens", group: "Examens" },
+    { href: "/so/exam-2025", label: "janv. 2025", title: "Examen du 7 janvier 2025", group: "Examens" },
+    { href: "/so/exam-2024", label: "janv. 2024", title: "Examen du 2 janvier 2024", group: "Examens" },
+    { href: "/so/exam-2022", label: "2022", title: "Examen du 3 janvier 2022", group: "Examens" },
+    { href: "/so/exam-2017", label: "2017", title: "Examen du 6 janvier 2017", group: "Examens" },
+    { href: "/so/resume", label: "Vue d'ensemble et statistiques", title: "Résumés et statistiques d'examens", group: "Résumés" },
+    { href: "/so/resume-ch1", label: "Ch. 1", title: "Résumé du chapitre 1", group: "Résumés" },
+    { href: "/so/resume-ch2", label: "Ch. 2", title: "Résumé du chapitre 2", group: "Résumés" },
+    { href: "/so/resume-ch3", label: "Ch. 3", title: "Résumé du chapitre 3", group: "Résumés" },
+    { href: "/so/resume-ch4", label: "Ch. 4", title: "Résumé du chapitre 4", group: "Résumés" },
+  ],
+};
+
+export const subjects: Subject[] = [signal, proba, ip, cisco, circuits, antennes, so];
 
 export type Period = {
   id: string;
@@ -222,7 +249,7 @@ export const periods: Period[] = [
       { name: "Réseaux IP", slug: "ip", icon: "🌐" },
       { name: "Circuits numériques", slug: "circuits", icon: "⚡" },
       { name: "Antennes", slug: "antennes", icon: "📡" },
-      { name: "Systèmes d'exploitation", icon: "🐧" },
+      { name: "Systèmes d'exploitation", slug: "so", icon: "🐧" },
       { name: "Algorithmique", icon: "🧩" },
       { name: "Programmation C", icon: "{ }" },
       { name: "Anglais", icon: "Aa" },

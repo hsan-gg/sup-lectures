@@ -1,0 +1,48 @@
+export const metadata = {
+  title: "Résumé du chapitre 2 — Introduction aux SE",
+  description: "Formules, méthodes, pièges, fréquence aux examens et quiz du chapitre 2.",
+};
+
+# Résumé du chapitre 2 — Introduction aux systèmes d'exploitation
+
+<p className="sub">Rôles du SE, modes noyau et utilisateur, interruptions et commutation, états d'un processus.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Notion</th>
+<th>À retenir</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Rôles du SE</td><td>machine virtuelle et gestionnaire de ressources</td></tr>
+<tr><td>Modes</td><td>noyau (tout) et utilisateur (restreint) ; mémorisé dans le PSW</td></tr>
+<tr><td>Passage en mode noyau</td><td>interruption, exception, appel système (`trap`)</td></tr>
+<tr><td>BCP</td><td>identificateur, état, priorité, tables, contexte (CO, PSW, registres)</td></tr>
+<tr><td>États</td><td>nouveau, prêt, en exécution, en attente, terminé</td></tr>
+<tr><td>Commutation</td><td>sauver le contexte, choisir, charger le nouveau</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Tracer un appel système :</b> mode utilisateur, bibliothèque, `trap`, noyau, pilote, contrôleur, interruption, ordonnanceur, retour.
+2. <b>Transitions :</b> E/S terminée $\to$ prêt ; fin de quantum $\to$ prêt ; demande d'E/S $\to$ en attente.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Mode noyau $\ne$ administrateur.
+- Après une fin d'E/S, le processus devient <b>prêt</b>, pas en exécution.
+- Fin de quantum : en attente $\to$ faux, c'est « prêt ».
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="so" themes={["intro"]} />
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="so2" />

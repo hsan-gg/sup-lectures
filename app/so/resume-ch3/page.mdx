@@ -1,0 +1,50 @@
+export const metadata = {
+  title: "Résumé du chapitre 3 — Processus et ordonnancement",
+  description: "Formules, méthodes, pièges, fréquence aux examens et quiz du chapitre 3.",
+};
+
+# Résumé du chapitre 3 — Processus et ordonnancement
+
+<p className="sub">Le tourniquet avec entrées/sorties est l'exercice qui revient à chaque examen. La méthode : une table d'événements, bien respecter les règles du sujet.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Politique</th>
+<th>À retenir</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>FCFS</td><td>ordre d'arrivée ; effet de convoi</td></tr>
+<tr><td>SJF</td><td>plus court d'abord ; optimal si tout arrive ensemble</td></tr>
+<tr><td>Priorité</td><td>petit numéro = forte priorité (dans les TD) ; famine</td></tr>
+<tr><td>Tourniquet</td><td>quantum $q$, file FIFO ; équitable</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Séjour $=t_{fin}-t_{arrivée}$ ; attente $=$ séjour $-$ exécution ; occupation $=$ CPU utile / durée totale.
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Noter les règles (préemption, priorité entre événements, nombre d'unités d'E/S).
+2. Avancer événement par événement : fin de rafale, fin de quantum, fin d'E/S, arrivée.
+3. À la fin d'un quantum, ne suspendre que si la file des prêts n'est pas vide.
+4. Contrôler : la somme des durées CPU doit égaler le temps d'occupation total.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Fin d'E/S : le processus retourne dans la file des prêts, pas sur le CPU.
+- Taux d'occupation : compter le temps CPU réellement utilisé (le corrigé 2017 le surévaluait : $11/12$, pas $12/12$).
+- Additionner juste : SJF $7{,}17$ et non $6{,}16$ dans le corrigé complémentaire.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="so" themes={["sched"]} />
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="so3" />

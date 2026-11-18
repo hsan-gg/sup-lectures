@@ -1,0 +1,124 @@
+export const metadata = {
+  title: "Ch. 4 — Gestion de la mémoire",
+  description: "Partitions, fragmentation, pagination, table des pages, traduction d'adresse, mémoire virtuelle, défaut de page, remplacement FIFO, LRU, seconde chance, OPT, anomalie de Belady.",
+};
+
+# Chapitre 4 — Gestion de la mémoire
+
+<p className="sub">Le support de cours du Drive ne contient que les chapitres 1 et 2 ; ce chapitre est reconstitué d'après le plan du cours (partitions, pagination, segmentation, mémoire virtuelle), le TD 4 et les examens. Tous les calculs ont été recalculés par programme.</p>
+
+<h2 id="notions">1. Objectifs et partitions</h2>
+
+Le SE partage la mémoire principale entre les processus : <b>allocation</b>, <b>protection</b> (un processus n'accède pas à la mémoire d'un autre), <b>translation</b> des adresses logiques en adresses physiques. En <b>partitions</b> contiguës, chaque processus occupe un bloc : <b>fragmentation interne</b> (espace perdu à l'intérieur d'une zone allouée) ou <b>externe</b> (trous libres trop petits entre les zones).
+
+<h2 id="pagination">2. Pagination</h2>
+
+L'espace d'adressage logique est découpé en <b>pages</b> de taille fixe, la mémoire physique en <b>cadres</b> (cases) de même taille. Une adresse logique de $n$ bits avec des pages de $2^d$ octets se compose de <b>numéro de page</b> ($n-d$ bits) et de <b>déplacement</b> ($d$ bits) :
+
+$$
+\text{page}=\left\lfloor\frac{a}{\text{taille de page}}\right\rfloor,\qquad \text{déplacement}=a\bmod\text{taille de page},\qquad \text{adresse physique}=\text{cadre}\times\text{taille de page}+\text{déplacement}.
+$$
+
+La <b>table des pages</b> d'un processus donne, pour chaque page, le <b>numéro de cadre</b> et un <b>bit de présence</b> (le BCP pointe vers elle). Si le bit de présence vaut $0$ : <b>défaut de page</b>.
+
+<b>Dimensionnement :</b> nombre de cadres $=\dfrac{\text{taille MP}}{\text{taille de page}}$ ; bits du numéro de cadre $=\log_2(\text{nombre de cadres})$ ; entrée de table $=$ bits de cadre $+$ bit de présence ; nombre d'entrées $=2^{n-d}$ ; mémoire virtuelle $=2^n$ octets. Paginer un programme laisse en moyenne de la <b>fragmentation interne</b> dans sa dernière page (et uniquement là).
+
+<h3 id="exemples-pagination">Exemples vérifiés</h3>
+
+<b>Examen 2017 :</b> pages de $512$ octets, MP de $1$ Mo, adresses de $24$ bits.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Résultat</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Espace logique</td><td>$2^{24}$ octets $=16$ Mo</td></tr>
+<tr><td>Déplacement</td><td>$9$ bits ($512=2^9$)</td></tr>
+<tr><td>Numéro de page virtuelle</td><td>$24-9=15$ bits</td></tr>
+<tr><td>Adresse réelle</td><td>$20$ bits ($1\ \text{Mo}=2^{20}$)</td></tr>
+<tr><td>Numéro de cadre</td><td>$20-9=11$ bits</td></tr>
+<tr><td>Entrées de la table des pages</td><td>$2^{15}=32\,768$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Fragmentation : code $1024$ o + tableau $1000$ o $=2024$ octets $\to\lceil2024/512\rceil=4$ pages ($2048$ o) : $24$ octets perdus dans la dernière page, donc fragmentation interne (même résultat en comptant le tas et la pile de $512$ octets chacun : $3048$ octets, $6$ pages, $24$ octets perdus). Traduction : l'adresse $1073$ est dans la page $\lfloor1073/512\rfloor=2$ (déplacement $49$), cadre $6$ présent : $6\times512+49=3121$. L'adresse $2581$ est dans la page $\lfloor2581/512\rfloor=5$ (déplacement $21$) : bit de présence à $0$, <b>défaut de page</b>.
+
+<Piege>
+
+Le corrigé de l'examen 2017 écrit « PV $=6$ » pour l'adresse $2581$ : $2581=5\times512+21$, la page est $5$ (la conclusion, un défaut de page, reste juste car la page $5$ est absente). Vérification binaire : les $15$ bits de poids fort de $0000\ 0000\ 0000\ 1010\ 0001\ 0101$ valent $000000000000101=5$.
+
+</Piege>
+
+<b>Examen 2022 :</b> pages de $1$ Ko, $16$ pages virtuelles maximum par processus : l'adressage virtuel demande $\log_2(16\times1024)=14$ bits ; la mémoire occupée par $P1$ est celle de ses pages présentes ($0,1,2,4$) : $4$ Ko. Adresses : $240$ (page $0$, cadre $2$) $\to2288$ ; $2050$ (page $2$, déplacement $2$, cadre $0$) $\to2$ ; $3200$ (page $3$) : absente, défaut de page ; $4100$ (page $4$, déplacement $4$, cadre $1$) $\to1028$. Pour $5555$ (page $5$, déplacement $435$) : bit de présence à $0$ : le SE détecte le défaut de page (exception), cherche la page sur le disque, trouve un cadre libre (ou libère une victime, la réécrit si elle est modifiée), charge la page, met à jour la table (cadre, présence $=1$) et relance l'instruction.
+
+<b>TD 4, exercice 2 :</b> table de pages de $128$ Ko, page de $64$ Ko, MP de $2$ Go : cadres $2\ \text{Go}/64\ \text{Ko}=2^{15}$ ; entrée $=15+1=16$ bits ; entrées $=2^{17}/2=2^{16}$ ; mémoire virtuelle $=2^{16}\times2^{16}=2^{32}=4$ Go ; adresse logique $32$ bits ($16$ de page, $16$ de déplacement). Adresse $1024$ : page $0$, cadre $0$ $\to1024$ ; adresse $65540$ : page $1$ (déplacement $4$), cadre $2$ présent $\to2\times65536+4=131076$.
+
+<h2 id="segmentation">3. Segmentation</h2>
+
+Le programme est vu comme un ensemble de <b>segments</b> de tailles variables ayant un sens logique (code, données, tas, pile) ; une adresse logique est un couple (numéro de segment, déplacement), traduit grâce à une table donnant base et limite du segment ; un déplacement supérieur à la limite provoque une erreur de protection. Elle évite la fragmentation interne mais peut créer de la fragmentation externe ; on peut combiner segmentation et pagination.
+
+<h2 id="memoire-virtuelle">4. Mémoire virtuelle et remplacement de pages</h2>
+
+La <b>mémoire virtuelle</b> permet d'exécuter des programmes plus grands que la mémoire physique : seules les pages utiles sont en mémoire, les autres sur le disque. Quand toute la mémoire est occupée, un <b>algorithme de remplacement</b> choisit la page victime :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Algorithme</th>
+<th>Victime</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>FIFO</td><td>la page chargée depuis le plus longtemps</td></tr>
+<tr><td>LRU (<i>Least Recently Used</i>)</td><td>la page non utilisée depuis le plus longtemps</td></tr>
+<tr><td>Seconde chance</td><td>FIFO avec bit de référence : une page de bit $1$ est remise en queue avec le bit à $0$ ; la première de bit $0$ est évincée</td></tr>
+<tr><td>OPT (optimal)</td><td>la page dont la prochaine utilisation est la plus lointaine (irréalisable, sert de référence)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>TD 4, exercice 1 :</b> références $0,10,16,104,22,301,142,30,187,518,36,160,420,41,182,80,318,112,6,622,623,56,30$ avec des pages de $100$ octets, soit la suite de pages $0,0,0,1,0,3,1,0,1,5,0,1,4,0,1,0,3,1,0,6,6,0,0$ ($23$ accès), $3$ cadres initialement vides :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Stratégie</th>
+<th>Défauts de page</th>
+<th>Taux</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>FIFO</td><td>$10$</td><td>$10/23=43{,}48\ \%$ (cadres finaux $6,3,0$)</td></tr>
+<tr><td>LRU</td><td>$7$</td><td>$7/23=30{,}43\ \%$</td></tr>
+<tr><td>Seconde chance</td><td>$7$</td><td>$30{,}43\ \%$</td></tr>
+<tr><td>OPT (référence)</td><td>$7$</td><td>$30{,}43\ \%$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Chaque compte a été recalculé par programme et correspond au corrigé du Drive ($10$ pour FIFO, $7$ pour LRU et seconde chance). <b>Anomalie de Belady :</b> avec FIFO, augmenter le nombre de cadres peut augmenter les défauts : sur la suite classique $1,2,3,4,1,2,5,1,2,3,4,5$, FIFO donne $9$ défauts avec $3$ cadres et $10$ avec $4$ cadres. LRU et OPT n'ont pas cette anomalie.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="so4" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="so4" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/so/td/td4-corrige.pdf" titre="TD 4 corrigé : gestion de la mémoire (6 pages)" />
+
+</Ressources>

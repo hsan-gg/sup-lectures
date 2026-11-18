@@ -1,0 +1,50 @@
+export const metadata = {
+  title: "Résumé du chapitre 4 — Gestion de la mémoire",
+  description: "Formules, méthodes, pièges, fréquence aux examens et quiz du chapitre 4.",
+};
+
+# Résumé du chapitre 4 — Gestion de la mémoire
+
+<p className="sub">Pagination : bits d'adresse, traduction, défaut de page, remplacement de pages.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Besoin</th>
+<th>Formule</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Page, déplacement</td><td>$p=\lfloor a/T\rfloor$, $d=a\bmod T$</td></tr>
+<tr><td>Adresse physique</td><td>cadre $\times\,T+d$</td></tr>
+<tr><td>Cadres</td><td>taille MP / taille de page</td></tr>
+<tr><td>Entrées de la table</td><td>$2^{n-d}$</td></tr>
+<tr><td>Entrée</td><td>bits de cadre $+$ bit de présence</td></tr>
+<tr><td>Défaut de page</td><td>bit de présence à $0$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Écrire les puissances de $2$ : page $=2^d$ octets, adresse de $n$ bits.
+2. Découper l'adresse, lire la table, calculer l'adresse physique.
+3. Remplacement : dérouler la suite sur les cadres, compter les défauts (FIFO : le plus ancien ; LRU : le moins récent ; seconde chance : FIFO avec bit de référence).
+4. Défaut de page : détection (exception), lecture du disque, cadre libre ou victime, mise à jour de la table, relance de l'instruction.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Calculer la page avec $\lfloor a/T\rfloor$ ($2581/512$ donne $5$, pas $6$).
+- FIFO peut avoir plus de défauts avec plus de cadres (Belady).
+- La fragmentation interne n'est que dans la dernière page.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="so" themes={["mem"]} />
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="so4" />

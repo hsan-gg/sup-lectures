@@ -1,0 +1,52 @@
+export const metadata = {
+  title: "Résumé du chapitre 1 — Architecture des ordinateurs",
+  description: "Formules, méthodes, pièges, fréquence aux examens et quiz du chapitre 1.",
+};
+
+# Résumé du chapitre 1 — Architecture des ordinateurs
+
+<p className="sub">Vocabulaire du processeur et de la mémoire, cycle d'exécution et exemples de la pile.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>CO / PC</td><td>adresse de la <b>prochaine</b> instruction</td></tr>
+<tr><td>RI</td><td>instruction en cours</td></tr>
+<tr><td>RA (MAR) / RD (MBR)</td><td>adresse accédée / donnée en transit</td></tr>
+<tr><td>ACC</td><td>résultat de l'UAL</td></tr>
+<tr><td>PSW</td><td>indicateurs S, Z, P, C, O, I et mode</td></tr>
+<tr><td>SP</td><td>sommet de la pile (LIFO)</td></tr>
+<tr><td>Bus</td><td>adresses ($2^n$ cases), données, commande</td></tr>
+<tr><td>Hiérarchie</td><td>registres, cache, RAM, SSD, HDD : plus rapide, plus petit, plus cher</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Cycle d'instruction :</b> $RA\leftarrow CO$, lecture, $RI\leftarrow RD$, $CO\leftarrow CO+1$ ; opérande ; exécution ; PSW.
+2. <b>Mémoire :</b> $n$ bits d'adresse $\Rightarrow2^n$ cases.
+3. <b>Pile postfixée :</b> nombre : empiler ; opérateur : dépiler deux, calculer, empiler.
+4. <b>E/S :</b> interruption plutôt que scrutation ; DMA pour les gros blocs (une seule interruption).
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- CO $\ne$ RI (corrigé du TD 1 à corriger).
+- DRAM : rafraîchie, mémoire principale ; SRAM : rapide, caches.
+- Le cache s'appuie sur la <b>localité</b> temporelle et spatiale.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="so" themes={["archi"]} />
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="so1" />
