@@ -1372,6 +1372,12 @@ a.tile:focus-visible {
   border-color: var(--ink);
 }
 
+/* ---------- source des corrigés PDF : corrigé, réponse et méthode seulement ---------- */
+.print-src .enonce,
+.print-src .hints {
+  display: none;
+}
+
 /* ---------- PDF intégrés ---------- */
 .pdfdoc {
   margin: 20px 0;

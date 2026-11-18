@@ -8,7 +8,7 @@ export default function PrintLayout({ children }: { children: React.ReactNode })
   return (
     <main id="contenu" className="main">
       <OpenAll />
-      <article className="prose">{children}</article>
+      <article className="prose print-src">{children}</article>
     </main>
   );
 }
