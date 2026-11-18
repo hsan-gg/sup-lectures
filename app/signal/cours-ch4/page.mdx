@@ -504,24 +504,6 @@ $X(\nu=0)$ pour la TFTD, $X[0]$ pour la TFD (si le support est inclus dans $[0,N
 
 <Quiz id="ch4" />
 
-<h2 id="erreur">Exemple erroné : trouve l'erreur</h2>
-
-<Piege titre="Copie d'étudiant">
-
-« TFD sur 4 points de $x=[1,2,0,0]$ : $X[1]=1+2\,e^{j2\pi/4}=1+2j$. »
-
-</Piege>
-
-<Corrige label="Où est l'erreur ?">
-
-Le signe de l'exponentielle est inversé : la TFD directe utilise $W_N=e^{-j2\pi/N}$, donc $W_4=-j$. Le signe $+$ est celui de la TFD inverse.
-
-<Reponse>$X=[3,\ 1-2j,\ -1,\ 1+2j]$ ; en particulier $X[1]=1-2j$.</Reponse>
-
-<Methode>Pour un signal réel, contrôle la symétrie $X[N-k]=X[k]^*$ : ici $X[3]$ doit être le conjugué de $X[1]$.</Methode>
-
-</Corrige>
-
 <h2 id="flashcards">Flashcards</h2>
 
 <p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>

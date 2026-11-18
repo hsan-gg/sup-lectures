@@ -371,24 +371,6 @@ Les conditions sont seulement <b>nécessaires</b> : l'algorithme converge vers u
 
 <Quiz id="ch3" />
 
-<h2 id="erreur">Exemple erroné : trouve l'erreur</h2>
-
-<Piege titre="Copie d'étudiant">
-
-« Le signal occupe la bande $[22,27]$ kHz, donc $B=5$ kHz. D'après le théorème d'échantillonnage passe-bande, il suffit de $f_e\ge2B$ : on choisit $f_e=10$ kHz. »
-
-</Piege>
-
-<Corrige label="Où est l'erreur ?">
-
-$f_e\ge2B$ est nécessaire, pas suffisant : il faut aussi que $f_e$ tombe dans une des plages $\frac{2f_{\max}}{k+1}\le f_e\le\frac{2f_{\min}}{k}$. Ici $f_{\min}/B=4{,}4$, donc $k\le4$, et les plages admissibles sont $[10{,}8\,;\,11]$, $[13{,}5\,;\,14{,}67]$, $[18\,;\,22]$, $[27\,;\,44]$ et $f_e\ge54$ kHz. Avec $f_e=10$ kHz, une réplique de la bande négative recouvre la bande positive.
-
-<Reponse>$f_e=10$ kHz provoque du repliement ; la plus petite valeur admissible est $f_e=10{,}8$ kHz.</Reponse>
-
-<Methode>En passe-bande, calcule $k_{\max}=\lfloor f_{\min}/B\rfloor$ puis liste les plages ; $2B$ n'est atteignable que si $f_{\max}$ est un multiple entier de $B$.</Methode>
-
-</Corrige>
-
 <h2 id="flashcards">Flashcards</h2>
 
 <p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>

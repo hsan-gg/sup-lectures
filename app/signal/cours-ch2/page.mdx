@@ -576,24 +576,6 @@ $[-\frac12,\frac12]+[-\frac32,\frac32]=[-2,2]$. Le résultat est un trapèze de 
 
 <Quiz id="ch2" />
 
-<h2 id="erreur">Exemple erroné : trouve l'erreur</h2>
-
-<Piege titre="Copie d'étudiant">
-
-« $x(t)=\operatorname{rect}(2t)$. Comme $\operatorname{rect}(t/T)\leftrightarrow T\operatorname{sinc}(fT)$, on prend $T=2$ et $X(f)=2\operatorname{sinc}(2f)$. »
-
-</Piege>
-
-<Corrige label="Où est l'erreur ?">
-
-$\operatorname{rect}(2t)=\operatorname{rect}\big(t/\tfrac12\big)$ : la porte a une largeur $T=\frac12$, pas $2$. Contrôle rapide : $X(0)=\int x(t)\,dt$ doit valoir l'aire de la porte, soit $\frac12$, alors que la copie donne $2$.
-
-<Reponse>$X(f)=\frac12\operatorname{sinc}\big(\frac f2\big)$ : une porte plus étroite a un spectre plus large.</Reponse>
-
-<Methode>Vérifie toujours $X(0)=\int x$ et le sens de la dilatation : $x(at)\leftrightarrow\frac1{|a|}X(f/a)$.</Methode>
-
-</Corrige>
-
 <h2 id="flashcards">Flashcards</h2>
 
 <p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>

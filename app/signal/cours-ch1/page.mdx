@@ -397,24 +397,6 @@ $P_x=A^2$, donc $x_{\text{RMS}}=A$, $\text{CF}=1$ et $\text{PAPR}=1$ (0 dB).
 
 <Quiz id="ch1" />
 
-<h2 id="erreur">Exemple erroné : trouve l'erreur</h2>
-
-<Piege titre="Copie d'étudiant">
-
-« Pour $x(t)=3\,\delta(2t-4)$, l'aire d'un Dirac vaut 1, donc $\displaystyle\int_{-\infty}^{\infty}x(t)\,dt=3$. »
-
-</Piege>
-
-<Corrige label="Où est l'erreur ?">
-
-Le changement d'échelle a été oublié : $\delta(2t-4)=\delta\big(2(t-2)\big)=\frac12\,\delta(t-2)$. L'aire vaut donc $3\times\frac12$.
-
-<Reponse>$\displaystyle\int x(t)\,dt=\frac32$, et le Dirac est situé en $t=2$.</Reponse>
-
-<Methode>Avant d'utiliser une propriété du Dirac, mets son argument sous la forme $a(t-t_0)$ et sors le facteur $1/|a|$.</Methode>
-
-</Corrige>
-
 <h2 id="flashcards">Flashcards</h2>
 
 <p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
