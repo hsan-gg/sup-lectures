@@ -1,0 +1,441 @@
+export const metadata = {
+  title: "TD 2 — Échantillonnage et quantification",
+  description: "TD commun n°2 (8 exercices et 3 problèmes), plus les exercices de quantification optimale de H. Boujemaa et l'exercice d'échantillonnage de l'examen 2012.",
+};
+
+# TD 2 — Échantillonnage et quantification
+
+<p className="sub">TD commun n°2 (8 exercices et 3 problèmes), plus les exercices de quantification optimale de H. Boujemaa et l'exercice d'échantillonnage de l'examen 2012.</p>
+
+<SolTools />
+
+<Exercice page="signal/td2" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Cosinus échantillonné</h3>
+
+<Enonce>
+
+$g(t)=A\cos(2\pi f_0t)$. Spectre du signal échantillonné pour $f_s=f_0$, $2f_0$, $3f_0$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+$G_e(f)=f_s\sum_kG(f-kf_s)=\frac{Af_s}{2}\sum_k\big[\delta(f-f_0-kf_s)+\delta(f+f_0-kf_s)\big]$ : ce sont des raies en $\pm f_0+kf_s$.
+
+- $f_s=f_0$ : raies en $kf_0$, y compris en $f=0$, où deux raies se superposent (amplitude $Af_s$). Les échantillons $g(n/f_0)=A$ sont <b>constants</b> : on « voit » un continu.
+- $f_s=2f_0$ : raies aux multiples impairs de $f_0$, exactement sur la fréquence de Nyquist. Les échantillons valent $A(-1)^n$ (cas limite : avec un sinus, ils seraient nuls).
+- $f_s=3f_0$ : raies en $\pm f_0,\pm2f_0,\pm4f_0,\dots$ Dans $[-1{,}5f_0;\,1{,}5f_0]$, seules les raies $\pm f_0$ sont présentes, donc la reconstruction est correcte.
+
+<Figure src="/signal/td2-ex1.png" alt="Raies spectrales pour fs = f0, 2f0, 3f0" width={1950} height={420}>La zone bleutée est l'intervalle de Nyquist.</Figure>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td2" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Produit de cosinus</h3>
+
+<Enonce>
+
+$g(t)=10\cos(20\pi t)\cos(200\pi t)$ échantillonné à 250 Hz. Spectre, puis fréquence de coupure du filtre de reconstruction.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+$g=5\cos(2\pi\,90t)+5\cos(2\pi\,110t)$, avec des raies en $\pm90$ et $\pm110$ Hz. Après échantillonnage, on obtient des raies en $\pm90+250k$ et $\pm110+250k$ ; sur $[0,250]$ : 90, 110, 140, 160 Hz.
+
+On a $f_{\max}=110\le125$, donc pas de repliement. Le filtre idéal doit garder 110 et couper 140 : $\boxed{110\text{ Hz}<f_c<140\text{ Hz}}$, typiquement $f_c=f_s/2=125$ Hz.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td2" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Deux signaux, mêmes échantillons</h3>
+
+<Enonce>
+
+$g_1=10\cos(100\pi t)$ et $g_2=10\cos(50\pi t)$, échantillonnés à $f_s=75$ Hz.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+$g_1(n)=10\cos\big(2\pi\frac{50}{75}n\big)=10\cos\big(2\pi n-\frac{2\pi n}{3}\big)=10\cos\frac{2\pi n}{3}$ et $g_2(n)=10\cos\big(2\pi\frac{25}{75}n\big)=10\cos\frac{2\pi n}{3}$. Les deux suites sont identiques. 50 Hz dépasse $f_s/2=37{,}5$ Hz et se replie en $75-50=25$ Hz : c'est l'<b>aliasing</b>.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td2" id="ex4">
+
+<h3 id="ex4">Exercice 4 — Triangle sous-échantillonné</h3>
+
+<Enonce>
+
+$G(f)=1-|f|$ sur $[-1,1]$ Hz, échantillonné à $f_s=1{,}5$ Hz, puis passe-bas de coupure $f_c=1$ Hz. Spectre du signal reconstruit.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+On a $T_sG_e(f)=\sum_kG(f-1{,}5k)$ et $f_s<2f_{\max}=2$ Hz, donc il y a recouvrement.
+
+- $|f|\le0{,}5$ : seule la réplique $k=0$ contribue, d'où $1-|f|$.
+- $0{,}5\le|f|\le1$ : $G(f)+G(f\mp1{,}5)=(1-|f|)+(|f|-0{,}5)=\mathbf{0{,}5}$, une valeur constante.
+
+$$
+G_r(f)=\begin{cases}1-|f| & |f|\le0{,}5\\0{,}5 & 0{,}5\le|f|\le1\\0&|f|>1\end{cases}
+$$
+
+<Figure src="/signal/td2-ex4.png" alt="Répliques et spectre reconstruit" width={1650} height={435} />
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td2" id="ex5">
+
+<h3 id="ex5">Exercice 5 — Spectre rectangulaire</h3>
+
+<Enonce>
+
+$X(f)=1$ pour $|f|<100$ Hz. (1) $x(t)$ ; (2) tracé ; (3) spectre échantillonné pour $F_e=150$, 200, 250 Hz ; (4) cas reconstructible simplement.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1–2.</b> $x(t)=200\operatorname{sinc}(200t)$ : un sinus cardinal de hauteur 200 en 0, avec des zéros en $t=k/200$ s.
+
+<b>3.</b> $T_eX_e(f)=\sum_k\operatorname{rect}\big(\frac{f-kF_e}{200}\big)$ :
+
+- $F_e=150$ : recouvrement. Le spectre vaut 1 pour $|f|<50$ et 2 pour $50<|f|<100$ (modulo 150).
+- $F_e=200$ : les répliques se touchent et $T_eX_e(f)=1$ partout (cas limite).
+- $F_e=250$ : bande de garde de 50 Hz, répliques disjointes.
+
+<Figure src="/signal/td2-ex5.png" alt="Spectres échantillonnés pour 150, 200, 250 Hz" width={1950} height={420} />
+
+<b>4.</b> Avec $F_e=250$ Hz, un passe-bas réaliste de coupure entre 100 et 150 Hz suffit. À 200 Hz, il faudrait un filtre idéal (coupure infiniment raide) ; à 150 Hz, c'est impossible.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td2" id="ex6">
+
+<h3 id="ex6">Exercice 6 — Décoder un train binaire</h3>
+
+<Enonce>
+
+Code NRZ ($+1$ pour « 1 », $-1$ pour « 0 »), 3 bits par échantillon, quantificateur uniforme, $F_e=1/(3T_b)$. Tracer $x_e(n)$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+Les lignes pointillées découpent le train en groupes de $3T_b$, soit un échantillon chacun. On lit :
+
+$$
+001\ |\ 010\ |\ 011\ |\ 100\ |\ 101\ |\ 110,
+$$
+
+c'est-à-dire les indices de niveau $1,2,3,4,5,6$ : une <b>rampe croissante</b>.
+
+Avec un quantificateur midrise sur $[-V,V]$ et $\Delta=2V/8$, le niveau $i$ vaut $c_i=-V+(i+\frac12)\Delta$, d'où $x_e(n)=-\frac58V,-\frac38V,-\frac18V,\frac18V,\frac38V,\frac58V$.
+
+<Figure src="/signal/td2-ex6.png" alt="Signal décodé : une rampe" width={1050} height={420}>Lecture du chronogramme : les bits 0 0 1 0 1 0 0 1 1 1 0 0 1 0 1 1 1 0, groupés par 3.</Figure>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td2" id="ex7">
+
+<h3 id="ex7">Exercice 7 — Échantillonner, quantifier, coder un triangle</h3>
+
+<Enonce>
+
+Signal triangulaire de 20 s : $+1$ en $t=0$, $-1$ en 5 s, $+1$ en 10 s, etc. (période 10 s). Échantillonnage à $T_e=2$ s, quantification sur 4 niveaux, bits obtenus.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>Échantillons</b> ($t=0,2,\dots,20$) : $1,\ 0{,}2,\ -0{,}6,\ -0{,}6,\ 0{,}2,\ 1,\ 0{,}2,\ -0{,}6,\ -0{,}6,\ 0{,}2,\ 1$.
+
+<b>Quantification</b> : 4 niveaux sur $[-1,1]$, $\Delta=0{,}5$, seuils $-0{,}5,\,0,\,0{,}5$, niveaux $\pm0{,}25,\pm0{,}75$. On obtient $1\to0{,}75$, $0{,}2\to0{,}25$ et $-0{,}6\to-0{,}75$.
+
+<b>Bits</b> (code binaire naturel : $-0{,}75\to00$, $-0{,}25\to01$, $0{,}25\to10$, $0{,}75\to11$) :
+
+$$
+11\ 10\ 00\ 00\ 10\ 11\ 10\ 00\ 00\ 10\ 11\quad(22\text{ bits}).
+$$
+
+<Figure src="/signal/td2-ex7.png" alt="Triangle, échantillons et signal quantifié" width={1650} height={480} />
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td2" id="ex8">
+
+<h3 id="ex8">Exercice 8 — Dimensionner un canal</h3>
+
+<Enonce>
+
+Débit 36 kbit/s, $f_{\max}=3{,}2$ kHz. Trouver $f_e$ et le nombre de bits par échantillon.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+Il faut $f_e\ge6{,}4$ kHz et $R\,f_e=36\,000$, donc $R=36\,000/f_e\le5{,}625$. Le plus grand entier est $\boxed{R=5\text{ bits}}$, d'où $\boxed{f_e=7{,}2\text{ kHz}}$ (et un SNR d'environ 30 dB). $R=4$ avec $f_e=9$ kHz marche aussi, mais avec une moins bonne résolution.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td2" id="p1">
+
+<h3 id="p1">Problème 1 — Échantillonnage passe-bande</h3>
+
+<Enonce>
+
+Spectre en deux triangles de demi-largeur $B$ centrés en $\pm F_0$. (1) Shannon ; (2) $F_E=F_0/2$ : $x_E$, $X_E$, allure, condition sur $B$ ; (3) $F_0=6B$ ; (4) filtre passe-bas, puis reconstruction par $g(t)=2h(t)\cos(2\pi F_0t)$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $f_{\max}=F_0+B$, donc $F_E\ge2(F_0+B)$.
+
+<b>2.</b> (a) $x_E(t)=x(t)\,\Sha_{T_E}(t)$ avec $T_E=2/F_0$. (b) $X_E(f)=F_E\sum_kX(f-kF_E)=\frac{F_0}{2}\sum_kX\big(f-k\frac{F_0}{2}\big)$.<br /> (c) Le lobe positif (centré en $F_0$), décalé de $-kF_0/2$, tombe sur les multiples de $F_0/2$. Le lobe négatif aussi : <b>chaque multiple de $F_0/2$ reçoit une copie de chaque lobe</b>, superposées au même endroit.<br /> (d) Des lobes de largeur $2B$ espacés de $F_0/2$ ne se chevauchent pas si $2B\le F_0/2$, c'est-à-dire $\boxed{B\le F_0/4}$.
+
+<b>3.</b> $F_0=6B$ donne $F_E=3B$ : des lobes de hauteur 2 (deux copies symétriques superposées) centrés en $3kB$, séparés par des trous de largeur $B$.
+
+<Figure src="/signal/td2-p1.png" alt="Spectre passe-bande et spectre échantillonné" width={1650} height={690} />
+
+<b>4.</b> (a) Le passe-bas $[-F_E/2,F_E/2]=[-1{,}5B;\,1{,}5B]$ isole le lobe en bande de base : on obtient le signal <b>démodulé</b> (ramené autour de 0).<br /> (b) $G(f)=H(f-F_0)+H(f+F_0)$ : c'est un <b>passe-bande</b> de largeur $F_E$ centré en $\pm F_0$. Il extrait de $X_E$ les lobes en $\pm F_0$. En $+F_0$, on trouve $F_E\,[X_+(f)+X_+(2F_0-f)]=2F_E\,X_+(f)$, car le lobe est <b>symétrique</b> autour de $F_0$. La sortie est donc proportionnelle à $x(t)$ ; il suffit de normaliser le gain de $g$ par $1/(2F_E)$.<br /> (c) <b>Principe</b> : on échantillonne un signal à bande étroite bien en dessous de $2f_{\max}$ (le repliement translate le motif sans le détruire), puis on interpole avec un filtre <b>passe-bande</b> au lieu d'un passe-bas.
+
+<Piege>
+
+La superposition des deux lobes au même endroit vient de $F_0/F_E=2$ entier. Elle n'est sans danger que si le lobe est symétrique autour de $F_0$, comme ici. Dans le cas général, on choisit $F_E$ dans la plage $\frac{2f_{\max}}{k+1}\le F_E\le\frac{2f_{\min}}{k}$ (cours, chapitre 3).
+
+</Piege>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td2" id="p2">
+
+<h3 id="p2">Problème 2 — Échantillonneur défaillant</h3>
+
+<Enonce>
+
+Bande $B$, $f_e>8B$. L'échantillonneur met à 0 un échantillon sur 4 : $y(4kT_e)=0$. Spectres de $x_e$ et $y_e$, puis choix de $H$ pour retrouver $x$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $X_e(f)=\frac1{T_e}\sum_kX(f-kf_e)$ : des répliques de hauteur $1/T_e$ en $kf_e$, disjointes car $f_e>2B$.
+
+<b>2.</b> (a) $y_e(t)=x(t)\big[\Sha_{T_e}(t)-\Sha_{4T_e}(t)\big]$.<br />
+(b) $Y_e(f)=\frac1{T_e}\sum_kX(f-kf_e)-\frac1{4T_e}\sum_mX\big(f-m\frac{f_e}4\big)$. On regroupe :
+
+$$
+Y_e(f)=\frac{3}{4T_e}\sum_kX(f-kf_e)\ -\ \frac1{4T_e}\sum_{m\not\equiv0\ [4]}X\Big(f-m\frac{f_e}{4}\Big).
+$$
+
+On obtient des répliques <b>tous les $f_e/4$</b> : de hauteur $\frac{3}{4T_e}$ aux multiples de $f_e$, et de hauteur $-\frac{1}{4T_e}$ ailleurs. Comme $f_e/4>2B$, elles restent disjointes : c'est exactement le rôle de l'hypothèse $f_e>8B$.
+
+<b>3.</b> (a) $g=y_e*h$, donc $G(f)=Y_e(f)\,H(f)$.<br />
+(b) On garde la réplique centrale et on compense son gain :
+
+$$
+H(f)=\begin{cases}\dfrac{4T_e}{3} & |f|\le B\\ 0 & B\le|f|\le\dfrac{f_e}{4}-B\end{cases}
+$$
+
+c'est un passe-bas de coupure entre $B$ et $f_e/4-B$, de gain $4T_e/3$.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td2" id="p3">
+
+<h3 id="p3">Problème 3 — Interférence entre symboles (critère de Nyquist)</h3>
+
+<Enonce>
+
+$x(t)=\sum_ka_kg(t-kT)$, canal $f$, $h_c=f*g$, échantillonnage à $T$, puis questions (1) à (3) : voir l'énoncé.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> (a) $h[k]=h_c(kT)$. (b) $y[k]=\sum_ma_m\,h[k-m]$ : c'est la convolution $a*h$.<br />
+(c) Pas d'IES si $y[n]$ ne dépend que de $a_n$, donc $h[k]=h[0]\,\delta[k]$.<br />
+(d) Par Poisson, $\sum_kh[k]e^{-j2\pi kfT}=\frac1T\sum_nH_c\big(f-\frac nT\big)$. La condition devient :
+
+$$
+\sum_{n}H_c\Big(f-\frac nT\Big)=T\,h[0]\quad\text{pour tout }f\qquad(\textbf{critère de Nyquist}).
+$$
+
+Les répliques de $H_c$ espacées de $1/T$ doivent s'additionner en une constante.
+
+<b>2.</b> (a) Le trapèze (plateau $T$ jusqu'à $\frac{1}{\alpha T}$, valeur $T/2$ en $\frac1{2T}$, nul au-delà de $\frac1T-\frac1{\alpha T}$) est la convolution de deux portes d'aire 1 :
+
+$$
+\Delta f_1=\frac1T,\qquad \Delta f_2=\frac1T-\frac{2}{\alpha T}=\frac{\alpha-2}{\alpha T}
+$$
+
+(base totale $\Delta f_1+\Delta f_2$, plateau $\Delta f_1-\Delta f_2$, hauteur $1/\Delta f_1=T$).<br />
+(b) $h_c(t)=\operatorname{sinc}\big(\frac tT\big)\cdot\operatorname{sinc}(\Delta f_2\,t)$ :
+
+- $\alpha=2$ : $H_c=T\operatorname{rect}(fT)$ et $h_c=\operatorname{sinc}(t/T)$ ;
+- $\alpha=4$ : $h_c=\operatorname{sinc}(t/T)\operatorname{sinc}\big(\frac{t}{2T}\big)$ ;
+- $\alpha=\infty$ : $H_c=T\operatorname{tri}(fT)$ et $h_c=\operatorname{sinc}^2(t/T)$.
+
+(c) En temps, $h_c(kT)=\operatorname{sinc}(k)\cdot(\dots)=\delta[k]$. En fréquence, les flancs sont antisymétriques autour du point $(\frac1{2T},\frac T2)$, donc la somme des répliques vaut $T$ partout. Le critère est vérifié. Ce sont des filtres en « cosinus surélevé » simplifiés (flancs linéaires).
+
+<b>3.</b> $h_c(t)=\dfrac{\operatorname{sinc}(t/T)}{(1-|t|/T)(1+3|t|/T)}$.<br />
+(a) $h[0]=1$. Pour $|t|\to T$, $\frac{\operatorname{sinc}(u)}{1-u}\to1$ (car $\sin\pi u=\sin\pi(1-u)\approx\pi(1-u)$), donc $h[\pm1]=\frac{1}{1+3}=\frac14$. Enfin $h[k]=0$ pour $|k|\ge2$.<br />
+(b) $y[k]=a_k+\frac14(a_{k-1}+a_{k+1})$ et $Y(z)=A(z)\big(1+\frac{z+z^{-1}}{4}\big)$.<br />
+(c) $K(z)=\dfrac{1}{1+\frac{z+z^{-1}}4}=\dfrac{4z}{z^2+4z+1}$, de pôles $p_1=-2+\sqrt3\approx-0{,}268$ et $p_2=-2-\sqrt3=1/p_1$.<br />
+(d) Comme $1+\frac{z+z^{-1}}4=\frac{(1-p_1z^{-1})(1-p_1z)}{1+p_1^2}$ avec $1+p_1^2=8-4\sqrt3$ :
+
+$$
+K(z)=\frac{8-4\sqrt3}{(1-p_1z^{-1})(1-p_1z)}.
+$$
+
+Réalisation stable : une récursion <b>causale</b> $v[k]=y[k]+p_1v[k-1]$, puis une récursion <b>anti-causale</b> (calculée à rebours) $u[k]=p_1u[k+1]+(8-4\sqrt3)\,v[k]$. Une récursion directe $u[k+1]=4y[k]-4u[k]-u[k-1]$ serait instable, à cause du pôle $p_2$ hors du cercle unité.<br />
+(e) $K(\nu)=\dfrac{1}{1+\frac12\cos2\pi\nu}=\dfrac{2}{2+\cos2\pi\nu}$ : elle vaut $2/3$ en $\nu=0$ ou $1$, et $2$ en $\nu=1/2$ (symétrique autour de $1/2$). L'égaliseur relève les fréquences que le canal atténue.
+
+</Corrige>
+
+</Exercice>
+
+<h2 id="quantif">Quantification optimale — exercices de H. Boujemaa</h2>
+
+<Exercice page="signal/td2" id="q1">
+
+<h3 id="q1">Ex. Q1 — Densité triangulaire, 2 niveaux</h3>
+
+<Enonce>
+
+$p_X$ triangulaire sur $[-a,a]$ de sommet $1/a$, seuil central 0. (1) $p_X$ ; (2) niveaux optimaux ; (3) RSB ; (4) quantificateur uniforme ; (5) comparaison.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $p_X(x)=\dfrac{a-|x|}{a^2}$ pour $|x|\le a$.
+
+<b>2.</b> Par symétrie, $\hat x_2=-\hat x_1=c$ avec le centroïde de $[0,a]$ :
+
+$$
+c=\frac{\int_0^ax\frac{a-x}{a^2}dx}{\int_0^a\frac{a-x}{a^2}dx}=\frac{a/6}{1/2}=\frac a3.
+$$
+
+<b>3.</b> $\mathbb E[X^2]=2\int_0^ax^2\frac{a-x}{a^2}dx=\frac{a^2}{6}$. Par la formule du centroïde, $D=\mathbb E[X^2]-c^2=\frac{a^2}6-\frac{a^2}9=\frac{a^2}{18}$, d'où $\text{RSB}=3$ (4,77 dB).
+
+<b>4.</b> Uniforme : niveaux $\pm a/2$. On calcule $D=\mathbb E[X^2]-2c\,\mathbb E|X|+c^2$ avec $\mathbb E|X|=a/3$ : $D=\frac{a^2}6-\frac{a^2}3+\frac{a^2}4=\frac{a^2}{12}$, d'où $\text{RSB}=2$ (3,01 dB).
+
+<b>5.</b> L'optimal gagne $10\log_{10}(3/2)=1{,}76$ dB : il rapproche les niveaux de 0, là où la densité est forte.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td2" id="q2">
+
+<h3 id="q2">Ex. Q2 — Source exponentielle, $R=1$</h3>
+
+<Enonce>
+
+$p_X(x)=e^{-x}$ pour $x\ge0$, $N=2$, $s_0=0$, $s_2=+\infty$. Conditions d'optimalité, $\mathbb E[X^2]$, $c_0$ et $c_1$ en fonction de $s_1$, équation de $s_1$, distorsion.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1–2.</b> Plus proche voisin : $s_1=\frac{c_0+c_1}2$. Centroïde : $c_i=\frac{\int_{s_i}^{s_{i+1}}xp}{\int_{s_i}^{s_{i+1}}p}$.
+
+<b>3.</b> $\mathbb E[X^2]=\int_0^\infty x^2e^{-x}dx=2$.
+
+<b>5.</b> $c_0=\dfrac{1-(s_1+1)e^{-s_1}}{1-e^{-s_1}}$. <b>6.</b> $c_1=\dfrac{(s_1+1)e^{-s_1}}{e^{-s_1}}=s_1+1$ (absence de mémoire de l'exponentielle).
+
+<b>7.</b> $2s_1=c_0+c_1$, donc $c_0=s_1-1$. On égale avec l'expression de 5 : $(s_1-1)(1-e^{-s_1})=1-(s_1+1)e^{-s_1}$, soit $s_1-2+2e^{-s_1}=0$ :
+
+$$
+\frac{s_1}{2}=1-e^{-s_1}\ \Longrightarrow\ s_1\approx1{,}5936,\quad c_0\approx0{,}5936,\quad c_1\approx2{,}5936.
+$$
+
+<b>8.</b> $D=\mathbb E[X^2]-c_0^2\Pr(X<s_1)-c_1^2\Pr(X>s_1)=2-(s_1-1)^2(1-e^{-s_1})-(s_1+1)^2e^{-s_1}$. Avec $e^{-s_1}=1-s_1/2$ :
+
+$$
+D=2-\frac{s_1(s_1-1)^2}{2}-(s_1+1)^2\Big(1-\frac{s_1}{2}\Big)\approx0{,}3524,\qquad \text{SNR}=10\log_{10}\frac{2}{0{,}3524}\approx7{,}54\text{ dB}.
+$$
+
+On trouve le même SNR que la laplacienne à 4 niveaux du cours, ce qui est logique : $|X|$ y suit cette exponentielle.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td2" id="q3">
+
+<h3 id="q3">Ex. Q3 — Deux triangles, uniforme contre Lloyd-Max à 4 niveaux</h3>
+
+<Enonce>
+
+$f_X(x)=|x|/2$ pour $|x|\le1$ et $1-|x|/2$ pour $1\le|x|\le2$ (deux triangles de sommet $0{,}5$ en $\pm1$). Puissance ; quantificateur uniforme à 4 niveaux et son SNR ; Lloyd-Max initialisé en uniforme, 2 itérations ; SNR.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> On vérifie l'aire : $2\big(\frac14+\frac14\big)=1$.
+
+<b>2.</b> $P_x=2\Big[\int_0^1\frac{x^3}{2}dx+\int_1^2x^2\big(1-\frac x2\big)dx\Big]=2\Big[\frac18+\frac{11}{24}\Big]=\frac76$.
+
+<b>3.</b> Uniforme : $\Delta=1$, seuils $-2,-1,0,1,2$, niveaux $\pm\frac12,\pm\frac32$. On trouve $D=\Delta^2/12=1/12$ (vérifié par intégration) et $\text{SNR}=\frac{7/6}{1/12}=14$, soit 11,46 dB.
+
+<b>4.</b> Itération 1 (centroïdes) : sur $[0,1]$, $c=\frac{\int x\cdot x/2}{\int x/2}=\frac{1/6}{1/4}=\frac23$ ; sur $[1,2]$, $c=\frac{\int x(1-x/2)}{\int(1-x/2)}=\frac{1/3}{1/4}=\frac43$. Nouveaux seuils : $0$ et $\pm\frac{2/3+4/3}{2}=\pm1$, inchangés. L'itération 2 donne donc <b>les mêmes valeurs</b> : l'algorithme a convergé.<br /> $D=\frac1{18}$, $\text{SNR}=21$, soit 13,22 dB : un gain de <b>1,76 dB</b> sur l'uniforme.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td2" id="ech2012">
+
+<h3 id="ech2012">Ex. E — Échantillonnage d'un signal modulé (examen 2012)</h3>
+
+<Enonce>
+
+$x(t)$ de bande $B$, échantillonné à $f_E=3B$ ; puis $y(t)=x(t)\cos(2\pi f_0t)$ avec $f_0=4B$, échantillonné aussi à $3B$. Conclure sur l'interpolation idéale.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Les répliques de $X$ sont centrées en $3kB$, disjointes, avec des trous de largeur $B$.
+
+<b>2.</b> $Y(f)=\frac12X(f-4B)+\frac12X(f+4B)$ occupe $3B\le|f|\le5B$.
+
+<b>3.</b> On décale de multiples de $3B$. Le lobe $[3B,5B]$ décalé de $-3B$ donne $[0,2B]$, centré en $B$. Le lobe $[-5B,-3B]$ décalé de $+6B$ donne $[B,3B]$, centré en $2B$. Ces deux bandes <b>se chevauchent sur $[B,2B]$</b> : il y a repliement.
+
+<b>4.</b> L'interpolation idéale est <b>impossible</b>. Il faudrait $f_E\ge10B$ (Shannon) ou, en passe-bande, $k_{\max}=\lfloor3B/2B\rfloor=1$ et $f_E\in[5B,6B]$.
+
+</Corrige>
+
+</Exercice>
+
+<a href="/signal/td1">TD 1</a> · <a href="/signal/td3">TD 3</a>

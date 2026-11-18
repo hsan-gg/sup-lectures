@@ -1,0 +1,392 @@
+export const metadata = {
+  title: "Ch. 1 — Introduction générale",
+  description: "Cours de M. Siala, Sup'Com · classification des signaux, énergie et puissance, fonctions singulières, transformations élémentaires",
+};
+
+# Chapitre 1 — Introduction générale
+
+<p className="sub">Cours de M. Siala, Sup'Com · classification des signaux, énergie et puissance, fonctions singulières, transformations élémentaires</p>
+
+<h2 id="intro">1. Qu'est-ce que le traitement du signal ?</h2>
+
+Le <b>traitement du signal</b> est la discipline qui développe et étudie les techniques de traitement, d'analyse et d'interprétation des signaux. Elle s'appuie sur la théorie du signal, les processus stochastiques, l'algèbre linéaire (espaces vectoriels) et les mathématiques appliquées.
+
+Opérations typiques : filtrage, compression, transmission de données, réduction du bruit, déconvolution, prédiction, identification, classification.
+
+<Def>
+
+Un <b>signal</b> est la variation d'une grandeur physique (le plus souvent électrique, délivrée par un capteur) qui porte de l'information.
+
+</Def>
+
+<h3 id="domaines-et-exemples-d-applications">Domaines et exemples d'applications</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Domaine</th>
+<th>Exemple vu en cours</th>
+<th>Idée de traitement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Audio</td>
+<td>Contrôle actif de bruit (ANC, casques antibruit)</td>
+<td>On émet l'onde opposée $-x(t)$ pour annuler le bruit capté.</td>
+</tr>
+<tr>
+<td>Codage source</td>
+<td>MP3, MPEG-2 (TNT, DVD), MPEG-4 (streaming, mobile)</td>
+<td>Masquage fréquentiel : on supprime ce que l'oreille n'entend pas, compression ×10 à ×14.</td>
+</tr>
+<tr>
+<td>Géophysique</td>
+<td>Prospection sismique (terre / mer)</td>
+<td>Acquisition → traitement → interprétation des réflexions.</td>
+</tr>
+<tr>
+<td>Imagerie médicale</td>
+<td>Ultrasons à réseaux déphasés, IRM (transformée de Radon)</td>
+<td>Formation de voie, focalisation, reconstruction.</td>
+</tr>
+<tr>
+<td>Radioastronomie</td>
+<td>Interféromètre ALMA</td>
+<td>La résolution dépend de la distance max entre antennes ; les signaux sont combinés par un corrélateur.</td>
+</tr>
+<tr>
+<td>Télécoms</td>
+<td>Couches OSI 1 (modulation, égalisation), 2 (correction d'erreurs), 6 (codage source, CAN)</td>
+<td>Tout le cursus Sup'Com !</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="origine">2. Classification selon l'origine</h2>
+
+- <b>Signaux de télécommunications</b> : modulation d'une porteuse à l'émetteur, démodulation au récepteur.
+- <b>Signaux géophysiques</b> : température, pression, ondes sismiques… Cas particulier important : l'<b>image</b> (luminosité, couleur).
+- <b>Signaux biologiques</b> : ECG, EEG, électro-oculogramme, électromyogramme (souvent pollués par le 50 Hz du secteur).
+- <b>Signaux de communication interpersonnelle</b> : parole, écriture.
+
+<h2 id="carac">3. Classification selon les caractéristiques</h2>
+
+<h3 id="3-1-temps-continu-temps-discret">3.1 Temps continu / temps discret</h3>
+
+- <b>Temps continu (analogique)</b> : variable réelle $t, \sigma, \theta, \tau$. Exemple : une tension aux bornes d'un circuit.
+- <b>Temps discret</b> : variable entière $k, l, m, n$. Exemple : prix, taux de change.
+
+Un signal <b>numérique</b> s'obtient en deux étapes :
+
+1. <b>Échantillonnage</b> (discrétisation de l'axe des abscisses) : réversible si le théorème de Shannon est respecté, $f_e \geq 2 f_{\max}$.
+2. <b>Quantification</b> (discrétisation de l'axe des ordonnées) : <b>irréversible</b>, elle introduit une erreur.
+
+<h3 id="3-2-dterministes-alatoires">3.2 Déterministes / aléatoires</h3>
+
+Un signal <b>déterministe</b> est complètement spécifié à tout instant (forme régulière, décrite par une formule). Un signal <b>aléatoire</b> (stochastique) a un comportement probabiliste : actigraphie, sismologie, anomalies de température, irradiance solaire (cycle de Schwabe de 11 ans), cours boursiers, taux de change EUR/TND.
+
+<h4 id="signaux-dterministes-usuels">Signaux déterministes usuels</h4>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Nom</th>
+<th>Définition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Échelon unité (Heaviside)</td>
+<td>$\varepsilon(t)=u(t)=\begin{cases}0 & t<0\\ 1/2 & t=0\\ 1 & t>0\end{cases}$</td>
+</tr>
+<tr>
+<td>Signe</td>
+<td>$\operatorname{sgn}(t)=\begin{cases}-1 & t<0\\ 0 & t=0\\ 1 & t>0\end{cases}$, et $\operatorname{sgn}(t)=2\varepsilon(t)-1$</td>
+</tr>
+<tr>
+<td>Porte (rectangle)</td>
+<td>$\Pi(t)=\operatorname{rect}(t)=\begin{cases}1 & |t|<1/2\\ 1/2 & |t|=1/2 \\ 0 & \text{sinon}\end{cases}=\varepsilon(t+\tfrac12)-\varepsilon(t-\tfrac12)$</td>
+</tr>
+<tr>
+<td>Rampe</td>
+<td>$r(t)=\int_{-\infty}^{t}\varepsilon(u)\,du = t\,\varepsilon(t)$</td>
+</tr>
+<tr>
+<td>Triangle</td>
+<td>$\operatorname{tri}(t)=\Lambda(t)=\begin{cases}1-|t| & |t|<1\\ 0 & \text{sinon}\end{cases}$</td>
+</tr>
+<tr>
+<td>Sinus cardinal</td>
+<td>$\operatorname{sinc}(t)=\dfrac{\sin(\pi t)}{\pi t}$, avec $\operatorname{sinc}(0)=1$ et $\operatorname{sinc}(k)=0$ pour $k\in\mathbb{Z}^*$</td>
+</tr>
+<tr>
+<td>Sinusoïde continue</td>
+<td>$A\cos(2\pi f_0 t+\varphi)$ (réelle, $f_0\ge 0$) ou $A e^{j(2\pi f_0 t+\varphi)}$ (complexe, $f_0\in\mathbb{R}$)</td>
+</tr>
+<tr>
+<td>Sinusoïde discrète</td>
+<td>$A\cos(2\pi\nu_0 k+\varphi)$ avec $0\le\nu_0\le 1/2$, ou $Ae^{j(2\pi\nu_0 k+\varphi)}$ avec $-1/2\le \nu_0\le 1/2$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+Pour une sinusoïde discrète, $\nu_0=f_0T_e=f_0/f_e$ est la <b>fréquence réduite</b> (ou normalisée).
+
+<Piege>
+
+Une sinusoïde discrète $\cos(2\pi\nu_0 k)$ n'est <b>périodique que si $\nu_0$ est rationnel</b> : $\nu_0=p/N$ donne une période qui divise $N$. Par exemple, $\cos(k)$ n'est pas périodique.
+
+</Piege>
+
+<Figure src="/signal/fig-singulieres.png" alt="Échelon, signe, porte, rampe, triangle et sinus cardinal" width={1500} height={780}>Les six fonctions usuelles. On note le zéro du sinc aux entiers non nuls.</Figure>
+
+<h3 id="3-3-causaux-anti-causaux-non-causaux">3.3 Causaux, anti-causaux, non causaux</h3>
+
+<b>Causal</b> : nul pour $t<0$ (il résulte d'une action déclenchée en $t=0$). <b>Anti-causal</b> : nul pour $t>0$. Sinon, il est <b>non causal</b>.
+
+<h3 id="3-4-priodiques-apriodiques">3.4 Périodiques / apériodiques</h3>
+
+<Def>
+
+$x(t)$ est périodique de période $T$ si $x(t+T)=x(t)$ pour tout $t$. La plus petite période $T>0$ est la <b>période fondamentale</b>. En discret, la condition s'écrit $x(n+N)=x(n)$ avec $N$ entier.
+
+</Def>
+
+Tout signal périodique s'écrit comme la répétition d'un motif :
+
+$$
+x(t)=\sum_{k=-\infty}^{+\infty}X(t-kT),\qquad X(t)=\begin{cases}x(t) & t_1\le t< t_1+T\\0&\text{ailleurs}\end{cases}
+$$
+
+On a la même chose en discret, $x(n)=\sum_k X(n-kN)$. Exemple du cours : $X(n)=|n|$ pour $-2\le n\le 2$, avec $N=4$ et $T_e=0{,}2$.
+
+<Thm>
+
+La somme de deux signaux périodiques <b>à temps continu</b> n'est périodique que si le rapport $T_1/T_2$ est <b>rationnel</b>. Si $T_1/T_2=p/q$, la période est $qT_1=pT_2$ (le PPCM). Exemple : $\cos(2\pi t)+\cos(2\pi\sqrt2\,t)$ n'est pas périodique.<br />À temps discret, la somme de signaux périodiques est <b>toujours</b> périodique, car le rapport de deux entiers est rationnel.
+
+</Thm>
+
+<h3 id="3-5-pairs-impairs">3.5 Pairs / impairs</h3>
+
+Pair : $x(-t)=x(t)$ (par exemple $\cos$). Impair : $x(-t)=-x(t)$ (par exemple $\sin$). Tout signal se décompose de façon unique :
+
+$$
+x(t)=x_p(t)+x_i(t),\qquad x_p(t)=\tfrac12\big(x(t)+x(-t)\big),\qquad x_i(t)=\tfrac12\big(x(t)-x(-t)\big).
+$$
+
+<h3 id="3-6-dure-finie-infinie">3.6 Durée finie / infinie</h3>
+
+$x(t)$ est à <b>support borné</b> s'il existe $t_1\le t_2$ finis tels que $x(t)\neq 0$ seulement pour $t\in[t_1,t_2]$. En discret, l'intervalle est $[N_1,N_2]$.
+
+<h2 id="energie">4. Énergie et puissance</h2>
+
+Pourquoi le carré ? Dans une résistance, $p(t)=v(t)i(t)=v^2(t)/R=Ri^2(t)\propto v^2(t)$. Pour une onde plane, le flux du vecteur de Poynting vaut $|\vec{\Pi}|=E^2/(\mu_0 c)\propto E^2$. Une puissance est donc toujours homogène au <b>carré</b> du signal. On pose $p_x(t)=|x(t)|^2$.
+
+<Def>
+
+Énergie totale :
+
+$$
+E_x=\int_{-\infty}^{+\infty}|x(t)|^2\,dt
+$$
+
+Puissance moyenne :
+
+$$
+P_x=\lim_{T\to\infty}\frac{1}{2T}\int_{-T}^{T}|x(t)|^2\,dt
+$$
+
+En discret :
+
+$$
+E_x=\sum_{k=-\infty}^{+\infty}|x(k)|^2,\qquad P_x=\lim_{K\to\infty}\frac{1}{2K+1}\sum_{k=-K}^{K}|x(k)|^2
+$$
+
+</Def>
+
+- <b>Signal à énergie</b> : $0<E_x<\infty$, donc $P_x=0$.
+- <b>Signal à puissance</b> : $0<P_x<\infty$, donc $E_x=\infty$.
+- Certains signaux ne sont <b>ni l'un ni l'autre</b>, par exemple $e^{|t|}$ ou la rampe $r(t)$ (énergie et puissance infinies).
+- Un signal <b>borné en amplitude</b> est toujours à puissance moyenne finie.
+- Pour un signal <b>périodique</b>, la puissance se calcule sur une seule période : $P_x=\frac1T\int_T|x(t)|^2dt$.
+
+<h3 id="grandeurs-drives-signaux-puissance">Grandeurs dérivées (signaux à puissance)</h3>
+
+$$
+x_{\text{RMS}}=\sqrt{P_x},\qquad \text{CF}=\frac{\max|x(t)|}{x_{\text{RMS}}}=\frac{\max|x(t)|}{\sqrt{P_x}},\qquad \text{PAPR}=\frac{\max|x(t)|^2}{P_x}=\text{CF}^2.
+$$
+
+<Note>
+
+<b>Exemple :</b> pour $x(t)=A\cos(2\pi f_0t)$, on a $P_x=A^2/2$, donc $x_{\text{RMS}}=A/\sqrt2$, $\text{CF}=\sqrt2$ et $\text{PAPR}=2$ (3 dB). En OFDM, le PAPR élevé est un vrai problème pour les amplificateurs.
+
+</Note>
+
+<h2 id="singulieres">5. Fonctions singulières</h2>
+
+<h3 id="5-1-distribution-de-dirac">5.1 Distribution de Dirac</h3>
+
+<Def>
+
+$\delta(t)=0$ pour $t\neq0$ et $\displaystyle\int_{-\infty}^{+\infty}\delta(t)\,dt=1$. On la voit comme la limite de portes ou de triangles d'aire 1 :
+
+$$
+\delta(t)=\lim_{T\to0}\frac1T\operatorname{rect}\!\Big(\frac tT\Big)=\lim_{T\to0}\frac1T\operatorname{tri}\!\Big(\frac tT\Big).
+$$
+
+</Def>
+
+On la représente par une flèche de hauteur 1, qui figure son <b>aire</b> et non sa valeur.
+
+<Piege>
+
+Il ne faut pas confondre $\delta(t)$ avec la fonction qui vaut 1 en 0 et 0 ailleurs : l'intégrale de cette dernière est nulle.
+
+</Piege>
+
+<h4 id="proprits-connatre-par-cur">Propriétés à connaître par cœur</h4>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Propriété</th>
+<th>Formule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Produit (échantillonnage)</td>
+<td>$x(t)\,\delta(t-t_0)=x(t_0)\,\delta(t-t_0)$</td>
+</tr>
+<tr>
+<td>Intégrale (crible)</td>
+<td>$\displaystyle\int x(t)\,\delta(t-t_0)\,dt=x(t_0)$</td>
+</tr>
+<tr>
+<td>Convolution (élément neutre, retard)</td>
+<td>$x(t)*\delta(t)=x(t)$ et $x(t)*\delta(t-t_0)=x(t-t_0)$</td>
+</tr>
+<tr>
+<td>Changement d'échelle</td>
+<td>$\delta(at)=\dfrac{1}{|a|}\,\delta(t)$, en particulier $\delta(-t)=\delta(t)$ (parité)</td>
+</tr>
+<tr>
+<td>Primitive</td>
+<td>$\displaystyle\int_{-\infty}^{t}\delta(u)\,du=\varepsilon(t)$, donc $\dfrac{d\varepsilon}{dt}=\delta(t)$</td>
+</tr>
+<tr>
+<td>Dérivée d'une discontinuité</td>
+<td>un saut d'amplitude $h$ en $t_0$ donne $h\,\delta(t-t_0)$ dans la dérivée</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+Justification de $d\varepsilon/dt=\delta$ : la rampe lissée $G_T(t)$ (qui passe de 0 à 1 avec une pente $1/T$ sur $[-T/2,T/2]$) tend vers $\varepsilon(t)$. Sa dérivée est la porte $g_T(t)=\frac1T\operatorname{rect}(t/T)$, qui tend vers $\delta(t)$.
+
+<h3 id="5-2-chelon-et-rampe">5.2 Échelon et rampe</h3>
+
+$$
+r(t)=\int_{-\infty}^{t}\varepsilon(u)\,du=\int_{-\infty}^{t}\!\!\int_{-\infty}^{u}\delta(v)\,dv\,du=t\,\varepsilon(t),\qquad \frac{dr}{dt}=\varepsilon(t),\qquad \frac{d^2r}{dt^2}=\delta(t).
+$$
+
+<h3 id="5-3-quivalents-discrets">5.3 Équivalents discrets</h3>
+
+- Delta de <b>Kronecker</b> : $\delta(n)=1$ si $n=0$, et $0$ sinon. C'est une vraie fonction, sans aucune singularité.
+- Échelon discret : $u(n)=\varepsilon(n)=1$ si $n\ge0$, et $0$ sinon.
+- Rampe discrète : $r(n)=n$ si $n\ge 0$, et $0$ sinon.
+- Relations : $u(n)=\sum_{k\le n}\delta(k)$ et $\delta(n)=u(n)-u(n-1)$.
+
+<h3 id="5-4-peigne-de-dirac">5.4 Peigne de Dirac</h3>
+
+$$
+\Sha (t)=\sum_{k=-\infty}^{+\infty}\delta(t-k),\qquad \Sha_T(t)=\sum_{k=-\infty}^{+\infty}\delta(t-kT)=\frac1T\,\Sha \!\Big(\frac tT\Big).
+$$
+
+La dernière égalité vient de $\delta(t-kT)=\delta\big(T(\tfrac tT-k)\big)=\frac1T\delta(\tfrac tT-k)$. Le peigne décrit formellement l'<b>échantillonnage</b> (chapitre 3) et sert de base à toute représentation d'un phénomène <b>périodique</b> : $x_{\text{pér}}=X*\Sha_T$.
+
+<h2 id="transfo">6. Représentation de $x(at+b)$</h2>
+
+On écrit $x(at+b)=x\big(a(t+b/a)\big)$, avec $a\ne 0$ :
+
+- Si $b/a>0$, le signal est décalé vers la <b>gauche</b> de $b/a$ ; si $b/a<0$, il est décalé vers la <b>droite</b> de $-b/a$.
+- Si $a<0$, il est réfléchi par rapport à l'origine.
+- Si $|a|<1$, il est dilaté (étendu) ; si $|a|>1$, il est comprimé.
+
+<Note>
+
+<b>Méthode sûre :</b> on cherche où va un point remarquable. Si $x$ a un bord en $t=t_0$, alors $x(at+b)$ a ce bord en $t=(t_0-b)/a$.<br /><b>Exemple :</b> $x(t)=\operatorname{rect}(t)$ a ses bords en $\pm\frac12$. Le signal $x(2t-3)$ a donc ses bords en $t=(\pm\frac12+3)/2$, c'est-à-dire $1{,}25$ et $1{,}75$ : c'est une porte de largeur $1/2$ centrée en $3/2$.
+
+</Note>
+
+<h2 id="quiz1">Mini-quiz de rappel</h2>
+
+<Exercice>
+
+<Enonce>
+
+1\. $e^{-|t|}$ est-il à énergie ou à puissance ? Calcule $E_x$.
+
+</Enonce>
+
+<Corrige label="Réponse">
+
+$E_x=2\int_0^\infty e^{-2t}dt=1$. C'est un signal à énergie, donc $P_x=0$.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice>
+
+<Enonce>
+
+2\. Simplifie $\displaystyle\int_{-\infty}^{\infty}\cos(\pi t)\,\delta(2t-1)\,dt$.
+
+</Enonce>
+
+<Corrige label="Réponse">
+
+$\delta(2t-1)=\delta\big(2(t-\frac12)\big)=\frac12\delta(t-\frac12)$, donc l'intégrale vaut $\frac12\cos(\pi/2)=0$.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice>
+
+<Enonce>
+
+3\. $x(n)=\cos(\pi n/3)+\sin(\pi n/4)$ est-il périodique ? Si oui, quelle est sa période ?
+
+</Enonce>
+
+<Corrige label="Réponse">
+
+Les fréquences réduites sont $1/6$ et $1/8$, de périodes 6 et 8. Le signal est périodique de période $\operatorname{PPCM}(6,8)=24$.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice>
+
+<Enonce>
+
+4\. Facteur de crête d'un signal carré $\pm A$ ?
+
+</Enonce>
+
+<Corrige label="Réponse">
+
+$P_x=A^2$, donc $x_{\text{RMS}}=A$, $\text{CF}=1$ et $\text{PAPR}=1$ (0 dB).
+
+</Corrige>
+
+</Exercice>

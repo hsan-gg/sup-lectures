@@ -1,0 +1,119 @@
+export const metadata = {
+  title: "Devoir mars 2018",
+  description: "Abdelfattah, Ben Jebara, Boujemaa, Cherif, Siala · 1 h 30. Le corrigé officiel est manuscrit et illisible à l'OCR ; ce corrigé est rédigé à partir de l'énoncé.",
+};
+
+# Devoir — mars 2018
+
+<p className="sub">Abdelfattah, Ben Jebara, Boujemaa, Cherif, Siala · 1 h 30. Le corrigé officiel est manuscrit et illisible à l'OCR ; ce corrigé est rédigé à partir de l'énoncé.</p>
+
+<SolTools />
+
+<Exercice page="signal/exam-2018" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Vitesse de propagation dans un câble (6,5 pts)</h3>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $I_L(t)=I_0(t-\tau)$, avec $I_0=\operatorname{rect}\big(\frac{t-T/2}{T}\big)$ (1 sur $[0,T]$).
+
+<b>2.</b> $\Gamma_{I_0I_L}(\theta)=\int I_0(t)I_0(t-\tau+\theta)dt=\Gamma_{I_0I_0}(\theta-\tau)=T\operatorname{tri}\Big(\dfrac{\theta-\tau}{T}\Big)$.
+
+<b>3.</b> Le maximum est atteint en $\theta=\tau$ (Cauchy-Schwarz), et vaut $T$. On lit $\tau$ sur le pic, d'où $v=L/\tau$.
+
+<b>4.</b> $I(t)=\sum_kI_0(t-k\tau_0)=I_0(t)*\Sha_{\tau_0}(t)$.
+
+<b>5.</b> $E_{I_0}=T$ et $P_{I_0}=0$ ; pour $I$ (avec $T<\tau_0$), $E=\infty$ et $P=T/\tau_0$, le rapport cyclique.
+
+<b>6.</b> $\mathcal F\{I_0\}=T\operatorname{sinc}(fT)e^{-j\pi fT}$ et
+
+$$
+\mathcal F\{I\}=\frac{1}{\tau_0}\sum_nT\operatorname{sinc}\Big(\frac{nT}{\tau_0}\Big)e^{-j\pi nT/\tau_0}\,\delta\Big(f-\frac{n}{\tau_0}\Big).
+$$
+
+On obtient des raies espacées de $1/\tau_0$, sous une enveloppe en sinc.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/exam-2018" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Numérisation d'une sinusoïde amortie (7,5 pts)</h3>
+
+<Enonce>
+
+Amplitude dans $\pm8$ V, filtre anti-repliement $f_c=5$ kHz, 7 bits ; signal observé sur $[0;0{,}5]$ ms.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $f_e=2f_c=10$ kHz, donc $T_e=0{,}1$ ms.
+
+<b>2.</b> Échantillons lus sur la figure, arrondis à 0,5 V (la lecture est approximative) :
+
+<TableWrap>
+<table>
+<tbody>
+<tr>
+<th>$t$ (ms)</th>
+<td>0</td>
+<td>0,1</td>
+<td>0,2</td>
+<td>0,3</td>
+<td>0,4</td>
+<td>0,5</td>
+</tr>
+<tr>
+<th>$x$ (V)</th>
+<td>1,5</td>
+<td>7</td>
+<td>1</td>
+<td>−1,5</td>
+<td>−1</td>
+<td>3,5</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>3.</b> $q=\dfrac{16}{2^7}=0{,}125$ V.
+
+<b>4.</b> Pour une source uniforme, $D=\dfrac{q^2}{12}\approx1{,}30\cdot10^{-3}$ V².
+
+<b>5.</b> Midrise : niveaux $-8+(i+\frac12)q$. Les multiples de 0,5 V tombent exactement sur des <b>seuils</b>, donc l'erreur vaut $\pm q/2$ : par exemple $1{,}5\to1{,}5625$ ou $1{,}4375$. EQM $=\big(\frac q2\big)^2=3{,}9\cdot10^{-3}$ V².
+
+<b>6.</b> Un bit de plus donne <b>+6 dB</b> de RSB (le pas est divisé par 2). Sur les échantillons, $q=0{,}0625$ et EQM $=9{,}8\cdot10^{-4}$, soit bien un facteur 4.
+
+<b>7.</b> $5\text{ s}\times10^4\text{ éch/s}\times8\text{ bits}=4\cdot10^5$ bits $=50\,000$ octets, soit environ 48,8 Ko (avec 1 Ko = 1024 o).
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/exam-2018" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Deux TFD réelles avec une seule FFT (6 pts)</h3>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $\sum_nx^*(n)W_N^{kn}=\Big[\sum_nx(n)W_N^{-kn}\Big]^*=X^*(-k)=X^*(N-k)$.
+
+<b>2.</b> $x_1=\frac{x+x^*}{2}$ et $x_2=\frac{x-x^*}{2j}$, donc
+
+$$
+X_1(k)=\tfrac12\big[X(k)+X^*(N-k)\big],\qquad X_2(k)=\tfrac1{2j}\big[X(k)-X^*(N-k)\big].
+$$
+
+<b>3.</b> Entrelacement temporel (papillon) :
+
+$$
+Y(k)=X_1(k\bmod N)+W_{2N}^{\,k}\,X_2(k\bmod N),\qquad k=0,\dots,2N-1,
+$$
+
+c'est-à-dire $Y(k)=X_1(k)+W_{2N}^kX_2(k)$ et $Y(k+N)=X_1(k)-W_{2N}^kX_2(k)$ pour $k<N$. Une seule FFT à $N$ points (complexe) donne donc la TFD à $2N$ points d'une suite réelle.
+
+</Corrige>
+
+</Exercice>

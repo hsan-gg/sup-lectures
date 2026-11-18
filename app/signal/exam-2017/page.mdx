@@ -1,0 +1,44 @@
+export const metadata = {
+  title: "Examen 2017 (ex. 3)",
+  description: "Seul l'exercice 3 figure dans le fichier partagé. Le corrigé officiel manuscrit n'est pas lisible ; ce corrigé est rédigé à partir de la figure.",
+};
+
+# Examen 2017 — exercice 3 (spectre de raies)
+
+<p className="sub">Seul l'exercice 3 figure dans le fichier partagé. Le corrigé officiel manuscrit n'est pas lisible ; ce corrigé est rédigé à partir de la figure.</p>
+
+<SolTools />
+
+<Exercice page="signal/exam-2017" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Retrouver un signal périodique à partir de son spectre</h3>
+
+<Enonce>
+
+La figure montre des raies espacées de $1/T_0$, d'enveloppe en sinus cardinal de hauteur $\tau$ en 0 et de premiers zéros en $\pm1/\tau$, avec 4 intervalles entre 0 et $1/\tau$. On demande : (1) la période ; (2) $X(f)$ avec sinc et un peigne ; (3) $x(t)$ ; (4) la puissance de deux façons, puis $Q=\sum_{n\in\mathbb N}\operatorname{sinc}^2(n/4)$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Il y a 4 espacements de raies entre 0 et le premier zéro $1/\tau$, donc $1/T_0=1/(4\tau)$ et $\boxed{T_0=4\tau}$.
+
+<b>2.</b> $X(f)=\tau\operatorname{sinc}(f\tau)\cdot \Sha_{1/4\tau}(f)=\tau\sum_n\operatorname{sinc}\Big(\dfrac n4\Big)\delta\Big(f-\dfrac{n}{4\tau}\Big)$.
+
+<b>3.</b> Pour un train de portes d'amplitude $A$, de largeur $\tau$ et de période $T_0$, on a $X_n=\frac{A\tau}{T_0}\operatorname{sinc}(n\tau/T_0)=\frac A4\operatorname{sinc}(n/4)$. On identifie $A/4=\tau$, donc $A=4\tau$ :
+
+$$
+x(t)=4\tau\sum_k\operatorname{rect}\Big(\frac{t-4k\tau}{\tau}\Big).
+$$
+
+<b>4.</b> En temps : $P=A^2\cdot\frac{\tau}{T_0}=\frac{16\tau^2}{4}=4\tau^2$. En fréquence (Parseval) : $P=\sum|X_n|^2=\tau^2\sum_{n\in\mathbb Z}\operatorname{sinc}^2(n/4)$. Donc $\sum_{\mathbb Z}\operatorname{sinc}^2(n/4)=4$. Par parité, avec le terme $n=0$ (qui vaut 1) :
+
+$$
+Q=\sum_{n\ge0}\operatorname{sinc}^2\Big(\frac n4\Big)=\frac{4+1}{2}=\boxed{\frac52}.
+$$
+
+<p className="sub">Si l'on prend $\mathbb N=\{1,2,\dots\}$, $Q=3/2$. Vérifié numériquement : la somme sur $\mathbb Z$ converge vers 4,000.</p>
+
+</Corrige>
+
+</Exercice>

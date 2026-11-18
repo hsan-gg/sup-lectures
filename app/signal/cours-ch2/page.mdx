@@ -1,0 +1,567 @@
+export const metadata = {
+  title: "Ch. 2 — Signaux continus déterministes",
+  description: "Corrélation, convolution, séries et transformée de Fourier, densités spectrales, TF usuelles, calcul d'intégrales, Heisenberg-Gabor",
+};
+
+# Chapitre 2 — Analyse des signaux continus déterministes
+
+<p className="sub">Corrélation, convolution, séries et transformée de Fourier, densités spectrales, TF usuelles, calcul d'intégrales, Heisenberg-Gabor</p>
+
+<h2 id="correlation">1. Corrélation des signaux</h2>
+
+<h3 id="1-1-signaux-nergie-finie">1.1 Signaux à énergie finie</h3>
+
+<Def>
+
+Autocorrélation :
+
+$$
+\Gamma_{xx}(\tau)=\int_{-\infty}^{+\infty}x^*(t)\,x(t+\tau)\,dt=\langle x,\,x_\tau\rangle,\qquad x_\tau(t)=x(t+\tau)
+$$
+
+Intercorrélation :
+
+$$
+\Gamma_{xy}(\tau)=\int_{-\infty}^{+\infty}x^*(t)\,y(t+\tau)\,dt=\langle x,\,y_\tau\rangle
+$$
+
+avec le produit scalaire hermitien $\langle x,y\rangle=\int x^*(t)y(t)\,dt$ et la norme $\|x\|^2=\langle x,x\rangle=\int|x(t)|^2dt$.
+
+</Def>
+
+<Piege>
+
+La convention de Siala place la conjugaison sur le <b>premier</b> signal et le décalage $+\tau$ sur le <b>second</b>. D'autres livres utilisent $x(t)y^*(t-\tau)$, ce qui change le signe de $\tau$. Aux examens, garde la convention du cours.
+
+</Piege>
+
+<h4 id="proprits">Propriétés</h4>
+
+- <b>Symétrie hermitienne</b> : $\Gamma_{xx}(-\tau)=\Gamma_{xx}^*(\tau)$ et $\Gamma_{xy}(-\tau)=\Gamma_{yx}^*(\tau)$. La partie réelle de $\Gamma_{xx}$ est paire, sa partie imaginaire est impaire.
+- Si $x$ est <b>réel</b>, $\Gamma_{xx}$ est <b>réelle et paire</b>.
+- <b>Valeur à l'origine</b> : $\Gamma_{xx}(0)=\int|x(t)|^2dt=E_x$.
+- <b>Cauchy-Schwarz</b> : $|\Gamma_{xy}(\tau)|^2\le \Gamma_{xx}(0)\,\Gamma_{yy}(0)=E_xE_y$, donc $|\Gamma_{xx}(\tau)|\le\Gamma_{xx}(0)=E_x$. Le module est <b>maximal en 0</b>.
+
+<h4 id="interprtations">Interprétations</h4>
+
+1. <b>Projection</b> : le produit scalaire mesure la ressemblance d'orientation de deux vecteurs. $\Gamma_{xy}(\tau)$ mesure la <b>similitude de forme</b> entre $x$ et $y$ décalé de $\tau$. Là où $\Gamma_{xy}(\tau)=0$, les signaux sont orthogonaux (non corrélés).
+2. <b>Distance</b> : $d^2(x,y_\tau)=\|y_\tau-x\|^2=\Gamma_{xx}(0)+\Gamma_{yy}(0)-2\,\Re\{\Gamma_{xy}(\tau)\}$. Pour l'autocorrélation, $d^2(x,x_\tau)=2\big(\Gamma_{xx}(0)-\Re\{\Gamma_{xx}(\tau)\}\big)$. La corrélation est maximale quand la distance est minimale, ce qui explique son usage pour le <b>radar</b>, la synchronisation et la détection de période (cf. l'autocorrélation du <i>Beau Danube bleu</i> dans le cours).
+
+<h3 id="1-2-signaux-puissance-finie">1.2 Signaux à puissance finie</h3>
+
+$$
+\Gamma_{xy}(\tau)=\lim_{S\to\infty}\frac1S\int_{-S/2}^{S/2}x^*(t)\,y(t+\tau)\,dt,\qquad \Gamma_{xx}(0)=P_x.
+$$
+
+Pour des signaux <b>périodiques</b> de période $T$, on moyenne sur une période quelconque : $\Gamma_{xy}(\tau)=\frac1T\int_{t_0}^{t_0+T}x^*(t)y(t+\tau)\,dt$. L'autocorrélation d'un signal périodique est <b>périodique de même période</b>.
+
+<h3 id="1-3-signaux-discrets">1.3 Signaux discrets</h3>
+
+$$
+\text{Énergie : }\Gamma_{xy}(n)=\sum_{k=-\infty}^{+\infty}x^*(k)\,y(k+n),\qquad \text{Puissance : }\Gamma_{xy}(n)=\lim_{K\to\infty}\frac{1}{2K+1}\sum_{k=-K}^{K}x^*(k)\,y(k+n).
+$$
+
+<Note>
+
+<b>Exemple fondamental :</b> pour $x(t)=A\operatorname{rect}(t/T)$,
+
+$$
+\Gamma_{xx}(\tau)=A^2\,T\operatorname{tri}(\tau/T).
+$$
+
+C'est un triangle de hauteur $E_x=A^2T$ et de support $[-T,T]$ : le support double.
+
+</Note>
+
+<Figure src="/signal/fig-autocorr.png" alt="Autocorrélation d'une porte : un triangle" width={1500} height={480}>L'autocorrélation d'une porte de largeur $T$ est un triangle de base $2T$ et de sommet $E_x$.</Figure>
+
+<h2 id="convolution">2. Produit de convolution</h2>
+
+Un système <b>linéaire et invariant</b> dans le temps (SLI) agit sur son entrée par convolution avec sa <b>réponse impulsionnelle</b> $h(t)$, c'est-à-dire sa sortie quand l'entrée vaut $\delta(t)$ : $y(t)=x(t)*h(t)$.
+
+<Def>
+
+$$
+(x*y)(t)=\int_{-\infty}^{+\infty}x(u)\,y(t-u)\,du=\int_{-\infty}^{+\infty}x(t-u)\,y(u)\,du,\qquad (x*y)(n)=\sum_{k}x(k)\,y(n-k).
+$$
+
+</Def>
+
+<b>Méthode graphique</b> : (1) on retourne $y(u)$ en $y(-u)$, puis on le décale de $t$ pour obtenir $y(t-u)$ ; (2) on multiplie par $x(u)$ ; (3) on calcule l'aire algébrique du produit ; (4) on recommence pour chaque intervalle de $t$ où le recouvrement change de forme.
+
+<ConvolutionDemo />
+
+<h3 id="proprits">Propriétés</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Propriété</th>
+<th>Énoncé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Commutativité, distributivité, associativité</td>
+<td>$x*y=y*x$, $\;x*(y+z)=x*y+x*z$, $\;(x*y)*z=x*(y*z)$</td>
+</tr>
+<tr>
+<td>Élément neutre</td>
+<td>$x*\delta=x$ (et $\delta*h=h$ : c'est la définition de la réponse impulsionnelle)</td>
+</tr>
+<tr>
+<td>Translation</td>
+<td>$x(t)*\delta(t-s)=x(t-s)$, et $(\tau_s x)*y=\tau_s(x*y)$, c'est-à-dire $x(t-s)*y(t)=(x*y)(t-s)$</td>
+</tr>
+<tr>
+<td>Parité</td>
+<td>Même parité donne un résultat pair ; parités différentes donnent un résultat impair</td>
+</tr>
+<tr>
+<td>Intégrale</td>
+<td>$\displaystyle\int(x*y)(t)\,dt=\Big(\int x\Big)\Big(\int y\Big)$ : les aires se multiplient</td>
+</tr>
+<tr>
+<td>Dérivation</td>
+<td>$(x*y)'=x'*y=x*y'$</td>
+</tr>
+<tr>
+<td>Support</td>
+<td>$\operatorname{supp}(x*y)\subset\operatorname{supp}x+\operatorname{supp}y$. Ainsi $[a,b]$ convolé avec $[c,d]$ donne $[a+c,\,b+d]$ (durées additionnées)</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Piege>
+
+L'inclusion du support peut être stricte. Contre-exemple du cours : avec $x(t)=t\operatorname{rect}(t/2)$ et $y(t)=\operatorname{rect}(t/4)$, la somme des supports vaut $[-3,3]$, mais $(x*y)(t)=0$ sur $[-1,1]$ (la porte recouvre tout $x$, qui est impair d'intégrale nulle).
+
+</Piege>
+
+<h3 id="convolution-de-signaux-priodiques-et-con">Convolution de signaux périodiques et convolution circulaire</h3>
+
+Pour deux signaux de même période $T$, l'intégrale diverge. On définit alors :
+
+$$
+(x*y)(t)=\lim_{S\to\infty}\frac1S\int_{-S/2}^{S/2}x(u)y(t-u)\,du=\frac1T\int_{t_0}^{t_0+T}x(u)\,y(t-u)\,du=\frac1T(x_T*y)(t).
+$$
+
+Le résultat est périodique de période $T$. Avec les motifs $x_T, y_T$ (restrictions à $[0,T[$), on obtient la <b>convolution circulaire</b> : $(x*y)(t)=\frac1T(x_T\circledast y_T)(t)$.
+
+<h3 id="corrlation-et-convolution">Corrélation et convolution</h3>
+
+<Thm>
+
+$$
+\Gamma_{xy}(\tau)=x^*(-\tau)*y(\tau),\qquad \Gamma_{xx}(\tau)=x^*(-\tau)*x(\tau).
+$$
+
+La corrélation mesure la <b>ressemblance</b> en fonction du décalage. La convolution formalise l'<b>interaction</b> (le filtrage). Dans la corrélation rien n'est retourné, alors que dans la convolution une fonction est retournée.
+
+</Thm>
+
+<Figure src="/signal/fig-convolution.png" alt="Convolution de deux portes" width={1344} height={756}>La convolution de deux portes donne un trapèze (un triangle si les largeurs sont égales).</Figure>
+
+<h2 id="fourier-series">3. Séries de Fourier</h2>
+
+Pour $x(t)$ périodique de période $T$, de fréquence fondamentale $F=1/T$ et d'harmoniques $nF$ :
+
+<Def>
+
+$$
+X_n=\frac1T\int_{t_0}^{t_0+T}x(t)\,e^{-j2\pi nFt}\,dt,\qquad x(t)=\sum_{n=-\infty}^{+\infty}X_n\,e^{j2\pi nFt}.
+$$
+
+$X_0=\frac1T\int_T x(t)\,dt$ est la <b>valeur moyenne</b>.
+
+</Def>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Coefficients</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$x^*(t)$</td>
+<td>$X_{-n}^*$ ; si $x$ est réel, $X_{-n}=X_n^*$ (symétrie hermitienne)</td>
+</tr>
+<tr>
+<td>$x(-t)$</td>
+<td>$X_{-n}$</td>
+</tr>
+<tr>
+<td>$x(t-\tau)$</td>
+<td>$X_n\,e^{-j2\pi nF\tau}$</td>
+</tr>
+<tr>
+<td>$x$ réel pair / réel impair</td>
+<td>$X_n$ réels pairs / imaginaires purs impairs</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Forme réelle.</b> Avec $X_n=\rho_ne^{j\varphi_n}$ :
+
+$$
+x(t)=X_0+2\sum_{n\ge1}\rho_n\cos(2\pi nFt+\varphi_n)=\frac{a_0}{2}+\sum_{n\ge1}\big[a_n\cos(2\pi nFt)+b_n\sin(2\pi nFt)\big],
+$$
+
+avec $a_n=2\Re\{X_n\}=\frac2T\int_T x\cos(2\pi nFt)\,dt$ et $b_n=-2\Im\{X_n\}=\frac2T\int_T x\sin(2\pi nFt)\,dt$. Un signal réel pair se développe en série de cosinus, un signal réel impair en série de sinus.
+
+<Thm>
+
+<b>Parseval (séries).</b>
+
+$$
+\frac1T\int_T x^*(t)\,y(t)\,dt=\sum_n X_n^*Y_n,\qquad P_x=\frac1T\int_T|x(t)|^2dt=\sum_{n=-\infty}^{+\infty}|X_n|^2.
+$$
+
+</Thm>
+
+<h2 id="tf">4. Transformée de Fourier</h2>
+
+<h3 id="4-1-de-la-srie-la-transforme">4.1 De la série à la transformée</h3>
+
+On prend la portion $x(t,T)=x(t)\operatorname{rect}(t/T)$ et on la périodise. Quand $T\to\infty$, on a $F=1/T\to df$, $nF\to f$, et la somme $\sum_n F(\cdots)$ devient une intégrale :
+
+$$
+x(t)=\lim_{T\to\infty}\sum_n F\Big[\int_{-T/2}^{T/2}x(s,T)e^{-j2\pi nFs}ds\Big]e^{j2\pi nFt}=\int_{-\infty}^{+\infty}\underbrace{\Big[\int x(s)e^{-j2\pi fs}ds\Big]}_{X(f)}e^{j2\pi ft}\,df.
+$$
+
+<Def>
+
+$$
+X(f)=\int_{-\infty}^{+\infty}x(t)\,e^{-j2\pi ft}\,dt,\qquad x(t)=\int_{-\infty}^{+\infty}X(f)\,e^{j2\pi ft}\,df.
+$$
+
+$|X(f)|$ est le <b>spectre d'amplitude</b>, $\varphi(f)=\arg X(f)$ le <b>spectre de phase</b>, et l'ensemble des $f$ où $X(f)\neq0$ forme le <b>support spectral</b>.
+
+</Def>
+
+<b>Existence</b> : tout signal de carré intégrable (énergie finie) a une TF de carré intégrable. C'est une condition suffisante mais pas nécessaire : au sens des distributions, $\delta$, le peigne, les sinusoïdes et les signaux à puissance ont aussi une TF.
+
+<h3 id="4-2-proprits">4.2 Propriétés</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Opération</th>
+<th>Temps $x(t)$</th>
+<th>Fréquence $X(f)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linéarité</td>
+<td>$ax+by$</td>
+<td>$aX+bY$</td>
+</tr>
+<tr>
+<td>Retard</td>
+<td>$x(t-\tau)$</td>
+<td>$X(f)\,e^{-j2\pi f\tau}$</td>
+</tr>
+<tr>
+<td>Modulation</td>
+<td>$x(t)\,e^{j2\pi\nu t}$</td>
+<td>$X(f-\nu)$</td>
+</tr>
+<tr>
+<td>Homothétie</td>
+<td>$x(at)$</td>
+<td>$\dfrac{1}{|a|}X\!\big(\tfrac fa\big)$</td>
+</tr>
+<tr>
+<td>Inversion du temps</td>
+<td>$x(-t)$</td>
+<td>$X(-f)$ : la parité est conservée</td>
+</tr>
+<tr>
+<td>Conjugaison</td>
+<td>$x^*(t)$</td>
+<td>$X^*(-f)$</td>
+</tr>
+<tr>
+<td>Dualité</td>
+<td>$X(t)$</td>
+<td>$x(-f)$</td>
+</tr>
+<tr>
+<td>Dérivation</td>
+<td>$x^{(n)}(t)$</td>
+<td>$(j2\pi f)^nX(f)$</td>
+</tr>
+<tr>
+<td>Intégration (si $\int x=0$)</td>
+<td>$\int_{-\infty}^t x(u)\,du$</td>
+<td>$\dfrac{X(f)}{j2\pi f}$</td>
+</tr>
+<tr>
+<td>Convolution (Plancherel)</td>
+<td>$x*y$</td>
+<td>$X\,Y$</td>
+</tr>
+<tr>
+<td>Produit</td>
+<td>$x\,y$</td>
+<td>$X*Y$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Signal réel</b> : $X(-f)=X^*(f)$, donc $|X|$ et $\Re X$ sont pairs, $\varphi$ et $\Im X$ sont impairs. La partie paire de $x$ a pour TF $\Re\{X\}$, la partie impaire $j\Im\{X\}$. Réel pair donne une TF réelle paire ; réel impair donne une TF imaginaire impaire.
+
+<Thm>
+
+<b>Parseval-Plancherel.</b>
+
+$$
+\int x^*(t)\,y(t)\,dt=\int X^*(f)\,Y(f)\,df,\qquad E_x=\int|x(t)|^2dt=\int|X(f)|^2df.
+$$
+
+Le produit scalaire et l'énergie sont conservés entre temps et fréquence.
+
+</Thm>
+
+<i>Preuve de Plancherel</i> : $Z(f)=\int\!\!\int x(u)y(t-u)e^{-j2\pi ft}\,du\,dt=\int x(u)\,\big[Y(f)e^{-j2\pi fu}\big]\,du=X(f)Y(f)$.
+
+<h3 id="4-3-spectres-classiques">4.3 Spectres classiques</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Transformée</th>
+<th>Commentaire</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$A\operatorname{rect}(t/T)$</td>
+<td>$AT\operatorname{sinc}(Tf)$</td>
+<td>Premiers zéros en $\pm1/T$ ; on a aussi $\operatorname{sinc}(t)\leftrightarrow\operatorname{rect}(f)$</td>
+</tr>
+<tr>
+<td>$A\operatorname{tri}(t/T)$</td>
+<td>$AT\operatorname{sinc}^2(Tf)$</td>
+<td>Car $\operatorname{tri}=\operatorname{rect}*\operatorname{rect}$ ; spectre de phase nul</td>
+</tr>
+<tr>
+<td>$e^{-at}\varepsilon(t)$, $a>0$</td>
+<td>$\dfrac{1}{a+j2\pi f}$</td>
+<td>$|X|=1/\sqrt{a^2+4\pi^2f^2}$ et $\varphi=-\arctan(2\pi f/a)$</td>
+</tr>
+<tr>
+<td>$e^{-a|t|}$</td>
+<td>$\dfrac{2a}{a^2+4\pi^2f^2}$</td>
+<td>Lorentzienne</td>
+</tr>
+<tr>
+<td>$\delta(t)$, $\delta(t-t_0)$</td>
+<td>$1$, $e^{-j2\pi ft_0}$</td>
+<td>$\delta^{(n)}\leftrightarrow(j2\pi f)^n$</td>
+</tr>
+<tr>
+<td>$1$, $e^{j2\pi f_0t}$</td>
+<td>$\delta(f)$, $\delta(f-f_0)$</td>
+<td>Par dualité</td>
+</tr>
+<tr>
+<td>$\cos(2\pi f_0t)$</td>
+<td>$\tfrac12[\delta(f-f_0)+\delta(f+f_0)]$</td>
+<td> </td>
+</tr>
+<tr>
+<td>$\sin(2\pi f_0t)$</td>
+<td>$\tfrac1{2j}[\delta(f-f_0)-\delta(f+f_0)]$</td>
+<td> </td>
+</tr>
+<tr>
+<td>$\Sha_T(t)$</td>
+<td>$\tfrac1T\,\Sha_{1/T}(f)$</td>
+<td>Un peigne a pour TF un peigne</td>
+</tr>
+<tr>
+<td>$\varepsilon(t)$</td>
+<td>$\tfrac12\delta(f)+\dfrac{1}{j2\pi f}$</td>
+<td>Méthode de la valeur moyenne</td>
+</tr>
+<tr>
+<td>$\operatorname{sgn}(t)$</td>
+<td>$\dfrac{1}{j\pi f}$</td>
+<td>Sa dérivée vaut $2\delta$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Figure src="/signal/fig-paires-tf.png" alt="Paires rect/sinc, tri/sinc², exponentielle" width={1500} height={1050}>Les trois paires à savoir dessiner : porte et sinc, triangle et sinc², exponentielle bilatérale et lorentzienne.</Figure>
+
+<h3 id="4-4-signaux-priodiques-et-peigne">4.4 Signaux périodiques et peigne</h3>
+
+Si $x(t)=\sum_nX_ne^{j2\pi nt/T}$, alors $X(f)=\sum_nX_n\,\delta(f-n/T)$ : c'est un <b>spectre de raies</b>. Avec le motif $x(t,T)=x(t)\operatorname{rect}(t/T)$ de transformée $X(f,T)$ :
+
+$$
+X_n=\frac1T X\!\Big(\frac nT,T\Big)\quad\Longrightarrow\quad X(f)=\frac1T\,X(f,T)\,\Sha_{1/T}(f).
+$$
+
+<Thm>
+
+La périodisation en temps (convolution par $\Sha_T$) correspond à l'échantillonnage en fréquence (multiplication par $\frac1T \Sha_{1/T}$). C'est l'idée clé des chapitres 3 et 4. Les coefficients du peigne valent $\Delta_n=1/T$, donc $\Sha_T(t)=\frac1T\sum_ne^{j2\pi nt/T}$.
+
+</Thm>
+
+<h3 id="4-5-mthode-de-la-valeur-moyenne-chelon-s">4.5 Méthode de la valeur moyenne (échelon, signe)</h3>
+
+On écrit $x=A+x_0$ où $A$ est la valeur moyenne et $x_0$ est de moyenne nulle. Comme $x'=x_0'$, on obtient :
+
+$$
+X(f)=A\,\delta(f)+\frac{\mathcal F\{x'(t)\}}{j2\pi f}.
+$$
+
+Pour l'échelon : $\varepsilon=\frac12+\frac12\operatorname{sgn}$ et $\varepsilon'=\delta$, donc $\mathcal F\{\varepsilon\}=\frac12\delta(f)+\frac{1}{j2\pi f}$. Pour le signe : $A=0$ et $\operatorname{sgn}'=2\delta$, donc $\mathcal F\{\operatorname{sgn}\}=\frac{2}{j2\pi f}=\frac{1}{j\pi f}$.
+
+<h2 id="dse">5. Densités spectrales</h2>
+
+<Def>
+
+<b>Wiener-Khintchine.</b> La densité spectrale (d'énergie ou de puissance) est la TF de l'autocorrélation :
+
+$$
+S_{xx}(f)=\int\Gamma_{xx}(\tau)\,e^{-j2\pi f\tau}\,d\tau.
+$$
+
+Pour un signal à énergie, $S_{xx}(f)=|X(f)|^2$ (DSE) et $\int S_{xx}=E_x$.<br />
+Pour un signal à puissance, $\int S_{xx}=\Gamma_{xx}(0)=P_x$ (DSP).
+
+</Def>
+
+- Densité <b>interspectrale</b> : $S_{xy}(f)=\mathcal F\{\Gamma_{xy}\}=X^*(f)\,Y(f)$, et $S_{yx}=S_{xy}^*$.
+- Si $x$ est réel, $S_{xx}$ est réelle, paire et positive.
+- Pour un signal périodique, $S_{xx}(f)=\sum_n|X_n|^2\,\delta(f-nF)$.
+
+<h3 id="classification-spectrale">Classification spectrale</h3>
+
+La largeur de bande est $\Delta f=f_{\max}-f_{\min}$ et la fréquence moyenne $f_{\text{moy}}=(f_{\max}+f_{\min})/2$. Si $\Delta f/f_{\text{moy}}\ll 1$, le signal est à <b>bande étroite</b> ; si $\Delta f/f_{\text{moy}}\gtrsim 1$, il est à <b>large bande</b>. Un signal dont le spectre est nul hors d'une bande $B$ est dit <b>à bande limitée</b>.
+
+<h2 id="integrales">6. Calcul d'intégrales avec Fourier</h2>
+
+On utilise trois astuces.
+
+1. <b>Valeur en 0 de la TF inverse</b> : $x(0)=\int X(f)\,df$. On en déduit $\int\operatorname{sinc}=\operatorname{rect}(0)=1$ et $\int\operatorname{sinc}^2=\operatorname{tri}(0)=1$.
+2. <b>Valeur en 0 de la TF</b> : $X(0)=\int x(t)\,dt$.
+3. <b>Parseval</b> : on remplace une intégrale difficile par une intégrale facile. Par exemple $\int\operatorname{sinc}^2(t)\,dt=\int\operatorname{rect}^2(f)\,df=1$, ou $\int\operatorname{sinc}(t)\cdot 1\,dt=\int\operatorname{rect}(f)\,\delta(f)\,df=1$.
+
+<Note>
+
+<b>Exemple :</b> de $e^{-|t|}\leftrightarrow\dfrac{2}{1+4\pi^2f^2}$, la TF inverse donne $e^{-|t|}=\int\dfrac{2\cos(2\pi ft)}{1+4\pi^2f^2}df$. Avec $u=2\pi f|t|$, on obtient
+
+$$
+\int_0^{\infty}\frac{\cos u}{t^2+u^2}\,du=\frac{\pi}{2|t|}e^{-|t|}.
+$$
+
+Avec une échelle quelconque, $\int\operatorname{sinc}^2(Bt)\,dt=1/B$ et $\int\operatorname{sinc}(Bt)\,dt=1/B$.
+
+</Note>
+
+<h2 id="heisenberg">7. Localisation temps-fréquence</h2>
+
+Par Parseval, $|x(t)|^2/E_x$ et $|X(f)|^2/E_x$ sont des densités de probabilité. On définit :
+
+$$
+m_t=\int t\,\frac{|x(t)|^2}{E_x}dt,\qquad \sigma_t^2=\int (t-m_t)^2\frac{|x(t)|^2}{E_x}dt,
+$$
+
+et de même $m_f$ et $\sigma_f$ en fréquence.
+
+<Thm>
+
+<b>Inégalité de Heisenberg-Gabor :</b>
+
+$$
+\sigma_t(x)\,\sigma_f(x)\ \ge\ \frac{1}{4\pi}.
+$$
+
+Un signal ne peut pas être à la fois très court et à bande très étroite. L'égalité est atteinte pour la <b>gaussienne</b>.
+
+</Thm>
+
+<i>Idée de preuve</i> : on recentre $x$ en $y$ (avec $m_t=m_f=0$). Par Parseval, $\int f^2|Y|^2df=\frac{1}{4\pi^2}\int|y'|^2dt$. Cauchy-Schwarz sur $\int t\,y\,y'^*dt$, puis une intégration par parties ($\int t\,(|y|^2)'dt=-E_y$), donnent $\sigma_t\sigma_f\ge\frac{1}{2\pi E_y}\cdot\frac{E_y}{2}=\frac1{4\pi}$.
+
+<h2 id="quiz2">Mini-quiz de rappel</h2>
+
+<Exercice>
+
+<Enonce>
+
+1\. TF de $x(t)=\operatorname{rect}\big(\frac{t-1}{2}\big)$ ?
+
+</Enonce>
+
+<Corrige label="Réponse">
+
+$X(f)=2\operatorname{sinc}(2f)\,e^{-j2\pi f}$ (homothétie, puis retard de 1).
+
+</Corrige>
+
+</Exercice>
+
+<Exercice>
+
+<Enonce>
+
+2\. Énergie de $x(t)=\operatorname{sinc}(2t)$ ?
+
+</Enonce>
+
+<Corrige label="Réponse">
+
+$X(f)=\frac12\operatorname{rect}(f/2)$, donc $E_x=\int|X|^2=\frac14\cdot2=\frac12$.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice>
+
+<Enonce>
+
+3\. Que vaut $\Gamma_{xx}(\tau)$ pour $x(t)=A\cos(2\pi f_0t+\varphi)$ ?
+
+</Enonce>
+
+<Corrige label="Réponse">
+
+$\frac{A^2}{2}\cos(2\pi f_0\tau)$, indépendante de $\varphi$. On retrouve $\Gamma(0)=P_x=A^2/2$, et la DSP vaut $\frac{A^2}{4}[\delta(f-f_0)+\delta(f+f_0)]$.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice>
+
+<Enonce>
+
+4\. Support de $\operatorname{rect}(t)*\operatorname{rect}(t/3)$ ?
+
+</Enonce>
+
+<Corrige label="Réponse">
+
+$[-\frac12,\frac12]+[-\frac32,\frac32]=[-2,2]$. Le résultat est un trapèze de hauteur 1 (le min des largeurs).
+
+</Corrige>
+
+</Exercice>
+
+<a href="/signal/cours-ch1">Chapitre 1</a> · <a href="/signal/cours-ch3">Chapitre 3 — Échantillonnage et quantification</a>

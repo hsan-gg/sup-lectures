@@ -1,0 +1,96 @@
+export const metadata = {
+  title: "Cours — sommaire",
+  description: "Tout le contenu des diapositives de M. Siala, réorganisé, avec démonstrations, exemples, pièges et mini-quiz. En complément : FFT et transformée en Z (vues en TD 3).",
+};
+
+# Cours de théorie du signal — sommaire
+
+<p className="sub">Tout le contenu des diapositives de M. Siala, réorganisé, avec démonstrations, exemples, pièges et mini-quiz. En complément : FFT et transformée en Z (vues en TD 3).</p>
+
+<h2 id="plan">Plan détaillé</h2>
+
+<h3 id="chapitre-1-introduction-gnrale"><a href="/signal/cours-ch1">Chapitre 1 — Introduction générale</a></h3>
+
+- Définition et applications : ANC, MP3 et MPEG, sismique, ultrasons, IRM, ALMA, couches OSI
+- Classification par origine et par caractéristiques : continu ou discret, déterministe ou aléatoire, causal, périodique, pair ou impair, durée finie
+- Énergie, puissance, RMS, facteur de crête, PAPR
+- Fonctions singulières : Dirac et ses propriétés, échelon, rampe, Kronecker, peigne
+- Transformations $x(at+b)$
+
+<h3 id="chapitre-2-signaux-continus-dterministes"><a href="/signal/cours-ch2">Chapitre 2 — Signaux continus déterministes</a></h3>
+
+- Corrélation (énergie, puissance, périodique, discret) ; interprétations ; Cauchy-Schwarz
+- Convolution : propriétés, support, convolution périodique et circulaire, lien avec la corrélation
+- Séries de Fourier et Parseval ; de la série à la TF ; propriétés de la TF ; Plancherel
+- Spectres classiques, DSE, DSP, interspectres, classification spectrale
+- TF de $\delta$, cos, sin, signaux périodiques, peigne, exponentielles, échelon, signe
+- Calcul d'intégrales ; inégalité de Heisenberg-Gabor
+
+<h3 id="chapitre-3-chantillonnage-et-quantificat"><a href="/signal/cours-ch3">Chapitre 3 — Échantillonnage et quantification</a></h3>
+
+- Formule de Poisson, Shannon, anti-repliement
+- Reconstructeurs : idéal, en escalier, postfiltre, égaliseur
+- Échantillonnage passe-bande
+- Quantification uniforme (midrise et midtread, 6 dB par bit), optimale, Lloyd-Max (densité et données)
+- Compression-expansion (lois μ et A), haute résolution (Bennett, facteur de forme)
+
+<h3 id="chapitre-4-signaux-discrets-dterministes"><a href="/signal/cours-ch4">Chapitre 4 — Signaux discrets déterministes</a></h3>
+
+- TFTD : définition, propriétés, paires usuelles, noyau de Dirichlet
+- TFD : construction, condition $L\le N$, forme matricielle, propriétés circulaires, Parseval
+- Compléments : FFT radix 2, transformée en Z et RDC
+
+<h2 id="formulaire">Formulaire express</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Notion</th>
+<th>Formule clé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Énergie et puissance</td>
+<td>$E=\int|x|^2$ ; $P=\lim\frac1{2T}\int_{-T}^T|x|^2$</td>
+</tr>
+<tr>
+<td>Autocorrélation</td>
+<td>$\Gamma_{xx}(\tau)=\int x^*(t)x(t+\tau)dt=x^*(-\tau)*x(\tau)$</td>
+</tr>
+<tr>
+<td>Wiener-Khintchine</td>
+<td>$S_{xx}=\mathcal F\{\Gamma_{xx}\}=|X|^2$</td>
+</tr>
+<tr>
+<td>Parseval</td>
+<td>$\int|x|^2dt=\int|X|^2df$ ; $P=\sum|X_n|^2$</td>
+</tr>
+<tr>
+<td>Porte et triangle</td>
+<td>$\operatorname{rect}(t/T)\leftrightarrow T\operatorname{sinc}(fT)$ ; $\operatorname{tri}(t/T)\leftrightarrow T\operatorname{sinc}^2(fT)$</td>
+</tr>
+<tr>
+<td>Peigne</td>
+<td>$\Sha_T\leftrightarrow\frac1T\Sha_{1/T}$</td>
+</tr>
+<tr>
+<td>Poisson</td>
+<td>$\sum x(nT_e)e^{-j2\pi nT_ef}=\frac1{T_e}\sum X(f-n/T_e)$</td>
+</tr>
+<tr>
+<td>Passe-bande</td>
+<td>$\frac{2f_{\max}}{k+1}\le f_e\le\frac{2f_{\min}}{k}$, $k\le\lfloor\frac{f_{\min}}{f_{\max}-f_{\min}}\rfloor$</td>
+</tr>
+<tr>
+<td>Quantification</td>
+<td>$s_i=\frac{c_{i-1}+c_i}2$ ; $c_i=\mathbb E[X|X\in I_i]$ ; uniforme : $D=\Delta^2/12$</td>
+</tr>
+<tr>
+<td>TFD</td>
+<td>$X[k]=\sum x[n]W_N^{nk}$ ; $x[n]=\frac1N\sum X[k]W_N^{-nk}$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>

@@ -1,0 +1,40 @@
+{
+  "name": "supcom-revisions",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Site de révision INDP1 Sup'Com : cours, TD et examens corrigés.",
+  "scripts": {
+    "predev": "node scripts/build-index.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/build-index.mjs",
+    "build": "next build",
+    "start": "npx serve out",
+    "lint": "eslint .",
+    "check:content": "node scripts/check-mdx.mjs"
+  },
+  "dependencies": {
+    "@mdx-js/loader": "^3.1.0",
+    "@mdx-js/react": "^3.1.0",
+    "@next/mdx": "15.5.4",
+    "katex": "^0.16.22",
+    "next": "15.5.4",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@types/katex": "^0.16.7",
+    "@types/mdx": "^2.0.13",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "eslint": "^9.34.0",
+    "eslint-config-next": "15.5.4",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}

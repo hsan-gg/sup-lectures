@@ -1,0 +1,454 @@
+export const metadata = {
+  title: "TD 3 — TFTD, TFD, FFT, transformée en Z",
+  description: "TD commun n°3, 15 exercices. Les résultats non triviaux ont été vérifiés numériquement (sommes tronquées comparées aux formules fermées, écart inférieur à ).",
+};
+
+# TD 3 — TFTD, TFD, FFT et transformée en Z
+
+<p className="sub">TD commun n°3, 15 exercices. Les résultats non triviaux ont été vérifiés numériquement (sommes tronquées comparées aux formules fermées, écart inférieur à $10^{-15}$).</p>
+
+<SolTools />
+
+<Exercice page="signal/td3" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Calculs de TFTD</h3>
+
+<Enonce>
+
+(1) $u(n-2)-u(n+2)$ ; (2) $Aa^n\sin(\omega_0n+\varphi)u(n)$ ; (3) $1$ pour $N\le n\le2N-1$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $x(n)=-1$ pour $n\in\{-2,-1,0,1\}$, et 0 ailleurs. C'est une porte de 4 points centrée en $-\frac12$ :
+
+$$
+X(\nu)=-\sum_{n=-2}^{1}e^{-j2\pi n\nu}=-e^{j\pi\nu}\frac{\sin(4\pi\nu)}{\sin(\pi\nu)}.
+$$
+
+<b>2.</b> Pour $|a|<1$, on écrit le sinus par Euler, puis $\sum_n(ae^{\pm j\omega_0}e^{-j2\pi\nu})^n$ :
+
+$$
+X(\nu)=\frac{A}{2j}\Big[\frac{e^{j\varphi}}{1-ae^{j\omega_0}e^{-j2\pi\nu}}-\frac{e^{-j\varphi}}{1-ae^{-j\omega_0}e^{-j2\pi\nu}}\Big]=A\,\frac{\sin\varphi+a\sin(\omega_0-\varphi)\,e^{-j2\pi\nu}}{1-2a\cos\omega_0\,e^{-j2\pi\nu}+a^2e^{-j4\pi\nu}}.
+$$
+
+<b>3.</b> On décale de $N$ une porte de $N$ points : $X(\nu)=e^{-j2\pi N\nu}\cdot e^{-j\pi(N-1)\nu}\dfrac{\sin(\pi N\nu)}{\sin(\pi\nu)}=e^{-j\pi(3N-1)\nu}\dfrac{\sin(\pi N\nu)}{\sin(\pi\nu)}$.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td3" id="ex2">
+
+<h3 id="ex2">Exercice 2 — TFTD inverses</h3>
+
+<Enonce>
+
+(1) $X(\nu)=\cos(10\pi\nu)$ ; (2) $X(\nu)=[3+2\cos2\pi\nu+4\cos4\pi\nu]\cos(\pi\nu)e^{-j\pi\nu}$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $\cos(10\pi\nu)=\frac12e^{-j2\pi(-5)\nu}+\frac12e^{-j2\pi(5)\nu}$, donc $x(n)=\frac12\delta(n+5)+\frac12\delta(n-5)$.
+
+<b>2.</b> On a $\cos(\pi\nu)e^{-j\pi\nu}=\frac12(1+e^{-j2\pi\nu})$ : c'est la moyenne de $\delta(n)$ et $\delta(n-1)$. Le crochet a pour coefficients $p=[2,1,\underline{3},1,2]$ (pour $n=-2..2$). Donc $x(n)=\frac12(p_n+p_{n-1})$ :
+
+<TableWrap>
+<table>
+<tbody>
+<tr>
+<th>$n$</th>
+<td>−2</td>
+<td>−1</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<th>$x(n)$</th>
+<td>1</td>
+<td>1,5</td>
+<td>2</td>
+<td>2</td>
+<td>1,5</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+La suite est symétrique autour de $n=\frac12$, ce qui correspond à la phase linéaire $e^{-j\pi\nu}$.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td3" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Compression fréquentielle</h3>
+
+<Enonce>
+
+TFTD inverse de $Y(\nu)=X(4\nu)$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+$X(4\nu)=\sum_mx(m)e^{-j2\pi(4m)\nu}$, donc $y(n)=x(n/4)$ si $4\mid n$, et 0 sinon. C'est un <b>suréchantillonnage par 4</b> (insertion de 3 zéros) : le spectre est comprimé et répété 4 fois sur $[0,1[$.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td3" id="ex4">
+
+<h3 id="ex4">Exercice 4 — TFD à deux raies</h3>
+
+<Enonce>
+
+$N=4M$, $X(k)=0{,}5$ pour $k=M$ et $k=3M$, 0 sinon. (1) $x(n)$ ; (2) $Y(k)$ pour $y(n)=(-1)^nx(2n)$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $x(n)=\frac1N\big[0{,}5e^{j2\pi Mn/N}+0{,}5e^{j2\pi3Mn/N}\big]=\frac{1}{2N}\big[e^{j\pi n/2}+e^{-j\pi n/2}\big]=\dfrac1N\cos\dfrac{\pi n}{2}$.
+
+<b>2.</b> $x(2n)=\frac1N\cos(\pi n)=\frac{(-1)^n}{N}$, donc $y(n)=\frac1N$ est constant sur $n=0,\dots,2M-1$. Sa TFD sur $2M$ points vaut $Y(k)=2M\cdot\frac1N\,\delta(k)=\frac12\,\delta(k)$.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td3" id="ex5">
+
+<h3 id="ex5">Exercice 5 — Parseval pour la TFD</h3>
+
+<Enonce>
+
+Montrer que $N\sum x(n)y^*(n)=\sum X(k)Y^*(k)$, puis en déduire $N\sum|x(n)|^2=\sum|X(k)|^2$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+$$
+\sum_kX(k)Y^*(k)=\sum_k\sum_nx(n)W_N^{nk}\sum_my^*(m)W_N^{-mk}=\sum_{n,m}x(n)y^*(m)\underbrace{\sum_kW_N^{(n-m)k}}_{N\,\delta(n-m)}=N\sum_nx(n)y^*(n).
+$$
+
+Avec $y=x$, on obtient $\sum|X(k)|^2=N\sum|x(n)|^2$. Le point clé est l'orthogonalité des exponentielles : $\sum_{k=0}^{N-1}W_N^{mk}=N$ si $m\equiv0\,[N]$, et 0 sinon.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td3" id="ex6">
+
+<h3 id="ex6">Exercice 6 — FFT radix 2 à partir de deux FFT à 4 points</h3>
+
+<Enonce>
+
+$F_0=[0,0,1,1]$ ; $F_1=[0,0,-j,\frac{\sqrt2}{2}(-1+j)]$ ; $W_8^k=[1,\frac{\sqrt2}{2}(1-j),-j,-\frac{\sqrt2}2(1+j)]$. (1) $X_8(k)$ ; (2) $k_1,k_2$ tels que $x(n)=\frac14e^{j2\pi k_1n/8}+\frac14e^{j2\pi k_2n/8}$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+Papillon : $X(k)=F_0(k)+W_8^kF_1(k)$ et $X(k+4)=F_0(k)-W_8^kF_1(k)$ pour $k=0..3$.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>$k$</th>
+<th>$W_8^kF_1(k)$</th>
+<th>$X(k)$</th>
+<th>$X(k+4)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>$(-j)(-j)=-1$</td>
+<td>$1-1=0$</td>
+<td>$1+1=2$</td>
+</tr>
+<tr>
+<td>3</td>
+<td>$-\frac12(1+j)(-1+j)=1$</td>
+<td>$1+1=2$</td>
+<td>$1-1=0$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+$X_8=[0,0,0,2,0,0,2,0]$, donc $x(n)=\frac18[2e^{j2\pi3n/8}+2e^{j2\pi6n/8}]$ : $\boxed{k_1=3,\ k_2=6}$.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td3" id="ex7">
+
+<h3 id="ex7">Exercice 7 — Transformées en Z et RDC</h3>
+
+<Enonce>
+
+(1) $(n+1)u(n)$ ; (2) $n^2u(n)$ ; (3) $(a^n+a^{-n})u(n)$ ; (4) $na^n\sin(\omega_0n)u(n)$ ; (5) $(1/3)^n$ pour $n\ge0$ et $(1/2)^{-n}$ pour $n<0$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+1. $\dfrac{1}{(1-z^{-1})^2}$, pour $|z|>1$ (dérivée de la série géométrique).
+2. $\dfrac{z^{-1}(1+z^{-1})}{(1-z^{-1})^3}$, pour $|z|>1$ (on applique deux fois $nx\to-zX'$).
+3. $\dfrac{1}{1-az^{-1}}+\dfrac{1}{1-a^{-1}z^{-1}}$, pour $|z|>\max(|a|,1/|a|)$.
+4. $\dfrac{a\sin\omega_0\,z^{-1}(1-a^2z^{-2})}{(1-2a\cos\omega_0z^{-1}+a^2z^{-2})^2}$, pour $|z|>|a|$.
+5. La partie causale donne $\frac{1}{1-\frac13z^{-1}}$ ($|z|>\frac13$). La partie anti-causale, $2^n$ pour $n\le-1$, donne $\sum_{m\ge1}(z/2)^m=\frac{z}{2-z}$ ($|z|<2$). Au total : $X(z)=\dfrac{1}{1-\frac13z^{-1}}+\dfrac{z}{2-z}$ sur l'anneau $\frac13<|z|<2$.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td3" id="ex8">
+
+<h3 id="ex8">Exercice 8 — TZ inverses</h3>
+
+<Enonce>
+
+(1) $\frac{1-\frac12z^{-1}}{1+\frac34z^{-1}+\frac18z^{-2}}$, $|z|>\frac12$ ; (2) $\frac{1-az^{-1}}{z^{-1}-a}$, $|z|>\frac1a$ ; (3) $\frac{z^3-2z}{z-2}$, $x$ défini pour $n\le0$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Le dénominateur vaut $(1+\frac12z^{-1})(1+\frac14z^{-1})$. Les résidus sont $A=\frac{1+1}{1-\frac12}=4$ et $B=\frac{1+2}{1-2}=-3$, d'où
+
+$$
+x(n)=\big[4(-\tfrac12)^n-3(-\tfrac14)^n\big]u(n).
+$$
+
+On vérifie $x(0)=1$.
+
+<b>2.</b> $X=-\frac1a\cdot\frac{1-az^{-1}}{1-a^{-1}z^{-1}}$ (un filtre passe-tout), causal :
+
+$$
+x(0)=-\frac1a,\qquad x(n)=(a^2-1)\,a^{-n-1}\ \ (n\ge1).
+$$
+
+<b>3.</b> Division : $z^3-2z=(z-2)(z^2+2z+2)+4$, donc $X=z^2+2z+2+\frac{4}{z-2}$. Avec $|z|<2$ (anti-causal), $\frac{4}{z-2}=-2\sum_{m\ge0}(z/2)^m$. D'où
+
+$$
+x(0)=0,\quad x(-1)=1,\quad x(-2)=\tfrac12,\quad x(-m)=-2^{1-m}\ \ (m\ge3).
+$$
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td3" id="ex9">
+
+<h3 id="ex9">Exercice 9 — Pôles, zéros, RDC</h3>
+
+<Enonce>
+
+$x_1=(\frac12)^nu(n)+(\frac14)^nu(n)$ et $x_2=(-\frac14)^nu(n)-(\frac12)^nu(-n-1)$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+$X_1(z)=\dfrac{1}{1-\frac12z^{-1}}+\dfrac{1}{1-\frac14z^{-1}}=\dfrac{2-\frac34z^{-1}}{(1-\frac12z^{-1})(1-\frac14z^{-1})}$ : pôles $\frac12,\frac14$, zéros $\frac38$ et $0$, RDC $|z|>\frac12$ (extérieur d'un disque, signal causal).
+
+$X_2(z)=\dfrac{1}{1+\frac14z^{-1}}+\dfrac{1}{1-\frac12z^{-1}}=\dfrac{2-\frac14z^{-1}}{(1+\frac14z^{-1})(1-\frac12z^{-1})}$ : pôles $-\frac14,\frac12$, zéros $\frac18$ et $0$, RDC $\frac14<|z|<\frac12$ (anneau, signal bilatéral). Le terme $-a^nu(-n-1)$ a la même expression que $a^nu(n)$, mais une RDC intérieure.
+
+Le cercle unité n'est pas dans la RDC de $X_2$ : sa TFTD n'existe pas. Il est dans celle de $X_1$.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td3" id="ex10">
+
+<h3 id="ex10">Exercice 10 — Fractions rationnelles</h3>
+
+<Enonce>
+
+$X(z)=\dfrac{1+2z^{-1}+z^{-2}}{1-3z^{-1}+2z^{-2}}$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+Les degrés sont égaux, d'où une constante $c=\frac12$ (rapport des termes en $z^{-2}$). Le dénominateur vaut $(1-z^{-1})(1-2z^{-1})$, et les résidus sont $A=\frac{(1+1)^2}{1-2}=-4$ et $B=\frac{(1+2)^2}{1-1/2}\Big|_{z^{-1}=1/2}=\frac{2{,}25}{0{,}5}=4{,}5$. On vérifie $c+A+B=1=X(\infty)$.
+
+$$
+X(z)=\frac12-\frac{4}{1-z^{-1}}+\frac{4{,}5}{1-2z^{-1}}\ \xrightarrow{\ |z|>2\ (\text{causal})\ }\ x(n)=\tfrac12\delta(n)-4u(n)+4{,}5\cdot2^nu(n).
+$$
+
+<p className="sub">Avec la RDC $1<|z|<2$, le dernier terme devient $-4{,}5\cdot2^nu(-n-1)$. Avec $|z|<1$, les deux termes deviennent anti-causaux.</p>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td3" id="ex11">
+
+<h3 id="ex11">Exercice 11 — Alternance finie</h3>
+
+<Enonce>
+
+$x[k]=(-1)^k$ pour $0\le k\le2N-1$. Énergie, TZ et RDC, TFTD, valeur de $E_2=\int_{-1/2}^{1/2}\frac{\sin^2(N\pi\nu)}{\cos^2(\pi\nu)}d\nu$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $E=2N$.
+
+<b>2.</b> $X(z)=\sum_{k=0}^{2N-1}(-z^{-1})^k=\dfrac{1-z^{-2N}}{1+z^{-1}}$. La durée est finie, donc la RDC est $\mathbb C^*$ (le pôle $-1$ est simplifié par un zéro).
+
+<b>3.</b> $X(\nu)=\dfrac{1-e^{-j4\pi N\nu}}{1+e^{-j2\pi\nu}}=j\,e^{-j\pi(2N-1)\nu}\dfrac{\sin(2\pi N\nu)}{\cos(\pi\nu)}$.
+
+<b>4.</b> Par Parseval, $\int_{-1/2}^{1/2}\frac{\sin^2(2\pi N\nu)}{\cos^2(\pi\nu)}d\nu=E=2N$. Pour l'intégrale écrite avec $\sin^2(N\pi\nu)$ : si $N$ est pair, on applique le résultat avec $N/2$ et $E_2=N$ ; si $N$ est impair, l'intégrale <b>diverge</b> en $\nu=\pm\frac12$. Vérifié numériquement : 2, 4, 6 pour $N=2,4,6$, et divergence pour $N=3$.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td3" id="ex12">
+
+<h3 id="ex12">Exercice 12 — TFD de la TFD, insertion de zéros</h3>
+
+<Enonce>
+
+$\tilde X[n]=\mathrm{TFD}\{X[k]\}$. (1) $x$ en fonction de $\tilde X$ ; (2) TFD de $y$ (des zéros insérés, longueur $2N$) ; (3) généralisation à la TFTD.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $\tilde X[n]=\sum_kX[k]W_N^{kn}=N\,x[-n]$, donc $x[n]=\frac1N\tilde X[(N-n)\bmod N]$. Appliquer deux fois la TFD retourne le signal (au facteur $N$ près).
+
+<b>2.</b> $Y[k]=\sum_{m=0}^{N-1}x[m]W_{2N}^{2mk}=\sum_mx[m]W_N^{mk}=X[k\bmod N]$ pour $k=0..2N-1$. Le spectre est <b>répété deux fois</b> : l'insertion de zéros crée une image spectrale, que l'on enlève par un filtre passe-bas pour interpoler.
+
+<b>3.</b> Oui : $Y(\nu)=X(2\nu)$, de période $\frac12$ (cf. ex. 3 avec un facteur 2).
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td3" id="ex13">
+
+<h3 id="ex13">Exercice 13 — Quatre TZ inverses</h3>
+
+<Corrige label="Corrigé">
+
+1. $\dfrac{z^{N-1}-z^{-N}}{1-z^{-1}}=\sum_{n=-(N-1)}^{N-1}z^{-n}$, donc $x[n]=1$ pour $|n|\le N-1$ : une porte centrée de $2N-1$ points.
+2. $-\ln(1-az^{-1})=\sum_{n\ge1}\frac{a^n}{n}z^{-n}$ pour $|z|>a$, donc $x[n]=\dfrac{a^n}{n}u(n-1)$.
+3. $\dfrac{(1-a^2)z}{(z-a)(1-az)}=\dfrac{1}{1-az^{-1}}+\dfrac{az}{1-az}$ sur $|a|<|z|<\frac1{|a|}$, donc $x[n]=a^{|n|}$.
+4. $\dfrac{1}{(z-\alpha)^2}=\dfrac{1}{\alpha^2}\sum_{m\ge0}(m+1)\Big(\dfrac z\alpha\Big)^m$ pour $|z|<|\alpha|$, donc $x[n]=(1-n)\,\alpha^{n-2}$ pour $n\le0$, et 0 sinon.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td3" id="ex14">
+
+<h3 id="ex14">Exercice 14 — Table de TZ</h3>
+
+<Corrige label="Corrigé">
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>$x(n)$</th>
+<th>$X(z)$</th>
+<th>RDC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$u(n)\cos(wn)$</td>
+<td>$\dfrac{1-z^{-1}\cos w}{1-2z^{-1}\cos w+z^{-2}}$</td>
+<td>$|z|>1$</td>
+</tr>
+<tr>
+<td>$u(n)\sin(wn)$</td>
+<td>$\dfrac{z^{-1}\sin w}{1-2z^{-1}\cos w+z^{-2}}$</td>
+<td>$|z|>1$</td>
+</tr>
+<tr>
+<td>$a^nu(n)\cos(wn)$</td>
+<td>$\dfrac{1-az^{-1}\cos w}{1-2az^{-1}\cos w+a^2z^{-2}}$</td>
+<td>$|z|>|a|$</td>
+</tr>
+<tr>
+<td>$a^nu(n)\sin(wn)$</td>
+<td>$\dfrac{az^{-1}\sin w}{1-2az^{-1}\cos w+a^2z^{-2}}$</td>
+<td>$|z|>|a|$</td>
+</tr>
+<tr>
+<td>$a^{|n|}$</td>
+<td>$\dfrac{1-a^2}{(1-az^{-1})(1-az)}$</td>
+<td>$|a|<|z|<\frac1{|a|}$</td>
+</tr>
+<tr>
+<td>$a^{|n|}\cos(wn)$</td>
+<td>$C(z)+C(z^{-1})-1$, avec $C(z)=\dfrac{1-az^{-1}\cos w}{1-2az^{-1}\cos w+a^2z^{-2}}$</td>
+<td>$|a|<|z|<\frac1{|a|}$</td>
+</tr>
+<tr>
+<td>$(1-a^n)u(n)$</td>
+<td>$\dfrac{(1-a)z^{-1}}{(1-z^{-1})(1-az^{-1})}$</td>
+<td>$|z|>\max(1,|a|)$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+Méthode : Euler ($\cos wn=\frac{e^{jwn}+e^{-jwn}}2$) et la série géométrique, puis on réduit au même dénominateur. Pour un signal bilatéral, la RDC est l'intersection des deux RDC.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/td3" id="ex15">
+
+<h3 id="ex15">Exercice 15 — Porte discrète : TZ et TFTD</h3>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $X(z)=\sum_{n=0}^{N-1}z^{-n}=\dfrac{1-z^{-N}}{1-z^{-1}}$, de RDC $\mathbb C^*$ (durée finie).
+
+<b>2.</b> $X(\nu)=X(z)\big|_{z=e^{j2\pi\nu}}$ si le cercle unité est dans la RDC.
+
+<b>3–4.</b> C'est le cas ici, donc $X(\nu)=e^{-j\pi(N-1)\nu}\dfrac{\sin(\pi N\nu)}{\sin(\pi\nu)}$.
+
+<b>5.</b> La phase est <b>linéaire</b>, $-\pi(N-1)\nu$, avec des sauts de $\pi$ à chaque changement de signe du noyau de Dirichlet ($\nu=k/N$, $k\notin N\mathbb Z$).
+
+<Figure src="/signal/td3-ex15.png" alt="Module et phase de la TFTD d'une porte discrète" width={1650} height={450} />
+
+</Corrige>
+
+</Exercice>
+
+<a href="/signal/td2">TD 2</a> · <a href="/signal/examens">Examens corrigés</a>

@@ -1,0 +1,111 @@
+{
+  "signal/exam-2012": [
+    "ex1"
+  ],
+  "signal/exam-2013": [
+    "ex1",
+    "ex2",
+    "ex3"
+  ],
+  "signal/exam-2014": [
+    "ex3"
+  ],
+  "signal/exam-2015": [
+    "ex1",
+    "ex2",
+    "ex3",
+    "ex4"
+  ],
+  "signal/exam-2016": [
+    "ech5",
+    "ex2",
+    "ex3"
+  ],
+  "signal/exam-2017": [
+    "ex3"
+  ],
+  "signal/exam-2018": [
+    "ex1",
+    "ex2",
+    "ex3"
+  ],
+  "signal/exam-2021": [
+    "q",
+    "ex1",
+    "ex2",
+    "ex3"
+  ],
+  "signal/exam-2022": [
+    "q",
+    "ex1",
+    "ex2",
+    "ex3"
+  ],
+  "signal/exam-2023": [
+    "q",
+    "ex1",
+    "ex2",
+    "ex3",
+    "ex4"
+  ],
+  "signal/exam-2025": [
+    "ex1",
+    "ex2",
+    "ex3"
+  ],
+  "signal/td1": [
+    "ex1",
+    "ex2",
+    "ex3",
+    "ex4",
+    "ex5",
+    "ex6",
+    "ex7",
+    "ex8",
+    "ex9",
+    "ex10",
+    "ex11",
+    "ex12",
+    "ex14",
+    "ex15",
+    "ex16",
+    "ex17",
+    "ex18",
+    "ex19",
+    "tdc1-4"
+  ],
+  "signal/td2": [
+    "ex1",
+    "ex2",
+    "ex3",
+    "ex4",
+    "ex5",
+    "ex6",
+    "ex7",
+    "ex8",
+    "p1",
+    "p2",
+    "p3",
+    "q1",
+    "q2",
+    "q3",
+    "ech2012"
+  ],
+  "signal/td3": [
+    "ex1",
+    "ex2",
+    "ex3",
+    "ex4",
+    "ex5",
+    "ex6",
+    "ex7",
+    "ex8",
+    "ex9",
+    "ex10",
+    "ex11",
+    "ex12",
+    "ex13",
+    "ex14",
+    "ex15"
+  ]
+}

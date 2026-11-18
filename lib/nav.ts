@@ -1,0 +1,73 @@
+export type NavPage = {
+  /** chemin complet, sans extension (ex. "/signal/cours-ch1") */
+  href: string;
+  /** libellé court pour la barre latérale */
+  label: string;
+  /** titre long (fil d'Ariane, précédent / suivant) */
+  title: string;
+  group: "Accueil" | "Cours" | "TD" | "Examens" | "Entraînement";
+  /** compte dans la barre de progression de la matière */
+  track?: boolean;
+};
+
+export type Subject = {
+  slug: string;
+  name: string;
+  pages: NavPage[];
+};
+
+export const signal: Subject = {
+  slug: "signal",
+  name: "Théorie du signal",
+  pages: [
+    { href: "/signal", label: "Accueil Signal", title: "Théorie du signal", group: "Accueil" },
+    { href: "/signal/cours", label: "Sommaire et formulaire", title: "Cours — sommaire", group: "Cours" },
+    { href: "/signal/cours-ch1", label: "Ch. 1 — Introduction", title: "Ch. 1 — Introduction générale", group: "Cours", track: true },
+    { href: "/signal/cours-ch2", label: "Ch. 2 — Signaux continus", title: "Ch. 2 — Signaux continus déterministes", group: "Cours", track: true },
+    { href: "/signal/cours-ch3", label: "Ch. 3 — Échantillonnage, quantification", title: "Ch. 3 — Échantillonnage et quantification", group: "Cours", track: true },
+    { href: "/signal/cours-ch4", label: "Ch. 4 — Signaux discrets", title: "Ch. 4 — Signaux discrets déterministes", group: "Cours", track: true },
+    { href: "/signal/td1", label: "TD 1 — Corrélation, Fourier", title: "TD 1 — Corrélation, énergie, Fourier", group: "TD", track: true },
+    { href: "/signal/td2", label: "TD 2 — Échantillonnage", title: "TD 2 — Échantillonnage et quantification", group: "TD", track: true },
+    { href: "/signal/td3", label: "TD 3 — TFTD, TFD, TZ", title: "TD 3 — TFTD, TFD, transformée en Z", group: "TD", track: true },
+    { href: "/signal/examens", label: "Tous les examens", title: "Examens corrigés", group: "Examens" },
+    { href: "/signal/exam-2025", label: "2025", title: "Examen 2025", group: "Examens", track: true },
+    { href: "/signal/exam-2023", label: "2023", title: "Examen 2023", group: "Examens", track: true },
+    { href: "/signal/exam-2022", label: "2022", title: "Examen 2022", group: "Examens", track: true },
+    { href: "/signal/exam-2021", label: "2021", title: "Examen 2021", group: "Examens", track: true },
+    { href: "/signal/exam-2018", label: "2018", title: "Examen 2018", group: "Examens", track: true },
+    { href: "/signal/exam-2017", label: "2017", title: "Examen 2017", group: "Examens", track: true },
+    { href: "/signal/exam-2016", label: "2016", title: "Examen 2016", group: "Examens", track: true },
+    { href: "/signal/exam-2015", label: "2015", title: "Examen 2015", group: "Examens", track: true },
+    { href: "/signal/exam-2014", label: "2014", title: "Examen 2014", group: "Examens", track: true },
+    { href: "/signal/exam-2013", label: "2013", title: "Examen 2013", group: "Examens", track: true },
+    { href: "/signal/exam-2012", label: "2012", title: "Examen 2012", group: "Examens", track: true },
+    { href: "/signal/fiches", label: "Fiches de synthèse", title: "Fiches de synthèse", group: "Entraînement" },
+    { href: "/signal/examen-blanc", label: "Examen blanc (1 h 30)", title: "Examen blanc chronométré", group: "Entraînement" },
+  ],
+};
+
+export const subjects: Subject[] = [signal];
+
+export const upcoming = [
+  "Probabilités",
+  "Réseaux IP",
+  "Antennes",
+  "Systèmes d'exploitation",
+  "Algorithmique",
+  "Programmation C",
+  "Anglais",
+];
+
+export function findPage(pathname: string) {
+  const clean = pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
+  for (const s of subjects) {
+    const i = s.pages.findIndex((p) => p.href === clean);
+    if (i >= 0) return { subject: s, index: i, page: s.pages[i] };
+  }
+  return null;
+}
+
+/** Clé de progression d'une page (chapitre, TD ou examen). */
+export function pageKey(href: string) {
+  return href.replace(/^\//, "");
+}

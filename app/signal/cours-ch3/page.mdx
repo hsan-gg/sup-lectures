@@ -1,0 +1,352 @@
+export const metadata = {
+  title: "Ch. 3 — Échantillonnage et quantification",
+  description: "Formule de Poisson, Shannon, reconstructeurs, échantillonnage passe-bande, quantification uniforme et optimale, Lloyd-Max, compression, haute résolution",
+};
+
+# Chapitre 3 — Échantillonnage et quantification
+
+<p className="sub">Formule de Poisson, Shannon, reconstructeurs, échantillonnage passe-bande, quantification uniforme et optimale, Lloyd-Max, compression, haute résolution</p>
+
+<h2 id="echantillonnage">1. Échantillonnage idéal</h2>
+
+L'échantillonneur idéal prélève $x(nT_e)$ toutes les $T_e$ secondes, avec $f_e=1/T_e$. On modélise le signal échantillonné par :
+
+$$
+x_e(t)=\sum_n x(nT_e)\,\delta(t-nT_e)=x(t)\,\Sha_{T_e}(t).
+$$
+
+<h3 id="1-1-spectre-du-signal-chantillonn-et-for">1.1 Spectre du signal échantillonné et formule de Poisson</h3>
+
+<b>Première expression (TFTD).</b> Par linéarité, $X_e(f)=\sum_n x(nT_e)\,e^{-j2\pi nT_ef}$. Cette fonction est <b>périodique de période $f_e$</b>, et les $x(nT_e)$ sont ses coefficients de Fourier :
+
+$$
+x(nT_e)=T_e\int_{-f_e/2}^{f_e/2}X_e(f)\,e^{j2\pi nT_ef}\,df.
+$$
+
+<b>Seconde expression (réplication).</b> On a $\Sha_{T_e}(t)=\frac{1}{T_e}\sum_ne^{j2\pi nf_et}$, donc par modulation $X_e(f)=\frac1{T_e}\sum_nX(f-nf_e)$. On peut aussi l'obtenir par Plancherel, $X_e=X*\frac1{T_e}\Sha_{1/T_e}$.
+
+<Thm>
+
+<b>Formule sommatoire de Poisson.</b>
+
+$$
+X_e(f)=\sum_{n=-\infty}^{+\infty}x(nT_e)\,e^{-j2\pi nT_ef}=\frac{1}{T_e}\sum_{n=-\infty}^{+\infty}X\!\Big(f-\frac{n}{T_e}\Big).
+$$
+
+Échantillonner en temps revient à <b>périodiser le spectre</b> avec la période $f_e$ (et une amplitude multipliée par $1/T_e$).
+
+</Thm>
+
+<Figure src="/signal/fig-echantillonnage.png" alt="Répliques spectrales et repliement" width={1344} height={844}>En haut, $f_e\ge 2f_{\max}$ : les répliques sont séparées par la bande de garde $\delta=f_e-2f_{\max}$. En bas, $f_e<2f_{\max}$ : les répliques se chevauchent et le spectre se replie.</Figure>
+
+<AliasDemo />
+
+<h3 id="1-2-thorme-de-shannon">1.2 Théorème de Shannon</h3>
+
+<Thm>
+
+Un signal $x(t)$ peut être reconstitué exactement à partir de ses échantillons si (1) il est à <b>bande limitée</b> par $f_{\max}$, et (2)
+
+$$
+f_e\ \ge\ 2f_{\max}.
+$$
+
+$2f_{\max}$ est le <b>rythme de Nyquist</b>, $f_e/2$ la <b>fréquence de Nyquist</b> (ou de repliement), et $[-f_e/2,f_e/2]$ l'<b>intervalle de Nyquist</b>. Dans cet intervalle, $T_eX_e(f)=X(f)$.
+
+</Thm>
+
+<Piege>
+
+Pour une sinusoïde pure de fréquence $f_0$, échantillonner exactement à $f_e=2f_0$ peut tomber sur les zéros : $\sin(2\pi f_0 nT_e)=\sin(\pi n)=0$. En pratique, on exige $f_e>2f_{\max}$ strictement.
+
+</Piege>
+
+<b>Fréquence apparente</b> d'une sinusoïde $f_0$ échantillonnée à $f_e$ : $f_a=|f_0-kf_e|$ avec $k$ l'entier qui ramène $f_a$ dans $[0,f_e/2]$. Par exemple, 50 Hz échantillonné à 75 Hz apparaît à 25 Hz (TD2, exercice 3).
+
+<h3 id="1-3-prfiltre-anti-repliement">1.3 Préfiltre anti-repliement</h3>
+
+La plupart des signaux réels ne sont pas à bande limitée. On place donc <b>avant</b> l'échantillonneur un filtre analogique passe-bas de coupure $f_e/2$. Exemple : en audio Hi-Fi, $f_e\approx 40$ kHz (en pratique 44,1 kHz) et on préfiltre à 20 kHz, la limite de l'oreille.
+
+<h2 id="reconstruction">2. Reconstruction</h2>
+
+Un reconstructeur analogique est un filtre $h(t)$ :
+
+$$
+x_r(t)=x_e(t)*h(t)=\sum_nx(nT_e)\,h(t-nT_e),\qquad X_r(f)=X_e(f)\,H(f).
+$$
+
+<h3 id="2-1-reconstructeur-idal">2.1 Reconstructeur idéal</h3>
+
+On prend $H(f)=T_e\operatorname{rect}(f/f_e)$, ce qui garde seulement la réplique centrale. Sa réponse impulsionnelle est $h(t)=\operatorname{sinc}(t/T_e)$, et l'on obtient la <b>formule de Shannon-Whittaker</b> :
+
+$$
+x(t)=\sum_{n}x(nT_e)\,\operatorname{sinc}\!\Big(\frac{t-nT_e}{T_e}\Big)=\sum_nx(nT_e)\operatorname{sinc}\!\Big(\frac{t}{T_e}-n\Big).
+$$
+
+Ce filtre est <b>irréalisable</b> : sa réponse impulsionnelle est non causale, avec une partie anti-causale infinie.
+
+<h3 id="2-2-reconstructeur-en-escalier-bloqueur-">2.2 Reconstructeur en escalier (bloqueur d'ordre 0)</h3>
+
+$$
+h(t)=\operatorname{rect}\!\Big(\frac{t-T_e/2}{T_e}\Big)\ \ (1\text{ sur }[0,T_e[),\qquad H(f)=T_e\,\operatorname{sinc}(fT_e)\,e^{-j\pi fT_e}.
+$$
+
+- $|H|$ s'annule en $kf_e$ ($k\ne0$), au centre des répliques, mais il ne les élimine <b>pas complètement</b>.
+- Il n'est pas plat dans la bande : en $f_e/2$, l'atténuation vaut $20\log_{10}\operatorname{sinc}(1/2)=20\log_{10}(2/\pi)\approx-3{,}9$ dB.
+
+<h3 id="2-3-postfiltre-anti-images-et-galiseur">2.3 Postfiltre anti-images et égaliseur</h3>
+
+Un <b>postfiltre</b> passe-bas (coupure $f_e/2$) arrondit les marches et supprime les répliques survivantes. L'atténuation en $\operatorname{sinc}$ est compensée <b>numériquement avant</b> la conversion numérique-analogique par un égaliseur :
+
+$$
+H_{EG}(f)=\frac{T_e}{H(f)}=\frac{\pi fT_e}{\sin(\pi fT_e)}\,e^{j\pi fT_e},\qquad |f|\le f_e/2\ \ (\text{périodisé en dehors}).
+$$
+
+Chaîne complète : $x(nT_e)\to$ égaliseur $\to$ escalier $\to$ postfiltre, et $X_{\text{POST}}=H_{\text{POST}}\,H\,H_{EG}\,X_e\approx X$.
+
+<h2 id="passebande">3. Échantillonnage des signaux passe-bande</h2>
+
+Si le spectre occupe $f_{\min}\le|f|\le f_{\max}$ avec une bande relativement étroite, $(f_{\max}-f_{\min})/f_{\min}\le 1$, on peut échantillonner <b>en dessous de $2f_{\max}$</b>. Il suffit que les translatés de la partie négative du spectre de $kf_e$ et $(k+1)f_e$ encadrent la partie positive.
+
+$$
+-f_{\min}+kf_e\le f_{\min}\quad\text{et}\quad -f_{\max}+(k+1)f_e\ge f_{\max}\quad\Longrightarrow\quad \frac{2f_{\max}}{k+1}\ \le\ f_e\ \le\ \frac{2f_{\min}}{k}.
+$$
+
+<Thm>
+
+Les valeurs permises de $k$ vont de 0 à $k_{\max}=\Big\lfloor\dfrac{f_{\min}}{f_{\max}-f_{\min}}\Big\rfloor$. La plus petite fréquence permise est $f_e=\dfrac{2f_{\max}}{k_{\max}+1}$. Pour $k=0$, on retrouve Shannon, $f_e\ge 2f_{\max}$.
+
+</Thm>
+
+<Note>
+
+<b>Exemple :</b> pour un spectre entre 20 et 25 kHz, $k_{\max}=\lfloor 20/5\rfloor=4$, d'où $f_e\in[10;10]$ kHz : exactement 10 kHz, contre 50 kHz avec Shannon. Pour $k=3$, $f_e\in[12{,}5;\,13{,}3]$ kHz.<br /> Voir le <a href="/signal/td2#p1">problème 1 du TD 2</a> et l'<a href="/signal/exam-2025">examen 2025</a> (avec $f_e=f_0/K$).
+
+</Note>
+
+<h2 id="quantif">4. Quantification</h2>
+
+Après échantillonnage, l'amplitude est encore continue. La quantification l'approxime par un nombre fini de valeurs. En <b>scalaire</b> (QS), chaque échantillon est traité seul ; en <b>vectoriel</b> (QV), on traite des blocs d'échantillons.
+
+<Def>
+
+On choisit des seuils $s_0<s_1<\dots<s_N$ et des mots de code $c_i\in[s_i,s_{i+1}[$. Si $x\in[s_i,s_{i+1}[$, alors $Q(x)=c_i$. On définit :
+
+- $N$ : le nombre de niveaux ; $C=\{c_0,\dots,c_{N-1}\}$ : le dictionnaire ;
+- $e=x-Q(x)$ : l'erreur (ou bruit) de quantification ;
+- $R=\log_2 N$ : le <b>taux</b>, en bits par échantillon.
+
+</Def>
+
+La quantification est <b>irréversible</b>. On voit l'échantillon comme une variable aléatoire $X$ de densité $p_X$, et l'on mesure la <b>distorsion</b> par l'erreur quadratique moyenne :
+
+$$
+D=\mathbb E\big[(X-Q(X))^2\big]=\sum_{i=0}^{N-1}\int_{s_i}^{s_{i+1}}(x-c_i)^2\,p_X(x)\,dx.
+$$
+
+<h3 id="4-1-quantificateur-uniforme">4.1 Quantificateur uniforme</h3>
+
+Ses intervalles ont la même largeur $\Delta$, avec les mots de code au milieu (les intervalles extrêmes peuvent faire exception).
+
+- <b>Midrise</b> : 0 est un seuil, et les niveaux valent $\pm\Delta/2,\pm3\Delta/2,\dots$ ($N$ pair, pas de niveau 0).
+- <b>Midtread</b> (milieu de pas) : 0 est un niveau, et les niveaux valent $0,\pm\Delta,\pm2\Delta,\dots$
+- Le bruit est <b>granulaire</b> ($|e|\le\Delta/2$) dans la plage utile, et de <b>surcharge</b> au-delà.
+
+<Thm>
+
+<b>Source uniforme sur $[-x_{\max},x_{\max}]$</b>, avec $\Delta=2x_{\max}/N$ :
+
+$$
+D=\frac{\Delta^2}{12},\qquad \text{SNR}=\frac{\mathbb E[X^2]}{D}=\frac{(2x_{\max})^2/12}{\Delta^2/12}=N^2=2^{2R}\ \Longrightarrow\ \text{SNR}_{\text{dB}}\approx 6{,}02\,R\ \text{dB}.
+$$
+
+Chaque bit supplémentaire apporte environ 6 dB.
+
+</Thm>
+
+Pour une source <b>non uniforme</b> avec un quantificateur uniforme, il faut calculer $D(\Delta)$ et chercher le pas optimal en résolvant numériquement $\partial D/\partial\Delta=0$ (compromis entre bruit granulaire et surcharge).
+
+<h3 id="4-2-quantification-non-uniforme">4.2 Quantification non uniforme</h3>
+
+Avec un quantificateur uniforme, toutes les erreurs ont la même taille mais pas la même probabilité. On préfère des <b>petits pas là où le signal est probable</b> et des grands pas ailleurs. L'exemple du cours est une image quantifiée sur 4 niveaux, nettement meilleure en non uniforme grâce à l'histogramme.
+
+<h3 id="4-3-quantificateur-optimal-conditions-nc">4.3 Quantificateur optimal (conditions nécessaires)</h3>
+
+On annule les dérivées de $D$ par rapport aux seuils et aux niveaux :
+
+- $\dfrac{\partial D}{\partial s_i}=\big[(s_i-c_{i-1})^2-(s_i-c_i)^2\big]p_X(s_i)=(c_i-c_{i-1})(c_{i-1}+c_i-2s_i)\,p_X(s_i)=0$ ;
+- $\dfrac{\partial D}{\partial c_i}=-2\displaystyle\int_{s_i}^{s_{i+1}}(x-c_i)\,p_X(x)\,dx=0$.
+
+<Thm>
+
+<b>Plus proche voisin</b> (le seuil est au milieu des niveaux) :
+
+$$
+s_i=\frac{c_{i-1}+c_i}{2},\qquad i=1,\dots,N-1.
+$$
+
+<b>Centroïde</b> (le niveau est le centre de masse de son intervalle) :
+
+$$
+c_i=\frac{\int_{s_i}^{s_{i+1}}x\,p_X(x)\,dx}{\int_{s_i}^{s_{i+1}}p_X(x)\,dx}=\mathbb E\big[X\,\big|\,X\in[s_i,s_{i+1}[\big],\qquad i=0,\dots,N-1.
+$$
+
+Ce sont des minima, car $\partial^2D/\partial s_i^2=2(c_i-c_{i-1})p_X(s_i)>0$ et $\partial^2D/\partial c_i^2=2\int p_X>0$.
+
+</Thm>
+
+<b>Source uniforme</b> : le centroïde est le milieu de l'intervalle et le seuil est le milieu des niveaux, donc <b>le quantificateur uniforme est optimal pour une source uniforme</b>.
+
+<Note>
+
+<b>Astuce de calcul (centroïde).</b> Avec la condition du centroïde, $\int(x-c_i)^2p\,dx=\int x^2p\,dx-c_i^2\int p\,dx$, d'où
+
+$$
+D=\mathbb E[X^2]-\sum_i c_i^2\,\Pr(X\in I_i).
+$$
+
+Elle est très utile aux examens (2023, Boujemaa, exponentielle).
+
+</Note>
+
+<h3 id="4-4-algorithme-de-lloyd-max">4.4 Algorithme de Lloyd-Max</h3>
+
+1. Initialiser, par exemple avec un quantificateur uniforme.
+2. Pour le dictionnaire donné, calculer les seuils par la règle du plus proche voisin : $s_i^{(k+1)}=\frac{c_{i-1}^{(k)}+c_i^{(k)}}{2}$.
+3. Pour ces régions, calculer les niveaux par la règle du centroïde : $c_i^{(k+1)}$.
+4. Recommencer jusqu'à ce que $\big(D^{(k)}-D^{(k+1)}\big)/D^{(k)}<\epsilon$.
+
+- $D$ ne croît jamais d'une itération à l'autre, mais la convergence vers l'<b>optimum global n'est pas garantie</b> : le résultat dépend de l'initialisation.
+- Contre-exemple du cours : une densité à 3 pics avec $N=2$ peut rester bloquée dans un minimum local.
+- <b>Version « données »</b> (sans densité, $M$ observations $d_m$) : on affecte chaque $d_m$ au niveau le plus proche, puis chaque niveau devient la moyenne de ses points. C'est l'algorithme des <b>k-means</b>.
+
+<LloydDemo />
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>4 niveaux, variance 1</th>
+<th>Seuils</th>
+<th>Niveaux</th>
+<th>$D^*$</th>
+<th>SNR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gaussienne</td>
+<td>$0,\ \pm0{,}98$</td>
+<td>$\pm0{,}45,\ \pm1{,}51$</td>
+<td>$0{,}12$ (0,1175)</td>
+<td>9,30 dB</td>
+</tr>
+<tr>
+<td>Laplacienne</td>
+<td>$0,\ \pm1{,}13$</td>
+<td>$\pm0{,}42,\ \pm1{,}83$</td>
+<td>$0{,}18$ (0,1762)</td>
+<td>7,54 dB</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<p className="sub">Valeurs recalculées en Python (Lloyd-Max sur 500 itérations) : elles coïncident avec le cours.</p>
+
+<h3 id="4-5-compression-expansion-companding">4.5 Compression-expansion (companding)</h3>
+
+Au lieu de réduire le pas là où le signal est probable, on <b>dilate</b> ces zones par une fonction $C(x)$, on quantifie uniformément, puis on applique l'inverse (l'expanseur). Le résultat équivaut à un quantificateur non uniforme.
+
+$$
+\textbf{Loi }\mu\ (\text{Amérique du Nord, Japon}) :\quad C(x)=x_{\max}\,\frac{\ln\!\big(1+\mu|x|/x_{\max}\big)}{\ln(1+\mu)}\,\operatorname{sgn}(x),\qquad \mu=255\ \ (\mu=0 :\text{ uniforme}).
+$$
+
+$$
+\textbf{Loi }A\ (\text{Europe}) :\quad C(x)=\begin{cases}\dfrac{A|x|/x_{\max}}{1+\ln A}\,x_{\max}\operatorname{sgn}(x), & \dfrac{|x|}{x_{\max}}\le\dfrac1A\\[2mm] \dfrac{1+\ln(A|x|/x_{\max})}{1+\ln A}\,x_{\max}\operatorname{sgn}(x), & \dfrac1A\le\dfrac{|x|}{x_{\max}}\le1\end{cases}\qquad A=87{,}6.
+$$
+
+<h3 id="4-6-haute-rsolution">4.6 Haute résolution ($N\to\infty$)</h3>
+
+Quand les intervalles sont petits, $p_X$ y est presque constante et $\int_{\Delta(i)}(x-c_i)^2dx\approx\Delta(i)^3/12$, d'où :
+
+$$
+D\approx\sum_ip_X(c_i)\frac{\Delta(i)^3}{12}=\frac1{12}\,\mathbb E\big[\Delta^2\big].
+$$
+
+On pose $\alpha(i)=p_X(c_i)^{1/3}\Delta(i)$, dont la somme est constante, $\sum\alpha(i)\approx\int p_X^{1/3}$. Minimiser une somme de cubes à somme fixée impose des $\alpha(i)$ tous égaux, ce qui donne :
+
+<Thm>
+
+<b>Formule de Bennett :</b>
+
+$$
+D\approx\frac{1}{12N^2}\Big(\int p_X^{1/3}(x)\,dx\Big)^3=c_X\,\sigma_X^2\,2^{-2R},\qquad c_X=\frac1{12}\Big(\int p_U^{1/3}(u)\,du\Big)^3,
+$$
+
+où $U=X/\sigma_X$ est la version réduite. Le <b>facteur de forme</b> $c_X$ ne dépend que de la forme de la densité : $c_X=1$ pour une uniforme, $c_X=\frac{\sqrt3\,\pi}{2}\approx2{,}72$ pour une gaussienne.<br />
+À l'optimum, $p_X(c_i)\Delta(i)^3$ est constant, donc $\Delta(i)\propto p_X(c_i)^{-1/3}$.
+
+</Thm>
+
+<h4 id="compression-en-haute-rsolution-intgrale-">Compression en haute résolution : intégrale de Bennett</h4>
+
+Pour $|x|\le x_{\max}$, on a $\Delta(i)\approx\dfrac{2x_{\max}}{N\,C'(c_i)}$, d'où :
+
+$$
+D\approx\frac{x_{\max}^2}{3N^2}\int_{-x_{\max}}^{x_{\max}}\frac{p_X(x)}{C'(x)^2}\,dx.
+$$
+
+Le choix $C'(x)=\dfrac{x_{\max}}{\alpha|x|}$ donne $D=\dfrac{\alpha^2}{3N^2}\mathbb E[X^2]$, et donc $\text{SNR}=3N^2/\alpha^2$ <b>indépendant de la densité</b> : c'est la compression <b>logarithmique</b>, $C(x)\propto\operatorname{sgn}(x)\ln|x|$. Comme $\ln|x|$ diverge en 0, on raccorde une partie linéaire près de 0 : c'est l'origine des lois $\mu$ et $A$.
+
+<h2 id="quiz3">Mini-quiz de rappel</h2>
+
+<Exercice>
+
+<Enonce>
+
+1\. $x(t)=\cos(2\pi\,300t)$ est échantillonné à $f_e=400$ Hz. Quelle fréquence observe-t-on après reconstruction idéale ?
+
+</Enonce>
+
+<Corrige label="Réponse">
+
+Les répliques sont en $\pm300+400k$, et dans $[-200,200]$ on trouve $\pm100$ Hz. On observe donc 100 Hz : c'est du repliement.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice>
+
+<Enonce>
+
+2\. Combien de bits faut-il pour un SNR de quantification d'au moins 40 dB (source uniforme) ?
+
+</Enonce>
+
+<Corrige label="Réponse">
+
+Il faut $6{,}02R\ge40$, donc $R\ge 6{,}64$ : 7 bits.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice>
+
+<Enonce>
+
+3\. Pourquoi Lloyd-Max peut-il donner deux quantificateurs différents pour la même densité ?
+
+</Enonce>
+
+<Corrige label="Réponse">
+
+Les conditions sont seulement <b>nécessaires</b> : l'algorithme converge vers un minimum local qui dépend de l'initialisation (cas des densités multimodales).
+
+</Corrige>
+
+</Exercice>
+
+<a href="/signal/cours-ch2">Chapitre 2</a> · <a href="/signal/cours-ch4">Chapitre 4 — Signaux discrets</a>

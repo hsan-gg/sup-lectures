@@ -1,0 +1,394 @@
+export const metadata = {
+  title: "Ch. 4 — Signaux discrets déterministes",
+  description: "TFTD, TFD et sa forme matricielle, propriétés circulaires. En complément (TD 3) : FFT et transformée en Z.",
+};
+
+# Chapitre 4 — Analyse des signaux discrets déterministes
+
+<p className="sub">TFTD, TFD et sa forme matricielle, propriétés circulaires. En complément (TD 3) : FFT et transformée en Z.</p>
+
+<h2 id="famille">1. La famille des transformées</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Temps \\ Fréquence</th>
+<th>Fréquence continue</th>
+<th>Fréquence discrète</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><b>Temps continu</b></td>
+<td>TF (signal quelconque)</td>
+<td>Série de Fourier (signal périodique)</td>
+</tr>
+<tr>
+<td><b>Temps discret</b></td>
+<td>TFTD (spectre périodique)</td>
+<td>TFD / série de Fourier discrète (signal périodique) ; calcul rapide par FFT</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+Règle d'or : <b>discret dans un domaine ⇔ périodique dans l'autre</b>. Analogie : la transformée de Laplace est au temps continu ce que la transformée en Z est au temps discret.
+
+<h2 id="tftd">2. Transformée de Fourier à temps discret (TFTD)</h2>
+
+On part de $X_e(f)=\sum_nx(nT_e)e^{-j2\pi nT_ef}$ (chapitre 3), périodique de période $f_e$. En <b>fréquence réduite</b> $\nu=f/f_e=fT_e$, la période devient 1 :
+
+<Def>
+
+$$
+X(\nu)=\sum_{n=-\infty}^{+\infty}x[n]\,e^{-j2\pi n\nu},\qquad x[n]=\int_{-1/2}^{1/2}X(\nu)\,e^{j2\pi n\nu}\,d\nu=\int_0^1X(\nu)e^{j2\pi n\nu}d\nu.
+$$
+
+$X(\nu)$ est continue en $\nu$, de période 1, et on la représente sur $[-\frac12,\frac12[$ ou sur $[0,1[$.
+
+</Def>
+
+Lien avec le signal analogique (Poisson) : $X(\nu)=f_e\sum_kX_a\big((\nu-k)f_e\big)$.
+
+<h3 id="proprits">Propriétés</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Séquence</th>
+<th>TFTD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$ax[n]+by[n]$</td>
+<td>$aX(\nu)+bY(\nu)$</td>
+</tr>
+<tr>
+<td>$x[n-l]$</td>
+<td>$e^{-j2\pi l\nu}X(\nu)$</td>
+</tr>
+<tr>
+<td>$e^{j2\pi\nu_0n}x[n]$</td>
+<td>$X(\nu-\nu_0)$ (modulo 1)</td>
+</tr>
+<tr>
+<td>$x[-n]$, $x^*[n]$</td>
+<td>$X(-\nu)$, $X^*(-\nu)$</td>
+</tr>
+<tr>
+<td>$x$ réel</td>
+<td>$X(\nu)=X^*(-\nu)$ : on se limite à $[0,\frac12]$. Réel pair donne réel pair ; réel impair donne imaginaire impair</td>
+</tr>
+<tr>
+<td>$x[n]*y[n]=\sum_kx[k]y[n-k]$</td>
+<td>$X(\nu)\,Y(\nu)$</td>
+</tr>
+<tr>
+<td>$x[n]\,y[n]$</td>
+<td>$\int_{-1/2}^{1/2}X(u)Y(\nu-u)\,du$ (convolution périodique)</td>
+</tr>
+<tr>
+<td>Parseval</td>
+<td>$\sum_nx^*[n]y[n]=\int_{-1/2}^{1/2}X^*Y\,d\nu$ et $\sum|x[n]|^2=\int_{-1/2}^{1/2}|X(\nu)|^2d\nu$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="tftd-usuelles">TFTD usuelles</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Séquence</th>
+<th>TFTD (sur $[-\frac12,\frac12[$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\delta[n]$ ; $\delta[n-k]$</td>
+<td>$1$ ; $e^{-j2\pi k\nu}$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$\delta(\nu)$</td>
+</tr>
+<tr>
+<td>$e^{j2\pi\nu_0n}$, $|\nu_0|<\frac12$</td>
+<td>$\delta(\nu-\nu_0)$</td>
+</tr>
+<tr>
+<td>$\cos(2\pi\nu_0n)$</td>
+<td>$\frac12\delta(\nu-\nu_0)+\frac12\delta(\nu+\nu_0)$</td>
+</tr>
+<tr>
+<td>$a^nu[n]$, $|a|<1$</td>
+<td>$\dfrac{1}{1-ae^{-j2\pi\nu}}$</td>
+</tr>
+<tr>
+<td>$(n+1)a^nu[n]$, $|a|<1$</td>
+<td>$\dfrac{1}{(1-ae^{-j2\pi\nu})^2}$</td>
+</tr>
+<tr>
+<td>$\operatorname{rect}_N[n]$ (1 pour $0\le n\le N-1$)</td>
+<td>$e^{-j\pi(N-1)\nu}\dfrac{\sin(\pi N\nu)}{\sin(\pi\nu)}$</td>
+</tr>
+<tr>
+<td>Porte centrée $|n|\le\frac{N-1}{2}$ ($N$ impair)</td>
+<td>$\dfrac{\sin(\pi N\nu)}{\sin(\pi\nu)}$ (noyau de Dirichlet)</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le noyau de Dirichlet vaut $N$ en $\nu=0$, s'annule en $\nu=k/N$, et son lobe principal est de largeur $2/N$. C'est le « sinc périodique » du discret.
+
+<Note>
+
+<b>Astuce pour les TFTD inverses :</b> si $X(\nu)$ est un polynôme trigonométrique, on développe en exponentielles. Par exemple $\cos(10\pi\nu)=\frac12e^{j2\pi5\nu}+\frac12e^{-j2\pi5\nu}$, donc $x[n]=\frac12\delta[n+5]+\frac12\delta[n-5]$ (TD 3, exercice 2).
+
+</Note>
+
+<h2 id="tfd">3. Transformée de Fourier discrète (TFD)</h2>
+
+<h3 id="3-1-construction">3.1 Construction</h3>
+
+Un calculateur a deux limites : il ne peut traiter qu'un nombre <b>fini</b> $N$ d'échantillons, et seulement un nombre fini de fréquences.
+
+1. On tronque : $X(f)\approx\sum_{n=0}^{N-1}x(nT_e)e^{-j2\pi nfT_e}$.
+2. On échantillonne en fréquence avec le pas $\Delta f=\dfrac{1}{NT_e}=\dfrac{f_e}{N}$ : $X\big(\frac{k}{NT_e}\big)=\sum_{n=0}^{N-1}x(nT_e)e^{-j2\pi nk/N}$. Cette suite est <b>périodique de période $N$</b> en $k$.
+
+<b>Interprétation.</b> Échantillonner en fréquence au pas $1/NT_e$ revient (Plancherel) à <b>périodiser en temps</b> avec la période $NT_e$ :
+
+$$
+X_{ee}(f)=X_e(f)\,\Sha_{1/NT_e}(f)\ \Longleftrightarrow\ x_{ee}(t)=NT_e\sum_nx_e(t-nNT_e).
+$$
+
+<Thm>
+
+Si le signal a $L$ échantillons, on le récupère à partir des $N$ échantillons de son spectre <b>si et seulement si $L\le N$</b> (pas de recouvrement temporel). Si $L>N$, les répétitions se chevauchent et le signal est perdu.
+
+</Thm>
+
+<Figure src="/signal/fig-tfd.png" alt="TFD comme échantillonnage de la TFTD" width={1344} height={756}>La TFD sur $N$ points échantillonne la TFTD aux fréquences $\nu=k/N$.</Figure>
+
+<h3 id="3-2-dfinition">3.2 Définition</h3>
+
+<Def>
+
+Avec $W_N=e^{-j2\pi/N}$ :
+
+$$
+X[k]=\sum_{n=0}^{N-1}x[n]\,W_N^{nk},\qquad x[n]=\frac1N\sum_{k=0}^{N-1}X[k]\,W_N^{-nk},\qquad 0\le n,k\le N-1.
+$$
+
+Ici $x[n]$ et $X[k]$ sont vues comme des suites <b>périodiques</b> de période $N$.
+
+</Def>
+
+<h3 id="3-3-forme-matricielle">3.3 Forme matricielle</h3>
+
+$$
+\mathbf X=\mathbf W_N\mathbf x,\qquad [\mathbf W_N]_{k,n}=W_N^{kn},\qquad \mathbf W_N^{-1}=\frac1N\mathbf W_N^{H}=\frac1N\mathbf W_N^{*}.
+$$
+
+$\mathbf W_N$ est symétrique et $\frac{1}{\sqrt N}\mathbf W_N$ est unitaire. Pour $N=4$, $W_4=-j$ :
+
+$$
+\mathbf W_4=\begin{pmatrix}1&1&1&1\\1&-j&-1&j\\1&-1&1&-1\\1&j&-1&-j\end{pmatrix}.
+$$
+
+<Note>
+
+<b>Exemple (examen 2023) :</b> pour $x=[1,1,1,-1]$, on obtient $X=\mathbf W_4x=[2,\,-2j,\,2,\,2j]$. Vérification par Parseval : $\sum|x|^2=4$ et $\frac14\sum|X|^2=\frac{4+4+4+4}{4}=4$.
+
+</Note>
+
+<h3 id="3-4-proprits-tout-est-modulo">3.4 Propriétés (tout est modulo $N$)</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Séquence</th>
+<th>TFD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$x[-n]=x[N-n]$</td>
+<td>$X[-k]=X[N-k]$</td>
+</tr>
+<tr>
+<td>Décalage <b>circulaire</b> $x[(n-l)\bmod N]$</td>
+<td>$W_N^{lk}X[k]$</td>
+</tr>
+<tr>
+<td>$W_N^{-ln}x[n]=e^{j2\pi ln/N}x[n]$</td>
+<td>$X[k-l]$ (décalage circulaire en fréquence)</td>
+</tr>
+<tr>
+<td>Convolution <b>circulaire</b> $\sum_{l=0}^{N-1}x[l]\,y[(n-l)\bmod N]$</td>
+<td>$X[k]\,Y[k]$</td>
+</tr>
+<tr>
+<td>$x^*[n]$</td>
+<td>$X^*[-k]$</td>
+</tr>
+<tr>
+<td>Corrélation circulaire $\sum_n x^*[n]y[(n+l)\bmod N]$</td>
+<td>$X^*[k]\,Y[k]$</td>
+</tr>
+<tr>
+<td>$x$ réel</td>
+<td>$X[k]=X^*[N-k]$ ($\Re$ pair, $\Im$ impair)</td>
+</tr>
+<tr>
+<td>$x$ imaginaire pur</td>
+<td>$X[k]=-X^*[N-k]$</td>
+</tr>
+<tr>
+<td>Parseval</td>
+<td>$\sum x^*[n]y[n]=\frac1N\sum X^*[k]Y[k]$ et $\sum|x[n]|^2=\frac1N\sum|X[k]|^2$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Piege>
+
+Le produit $X[k]Y[k]$ correspond à une convolution <b>circulaire</b>, pas linéaire. Pour obtenir la convolution linéaire de deux suites de longueurs $L_1$ et $L_2$ par TFD, il faut compléter par des zéros jusqu'à $N\ge L_1+L_2-1$.
+
+</Piege>
+
+<h2 id="fft">4. FFT (complément, TD 3)</h2>
+
+Le calcul direct de la TFD coûte $N^2$ multiplications complexes. L'algorithme de Cooley-Tukey à <b>entrelacement temporel</b> (radix 2) sépare les indices pairs et impairs :
+
+$$
+f_0[n]=x[2n],\quad f_1[n]=x[2n+1]\ \ (M=N/2)\ \Longrightarrow\ X[k]=F_0[k]+W_N^k\,F_1[k],\qquad X[k+M]=F_0[k]-W_N^k\,F_1[k],
+$$
+
+pour $0\le k<M$, en utilisant $W_N^{2nk}=W_M^{nk}$ et $W_N^{k+M}=-W_N^k$. Ce « papillon » appliqué récursivement donne un coût de $\frac N2\log_2N$ multiplications. Voir le <a href="/signal/td3#ex6">TD 3, exercice 6</a>.
+
+<h2 id="tz">5. Transformée en Z (complément, TD 3)</h2>
+
+<Def>
+
+$$
+X(z)=\sum_{n=-\infty}^{+\infty}x[n]\,z^{-n},
+$$
+
+définie sur une <b>région de convergence</b> (RDC) de la forme d'un anneau $r_1<|z|<r_2$. On a $X(\nu)=X(z)\big|_{z=e^{j2\pi\nu}}$ : la TFTD existe (au sens usuel) si la RDC contient le <b>cercle unité</b>.
+
+</Def>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Séquence</th>
+<th>$X(z)$</th>
+<th>RDC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\delta[n-k]$</td>
+<td>$z^{-k}$</td>
+<td>$\mathbb C$ (sauf 0 ou $\infty$)</td>
+</tr>
+<tr>
+<td>$a^nu[n]$</td>
+<td>$\dfrac{1}{1-az^{-1}}$</td>
+<td>$|z|>|a|$</td>
+</tr>
+<tr>
+<td>$-a^nu[-n-1]$</td>
+<td>$\dfrac{1}{1-az^{-1}}$</td>
+<td>$|z|<|a|$</td>
+</tr>
+<tr>
+<td>$na^nu[n]$</td>
+<td>$\dfrac{az^{-1}}{(1-az^{-1})^2}$</td>
+<td>$|z|>|a|$</td>
+</tr>
+<tr>
+<td>$\cos(\omega n)u[n]$</td>
+<td>$\dfrac{1-z^{-1}\cos\omega}{1-2z^{-1}\cos\omega+z^{-2}}$</td>
+<td>$|z|>1$</td>
+</tr>
+<tr>
+<td>$\sin(\omega n)u[n]$</td>
+<td>$\dfrac{z^{-1}\sin\omega}{1-2z^{-1}\cos\omega+z^{-2}}$</td>
+<td>$|z|>1$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Propriétés</b> : retard $x[n-k]\to z^{-k}X(z)$ ; $a^nx[n]\to X(z/a)$ ; $nx[n]\to -z\,X'(z)$ ; convolution $\to$ produit.
+
+<b>Inversion</b> : on décompose en éléments simples en $z^{-1}$, puis on choisit pour chaque pôle la séquence causale ou anti-causale selon la RDC. Une séquence <b>causale</b> a une RDC <b>extérieure</b> au plus grand pôle ; une séquence anti-causale a une RDC intérieure au plus petit pôle.
+
+<Piege>
+
+La même expression $X(z)$ correspond à des signaux différents selon la RDC. Il faut toujours préciser la RDC.
+
+</Piege>
+
+<h2 id="quiz4">Mini-quiz de rappel</h2>
+
+<Exercice>
+
+<Enonce>
+
+1\. TFD sur 8 points de $x[n]=e^{j2\pi 3n/8}$ ?
+
+</Enonce>
+
+<Corrige label="Réponse">
+
+$X[k]=8\,\delta[k-3]$ : une seule raie, en $k=3$.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice>
+
+<Enonce>
+
+2\. Un signal de 300 échantillons, avec une TFD sur 256 points : peut-on le reconstruire ?
+
+</Enonce>
+
+<Corrige label="Réponse">
+
+Non, car $L=300>N=256$ et la périodisation temporelle recouvre le signal. Il faut $N\ge300$, par exemple 512 points avec des zéros.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice>
+
+<Enonce>
+
+3\. Que vaut $\sum_{n}x[n]$ en fonction de la TFTD ? Et de la TFD ?
+
+</Enonce>
+
+<Corrige label="Réponse">
+
+$X(\nu=0)$ pour la TFTD, $X[0]$ pour la TFD (si le support est inclus dans $[0,N-1]$).
+
+</Corrige>
+
+</Exercice>
+
+<a href="/signal/cours-ch3">Chapitre 3</a> · <a href="/signal/td1">TD 1</a>

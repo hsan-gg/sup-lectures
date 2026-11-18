@@ -1,0 +1,106 @@
+export const metadata = {
+  title: "DS 2016",
+  description: "Fichier partagé : l'exercice « ECH 5 » et les exercices 2 et 3.",
+};
+
+# DS 2016 — Fourier, échantillonnage, direction d'arrivée
+
+<p className="sub">Fichier partagé : l'exercice « ECH 5 » et les exercices 2 et 3.</p>
+
+<SolTools />
+
+<Exercice page="signal/exam-2016" id="ech5">
+
+<h3 id="ech5">Exercice ECH 5 — Somme de sinusoïdes</h3>
+
+<Enonce>
+
+$x_a(t)=2\cos(100\pi t)+5\sin(250\pi t+\frac\pi6)-4\cos(380\pi t)+16\sin(600\pi t+\frac\pi4)$. (1) $f_{e\min}$ ; (2) spectres d'amplitude et de phase pour $f_e=3f_{e\min}$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Les fréquences sont 50, 125, 190 et 300 Hz, donc $f_{e\min}=2\times300=600$ Hz.
+
+<b>2.</b> $f_e=1800$ Hz. Les raies du signal analogique (pour $f>0$, la raie en $-f$ est conjuguée) sont :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>$f$ (Hz)</th>
+<th>50</th>
+<th>125</th>
+<th>190</th>
+<th>300</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amplitude $|c|$</td>
+<td>1</td>
+<td>2,5</td>
+<td>2</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Phase en $+f$</td>
+<td>0</td>
+<td>$\frac\pi6-\frac\pi2=-\frac\pi3$</td>
+<td>$\pi$</td>
+<td>$\frac\pi4-\frac\pi2=-\frac\pi4$</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le signal échantillonné reproduit ces raies (multipliées par $f_e$) autour de chaque $kf_e$ : en $\pm f+1800k$. Il n'y a pas de repliement, car $300<900$ Hz.
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/exam-2016" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Créneau biphasé et triangle</h3>
+
+<Enonce>
+
+$x=+1$ sur $[-200,0]$ et $-1$ sur $[0,200]$ ; $y$ est un triangle de sommet 1 en 0 et de base $[-200,200]$.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $x(t-t_0)\leftrightarrow X(f)e^{-j2\pi ft_0}$, et $\int_{-\infty}^tx\leftrightarrow\frac{X(f)}{j2\pi f}$ (+ $\frac12X(0)\delta(f)$ si l'aire est non nulle).
+
+<b>2.</b> $x'=\delta(t+200)-2\delta(t)+\delta(t-200)$, donc $j2\pi fX=2\cos(400\pi f)-2=-4\sin^2(200\pi f)$ et
+
+$$
+X(f)=\frac{2j\sin^2(200\pi f)}{\pi f}=400j\operatorname{sinc}(200f)\sin(200\pi f).
+$$
+
+<b>3.</b> $y(t)=\dfrac1\Delta\displaystyle\int_{-\infty}^tx(u)\,du$ avec $\Delta=200$.
+
+<b>4.</b> L'aire de $x$ est nulle, donc $Y=\dfrac{X}{j2\pi f\Delta}=\dfrac{\sin^2(200\pi f)}{200\pi^2f^2}=200\operatorname{sinc}^2(200f)$. On retrouve bien la TF du triangle $\operatorname{tri}(t/200)$. ✔
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/exam-2016" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Direction d'arrivée par intercorrélation</h3>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> La différence de trajet vaut $d\sin\theta$ ($\theta$ mesuré par rapport à la normale à l'axe des capteurs), donc $t_0=\dfrac{d\sin\theta}{V}$.
+
+<b>2.</b> $R_{12}(\tau)=\int x(t)\,x(t-t_0+\tau)\,dt=\Gamma_{xx}(\tau-t_0)=\operatorname{tri}(\tau-t_0)$ : un triangle de sommet 1 en $\tau=t_0$, de base $[t_0-1,t_0+1]$.
+
+<b>3.</b> On repère l'abscisse du maximum de $R_{12}$, ce qui donne $t_0$, puis $\theta=\arcsin\big(\frac{Vt_0}{d}\big)$. Il faut $|Vt_0|\le d$.
+
+</Corrige>
+
+</Exercice>
