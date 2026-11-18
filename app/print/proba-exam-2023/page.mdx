@@ -48,6 +48,50 @@ iii. $A$ et $B$ sont gaussiennes, mais $A+B$ a un atome en $0$ (probabilité $\f
 
 </Exercice>
 
+<Exercice page="proba/exam-2023" id="ex1bis">
+
+<h3 id="ex1bis">Exercice 1 bis — Variante de l'exercice 1 (second sujet 2022/2023)</h3>
+
+<Enonce>
+
+Autre version du sujet, dans le Drive : $X=(X_1,X_2,X_3)^T$ gaussien centré de covariance $A=\begin{pmatrix}3&1&0\\1&2&0\\0&0&1\end{pmatrix}$. (1) $X_3$ et $X_1$, $X_3$ et $X_2$ ; (2) loi de $(X_1,X_3)$ ; (3) $Z=X_2+aX_1$ : $(X_2,Z)$ gaussien, $a$ pour que $X_2$ et $Z$ soient indépendantes, $E[X_1\mid X_2=x_2]$, fonction caractéristique de $X_1\mid X_2=x_2$ en fonction de celle de $Z$, loi conditionnelle. (L'exercice 2 de ce fichier est vide ; les exercices 3 et 4 sont identiques à ceux du sujet traité ci-dessus.)
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $A_{13}=A_{23}=0$ : $X_3$ est décorrélée de $X_1$ et de $X_2$, donc <b>indépendante</b> de chacune (et de $(X_1,X_2)$).
+
+<b>2.</b> $(X_1,X_3)\sim\mathcal N\big(0,\operatorname{diag}(3,1)\big)$ (sous-vecteur gaussien de composantes indépendantes).
+
+<b>3.(a)</b> $(X_2,Z)^T=\begin{pmatrix}0&1&0\\a&1&0\end{pmatrix}X$ est une transformation linéaire du vecteur gaussien $X$ : gaussien pour tout $a\in\mathbb R$.
+
+<b>3.(b)</b> $\operatorname{cov}(X_2,Z)=\operatorname{var}X_2+a\operatorname{cov}(X_1,X_2)=2+a=0$ donne $a=-2$.
+
+<b>3.(c)</b> $E[X_1\mid X_2=x_2]=\dfrac{C_{12}}{C_{22}}x_2=\dfrac{x_2}{2}$.
+
+<b>3.(d)</b> Avec $a=-2$, $Z=X_2-2X_1$ est indépendante de $X_2$ et $X_1=\frac{X_2-Z}2$. Sachant $X_2=x_2$ : $X_1=\frac{x_2-Z}{2}$, donc
+
+$$
+\Phi_{X_1\mid X_2=x_2}(w)=E\Big[e^{iw\frac{x_2-Z}{2}}\Big]=e^{iw\,x_2/2}\;\Phi_Z\Big(-\frac w2\Big).
+$$
+
+<b>3.(e)</b> $\operatorname{var}Z=2+4\cdot3-4\cdot1=10$, donc $\Phi_Z(u)=e^{-5u^2}$ et $\Phi_Z(-\frac w2)=e^{-5w^2/4}$ :
+
+$$
+\Phi_{X_1\mid X_2=x_2}(w)=\exp\Big(i\,\frac{x_2}{2}w-\frac54w^2\Big),\qquad X_1\mid X_2=x_2\sim\mathcal N\Big(\frac{x_2}2,\ \frac52\Big),
+$$
+
+ce que confirme la formule $C_{11}-\frac{C_{12}^2}{C_{22}}=3-\frac12=\frac52$.
+
+<Reponse>$X_3$ indépendante de $X_1$ et $X_2$ ; $(X_1,X_3)\sim\mathcal N(0,\operatorname{diag}(3,1))$ ; $a=-2$ ; $E[X_1\mid X_2=x_2]=\frac{x_2}2$ ; $X_1\mid X_2=x_2\sim\mathcal N(\frac{x_2}2,\frac52)$.</Reponse>
+
+<Methode>Rendre $X_2$ et $Z$ indépendantes en annulant leur covariance, puis exprimer $X_1$ comme combinaison de $X_2$ et $Z$ pour passer de la fonction caractéristique de $Z$ à celle de la loi conditionnelle.</Methode>
+
+</Corrige>
+
+</Exercice>
+
 <Exercice page="proba/exam-2023" id="ex2">
 
 <h3 id="ex2">Exercice 2 — Convergences (loi exponentielle décalée)</h3>

@@ -4,7 +4,7 @@ export const metadata = {
 
 # TD 5 — Processus stochastiques — corrigé
 
-<p className="sub">Probabilités INDP1 (Sup'Com, 2021/2022). L'énoncé saute l'exercice 3. Corrigé rédigé à partir de l'énoncé et vérifié numériquement.</p>
+<p className="sub">Probabilités INDP1 (Sup'Com, 2021/2022). Le fichier de 2021/2022 saute l'exercice 3, traité ici d'après la version 2020/2021. Corrigé rédigé à partir de l'énoncé et vérifié numériquement.</p>
 
 <Exercice page="proba/td5" id="ex1">
 
@@ -59,6 +59,39 @@ Le processus est donc <b>ergodique pour la moyenne si $f_0\notin\mathbb Z$</b>. 
 <Reponse>Ergodique pour la moyenne si $f_0\notin\mathbb Z$ (moyenne temporelle $0=m_X$) ; non ergodique si $f_0\in\mathbb Z$.</Reponse>
 
 <Methode>Calculer la moyenne temporelle par somme géométrique, la comparer à $m_X$ ; si elle dépend de $\theta$, il n'y a pas ergodicité.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba/td5" id="ex3">
+
+<h3 id="ex3">Exercice 3 (version 2020/2021 du TD) — Autocorrélation en puissance</h3>
+
+<Enonce>
+
+$X(t)$ centré, SSL, d'autocorrélation $C_{XX}(\tau)=A(a+|\tau|)^b$ avec $A,b$ réels non nuls et $a\in\mathbb R_+$. Conditions sur $A$ et $b$ pour que $C_{XX}$ soit une autocorrélation ; ergodicité pour la moyenne.
+
+</Enonce>
+
+<Corrige label="Corrigé">
+
+<b>Remarque.</b> Cet exercice figure dans la version 2020/2021 du TD (fichier du dossier de Saif) mais pas dans le fichier de 2021/2022 ; il sert pour les examens.
+
+<b>1.</b> Une autocorrélation d'un processus réel SSL est réelle, paire, maximale en $0$ ($|C(\tau)|\le C(0)=P_X\ge0$) et de transformée de Fourier positive.
+
+- Il faut $a>0$ : pour $a=0$, $C(\tau)=A|\tau|^b$ est infinie en $0$ si $b<0$ (puissance infinie) et nulle en $0$ mais non bornée ailleurs si $b>0$.
+- $C(0)=Aa^b>0$ impose $A>0$.
+- $|C(\tau)|\le C(0)$ pour tout $\tau$ impose $(a+|\tau|)^b\le a^b$, soit $b<0$ ($b>0$ ferait croître $C$).
+- Pour $A>0$, $a>0$, $b<0$, la fonction $\tau\mapsto A(a+|\tau|)^b$ est paire, convexe et décroissante sur $[0,+\infty[$ et tend vers $0$ : par le critère de Pólya, c'est une fonction de type positif, donc une autocorrélation valide (valeurs de la TF vérifiées numériquement positives pour $a=1$, $b=-1$).
+
+<b>2.</b> Le processus est centré, donc $m_X=0$. Pour un processus SSL, la moyenne temporelle converge vers $m_X$ si (condition de Slutsky) $\frac1T\int_0^TC_{XX}(\tau)\,d\tau\to0$. Ici $C_{XX}(\tau)\to0$ quand $\tau\to\infty$ ($b<0$), donc sa moyenne de Cesàro tend vers $0$ (même pour $b\ge-1$ où l'intégrale diverge : par exemple $\frac{\ln(1+T)}T\to0$ pour $b=-1$). Le processus est <b>ergodique pour la moyenne</b>.
+
+(Le critère de Slutsky n'est pas dans les diapositives ; il exprime que la variance de la moyenne temporelle tend vers $0$.)
+
+<Reponse>$A>0$, $a>0$, $b<0$ ; $X$ est ergodique pour la moyenne car $C_{XX}(\tau)\to0$.</Reponse>
+
+<Methode>Vérifier symétrie, maximum en $0$ (signes de $A$, $b$) et positivité spectrale (Pólya pour une fonction convexe décroissante) ; pour l'ergodicité de la moyenne, regarder si l'autocovariance tend vers $0$.</Methode>
 
 </Corrige>
 
