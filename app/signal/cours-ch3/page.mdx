@@ -88,7 +88,11 @@ Ce filtre est <b>irréalisable</b> : sa réponse impulsionnelle est non causale,
 <h3 id="2-2-reconstructeur-en-escalier-bloqueur-d-ordre">2.2 Reconstructeur en escalier (bloqueur d'ordre 0)</h3>
 
 $$
-h(t)=\operatorname{rect}\!\Big(\frac{t-T_e/2}{T_e}\Big)\ \ (1\text{ sur }[0,T_e[),\qquad H(f)=T_e\,\operatorname{sinc}(fT_e)\,e^{-j\pi fT_e}.
+h(t)=\operatorname{rect}\!\Big(\frac{t-T_e/2}{T_e}\Big)\ \ (1\text{ sur }[0,T_e[)
+$$
+
+$$
+H(f)=T_e\,\operatorname{sinc}(fT_e)\,e^{-j\pi fT_e}.
 $$
 
 - $|H|$ s'annule en $kf_e$ ($k\ne0$), au centre des répliques, mais il ne les élimine <b>pas complètement</b>.
@@ -260,13 +264,19 @@ Elle est très utile aux examens (2023, Boujemaa, exponentielle).
 
 Au lieu de réduire le pas là où le signal est probable, on <b>dilate</b> ces zones par une fonction $C(x)$, on quantifie uniformément, puis on applique l'inverse (l'expanseur). Le résultat équivaut à un quantificateur non uniforme.
 
-$$
-\textbf{Loi }\mu\ (\text{Amérique du Nord, Japon}) :\quad C(x)=x_{\max}\,\frac{\ln\!\big(1+\mu|x|/x_{\max}\big)}{\ln(1+\mu)}\,\operatorname{sgn}(x),\qquad \mu=255\ \ (\mu=0 :\text{ uniforme}).
-$$
+<b>Loi $\mu$</b> (Amérique du Nord, Japon) :
 
 $$
-\textbf{Loi }A\ (\text{Europe}) :\quad C(x)=\begin{cases}\dfrac{A|x|/x_{\max}}{1+\ln A}\,x_{\max}\operatorname{sgn}(x), & \dfrac{|x|}{x_{\max}}\le\dfrac1A\\[2mm] \dfrac{1+\ln(A|x|/x_{\max})}{1+\ln A}\,x_{\max}\operatorname{sgn}(x), & \dfrac1A\le\dfrac{|x|}{x_{\max}}\le1\end{cases}\qquad A=87{,}6.
+C(x)=x_{\max}\,\frac{\ln\!\big(1+\mu|x|/x_{\max}\big)}{\ln(1+\mu)}\,\operatorname{sgn}(x),\qquad \mu=255\ \ (\mu=0 :\text{ uniforme}).
 $$
+
+<b>Loi $A$</b> (Europe) :
+
+$$
+C(x)=x_{\max}\operatorname{sgn}(x)\begin{cases}\frac{A|x|/x_{\max}}{1+\ln A}, & \frac{|x|}{x_{\max}}\le\frac1A\\[2mm] \frac{1+\ln(A|x|/x_{\max})}{1+\ln A}, & \frac1A\le\frac{|x|}{x_{\max}}\le1\end{cases}
+$$
+
+avec $A=87{,}6$.
 
 <h3 id="4-6-haute-resolution">4.6 Haute résolution ($N\to\infty$)</h3>
 

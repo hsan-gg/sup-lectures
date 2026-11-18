@@ -173,7 +173,11 @@ Pour $x(t)$ périodique de période $T$, de fréquence fondamentale $F=1/T$ et d
 <Def>
 
 $$
-X_n=\frac1T\int_{t_0}^{t_0+T}x(t)\,e^{-j2\pi nFt}\,dt,\qquad x(t)=\sum_{n=-\infty}^{+\infty}X_n\,e^{j2\pi nFt}.
+X_n=\frac1T\int_{t_0}^{t_0+T}x(t)\,e^{-j2\pi nFt}\,dt
+$$
+
+$$
+x(t)=\sum_{n=-\infty}^{+\infty}X_n\,e^{j2\pi nFt}.
 $$
 
 $X_0=\frac1T\int_T x(t)\,dt$ est la <b>valeur moyenne</b>.
@@ -234,7 +238,11 @@ $$
 On prend la portion $x(t,T)=x(t)\operatorname{rect}(t/T)$ et on la périodise. Quand $T\to\infty$, on a $F=1/T\to df$, $nF\to f$, et la somme $\sum_n F(\cdots)$ devient une intégrale :
 
 $$
-x(t)=\lim_{T\to\infty}\sum_n F\Big[\int_{-T/2}^{T/2}x(s,T)e^{-j2\pi nFs}ds\Big]e^{j2\pi nFt}=\int_{-\infty}^{+\infty}\underbrace{\Big[\int x(s)e^{-j2\pi fs}ds\Big]}_{X(f)}e^{j2\pi ft}\,df.
+x(t)=\lim_{T\to\infty}\sum_n F\Big[\int_{-T/2}^{T/2}x(s,T)e^{-j2\pi nFs}ds\Big]e^{j2\pi nFt}
+$$
+
+$$
+=\int_{-\infty}^{+\infty}\underbrace{\Big[\int x(s)e^{-j2\pi fs}ds\Big]}_{X(f)}e^{j2\pi ft}\,df.
 $$
 
 <Def>

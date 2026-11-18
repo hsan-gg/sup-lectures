@@ -584,10 +584,15 @@ kbd {
   font-size: 1.08em;
 }
 .prose .katex-display {
-  overflow-x: auto;
-  overflow-y: hidden;
   padding: 4px 0;
-  margin: 12px 0;
+  margin: 18px 0;
+}
+/* pas de défilement horizontal : une formule longue passe à la ligne après =, +, - ou ≤ */
+.prose .katex-display > .katex {
+  white-space: normal;
+}
+.prose .katex-display > .katex > .katex-html {
+  display: block;
 }
 .res {
   display: inline-block;
@@ -1461,6 +1466,9 @@ a.tile:focus-visible {
 @media (max-width: 520px) {
   .brand-txt {
     display: none;
+  }
+  .prose .katex-display {
+    font-size: 0.86em;
   }
 }
 @media (max-width: 860px) {
