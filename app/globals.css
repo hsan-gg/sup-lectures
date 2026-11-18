@@ -1460,6 +1460,14 @@ details.sol[open] > summary::before {
   font-size: 14px;
 }
 
+/* ---------- fiches ---------- */
+.fiche + .fiche {
+  margin-top: 30px;
+}
+.fiche > h2:first-child {
+  margin-top: 20px;
+}
+
 /* ---------- pied de page ---------- */
 .site-foot {
   padding: 18px 20px 28px;
@@ -1605,6 +1613,13 @@ details.sol[open] > summary::before {
   }
   .hint[hidden] {
     display: block !important;
+  }
+  .fiche {
+    break-after: page;
+    font-size: 10pt;
+  }
+  .fiche h2 {
+    margin-top: 0;
   }
   .ex,
   .callout,

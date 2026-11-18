@@ -28,6 +28,7 @@ import { AutocorrDemo } from "@/components/demos/AutocorrDemo";
 import { FourierDemo } from "@/components/demos/FourierDemo";
 import { DftDemo } from "@/components/demos/DftDemo";
 import { QuantizerDemo } from "@/components/demos/QuantizerDemo";
+import { ExamTimer } from "@/components/ExamTimer";
 
 const components: MDXComponents = {
   Def,
@@ -57,6 +58,7 @@ const components: MDXComponents = {
   FourierDemo,
   DftDemo,
   QuantizerDemo,
+  ExamTimer,
 };
 
 export function useMDXComponents(inherited: MDXComponents = {}): MDXComponents {

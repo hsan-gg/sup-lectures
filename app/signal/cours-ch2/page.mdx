@@ -9,7 +9,7 @@ export const metadata = {
 
 <h2 id="correlation">1. Corrélation des signaux</h2>
 
-<h3 id="1-1-signaux-nergie-finie">1.1 Signaux à énergie finie</h3>
+<h3 id="1-1-signaux-a-energie-finie">1.1 Signaux à énergie finie</h3>
 
 <Def>
 
@@ -35,19 +35,21 @@ La convention de Siala place la conjugaison sur le <b>premier</b> signal et le d
 
 </Piege>
 
-<h4 id="proprits">Propriétés</h4>
+<h4 id="proprietes">Propriétés</h4>
 
 - <b>Symétrie hermitienne</b> : $\Gamma_{xx}(-\tau)=\Gamma_{xx}^*(\tau)$ et $\Gamma_{xy}(-\tau)=\Gamma_{yx}^*(\tau)$. La partie réelle de $\Gamma_{xx}$ est paire, sa partie imaginaire est impaire.
 - Si $x$ est <b>réel</b>, $\Gamma_{xx}$ est <b>réelle et paire</b>.
 - <b>Valeur à l'origine</b> : $\Gamma_{xx}(0)=\int|x(t)|^2dt=E_x$.
 - <b>Cauchy-Schwarz</b> : $|\Gamma_{xy}(\tau)|^2\le \Gamma_{xx}(0)\,\Gamma_{yy}(0)=E_xE_y$, donc $|\Gamma_{xx}(\tau)|\le\Gamma_{xx}(0)=E_x$. Le module est <b>maximal en 0</b>.
 
-<h4 id="interprtations">Interprétations</h4>
+<h4 id="interpretations">Interprétations</h4>
 
 1. <b>Projection</b> : le produit scalaire mesure la ressemblance d'orientation de deux vecteurs. $\Gamma_{xy}(\tau)$ mesure la <b>similitude de forme</b> entre $x$ et $y$ décalé de $\tau$. Là où $\Gamma_{xy}(\tau)=0$, les signaux sont orthogonaux (non corrélés).
 2. <b>Distance</b> : $d^2(x,y_\tau)=\|y_\tau-x\|^2=\Gamma_{xx}(0)+\Gamma_{yy}(0)-2\,\Re\{\Gamma_{xy}(\tau)\}$. Pour l'autocorrélation, $d^2(x,x_\tau)=2\big(\Gamma_{xx}(0)-\Re\{\Gamma_{xx}(\tau)\}\big)$. La corrélation est maximale quand la distance est minimale, ce qui explique son usage pour le <b>radar</b>, la synchronisation et la détection de période (cf. l'autocorrélation du <i>Beau Danube bleu</i> dans le cours).
 
-<h3 id="1-2-signaux-puissance-finie">1.2 Signaux à puissance finie</h3>
+<AutocorrDemo />
+
+<h3 id="1-2-signaux-a-puissance-finie">1.2 Signaux à puissance finie</h3>
 
 $$
 \Gamma_{xy}(\tau)=\lim_{S\to\infty}\frac1S\int_{-S/2}^{S/2}x^*(t)\,y(t+\tau)\,dt,\qquad \Gamma_{xx}(0)=P_x.
@@ -91,7 +93,7 @@ $$
 
 <ConvolutionDemo />
 
-<h3 id="proprits">Propriétés</h3>
+<h3 id="proprietes-2">Propriétés</h3>
 
 <TableWrap>
 <table>
@@ -140,7 +142,7 @@ L'inclusion du support peut être stricte. Contre-exemple du cours : avec $x(t)=
 
 </Piege>
 
-<h3 id="convolution-de-signaux-priodiques-et-con">Convolution de signaux périodiques et convolution circulaire</h3>
+<h3 id="convolution-de-signaux-periodiques-et-convolutio">Convolution de signaux périodiques et convolution circulaire</h3>
 
 Pour deux signaux de même période $T$, l'intégrale diverge. On définit alors :
 
@@ -150,7 +152,7 @@ $$
 
 Le résultat est périodique de période $T$. Avec les motifs $x_T, y_T$ (restrictions à $[0,T[$), on obtient la <b>convolution circulaire</b> : $(x*y)(t)=\frac1T(x_T\circledast y_T)(t)$.
 
-<h3 id="corrlation-et-convolution">Corrélation et convolution</h3>
+<h3 id="correlation-et-convolution">Corrélation et convolution</h3>
 
 <Thm>
 
@@ -227,7 +229,7 @@ $$
 
 <h2 id="tf">4. Transformée de Fourier</h2>
 
-<h3 id="4-1-de-la-srie-la-transforme">4.1 De la série à la transformée</h3>
+<h3 id="4-1-de-la-serie-a-la-transformee">4.1 De la série à la transformée</h3>
 
 On prend la portion $x(t,T)=x(t)\operatorname{rect}(t/T)$ et on la périodise. Quand $T\to\infty$, on a $F=1/T\to df$, $nF\to f$, et la somme $\sum_n F(\cdots)$ devient une intégrale :
 
@@ -247,7 +249,7 @@ $|X(f)|$ est le <b>spectre d'amplitude</b>, $\varphi(f)=\arg X(f)$ le <b>spectre
 
 <b>Existence</b> : tout signal de carré intégrable (énergie finie) a une TF de carré intégrable. C'est une condition suffisante mais pas nécessaire : au sens des distributions, $\delta$, le peigne, les sinusoïdes et les signaux à puissance ont aussi une TF.
 
-<h3 id="4-2-proprits">4.2 Propriétés</h3>
+<h3 id="4-2-proprietes">4.2 Propriétés</h3>
 
 <TableWrap>
 <table>
@@ -407,7 +409,9 @@ Le produit scalaire et l'énergie sont conservés entre temps et fréquence.
 
 <Figure src="/signal/fig-paires-tf.png" alt="Paires rect/sinc, tri/sinc², exponentielle" width={1500} height={1050}>Les trois paires à savoir dessiner : porte et sinc, triangle et sinc², exponentielle bilatérale et lorentzienne.</Figure>
 
-<h3 id="4-4-signaux-priodiques-et-peigne">4.4 Signaux périodiques et peigne</h3>
+<FourierDemo />
+
+<h3 id="4-4-signaux-periodiques-et-peigne">4.4 Signaux périodiques et peigne</h3>
 
 Si $x(t)=\sum_nX_ne^{j2\pi nt/T}$, alors $X(f)=\sum_nX_n\,\delta(f-n/T)$ : c'est un <b>spectre de raies</b>. Avec le motif $x(t,T)=x(t)\operatorname{rect}(t/T)$ de transformée $X(f,T)$ :
 
@@ -421,7 +425,7 @@ La périodisation en temps (convolution par $\Sha_T$) correspond à l'échantill
 
 </Thm>
 
-<h3 id="4-5-mthode-de-la-valeur-moyenne-chelon-s">4.5 Méthode de la valeur moyenne (échelon, signe)</h3>
+<h3 id="4-5-methode-de-la-valeur-moyenne-echelon-signe">4.5 Méthode de la valeur moyenne (échelon, signe)</h3>
 
 On écrit $x=A+x_0$ où $A$ est la valeur moyenne et $x_0$ est de moyenne nulle. Comme $x'=x_0'$, on obtient :
 
@@ -498,7 +502,7 @@ Un signal ne peut pas être à la fois très court et à bande très étroite. L
 
 <i>Idée de preuve</i> : on recentre $x$ en $y$ (avec $m_t=m_f=0$). Par Parseval, $\int f^2|Y|^2df=\frac{1}{4\pi^2}\int|y'|^2dt$. Cauchy-Schwarz sur $\int t\,y\,y'^*dt$, puis une intégration par parties ($\int t\,(|y|^2)'dt=-E_y$), donnent $\sigma_t\sigma_f\ge\frac{1}{2\pi E_y}\cdot\frac{E_y}{2}=\frac1{4\pi}$.
 
-<h2 id="quiz2">Mini-quiz de rappel</h2>
+<h2 id="quiz2">Questions ouvertes de rappel</h2>
 
 <Exercice>
 
@@ -565,3 +569,39 @@ $[-\frac12,\frac12]+[-\frac32,\frac32]=[-2,2]$. Le résultat est un trapèze de 
 </Exercice>
 
 <a href="/signal/cours-ch1">Chapitre 1</a> · <a href="/signal/cours-ch3">Chapitre 3 — Échantillonnage et quantification</a>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="ch2" />
+
+<h2 id="erreur">Exemple erroné : trouve l'erreur</h2>
+
+<Piege titre="Copie d'étudiant">
+
+« $x(t)=\operatorname{rect}(2t)$. Comme $\operatorname{rect}(t/T)\leftrightarrow T\operatorname{sinc}(fT)$, on prend $T=2$ et $X(f)=2\operatorname{sinc}(2f)$. »
+
+</Piege>
+
+<Corrige label="Où est l'erreur ?">
+
+$\operatorname{rect}(2t)=\operatorname{rect}\big(t/\tfrac12\big)$ : la porte a une largeur $T=\frac12$, pas $2$. Contrôle rapide : $X(0)=\int x(t)\,dt$ doit valoir l'aire de la porte, soit $\frac12$, alors que la copie donne $2$.
+
+<Reponse>$X(f)=\frac12\operatorname{sinc}\big(\frac f2\big)$ : une porte plus étroite a un spectre plus large.</Reponse>
+
+<Methode>Vérifie toujours $X(0)=\int x$ et le sens de la dilatation : $x(at)\leftrightarrow\frac1{|a|}X(f/a)$.</Methode>
+
+</Corrige>
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="ch2" />
+
+<Note titre="Fiche de synthèse">
+
+La <a href="/signal/fiches#ch2">fiche d'une page du chapitre 2</a> est prête à imprimer.
+
+</Note>

@@ -51,7 +51,7 @@ $X(\nu)$ est continue en $\nu$, de période 1, et on la représente sur $[-\frac
 
 Lien avec le signal analogique (Poisson) : $X(\nu)=f_e\sum_kX_a\big((\nu-k)f_e\big)$.
 
-<h3 id="proprits">Propriétés</h3>
+<h3 id="proprietes">Propriétés</h3>
 
 <TableWrap>
 <table>
@@ -176,7 +176,7 @@ Si le signal a $L$ échantillons, on le récupère à partir des $N$ échantillo
 
 <Figure src="/signal/fig-tfd.png" alt="TFD comme échantillonnage de la TFTD" width={1344} height={756}>La TFD sur $N$ points échantillonne la TFTD aux fréquences $\nu=k/N$.</Figure>
 
-<h3 id="3-2-dfinition">3.2 Définition</h3>
+<h3 id="3-2-definition">3.2 Définition</h3>
 
 <Def>
 
@@ -208,7 +208,9 @@ $$
 
 </Note>
 
-<h3 id="3-4-proprits-tout-est-modulo">3.4 Propriétés (tout est modulo $N$)</h3>
+<DftDemo />
+
+<h3 id="3-4-proprietes-tout-est-modulo">3.4 Propriétés (tout est modulo $N$)</h3>
 
 <TableWrap>
 <table>
@@ -341,7 +343,7 @@ La même expression $X(z)$ correspond à des signaux différents selon la RDC. I
 
 </Piege>
 
-<h2 id="quiz4">Mini-quiz de rappel</h2>
+<h2 id="quiz4">Questions ouvertes de rappel</h2>
 
 <Exercice>
 
@@ -392,3 +394,39 @@ $X(\nu=0)$ pour la TFTD, $X[0]$ pour la TFD (si le support est inclus dans $[0,N
 </Exercice>
 
 <a href="/signal/cours-ch3">Chapitre 3</a> · <a href="/signal/td1">TD 1</a>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="ch4" />
+
+<h2 id="erreur">Exemple erroné : trouve l'erreur</h2>
+
+<Piege titre="Copie d'étudiant">
+
+« TFD sur 4 points de $x=[1,2,0,0]$ : $X[1]=1+2\,e^{j2\pi/4}=1+2j$. »
+
+</Piege>
+
+<Corrige label="Où est l'erreur ?">
+
+Le signe de l'exponentielle est inversé : la TFD directe utilise $W_N=e^{-j2\pi/N}$, donc $W_4=-j$. Le signe $+$ est celui de la TFD inverse.
+
+<Reponse>$X=[3,\ 1-2j,\ -1,\ 1+2j]$ ; en particulier $X[1]=1-2j$.</Reponse>
+
+<Methode>Pour un signal réel, contrôle la symétrie $X[N-k]=X[k]^*$ : ici $X[3]$ doit être le conjugué de $X[1]$.</Methode>
+
+</Corrige>
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="ch4" />
+
+<Note titre="Fiche de synthèse">
+
+La <a href="/signal/fiches#ch4">fiche d'une page du chapitre 4</a> est prête à imprimer.
+
+</Note>

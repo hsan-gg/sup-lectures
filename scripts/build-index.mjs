@@ -37,7 +37,7 @@ function toText(mdx) {
     .replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => ` ${mathToText(m)} `)
     .replace(/\$([^$]+)\$/g, (_, m) => mathToText(m))
     .replace(/<\/?[A-Za-z][^>]*>/g, " ")
-    .replace(/\\([{}<>[\]*_`~\\])/g, "$1")
+    .replace(/\\([{}<>[\]*_`~\\.)#+=-])/g, "$1")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&amp;/g, "&")

@@ -84,11 +84,11 @@ Un signal <b>numérique</b> s'obtient en deux étapes :
 1. <b>Échantillonnage</b> (discrétisation de l'axe des abscisses) : réversible si le théorème de Shannon est respecté, $f_e \geq 2 f_{\max}$.
 2. <b>Quantification</b> (discrétisation de l'axe des ordonnées) : <b>irréversible</b>, elle introduit une erreur.
 
-<h3 id="3-2-dterministes-alatoires">3.2 Déterministes / aléatoires</h3>
+<h3 id="3-2-deterministes-aleatoires">3.2 Déterministes / aléatoires</h3>
 
 Un signal <b>déterministe</b> est complètement spécifié à tout instant (forme régulière, décrite par une formule). Un signal <b>aléatoire</b> (stochastique) a un comportement probabiliste : actigraphie, sismologie, anomalies de température, irradiance solaire (cycle de Schwabe de 11 ans), cours boursiers, taux de change EUR/TND.
 
-<h4 id="signaux-dterministes-usuels">Signaux déterministes usuels</h4>
+<h4 id="signaux-deterministes-usuels">Signaux déterministes usuels</h4>
 
 <TableWrap>
 <table>
@@ -149,7 +149,7 @@ Une sinusoïde discrète $\cos(2\pi\nu_0 k)$ n'est <b>périodique que si $\nu_0$
 
 <b>Causal</b> : nul pour $t<0$ (il résulte d'une action déclenchée en $t=0$). <b>Anti-causal</b> : nul pour $t>0$. Sinon, il est <b>non causal</b>.
 
-<h3 id="3-4-priodiques-apriodiques">3.4 Périodiques / apériodiques</h3>
+<h3 id="3-4-periodiques-aperiodiques">3.4 Périodiques / apériodiques</h3>
 
 <Def>
 
@@ -179,7 +179,7 @@ $$
 x(t)=x_p(t)+x_i(t),\qquad x_p(t)=\tfrac12\big(x(t)+x(-t)\big),\qquad x_i(t)=\tfrac12\big(x(t)-x(-t)\big).
 $$
 
-<h3 id="3-6-dure-finie-infinie">3.6 Durée finie / infinie</h3>
+<h3 id="3-6-duree-finie-infinie">3.6 Durée finie / infinie</h3>
 
 $x(t)$ est à <b>support borné</b> s'il existe $t_1\le t_2$ finis tels que $x(t)\neq 0$ seulement pour $t\in[t_1,t_2]$. En discret, l'intervalle est $[N_1,N_2]$.
 
@@ -215,7 +215,7 @@ $$
 - Un signal <b>borné en amplitude</b> est toujours à puissance moyenne finie.
 - Pour un signal <b>périodique</b>, la puissance se calcule sur une seule période : $P_x=\frac1T\int_T|x(t)|^2dt$.
 
-<h3 id="grandeurs-drives-signaux-puissance">Grandeurs dérivées (signaux à puissance)</h3>
+<h3 id="grandeurs-derivees-signaux-a-puissance">Grandeurs dérivées (signaux à puissance)</h3>
 
 $$
 x_{\text{RMS}}=\sqrt{P_x},\qquad \text{CF}=\frac{\max|x(t)|}{x_{\text{RMS}}}=\frac{\max|x(t)|}{\sqrt{P_x}},\qquad \text{PAPR}=\frac{\max|x(t)|^2}{P_x}=\text{CF}^2.
@@ -249,7 +249,7 @@ Il ne faut pas confondre $\delta(t)$ avec la fonction qui vaut 1 en 0 et 0 aille
 
 </Piege>
 
-<h4 id="proprits-connatre-par-cur">Propriétés à connaître par cœur</h4>
+<h4 id="proprietes-a-connaitre-par-c-ur">Propriétés à connaître par cœur</h4>
 
 <TableWrap>
 <table>
@@ -290,13 +290,13 @@ Il ne faut pas confondre $\delta(t)$ avec la fonction qui vaut 1 en 0 et 0 aille
 
 Justification de $d\varepsilon/dt=\delta$ : la rampe lissée $G_T(t)$ (qui passe de 0 à 1 avec une pente $1/T$ sur $[-T/2,T/2]$) tend vers $\varepsilon(t)$. Sa dérivée est la porte $g_T(t)=\frac1T\operatorname{rect}(t/T)$, qui tend vers $\delta(t)$.
 
-<h3 id="5-2-chelon-et-rampe">5.2 Échelon et rampe</h3>
+<h3 id="5-2-echelon-et-rampe">5.2 Échelon et rampe</h3>
 
 $$
 r(t)=\int_{-\infty}^{t}\varepsilon(u)\,du=\int_{-\infty}^{t}\!\!\int_{-\infty}^{u}\delta(v)\,dv\,du=t\,\varepsilon(t),\qquad \frac{dr}{dt}=\varepsilon(t),\qquad \frac{d^2r}{dt^2}=\delta(t).
 $$
 
-<h3 id="5-3-quivalents-discrets">5.3 Équivalents discrets</h3>
+<h3 id="5-3-equivalents-discrets">5.3 Équivalents discrets</h3>
 
 - Delta de <b>Kronecker</b> : $\delta(n)=1$ si $n=0$, et $0$ sinon. C'est une vraie fonction, sans aucune singularité.
 - Échelon discret : $u(n)=\varepsilon(n)=1$ si $n\ge0$, et $0$ sinon.
@@ -325,7 +325,7 @@ On écrit $x(at+b)=x\big(a(t+b/a)\big)$, avec $a\ne 0$ :
 
 </Note>
 
-<h2 id="quiz1">Mini-quiz de rappel</h2>
+<h2 id="quiz1">Questions ouvertes de rappel</h2>
 
 <Exercice>
 
@@ -390,3 +390,39 @@ $P_x=A^2$, donc $x_{\text{RMS}}=A$, $\text{CF}=1$ et $\text{PAPR}=1$ (0 dB).
 </Corrige>
 
 </Exercice>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="ch1" />
+
+<h2 id="erreur">Exemple erroné : trouve l'erreur</h2>
+
+<Piege titre="Copie d'étudiant">
+
+« Pour $x(t)=3\,\delta(2t-4)$, l'aire d'un Dirac vaut 1, donc $\displaystyle\int_{-\infty}^{\infty}x(t)\,dt=3$. »
+
+</Piege>
+
+<Corrige label="Où est l'erreur ?">
+
+Le changement d'échelle a été oublié : $\delta(2t-4)=\delta\big(2(t-2)\big)=\frac12\,\delta(t-2)$. L'aire vaut donc $3\times\frac12$.
+
+<Reponse>$\displaystyle\int x(t)\,dt=\frac32$, et le Dirac est situé en $t=2$.</Reponse>
+
+<Methode>Avant d'utiliser une propriété du Dirac, mets son argument sous la forme $a(t-t_0)$ et sors le facteur $1/|a|$.</Methode>
+
+</Corrige>
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="ch1" />
+
+<Note titre="Fiche de synthèse">
+
+La <a href="/signal/fiches#ch1">fiche d'une page du chapitre 1</a> est prête à imprimer.
+
+</Note>

@@ -15,7 +15,7 @@ $$
 x_e(t)=\sum_n x(nT_e)\,\delta(t-nT_e)=x(t)\,\Sha_{T_e}(t).
 $$
 
-<h3 id="1-1-spectre-du-signal-chantillonn-et-for">1.1 Spectre du signal échantillonné et formule de Poisson</h3>
+<h3 id="1-1-spectre-du-signal-echantillonne-et-formule-d">1.1 Spectre du signal échantillonné et formule de Poisson</h3>
 
 <b>Première expression (TFTD).</b> Par linéarité, $X_e(f)=\sum_n x(nT_e)\,e^{-j2\pi nT_ef}$. Cette fonction est <b>périodique de période $f_e$</b>, et les $x(nT_e)$ sont ses coefficients de Fourier :
 
@@ -41,7 +41,7 @@ $$
 
 <AliasDemo />
 
-<h3 id="1-2-thorme-de-shannon">1.2 Théorème de Shannon</h3>
+<h3 id="1-2-theoreme-de-shannon">1.2 Théorème de Shannon</h3>
 
 <Thm>
 
@@ -63,7 +63,7 @@ Pour une sinusoïde pure de fréquence $f_0$, échantillonner exactement à $f_e
 
 <b>Fréquence apparente</b> d'une sinusoïde $f_0$ échantillonnée à $f_e$ : $f_a=|f_0-kf_e|$ avec $k$ l'entier qui ramène $f_a$ dans $[0,f_e/2]$. Par exemple, 50 Hz échantillonné à 75 Hz apparaît à 25 Hz (TD2, exercice 3).
 
-<h3 id="1-3-prfiltre-anti-repliement">1.3 Préfiltre anti-repliement</h3>
+<h3 id="1-3-prefiltre-anti-repliement">1.3 Préfiltre anti-repliement</h3>
 
 La plupart des signaux réels ne sont pas à bande limitée. On place donc <b>avant</b> l'échantillonneur un filtre analogique passe-bas de coupure $f_e/2$. Exemple : en audio Hi-Fi, $f_e\approx 40$ kHz (en pratique 44,1 kHz) et on préfiltre à 20 kHz, la limite de l'oreille.
 
@@ -75,7 +75,7 @@ $$
 x_r(t)=x_e(t)*h(t)=\sum_nx(nT_e)\,h(t-nT_e),\qquad X_r(f)=X_e(f)\,H(f).
 $$
 
-<h3 id="2-1-reconstructeur-idal">2.1 Reconstructeur idéal</h3>
+<h3 id="2-1-reconstructeur-ideal">2.1 Reconstructeur idéal</h3>
 
 On prend $H(f)=T_e\operatorname{rect}(f/f_e)$, ce qui garde seulement la réplique centrale. Sa réponse impulsionnelle est $h(t)=\operatorname{sinc}(t/T_e)$, et l'on obtient la <b>formule de Shannon-Whittaker</b> :
 
@@ -85,7 +85,7 @@ $$
 
 Ce filtre est <b>irréalisable</b> : sa réponse impulsionnelle est non causale, avec une partie anti-causale infinie.
 
-<h3 id="2-2-reconstructeur-en-escalier-bloqueur-">2.2 Reconstructeur en escalier (bloqueur d'ordre 0)</h3>
+<h3 id="2-2-reconstructeur-en-escalier-bloqueur-d-ordre">2.2 Reconstructeur en escalier (bloqueur d'ordre 0)</h3>
 
 $$
 h(t)=\operatorname{rect}\!\Big(\frac{t-T_e/2}{T_e}\Big)\ \ (1\text{ sur }[0,T_e[),\qquad H(f)=T_e\,\operatorname{sinc}(fT_e)\,e^{-j\pi fT_e}.
@@ -94,7 +94,7 @@ $$
 - $|H|$ s'annule en $kf_e$ ($k\ne0$), au centre des répliques, mais il ne les élimine <b>pas complètement</b>.
 - Il n'est pas plat dans la bande : en $f_e/2$, l'atténuation vaut $20\log_{10}\operatorname{sinc}(1/2)=20\log_{10}(2/\pi)\approx-3{,}9$ dB.
 
-<h3 id="2-3-postfiltre-anti-images-et-galiseur">2.3 Postfiltre anti-images et égaliseur</h3>
+<h3 id="2-3-postfiltre-anti-images-et-egaliseur">2.3 Postfiltre anti-images et égaliseur</h3>
 
 Un <b>postfiltre</b> passe-bas (coupure $f_e/2$) arrondit les marches et supprime les répliques survivantes. L'atténuation en $\operatorname{sinc}$ est compensée <b>numériquement avant</b> la conversion numérique-analogique par un égaliseur :
 
@@ -166,11 +166,13 @@ Chaque bit supplémentaire apporte environ 6 dB.
 
 Pour une source <b>non uniforme</b> avec un quantificateur uniforme, il faut calculer $D(\Delta)$ et chercher le pas optimal en résolvant numériquement $\partial D/\partial\Delta=0$ (compromis entre bruit granulaire et surcharge).
 
+<QuantizerDemo />
+
 <h3 id="4-2-quantification-non-uniforme">4.2 Quantification non uniforme</h3>
 
 Avec un quantificateur uniforme, toutes les erreurs ont la même taille mais pas la même probabilité. On préfère des <b>petits pas là où le signal est probable</b> et des grands pas ailleurs. L'exemple du cours est une image quantifiée sur 4 niveaux, nettement meilleure en non uniforme grâce à l'histogramme.
 
-<h3 id="4-3-quantificateur-optimal-conditions-nc">4.3 Quantificateur optimal (conditions nécessaires)</h3>
+<h3 id="4-3-quantificateur-optimal-conditions-necessaire">4.3 Quantificateur optimal (conditions nécessaires)</h3>
 
 On annule les dérivées de $D$ par rapport aux seuils et aux niveaux :
 
@@ -266,7 +268,7 @@ $$
 \textbf{Loi }A\ (\text{Europe}) :\quad C(x)=\begin{cases}\dfrac{A|x|/x_{\max}}{1+\ln A}\,x_{\max}\operatorname{sgn}(x), & \dfrac{|x|}{x_{\max}}\le\dfrac1A\\[2mm] \dfrac{1+\ln(A|x|/x_{\max})}{1+\ln A}\,x_{\max}\operatorname{sgn}(x), & \dfrac1A\le\dfrac{|x|}{x_{\max}}\le1\end{cases}\qquad A=87{,}6.
 $$
 
-<h3 id="4-6-haute-rsolution">4.6 Haute résolution ($N\to\infty$)</h3>
+<h3 id="4-6-haute-resolution">4.6 Haute résolution ($N\to\infty$)</h3>
 
 Quand les intervalles sont petits, $p_X$ y est presque constante et $\int_{\Delta(i)}(x-c_i)^2dx\approx\Delta(i)^3/12$, d'où :
 
@@ -289,7 +291,7 @@ où $U=X/\sigma_X$ est la version réduite. Le <b>facteur de forme</b> $c_X$ ne 
 
 </Thm>
 
-<h4 id="compression-en-haute-rsolution-intgrale-">Compression en haute résolution : intégrale de Bennett</h4>
+<h4 id="compression-en-haute-resolution-integrale-de-ben">Compression en haute résolution : intégrale de Bennett</h4>
 
 Pour $|x|\le x_{\max}$, on a $\Delta(i)\approx\dfrac{2x_{\max}}{N\,C'(c_i)}$, d'où :
 
@@ -299,7 +301,7 @@ $$
 
 Le choix $C'(x)=\dfrac{x_{\max}}{\alpha|x|}$ donne $D=\dfrac{\alpha^2}{3N^2}\mathbb E[X^2]$, et donc $\text{SNR}=3N^2/\alpha^2$ <b>indépendant de la densité</b> : c'est la compression <b>logarithmique</b>, $C(x)\propto\operatorname{sgn}(x)\ln|x|$. Comme $\ln|x|$ diverge en 0, on raccorde une partie linéaire près de 0 : c'est l'origine des lois $\mu$ et $A$.
 
-<h2 id="quiz3">Mini-quiz de rappel</h2>
+<h2 id="quiz3">Questions ouvertes de rappel</h2>
 
 <Exercice>
 
@@ -350,3 +352,39 @@ Les conditions sont seulement <b>nécessaires</b> : l'algorithme converge vers u
 </Exercice>
 
 <a href="/signal/cours-ch2">Chapitre 2</a> · <a href="/signal/cours-ch4">Chapitre 4 — Signaux discrets</a>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="ch3" />
+
+<h2 id="erreur">Exemple erroné : trouve l'erreur</h2>
+
+<Piege titre="Copie d'étudiant">
+
+« Le signal occupe la bande $[22,27]$ kHz, donc $B=5$ kHz. D'après le théorème d'échantillonnage passe-bande, il suffit de $f_e\ge2B$ : on choisit $f_e=10$ kHz. »
+
+</Piege>
+
+<Corrige label="Où est l'erreur ?">
+
+$f_e\ge2B$ est nécessaire, pas suffisant : il faut aussi que $f_e$ tombe dans une des plages $\frac{2f_{\max}}{k+1}\le f_e\le\frac{2f_{\min}}{k}$. Ici $f_{\min}/B=4{,}4$, donc $k\le4$, et les plages admissibles sont $[10{,}8\,;\,11]$, $[13{,}5\,;\,14{,}67]$, $[18\,;\,22]$, $[27\,;\,44]$ et $f_e\ge54$ kHz. Avec $f_e=10$ kHz, une réplique de la bande négative recouvre la bande positive.
+
+<Reponse>$f_e=10$ kHz provoque du repliement ; la plus petite valeur admissible est $f_e=10{,}8$ kHz.</Reponse>
+
+<Methode>En passe-bande, calcule $k_{\max}=\lfloor f_{\min}/B\rfloor$ puis liste les plages ; $2B$ n'est atteignable que si $f_{\max}$ est un multiple entier de $B$.</Methode>
+
+</Corrige>
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="ch3" />
+
+<Note titre="Fiche de synthèse">
+
+La <a href="/signal/fiches#ch3">fiche d'une page du chapitre 3</a> est prête à imprimer.
+
+</Note>

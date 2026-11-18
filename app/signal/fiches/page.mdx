@@ -1,0 +1,136 @@
+export const metadata = {
+  title: "Fiches de synthèse",
+  description: "Une fiche imprimable d'une page par chapitre : définitions, formules et pièges à connaître pour l'examen.",
+};
+
+# Fiches de synthèse
+
+<p className="sub">Une page par chapitre. À l'impression (Ctrl P), chaque fiche tient sur sa propre feuille et la navigation disparaît.</p>
+
+<div className="fiche">
+
+<h2 id="ch1">Chapitre 1 — Introduction générale</h2>
+
+<b>Classification.</b> Continu ou discret ; déterministe ou aléatoire ; causal (nul pour $t&lt;0$) ; périodique ; pair, impair : $x_p=\frac12[x(t)+x(-t)]$, $x_i=\frac12[x(t)-x(-t)]$. Numériser = échantillonner (réversible si $f_e\ge2f_{\max}$) puis quantifier (irréversible).
+
+<b>Énergie et puissance.</b>
+
+$$
+E_x=\int_{-\infty}^{+\infty}|x(t)|^2dt,\qquad P_x=\lim_{T\to\infty}\frac1{2T}\int_{-T}^{T}|x(t)|^2dt,\qquad P_x=\frac1T\int_T|x|^2\ \text{(périodique)}
+$$
+
+Énergie finie $\Rightarrow P_x=0$ ; puissance finie non nulle $\Rightarrow E_x=\infty$. $x_{\text{RMS}}=\sqrt{P_x}$, $\text{CF}=\max|x|/x_{\text{RMS}}$, $\text{PAPR}=\text{CF}^2$. Sinusoïde : $P=A^2/2$, $\text{CF}=\sqrt2$, PAPR de 3 dB.
+
+<b>Dirac.</b> $x(t)\delta(t-t_0)=x(t_0)\delta(t-t_0)$ ; $\int x(t)\delta(t-t_0)dt=x(t_0)$ ; $x*\delta(t-t_0)=x(t-t_0)$ ; $\delta(at)=\frac1{|a|}\delta(t)$ ; $\varepsilon'=\delta$ ; un saut $h$ en $t_0$ donne $h\,\delta(t-t_0)$ dans la dérivée.
+
+<b>Fonctions usuelles.</b> $\operatorname{rect}(t)=1$ pour $|t|&lt;\frac12$ ; $\operatorname{tri}(t)=1-|t|$ pour $|t|&lt;1$ ; $\operatorname{sinc}(t)=\frac{\sin\pi t}{\pi t}$, nul aux entiers non nuls ; $r(t)=t\,\varepsilon(t)$ ; $\operatorname{sgn}=2\varepsilon-1$ ; peigne $\Sha_T(t)=\sum_k\delta(t-kT)$.
+
+<b>Périodicité.</b> En continu, $x_1+x_2$ est périodique si et seulement si $T_1/T_2\in\mathbb Q$. En discret, $\cos(2\pi\nu_0k)$ est périodique si et seulement si $\nu_0\in\mathbb Q$, et une somme de signaux périodiques l'est toujours.
+
+<b>Transformation $x(at+b)$.</b> Un point $t_0$ de $x$ va en $t=(t_0-b)/a$ : décalage de $-b/a$, réflexion si $a&lt;0$, compression si $|a|&gt;1$.
+
+<Piege>
+
+$\delta(2t-1)=\frac12\delta(t-\frac12)$ et non $\delta(t-\frac12)$. Une flèche de Dirac représente une aire, pas une valeur.
+
+</Piege>
+
+</div>
+
+<div className="fiche">
+
+<h2 id="ch2">Chapitre 2 — Signaux continus déterministes</h2>
+
+<b>Corrélation.</b> $\Gamma_{xy}(\tau)=\int x^*(t)\,y(t+\tau)\,dt=x^*(-\tau)*y(\tau)$ ; $\Gamma_{xx}(0)=E_x\ge|\Gamma_{xx}(\tau)|$ ; $\Gamma_{xx}(-\tau)=\Gamma_{xx}^*(\tau)$. Signaux à puissance : moyenne temporelle $\lim\frac1{2T}\int_{-T}^{T}$.
+
+<b>Convolution.</b> $(x*y)(t)=\int x(u)\,y(t-u)\,du$ : commutative, associative, $\delta$ neutre, supports qui s'additionnent ; convolution circulaire pour les signaux périodiques.
+
+<b>Séries et transformée de Fourier.</b>
+
+$$
+X_n=\frac1T\int_Tx(t)e^{-j2\pi nt/T}dt,\quad P_x=\sum_n|X_n|^2;\qquad X(f)=\int x(t)e^{-j2\pi ft}dt,\quad x(t)=\int X(f)e^{j2\pi ft}df
+$$
+
+<b>Propriétés.</b> $x(t-t_0)\leftrightarrow X(f)e^{-j2\pi ft_0}$ ; $x(t)e^{j2\pi f_0t}\leftrightarrow X(f-f_0)$ ; $x(at)\leftrightarrow\frac1{|a|}X(f/a)$ ; $x'\leftrightarrow j2\pi fX$ ; $x*y\leftrightarrow XY$, $xy\leftrightarrow X*Y$ ; $x^*(t)\leftrightarrow X^*(-f)$ ; Parseval $\int|x|^2=\int|X|^2$ ; $X(0)=\int x$.
+
+<b>Paires usuelles.</b> $\operatorname{rect}(t/T)\leftrightarrow T\operatorname{sinc}(fT)$ ; $\operatorname{tri}(t/T)\leftrightarrow T\operatorname{sinc}^2(fT)$ ; $e^{-at}\varepsilon(t)\leftrightarrow\frac1{a+j2\pi f}$ ; $e^{-a|t|}\leftrightarrow\frac{2a}{a^2+4\pi^2f^2}$ ; $1\leftrightarrow\delta(f)$ ; $\cos2\pi f_0t\leftrightarrow\frac12[\delta(f-f_0)+\delta(f+f_0)]$ ; $\Sha_T\leftrightarrow\frac1T\Sha_{1/T}$ ; $\varepsilon\leftrightarrow\frac12\delta(f)+\frac1{j2\pi f}$ ; $\operatorname{sgn}\leftrightarrow\frac1{j\pi f}$.
+
+<b>Densités spectrales.</b> Wiener-Khintchine : $S_{xx}=\mathcal F\{\Gamma_{xx}\}=|X|^2$ (énergie) ; pour un signal périodique, $S_{xx}=\sum_n|X_n|^2\delta(f-n/T)$.
+
+<b>Heisenberg-Gabor.</b> $\Delta t\,\Delta f\ge\frac1{4\pi}$ (écarts-types de $|x|^2/E$ et $|X|^2/E$), égalité pour la gaussienne.
+
+<Piege>
+
+$\operatorname{rect}(2t)$ a une largeur $\frac12$ : $\frac12\operatorname{sinc}(f/2)$. Contrôle toujours $X(0)=\int x$.
+
+</Piege>
+
+</div>
+
+<div className="fiche">
+
+<h2 id="ch3">Chapitre 3 — Échantillonnage et quantification</h2>
+
+<b>Échantillonnage idéal.</b> $x_e(t)=x(t)\Sha_{T_e}(t)$ et, par la formule de Poisson,
+
+$$
+X_e(f)=\frac1{T_e}\sum_kX\Big(f-\frac k{T_e}\Big)=\sum_nx(nT_e)e^{-j2\pi nT_ef}
+$$
+
+Shannon : $f_e\ge2f_{\max}$ (strict pour une raie en $f_{\max}$). Bande de garde $f_e-2f_{\max}$. Préfiltre anti-repliement avant l'échantillonneur.
+
+<b>Reconstruction.</b> Idéale : $x(t)=\sum_nx(nT_e)\operatorname{sinc}\big(\frac{t-nT_e}{T_e}\big)$. Bloqueur d'ordre 0 : $H(f)=T_e\operatorname{sinc}(fT_e)e^{-j\pi fT_e}$, à compléter par un postfiltre anti-images et un égaliseur en $1/\operatorname{sinc}$.
+
+<b>Passe-bande</b> $[f_{\min},f_{\max}]$, $B=f_{\max}-f_{\min}$ :
+
+$$
+\frac{2f_{\max}}{k+1}\le f_e\le\frac{2f_{\min}}{k},\qquad 0\le k\le\Big\lfloor\frac{f_{\min}}{B}\Big\rfloor
+$$
+
+<b>Quantification uniforme.</b> Pas $\Delta=\frac{x_{\max}-x_{\min}}{N}$, $D=\frac{\Delta^2}{12}$ en haute résolution, RSB $=6{,}02\,b+1{,}76$ dB pour une sinusoïde pleine échelle (6 dB par bit). Midtread : un niveau en 0 ; midrise : un seuil en 0.
+
+<b>Quantificateur optimal (Lloyd-Max).</b> $s_i=\frac{c_{i-1}+c_i}2$ et $c_i=\mathbb E[X\mid X\in I_i]=\frac{\int_{I_i}xf_X}{\int_{I_i}f_X}$ ; on alterne les deux conditions, et $D$ décroît à chaque itération. $D=\sum_i\int_{I_i}(x-c_i)^2f_X(x)\,dx$, RSB $=P_x/D$.
+
+<b>Compression-expansion.</b> Loi $\mu$ : $c(x)=\operatorname{sgn}(x)\frac{\ln(1+\mu|x|)}{\ln(1+\mu)}$, $\mu=255$ ; loi A en Europe. RSB presque indépendant du niveau.
+
+<b>Haute résolution (Bennett).</b> $D\approx\frac1{12}\sum_ip_i\Delta_i^2$ ; à l'optimum, $D\approx\frac1{12N^2}\big(\int f_X^{1/3}\big)^3$.
+
+<Piege>
+
+$f_e\ge2B$ ne suffit pas en passe-bande : vérifie la plage de $k$. Et un RSB ne peut pas être inférieur à celui qu'impose l'erreur maximale $\Delta/2$ (voir l'examen 2023).
+
+</Piege>
+
+</div>
+
+<div className="fiche">
+
+<h2 id="ch4">Chapitre 4 — Signaux discrets déterministes</h2>
+
+<b>TFTD</b> (fréquence réduite $\nu=f/f_e$, période 1) :
+
+$$
+X(\nu)=\sum_nx[n]e^{-j2\pi n\nu},\qquad x[n]=\int_{-1/2}^{1/2}X(\nu)e^{j2\pi n\nu}d\nu
+$$
+
+Paires : $\delta[n]\leftrightarrow1$ ; $a^nu(n)\leftrightarrow\frac1{1-ae^{-j2\pi\nu}}$ ($|a|&lt;1$) ; porte de $L$ points $\leftrightarrow e^{-j\pi(L-1)\nu}\frac{\sin\pi L\nu}{\sin\pi\nu}$ (Dirichlet). Retard : $x[n-n_0]\leftrightarrow e^{-j2\pi\nu n_0}X(\nu)$ ; Parseval : $\sum|x|^2=\int_{-1/2}^{1/2}|X|^2$.
+
+<b>TFD</b> sur $N$ points, $W_N=e^{-j2\pi/N}$ :
+
+$$
+X[k]=\sum_{n=0}^{N-1}x[n]W_N^{nk},\qquad x[n]=\frac1N\sum_{k=0}^{N-1}X[k]W_N^{-nk}
+$$
+
+Si $L\le N$, $X[k]=X(\nu)|_{\nu=k/N}$. Forme matricielle $X=Wx$ avec $W_{kn}=W_N^{kn}$ et $W^{-1}=\frac1NW^*$. Tout est modulo $N$ : décalage circulaire $\leftrightarrow W_N^{km}X[k]$ ; convolution circulaire $\leftrightarrow X[k]Y[k]$ (égale à la linéaire si $N\ge L_x+L_y-1$) ; signal réel : $X[N-k]=X^*[k]$ ; Parseval $\sum|x|^2=\frac1N\sum|X|^2$.
+
+<b>FFT radix 2.</b> $X[k]=G[k]+W_N^kH[k]$, $X[k+\frac N2]=G[k]-W_N^kH[k]$, avec $G$ et $H$ les TFD des échantillons pairs et impairs : $\frac N2\log_2N$ multiplications au lieu de $N^2$.
+
+<b>Transformée en Z.</b> $X(z)=\sum_nx[n]z^{-n}$ ; $a^nu(n)\leftrightarrow\frac1{1-az^{-1}}$, $|z|&gt;|a|$ ; $-a^nu(-n-1)\leftrightarrow$ même fraction, $|z|&lt;|a|$. Stabilité : le cercle unité est dans la RDC. La TFTD est $X(z)$ sur $z=e^{j2\pi\nu}$.
+
+<Piege>
+
+Le zéro-padding n'améliore pas la résolution : il échantillonne plus finement la même TFTD. Pour séparer deux raies, il faut allonger l'observation.
+
+</Piege>
+
+</div>
