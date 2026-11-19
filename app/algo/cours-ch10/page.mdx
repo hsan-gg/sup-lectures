@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Ch. 10 — Arbres",
-  description: "Terminologie, arbres binaires, parcours en profondeur et en largeur, arbres binaires de recherche : recherche, insertion, suppression ; programmes C testés.",
+  description: "Terminologie, arbres binaires, parcours en profondeur et en largeur, arbres binaires de recherche : recherche, insertion, suppression .",
 };
 
 # Chapitre 10 — Les arbres
@@ -50,110 +50,107 @@ Un ABR est un arbre binaire ordonné : pour tout nœud $n$, les valeurs du sous-
 - <b>Insertion :</b> on cherche la place (comparaisons) et on insère comme fils du dernier nœud visité : $25$ dans l'arbre de racine $20$, puis $59$, puis $27$ (sans fils gauche) devient fils gauche de $27$.
 - <b>Suppression :</b> (1) feuille : on la retire ; (2) un seul fils : on le chaîne au père ; (3) deux fils : on remplace la valeur par celle de son <b>successeur</b> (minimum du sous-arbre droit) ou de son <b>prédécesseur</b> (maximum du sous-arbre gauche), puis on supprime ce nœud (feuille ou un seul fils).
 
-<h2 id="c">4. Programme C (ABR)</h2>
+<h2 id="algo">4. Algorithmes (ABR)</h2>
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
+```text
+Type Pointeur = ^Noeud
+     Noeud = Enregistrement
+        FG : Pointeur
+        Info : entier
+        FD : Pointeur
+     Fin Noeud
 
-typedef struct Noeud {
-    int info;
-    struct Noeud *fg, *fd;
-} Noeud;
+// convention du cours : gauche < racine <= droite ; un doublon va à droite
+Procédure Inserer (Donnée/Résultat A : Pointeur, Donnée e : entier)
+Début
+   Si A = Nil Alors
+      Allouer(A)
+      A^.Info ← e
+      A^.FG ← Nil
+      A^.FD ← Nil
+   Sinon
+      Si A^.Info > e Alors
+         Inserer(A^.FG, e)
+      Sinon
+         Inserer(A^.FD, e)
+      Finsi
+   Finsi
+Fin
 
-/* Convention du cours : gauche < racine <= droite ; un doublon est rangé à droite. */
-Noeud *inserer(Noeud *a, int e) {
-    if (a == NULL) {
-        Noeud *n = malloc(sizeof *n);
-        if (n == NULL)
-            exit(EXIT_FAILURE);
-        n->info = e;
-        n->fg = n->fd = NULL;
-        return n;
-    }
-    if (a->info > e)
-        a->fg = inserer(a->fg, e);
-    else
-        a->fd = inserer(a->fd, e);
-    return a;
-}
+Fonction RechercheIter (Donnée A : Pointeur, Donnée x : entier) : booléen
+Début
+   Tant que (A ≠ Nil) et (x ≠ A^.Info) faire
+      Si x < A^.Info Alors
+         A ← A^.FG
+      Sinon
+         A ← A^.FD
+      Finsi
+   Fin tant que
+   Retourner (A ≠ Nil)
+Fin
 
-int recherche_iter(const Noeud *a, int x) {
-    while (a != NULL && x != a->info)
-        a = x < a->info ? a->fg : a->fd; /* à chaque étape, un sous-arbre est éliminé */
-    return a != NULL;
-}
+Fonction Minimum (Donnée A : Pointeur) : Pointeur
+Début
+   Si A^.FG ≠ Nil Alors
+      Retourner Minimum(A^.FG)
+   Sinon
+      Retourner A
+   Finsi
+Fin
 
-Noeud *minimum(Noeud *a) { return a->fg != NULL ? minimum(a->fg) : a; }
+Procédure Supprimer (Donnée/Résultat A : Pointeur, Donnée x : entier)
+Variables P, Fils : Pointeur
+Début
+   Si A = Nil Alors
+      écrire(x, " est introuvable")
+   Sinon Si x < A^.Info Alors
+      Supprimer(A^.FG, x)
+   Sinon Si x > A^.Info Alors
+      Supprimer(A^.FD, x)
+   Sinon                                    // nœud à supprimer trouvé
+      Si (A^.FG = Nil) ou (A^.FD = Nil) Alors   // feuille ou un seul fils
+         Si A^.FG ≠ Nil Alors
+            Fils ← A^.FG
+         Sinon
+            Fils ← A^.FD
+         Finsi
+         Libérer(A)
+         A ← Fils
+      Sinon                                  // deux fils : successeur
+         P ← Minimum(A^.FD)
+         A^.Info ← P^.Info
+         Supprimer(A^.FD, P^.Info)
+      Finsi
+   Finsi
+Fin
 
-/* Suppression : feuille, un seul fils, ou deux fils (remplacement par le successeur). */
-Noeud *supprimer(Noeud *a, int x) {
-    if (a == NULL) {
-        printf("%d est introuvable\n", x);
-        return NULL;
-    }
-    if (x < a->info) {
-        a->fg = supprimer(a->fg, x);
-    } else if (x > a->info) {
-        a->fd = supprimer(a->fd, x);
-    } else if (a->fg == NULL || a->fd == NULL) { /* feuille ou un seul fils */
-        Noeud *fils = a->fg != NULL ? a->fg : a->fd;
-        free(a);
-        return fils;
-    } else { /* deux fils : on copie le successeur puis on le supprime du sous-arbre droit */
-        Noeud *s = minimum(a->fd);
-        a->info = s->info;
-        a->fd = supprimer(a->fd, s->info);
-    }
-    return a;
-}
+Procédure Infixe (Donnée A : Pointeur)
+Début
+   Si A ≠ Nil Alors
+      Infixe(A^.FG)
+      écrire(A^.Info)
+      Infixe(A^.FD)
+   Finsi
+Fin
 
-void infixe(const Noeud *a) {
-    if (a) {
-        infixe(a->fg);
-        printf("%d ", a->info);
-        infixe(a->fd);
-    }
-}
-void liberer(Noeud *a) {
-    if (a) {
-        liberer(a->fg);
-        liberer(a->fd);
-        free(a);
-    }
-}
-int hauteur(const Noeud *a) { /* hauteur = niveau maximal : un arbre vide ou une feuille seule valent -1 et 0 */
-    if (a == NULL)
-        return -1;
-    int g = hauteur(a->fg), d = hauteur(a->fd);
-    return 1 + (g > d ? g : d);
-}
-
-int main(void) {
-    Noeud *a = NULL;
-    int v[] = {20, 10, 59, 5, 15, 27, 70, 33, 55};
-    for (int i = 0; i < 9; i++)
-        a = inserer(a, v[i]);
-    printf("infixe : ");
-    infixe(a);
-    printf("\nhauteur = %d, recherche 55 : %d, recherche 25 : %d\n", hauteur(a), recherche_iter(a, 55), recherche_iter(a, 25));
-    a = inserer(a, 25); /* 25 > 20, < 59, < 27 : fils gauche de 27 */
-    printf("apres insertion de 25 : ");
-    infixe(a);
-    printf("\n");
-    a = supprimer(a, 5);  /* feuille */
-    a = supprimer(a, 27); /* un fils gauche (25) et un fils droit (33) : deux fils */
-    a = supprimer(a, 59); /* deux fils */
-    a = supprimer(a, 99); /* absent */
-    printf("apres suppressions : ");
-    infixe(a);
-    printf("\n");
-    liberer(a);
-    return 0;
-}
+// hauteur = niveau maximal (arbre vide : -1, feuille : 0)
+Fonction Hauteur (Donnée A : Pointeur) : entier
+Variables g, d : entier
+Début
+   Si A = Nil Alors
+      Retourner -1
+   Finsi
+   g ← Hauteur(A^.FG)
+   d ← Hauteur(A^.FD)
+   Si g > d Alors
+      Retourner 1 + g
+   Sinon
+      Retourner 1 + d
+   Finsi
+Fin
 ```
 
-Sortie : `infixe : 5 10 15 20 27 33 55 59 70`, `hauteur = 4, recherche 55 : 1, recherche 25 : 0`, après insertion `5 10 15 20 25 27 33 55 59 70`, puis après les suppressions de $5$, $27$, $59$ (et de $99$, absent : `99 est introuvable`) : `10 15 20 25 33 55 70`.
+Résultats vérifiés sur l'arbre d'insertions `20 10 59 5 15 27 70 33 55` : parcours infixe `5 10 15 20 27 33 55 59 70` ; hauteur $4$ ; la recherche de $55$ réussit et celle de $25$ échoue ; après insertion de $25$ : `5 10 15 20 25 27 33 55 59 70` ; après suppression de $5$, $27$, $59$ (et de $99$, absent : « 99 est introuvable ») : `10 15 20 25 33 55 70`.
 
 <Piege>
 

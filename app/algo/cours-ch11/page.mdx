@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Ch. 11 — Graphes",
-  description: "Graphes orientés et non orientés, terminologie, matrice et listes d'adjacence, parcours en largeur et en profondeur, plus court chemin, algorithme de Dijkstra ; programmes C testés.",
+  description: "Graphes orientés et non orientés, terminologie, matrice et listes d'adjacence, parcours en largeur et en profondeur, plus court chemin, algorithme de Dijkstra.",
 };
 
 # Chapitre 11 — Les graphes
@@ -51,109 +51,88 @@ Visiter tous les sommets accessibles depuis un sommet de départ, en <b>colorant
 
 Pour un graphe muni d'un coût $A\to\mathbb{R}$, le coût d'un chemin est la somme des coûts de ses arcs et $\delta(s_i,s_j)$ le minimum sur les chemins (un circuit absorbant est un circuit de longueur négative). Principe : $d[s_0]=0$, $d[s]=+\infty$ ailleurs ; on <b>relâche</b> les arcs : si $d[s_j]>d[s_i]+\text{coût}(s_i,s_j)$ alors $d[s_j]\leftarrow d[s_i]+\text{coût}(s_i,s_j)$. <b>Dijkstra</b> (stratégie gloutonne) : tant qu'il existe un sommet gris, prendre le gris de $d$ minimal, relâcher ses arcs sortants, le colorier en noir ; <b>il exige des coûts positifs</b> ; à chaque instant, pour un sommet gris $d[s]$ est la longueur du plus court chemin ne passant que par des sommets noirs.
 
-<h2 id="c">6. Programme C (parcours)</h2>
+<h2 id="algo">6. Algorithmes (parcours)</h2>
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
+```text
+Constante N = 7
+Type Couleur = (BLANC, GRIS, NOIR)
+Variable adj : tableau[1..N, 1..N] de entier       // matrice d'adjacence, graphe non orienté
 
-#define N 7
-enum { BLANC, GRIS, NOIR };
+// parcours en largeur : file, couleurs, distances en nombre d'arêtes
+Procédure BFS (Donnée s0 : entier, Résultat dist : tableau[1..N] de entier)
+Variables couleur : tableau[1..N] de Couleur
+          F : FILE
+          u, v : entier
+Début
+   Pour v de 1 à N faire
+      couleur[v] ← BLANC
+      dist[v] ← -1
+   Fin pour
+   couleur[s0] ← GRIS ; dist[s0] ← 0
+   InitFile(F) ; Enfiler(F, s0)
+   Tant que non FileVide(F) faire
+      Defiler(F, u)                   // le sommet gris le plus ancien
+      écrire(u)
+      Pour v de 1 à N faire
+         Si (adj[u, v] = 1) et (couleur[v] = BLANC) Alors
+            couleur[v] ← GRIS
+            dist[v] ← dist[u] + 1
+            Enfiler(F, v)
+         Finsi
+      Fin pour
+      couleur[u] ← NOIR
+   Fin tant que
+Fin
 
-/* Graphe non orienté non valué : matrice d'adjacence (symétrique) . Sommets 0..6 = A..G. */
-static int adj[N][N];
-static void arete(int a, int b) { adj[a][b] = adj[b][a] = 1; }
+// parcours en profondeur récursif, avec numérotation à la fermeture (passage au noir)
+Procédure DFSRec (Donnée u : entier, Donnée/Résultat couleur : tableau[1..N] de Couleur,
+                  Donnée/Résultat num : tableau[1..N] de entier, Donnée/Résultat cpt : entier)
+Variable v : entier
+Début
+   couleur[u] ← GRIS
+   écrire(u)
+   Pour v de 1 à N faire
+      Si (adj[u, v] = 1) et (couleur[v] = BLANC) Alors
+         DFSRec(v, couleur, num, cpt)
+      Finsi
+   Fin pour
+   couleur[u] ← NOIR
+   num[u] ← cpt
+   cpt ← cpt + 1
+Fin
 
-/* Parcours en largeur : file, couleurs, et distance en nombre d'arêtes depuis le départ. */
-void bfs(int s0, int dist[N]) {
-    int couleur[N], file[N], tete = 0, queue = 0;
-    for (int i = 0; i < N; i++) {
-        couleur[i] = BLANC;
-        dist[i] = -1;
-    }
-    couleur[s0] = GRIS;
-    dist[s0] = 0;
-    file[queue++] = s0;
-    printf("BFS :");
-    while (tete < queue) {
-        int u = file[tete++]; /* le sommet gris le plus ancien */
-        printf(" %c", 'A' + u);
-        for (int v = 0; v < N; v++)
-            if (adj[u][v] && couleur[v] == BLANC) {
-                couleur[v] = GRIS;
-                dist[v] = dist[u] + 1;
-                file[queue++] = v;
-            }
-        couleur[u] = NOIR;
-    }
-    printf("\n");
-}
-
-/* Parcours en profondeur récursif (la pile est celle des appels), avec numérotation à la fermeture (noir). */
-static void dfs_rec(int u, int couleur[N], int num[N], int *cpt) {
-    couleur[u] = GRIS;
-    printf(" %c", 'A' + u);
-    for (int v = 0; v < N; v++)
-        if (adj[u][v] && couleur[v] == BLANC)
-            dfs_rec(v, couleur, num, cpt);
-    couleur[u] = NOIR;
-    num[u] = (*cpt)++;
-}
-
-/* Version itérative avec une pile explicite : même ordre de visite que la version récursive. */
-void dfs_iter(int s0) {
-    int couleur[N] = {0}, pile[N], sp = 0;
-    couleur[s0] = GRIS;
-    pile[sp++] = s0;
-    printf("DFS iteratif :");
-    printf(" %c", 'A' + s0);
-    while (sp > 0) {
-        int u = pile[sp - 1]; /* dernier sommet entré */
-        int trouve = 0;
-        for (int v = 0; v < N && !trouve; v++)
-            if (adj[u][v] && couleur[v] == BLANC) {
-                couleur[v] = GRIS;
-                printf(" %c", 'A' + v);
-                pile[sp++] = v;
-                trouve = 1;
-            }
-        if (!trouve) {
-            couleur[u] = NOIR;
-            sp--;
-        }
-    }
-    printf("\n");
-}
-
-int main(void) {
-    arete(0, 1); arete(0, 2); arete(1, 3); arete(2, 3); arete(3, 4); arete(4, 5); /* G est isolé */
-    int dist[N];
-    bfs(0, dist);
-    for (int i = 0; i < N; i++)
-        printf("dist(A,%c) = %d\n", 'A' + i, dist[i]);
-
-    int couleur[N] = {0}, num[N], cpt = 1;
-    printf("DFS recursif :");
-    dfs_rec(0, couleur, num, &cpt);
-    printf("\nnumerotation a la fermeture :");
-    for (int i = 0; i < N; i++)
-        printf(" %c=%d", 'A' + i, couleur[i] == NOIR ? num[i] : 0);
-    printf("\n");
-    dfs_iter(0);
-    int deg = 0, deg_g = 0, aretes = 0;
-    for (int j = 0; j < N; j++) {
-        deg += adj[3][j];
-        deg_g += adj[6][j];
-    }
-    for (int i = 0; i < N; i++)
-        for (int j = i + 1; j < N; j++)
-            aretes += adj[i][j];
-    printf("degre de D = %d, nombre d'aretes = %d, degre de G = %d (sommet isole)\n", deg, aretes, deg_g);
-    return 0;
-}
+// parcours en profondeur itératif : pile des sommets gris
+Procédure DFSIter (Donnée s0 : entier)
+Variables couleur : tableau[1..N] de Couleur
+          P : PILE
+          u, v : entier
+          trouve : booléen
+Début
+   Pour v de 1 à N faire
+      couleur[v] ← BLANC
+   Fin pour
+   InitPile(P) ; couleur[s0] ← GRIS ; écrire(s0) ; Empiler(P, s0)
+   Tant que non PileVide(P) faire
+      u ← Sommet(P)                   // dernier sommet entré
+      trouve ← faux ; v ← 1
+      Tant que (v ≤ N) et non trouve faire
+         Si (adj[u, v] = 1) et (couleur[v] = BLANC) Alors
+            couleur[v] ← GRIS
+            écrire(v)
+            Empiler(P, v)
+            trouve ← vrai
+         Finsi
+         v ← v + 1
+      Fin tant que
+      Si non trouve Alors
+         couleur[u] ← NOIR
+         Depiler(P, u)
+      Finsi
+   Fin tant que
+Fin
 ```
 
-Sortie (graphe non orienté d'arêtes $AB,AC,BD,CD,DE,EF$ ; $G$ isolé) : `BFS : A B C D E F`, distances $0,1,1,2,3,4$ et $-1$ pour $G$ (non atteignable), `DFS recursif : A B D C E F` avec la numérotation à la fermeture `A=6 B=5 C=1 D=4 E=3 F=2 G=0`, la version itérative à pile donnant le même ordre, `degre de D = 3, nombre d'aretes = 6, degre de G = 0`. L'algorithme de Dijkstra est programmé et testé dans le [TD 10](/algo/td10) (distances $0, 7, 9, 20, 20, 11$ sur le graphe d'essai).
+Résultats vérifiés (graphe non orienté d'arêtes $AB,AC,BD,CD,DE,EF$ ; $G$ isolé) : BFS dans l'ordre `A B C D E F`, distances $0,1,1,2,3,4$ et $-1$ pour $G$ (non atteignable) ; DFS récursif dans l'ordre `A B D C E F` avec la numérotation à la fermeture `A=6 B=5 C=1 D=4 E=3 F=2 G=0` ; la version itérative à pile donne le même ordre ; degré de $D$ : $3$ ; nombre d'arêtes : $6$ ; degré de $G$ : $0$ (sommet isolé). L'algorithme de Dijkstra est donné et vérifié dans le [TD 10](/algo/td10) (distances $0, 7, 9, 20, 20, 11$ sur le graphe d'essai).
 
 <h2 id="quiz">Quiz interactif</h2>
 

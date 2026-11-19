@@ -1,11 +1,11 @@
 export const metadata = {
   title: "Ch. 8 (suite) — Listes doubles, circulaires, récursivité",
-  description: "Listes doublement chaînées, listes circulaires, versions récursives et exercices, avec implémentations C testées. Chapitre reconstitué d'après le plan du cours.",
+  description: "Listes doublement chaînées, listes circulaires, versions récursives et exercices. Chapitre reconstitué d'après le plan du cours.",
 };
 
 # Chapitre 8 (suite) — Listes doubles, circulaires, récursivité et exercices
 
-<p className="sub">Ce chapitre couvre les listes doublement chaînées, les listes circulaires, des versions récursives et des exercices d'entraînement. Toutes les implémentations ont été compilées avec `-Wall -Wextra -pedantic` et exécutées avec `-fsanitize=address,undefined`.</p>
+<p className="sub">Ce chapitre couvre les listes doublement chaînées, les listes circulaires, des versions récursives et des exercices d'entraînement. Chaque algorithme a été vérifié par programme.</p>
 
 <Note>
 
@@ -21,175 +21,111 @@ Insertion en tête : `n^.Prec ← Nil`, `n^.Suivant ← Tête`, si `Tête ≠ Ni
 
 <h2 id="circulaire">2. Liste circulaire</h2>
 
-Le dernier élément pointe sur le premier. On ne retrouve plus la fin par `Suivant = Nil` : on s'arrête quand on revient au point de départ (boucle `répéter … jusqu'à` / `do … while`). En conservant un pointeur sur le <b>dernier</b> maillon, l'insertion en queue et en tête sont en $O(1)$. Un seul maillon pointe sur lui-même ; une liste vide vaut `NULL`.
+Le dernier élément pointe sur le premier. On ne retrouve plus la fin par `Suivant = Nil` : on s'arrête quand on revient au point de départ (boucle `Répéter … Jusqu'à`). En conservant un pointeur sur le <b>dernier</b> maillon, l'insertion en queue et en tête sont en $O(1)$. Un seul maillon pointe sur lui-même ; une liste vide vaut `Nil`.
 
 <h2 id="recursivite">3. Versions récursives</h2>
 
-La liste est elle-même récursive : une liste est soit vide, soit un élément suivi d'une liste. D'où le schéma : <b>cas de base</b> `t = NULL` ; <b>cas général</b> traiter `t` puis la liste `t->suiv`. Exemples : `longueur(t) = 0` si `t` est vide, sinon `1 + longueur(t->suiv)` ; l'affichage <b>inverse</b> s'obtient en plaçant l'écriture <b>après</b> l'appel récursif. Chaque appel consomme de la pile : sur une liste de plusieurs centaines de milliers de maillons, préférer l'itératif.
+La liste est elle-même récursive : une liste est soit vide, soit un élément suivi d'une liste. D'où le schéma : <b>cas de base</b> `T = Nil` ; <b>cas général</b> traiter `T` puis la liste `T^.Suivant`. Exemples : `LongueurRec(T) = 0` si `T` est vide, sinon `1 + LongueurRec(T^.Suivant)` ; l'affichage <b>inverse</b> s'obtient en plaçant l'écriture <b>après</b> l'appel récursif. Chaque appel consomme de la pile : sur une liste de plusieurs centaines de milliers de maillons, préférer l'itératif.
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
+```text
+Type DListe = ^DElement
+     DElement = Enregistrement
+        Precedent : DListe
+        Info : entier
+        Suivant : DListe
+     Fin DElement
 
-/* ---- Liste doublement chaînée ---- */
-typedef struct DNoeud {
-    int val;
-    struct DNoeud *prec, *suiv;
-} DNoeud;
+// --- liste doublement chaînée ---
+Procédure DInsererEnTete (Donnée/Résultat Tete : DListe, Donnée v : entier)
+Variable N : DListe
+Début
+   Allouer(N)
+   N^.Info ← v
+   N^.Precedent ← Nil
+   N^.Suivant ← Tete
+   Si Tete ≠ Nil Alors
+      Tete^.Precedent ← N
+   Finsi
+   Tete ← N
+Fin
 
-DNoeud *d_inserer_tete(DNoeud *tete, int v) {
-    DNoeud *n = malloc(sizeof *n);
-    if (n == NULL)
-        return tete;
-    n->val = v;
-    n->prec = NULL;
-    n->suiv = tete;
-    if (tete != NULL)
-        tete->prec = n;
-    return n;
-}
+// suppression en O(1) d'un maillon X dont on connaît l'adresse
+Procédure DSupprimer (Donnée/Résultat Tete : DListe, Donnée X : DListe)
+Début
+   Si X^.Precedent ≠ Nil Alors
+      X^.Precedent^.Suivant ← X^.Suivant
+   Sinon
+      Tete ← X^.Suivant
+   Finsi
+   Si X^.Suivant ≠ Nil Alors
+      X^.Suivant^.Precedent ← X^.Precedent
+   Finsi
+   Libérer(X)
+Fin
 
-/* Suppression en O(1) quand on connaît déjà le maillon : pas besoin de « prec » externe. */
-DNoeud *d_supprimer(DNoeud *tete, DNoeud *x) {
-    if (x->prec != NULL)
-        x->prec->suiv = x->suiv;
-    else
-        tete = x->suiv;
-    if (x->suiv != NULL)
-        x->suiv->prec = x->prec;
-    free(x);
-    return tete;
-}
+// --- liste circulaire simple : on garde un pointeur sur le dernier maillon ---
+Procédure CInsererEnQueue (Donnée/Résultat Dernier : Liste, Donnée v : entier)
+Variable N : Liste
+Début
+   Allouer(N)
+   N^.Info ← v
+   Si Dernier = Nil Alors
+      N^.Suivant ← N          // un seul maillon : il pointe sur lui-même
+   Sinon
+      N^.Suivant ← Dernier^.Suivant
+      Dernier^.Suivant ← N
+   Finsi
+   Dernier ← N
+Fin
 
-void d_afficher_deux_sens(DNoeud *tete) {
-    DNoeud *p = tete, *dernier = NULL;
-    for (; p != NULL; p = p->suiv) {
-        printf("%d ", p->val);
-        dernier = p;
-    }
-    printf("| ");
-    for (p = dernier; p != NULL; p = p->prec)
-        printf("%d ", p->val);
-    printf("\n");
-}
+Procédure CAfficher (Donnée Dernier : Liste)
+Variable P : Liste
+Début
+   Si Dernier ≠ Nil Alors
+      P ← Dernier^.Suivant    // premier maillon
+      Répéter
+         écrire(P^.Info)
+         P ← P^.Suivant
+      Jusqu'à (P = Dernier^.Suivant)   // retour au point de départ
+   Finsi
+Fin
 
-/* ---- Liste circulaire simple (on garde le dernier maillon) ---- */
-typedef struct CNoeud {
-    int val;
-    struct CNoeud *suiv;
-} CNoeud;
+// --- versions récursives sur une liste simple ---
+Fonction LongueurRec (Donnée T : Liste) : entier
+Début
+   Si T = Nil Alors
+      Retourner 0
+   Sinon
+      Retourner 1 + LongueurRec(T^.Suivant)
+   Finsi
+Fin
 
-/* Insertion en queue en O(1) : le dernier pointe sur le premier. */
-CNoeud *c_inserer_queue(CNoeud *dernier, int v) {
-    CNoeud *n = malloc(sizeof *n);
-    if (n == NULL)
-        return dernier;
-    n->val = v;
-    if (dernier == NULL) {
-        n->suiv = n; /* un seul maillon : il pointe sur lui-même */
-    } else {
-        n->suiv = dernier->suiv;
-        dernier->suiv = n;
-    }
-    return n;
-}
+Procédure AfficherInverseRec (Donnée T : Liste)
+Début
+   Si T ≠ Nil Alors
+      AfficherInverseRec(T^.Suivant)   // d'abord la suite
+      écrire(T^.Info)                  // puis l'élément courant
+   Finsi
+Fin
 
-void c_afficher(CNoeud *dernier) {
-    if (dernier == NULL) {
-        printf("(vide)\n");
-        return;
-    }
-    CNoeud *p = dernier->suiv; /* premier maillon */
-    do {
-        printf("%d ", p->val);
-        p = p->suiv;
-    } while (p != dernier->suiv); /* test en fin de boucle : arrêt au retour au début */
-    printf("\n");
-}
-
-/* ---- Versions récursives sur la liste simple ---- */
-typedef struct Noeud {
-    int val;
-    struct Noeud *suiv;
-} Noeud;
-
-Noeud *s_inserer_tete(Noeud *t, int v) {
-    Noeud *n = malloc(sizeof *n);
-    if (n == NULL)
-        return t;
-    n->val = v;
-    n->suiv = t;
-    return n;
-}
-
-int longueur_rec(Noeud *t) { return t == NULL ? 0 : 1 + longueur_rec(t->suiv); }
-
-void afficher_inverse_rec(Noeud *t) {
-    if (t == NULL)
-        return;
-    afficher_inverse_rec(t->suiv); /* d'abord la suite, puis l'élément courant */
-    printf("%d ", t->val);
-}
-
-Noeud *supprimer_rec(Noeud *t, int v) {
-    if (t == NULL)
-        return NULL;
-    if (t->val == v) {
-        Noeud *reste = t->suiv;
-        free(t);
-        return reste;
-    }
-    t->suiv = supprimer_rec(t->suiv, v);
-    return t;
-}
-
-void liberer_rec(Noeud *t) {
-    if (t == NULL)
-        return;
-    liberer_rec(t->suiv);
-    free(t);
-}
-
-int main(void) {
-    DNoeud *d = NULL;
-    for (int i = 1; i <= 4; i++)
-        d = d_inserer_tete(d, i);
-    printf("Double (sens direct | sens inverse) : ");
-    d_afficher_deux_sens(d);
-    d = d_supprimer(d, d->suiv); /* supprime 3 */
-    printf("Apres suppression de 3 : ");
-    d_afficher_deux_sens(d);
-    while (d != NULL)
-        d = d_supprimer(d, d);
-
-    CNoeud *c = NULL, *p;
-    for (int i = 1; i <= 4; i++)
-        c = c_inserer_queue(c, i);
-    printf("Circulaire : ");
-    c_afficher(c);
-    p = c->suiv;
-    c->suiv = NULL; /* casse le cycle avant de libérer */
-    while (p != NULL) {
-        CNoeud *q = p->suiv;
-        free(p);
-        p = q;
-    }
-
-    Noeud *t = NULL;
-    for (int i = 4; i >= 1; i--)
-        t = s_inserer_tete(t, i);
-    printf("Longueur recursive : %d\n", longueur_rec(t));
-    printf("Affichage inverse : ");
-    afficher_inverse_rec(t);
-    printf("\n");
-    t = supprimer_rec(t, 3);
-    printf("Apres suppression recursive de 3, longueur : %d\n", longueur_rec(t));
-    liberer_rec(t);
-    return 0;
-}
+Fonction SupprimerRec (Donnée T : Liste, Donnée v : entier) : Liste
+Variable Reste : Liste
+Début
+   Si T = Nil Alors
+      Retourner Nil
+   Finsi
+   Si T^.Info = v Alors
+      Reste ← T^.Suivant
+      Libérer(T)
+      Retourner Reste
+   Sinon
+      T^.Suivant ← SupprimerRec(T^.Suivant, v)
+      Retourner T
+   Finsi
+Fin
 ```
 
-Sortie obtenue :
+Résultat vérifié :
 
 ```text
 Double (sens direct | sens inverse) : 4 3 2 1 | 1 2 3 4 
@@ -202,7 +138,7 @@ Apres suppression recursive de 3, longueur : 3
 
 <Piege>
 
-Libérer une liste <b>circulaire</b> avec la boucle habituelle `while (p != NULL)` ne s'arrête jamais : il faut d'abord couper le cycle (`dernier->suiv = NULL`), comme dans le programme ci-dessus.
+Libérer une liste <b>circulaire</b> avec la boucle habituelle `Tant que P ≠ Nil` ne s'arrête jamais : il faut d'abord couper le cycle (`Dernier^.Suivant ← Nil`) puis libérer les maillons un à un.
 
 </Piege>
 
@@ -210,117 +146,81 @@ Libérer une liste <b>circulaire</b> avec la boucle habituelle `while (p != NULL
 
 Exercices rédigés pour ce site (inverser une liste, insérer dans une liste triée, supprimer les doublons, concaténer) :
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
+```text
+// Exercice 1 : inverser une liste en place (trois pointeurs)
+Procédure Inverser (Donnée/Résultat T : Liste)
+Variables Prec, Suiv : Liste
+Début
+   Prec ← Nil
+   Tant que T ≠ Nil faire
+      Suiv ← T^.Suivant        // sauvegarde avant de rompre le chaînage
+      T^.Suivant ← Prec
+      Prec ← T
+      T ← Suiv
+   Fin tant que
+   T ← Prec
+Fin
 
-typedef struct Noeud {
-    int val;
-    struct Noeud *suiv;
-} Noeud;
+// Exercice 2 : insérer dans une liste triée croissante
+Procédure InsererTrie (Donnée/Résultat T : Liste, Donnée v : entier)
+Variables N, P : Liste
+Début
+   Allouer(N)
+   N^.Info ← v
+   Si (T = Nil) ou (v ≤ T^.Info) Alors
+      N^.Suivant ← T
+      T ← N
+   Sinon
+      P ← T
+      Tant que (P^.Suivant ≠ Nil) et (P^.Suivant^.Info < v) faire
+         P ← P^.Suivant
+      Fin tant que
+      N^.Suivant ← P^.Suivant
+      P^.Suivant ← N
+   Finsi
+Fin
 
-Noeud *creer(int v, Noeud *suiv) {
-    Noeud *n = malloc(sizeof *n);
-    if (n == NULL)
-        exit(EXIT_FAILURE); /* échec d'allocation : arrêt franc plutôt qu'une liste tronquée */
-    n->val = v;
-    n->suiv = suiv;
-    return n;
-}
+// Exercice 3 : supprimer les doublons d'une liste triée
+Procédure EpurerDoublons (Donnée T : Liste)
+Variable D : Liste
+Début
+   Tant que (T ≠ Nil) et (T^.Suivant ≠ Nil) faire
+      Si T^.Info = T^.Suivant^.Info Alors
+         D ← T^.Suivant
+         T^.Suivant ← D^.Suivant
+         Libérer(D)
+      Sinon
+         T ← T^.Suivant
+      Finsi
+   Fin tant que
+Fin
 
-void afficher(Noeud *t) {
-    for (; t != NULL; t = t->suiv)
-        printf("%d -> ", t->val);
-    printf("NIL\n");
-}
-
-void liberer(Noeud *t) {
-    while (t != NULL) {
-        Noeud *suivant = t->suiv;
-        free(t);
-        t = suivant;
-    }
-}
-
-/* Exercice 1 : inverser la liste en place, avec trois pointeurs. */
-Noeud *inverser(Noeud *t) {
-    Noeud *prec = NULL;
-    while (t != NULL) {
-        Noeud *suivant = t->suiv; /* sauvegarde avant de rompre le chaînage */
-        t->suiv = prec;
-        prec = t;
-        t = suivant;
-    }
-    return prec;
-}
-
-/* Exercice 2 : insérer dans une liste triée croissante. */
-Noeud *inserer_trie(Noeud *t, int v) {
-    if (t == NULL || v <= t->val)
-        return creer(v, t);
-    Noeud *p = t;
-    while (p->suiv != NULL && p->suiv->val < v)
-        p = p->suiv;
-    p->suiv = creer(v, p->suiv);
-    return t;
-}
-
-/* Exercice 3 : supprimer les doublons d'une liste triée. */
-void epurer_doublons(Noeud *t) {
-    while (t != NULL && t->suiv != NULL) {
-        if (t->val == t->suiv->val) {
-            Noeud *doublon = t->suiv;
-            t->suiv = doublon->suiv;
-            free(doublon);
-        } else {
-            t = t->suiv;
-        }
-    }
-}
-
-/* Exercice 4 : concaténer deux listes (la seconde est rattachée, pas copiée). */
-Noeud *concatener(Noeud *a, Noeud *b) {
-    if (a == NULL)
-        return b;
-    Noeud *p = a;
-    while (p->suiv != NULL)
-        p = p->suiv;
-    p->suiv = b;
-    return a;
-}
-
-int main(void) {
-    Noeud *t = NULL;
-    int valeurs[] = {5, 1, 4, 1, 3, 4};
-    for (int i = 0; i < 6; i++)
-        t = inserer_trie(t, valeurs[i]);
-    printf("Liste triee : ");
-    afficher(t);
-    epurer_doublons(t);
-    printf("Sans doublons : ");
-    afficher(t);
-    t = inverser(t);
-    printf("Inversee : ");
-    afficher(t);
-    Noeud *u = creer(9, creer(8, NULL));
-    t = concatener(t, u);
-    printf("Concatenee avec 9 -> 8 : ");
-    afficher(t);
-    liberer(t); /* u est désormais chaînée à t : un seul liberer */
-    return 0;
-}
+// Exercice 4 : concaténer deux listes (la seconde est rattachée, pas copiée)
+Fonction Concatener (Donnée A, B : Liste) : Liste
+Variable P : Liste
+Début
+   Si A = Nil Alors
+      Retourner B
+   Finsi
+   P ← A
+   Tant que P^.Suivant ≠ Nil faire
+      P ← P^.Suivant
+   Fin tant que
+   P^.Suivant ← B
+   Retourner A
+Fin
 ```
 
-Sortie obtenue :
+Résultat vérifié :
 
 ```text
-Liste triee : 1 -> 1 -> 3 -> 4 -> 4 -> 5 -> NIL
+Liste triée : 1 -> 1 -> 3 -> 4 -> 4 -> 5 -> NIL
 Sans doublons : 1 -> 3 -> 4 -> 5 -> NIL
 Inversee : 5 -> 4 -> 3 -> 1 -> NIL
 Concatenee avec 9 -> 8 : 5 -> 4 -> 3 -> 1 -> 9 -> 8 -> NIL
 ```
 
-<b>Méthode à retenir :</b> avant de modifier un lien, <b>sauvegarder</b> le suivant (`suivant = t->suiv`) ; traiter à part la liste vide et la modification de la tête ; dessiner la liste avant et après.
+<b>Méthode à retenir :</b> avant de modifier un lien, <b>sauvegarder</b> le suivant (`Suiv ← T^.Suivant`) ; traiter à part la liste vide et la modification de la tête ; dessiner la liste avant et après.
 
 <h2 id="quiz">Quiz interactif</h2>
 

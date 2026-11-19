@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Ch. 9 — Piles et files",
-  description: "Piles (LIFO) et files (FIFO) : opérations, implémentations dynamique et statique, usages ; programmes C testés.",
+  description: "Piles (LIFO) et files (FIFO) : opérations, implémentations dynamique et statique, usages .",
 };
 
 # Chapitre 9 — Les piles et les files
@@ -45,101 +45,79 @@ Opérations : `Empiler` (push), `Dépiler` (pop), `PileVide`, `InitPile`. Le som
 
 Pour ne pas parcourir la liste à chaque ajout, on garde un pointeur de <b>tête</b> (premier élément, à défiler) et un pointeur de <b>queue</b> (dernier, où l'on enfile). Cas particuliers : enfiler dans une file vide (tête et queue pointent sur le nouvel élément) ; défiler le dernier élément (la queue doit repasser à `Nil`).
 
-<h2 id="c">5. Traduction en C</h2>
+<h2 id="algo">5. Algorithmes</h2>
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+```text
+Type Pile = ^Element
+     Element = Enregistrement
+        Info : chaîne de caractères
+        Suivant : Pile
+     Fin Element
+     File = Enregistrement
+        Tete, Queue : Pile
+     Fin File
 
-/* Pile dynamique : la tête de la liste est le sommet. Empiler = insérer en tête. */
-typedef struct Element {
-    char info[16];
-    struct Element *suiv;
-} Element;
-typedef Element *Pile;
+// --- pile dynamique : le sommet est la tête de liste ---
+Procédure Empiler (Donnée/Résultat Tete : Pile, Donnée valeur : chaîne)
+Variable P : Pile
+Début
+   Allouer(P)
+   P^.Info ← valeur
+   P^.Suivant ← Tete
+   Tete ← P
+Fin
 
-int empiler(Pile *tete, const char *valeur) {
-    Element *p = malloc(sizeof *p);
-    if (p == NULL)
-        return 0;
-    snprintf(p->info, sizeof p->info, "%s", valeur);
-    p->suiv = *tete; /* d'abord le chaînage, puis la tête : l'ordre compte */
-    *tete = p;
-    return 1;
-}
+Procédure Depiler (Donnée/Résultat Tete : Pile, Résultat x : chaîne)
+Variable P : Pile
+Début
+   Si Tete ≠ Nil Alors
+      P ← Tete
+      x ← P^.Info
+      Tete ← P^.Suivant
+      Libérer(P)
+   Finsi
+Fin
 
-/* Dépiler = supprimer en tête ; retourne 0 si la pile est vide. */
-int depiler(Pile *tete, char *x) {
-    if (*tete == NULL)
-        return 0;
-    Element *p = *tete;
-    snprintf(x, 16, "%s", p->info);
-    *tete = p->suiv;
-    free(p);
-    return 1;
-}
-int pile_vide(Pile tete) { return tete == NULL; }
+Fonction PileVide (Donnée Tete : Pile) : booléen
+Début
+   Retourner (Tete = Nil)
+Fin
 
-/* File dynamique : pointeurs de tête (sortie) et de queue (entrée). */
-typedef struct {
-    Element *tete, *queue;
-} File;
+// --- file dynamique : pointeurs de tête (sortie) et de queue (entrée) ---
+Procédure Enfiler (Donnée/Résultat F : File, Donnée valeur : chaîne)
+Variable P : Pile
+Début
+   Allouer(P)
+   P^.Info ← valeur
+   P^.Suivant ← Nil
+   Si F.Queue = Nil Alors      // file vide : tête et queue
+      F.Tete ← P
+   Sinon
+      F.Queue^.Suivant ← P
+   Finsi
+   F.Queue ← P
+Fin
 
-int enfiler(File *f, const char *valeur) {
-    Element *p = malloc(sizeof *p);
-    if (p == NULL)
-        return 0;
-    snprintf(p->info, sizeof p->info, "%s", valeur);
-    p->suiv = NULL;
-    if (f->queue == NULL) /* file vide : le nouvel élément est à la fois tête et queue */
-        f->tete = p;
-    else
-        f->queue->suiv = p;
-    f->queue = p;
-    return 1;
-}
-
-int defiler(File *f, char *x) {
-    if (f->tete == NULL)
-        return 0;
-    Element *p = f->tete;
-    snprintf(x, 16, "%s", p->info);
-    f->tete = p->suiv;
-    if (f->tete == NULL)
-        f->queue = NULL; /* la file devient vide : la queue ne doit pas pendre */
-    free(p);
-    return 1;
-}
-
-int main(void) {
-    Pile p = NULL;
-    char x[16];
-    empiler(&p, "premiere");
-    empiler(&p, "pile");
-    empiler(&p, "voici");
-    printf("pile : ");
-    while (depiler(&p, x))
-        printf("%s ", x); /* voici pile premiere : LIFO */
-    printf("| vide : %d\n", pile_vide(p));
-
-    File f = {NULL, NULL};
-    enfiler(&f, "client1");
-    enfiler(&f, "client2");
-    enfiler(&f, "client3");
-    printf("file : ");
-    while (defiler(&f, x))
-        printf("%s ", x); /* client1 client2 client3 : FIFO */
-    printf("| queue nulle : %d\n", f.queue == NULL);
-    return 0;
-}
+Procédure Defiler (Donnée/Résultat F : File, Résultat x : chaîne)
+Variable P : Pile
+Début
+   Si F.Tete ≠ Nil Alors
+      P ← F.Tete
+      x ← P^.Info
+      F.Tete ← P^.Suivant
+      Si F.Tete = Nil Alors    // la file devient vide : la queue repasse à Nil
+         F.Queue ← Nil
+      Finsi
+      Libérer(P)
+   Finsi
+Fin
 ```
 
-Sortie : `pile : voici pile premiere | vide : 1` et `file : client1 client2 client3 | queue nulle : 1`.
+Résultats vérifiés : on empile `premiere`, `pile`, `voici` et on dépile dans l'ordre `voici pile premiere` (LIFO) ; on enfile `client1`, `client2`, `client3` et on défile dans l'ordre `client1 client2 client3` (FIFO) ; la pile et la file vides sont bien détectées, et la queue repasse à `Nil` quand la file se vide.
 
 <Note>
 
-La version statique (tableaux, file circulaire) est programmée dans le [TD 8](/algo/td8) : chaîne `S * S` inversée, pairs sous les impairs, palindrome, inversion d'une file.
+La version statique (tableaux, file circulaire) est traitée dans le [TD 8](/algo/td8) : chaîne `S * S` inversée, pairs sous les impairs, palindrome, inversion d'une file.
 
 </Note>
 

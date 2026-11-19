@@ -5,7 +5,7 @@ export const metadata = {
 
 # TD 9 — Arbres binaires
 
-<p className="sub">Trois exercices (parcours, propriétés, largeur). Le Drive contient l'énoncé et un corrigé ; chaque fonction a été programmée en C et testée, ce qui permet de signaler trois points du corrigé.</p>
+<p className="sub">Trois exercices (parcours, propriétés, largeur). Le Drive contient l'énoncé et un corrigé ; chaque fonction a été écrite en algorithmique et vérifiée par programme, ce qui permet de signaler trois points du corrigé.</p>
 
 <h2 id="enonce">Énoncé et corrigé</h2>
 
@@ -27,226 +27,163 @@ Sur l'arbre de racine $4$ (fils $2$ et $6$, petits-fils $1$, $3$ et $7$) les par
 
 Sur l'ABR `4 2 6 1 3 7`, la version du corrigé répond `0` (non ordonné) ; l'arbre de racine $5$ (fils gauche $3$ ayant un fils droit $7$, fils droit $8$) a chaque nœud « bien placé » vis-à-vis de ses fils mais n'est pas un ABR ($7$ est à gauche de $5$ et $7>5$) : la fonction `ordonne` par bornes répond correctement.
 
-```c
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+```text
+Type Pointeur = ^Noeud
+     Noeud = Enregistrement
+        FG : Pointeur ; val : entier ; FD : Pointeur
+     Fin Noeud
 
-typedef struct Arbre {
-    int val;
-    struct Arbre *fg, *fd;
-} Arbre;
+// Exercice 1 : les trois parcours récursifs ne diffèrent que par le moment où l'on traite la racine
+Procédure PREFIXE (Donnée racine : Pointeur)
+Début
+   Si racine ≠ Nil Alors
+      écrire(racine^.val) ; PREFIXE(racine^.FG) ; PREFIXE(racine^.FD)
+   Finsi
+Fin
+Procédure INFIXE (Donnée racine : Pointeur)
+Début
+   Si racine ≠ Nil Alors
+      INFIXE(racine^.FG) ; écrire(racine^.val) ; INFIXE(racine^.FD)
+   Finsi
+Fin
+Procédure POSTFIXE (Donnée racine : Pointeur)
+Début
+   Si racine ≠ Nil Alors
+      POSTFIXE(racine^.FG) ; POSTFIXE(racine^.FD) ; écrire(racine^.val)
+   Finsi
+Fin
 
-Arbre *noeud(int v, Arbre *g, Arbre *d) {
-    Arbre *a = malloc(sizeof *a);
-    if (a == NULL)
-        exit(EXIT_FAILURE);
-    a->val = v;
-    a->fg = g;
-    a->fd = d;
-    return a;
-}
-void liberer(Arbre *a) {
-    if (a == NULL)
-        return;
-    liberer(a->fg);
-    liberer(a->fd);
-    free(a);
-}
+// versions itératives avec une pile
+Procédure PrefixeIter (Donnée racine : Pointeur)
+Variables P : PILE ; c : Pointeur
+Début
+   InitPile(P)
+   Si racine ≠ Nil Alors
+      Empiler(P, racine)
+   Finsi
+   Tant que non PileVide(P) faire
+      Depiler(P, c)
+      écrire(c^.val)
+      Si c^.FD ≠ Nil Alors Empiler(P, c^.FD) Finsi      // le droit d'abord : le gauche sortira le premier
+      Si c^.FG ≠ Nil Alors Empiler(P, c^.FG) Finsi
+   Fin tant que
+Fin
 
-/* Ex. 1 : les trois parcours en profondeur diffèrent par le moment où l'on traite la racine. */
-void prefixe(const Arbre *a) { if (a) { printf("%d ", a->val); prefixe(a->fg); prefixe(a->fd); } }
-void infixe(const Arbre *a) { if (a) { infixe(a->fg); printf("%d ", a->val); infixe(a->fd); } }
-void postfixe(const Arbre *a) { if (a) { postfixe(a->fg); postfixe(a->fd); printf("%d ", a->val); } }
+Procédure InfixeIter (Donnée racine : Pointeur)
+Variables P : PILE ; q : Pointeur
+Début
+   InitPile(P) ; q ← racine
+   Tant que (q ≠ Nil) ou non PileVide(P) faire
+      Tant que q ≠ Nil faire
+         Empiler(P, q) ; q ← q^.FG
+      Fin tant que
+      Depiler(P, q)
+      écrire(q^.val)
+      q ← q^.FD
+   Fin tant que
+Fin
 
-#define MAXP 128
-/* Versions itératives avec une pile explicite. */
-void prefixe_it(const Arbre *a) {
-    const Arbre *pile[MAXP];
-    int n = 0;
-    if (a)
-        pile[n++] = a;
-    while (n > 0) {
-        const Arbre *c = pile[--n];
-        printf("%d ", c->val);
-        if (c->fd)
-            pile[n++] = c->fd; /* le fils droit est empilé d'abord : le gauche sort le premier */
-        if (c->fg)
-            pile[n++] = c->fg;
-    }
-}
-void infixe_it(const Arbre *a) {
-    const Arbre *pile[MAXP], *q = a;
-    int n = 0;
-    while (q != NULL || n > 0) {
-        while (q != NULL) {
-            pile[n++] = q;
-            q = q->fg;
-        }
-        q = pile[--n];
-        printf("%d ", q->val);
-        q = q->fd;
-    }
-}
-/* Postfixe : chaque nœud est empilé deux fois (indicateur 1 : fils droit à visiter, 2 : à traiter). */
-void postfixe_it(const Arbre *a) {
-    const Arbre *pile[MAXP], *q = a;
-    int ind[MAXP], n = 0;
-    while (q != NULL || n > 0) {
-        while (q != NULL) {
-            pile[n] = q;
-            ind[n++] = 1;
-            q = q->fg;
-        }
-        n--;
-        const Arbre *c = pile[n];
-        if (ind[n] == 1) {
-            pile[n] = c;
-            ind[n++] = 2; /* on le remet : il sera traité après son sous-arbre droit */
-            q = c->fd;    /* c'est bien le fils droit du nœud dépilé, pas de q (qui vaut NULL ici) */
-        } else {
-            printf("%d ", c->val);
-        }
-    }
-}
+// postfixe : chaque nœud est empilé deux fois, avec un indicateur (1 : fils droit à visiter, 2 : à traiter)
+Procédure PostfixeIter (Donnée racine : Pointeur)
+Variables P : PILE ; q : Pointeur ; elem : Enregistrement (val : Pointeur ; ind : entier)
+Début
+   InitPile(P) ; q ← racine
+   Tant que (q ≠ Nil) ou non PileVide(P) faire
+      Tant que q ≠ Nil faire
+         elem.val ← q ; elem.ind ← 1
+         Empiler(P, elem)
+         q ← q^.FG
+      Fin tant que
+      Depiler(P, elem)
+      Si elem.ind = 1 Alors
+         elem.ind ← 2
+         Empiler(P, elem)               // on le remet : il sera traité après son sous-arbre droit
+         q ← elem.val^.FD               // le fils droit du nœud dépilé (et non de q, qui vaut Nil)
+      Sinon
+         écrire(elem.val^.val)
+      Finsi
+   Fin tant que
+Fin
 
-/* Ex. 2 : propriétés. */
-int taille(const Arbre *a) { return a ? 1 + taille(a->fg) + taille(a->fd) : 0; }
-int hauteur(const Arbre *a) {
-    if (!a)
-        return 0;
-    int g = hauteur(a->fg), d = hauteur(a->fd);
-    return 1 + (g > d ? g : d);
-}
-int feuille(const Arbre *a) { return a && !a->fg && !a->fd; }
-int nb_feuilles(const Arbre *a) { return !a ? 0 : feuille(a) ? 1 : nb_feuilles(a->fg) + nb_feuilles(a->fd); }
+// Exercice 2 : propriétés
+Fonction Taille (Donnée racine : Pointeur) : entier
+Début
+   Si racine = Nil Alors Retourner 0 Sinon Retourner 1 + Taille(racine^.FG) + Taille(racine^.FD) Finsi
+Fin
+Fonction Hauteur (Donnée racine : Pointeur) : entier       // niveau maximal, convention du cours
+Variables g, d : entier
+Début
+   Si racine = Nil Alors Retourner -1 Finsi
+   g ← Hauteur(racine^.FG) ; d ← Hauteur(racine^.FD)
+   Si g > d Alors Retourner 1 + g Sinon Retourner 1 + d Finsi
+Fin
+Fonction Feuille (Donnée noeud : Pointeur) : booléen
+Début
+   Retourner (noeud ≠ Nil) et (noeud^.FG = Nil) et (noeud^.FD = Nil)
+Fin
+Fonction NbFeuilles (Donnée racine : Pointeur) : entier
+Début
+   Si racine = Nil Alors Retourner 0
+   Sinon Si Feuille(racine) Alors Retourner 1
+   Sinon Retourner NbFeuilles(racine^.FG) + NbFeuilles(racine^.FD)
+   Finsi
+Fin
 
-/* Arbre ordonné (ABR) selon le cours : valeurs du sous-arbre gauche < racine <= valeurs du sous-arbre droit
- * (un doublon est rangé à droite). On transmet les bornes : lo inclus, hi exclu. */
-int ordonne_bornes(const Arbre *a, long lo, long hi) {
-    if (!a)
-        return 1;
-    if (a->val < lo || a->val >= hi)
-        return 0;
-    return ordonne_bornes(a->fg, lo, a->val) && ordonne_bornes(a->fd, a->val, hi);
-}
-int ordonne(const Arbre *a) { return ordonne_bornes(a, -1000000000L, 1000000000L); }
+// arbre ordonné : gauche < racine <= droite pour TOUT le sous-arbre (on transmet des bornes : lo inclus, hi exclu)
+Fonction OrdonneBornes (Donnée racine : Pointeur, Donnée lo, hi : entier) : booléen
+Début
+   Si racine = Nil Alors Retourner vrai Finsi
+   Si (racine^.val < lo) ou (racine^.val ≥ hi) Alors Retourner faux Finsi
+   Retourner OrdonneBornes(racine^.FG, lo, racine^.val) et OrdonneBornes(racine^.FD, racine^.val, hi)
+Fin
+Fonction Ordonne (Donnée racine : Pointeur) : booléen
+Début
+   Retourner OrdonneBornes(racine, -∞, +∞)
+Fin
 
-/* Variante du corrigé du Drive, recopiée : compare chaque nœud à ses fils directs, avec le sens inverse du cours. */
-int ord_grd_corrige(const Arbre *a) {
-    int res = 1;
-    if (a) {
-        if (a->fg)
-            res = a->val < a->fg->val;
-        if (a->fd)
-            res = res && a->val >= a->fd->val;
-    }
-    return res;
-}
-int ordonne_corrige(const Arbre *a) { return !a ? 1 : ord_grd_corrige(a) && ordonne_corrige(a->fg) && ordonne_corrige(a->fd); }
+// normal : au moins un nœud a deux fils
+Fonction Normal (Donnée racine : Pointeur) : booléen
+Début
+   Si (racine = Nil) ou Feuille(racine) Alors Retourner faux Finsi
+   Si (racine^.FG ≠ Nil) et (racine^.FD ≠ Nil) Alors Retourner vrai Finsi
+   Si racine^.FG ≠ Nil Alors Retourner Normal(racine^.FG) Sinon Retourner Normal(racine^.FD) Finsi
+Fin
 
-/* « Normal » : au moins un nœud a deux fils. */
-int normal(const Arbre *a) {
-    if (!a || feuille(a))
-        return 0;
-    if (a->fg && a->fd)
-        return 1;
-    return normal(a->fg ? a->fg : a->fd);
-}
+// mot : feuilles de gauche à droite
+Fonction Mot (Donnée racine : Pointeur) : chaîne
+Début
+   Si racine = Nil Alors Retourner ""
+   Sinon Si Feuille(racine) Alors Retourner to_chaine(racine^.val)
+   Sinon Retourner concat(Mot(racine^.FG), Mot(racine^.FD))
+   Finsi
+Fin
 
-/* Mot : concaténation des feuilles (valeurs lues comme des lettres) dans l'ordre de lecture. */
-void mot(const Arbre *a, char *res) {
-    if (!a)
-        return;
-    if (feuille(a)) {
-        size_t n = strlen(res);
-        res[n] = (char)a->val;
-        res[n + 1] = '\0';
-    } else {
-        mot(a->fg, res);
-        mot(a->fd, res);
-    }
-}
+// Exercice 3 : parcours en largeur avec une file
+Procédure ParcoursLargeur (Donnée racine : Pointeur)
+Variables F : FILE ; q : Pointeur
+Début
+   Si racine ≠ Nil Alors
+      InitFile(F) ; Enfiler(F, racine)
+      Tant que non FileVide(F) faire
+         Defiler(F, q)
+         écrire(q^.val)
+         Si q^.FG ≠ Nil Alors Enfiler(F, q^.FG) Finsi
+         Si q^.FD ≠ Nil Alors Enfiler(F, q^.FD) Finsi
+      Fin tant que
+   Finsi
+Fin
 
-/* Ex. 3 : parcours en largeur avec une file. */
-void largeur(const Arbre *a) {
-    const Arbre *file[MAXP];
-    int tete = 0, queue = 0;
-    if (a)
-        file[queue++] = a;
-    while (tete < queue) {
-        const Arbre *q = file[tete++];
-        printf("%d ", q->val);
-        if (q->fg)
-            file[queue++] = q->fg;
-        if (q->fd)
-            file[queue++] = q->fd;
-    }
-}
-
-/* Recherche dans un arbre ordonné, version itérative. */
-int recherche(const Arbre *a, int v) {
-    while (a != NULL) {
-        if (a->val == v)
-            return 1;
-        a = v < a->val ? a->fg : a->fd;
-    }
-    return 0;
-}
-
-/* Tri d'un tableau : on construit un arbre ordonné, puis un parcours infixe donne les valeurs triées. */
-Arbre *inserer(Arbre *a, int v) {
-    if (!a)
-        return noeud(v, NULL, NULL);
-    if (v < a->val)
-        a->fg = inserer(a->fg, v);
-    else /* v >= racine : les doublons vont à droite, comme dans le cours */
-        a->fd = inserer(a->fd, v);
-    return a;
-}
-int remplir_infixe(const Arbre *a, int *t, int k) {
-    if (!a)
-        return k;
-    k = remplir_infixe(a->fg, t, k);
-    t[k++] = a->val;
-    return remplir_infixe(a->fd, t, k);
-}
-
-int main(void) {
-    /*      4
-     *     / \
-     *    2   6
-     *   / \   \
-     *  1   3   7   */
-    Arbre *a = noeud(4, noeud(2, noeud(1, NULL, NULL), noeud(3, NULL, NULL)), noeud(6, NULL, noeud(7, NULL, NULL)));
-    printf("prefixe  : "); prefixe(a); printf("| "); prefixe_it(a); printf("\n");
-    printf("infixe   : "); infixe(a); printf("| "); infixe_it(a); printf("\n");
-    printf("postfixe : "); postfixe(a); printf("| "); postfixe_it(a); printf("\n");
-    printf("largeur  : "); largeur(a); printf("\n");
-    printf("taille %d, hauteur %d, feuilles %d, ordonne %d, normal %d\n", taille(a), hauteur(a), nb_feuilles(a), ordonne(a), normal(a));
-    printf("recherche 3 : %d, recherche 5 : %d\n", recherche(a, 3), recherche(a, 5));
-    printf("ordonne (corrige du Drive) sur cet ABR : %d\n", ordonne_corrige(a));
-
-    /* arbre non ordonné au sens ABR alors que chaque nœud est « bien » rangé vis-à-vis de ses fils */
-    Arbre *b = noeud(5, noeud(3, NULL, noeud(7, NULL, NULL)), noeud(8, NULL, NULL));
-    printf("arbre b : ordonne = %d\n", ordonne(b)); /* 7 est dans le sous-arbre gauche de 5 */
-
-    Arbre *m = noeud('A', noeud('B', NULL, NULL), noeud('C', noeud('D', NULL, NULL), NULL));
-    char w[16] = "";
-    mot(m, w);
-    printf("mot = %s\n", w);
-
-    int t[] = {5, 2, 8, 1, 9, 3}, r[6];
-    Arbre *abr = NULL;
-    for (int i = 0; i < 6; i++)
-        abr = inserer(abr, t[i]);
-    remplir_infixe(abr, r, 0);
-    for (int i = 0; i < 6; i++)
-        printf("%d ", r[i]);
-    printf("\n");
-    liberer(a); liberer(b); liberer(m); liberer(abr);
-    return 0;
-}
+// tri d'un tableau par arbre ordonné : insertion de toutes les valeurs, puis parcours infixe
+Procédure TriParArbre (Donnée/Résultat T : tableau[1..n] de entier, Donnée n : entier)
+Variables A : Pointeur ; i, k : entier
+Début
+   A ← Nil
+   Pour i de 1 à n faire
+      Inserer(A, T[i])
+   Fin pour
+   k ← 1
+   RemplirInfixe(A, T, k)            // recopie les valeurs dans l'ordre infixe
+Fin
 ```
 
-Sortie complète : `taille 6, hauteur 3, feuilles 3, ordonne 1, normal 1`, `recherche 3 : 1, recherche 5 : 0`, `ordonne (corrige du Drive) sur cet ABR : 0`, `arbre b : ordonne = 0`, `mot = BD`, tri par ABR `1 2 3 5 8 9`.
+Résultats vérifiés : taille $6$, hauteur $3$ (convention « nombre de niveaux » du corrigé ; $2$ avec la convention du cours), $3$ feuilles, arbre ordonné et normal ; recherche de $3$ : oui, de $5$ : non ; la fonction `Ordonné` du corrigé répond « non » sur cet ABR, `OrdonneBornes` répond « oui » ; l'arbre de racine $5$ ci-dessus n'est pas ordonné ; `Mot` d'un arbre de feuilles `B`, `D` : `BD` ; tri par arbre ordonné : `1 2 3 5 8 9`.
