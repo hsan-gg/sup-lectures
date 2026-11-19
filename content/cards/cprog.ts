@@ -162,4 +162,31 @@ export const cCards: Record<string, CardDeck> = {
       { front: r`Dijkstra`, back: r`coûts positifs ; sommet gris de $d$ minimal ; relâchement des arcs` },
     ],
   },
+  en1: {
+    title: "Flashcards — English 1",
+    cards: [
+      { front: r`Past perfect`, back: r`$\texttt{had}$ + participle: action before another past action` },
+      { front: r`Past perfect continuous`, back: r`$\texttt{had been}$ + verb-ing: duration before a past moment` },
+      { front: r`Words with $\texttt{self-}$`, back: r`self-confidence, self-esteem, self-reliant` },
+      { front: r`Describing qualities`, back: r`adjectives and synonyms for character` },
+    ],
+  },
+  en2: {
+    title: "Flashcards — English 2",
+    cards: [
+      { front: r`Past habits`, back: r`$\texttt{used to}$ (actions and states), $\texttt{would}$ (repeated actions only)` },
+      { front: r`Annoying habit`, back: r`$\texttt{always}$ + present continuous` },
+      { front: r`Future in the past`, back: r`$\texttt{was going to}$, $\texttt{would}$ + infinitive` },
+      { front: r`Verbs and nouns with the same form`, back: r`e.g. to $\texttt{screen}$ / a $\texttt{screen}$` },
+    ],
+  },
+  en3: {
+    title: "Flashcards — English 3",
+    cards: [
+      { front: r`Deduction about the past`, back: r`$\texttt{must have}$ (sure), $\texttt{might/could have}$ (possible), $\texttt{can't have}$ (impossible)` },
+      { front: r`Deduction present, future`, back: r`$\texttt{must be}$, $\texttt{might be}$, $\texttt{can't be}$` },
+      { front: r`Inversion`, back: r`auxiliary before the subject: «Never have I...», «Not only did he...»` },
+      { front: r`Collocations: journalism`, back: r`verbs and nouns that go together in news writing` },
+    ],
+  },
 };

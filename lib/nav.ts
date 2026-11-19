@@ -302,7 +302,14 @@ export const algo: Subject = {
 export const anglais: Subject = {
   slug: "anglais",
   name: "Anglais",
-  pages: [{ href: "/anglais", label: "Ressources", title: "Anglais", group: "Accueil" }],
+  pages: [
+    { href: "/anglais", label: "Accueil", title: "Anglais", group: "Accueil" },
+    { href: "/anglais/cours-ch1", label: "Unit 1", title: "Unit 1 — Challenges and heroes", group: "Cours", track: true },
+    { href: "/anglais/cours-ch2", label: "Unit 2", title: "Unit 2 — Mind and body", group: "Cours", track: true },
+    { href: "/anglais/cours-ch3", label: "Unit 3", title: "Unit 3 — The media and the message", group: "Cours", track: true },
+    { href: "/anglais/presentation", label: "Présentation orale", title: "Réussir une présentation orale", group: "Résumés" },
+    { href: "/anglais/ressources", label: "Ressources en ligne", title: "Ressources en ligne", group: "Résumés" },
+  ],
 };
 
 export const subjects: Subject[] = [signal, proba, ip, cisco, circuits, antennes, so, cprog, algo, anglais];
