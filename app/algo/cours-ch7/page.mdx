@@ -1,0 +1,127 @@
+export const metadata = {
+  title: "Ch. 7 — Les pointeurs",
+  description: "Adresse, pointeur, déclaration, initialisation, déréférencement, allocation dynamique, image mémoire d'un programme, arithmétique, pointeurs et tableaux ou enregistrements.",
+};
+
+# Chapitre 7 — Les pointeurs
+
+<p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1, 2024-2025), période 2, chapitre 7. Le support du Drive (dossier partagé « morsi ») est un PDF de diapositives sans texte : il a été lu par reconnaissance optique (OCR) ; les passages illisibles ont été signalés.</p>
+
+<h2 id="adresse">1. Adresse et pointeur</h2>
+
+La mémoire centrale est découpée en octets repérés par une <b>adresse</b> (notée en hexadécimal, `0x3fffd10`). Déclarer une variable, c'est donner un nom à une zone définie par sa <b>position</b> (adresse de son premier octet) et sa <b>taille</b>. Un <b>pointeur</b> est une variable qui contient l'adresse d'une autre variable ; il permet d'accéder directement à la mémoire, sans nommer l'entité visée.
+
+Intérêts : manipuler des adresses, passer des paramètres par référence (sans copier de grandes quantités de données), allouer et libérer dynamiquement, bâtir des structures comme les listes, les arbres et les graphes, créer des tableaux dynamiques.
+
+<h2 id="declaration">2. Déclaration, initialisation, déréférencement</h2>
+
+`p : ^entier` (pointeur sur entier) ; un type : `Type pointEnt = ^entier`. Un pointeur déclaré <b>n'est pas initialisé</b> : il contient une adresse aléatoire (<b>pointeur pendant</b>), dont le déréférencement peut écraser une zone quelconque et planter le programme. Trois façons de l'initialiser (une seule par variable) : `p ← Nil` (ne pointe sur rien ; `Nil` est l'équivalent de $0$, `NULL` en C), `p ← @a` (adresse d'une variable existante) ou `Allouer(p)`. Affecter `Nil` ne libère pas la mémoire pointée.
+
+<b>Déréférencer</b> un pointeur, c'est extraire la valeur pointée : avec `x ← 33` et `p ← @x`, `p^ ← 34` modifie `x`, et `écrire(p^)` affiche `34`. Un pointeur est typé : un pointeur sur entier ne pointe que sur des entiers.
+
+<h2 id="memoire">3. Image mémoire d'un programme</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Contenu</th>
+<th>Gestion</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Text</td><td>code du programme, en lecture seule</td><td>statique</td></tr>
+<tr><td>Data</td><td>variables globales et statiques, constantes</td><td>statique, durée de vie du programme</td></tr>
+<tr><td>Stack (pile)</td><td>variables locales, paramètres, adresses de retour</td><td>automatique (compilateur)</td></tr>
+<tr><td>Heap (tas)</td><td>variables créées par `Allouer` (`new`, `malloc`)</td><td>dynamique : le programmeur libère</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+
+Les variables déclarées (pile ou data) ont un nom, une portée, et sont créées à l'entrée dans leur portée. Les variables du tas <b>ne sont pas déclarées</b> : elles n'ont pas de nom, on y accède par leur adresse et elles vivent jusqu'à leur destruction.
+
+<h2 id="allocation">4. Allocation dynamique</h2>
+
+`Allouer(px)` réserve dans le tas un objet du type pointé et place son adresse dans `px` (`Nil` s'il n'y a plus de mémoire) ; elle <b>n'initialise pas</b> la valeur : `px^ ← 123` l'affecte. `Libérer(px)` rend la zone ; ne pas libérer sature la mémoire et peut faire planter le programme ; accéder à une zone libérée est une erreur.
+
+<h2 id="arithmetique">5. Arithmétique, tableaux, enregistrements</h2>
+
+Ajouter $k$ à un pointeur le fait avancer de $k$ éléments (de $k\times$ la taille du type), pas de $k$ octets. Un nom de tableau correspond à l'adresse de son premier élément, d'où `T[i]` $\equiv$ `*(T + i)`. Un pointeur peut aussi désigner un enregistrement (`p^.champ`), ce qui prépare les listes chaînées.
+
+<h2 id="c">6. Traduction en C</h2>
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+void echanger(int *a, int *b) {
+    int tmp = *a;
+    *a = *b;
+    *b = tmp;
+}
+
+int main(void) {
+    int x = 3, y = 8;
+    int *p = &x;
+
+    printf("*p = %d\n", *p); /* 3 : valeur pointee */
+    *p = 5;                  /* modifie x a travers p */
+    echanger(&x, &y);
+    printf("x = %d, y = %d\n", x, y); /* x = 8, y = 5 */
+
+    int t[4] = {10, 20, 30, 40};
+    int *q = t; /* le nom du tableau est l'adresse de sa premiere case */
+    printf("t[2] = %d = *(q+2) = %d\n", t[2], *(q + 2));
+
+    /* tableau dynamique : malloc, realloc, free */
+    int n = 3;
+    int *d = malloc((size_t)n * sizeof *d);
+    if (d == NULL)
+        return 1;
+    for (int i = 0; i < n; i++)
+        d[i] = i * i;
+    int *plus = realloc(d, 5 * sizeof *d);
+    if (plus == NULL) { /* l'ancien bloc reste valide */
+        free(d);
+        return 1;
+    }
+    d = plus;
+    d[3] = 9;
+    d[4] = 16;
+    for (int i = 0; i < 5; i++)
+        printf("%d ", d[i]);
+    printf("\n");
+    free(d);
+    d = NULL; /* evite un free double ou un usage apres liberation */
+    return 0;
+}
+```
+
+Sortie : `*p = 3`, `x = 8, y = 5`, `t[2] = 30 = *(q+2) = 30`, `0 1 4 9 16` (voir aussi le [cours de C](/c/cours-ch3)).
+
+<Piege>
+
+`Nil` (« Not Identified Link » d'après le cours) n'est pas la même chose que libérer : après `Libérer(p)`, `p` garde l'ancienne adresse (pointeur pendant) jusqu'à ce qu'on lui affecte `Nil`.
+
+</Piege>
+
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="al7" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="al7" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/algo/p2/chap7-pointeurs.pdf" titre="Cours : chapitre 7, les pointeurs (33 pages)" />
+
+</Ressources>

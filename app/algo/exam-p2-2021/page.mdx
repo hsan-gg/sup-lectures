@@ -1,0 +1,199 @@
+export const metadata = {
+  title: "Examen du 4 février 2021",
+  description: "Examen d'algorithmique de février 2021 : arbre équilibré en poids, mesures de capteurs, insertion dans une liste triée ; corrigé du Drive et erreur signalée.",
+};
+
+# Examen du 4 février 2021
+
+<p className="sub">Période 2, INDP1, 1 h 30 (B. Zouari, F. Labbene). Exercice 1 (9 points) : ABEP ; exercice 2 (9 points) : structures et statistiques de capteurs ; exercice 3 (8 points) : fonction `ff` sur une liste chaînée à tête et queue. Corrigé du Drive.</p>
+
+<h2 id="enonce">Énoncé et corrigé</h2>
+
+<PdfDoc src="/pdf/algo/p2/ds-2021-enonce-corrige.pdf" titre="Examen 2021 : énoncé et corrigé (6 pages)" />
+
+
+<h2 id="verif">Vérification du corrigé</h2>
+
+- <b>Exercice 1 (ABEP) :</b> un arbre binaire est équilibré en poids si le <b>nombre de nœuds</b> de son sous-arbre gauche égale celui de son sous-arbre droit. La troisième solution (comparer `taille(FG)` et `taille(FD)`) est correcte.
+- <b>Exercice 2 :</b> `PRISE = (numC, val, typeC)`, `MESURE = tableau[1..50] de PRISE` (avec un compteur), `MESURES = tableau[1..15] de MESURE`, `ANNUEL = tableau[1..12, 1..31] de MESURES` : la 5ᵉ prise de la 3ᵉ tournée du $1^{er}$ août est `A[08, 01].M[3].T1[5].val`. Moyenne journalière par type et écart type $s=\sqrt{\sum(x-\bar x)^2/n}$ : voir le programme ; le test `c = 0` doit être fait <b>après</b> les deux boucles.
+- <b>Exercice 3 :</b> la fonction `ff` est l'<b>insertion d'un élément dans une liste triée</b> sur le champ `p` (liste à tête `x.i` et queue `x.o`) : COM4 liste vide, COM8 insertion en fin, COM9 en tête, COM10 après. `ff` retourne $1$ si l'insertion a réussi, $0$ si l'allocation échoue.
+
+<Piege>
+
+<b>Exercice 1, première solution du corrigé.</b> Selon le texte extrait du PDF, `ABEP(A)` retourne `(ABEP(FG)+1) - (ABEP(FD)+1)` et `-1` pour l'arbre vide, soit la <b>différence des valeurs de la fonction</b> sur les deux sous-arbres (à ne pas confondre avec la différence des tailles). Programmée telle quelle : elle répond « équilibré » (valeur $0$) pour des sous-arbres de $2$ et $4$ nœuds, et « non équilibré » (valeur $2$) pour deux sous-arbres de $2$ nœuds (une chaîne à gauche, une chaîne à droite). La deuxième solution écrite dans le corrigé (procédure `calcul` avec `Retourner`) est également incomplète : il vaut mieux retenir la troisième.
+
+</Piege>
+
+
+```c
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+/* ---------- Exercice 1 : arbre binaire équilibré en poids (ABEP) ---------- */
+typedef struct Noeud {
+    int val;
+    struct Noeud *fg, *fd;
+} Noeud;
+
+static Noeud *nd(int v, Noeud *g, Noeud *d) {
+    Noeud *n = malloc(sizeof *n);
+    if (n == NULL)
+        exit(EXIT_FAILURE);
+    *n = (Noeud){v, g, d};
+    return n;
+}
+static void liberer(Noeud *a) {
+    if (a) {
+        liberer(a->fg);
+        liberer(a->fd);
+        free(a);
+    }
+}
+
+int taille(const Noeud *a) { return a == NULL ? 0 : 1 + taille(a->fg) + taille(a->fd); }
+
+/* Un ABEP a autant de nœuds à gauche qu'à droite : même condition dans chaque nœud ? Non : la
+ * définition de l'énoncé ne porte que sur la racine (« son sous-arbre gauche et son sous-arbre droit »). */
+int abep(const Noeud *a) { return taille(a->fg) == taille(a->fd); }
+
+/* Variante « récursive à chaque nœud » : tous les nœuds sont équilibrés en poids. */
+int abep_partout(const Noeud *a) { return a == NULL || (taille(a->fg) == taille(a->fd) && abep_partout(a->fg) && abep_partout(a->fd)); }
+
+/* Première solution du corrigé, recopiée : renvoie 0 si « équilibré », sinon une valeur non nulle. */
+int abep_corrige(const Noeud *a) {
+    if (a == NULL)
+        return -1;
+    int m = abep_corrige(a->fg) + 1;
+    int n = abep_corrige(a->fd) + 1;
+    return m - n;
+}
+
+/* ---------- Exercice 2 : mesures de capteurs ---------- */
+typedef struct {
+    int num_c;
+    double val;
+    char type_c; /* 'H' humidité, 'T' température */
+} Prise;
+typedef struct {
+    Prise t1[50];
+    int n1;
+} Mesure;
+typedef struct {
+    Mesure m[15];
+    int n2;
+} Mesures;
+
+double moyenne_j(char type, const Mesures *ms) {
+    double s = 0;
+    int c = 0;
+    for (int i = 0; i < ms->n2; i++)
+        for (int j = 0; j < ms->m[i].n1; j++)
+            if (ms->m[i].t1[j].type_c == type) {
+                c++;
+                s += ms->m[i].t1[j].val;
+            }
+    return c == 0 ? 0 : s / c; /* le test de c = 0 se fait après les deux boucles, pas dedans */
+}
+
+double ecart_type(char type, const Mesures *ms) {
+    double moy = moyenne_j(type, ms), s = 0;
+    int c = 0;
+    for (int i = 0; i < ms->n2; i++)
+        for (int j = 0; j < ms->m[i].n1; j++)
+            if (ms->m[i].t1[j].type_c == type) {
+                double v = ms->m[i].t1[j].val - moy;
+                s += v * v;
+                c++;
+            }
+    return c == 0 ? 0 : sqrt(s / c);
+}
+
+/* ---------- Exercice 3 : insertion dans une liste triée sur le champ p (tête et queue) ---------- */
+typedef struct Cell {
+    int d, p;
+    struct Cell *next;
+} Cell;
+typedef struct {
+    Cell *i, *o; /* premier et dernier maillon */
+} Txx;
+
+int ff(Txx *x, int aa, int bb) {
+    Cell *temp = malloc(sizeof *temp), *y, *z;
+    if (temp == NULL)
+        return 0; /* COM2 : échec d'allocation */
+    temp->d = aa;
+    temp->p = bb;
+    temp->next = NULL;
+    if (x->i == NULL) {
+        x->i = x->o = temp; /* liste vide */
+    } else {
+        y = z = x->i;
+        while (y != NULL && bb > y->p) { /* chercher le premier maillon dont p est >= bb */
+            z = y;
+            y = y->next;
+        }
+        if (y == NULL) { /* insertion en fin */
+            z->next = temp;
+            x->o = temp;
+        } else if (bb <= x->i->p) { /* insertion en tête */
+            temp->next = x->i;
+            x->i = temp;
+        } else { /* insertion après z */
+            temp->next = z->next;
+            z->next = temp;
+        }
+    }
+    return 1;
+}
+
+static void aff(const Txx *x) {
+    for (const Cell *c = x->i; c != NULL; c = c->next)
+        printf("(%d,%d) ", c->d, c->p);
+    printf("\n");
+}
+
+int main(void) {
+    /* 1) un arbre dont les sous-arbres ont 2 et 4 nœuds, et un ABEP vrai */
+    Noeud *g = nd(1, nd(2, NULL, NULL), NULL);                                   /* 2 nœuds */
+    Noeud *d = nd(3, nd(4, nd(5, NULL, NULL), NULL), nd(6, NULL, NULL));         /* 4 nœuds */
+    Noeud *r1 = nd(0, g, d);
+    printf("poids gauche = %d, droit = %d : abep = %d, version du corrige = %d (0 = equilibre)\n", taille(g), taille(d), abep(r1),
+           abep_corrige(r1));
+    Noeud *r2 = nd(0, nd(1, nd(2, NULL, NULL), NULL), nd(3, NULL, nd(4, NULL, NULL)));
+    printf("2 et 2 nœuds : abep = %d, version du corrige = %d, partout = %d\n", abep(r2), abep_corrige(r2), abep_partout(r2));
+    liberer(r1);
+    liberer(r2);
+
+    Mesures ms = {.n2 = 1};
+    ms.m[0].n1 = 4;
+    Prise p[4] = {{1, 20, 'T'}, {2, 40, 'H'}, {3, 24, 'T'}, {4, 60, 'H'}};
+    for (int i = 0; i < 4; i++)
+        ms.m[0].t1[i] = p[i];
+    printf("moyenne T = %.1f, moyenne H = %.1f, ecart type H = %.1f\n", moyenne_j('T', &ms), moyenne_j('H', &ms), ecart_type('H', &ms));
+
+    Txx x = {NULL, NULL};
+    ff(&x, 10, 1);
+    ff(&x, 11, 3);
+    ff(&x, 12, 5);
+    ff(&x, 0, 2);
+    ff(&x, 1, 0);
+    ff(&x, 2, 9);
+    aff(&x);
+    while (x.i != NULL) {
+        Cell *s = x.i->next;
+        free(x.i);
+        x.i = s;
+    }
+    return 0;
+}
+```
+
+Sortie : `poids gauche = 2, droit = 4 : abep = 0, version du corrige = 0 (0 = equilibre)`, `2 et 2 nœuds : abep = 1, version du corrige = 2, partout = 0`, `moyenne T = 22.0, moyenne H = 50.0, ecart type H = 10.0`, et la liste triée sur `p` : `(1,0) (10,1) (0,2) (11,3) (12,5) (2,9)`.
+
+<Lacune>
+
+L'état initial de la liste donnée en figure (exercice 3, question 1) n'est pas lisible dans le PDF : l'appel `ff(x, 0, 2)` puis `ff(x, 0, 0)` est testé sur une liste d'essai, pas sur celle de l'énoncé.
+
+</Lacune>
+

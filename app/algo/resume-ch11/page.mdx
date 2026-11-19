@@ -1,0 +1,25 @@
+export const metadata = {
+  title: "Résumé du chapitre 11 — Graphes",
+  description: "Matrice, listes, BFS, DFS, Dijkstra. Méthodes, pièges et quiz.",
+};
+
+# Résumé du chapitre 11 — Graphes
+
+<p className="sub">Matrice, listes, BFS, DFS, Dijkstra.</p>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Non orienté : matrice symétrique ; degré $=$ somme de la ligne ; arêtes $=$ entrées à $1$ divisées par $2$.
+2. BFS (file) : distances en arêtes ; DFS (pile ou récursif) : numérotation.
+3. Couleurs : blanc, gris, noir.
+4. Dijkstra : gris de $d$ minimal, relâcher, noircir ; coûts positifs.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Dijkstra avec un coût négatif.
+- Parcours sans marquage : boucle infinie dans un circuit.
+- Matrice pour un grand graphe creux.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="al11" />

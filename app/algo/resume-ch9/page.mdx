@@ -1,0 +1,25 @@
+export const metadata = {
+  title: "Résumé du chapitre 9 — Piles et files",
+  description: "LIFO et FIFO, implémentations statique et dynamique. Méthodes, pièges et quiz.",
+};
+
+# Résumé du chapitre 9 — Piles et files
+
+<p className="sub">LIFO et FIFO, implémentations statique et dynamique.</p>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Pile : insertion et suppression en tête ; file : insertion en queue, suppression en tête.
+2. Pile statique : `plafond` ; tester `PileVide`, `PilePleine`.
+3. File dynamique : pointeurs de tête et de queue.
+4. Palindrome : pile et file ; parenthèses ou `S*S` inversée : pile.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Défiler le dernier élément sans remettre la queue à `Nil`.
+- Dépiler une pile vide.
+- Mélanger les disciplines LIFO et FIFO.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="al9" />

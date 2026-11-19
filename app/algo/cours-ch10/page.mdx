@@ -1,0 +1,181 @@
+export const metadata = {
+  title: "Ch. 10 — Arbres",
+  description: "Terminologie, arbres binaires, parcours en profondeur et en largeur, arbres binaires de recherche : recherche, insertion, suppression ; programmes C testés.",
+};
+
+# Chapitre 10 — Les arbres
+
+<p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1, 2024-2025), période 2, chapitre 10. Le support du Drive (dossier partagé « morsi ») est un PDF de diapositives sans texte : il a été lu par reconnaissance optique (OCR) ; les passages illisibles ont été signalés.</p>
+
+<h2 id="generalites">1. Généralités</h2>
+
+Les listes sont des structures unidimensionnelles ; les arbres en sont la généralisation : une liste est un arbre dont chaque élément a un seul fils. Un arbre représente une hiérarchie (chapitres, sections, paragraphes) ou une expression arithmétique (l'expression `A - (B + C * (D - E)) * F` se lit par priorité des opérations). Un arbre est une structure <b>acyclique</b> et connexe ; si $N$ est le nombre de nœuds, il y a exactement $N-1$ arêtes ; il existe un seul chemin de la racine à chaque nœud.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Terme</th>
+<th>Définition</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>racine</td><td>nœud sans prédécesseur</td></tr>
+<tr><td>feuille (nœud externe)</td><td>nœud sans fils</td></tr>
+<tr><td>nœud interne</td><td>nœud ayant au moins un fils</td></tr>
+<tr><td>taille</td><td>nombre de nœuds (arbre vide : $0$)</td></tr>
+<tr><td>degré d'un nœud</td><td>nombre de ses fils ; degré de l'arbre : maximum</td></tr>
+<tr><td>niveau</td><td>distance à la racine ; racine au niveau $0$ ; niveau $=$ niveau du père $+1$</td></tr>
+<tr><td>hauteur (profondeur)</td><td>maximum des niveaux</td></tr>
+<tr><td>descendants, ascendants</td><td>nœuds du sous-arbre ; nœuds de la racine au nœud</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+
+Un arbre $n$-aire a un degré maximal $n$. <b>Arbre binaire :</b> degré $2$ (fils gauche FG, fils droit FD) ; <b>strictement binaire :</b> chaque nœud interne a exactement $2$ fils ; <b>complet :</b> strictement binaire avec toutes les feuilles au même niveau ; <b>balancé :</b> les hauteurs des deux sous-arbres de chaque nœud diffèrent d'au plus $1$ ; <b>dégénéré :</b> tous les nœuds internes n'ont qu'un fils. Le <b>mot</b> d'un arbre binaire est la chaîne des valeurs de ses feuilles de gauche à droite.
+
+Définition récursive : un arbre binaire est vide, ou une racine à laquelle sont chaînés un sous-arbre gauche et un sous-arbre droit. Nœud : `FG : Pointeur ; Info : TypeInfo ; FD : Pointeur`. Primitives : `Créer_arbre_vide` (`A ← Nil`), `Créer_Feuille`, `Créer_arbre(Racine, SAG, SAD, x)`, `est_arbre_vide`, `est_Feuille` (aucun fils), `DétruireArbre` (récursive : détruire FG, FD puis le nœud).
+
+<h2 id="parcours">2. Parcours</h2>
+
+- <b>En profondeur</b> (branche par branche) : <b>préfixe</b> (racine, FG, FD), <b>infixe</b> (FG, racine, FD), <b>postfixe</b> (FG, FD, racine). Les trois diffèrent par le moment où l'on traite la racine. Sur l'arbre du cours : préordre `ABDHIECFG`, inordre `HDIBEAFCG`, postordre `HIDEBFGCA`.
+- <b>En largeur</b> (niveau par niveau, de gauche à droite) : résultat `ABCDEFGHI` ; il n'est pas récursif, on utilise une <b>file</b> : on défile un nœud, on l'écrit, on enfile ses fils.
+
+<h2 id="abr">3. Arbres binaires de recherche (ABR)</h2>
+
+Un ABR est un arbre binaire ordonné : pour tout nœud $n$, les valeurs du sous-arbre gauche sont inférieures (ou égales) à celle de $n$ et celles du sous-arbre droit supérieures ou égales ; en général les valeurs sont uniques, et si une valeur apparaît deux fois, la seconde est rangée dans le sous-arbre droit. Le parcours <b>infixe</b> d'un ABR donne les valeurs triées (d'où le tri par arbre ordonné : on insère les valeurs du tableau puis on le relit en infixe).
+
+- <b>Recherche :</b> dichotomique, un sous-arbre éliminé à chaque étape (version récursive, ou itérative : `Tant que (A ≠ Nil) et (x ≠ A^.Info)`).
+- <b>Insertion :</b> on cherche la place (comparaisons) et on insère comme fils du dernier nœud visité : $25$ dans l'arbre de racine $20$, puis $59$, puis $27$ (sans fils gauche) devient fils gauche de $27$.
+- <b>Suppression :</b> (1) feuille : on la retire ; (2) un seul fils : on le chaîne au père ; (3) deux fils : on remplace la valeur par celle de son <b>successeur</b> (minimum du sous-arbre droit) ou de son <b>prédécesseur</b> (maximum du sous-arbre gauche), puis on supprime ce nœud (feuille ou un seul fils).
+
+<h2 id="c">4. Programme C (ABR)</h2>
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct Noeud {
+    int info;
+    struct Noeud *fg, *fd;
+} Noeud;
+
+/* Convention du cours : gauche < racine <= droite ; un doublon est rangé à droite. */
+Noeud *inserer(Noeud *a, int e) {
+    if (a == NULL) {
+        Noeud *n = malloc(sizeof *n);
+        if (n == NULL)
+            exit(EXIT_FAILURE);
+        n->info = e;
+        n->fg = n->fd = NULL;
+        return n;
+    }
+    if (a->info > e)
+        a->fg = inserer(a->fg, e);
+    else
+        a->fd = inserer(a->fd, e);
+    return a;
+}
+
+int recherche_iter(const Noeud *a, int x) {
+    while (a != NULL && x != a->info)
+        a = x < a->info ? a->fg : a->fd; /* à chaque étape, un sous-arbre est éliminé */
+    return a != NULL;
+}
+
+Noeud *minimum(Noeud *a) { return a->fg != NULL ? minimum(a->fg) : a; }
+
+/* Suppression : feuille, un seul fils, ou deux fils (remplacement par le successeur). */
+Noeud *supprimer(Noeud *a, int x) {
+    if (a == NULL) {
+        printf("%d est introuvable\n", x);
+        return NULL;
+    }
+    if (x < a->info) {
+        a->fg = supprimer(a->fg, x);
+    } else if (x > a->info) {
+        a->fd = supprimer(a->fd, x);
+    } else if (a->fg == NULL || a->fd == NULL) { /* feuille ou un seul fils */
+        Noeud *fils = a->fg != NULL ? a->fg : a->fd;
+        free(a);
+        return fils;
+    } else { /* deux fils : on copie le successeur puis on le supprime du sous-arbre droit */
+        Noeud *s = minimum(a->fd);
+        a->info = s->info;
+        a->fd = supprimer(a->fd, s->info);
+    }
+    return a;
+}
+
+void infixe(const Noeud *a) {
+    if (a) {
+        infixe(a->fg);
+        printf("%d ", a->info);
+        infixe(a->fd);
+    }
+}
+void liberer(Noeud *a) {
+    if (a) {
+        liberer(a->fg);
+        liberer(a->fd);
+        free(a);
+    }
+}
+int hauteur(const Noeud *a) { /* hauteur = niveau maximal : un arbre vide ou une feuille seule valent -1 et 0 */
+    if (a == NULL)
+        return -1;
+    int g = hauteur(a->fg), d = hauteur(a->fd);
+    return 1 + (g > d ? g : d);
+}
+
+int main(void) {
+    Noeud *a = NULL;
+    int v[] = {20, 10, 59, 5, 15, 27, 70, 33, 55};
+    for (int i = 0; i < 9; i++)
+        a = inserer(a, v[i]);
+    printf("infixe : ");
+    infixe(a);
+    printf("\nhauteur = %d, recherche 55 : %d, recherche 25 : %d\n", hauteur(a), recherche_iter(a, 55), recherche_iter(a, 25));
+    a = inserer(a, 25); /* 25 > 20, < 59, < 27 : fils gauche de 27 */
+    printf("apres insertion de 25 : ");
+    infixe(a);
+    printf("\n");
+    a = supprimer(a, 5);  /* feuille */
+    a = supprimer(a, 27); /* un fils gauche (25) et un fils droit (33) : deux fils */
+    a = supprimer(a, 59); /* deux fils */
+    a = supprimer(a, 99); /* absent */
+    printf("apres suppressions : ");
+    infixe(a);
+    printf("\n");
+    liberer(a);
+    return 0;
+}
+```
+
+Sortie : `infixe : 5 10 15 20 27 33 55 59 70`, `hauteur = 4, recherche 55 : 1, recherche 25 : 0`, après insertion `5 10 15 20 25 27 33 55 59 70`, puis après les suppressions de $5$, $27$, $59$ (et de $99$, absent : `99 est introuvable`) : `10 15 20 25 33 55 70`.
+
+<Piege>
+
+Hauteur : le cours définit la hauteur comme le <b>maximum des niveaux</b> (une feuille seule a la hauteur $0$) ; le corrigé du TD 9 écrit `Hauteur(Nil) = 0` et `1 + max(…)`, soit le <b>nombre de niveaux</b> (une feuille seule a la hauteur $1$). Les deux valeurs diffèrent de $1$ : suivre la convention de l'énoncé du jour. Le programme ci-dessus suit le cours (arbre vide $-1$, feuille $0$).
+
+</Piege>
+
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="al10" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="al10" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/algo/p2/chap10-arbres.pdf" titre="Cours : chapitre 10, les arbres (56 pages)" />
+
+</Ressources>

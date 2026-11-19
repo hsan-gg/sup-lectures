@@ -121,4 +121,45 @@ export const cCards: Record<string, CardDeck> = {
       { front: r`$\texttt{Fin\_fichier}$`, back: r`à tester avant chaque lecture` },
     ],
   },
+  al7: {
+    title: "Flashcards — chapitre 7",
+    cards: [
+      { front: r`Pointeur`, back: r`variable qui contient l'adresse d'une autre` },
+      { front: r`$\texttt{@x}$ et $\texttt{p\^{}}$`, back: r`adresse de $\texttt{x}$ ; valeur pointée par $\texttt{p}$` },
+      { front: r`$\texttt{Nil}$`, back: r`ne pointe nulle part ($\texttt{NULL}$ en C)` },
+      { front: r`Mémoire d'un programme`, back: r`text, data, stack (pile), heap (tas)` },
+      { front: r`$\texttt{Allouer}$, $\texttt{Libérer}$`, back: r`réserver et rendre un bloc du tas` },
+      { front: r`Pointeur pendant`, back: r`non initialisé : adresse aléatoire` },
+    ],
+  },
+  al9: {
+    title: "Flashcards — chapitre 9",
+    cards: [
+      { front: r`Pile`, back: r`LIFO : $\texttt{Empiler}$, $\texttt{Dépiler}$, sommet` },
+      { front: r`File`, back: r`FIFO : $\texttt{Enfiler}$, $\texttt{Défiler}$` },
+      { front: r`Pile statique`, back: r`tableau et $\texttt{plafond}$` },
+      { front: r`File dynamique`, back: r`pointeurs de tête et de queue` },
+      { front: r`Usages`, back: r`appels de procédures, annulation (pile) ; processus en attente, impression (file)` },
+    ],
+  },
+  al10: {
+    title: "Flashcards — chapitre 10",
+    cards: [
+      { front: r`Niveau, hauteur`, back: r`niveau de la racine $=0$ ; hauteur $=$ niveau maximal` },
+      { front: r`Parcours profondeur`, back: r`préfixe R,G,D ; infixe G,R,D ; postfixe G,D,R` },
+      { front: r`Parcours largeur`, back: r`niveau par niveau, avec une file` },
+      { front: r`ABR`, back: r`gauche $\le$ racine $\le$ droite (doublon à droite)` },
+      { front: r`Suppression ABR`, back: r`feuille ; un fils ; deux fils : successeur ou prédécesseur` },
+    ],
+  },
+  al11: {
+    title: "Flashcards — chapitre 11",
+    cards: [
+      { front: r`Graphe orienté`, back: r`arcs (couples) ; non orienté : arêtes (paires)` },
+      { front: r`Matrice d'adjacence`, back: r`symétrique si non orienté ; $n^2$ cases` },
+      { front: r`Listes d'adjacence`, back: r`liste des sommets, liste des voisins de chacun` },
+      { front: r`BFS / DFS`, back: r`file / pile ; couleurs blanc, gris, noir` },
+      { front: r`Dijkstra`, back: r`coûts positifs ; sommet gris de $d$ minimal ; relâchement des arcs` },
+    ],
+  },
 };

@@ -1,0 +1,26 @@
+export const metadata = {
+  title: "Résumé du chapitre 7 — Pointeurs",
+  description: "Adresse, déréférencement, allocation. Méthodes, pièges et quiz.",
+};
+
+# Résumé du chapitre 7 — Pointeurs
+
+<p className="sub">Adresse, déréférencement, allocation.</p>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. `Nil` à l'initialisation ; `@x` pour l'adresse ; `p^` pour la valeur pointée.
+2. `Allouer` crée dans le tas, `Libérer` rend la zone.
+3. Pile : variables locales ; tas : variables dynamiques ; data : globales ; text : code.
+4. Arithmétique : $p+k$ avance de $k$ éléments.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Pointeur non initialisé (pendant).
+- Oublier `Libérer` : fuite.
+- Confondre `Nil` et libérer.
+- Utiliser une zone après `Libérer`.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="al7" />

@@ -1,0 +1,169 @@
+export const metadata = {
+  title: "Ch. 9 — Piles et files",
+  description: "Piles (LIFO) et files (FIFO) : opérations, implémentations dynamique et statique, usages ; programmes C testés.",
+};
+
+# Chapitre 9 — Les piles et les files
+
+<p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1, 2024-2025), période 2, chapitre 9. Le support du Drive (dossier partagé « morsi ») est un PDF de diapositives sans texte : il a été lu par reconnaissance optique (OCR) ; les passages illisibles ont été signalés.</p>
+
+<h2 id="notions">1. Deux listes particulières</h2>
+
+Piles et files ne sont pas de nouveaux types : c'est une manière de gérer un ensemble de données. Ce sont des listes chaînées où l'ajout et la suppression ne se font qu'à une extrémité.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Pile</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Discipline</td><td>LIFO (dernier entré, premier sorti)</td><td>FIFO (premier entré, premier sorti)</td></tr>
+<tr><td>Ajout</td><td>au sommet (en tête)</td><td>en queue</td></tr>
+<tr><td>Suppression</td><td>au sommet (en tête)</td><td>en tête</td></tr>
+<tr><td>Image</td><td>pile d'assiettes</td><td>file d'attente à une caisse</td></tr>
+<tr><td>Usages</td><td>appels de procédures, annulation d'une commande, parcours en profondeur</td><td>processus en attente d'une ressource, impression, systèmes de réservation, parcours en largeur</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+
+Représentation en mémoire : <b>statique</b> (tableau) ou <b>dynamique</b> (liste chaînée).
+
+<h2 id="pile">2. Pile dynamique</h2>
+
+Opérations : `Empiler` (push), `Dépiler` (pop), `PileVide`, `InitPile`. Le sommet est la tête de liste. <b>Empiler</b> $=$ insertion en tête : `Allouer(P)`, `P^.Info ← Valeur`, `P^.Suivant ← Tête`, `Tête ← P`. <b>Dépiler</b> $=$ suppression en tête, avec un pointeur local pour libérer : on teste d'abord que la pile n'est pas vide ; si elle n'avait qu'un élément, `Tête` devient `Nil`. Les piles dynamiques conviennent quand la taille n'est pas prévisible.
+
+<h2 id="pile-statique">3. Pile statique</h2>
+
+`pile = enregistrement T : tableau[1..N] de typeElement ; plafond : entier`. `PileVide` si `plafond = 0` ; `PilePleine` si `plafond = N` ; `Empiler` incrémente `plafond` puis range `X` ; `Dépiler` lit `T[plafond]` puis décrémente. Adaptée quand la taille maximale est connue.
+
+<h2 id="file">4. File dynamique</h2>
+
+Pour ne pas parcourir la liste à chaque ajout, on garde un pointeur de <b>tête</b> (premier élément, à défiler) et un pointeur de <b>queue</b> (dernier, où l'on enfile). Cas particuliers : enfiler dans une file vide (tête et queue pointent sur le nouvel élément) ; défiler le dernier élément (la queue doit repasser à `Nil`).
+
+<h2 id="c">5. Traduction en C</h2>
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+/* Pile dynamique : la tête de la liste est le sommet. Empiler = insérer en tête. */
+typedef struct Element {
+    char info[16];
+    struct Element *suiv;
+} Element;
+typedef Element *Pile;
+
+int empiler(Pile *tete, const char *valeur) {
+    Element *p = malloc(sizeof *p);
+    if (p == NULL)
+        return 0;
+    snprintf(p->info, sizeof p->info, "%s", valeur);
+    p->suiv = *tete; /* d'abord le chaînage, puis la tête : l'ordre compte */
+    *tete = p;
+    return 1;
+}
+
+/* Dépiler = supprimer en tête ; retourne 0 si la pile est vide. */
+int depiler(Pile *tete, char *x) {
+    if (*tete == NULL)
+        return 0;
+    Element *p = *tete;
+    snprintf(x, 16, "%s", p->info);
+    *tete = p->suiv;
+    free(p);
+    return 1;
+}
+int pile_vide(Pile tete) { return tete == NULL; }
+
+/* File dynamique : pointeurs de tête (sortie) et de queue (entrée). */
+typedef struct {
+    Element *tete, *queue;
+} File;
+
+int enfiler(File *f, const char *valeur) {
+    Element *p = malloc(sizeof *p);
+    if (p == NULL)
+        return 0;
+    snprintf(p->info, sizeof p->info, "%s", valeur);
+    p->suiv = NULL;
+    if (f->queue == NULL) /* file vide : le nouvel élément est à la fois tête et queue */
+        f->tete = p;
+    else
+        f->queue->suiv = p;
+    f->queue = p;
+    return 1;
+}
+
+int defiler(File *f, char *x) {
+    if (f->tete == NULL)
+        return 0;
+    Element *p = f->tete;
+    snprintf(x, 16, "%s", p->info);
+    f->tete = p->suiv;
+    if (f->tete == NULL)
+        f->queue = NULL; /* la file devient vide : la queue ne doit pas pendre */
+    free(p);
+    return 1;
+}
+
+int main(void) {
+    Pile p = NULL;
+    char x[16];
+    empiler(&p, "premiere");
+    empiler(&p, "pile");
+    empiler(&p, "voici");
+    printf("pile : ");
+    while (depiler(&p, x))
+        printf("%s ", x); /* voici pile premiere : LIFO */
+    printf("| vide : %d\n", pile_vide(p));
+
+    File f = {NULL, NULL};
+    enfiler(&f, "client1");
+    enfiler(&f, "client2");
+    enfiler(&f, "client3");
+    printf("file : ");
+    while (defiler(&f, x))
+        printf("%s ", x); /* client1 client2 client3 : FIFO */
+    printf("| queue nulle : %d\n", f.queue == NULL);
+    return 0;
+}
+```
+
+Sortie : `pile : voici pile premiere | vide : 1` et `file : client1 client2 client3 | queue nulle : 1`.
+
+<Note>
+
+La version statique (tableaux, file circulaire) est programmée dans le [TD 8](/algo/td8) : chaîne `S * S` inversée, pairs sous les impairs, palindrome, inversion d'une file.
+
+</Note>
+
+<Piege>
+
+Dans `defiler`, oublier de remettre la queue à `Nil` quand la file devient vide laisse un pointeur sur une cellule libérée : le prochain `enfiler` écrirait dans la mémoire libérée.
+
+</Piege>
+
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="al9" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="al9" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/algo/p2/chap9-piles-files.pdf" titre="Cours : chapitre 9, piles et files (81 pages)" />
+
+</Ressources>

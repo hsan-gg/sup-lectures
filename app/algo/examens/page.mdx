@@ -1,11 +1,13 @@
 export const metadata = {
   title: "Examens",
-  description: "Six devoirs surveillés d'algorithmique de 2016 à 2025.",
+  description: "Neuf sujets d'algorithmique : six devoirs surveillés de la période 1 (2016 à 2025) et trois examens de la période 2 (2021, 2022, 2024).",
 };
 
 # Examens
 
-<p className="sub">Du plus récent au plus ancien : quatre devoirs avec corrigé (2020, 2021, 2024, 2025) et deux sans (2016, 2017, solutions rédigées pour ce site). Un énoncé de 2023 n'est pas sur le Drive.</p>
+<p className="sub">Période 1 : six devoirs surveillés (octobre), quatre avec corrigé (2020, 2021, 2024, 2025). Période 2 : trois examens (2021, 2022, janvier 2024) avec corrigé du Drive. Du plus récent au plus ancien dans chaque série.</p>
+
+<h2 id="p1">Période 1 — devoirs surveillés</h2>
 
 <TableWrap>
 <table>
@@ -18,7 +20,7 @@ export const metadata = {
 </thead>
 <tbody>
 <tr><td><a href="/algo/exam-2025">22 octobre 2025</a></td><td>chaîne (RLE), tableau (rotation), récursivité, fichiers typés</td><td>corrigé du Drive</td></tr>
-<tr><td><a href="/algo/exam-2024">23 octobre 2024</a></td><td>boucles, tableau symétrique (itératif et récursif), motif, fichiers</td><td>corrigé du Drive</td></tr>
+<tr><td><a href="/algo/exam-2024">23 octobre 2024</a></td><td>boucles, tableau symétrique, motif, fichiers</td><td>corrigé du Drive</td></tr>
 <tr><td><a href="/algo/exam-2021">27 octobre 2021</a></td><td>primalité, comparaison de mots récursive, fichier de mots</td><td>corrigé du Drive (une erreur signalée)</td></tr>
 <tr><td><a href="/algo/exam-2020">30 novembre 2020</a></td><td>code creux, fichier de séquences, récursivité sur chaîne</td><td>corrigé du Drive</td></tr>
 <tr><td><a href="/algo/exam-2017">25 octobre 2017</a></td><td>tableaux, moyenne récursive, statistiques de fichier texte</td><td>solution rédigée</td></tr>
@@ -28,4 +30,24 @@ export const metadata = {
 </TableWrap>
 
 
-À chaque devoir : un exercice sur une <b>fonction ou procédure à deviner</b> ou à écrire, un exercice de <b>récursivité</b> (sur tableau ou chaîne) et un exercice sur les <b>fichiers</b> (texte ou typé) ; les sujets 2016 et 2017 s'appuient plutôt sur les listes chaînées et les tableaux. Six sujets forment une base statistique mince.
+<h2 id="p2">Période 2 — examens</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Sujet</th>
+<th>Thèmes</th>
+<th>Corrigé</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="/algo/exam-p2-2024">5 janvier 2024</a></td><td>inversion de liste, liste doublement chaînée, arbre, graphe (QCM)</td><td>corrigé du Drive (incohérences de signature)</td></tr>
+<tr><td><a href="/algo/exam-p2-2022">7 janvier 2022</a></td><td>photomaton, complexité, ABR, graphe orienté (plus court chemin)</td><td>corrigé du Drive</td></tr>
+<tr><td><a href="/algo/exam-p2-2021">4 février 2021</a></td><td>arbre équilibré en poids, structures de données, liste triée</td><td>corrigé du Drive (une erreur signalée)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+
+À chaque devoir de la période 1 : un exercice sur une <b>fonction ou procédure à deviner</b> ou à écrire, un exercice de <b>récursivité</b> et un exercice sur les <b>fichiers</b>. À chaque examen de la période 2 : une question sur les <b>listes chaînées</b>, une sur les <b>arbres</b> et une sur les <b>graphes</b>. Neuf sujets restent une base statistique mince.
