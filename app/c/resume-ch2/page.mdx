@@ -1,0 +1,26 @@
+export const metadata = {
+  title: "Résumé du chapitre 2 — Tableaux, chaînes, fonctions",
+  description: "Indices de $0$ à $N-1$, `'\0'`, passage par valeur. Méthodes, pièges et quiz.",
+};
+
+# Résumé du chapitre 2 — Tableaux, chaînes, fonctions
+
+<p className="sub">Indices de $0$ à $N-1$, `'\0'`, passage par valeur.</p>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Pas de contrôle de bornes : vérifier `n &lt;= MAX` avant de remplir.
+2. Chaîne $=$ tableau de `char` terminé par `'\0'` : prévoir une case de plus.
+3. `fgets(s, sizeof s, stdin)` plutôt que `gets`.
+4. Une fonction travaille sur une copie ; un tableau est transmis par adresse.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Écrire hors du tableau (comportement indéfini).
+- `strcpy` vers un tampon trop petit.
+- Comparer deux chaînes avec `==` au lieu de `strcmp`.
+- Oublier le prototype avant l'appel.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="c2" />

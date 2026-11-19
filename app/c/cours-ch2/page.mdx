@@ -1,0 +1,153 @@
+export const metadata = {
+  title: "Ch. 2 — Tableaux, chaînes et fonctions",
+  description: "Cours de N. Zaghdoud (Sup'Com, 2025-2026) · tableaux à une et deux dimensions, caractères et chaînes, string.h, ctype.h, fonctions et passage par valeur.",
+};
+
+# Chapitre 2 — Tableaux, chaînes et fonctions
+
+<p className="sub">Cours « Programmation C, 2 » de N. Zaghdoud : tableaux, tableaux à deux dimensions, caractères et chaînes, fonctions. Les programmes ont été compilés et exécutés.</p>
+
+<h2 id="tableaux">1. Les tableaux</h2>
+
+Un tableau statique mémorise plusieurs données du même type : `int tab[100];` (cases `tab[0]` à `tab[99]`, rangées successivement en mémoire). La taille doit être connue du compilateur : `int tab[10];` et `int tab[] = {1, 2, 3};` sont corrects, `int tab[];` ne l'est pas. <b>Le C ne vérifie pas les bornes</b> : écrire dans `tab[100]` est un comportement indéfini.
+
+Nombre d'éléments variable mais borné : on lit `n` et on teste `n &gt; NB_ELEM_MAXI` avant de remplir (`#define NB_ELEM_MAXI 100`), avec `return 1` en cas d'erreur.
+
+<h3 id="matrices">Tableaux à deux dimensions</h3>
+
+`int a[3][3] = {{1,2,3},{4,5,6},{7,8,9}};` (ou `a[][3]`, ou une liste à plat) : un tableau de tableaux `type nom[lignes][colonnes]`. Exercices du cours : inverser un tableau, transposer une matrice.
+
+```c
+#include <stdio.h>
+
+#define N 5
+#define L 2
+#define C 3
+
+void inverser(int t[], int n) {
+    for (int i = 0; i < n / 2; i++) {
+        int tmp = t[i];
+        t[i] = t[n - 1 - i];
+        t[n - 1 - i] = tmp;
+    }
+}
+
+void transposer(int a[L][C], int b[C][L]) {
+    for (int i = 0; i < L; i++)
+        for (int j = 0; j < C; j++)
+            b[j][i] = a[i][j];
+}
+
+void ne_modifie_pas(int x) {
+    x = 99; /* travaille sur une copie */
+    printf("dans la fonction : x = %d\n", x);
+}
+
+int main(void) {
+    int t[N] = {1, 2, 3, 4, 5};
+    int a[L][C] = {{1, 2, 3}, {4, 5, 6}};
+    int b[C][L];
+    int x = 10;
+
+    inverser(t, N);
+    for (int i = 0; i < N; i++)
+        printf("%d ", t[i]);
+    printf("\n");
+
+    transposer(a, b);
+    for (int i = 0; i < C; i++) {
+        for (int j = 0; j < L; j++)
+            printf("%d ", b[i][j]);
+        printf("\n");
+    }
+
+    ne_modifie_pas(x);
+    printf("x = %d\n", x); /* inchange : passage par valeur */
+    return 0;
+}
+```
+
+Sortie : `5 4 3 2 1`, puis la transposée `1 4` / `2 5` / `3 6`, puis `dans la fonction : x = 99` et `x = 10`.
+
+<h2 id="chaines">2. Caractères et chaînes</h2>
+
+Un `char` est un petit entier ; le code ASCII donne à chaque caractère son équivalent numérique (`97` est `'a'`) : `char code = 'x';`, `char d = 90;`. Une <b>chaîne</b> est un tableau de `char` terminé par `'\0'` : `char nom[100];`, `char c[] = "Alabama";` (le compilateur ajoute le `'\0'` et dimensionne le tableau à $8$).
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Besoin</th>
+<th>Fonction</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Lire</td><td>`scanf("%s", c)` (sans `&amp;`, s'arrête au premier blanc ; `%10s` limite à $10$ caractères) ; `fgets(s, n, stdin)` lit une ligne</td></tr>
+<tr><td>Écrire</td><td>`printf("%s", c)`, `puts(c)` (ajoute `\n`), `fputs(s, stdout)`</td></tr>
+<tr><td>Copier, concaténer</td><td>`strcpy`, `strncpy`, `strcat`, `strncat` (`&lt;string.h&gt;`)</td></tr>
+<tr><td>Comparer</td><td>`strcmp`, `strncmp` : négatif, nul ou positif</td></tr>
+<tr><td>Chercher</td><td>`strchr`, `strrchr`, `strstr` ; longueur : `strlen` (sans le `'\0'`)</td></tr>
+<tr><td>Convertir</td><td>`strtol`, `strtoll`, `strtod`, `strtof` (`&lt;stdlib.h&gt;`)</td></tr>
+<tr><td>Tester un caractère</td><td>`isalpha`, `isdigit`, `isalnum`, `islower`, `isupper`, `isspace`, `isxdigit` (`&lt;ctype.h&gt;`)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+```c
+#include <ctype.h>
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char nom[20] = "Alabama"; /* le compilateur ajoute '\0' */
+    char copie[20];
+    char saisie[20];
+
+    printf("strlen = %zu, sizeof = %zu\n", strlen(nom), sizeof nom);
+    strcpy(copie, nom);
+    strcat(copie, "!");
+    printf("%s\n", copie);
+    printf("strcmp(\"abc\", \"abd\") < 0 : %d\n", strcmp("abc", "abd") < 0);
+
+    /* fgets lit au plus 19 caracteres : pas de debordement, contrairement a gets */
+    if (fgets(saisie, sizeof saisie, stdin) != NULL) {
+        saisie[strcspn(saisie, "\n")] = '\0';
+        for (char *p = saisie; *p != '\0'; p++)
+            *p = (char)toupper((unsigned char)*p);
+        printf("%s\n", saisie);
+    }
+    return 0;
+}
+```
+
+Avec l'entrée `hello` : `strlen = 7, sizeof = 20`, `Alabama!`, `strcmp("abc", "abd") &lt; 0 : 1`, `HELLO`.
+
+<Piege>
+
+`gets` (cité dans le cours) lit sans limite de taille : il a été <b>supprimé de la norme C11</b> et provoque des débordements de tampon. Utiliser `fgets(s, taille, stdin)` ; il conserve le `'\n'` de fin de ligne qu'on retire si besoin. De même, `scanf("%s", c)` sans largeur peut déborder `c`.
+
+</Piege>
+
+<h2 id="fonctions">3. Les fonctions</h2>
+
+Forme générale : `typeRetour nom(type1 p1, type2 p2, …) { … }`. Si `typeRetour` est `void`, c'est une procédure. Le <b>prototype</b> (déclaration, terminée par `;`) informe le compilateur du type de retour et des paramètres avant l'appel ; la <b>définition</b> ajoute le corps. Les paramètres et variables locales vivent dans la pile d'exécution et ne sont visibles que dans la fonction.
+
+<b>Passage par valeur :</b> la fonction travaille sur une <b>copie</b> de l'argument ; modifier la copie ne change pas la variable de l'appelant (`ne_modifie_pas(x)` laisse `x` à $10$). Pour modifier l'original, on passe son adresse (chapitre 3). Les tableaux, eux, sont transmis par adresse : `inverser(t, N)` modifie bien `t`. Un gros programme se découpe en plusieurs fichiers `.c` avec leurs `.h`.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="c2" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="c2" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/c/cours/2-c-programming.pdf" titre="Cours 2 : tableaux, chaînes, fonctions (50 pages)" />
+
+</Ressources>

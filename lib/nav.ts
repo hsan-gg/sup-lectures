@@ -229,7 +229,37 @@ export const so: Subject = {
   ],
 };
 
-export const subjects: Subject[] = [signal, proba, ip, cisco, circuits, antennes, so];
+export const cprog: Subject = {
+  slug: "c",
+  name: "Programmation C",
+  pages: [
+    { href: "/c", label: "Accueil", title: "Programmation C", group: "Accueil" },
+    { href: "/c/cours-ch1", label: "Ch. 1 — Les bases", title: "Ch. 1 — Les bases du C", group: "Cours", track: true },
+    { href: "/c/cours-ch2", label: "Ch. 2 — Tableaux, chaînes", title: "Ch. 2 — Tableaux, chaînes et fonctions", group: "Cours", track: true },
+    { href: "/c/cours-ch3", label: "Ch. 3 — Pointeurs", title: "Ch. 3 — Pointeurs et mémoire dynamique", group: "Cours", track: true },
+    { href: "/c/pb1", label: "Problème 1", title: "Problème 1 — Code de Hamming étendu", group: "TD" },
+    { href: "/c/pb2", label: "Problème 2", title: "Problème 2 — Tableau de mots dynamique", group: "TD" },
+    { href: "/c/resume", label: "Vue d'ensemble", title: "Résumés", group: "Résumés" },
+    { href: "/c/resume-ch1", label: "Ch. 1", title: "Résumé du chapitre 1", group: "Résumés" },
+    { href: "/c/resume-ch2", label: "Ch. 2", title: "Résumé du chapitre 2", group: "Résumés" },
+    { href: "/c/resume-ch3", label: "Ch. 3", title: "Résumé du chapitre 3", group: "Résumés" },
+  ],
+};
+
+export const algo: Subject = {
+  slug: "algo",
+  name: "Algorithmique",
+  pages: [
+    { href: "/algo", label: "Accueil", title: "Algorithmique", group: "Accueil" },
+    { href: "/algo/cours-ch1", label: "Listes simples", title: "Ch. 8 — Listes chaînées simples", group: "Cours", track: true },
+    { href: "/algo/cours-ch2", label: "Doubles, circulaires", title: "Ch. 8 (suite) — Listes doubles, circulaires, récursivité", group: "Cours", track: true },
+    { href: "/algo/resume", label: "Vue d'ensemble", title: "Résumés", group: "Résumés" },
+    { href: "/algo/resume-ch1", label: "Listes simples", title: "Résumé : listes simples", group: "Résumés" },
+    { href: "/algo/resume-ch2", label: "Doubles, circulaires", title: "Résumé : doubles, circulaires, récursivité", group: "Résumés" },
+  ],
+};
+
+export const subjects: Subject[] = [signal, proba, ip, cisco, circuits, antennes, so, cprog, algo];
 
 export type Period = {
   id: string;
@@ -250,8 +280,8 @@ export const periods: Period[] = [
       { name: "Circuits numériques", slug: "circuits", icon: "⚡" },
       { name: "Antennes", slug: "antennes", icon: "📡" },
       { name: "Systèmes d'exploitation", slug: "so", icon: "🐧" },
-      { name: "Algorithmique", icon: "🧩" },
-      { name: "Programmation C", icon: "{ }" },
+      { name: "Algorithmique", slug: "algo", icon: "🧩" },
+      { name: "Programmation C", slug: "c", icon: "{ }" },
       { name: "Anglais", icon: "Aa" },
       { name: "CCNA 1 (Cisco)", slug: "cisco", icon: "🔌" },
     ],

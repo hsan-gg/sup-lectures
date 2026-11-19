@@ -1,0 +1,141 @@
+export const metadata = {
+  title: "Ch. 1 — Les bases du C",
+  description: "Cours de N. Zaghdoud (Sup'Com, 2025-2026) · structure d'un programme, compilation, variables, types, opérateurs, conversions, conditions, boucles, goto.",
+};
+
+# Chapitre 1 — Les bases du C
+
+<p className="sub">Cours « Programmation C, 1 : les bases » de N. Zaghdoud (Sup'Com, 2025-2026). Les programmes de ce chapitre ont été compilés avec `gcc -std=c11 -Wall -Wextra -pedantic` et exécutés ; les sorties indiquées sont celles obtenues.</p>
+
+<h2 id="intro">1. Introduction et premier programme</h2>
+
+Le C a été créé par Dennis Ritchie aux laboratoires AT&amp;T Bell en 1972. C'est un langage <b>impératif</b> et <b>procédural</b> ; le noyau d'Unix est écrit en C, et il donne un accès de bas niveau à la mémoire. Un programme comporte : (1) les `#include` des bibliothèques (directives de précompilation), (2) la fonction principale `main`, (3) les fonctions qu'elle utilise.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    printf("Bonjour !\n");
+    return 0;
+}
+```
+
+`stdio.h` contient `printf` (affichage) et `scanf` (lecture clavier) ; `\n` passe à la ligne ; `return 0` signale au système que tout s'est bien passé.
+
+<h2 id="compilation">2. Du source à l'exécutable</h2>
+
+1. <b>Édition :</b> écrire le code source dans un fichier `.c`.
+2. <b>Compilation :</b> le compilateur produit un fichier objet (`.o` ou `.obj`) ou affiche les erreurs.
+3. <b>Édition de liens :</b> l'éditeur de liens combine le code objet avec les fonctions de la bibliothèque pour créer l'exécutable.
+4. <b>Exécution</b> et contrôle des résultats.
+
+Avec gcc : `gcc -Wall -Wextra -o prog prog.c` puis `./prog`. Les IDE cités (Code::Blocks, Visual Studio, CodeLite, Dev C++, Eclipse) enchaînent ces étapes.
+
+<h2 id="variables">3. Variables, types, opérateurs</h2>
+
+Déclaration : `type identificateur;` ou `type identificateur = valeur;` (`float x, y = 2.0;`, `int n;`). Un nom contient des lettres, chiffres et `_`, commence par une lettre, n'est pas un mot-clé, est sensible à la casse (`x` et `X` sont deux variables) et doit être déclaré avant usage. Deux familles de types numériques : les <b>entiers</b> et les <b>flottants</b> (réels).
+
+Lecture et calcul :
+
+```c
+float x;
+scanf("%f", &x);                 /* & : on donne l'adresse de x à scanf */
+printf("Le double de %f est %f.", x, 2 * x);
+```
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Famille</th>
+<th>Opérateurs</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>arithmétiques</td><td>`+ - * / %`</td></tr>
+<tr><td>relationnels</td><td>`&gt; &gt;= &lt; &lt;= == !=`</td></tr>
+<tr><td>logiques</td><td>`&amp;&amp;` (et), `||` (ou), `!` (non)</td></tr>
+<tr><td>incrémentation</td><td>`++ --` : `y = x++` utilise puis incrémente, `y = ++x` incrémente puis utilise</td></tr>
+<tr><td>bit à bit</td><td>`&amp;` `|` `^` `&lt;&lt;` `&gt;&gt;` (et `~` : complément)</td></tr>
+<tr><td>affectation composée</td><td>`x += 1`, `x -= 1`, `x *= 10`, `x /= 2`, `x %= 2`</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+
+Exemple de la diapositive sur les opérateurs bit à bit ($a=5=00000101_2$, $b=9=00001001_2$) :
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    unsigned int a = 5, b = 9; /* a = 00000101, b = 00001001 */
+    int x = 7;
+    double y = (double)x / 2; /* conversion explicite : 3.5 et non 3 */
+
+    printf("a&b = %u\n", a & b);   /* 1  */
+    printf("a|b = %u\n", a | b);   /* 13 */
+    printf("a^b = %u\n", a ^ b);   /* 12 */
+    printf("b<<1 = %u\n", b << 1); /* 18 */
+    printf("b>>1 = %u\n", b >> 1); /* 4  */
+    printf("7/2 = %d, (double)7/2 = %.1f\n", x / 2, y);
+    printf("signe de -3 : %d\n", -3 > 0 ? 1 : -1);
+    return 0;
+}
+```
+
+Sortie : `a&amp;b = 1`, `a|b = 13`, `a^b = 12`, `b&lt;&lt;1 = 18`, `b&gt;&gt;1 = 4`, `7/2 = 3, (double)7/2 = 3.5`, `signe de -3 : -1`.
+
+<Piege>
+
+La diapositive du cours affiche `a = ~a` dans le même `printf` : `~a` vaut $2^{32}-1-5=4\,294\,967\,290$ pour un `unsigned int` de $32$ bits, et non $250$ comme sur $8$ bits. De plus, `x / 2` avec deux entiers est une division <b>entière</b> : il faut convertir (`(double)x / 2`) pour obtenir $3{,}5$. Dans `x = MULT * z` avec `x` entier et `z` flottant, le résultat est tronqué ; la même expression dans un `double` conserve les décimales (conversion implicite).
+
+</Piege>
+
+<h2 id="conditions">4. Conditions et boucles</h2>
+
+- `if (cond) { … } else { … }` ; opérateur ternaire : `signe = x > 0 ? 1 : -1;`.
+- `while (cond) { … }` teste <b>avant</b> le bloc ; `do { … } while (cond);` teste <b>après</b> : le corps s'exécute au moins une fois (différence entre `while (i &lt; 1)` et `while (i &gt; 1)` dans le cours : le premier s'arrête après un tour, le second ne s'arrête jamais puisque `i` ne fait que croître).
+- `for (init; test; mise à jour) { … }`.
+- `goto etiquette;` saute vers `etiquette:` dans la même fonction ; il sert surtout à sortir de plusieurs boucles imbriquées d'un coup (alternative : un drapeau et plusieurs `break`).
+
+<h3 id="factoriel">Exercice du cours : factoriel de N</h3>
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    int n;
+    unsigned long long f = 1;
+
+    printf("Entrer un entier N (0 a 20) : ");
+    if (scanf("%d", &n) != 1 || n < 0 || n > 20) {
+        printf("Erreur : N doit etre compris entre 0 et 20\n");
+        return 1;
+    }
+    for (int i = 2; i <= n; i++)
+        f *= i;
+    printf("%d! = %llu\n", n, f);
+    return 0;
+}
+```
+
+Entrée `5` : `5! = 120`. Pour $N=20$ on obtient $2\,432\,902\,008\,176\,640\,000$, le plus grand factoriel qui tient dans un `unsigned long long` ; au-delà, le résultat déborderait (d'où le test sur $N$).
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="c1" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="c1" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/c/cours/1-c-programming.pdf" titre="Cours 1 : les bases (33 pages)" />
+
+</Ressources>

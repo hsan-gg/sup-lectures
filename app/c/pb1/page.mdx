@@ -1,0 +1,206 @@
+export const metadata = {
+  title: "Problème 1 — Code de Hamming étendu",
+  description: "Problème 1 d'atelier de programmation C (T. Omri, INDP1C) : transmission d'octets protégés par un code de Hamming étendu ; énoncé, solution en C complète et testée.",
+};
+
+# Problème 1 — Transmission d'octets protégés par un code de Hamming étendu
+
+<p className="sub">Atelier de programmation C, INDP1C (enseignante : T. Omri). Opérations sur les bits, fonctions, un générateur pseudo-aléatoire déterministe et un `goto` de sortie. Solution complète ci-dessous : compilée sans avertissement et exécutée sur les quatre exemples du sujet (sorties identiques).</p>
+
+<h2 id="enonce">Énoncé</h2>
+
+<PdfDoc src="/pdf/c/problemes/probleme-1-enonce.pdf" titre="Problème 1 : énoncé (5 pages)" />
+
+<h2 id="idee">Idée de la solution</h2>
+
+Chaque octet est coupé en deux <b>nibbles</b> de $4$ bits. Pour un nibble $d=d_3d_2d_1d_0$ on construit un mot de $8$ bits : bits $3,5,6,7$ reçoivent $d_0,d_1,d_2,d_3$ ; bits de contrôle $b_1=b_3\oplus b_5\oplus b_7$, $b_2=b_3\oplus b_6\oplus b_7$, $b_4=b_5\oplus b_6\oplus b_7$ ; $b_0$ est la parité totale. À la réception, le <b>syndrome</b> $s$ est le XOR des indices $k\in[1,7]$ des bits à $1$ et $P$ la parité totale :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>$s$</th>
+<th>$P$</th>
+<th>Diagnostic</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$0$</td><td>$0$</td><td>aucune erreur</td><td>—</td></tr>
+<tr><td>$0$</td><td>$1$</td><td>bit $0$ erroné</td><td>inverser le bit $0$</td></tr>
+<tr><td>$\ne0$</td><td>$1$</td><td>erreur simple au bit $s$</td><td>inverser le bit $s$</td></tr>
+<tr><td>$\ne0$</td><td>$0$</td><td>double erreur</td><td>détectée, non corrigeable : `-1`</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+
+Le canal est piloté par un générateur xorshift de $32$ bits : `x ^= x &lt;&lt; 13; x ^= x &gt;&gt; 17; x ^= x &lt;&lt; 5;`. Avec $t=x\bmod10$ : $t&lt;6$ mot inchangé ; $6\le t\le8$ inversion du bit $p=(x\gg8)\bmod8$ ; $t=9$ inversion des bits $p$ et $q=(x\gg16)\bmod8$ (avec $q\leftarrow(p+1)\bmod8$ si $q=p$).
+
+Points d'attention : `x` est un `unsigned int` (les décalages et le modulo seraient faux sur un `int` signé) ; l'état n'avance <b>qu'une fois par mot</b> transmis ; `suivant` et `canal` retournent une valeur sans rien modifier chez l'appelant ; la sortie anticipée utilise `goto abandon` vers une étiquette à la fin de `main`, comme demandé ; le texte d'état est choisi avec l'opérateur ternaire.
+
+<h2 id="solution">Solution complète</h2>
+
+```c
+#include <stdio.h>
+#define GRAINE 1u
+#define NB_OCTETS_MAX 16
+#define SEUIL_ECHECS 5
+int parite(unsigned int v) {
+    int p = 0;
+    while (v != 0) {
+        p ^= (int)(v & 1u);
+        v >>= 1;
+    }
+    return p;
+}
+int encoder_nibble(int d) {
+    int d0 = d & 1, d1 = (d >> 1) & 1, d2 = (d >> 2) & 1, d3 = (d >> 3) & 1;
+    int b3 = d0, b5 = d1, b6 = d2, b7 = d3;
+    int b1 = b3 ^ b5 ^ b7;
+    int b2 = b3 ^ b6 ^ b7;
+    int b4 = b5 ^ b6 ^ b7;
+    int mot = (b7 << 7) | (b6 << 6) | (b5 << 5) | (b4 << 4) | (b3 << 3) | (b2 << 2) | (b1 << 1);
+    int b0 = parite((unsigned int)mot); /* parite totale paire */
+    return mot | b0;
+}
+int decoder(int c) {
+    int s = 0, k, corrige = 0;
+    for (k = 1; k <= 7; k++)
+        if ((c >> k) & 1)
+            s ^= k;
+    int P = parite((unsigned int)c);
+    if (s == 0 && P == 0) {
+        corrige = 0;
+    } else if (s == 0 && P == 1) {
+        c ^= 1;
+        corrige = 1;
+    } else if (s != 0 && P == 1) {
+        c ^= (1 << s);
+        corrige = 1;
+    } else {
+        return -1;
+    }
+    int donnee = ((c >> 3) & 1) | (((c >> 5) & 1) << 1) | (((c >> 6) & 1) << 2) | (((c >> 7) & 1) << 3);
+    return (corrige << 4) | donnee;
+}
+unsigned int suivant(unsigned int x) {
+    x ^= x << 13;
+    x ^= x >> 17;
+    x ^= x << 5;
+    return x;
+}
+int canal(int c, unsigned int x) {
+    unsigned int t = x % 10;
+    int p = (int)((x >> 8) % 8);
+    int q = (int)((x >> 16) % 8);
+    if (t < 6)
+        return c;
+    if (t <= 8)
+        return c ^ (1 << p);
+    if (q == p)
+        q = (p + 1) % 8;
+    return c ^ (1 << p) ^ (1 << q);
+}
+int main(void) {
+    int octet[NB_OCTETS_MAX];
+    int n, i, nib, K;
+    int echecs = 0, corriges = 0, non_degrades = 0;
+    unsigned int x;
+    scanf("%d", &n);
+    if (n < 1 || n > NB_OCTETS_MAX) {
+        printf("Erreur : nombre d'octets invalide\n");
+        return 1;
+    }
+    for (i = 0; i < n; i++) {
+        scanf("%d", &octet[i]);
+        if (octet[i] < 0 || octet[i] > 255) {
+            printf("Erreur : octet %d invalide\n", i + 1);
+            return 2;
+        }
+    }
+    x = GRAINE;
+    for (i = 0; i < n; i++) {
+        int recu = 0, perdu = 0, corrige_oct = 0;
+        K = i + 1;
+        for (nib = 0; nib < 2; nib++) {
+            int d = (nib == 0) ? (octet[i] >> 4) : (octet[i] & 15);
+            int mot = encoder_nibble(d);
+            int res, valeur;
+            x = suivant(x);
+            mot = canal(mot, x);
+            res = decoder(mot);
+            if (res == -1) {
+                echecs++;
+                valeur = 0;
+                perdu = 1;
+                if (echecs >= SEUIL_ECHECS)
+                    goto abandon;
+            } else { /* e. */
+                valeur = res & 15;
+                if (res >> 4) {
+                    corriges++;
+                    corrige_oct = 1;
+                }
+            }
+            recu = (recu << 4) | valeur;
+        }
+        printf("octet %d : %d -> %d (%s)\n", K, octet[i], recu,
+               perdu ? "degrade" : corrige_oct ? "corrige"
+                                               : "intact");
+        if (!perdu)
+            non_degrades++;
+    }
+    printf("Octets envoyés : %d\n", n);
+    printf("Mots corriges : %d\n", corriges);
+    printf("Mots perdus : %d\n", echecs);
+    printf("Taux d'octets non dégrades : %f\n",
+           100.0 * (double)non_degrades / (double)n);
+    return 0;
+abandon:
+    printf("Transmission abandonnee a l'octet %d (echecs : %d)\n", K, echecs);
+    return 3;
+}
+```
+
+<h2 id="tests">Tests</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Entrée</th>
+<th>Résultat obtenu</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>`7 72 101 108 108 111 33 255`</td><td>7 lignes d'octets, `Mots corriges : 1`, `Mots perdus : 4`, taux $57{,}142857$ (dont `72 -&gt; 0 (degrade)`, `255 -&gt; 255 (corrige)`)</td><td>`0`</td></tr>
+<tr><td>`16 1 2 … 16`</td><td>7 octets traités puis `Transmission abandonnee a l'octet 8 (echecs : 5)`</td><td>`3`</td></tr>
+<tr><td>`17 1`</td><td>`Erreur : nombre d'octets invalide`</td><td>`1`</td></tr>
+<tr><td>`3 10 256 5`</td><td>`Erreur : octet 2 invalide`</td><td>`2`</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Piege>
+
+L'énoncé écrit « Transmission abandonnée a l'octet K » avec un accent, mais l'exemple 2 du même sujet affiche `abandonnee` sans accent : la solution suit l'exemple, qui fait foi pour une correction automatique. Les exemples n'affichent aucune invite : pas de `printf("Entrée: ")` avant le `scanf`.
+
+</Piege>
+
+<Note>
+
+Test rapide à la main : le nibble $d=1011_2$ donne $b_3=1,b_5=1,b_6=0,b_7=1$, donc $b_1=1\oplus1\oplus1=1$, $b_2=1\oplus0\oplus1=0$, $b_4=1\oplus0\oplus1=0$ et le mot sans parité $10101010_2$ contient quatre bits à $1$ (pair) : $b_0=0$.
+
+</Note>
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/c/problemes/probleme-1-enonce.pdf" titre="Problème 1 : énoncé (5 pages)" />
+
+<Ressource type="cours" href="/c/probleme1.c" titre="Fichier probleme1.c" />
+
+</Ressources>

@@ -1,0 +1,112 @@
+export const metadata = {
+  title: "Ch. 3 — Pointeurs et mémoire dynamique",
+  description: "Cours de N. Zaghdoud (Sup'Com, 2026-2027) · adresses, pointeurs, pointeurs et tableaux, malloc, calloc, realloc, free.",
+};
+
+# Chapitre 3 — Pointeurs et gestion de la mémoire
+
+<p className="sub">Cours « Atelier C : pointeurs et gestion de la mémoire » de N. Zaghdoud (plan : introduction, pointeurs, pointeurs et tableaux, gestion dynamique). Les exemples ont été compilés avec les vérificateurs `-fsanitize=address,undefined` : aucune erreur.</p>
+
+<h2 id="adresses">1. Adresses et pointeurs</h2>
+
+La mémoire centrale est une suite d'octets repérés par une <b>adresse</b>. Une variable occupe un ou plusieurs octets contigus ; son adresse est celle de son premier octet. Un <b>pointeur</b> est une variable dont la valeur est une adresse ; son type indique le type de l'objet pointé : `int *p;` (pointeur sur `int`), `float *q;`.
+
+- `&amp;x` : adresse de `x` ; `*p` : valeur pointée par `p` (déréférencement) ; `p = &amp;x;` puis `*p = 5;` modifie `x`.
+- `NULL` : pointeur qui ne désigne rien ; ne jamais le déréférencer.
+- <b>Passage par adresse :</b> pour qu'une fonction modifie une variable de l'appelant, ou rende plusieurs résultats, on lui transmet l'adresse (`echanger(&amp;x, &amp;y)`). Pour modifier un <b>pointeur</b> de l'appelant, il faut l'adresse du pointeur : un pointeur sur pointeur (`char **`, `int **`).
+
+<h2 id="tableaux">2. Pointeurs et tableaux</h2>
+
+Le nom d'un tableau est l'adresse de sa première case : `t[i]` équivaut à `*(t + i)`. L'arithmétique de pointeurs est exprimée en <b>éléments</b> : `q + 2` avance de `2 * sizeof(*q)` octets. Les chaînes sont des `char *` terminés par `'\0'` (voir le [chapitre 2](/c/cours-ch2#chaines)).
+
+<h2 id="dynamique">3. Allocation dynamique</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Fonction</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>`malloc(n)`</td><td>réserve `n` octets non initialisés ; `NULL` si échec</td></tr>
+<tr><td>`calloc(k, taille)`</td><td>réserve `k` éléments initialisés à $0$</td></tr>
+<tr><td>`realloc(p, n)`</td><td>redimensionne ; peut déplacer le bloc, `NULL` si échec (l'ancien bloc reste alors valide)</td></tr>
+<tr><td>`free(p)`</td><td>libère le bloc ; `free(NULL)` est sans effet</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+void echanger(int *a, int *b) {
+    int tmp = *a;
+    *a = *b;
+    *b = tmp;
+}
+
+int main(void) {
+    int x = 3, y = 8;
+    int *p = &x;
+
+    printf("*p = %d\n", *p); /* 3 : valeur pointee */
+    *p = 5;                  /* modifie x a travers p */
+    echanger(&x, &y);
+    printf("x = %d, y = %d\n", x, y); /* x = 8, y = 5 */
+
+    int t[4] = {10, 20, 30, 40};
+    int *q = t; /* le nom du tableau est l'adresse de sa premiere case */
+    printf("t[2] = %d = *(q+2) = %d\n", t[2], *(q + 2));
+
+    /* tableau dynamique : malloc, realloc, free */
+    int n = 3;
+    int *d = malloc((size_t)n * sizeof *d);
+    if (d == NULL)
+        return 1;
+    for (int i = 0; i < n; i++)
+        d[i] = i * i;
+    int *plus = realloc(d, 5 * sizeof *d);
+    if (plus == NULL) { /* l'ancien bloc reste valide */
+        free(d);
+        return 1;
+    }
+    d = plus;
+    d[3] = 9;
+    d[4] = 16;
+    for (int i = 0; i < 5; i++)
+        printf("%d ", d[i]);
+    printf("\n");
+    free(d);
+    d = NULL; /* evite un free double ou un usage apres liberation */
+    return 0;
+}
+```
+
+Sortie : `*p = 3`, `x = 8, y = 5`, `t[2] = 30 = *(q+2) = 30`, `0 1 4 9 16`.
+
+<Piege>
+
+Erreurs classiques : oublier de tester le retour de `malloc` ; écrire `p = realloc(p, n)` (si `realloc` échoue, l'ancien bloc est perdu : utiliser un pointeur temporaire comme ci-dessus) ; libérer deux fois ; utiliser un bloc après `free` ; oublier le `free` (fuite). Règle : <b>chaque `malloc` a exactement un `free`</b>. Pour libérer un tableau de pointeurs (tableau de mots), libérer chaque bloc puis le tableau.
+
+</Piege>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="c3" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="c3" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/c/cours/3-pointeurs.pdf" titre="Cours 3 : pointeurs et gestion de la mémoire (29 pages)" />
+
+</Ressources>
