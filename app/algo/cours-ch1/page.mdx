@@ -42,7 +42,7 @@ Usages cités : playlists, historique de navigation (précédent, suivant), proc
 <h2 id="definitions">2. Définitions</h2>
 
 - <b>Élément :</b> une donnée (`Info`) et un pointeur `Suivant` ; chaque élément a une adresse mémoire.
-- <b>Variable dynamique :</b> créée à l'exécution par `Allouer(P)` (en C : `malloc`), détruite par `Libérer(P)` (`free`), accessible par un pointeur `P` ; `P^` est l'objet pointé (`*P` en C), `P^.Info` le champ (`P-&gt;info`).
+- <b>Variable dynamique :</b> créée à l'exécution par `Allouer(P)` (en C : `malloc`), détruite par `Libérer(P)` (`free`), accessible par un pointeur `P` ; `P^` est l'objet pointé (`*P` en C), `P^.Info` le champ (`P->info`).
 - <b>Nil :</b> valeur « ne pointe sur rien » (`NULL`). Une liste est définie par l'adresse de son premier élément, la <b>tête</b> ; liste vide $\Leftrightarrow$ `Tête = Nil` ; le dernier élément a `Suivant = Nil`.
 
 <h2 id="types">3. Type et création</h2>
@@ -86,7 +86,7 @@ Fin
 
 Trois propriétés : `P ← Tête` initialise le parcours sans modifier la tête ; `P ← P^.Suivant` passe à la cellule suivante ; `P = Nil` termine le parcours. <b>Pourquoi un pointeur auxiliaire ?</b> Avancer directement `Tête` ferait perdre les premières cellules (et `Tête` finirait à `Nil`). Après `AfficherListe(Tête)`, `Tête` garde son adresse initiale car seul `P` bouge.
 
-<b>Rechercher</b> : deux cas d'arrêt, valeur trouvée ou fin de liste ; la condition `P ≠ Nil ET Trouvé = Faux` évite de déréférencer un pointeur nul (l'ordre des tests compte : en C, `&amp;&amp;` s'arrête dès que `p != NULL` est faux).
+<b>Rechercher</b> : deux cas d'arrêt, valeur trouvée ou fin de liste ; la condition `P ≠ Nil ET Trouvé = Faux` évite de déréférencer un pointeur nul (l'ordre des tests compte : en C, `&&` s'arrête dès que `p != NULL` est faux).
 
 <b>Supprimer le premier élément</b> : (1) `P ← Tête`, (2) `Tête ← P^.Suivant`, (3) `Libérer(P)`. Deux cas à traiter : liste vide (rien à supprimer) et liste à un seul élément (la liste devient vide). <b>Supprimer un élément donné</b> : traiter à part le premier élément (la tête change), sinon trouver `P` en gardant l'élément précédent `Prec`, faire `Prec^.Suivant ← P^.Suivant`, puis libérer `P`.
 

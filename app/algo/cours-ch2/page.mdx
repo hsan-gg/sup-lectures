@@ -25,7 +25,7 @@ Le dernier élément pointe sur le premier. On ne retrouve plus la fin par `Suiv
 
 <h2 id="recursivite">3. Versions récursives</h2>
 
-La liste est elle-même récursive : une liste est soit vide, soit un élément suivi d'une liste. D'où le schéma : <b>cas de base</b> `t = NULL` ; <b>cas général</b> traiter `t` puis la liste `t-&gt;suiv`. Exemples : `longueur(t) = 0` si `t` est vide, sinon `1 + longueur(t-&gt;suiv)` ; l'affichage <b>inverse</b> s'obtient en plaçant l'écriture <b>après</b> l'appel récursif. Chaque appel consomme de la pile : sur une liste de plusieurs centaines de milliers de maillons, préférer l'itératif.
+La liste est elle-même récursive : une liste est soit vide, soit un élément suivi d'une liste. D'où le schéma : <b>cas de base</b> `t = NULL` ; <b>cas général</b> traiter `t` puis la liste `t->suiv`. Exemples : `longueur(t) = 0` si `t` est vide, sinon `1 + longueur(t->suiv)` ; l'affichage <b>inverse</b> s'obtient en plaçant l'écriture <b>après</b> l'appel récursif. Chaque appel consomme de la pile : sur une liste de plusieurs centaines de milliers de maillons, préférer l'itératif.
 
 ```c
 #include <stdio.h>
@@ -202,7 +202,7 @@ Apres suppression recursive de 3, longueur : 3
 
 <Piege>
 
-Libérer une liste <b>circulaire</b> avec la boucle habituelle `while (p != NULL)` ne s'arrête jamais : il faut d'abord couper le cycle (`dernier-&gt;suiv = NULL`), comme dans le programme ci-dessus.
+Libérer une liste <b>circulaire</b> avec la boucle habituelle `while (p != NULL)` ne s'arrête jamais : il faut d'abord couper le cycle (`dernier->suiv = NULL`), comme dans le programme ci-dessus.
 
 </Piege>
 
@@ -320,7 +320,7 @@ Inversee : 5 -> 4 -> 3 -> 1 -> NIL
 Concatenee avec 9 -> 8 : 5 -> 4 -> 3 -> 1 -> 9 -> 8 -> NIL
 ```
 
-<b>Méthode à retenir :</b> avant de modifier un lien, <b>sauvegarder</b> le suivant (`suivant = t-&gt;suiv`) ; traiter à part la liste vide et la modification de la tête ; dessiner la liste avant et après.
+<b>Méthode à retenir :</b> avant de modifier un lien, <b>sauvegarder</b> le suivant (`suivant = t->suiv`) ; traiter à part la liste vide et la modification de la tête ; dessiner la liste avant et après.
 
 <h2 id="quiz">Quiz interactif</h2>
 

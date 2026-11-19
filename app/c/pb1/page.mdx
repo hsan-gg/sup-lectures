@@ -35,7 +35,7 @@ Chaque octet est coupé en deux <b>nibbles</b> de $4$ bits. Pour un nibble $d=d_
 </TableWrap>
 
 
-Le canal est piloté par un générateur xorshift de $32$ bits : `x ^= x &lt;&lt; 13; x ^= x &gt;&gt; 17; x ^= x &lt;&lt; 5;`. Avec $t=x\bmod10$ : $t&lt;6$ mot inchangé ; $6\le t\le8$ inversion du bit $p=(x\gg8)\bmod8$ ; $t=9$ inversion des bits $p$ et $q=(x\gg16)\bmod8$ (avec $q\leftarrow(p+1)\bmod8$ si $q=p$).
+Le canal est piloté par un générateur xorshift de $32$ bits : `x ^= x << 13; x ^= x >> 17; x ^= x << 5;`. Avec $t=x\bmod10$ : $t<6$ mot inchangé ; $6\le t\le8$ inversion du bit $p=(x\gg8)\bmod8$ ; $t=9$ inversion des bits $p$ et $q=(x\gg16)\bmod8$ (avec $q\leftarrow(p+1)\bmod8$ si $q=p$).
 
 Points d'attention : `x` est un `unsigned int` (les décalages et le modulo seraient faux sur un `int` signé) ; l'état n'avance <b>qu'une fois par mot</b> transmis ; `suivant` et `canal` retournent une valeur sans rien modifier chez l'appelant ; la sortie anticipée utilise `goto abandon` vers une étiquette à la fin de `main`, comme demandé ; le texte d'état est choisi avec l'opérateur ternaire.
 
@@ -175,7 +175,7 @@ abandon:
 </tr>
 </thead>
 <tbody>
-<tr><td>`7 72 101 108 108 111 33 255`</td><td>7 lignes d'octets, `Mots corriges : 1`, `Mots perdus : 4`, taux $57{,}142857$ (dont `72 -&gt; 0 (degrade)`, `255 -&gt; 255 (corrige)`)</td><td>`0`</td></tr>
+<tr><td>`7 72 101 108 108 111 33 255`</td><td>7 lignes d'octets, `Mots corriges : 1`, `Mots perdus : 4`, taux $57{,}142857$ (dont `72 -> 0 (degrade)`, `255 -> 255 (corrige)`)</td><td>`0`</td></tr>
 <tr><td>`16 1 2 … 16`</td><td>7 octets traités puis `Transmission abandonnee a l'octet 8 (echecs : 5)`</td><td>`3`</td></tr>
 <tr><td>`17 1`</td><td>`Erreur : nombre d'octets invalide`</td><td>`1`</td></tr>
 <tr><td>`3 10 256 5`</td><td>`Erreur : octet 2 invalide`</td><td>`2`</td></tr>

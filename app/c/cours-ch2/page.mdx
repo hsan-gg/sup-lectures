@@ -11,7 +11,7 @@ export const metadata = {
 
 Un tableau statique mémorise plusieurs données du même type : `int tab[100];` (cases `tab[0]` à `tab[99]`, rangées successivement en mémoire). La taille doit être connue du compilateur : `int tab[10];` et `int tab[] = {1, 2, 3};` sont corrects, `int tab[];` ne l'est pas. <b>Le C ne vérifie pas les bornes</b> : écrire dans `tab[100]` est un comportement indéfini.
 
-Nombre d'éléments variable mais borné : on lit `n` et on teste `n &gt; NB_ELEM_MAXI` avant de remplir (`#define NB_ELEM_MAXI 100`), avec `return 1` en cas d'erreur.
+Nombre d'éléments variable mais borné : on lit `n` et on teste `n > NB_ELEM_MAXI` avant de remplir (`#define NB_ELEM_MAXI 100`), avec `return 1` en cas d'erreur.
 
 <h3 id="matrices">Tableaux à deux dimensions</h3>
 
@@ -82,13 +82,13 @@ Un `char` est un petit entier ; le code ASCII donne à chaque caractère son éq
 </tr>
 </thead>
 <tbody>
-<tr><td>Lire</td><td>`scanf("%s", c)` (sans `&amp;`, s'arrête au premier blanc ; `%10s` limite à $10$ caractères) ; `fgets(s, n, stdin)` lit une ligne</td></tr>
+<tr><td>Lire</td><td>`scanf("%s", c)` (sans `&`, s'arrête au premier blanc ; `%10s` limite à $10$ caractères) ; `fgets(s, n, stdin)` lit une ligne</td></tr>
 <tr><td>Écrire</td><td>`printf("%s", c)`, `puts(c)` (ajoute `\n`), `fputs(s, stdout)`</td></tr>
-<tr><td>Copier, concaténer</td><td>`strcpy`, `strncpy`, `strcat`, `strncat` (`&lt;string.h&gt;`)</td></tr>
+<tr><td>Copier, concaténer</td><td>`strcpy`, `strncpy`, `strcat`, `strncat` (`<string.h>`)</td></tr>
 <tr><td>Comparer</td><td>`strcmp`, `strncmp` : négatif, nul ou positif</td></tr>
 <tr><td>Chercher</td><td>`strchr`, `strrchr`, `strstr` ; longueur : `strlen` (sans le `'\0'`)</td></tr>
-<tr><td>Convertir</td><td>`strtol`, `strtoll`, `strtod`, `strtof` (`&lt;stdlib.h&gt;`)</td></tr>
-<tr><td>Tester un caractère</td><td>`isalpha`, `isdigit`, `isalnum`, `islower`, `isupper`, `isspace`, `isxdigit` (`&lt;ctype.h&gt;`)</td></tr>
+<tr><td>Convertir</td><td>`strtol`, `strtoll`, `strtod`, `strtof` (`<stdlib.h>`)</td></tr>
+<tr><td>Tester un caractère</td><td>`isalpha`, `isdigit`, `isalnum`, `islower`, `isupper`, `isspace`, `isxdigit` (`<ctype.h>`)</td></tr>
 </tbody>
 </table>
 </TableWrap>
@@ -120,7 +120,7 @@ int main(void) {
 }
 ```
 
-Avec l'entrée `hello` : `strlen = 7, sizeof = 20`, `Alabama!`, `strcmp("abc", "abd") &lt; 0 : 1`, `HELLO`.
+Avec l'entrée `hello` : `strlen = 7, sizeof = 20`, `Alabama!`, `strcmp("abc", "abd") < 0 : 1`, `HELLO`.
 
 <Piege>
 

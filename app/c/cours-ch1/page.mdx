@@ -53,10 +53,10 @@ printf("Le double de %f est %f.", x, 2 * x);
 </thead>
 <tbody>
 <tr><td>arithmétiques</td><td>`+ - * / %`</td></tr>
-<tr><td>relationnels</td><td>`&gt; &gt;= &lt; &lt;= == !=`</td></tr>
-<tr><td>logiques</td><td>`&amp;&amp;` (et), `||` (ou), `!` (non)</td></tr>
+<tr><td>relationnels</td><td>`> >= < <= == !=`</td></tr>
+<tr><td>logiques</td><td>`&&` (et), `||` (ou), `!` (non)</td></tr>
 <tr><td>incrémentation</td><td>`++ --` : `y = x++` utilise puis incrémente, `y = ++x` incrémente puis utilise</td></tr>
-<tr><td>bit à bit</td><td>`&amp;` `|` `^` `&lt;&lt;` `&gt;&gt;` (et `~` : complément)</td></tr>
+<tr><td>bit à bit</td><td>`&` `|` `^` `<<` `>>` (et `~` : complément)</td></tr>
 <tr><td>affectation composée</td><td>`x += 1`, `x -= 1`, `x *= 10`, `x /= 2`, `x %= 2`</td></tr>
 </tbody>
 </table>
@@ -84,7 +84,7 @@ int main(void) {
 }
 ```
 
-Sortie : `a&amp;b = 1`, `a|b = 13`, `a^b = 12`, `b&lt;&lt;1 = 18`, `b&gt;&gt;1 = 4`, `7/2 = 3, (double)7/2 = 3.5`, `signe de -3 : -1`.
+Sortie : `a&b = 1`, `a|b = 13`, `a^b = 12`, `b<<1 = 18`, `b>>1 = 4`, `7/2 = 3, (double)7/2 = 3.5`, `signe de -3 : -1`.
 
 <Piege>
 
@@ -95,7 +95,7 @@ La diapositive du cours affiche `a = ~a` dans le même `printf` : `~a` vaut $2^{
 <h2 id="conditions">4. Conditions et boucles</h2>
 
 - `if (cond) { … } else { … }` ; opérateur ternaire : `signe = x > 0 ? 1 : -1;`.
-- `while (cond) { … }` teste <b>avant</b> le bloc ; `do { … } while (cond);` teste <b>après</b> : le corps s'exécute au moins une fois (différence entre `while (i &lt; 1)` et `while (i &gt; 1)` dans le cours : le premier s'arrête après un tour, le second ne s'arrête jamais puisque `i` ne fait que croître).
+- `while (cond) { … }` teste <b>avant</b> le bloc ; `do { … } while (cond);` teste <b>après</b> : le corps s'exécute au moins une fois (différence entre `while (i < 1)` et `while (i > 1)` dans le cours : le premier s'arrête après un tour, le second ne s'arrête jamais puisque `i` ne fait que croître).
 - `for (init; test; mise à jour) { … }`.
 - `goto etiquette;` saute vers `etiquette:` dans la même fonction ; il sert surtout à sortir de plusieurs boucles imbriquées d'un coup (alternative : un drapeau et plusieurs `break`).
 

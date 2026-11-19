@@ -1,15 +1,15 @@
 export const metadata = {
   title: "Résumé du chapitre 3 — Pointeurs et mémoire dynamique",
-  description: "`&amp;`, `*`, pointeur sur pointeur, `malloc`, `realloc`, `free`. Méthodes, pièges et quiz.",
+  description: "`&`, `*`, pointeur sur pointeur, `malloc`, `realloc`, `free`. Méthodes, pièges et quiz.",
 };
 
 # Résumé du chapitre 3 — Pointeurs et mémoire dynamique
 
-<p className="sub">`&amp;`, `*`, pointeur sur pointeur, `malloc`, `realloc`, `free`.</p>
+<p className="sub">`&`, `*`, pointeur sur pointeur, `malloc`, `realloc`, `free`.</p>
 
 <h2 id="methodes">Méthodes</h2>
 
-1. `*p` : valeur pointée ; `&amp;x` : adresse ; `t[i]` $\equiv$ `*(t+i)`.
+1. `*p` : valeur pointée ; `&x` : adresse ; `t[i]` $\equiv$ `*(t+i)`.
 2. Modifier une variable de l'appelant : passer son adresse ; modifier un pointeur : passer l'adresse du pointeur.
 3. `p = malloc(n * sizeof *p)` puis <b>tester `NULL`</b> puis `free(p)`.
 4. `realloc` : utiliser un pointeur temporaire.

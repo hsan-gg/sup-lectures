@@ -11,9 +11,9 @@ export const metadata = {
 
 La mémoire centrale est une suite d'octets repérés par une <b>adresse</b>. Une variable occupe un ou plusieurs octets contigus ; son adresse est celle de son premier octet. Un <b>pointeur</b> est une variable dont la valeur est une adresse ; son type indique le type de l'objet pointé : `int *p;` (pointeur sur `int`), `float *q;`.
 
-- `&amp;x` : adresse de `x` ; `*p` : valeur pointée par `p` (déréférencement) ; `p = &amp;x;` puis `*p = 5;` modifie `x`.
+- `&x` : adresse de `x` ; `*p` : valeur pointée par `p` (déréférencement) ; `p = &x;` puis `*p = 5;` modifie `x`.
 - `NULL` : pointeur qui ne désigne rien ; ne jamais le déréférencer.
-- <b>Passage par adresse :</b> pour qu'une fonction modifie une variable de l'appelant, ou rende plusieurs résultats, on lui transmet l'adresse (`echanger(&amp;x, &amp;y)`). Pour modifier un <b>pointeur</b> de l'appelant, il faut l'adresse du pointeur : un pointeur sur pointeur (`char **`, `int **`).
+- <b>Passage par adresse :</b> pour qu'une fonction modifie une variable de l'appelant, ou rende plusieurs résultats, on lui transmet l'adresse (`echanger(&x, &y)`). Pour modifier un <b>pointeur</b> de l'appelant, il faut l'adresse du pointeur : un pointeur sur pointeur (`char **`, `int **`).
 
 <h2 id="tableaux">2. Pointeurs et tableaux</h2>
 
