@@ -1,0 +1,102 @@
+export const metadata = {
+  title: "DS du 23 octobre 2024",
+  description: "DS 2024 d'algorithmique avec corrigé : factorielle avec tant que et répéter, tableau symétrique, occurrences d'un motif, fichiers de services ; vérifications en C.",
+};
+
+# DS du 23 octobre 2024
+
+<p className="sub">Devoir surveillé, INDP1, 1 h 30 (H. Abbes Ghorbel), 4 pages. Exercice 1 (2 points) : transformer une boucle `pour` ; exercice 2 : tableau symétrique ; exercice 3 : nombre d'occurrences d'un motif ; exercice 4 : fichier de services. Énoncé (scan) et corrigé typé dans le Drive.</p>
+
+<h2 id="enonce">Énoncé et corrigé</h2>
+
+<PdfDoc src="/pdf/algo/exam/ds-2024-enonce.pdf" titre="DS 2024 : énoncé (scan, 4 pages)" />
+
+<PdfDoc src="/pdf/algo/exam/ds-2024-corrige.pdf" titre="DS 2024 : corrigé (3 pages)" />
+
+
+<h2 id="verif">Vérification du corrigé</h2>
+
+- <b>Exercice 1 :</b> avec `tant que` la boucle ne tourne pas pour $n=0$ et le test `Si n ≠ 0` devient inutile ; avec `répéter … jusqu'à`, le corps s'exécute au moins une fois : la garde `Si n ≠ 0` reste nécessaire. Résultats : $0!=1$ et $5!=120$ dans les deux versions.
+- <b>Exercice 2 :</b> la fonction teste si le tableau est <b>symétrique</b> (palindrome). `5 2 -1 5 1 2 5` : faux (le troisième élément $-1$ diffère du cinquième $1$) ; `4 3 27 -9 7 7 -9 27 3 4` : vrai ; la version récursive `VerifRec(T, 1, N)` donne les mêmes résultats.
+- <b>Exercice 3 :</b> pour le motif `5 4 9` dans `1 5 4 9 3 5 4 9 7` on compte $2$ occurrences (les positions de départ sont $1$ à $n_2-n_1+1$).
+- <b>Exercice 4 :</b> le corrigé crée `services.dat`, ajoute un service à la position $p$ en décalant les numéros par un fichier intermédiaire `inter.dat` puis le recopie, et consulte les historiques par client (`Nom_Prénom`). La structure est correcte ; la procédure `existe` est supposée connue (hypothèse notée dans le corrigé).
+
+```c
+#include <stdio.h>
+
+/* Exercice 1 : factorielle avec « tant que » (n = 0 : la boucle ne tourne pas) ... */
+long fact_tantque(int n) {
+    long f = 1;
+    int i = 1;
+    while (i <= n) {
+        f *= i;
+        i++;
+    }
+    return f;
+}
+
+/* ... puis avec « répéter ... jusqu'à » (garde obligatoire : le corps s'exécute au moins une fois). */
+long fact_repeter(int n) {
+    long f = 1;
+    if (n != 0) {
+        int i = 0;
+        do {
+            i++;
+            f *= i;
+        } while (i != n);
+    }
+    return f;
+}
+
+/* Exercice 2 : tableau symétrique ? Version itérative, puis récursive. */
+int verif(const int t[], int n) {
+    int i = 1, j = n, v = 1;
+    while (i <= n / 2 && v) {
+        if (t[i - 1] != t[j - 1])
+            v = 0;
+        i++;
+        j--;
+    }
+    return v;
+}
+
+int verif_rec(const int t[], int i, int j) {
+    if (i >= j)
+        return 1;
+    if (t[i - 1] != t[j - 1])
+        return 0;
+    return verif_rec(t, i + 1, j - 1);
+}
+
+/* Exercice 3 : nombre d'occurrences du motif t1 (n1 éléments) dans t2 (n2 éléments). */
+int nb_occ(const int t1[], int n1, const int t2[], int n2) {
+    int nb = 0;
+    for (int j = 0; j + n1 <= n2; j++) {
+        int i = 0;
+        while (i < n1 && t1[i] == t2[j + i])
+            i++;
+        if (i == n1)
+            nb++;
+    }
+    return nb;
+}
+
+int main(void) {
+    printf("%ld %ld | %ld %ld\n", fact_tantque(0), fact_repeter(0), fact_tantque(5), fact_repeter(5));
+    int a[] = {5, 2, -1, 5, 1, 2, 5};
+    int b[] = {4, 3, 27, -9, 7, 7, -9, 27, 3, 4};
+    printf("verif : %d %d | rec : %d %d\n", verif(a, 7), verif(b, 10), verif_rec(a, 1, 7), verif_rec(b, 1, 10));
+    int motif[] = {5, 4, 9}, texte[] = {1, 5, 4, 9, 3, 5, 4, 9, 7};
+    printf("occurrences : %d\n", nb_occ(motif, 3, texte, 9));
+    return 0;
+}
+```
+
+Sortie : `1 1 | 120 120`, `verif : 0 1 | rec : 0 1`, `occurrences : 2`.
+
+<Lacune>
+
+L'énoncé de 2024 est un scan : seule la première page (exercice 1) a été relue ; les autres exercices sont lus d'après le corrigé. L'exercice 4 (fichiers de services) n'est pas reprogrammé en C.
+
+</Lacune>
+

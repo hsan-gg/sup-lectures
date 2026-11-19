@@ -1,0 +1,255 @@
+export const metadata = {
+  title: "Ch. 8 — Listes chaînées simples",
+  description: "Cours de H. Abbes Ghorbel (Sup'Com, 2026-2027), séance 1 · structures de données dynamiques récursives, cellule, pointeur, création, parcours, recherche, suppression, avec implémentation C testée.",
+};
+
+# Chapitre 8 (séance 1) — Structures dynamiques : listes chaînées simples
+
+<p className="sub">Cours « Structures de données dynamiques récursives » de H. Abbes Ghorbel (Sup'Com, INDP1, 2026-2027), séance 1. Les algorithmes du cours sont en pseudo-code (pointeur noté `^`, `Nil`) ; les implémentations C ci-dessous ont été compilées et exécutées avec AddressSanitizer, sans erreur ni fuite.</p>
+
+<h2 id="positionnement">1. Pourquoi des structures dynamiques ?</h2>
+
+Une structure est <b>récursive</b> quand sa définition fait intervenir des éléments de même nature. Les pointeurs relient les éléments entre eux et permettent de construire des structures dont la taille évolue à l'exécution : <b>linéaires</b> (listes, piles, files) ou <b>non linéaires</b> (arbres, graphes). Une cellule contient un pointeur vers une autre cellule :
+
+```text
+Type Cellule = enregistrement
+   val  : entier
+   suiv : ^Cellule
+fin Cellule
+```
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Tableau</th>
+<th>Liste chaînée</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Dimension</td><td>fixe</td><td>évolue selon les actions</td></tr>
+<tr><td>Position d'une information</td><td>par son indice</td><td>par son adresse</td></tr>
+<tr><td>Accès</td><td>direct, par l'indice</td><td>séquentiel, en suivant les pointeurs</td></tr>
+<tr><td>Insertion, suppression au milieu</td><td>décalage de nombreux éléments</td><td>mise à jour de pointeurs (si la position est connue)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+
+Usages cités : playlists, historique de navigation (précédent, suivant), processus prêts dans l'ordonnancement en tourniquet, éditeurs de texte. Types de listes : <b>simple</b>, <b>ordonnée</b> (insertion qui garde le tri), <b>doublement chaînée</b>, <b>circulaire</b> ; elles peuvent se combiner.
+
+<h2 id="definitions">2. Définitions</h2>
+
+- <b>Élément :</b> une donnée (`Info`) et un pointeur `Suivant` ; chaque élément a une adresse mémoire.
+- <b>Variable dynamique :</b> créée à l'exécution par `Allouer(P)` (en C : `malloc`), détruite par `Libérer(P)` (`free`), accessible par un pointeur `P` ; `P^` est l'objet pointé (`*P` en C), `P^.Info` le champ (`P->info`).
+- <b>Nil :</b> valeur « ne pointe sur rien » (`NULL`). Une liste est définie par l'adresse de son premier élément, la <b>tête</b> ; liste vide $\Leftrightarrow$ `Tête = Nil` ; le dernier élément a `Suivant = Nil`.
+
+<h2 id="types">3. Type et création</h2>
+
+```text
+Type Liste = ^Element
+     Element = Enregistrement
+        Info   : chaîne de caractères
+        Suivant: Liste
+     Fin Element
+Variables Tête, P : Liste
+```
+
+En C :
+
+```c
+typedef struct Element {
+    char info[32];
+    struct Element *suiv;
+} Element;
+typedef Element *Liste;
+```
+
+<b>Créer un élément</b> : `Allouer(P)`, lire `P^.Info`, `P^.Suiv ← Nil`, `Tête ← P`. <b>Insertion en tête</b> (liste de plusieurs éléments) : `Allouer(P)`, `P^.Info ← valeur`, `P^.Suivant ← Tête`, `Tête ← P`. <b>L'ordre des deux dernières affectations compte</b> : si on fait `Tête ← P` avant `P^.Suivant ← Tête`, la cellule se pointe sur elle-même et l'ancienne liste est perdue. Conséquence de l'insertion en tête : la liste finale est dans l'<b>ordre inverse</b> de la saisie (valeurs `a`, `b`, `c` donnent `c, b, a`).
+
+<h2 id="parcours">4. Parcours, recherche, suppression</h2>
+
+<b>Afficher</b> : un pointeur auxiliaire `P` parcourt la liste.
+
+```text
+Procédure AfficherListe (Donnée Tête : Liste)
+Variable P : Liste
+Début
+  P ← Tête
+  Tant que P ≠ Nil faire
+     Écrire(P^.Info)
+     P ← P^.Suivant
+  Fin tantque
+Fin
+```
+
+Trois propriétés : `P ← Tête` initialise le parcours sans modifier la tête ; `P ← P^.Suivant` passe à la cellule suivante ; `P = Nil` termine le parcours. <b>Pourquoi un pointeur auxiliaire ?</b> Avancer directement `Tête` ferait perdre les premières cellules (et `Tête` finirait à `Nil`). Après `AfficherListe(Tête)`, `Tête` garde son adresse initiale car seul `P` bouge.
+
+<b>Rechercher</b> : deux cas d'arrêt, valeur trouvée ou fin de liste ; la condition `P ≠ Nil ET Trouvé = Faux` évite de déréférencer un pointeur nul (l'ordre des tests compte : en C, `&&` s'arrête dès que `p != NULL` est faux).
+
+<b>Supprimer le premier élément</b> : (1) `P ← Tête`, (2) `Tête ← P^.Suivant`, (3) `Libérer(P)`. Deux cas à traiter : liste vide (rien à supprimer) et liste à un seul élément (la liste devient vide). <b>Supprimer un élément donné</b> : traiter à part le premier élément (la tête change), sinon trouver `P` en gardant l'élément précédent `Prec`, faire `Prec^.Suivant ← P^.Suivant`, puis libérer `P`.
+
+<h2 id="c">5. Implémentation C complète</h2>
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct Element {
+    char info[32];
+    struct Element *suiv;
+} Element;
+typedef Element *Liste;
+
+/* Insertion en tête : la tête change, d'où le passage par adresse. */
+int inserer_tete(Liste *tete, const char *valeur) {
+    Element *p = malloc(sizeof *p);
+    if (p == NULL)
+        return 0;
+    strncpy(p->info, valeur, sizeof p->info - 1);
+    p->info[sizeof p->info - 1] = '\0';
+    p->suiv = *tete;
+    *tete = p;
+    return 1;
+}
+
+/* Insertion en queue : il faut parcourir la liste jusqu'au dernier maillon. */
+int inserer_queue(Liste *tete, const char *valeur) {
+    Element *p = malloc(sizeof *p);
+    if (p == NULL)
+        return 0;
+    strncpy(p->info, valeur, sizeof p->info - 1);
+    p->info[sizeof p->info - 1] = '\0';
+    p->suiv = NULL;
+    if (*tete == NULL) {
+        *tete = p;
+    } else {
+        Element *q = *tete;
+        while (q->suiv != NULL)
+            q = q->suiv;
+        q->suiv = p;
+    }
+    return 1;
+}
+
+/* Le pointeur auxiliaire p évite de perdre la tête. */
+void afficher(Liste tete) {
+    for (Element *p = tete; p != NULL; p = p->suiv)
+        printf("%s -> ", p->info);
+    printf("NIL\n");
+}
+
+Element *rechercher(Liste tete, const char *valeur) {
+    Element *p = tete;
+    while (p != NULL && strcmp(p->info, valeur) != 0)
+        p = p->suiv;
+    return p;
+}
+
+void supprimer_premier(Liste *tete) {
+    if (*tete == NULL)
+        return;
+    Element *p = *tete;
+    *tete = p->suiv;
+    free(p);
+}
+
+/* Retourne 1 si un élément a été supprimé. */
+int supprimer_valeur(Liste *tete, const char *valeur) {
+    Element *prec = NULL, *p = *tete;
+    while (p != NULL && strcmp(p->info, valeur) != 0) {
+        prec = p;
+        p = p->suiv;
+    }
+    if (p == NULL)
+        return 0;
+    if (prec == NULL)
+        *tete = p->suiv; /* suppression du premier maillon */
+    else
+        prec->suiv = p->suiv;
+    free(p);
+    return 1;
+}
+
+void liberer(Liste *tete) {
+    while (*tete != NULL)
+        supprimer_premier(tete);
+}
+
+int main(void) {
+    Liste tete = NULL;
+    inserer_tete(&tete, "a");
+    inserer_tete(&tete, "b");
+    inserer_tete(&tete, "c");
+    printf("Insertion en tete de a, b, c : ");
+    afficher(tete);
+
+    inserer_queue(&tete, "z");
+    printf("Insertion en queue de z : ");
+    afficher(tete);
+
+    printf("rechercher(\"b\") : %s\n", rechercher(tete, "b") ? "trouve" : "absent");
+    printf("rechercher(\"x\") : %s\n", rechercher(tete, "x") ? "trouve" : "absent");
+
+    supprimer_valeur(&tete, "b");
+    printf("Suppression de b : ");
+    afficher(tete);
+    supprimer_valeur(&tete, "c");
+    printf("Suppression de c (premier) : ");
+    afficher(tete);
+    printf("Suppression de x : %d\n", supprimer_valeur(&tete, "x"));
+
+    supprimer_premier(&tete);
+    supprimer_premier(&tete);
+    supprimer_premier(&tete); /* liste vide : sans effet */
+    printf("Liste vide : ");
+    afficher(tete);
+    liberer(&tete);
+    return 0;
+}
+```
+
+Sortie obtenue :
+
+```text
+Insertion en tete de a, b, c : c -> b -> a -> NIL
+Insertion en queue de z : c -> b -> a -> z -> NIL
+rechercher("b") : trouve
+rechercher("x") : absent
+Suppression de b : c -> a -> z -> NIL
+Suppression de c (premier) : a -> z -> NIL
+Suppression de x : 0
+Liste vide : NIL
+```
+
+<Note>
+
+Le passage de `Liste *tete` (pointeur sur pointeur) dans `inserer_tete` et `supprimer_valeur` correspond au mode « Donnée/Résultat » du pseudo-code : la fonction doit pouvoir changer la tête de l'appelant (voir le [chapitre 3 de C](/c/cours-ch3#dynamique)).
+
+</Note>
+
+<Lacune>
+
+Le fichier du Drive (séance 1) s'arrête à la suppression d'un élément donné : les exercices sur les listes simples, les listes doublement chaînées, les listes circulaires et la récursivité sont annoncés au plan mais ne figurent pas dans ce support. Ils sont traités au chapitre suivant à partir des définitions classiques, pas du cours de l'enseignante.
+
+</Lacune>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="al8" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="al8" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/algo/seance-1-listes-chainees.pdf" titre="Cours : structures dynamiques, séance 1 (52 pages)" />
+
+</Ressources>

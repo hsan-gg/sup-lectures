@@ -1,255 +1,175 @@
 export const metadata = {
-  title: "Ch. 8 — Listes chaînées simples",
-  description: "Cours de H. Abbes Ghorbel (Sup'Com, 2026-2027), séance 1 · structures de données dynamiques récursives, cellule, pointeur, création, parcours, recherche, suppression, avec implémentation C testée.",
+  title: "Ch. 1 — Notions de base",
+  description: "Démarche de résolution, algorithme, variables, opérateurs, structures conditionnelles et boucles ; exemples en pseudo-code et en C testé.",
 };
 
-# Chapitre 8 (séance 1) — Structures dynamiques : listes chaînées simples
+# Chapitre 1 — Notions de base
 
-<p className="sub">Cours « Structures de données dynamiques récursives » de H. Abbes Ghorbel (Sup'Com, INDP1, 2026-2027), séance 1. Les algorithmes du cours sont en pseudo-code (pointeur noté `^`, `Nil`) ; les implémentations C ci-dessous ont été compilées et exécutées avec AddressSanitizer, sans erreur ni fuite.</p>
+<p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1, 2026-2027), chapitre 1. Les algorithmes sont écrits en pseudo-code français ; leur traduction en C a été compilée et exécutée (`gcc -std=c11 -Wall -Wextra -pedantic`).</p>
 
-<h2 id="positionnement">1. Pourquoi des structures dynamiques ?</h2>
+<h2 id="demarche">1. Résoudre un problème</h2>
 
-Une structure est <b>récursive</b> quand sa définition fait intervenir des éléments de même nature. Les pointeurs relient les éléments entre eux et permettent de construire des structures dont la taille évolue à l'exécution : <b>linéaires</b> (listes, piles, files) ou <b>non linéaires</b> (arbres, graphes). Une cellule contient un pointeur vers une autre cellule :
+Sept étapes (plus une étape bonus) : <b>1</b> comprendre le problème (entrées, sorties, contraintes, cas limites) ; <b>2</b> le reformuler et le simplifier ; <b>3</b> chercher des exemples concrets (cas simple, complexe, limite) ; <b>4</b> concevoir l'algorithme en pseudo-code (diviser pour régner) ; <b>5</b> choisir la structure de données (tableau, dictionnaire, pile ou file, arbre ou graphe) ; <b>6</b> implémenter ; <b>7</b> tester et déboguer (tests unitaires, cas limites) ; <b>bonus</b> optimiser, refactoriser, documenter. Un langage compilé (C, C++, Pascal) est traduit une fois en exécutable ; un langage interprété (Java, Python) est exécuté par un interpréteur.
+
+<h2 id="algorithme">2. Algorithme, affectation, lecture, écriture</h2>
+
+Un <b>algorithme</b> est une suite finie d'instructions représentant les calculs nécessaires à la production d'un résultat à partir de données. Structure :
 
 ```text
-Type Cellule = enregistrement
-   val  : entier
-   suiv : ^Cellule
-fin Cellule
+Algorithme NomAlgorithme
+Variables
+   // déclaration des variables (la virgule sépare les noms de même type)
+Début
+   // instructions, exécutées séquentiellement
+Fin
 ```
+
+- <b>Affectation :</b> `x ← 5 * 9` ; la variable reçoit une valeur de son domaine. Avec `x ← 2 ; x ← 2 * x`, `x` vaut $4$.
+- <b>Lecture :</b> `lire(x)` ; <b>écriture :</b> `écrire("le résultat est", x)`.
+- Écrire une variable non initialisée est une faute : l'algorithme « `écrire(y) ; y ← x + 4` » est faux car `y` n'a pas de valeur au moment de l'affichage.
+
+<h2 id="variables">3. Variables, constantes, types</h2>
+
+Une variable est un emplacement mémoire défini par son <b>nom</b> (unique, commençant par une lettre), son <b>type</b> et sa <b>valeur</b> ; elle doit être <b>déclarée avant usage</b>. Elle permet de traiter n'importe quelle donnée (pas seulement $25+10$ mais `age + 10`), de stocker des résultats intermédiaires, de rendre le code maintenable (une constante `taux = 0,05` au lieu de $50$ occurrences), de prendre des décisions et de répéter. Constante : `Constante pi = 3,14`.
+
+Types fondamentaux : <b>entier</b>, <b>réel</b> (un entier est aussi un réel, pas l'inverse), <b>booléen</b> (`vrai`, `faux`), <b>caractère</b> (code ASCII, ordonné et contigu). Affecter `'a'` à un entier, `65.14` à un entier ou `"Bonjour"` à un caractère est faux.
+
+<h2 id="operateurs">4. Opérateurs</h2>
 
 <TableWrap>
 <table>
 <thead>
 <tr>
-<th></th>
-<th>Tableau</th>
-<th>Liste chaînée</th>
+<th>Famille</th>
+<th>Opérateurs</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>Dimension</td><td>fixe</td><td>évolue selon les actions</td></tr>
-<tr><td>Position d'une information</td><td>par son indice</td><td>par son adresse</td></tr>
-<tr><td>Accès</td><td>direct, par l'indice</td><td>séquentiel, en suivant les pointeurs</td></tr>
-<tr><td>Insertion, suppression au milieu</td><td>décalage de nombreux éléments</td><td>mise à jour de pointeurs (si la position est connue)</td></tr>
+<tr><td>arithmétiques</td><td>`+ - *`, `/` (division réelle), `div` (quotient entier), `mod` (reste)</td></tr>
+<tr><td>comparaison</td><td>`< <= > >= = <>` : résultat booléen</td></tr>
+<tr><td>logiques</td><td>`et`, `ou`, `non`, `xou`</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
 
-Usages cités : playlists, historique de navigation (précédent, suivant), processus prêts dans l'ordonnancement en tourniquet, éditeurs de texte. Types de listes : <b>simple</b>, <b>ordonnée</b> (insertion qui garde le tri), <b>doublement chaînée</b>, <b>circulaire</b> ; elles peuvent se combiner.
+Priorités : `*`, `/`, `div`, `mod` avant `+`, `-` ; on force l'ordre avec des parenthèses. Avec $b=12$, $c=8$, $d=4$ : `c + b / d` vaut $11$ et `(c + b) / d` vaut $5$. Table de vérité de `xou` : vrai seulement si exactement un des deux opérandes est vrai.
 
-<h2 id="definitions">2. Définitions</h2>
+<h2 id="conditionnelles">5. Structures conditionnelles</h2>
 
-- <b>Élément :</b> une donnée (`Info`) et un pointeur `Suivant` ; chaque élément a une adresse mémoire.
-- <b>Variable dynamique :</b> créée à l'exécution par `Allouer(P)` (en C : `malloc`), détruite par `Libérer(P)` (`free`), accessible par un pointeur `P` ; `P^` est l'objet pointé (`*P` en C), `P^.Info` le champ (`P->info`).
-- <b>Nil :</b> valeur « ne pointe sur rien » (`NULL`). Une liste est définie par l'adresse de son premier élément, la <b>tête</b> ; liste vide $\Leftrightarrow$ `Tête = Nil` ; le dernier élément a `Suivant = Nil`.
+- <b>Forme réduite</b> `Si (cond) alors … Finsi` ; <b>forme complète</b> `Si … Sinon … Finsi` ; <b>généralisée</b> `Sinon si` en cascade.
+- <b>`Selon (sélecteur) faire`</b> : valeurs, listes (`valeur2, valeur3`), intervalles (`valeur4..valeur7`), `sinon` ; le sélecteur est entier, caractère, énumération ou booléen (<b>jamais réel ni chaîne</b>).
 
-<h2 id="types">3. Type et création</h2>
+<h2 id="boucles">6. Boucles</h2>
 
-```text
-Type Liste = ^Element
-     Element = Enregistrement
-        Info   : chaîne de caractères
-        Suivant: Liste
-     Fin Element
-Variables Tête, P : Liste
-```
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Boucle</th>
+<th>Quand l'utiliser</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>`Pour compteur de init à fin [pas] faire`</td><td>nombre de répétitions connu</td></tr>
+<tr><td>`Répéter … Jusqu'à (cond_arrêt)`</td><td>nombre inconnu, au moins une répétition</td></tr>
+<tr><td>`Tant que (cond) faire … Fin tant que`</td><td>nombre inconnu, zéro ou plusieurs répétitions</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
-En C :
+Problèmes du cours : factoriel (`pour`), division $a/b$ avec $b\ne0$ (`répéter … jusqu'à b ≠ 0`), somme d'une liste terminée par $-1$ (`tant que`, jusqu'à zéro tour).
 
-```c
-typedef struct Element {
-    char info[32];
-    struct Element *suiv;
-} Element;
-typedef Element *Liste;
-```
-
-<b>Créer un élément</b> : `Allouer(P)`, lire `P^.Info`, `P^.Suiv ← Nil`, `Tête ← P`. <b>Insertion en tête</b> (liste de plusieurs éléments) : `Allouer(P)`, `P^.Info ← valeur`, `P^.Suivant ← Tête`, `Tête ← P`. <b>L'ordre des deux dernières affectations compte</b> : si on fait `Tête ← P` avant `P^.Suivant ← Tête`, la cellule se pointe sur elle-même et l'ancienne liste est perdue. Conséquence de l'insertion en tête : la liste finale est dans l'<b>ordre inverse</b> de la saisie (valeurs `a`, `b`, `c` donnent `c, b, a`).
-
-<h2 id="parcours">4. Parcours, recherche, suppression</h2>
-
-<b>Afficher</b> : un pointeur auxiliaire `P` parcourt la liste.
-
-```text
-Procédure AfficherListe (Donnée Tête : Liste)
-Variable P : Liste
-Début
-  P ← Tête
-  Tant que P ≠ Nil faire
-     Écrire(P^.Info)
-     P ← P^.Suivant
-  Fin tantque
-Fin
-```
-
-Trois propriétés : `P ← Tête` initialise le parcours sans modifier la tête ; `P ← P^.Suivant` passe à la cellule suivante ; `P = Nil` termine le parcours. <b>Pourquoi un pointeur auxiliaire ?</b> Avancer directement `Tête` ferait perdre les premières cellules (et `Tête` finirait à `Nil`). Après `AfficherListe(Tête)`, `Tête` garde son adresse initiale car seul `P` bouge.
-
-<b>Rechercher</b> : deux cas d'arrêt, valeur trouvée ou fin de liste ; la condition `P ≠ Nil ET Trouvé = Faux` évite de déréférencer un pointeur nul (l'ordre des tests compte : en C, `&&` s'arrête dès que `p != NULL` est faux).
-
-<b>Supprimer le premier élément</b> : (1) `P ← Tête`, (2) `Tête ← P^.Suivant`, (3) `Libérer(P)`. Deux cas à traiter : liste vide (rien à supprimer) et liste à un seul élément (la liste devient vide). <b>Supprimer un élément donné</b> : traiter à part le premier élément (la tête change), sinon trouver `P` en gardant l'élément précédent `Prec`, faire `Prec^.Suivant ← P^.Suivant`, puis libérer `P`.
-
-<h2 id="c">5. Implémentation C complète</h2>
+<h2 id="c">7. Traduction en C</h2>
 
 ```c
 #include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
 
-typedef struct Element {
-    char info[32];
-    struct Element *suiv;
-} Element;
-typedef Element *Liste;
-
-/* Insertion en tête : la tête change, d'où le passage par adresse. */
-int inserer_tete(Liste *tete, const char *valeur) {
-    Element *p = malloc(sizeof *p);
-    if (p == NULL)
-        return 0;
-    strncpy(p->info, valeur, sizeof p->info - 1);
-    p->info[sizeof p->info - 1] = '\0';
-    p->suiv = *tete;
-    *tete = p;
-    return 1;
+/* Problème 1 du cours : factoriel (nombre de répétitions connu : boucle pour). */
+unsigned long long factoriel(int n) {
+    unsigned long long f = 1;
+    for (int i = 1; i <= n; i++)
+        f *= (unsigned long long)i;
+    return f;
 }
 
-/* Insertion en queue : il faut parcourir la liste jusqu'au dernier maillon. */
-int inserer_queue(Liste *tete, const char *valeur) {
-    Element *p = malloc(sizeof *p);
-    if (p == NULL)
-        return 0;
-    strncpy(p->info, valeur, sizeof p->info - 1);
-    p->info[sizeof p->info - 1] = '\0';
-    p->suiv = NULL;
-    if (*tete == NULL) {
-        *tete = p;
-    } else {
-        Element *q = *tete;
-        while (q->suiv != NULL)
-            q = q->suiv;
-        q->suiv = p;
+/* Problème 3 : somme jusqu'à -1 (au moins 0 répétition : boucle tant que). */
+int somme_jusqu_a_moins_un(const int *valeurs, int nb) {
+    int s = 0, i = 0;
+    while (i < nb && valeurs[i] != -1) {
+        s += valeurs[i];
+        i++;
     }
-    return 1;
+    return s;
 }
 
-/* Le pointeur auxiliaire p évite de perdre la tête. */
-void afficher(Liste tete) {
-    for (Element *p = tete; p != NULL; p = p->suiv)
-        printf("%s -> ", p->info);
-    printf("NIL\n");
+/* Mentions : conditionnelle imbriquée (sinon si). */
+const char *mention(double moy) {
+    if (moy < 10)
+        return "redouble";
+    else if (moy < 12)
+        return "passable";
+    else if (moy < 14)
+        return "assez bien";
+    else if (moy < 16)
+        return "bien";
+    return "tres bien";
 }
 
-Element *rechercher(Liste tete, const char *valeur) {
-    Element *p = tete;
-    while (p != NULL && strcmp(p->info, valeur) != 0)
-        p = p->suiv;
-    return p;
-}
-
-void supprimer_premier(Liste *tete) {
-    if (*tete == NULL)
-        return;
-    Element *p = *tete;
-    *tete = p->suiv;
-    free(p);
-}
-
-/* Retourne 1 si un élément a été supprimé. */
-int supprimer_valeur(Liste *tete, const char *valeur) {
-    Element *prec = NULL, *p = *tete;
-    while (p != NULL && strcmp(p->info, valeur) != 0) {
-        prec = p;
-        p = p->suiv;
+/* Structure « selon » : le cas de la division par zéro est traité à part. */
+int calcul(double x, char op, double y, double *res) {
+    switch (op) {
+    case '+': *res = x + y; return 1;
+    case '-': *res = x - y; return 1;
+    case '*': *res = x * y; return 1;
+    case '/':
+        if (y == 0)
+            return 0;
+        *res = x / y;
+        return 1;
+    default: return 0;
     }
-    if (p == NULL)
-        return 0;
-    if (prec == NULL)
-        *tete = p->suiv; /* suppression du premier maillon */
-    else
-        prec->suiv = p->suiv;
-    free(p);
-    return 1;
-}
-
-void liberer(Liste *tete) {
-    while (*tete != NULL)
-        supprimer_premier(tete);
 }
 
 int main(void) {
-    Liste tete = NULL;
-    inserer_tete(&tete, "a");
-    inserer_tete(&tete, "b");
-    inserer_tete(&tete, "c");
-    printf("Insertion en tete de a, b, c : ");
-    afficher(tete);
-
-    inserer_queue(&tete, "z");
-    printf("Insertion en queue de z : ");
-    afficher(tete);
-
-    printf("rechercher(\"b\") : %s\n", rechercher(tete, "b") ? "trouve" : "absent");
-    printf("rechercher(\"x\") : %s\n", rechercher(tete, "x") ? "trouve" : "absent");
-
-    supprimer_valeur(&tete, "b");
-    printf("Suppression de b : ");
-    afficher(tete);
-    supprimer_valeur(&tete, "c");
-    printf("Suppression de c (premier) : ");
-    afficher(tete);
-    printf("Suppression de x : %d\n", supprimer_valeur(&tete, "x"));
-
-    supprimer_premier(&tete);
-    supprimer_premier(&tete);
-    supprimer_premier(&tete); /* liste vide : sans effet */
-    printf("Liste vide : ");
-    afficher(tete);
-    liberer(&tete);
+    int liste[] = {1, 5, 3, 6, -1, 9};
+    double r;
+    printf("5! = %llu\n", factoriel(5));
+    printf("somme = %d\n", somme_jusqu_a_moins_un(liste, 6));
+    printf("%s, %s, %s, %s, %s\n", mention(8), mention(11), mention(13), mention(15), mention(17));
+    if (calcul(5, '+', 7, &r))
+        printf("5+7=%g\n", r);
+    printf("division par zero : %s\n", calcul(1, '/', 0, &r) ? "calculee" : "erreur");
+    /* 8 + 12/4 = 11 et (8 + 12)/4 = 5 : priorités */
+    int b = 12, c = 8, d = 4;
+    printf("%d %d\n", c + b / d, (c + b) / d);
     return 0;
 }
 ```
 
-Sortie obtenue :
+Sortie : `5! = 120`, `somme = 15`, `redouble, passable, assez bien, bien, tres bien`, `5+7=12`, `division par zero : erreur`, `11 5`.
 
-```text
-Insertion en tete de a, b, c : c -> b -> a -> NIL
-Insertion en queue de z : c -> b -> a -> z -> NIL
-rechercher("b") : trouve
-rechercher("x") : absent
-Suppression de b : c -> a -> z -> NIL
-Suppression de c (premier) : a -> z -> NIL
-Suppression de x : 0
-Liste vide : NIL
-```
+<Piege>
 
-<Note>
+Le cours écrit `val ← 5 < 3` comme vrai pour un booléen : l'expression `5 < 3` est <b>fausse</b> ; l'affectation est valide, mais la valeur de `val` est `faux`. De plus, `factoriel` de grands $N$ déborde le type entier : en C, `unsigned long long` s'arrête à $20!$.
 
-Le passage de `Liste *tete` (pointeur sur pointeur) dans `inserer_tete` et `supprimer_valeur` correspond au mode « Donnée/Résultat » du pseudo-code : la fonction doit pouvoir changer la tête de l'appelant (voir le [chapitre 3 de C](/c/cours-ch3#dynamique)).
+</Piege>
 
-</Note>
-
-<Lacune>
-
-Le fichier du Drive (séance 1) s'arrête à la suppression d'un élément donné : les exercices sur les listes simples, les listes doublement chaînées, les listes circulaires et la récursivité sont annoncés au plan mais ne figurent pas dans ce support. Ils sont traités au chapitre suivant à partir des définitions classiques, pas du cours de l'enseignante.
-
-</Lacune>
 
 <h2 id="quiz">Quiz interactif</h2>
 
 <p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
 
-<Quiz id="algo1" />
+<Quiz id="al1" />
 
 <h2 id="flashcards">Flashcards</h2>
 
-<Flashcards id="algo1" />
+<Flashcards id="al1" />
 
 <h2 id="drive">Documents du Drive</h2>
 
 <Ressources>
 
-<Ressource type="cours" href="/pdf/algo/seance-1-listes-chainees.pdf" titre="Cours : structures dynamiques, séance 1 (52 pages)" />
+<Ressource type="cours" href="/pdf/algo/cours/chap1.pdf" titre="Cours : chapitre 1, notions de base (57 pages)" />
 
 </Ressources>

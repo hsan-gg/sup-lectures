@@ -1,0 +1,89 @@
+export const metadata = {
+  title: "DS du 30 novembre 2020",
+  description: "DS 2020 d'algorithmique avec corrigé : décodage d'un tableau en code creux, moyennes de séquences dans un fichier, mot alphanumérique récursif ; vérifications en C.",
+};
+
+# DS du 30 novembre 2020
+
+<p className="sub">Devoir surveillé, INDP1, 1 h 30. Exercice 1 (6 points) : procédure « mystère » ; exercice 2 (6 points) : fichier de séquences séparées par des zéros ; exercice 3 (8 points) : fonction récursive `Est_AN`. Corrigé officiel présent dans le PDF.</p>
+
+<h2 id="enonce">Énoncé et corrigé</h2>
+
+<PdfDoc src="/pdf/algo/exam/ds-2020-enonce-corrige.pdf" titre="DS 2020 : énoncé et corrigé (3 pages)" />
+
+
+<h2 id="verif">Vérification du corrigé</h2>
+
+- <b>Exercice 1 :</b> la procédure décode un tableau en <b>code creux</b> : `M` contient les valeurs non nulles et leur position, `L` reçoit ces valeurs et des zéros entre elles. Sur `[(1,1) (2,2) (5,4) (8,5) (7,9)]` on obtient `1 2 0 5 8 0 0 0 7`, comme le corrigé.
+- <b>Exercice 2 :</b> sur `0 0 1 4 3 7 0 0 0 6 -9 2 7 -6 0 -10 3 0 0` le fichier `G` doit contenir `3,75 0,00 -3,50`. La première séquence $(1,4,3,7)$ a pour moyenne $15/4=3{,}75$, la deuxième $(6,-9,2,7,-6)$ a pour somme $0$, la troisième $(-10,3)$ pour moyenne $-3{,}5$.
+- <b>Exercice 3 :</b> `Est_AN` a deux cas d'arrêt (chaîne vide : vrai ; caractère non alphanumérique : faux) ; résultats : `123VivaLalgerie` vrai, `A` vrai, `Six-Douze` faux, `5_Wa_5mis` faux ; le corrigé donne les mêmes.
+
+```c
+#include <ctype.h>
+#include <stdio.h>
+#include <string.h>
+
+/* Exercice 1 : décodage d'un tableau en code creux. m[j] = (valeur, position) ; positions croissantes.
+ * l (de taille au moins la dernière position) est rempli de zéros aux positions absentes. */
+void mystere(int n, int m[][2], int l[]) {
+    int i = 1, j = 0;
+    while (j < n) {
+        while (i < m[j][1])
+            l[i++ - 1] = 0;
+        l[i++ - 1] = m[j++][0];
+    }
+}
+
+/* Exercice 2 : moyenne de chaque séquence de nombres séparée par un ou plusieurs zéros. */
+void moyennes_sequences(FILE *f, FILE *g) {
+    int x;
+    while (fscanf(f, "%d", &x) == 1) {
+        if (x == 0)
+            continue; /* saut des zéros */
+        double s = x;
+        int nbr = 1;
+        while (fscanf(f, "%d", &x) == 1 && x != 0) {
+            s += x;
+            nbr++;
+        }
+        fprintf(g, "%.2f ", s / nbr);
+    }
+}
+
+/* Exercice 3 : mot alphanumérique, récursif (cas d'arrêt : chaîne vide ou caractère non alphanumérique). */
+int est_an(const char *cc, int i_deb, int i_fin) {
+    if (i_deb > i_fin)
+        return 1;
+    if (!isalnum((unsigned char)cc[i_deb - 1]))
+        return 0;
+    return est_an(cc, i_deb + 1, i_fin);
+}
+
+int main(void) {
+    int m[][2] = {{1, 1}, {2, 2}, {5, 4}, {8, 5}, {7, 9}}, l[9];
+    mystere(5, m, l);
+    for (int i = 0; i < 9; i++)
+        printf("%d ", l[i]);
+    printf("\n");
+
+    FILE *f = fopen("/tmp/ds20_f.txt", "w");
+    fputs("0 0 1 4 3 7 0 0 0 6 -9 2 7 -6 0 -10 3 0 0", f);
+    fclose(f);
+    f = fopen("/tmp/ds20_f.txt", "r");
+    moyennes_sequences(f, stdout);
+    fclose(f);
+    printf("\n");
+
+    const char *ex[] = {"123VivaLalgerie", "A", "Six-Douze", "5_Wa_5mis"};
+    for (int i = 0; i < 4; i++)
+        printf("%s -> %s\n", ex[i], est_an(ex[i], 1, (int)strlen(ex[i])) ? "vrai" : "faux");
+    return 0;
+}
+```
+
+<Note>
+
+Dans le corrigé de l'exercice 3, la première version de `Est_AN` évalue `Est_AN(...)` même quand le premier caractère est invalide (si l'évaluation du `et` n'est pas paresseuse) : elle est <b>correcte mais inefficace</b> ; la seconde s'arrête dès le premier caractère invalide. L'énoncé de l'exercice 1 utilise `N'` (taille de `L`) sans le définir : on le lit comme la dernière position de `M`.
+
+</Note>
+

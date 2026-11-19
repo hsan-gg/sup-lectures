@@ -1,0 +1,180 @@
+export const metadata = {
+  title: "Ch. 6 — Fichiers",
+  description: "Fichiers texte et fichiers typés : modes d'ouverture, lecture, écriture, fin de fichier, accès séquentiel et direct, mise à jour.",
+};
+
+# Chapitre 6 — Les fichiers
+
+<p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1, 2026-2027), chapitre 6. Les données en mémoire centrale sont volatiles ; un fichier les conserve sur disque, SSD ou clé flash entre deux exécutions.</p>
+
+<h2 id="types">1. Deux types de fichiers</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Fichier texte</th>
+<th>Fichier binaire (typé, formaté)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Contenu</td><td>caractères en lignes</td><td>blocs (enregistrements) de même type</td></tr>
+<tr><td>Lisible dans un éditeur</td><td>oui</td><td>non</td></tr>
+<tr><td>Accès</td><td>séquentiel seulement</td><td>séquentiel et direct</td></tr>
+<tr><td>Taille d'un élément</td><td>variable (longueur de ligne)</td><td>fixe (taille du type)</td></tr>
+<tr><td>Déclaration</td><td>`f : texte`</td><td>`Type F = Fichier de enregistrement`</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+
+Un fichier est une collection de données de même nature, de taille indéfinie (limitée par le disque) et de durée de vie supérieure à l'exécution.
+
+<h2 id="texte">2. Fichiers texte</h2>
+
+`f ← Ouvrir("chemin\\nom", "mode")` avec le mode `"r"` (lecture ; erreur si le fichier n'existe pas), `"w"` (écriture ; crée ou <b>écrase</b>) ou `"a"` (ajout en fin). `Ecrire(f, v)` écrit sans changer de ligne, `Ecrire_nl(f, v)` écrit puis passe à la ligne ; `Lire(f, v)` lit une donnée, `Lire_nl(f, v)` lit la ligne puis passe à la suivante ; `Fin_fichier(f)` est vrai si la tête est à la fin (à tester avant chaque lecture) ; `Fermer(f)` libère la ressource et garantit l'enregistrement.
+
+```text
+f ← Ouvrir("fichier.txt", "r")
+Tant que non Fin_fichier(f) faire
+   Lire_nl(f, ch)          // puis traiter ch
+Fin tant que
+Fermer(f)
+```
+
+Un fichier se passe toujours <b>par adresse</b> (`@f`) à un module ; celui qui l'ouvre le ferme. Applications : afficher les lignes de `message.txt` ; compter les lettres de `paragraphe.txt` (fonction `lettres` par ligne, `lettres("xyz 20!") = 3`) ; créer `carres.txt` (carrés de $1$ à $n$ en mode `"w"`, puis leur somme en mode `"a"`).
+
+<h2 id="types2">3. Fichiers typés</h2>
+
+Suite de blocs de même taille $t$ ; le <b>pointeur</b> (tête) est la position du prochain bloc lu ou écrit, la première position est $0$ ; le bloc de position $p$ commence à l'octet $p\times t$ : c'est ce qui permet l'accès direct. Exemple : `Élève = (nom : chaîne[20], moy : réel)` de $24$ octets (illustratif) : l'élève de position $2$ commence à l'octet $48$, celui de position $100$ à l'octet $2400$.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Rôle</th>
+<th>Fichier inexistant</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>`"rb"`</td><td>lecture</td><td>erreur</td></tr>
+<tr><td>`"rb+"`</td><td>lecture et écriture (mise à jour)</td><td>erreur</td></tr>
+<tr><td>`"wb"`</td><td>écriture, ancien contenu écrasé</td><td>créé</td></tr>
+<tr><td>`"ab"`</td><td>écriture en fin</td><td>créé</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+
+Opérations : `Lire(f, obj)`, `Ecrire(f, obj)` (la tête avance de $1$), `Taille_fichier(f)` (nombre de blocs), `Positionner(f, p)` (avec $p\in[0,\text{Taille}-1]$), `Fin_fichier(f)`. <b>Mise à jour du bloc $p$ :</b> `Positionner(f, p)`, `Lire(f, e)` (la tête passe en $p+1$), modifier `e`, <b>`Positionner(f, p)` de nouveau</b>, `Ecrire(f, e)` : sans le second `Positionner`, on écraserait le bloc $p+1$.
+
+<h2 id="c">4. Traduction en C</h2>
+
+```c
+#include <ctype.h>
+#include <stdio.h>
+#include <string.h>
+
+/* Nombre de lettres (non accentuées) d'une ligne. */
+int lettres(const char *ch) {
+    int n = 0;
+    for (int i = 0; ch[i] != '\0'; i++)
+        if ((ch[i] >= 'A' && ch[i] <= 'Z') || (ch[i] >= 'a' && ch[i] <= 'z'))
+            n++;
+    return n;
+}
+
+/* Schéma classique de parcours d'un fichier texte, ligne par ligne. */
+int compter_lettres(const char *chemin) {
+    FILE *f = fopen(chemin, "r");
+    char ligne[256];
+    int nb = 0;
+    if (f == NULL)
+        return -1; /* on ne peut pas ouvrir en lecture un fichier inexistant */
+    while (fgets(ligne, sizeof ligne, f) != NULL)
+        nb += lettres(ligne);
+    fclose(f); /* celui qui ouvre le fichier le ferme */
+    return nb;
+}
+
+/* carres.txt : "w" crée, "a" ajoute à la fin. */
+int creer_carres(const char *chemin, int n) {
+    FILE *f = fopen(chemin, "w");
+    int s = 0;
+    if (f == NULL)
+        return -1;
+    for (int i = 1; i <= n; i++) {
+        fprintf(f, "%d\n", i * i);
+        s += i * i;
+    }
+    fclose(f);
+    f = fopen(chemin, "a");
+    if (f == NULL)
+        return -1;
+    fprintf(f, "%d\n", s);
+    fclose(f);
+    return s;
+}
+
+typedef struct {
+    char nom[20];
+    float moy;
+} Eleve; /* tous les blocs ont la même taille : accès direct possible */
+
+int main(void) {
+    FILE *f = fopen("/tmp/ch6_paragraphe.txt", "w");
+    fputs("xyz 20!\nAbc def\n", f);
+    fclose(f);
+    printf("lettres = %d, lettres(\"xyz 20!\") = %d\n", compter_lettres("/tmp/ch6_paragraphe.txt"), lettres("xyz 20!"));
+    printf("somme des carres (n = 3) = %d\n", creer_carres("/tmp/ch6_carres.txt", 3));
+
+    f = fopen("/tmp/ch6_eleves.dat", "wb");
+    Eleve e[3] = {{"Ali", 14.5f}, {"Sana", 16}, {"Omar", 9.75f}};
+    fwrite(e, sizeof(Eleve), 3, f);
+    fclose(f);
+
+    f = fopen("/tmp/ch6_eleves.dat", "rb+"); /* mise à jour : lecture + écriture */
+    Eleve x;
+    fseek(f, (long)(1 * sizeof(Eleve)), SEEK_SET); /* Positionner(f, 1) */
+    fread(&x, sizeof x, 1, f);                       /* la tête avance en 2 */
+    x.moy += 1;
+    fseek(f, (long)(1 * sizeof(Eleve)), SEEK_SET); /* retour sur le bloc 1 */
+    fwrite(&x, sizeof x, 1, f);
+    fseek(f, 0, SEEK_END);
+    printf("taille du fichier = %ld blocs de %zu octets\n", ftell(f) / (long)sizeof(Eleve), sizeof(Eleve));
+    fseek(f, (long)(1 * sizeof(Eleve)), SEEK_SET);
+    fread(&x, sizeof x, 1, f);
+    printf("%s %.1f\n", x.nom, x.moy);
+    fclose(f);
+    return 0;
+}
+```
+
+Sortie : `lettres = 9, lettres("xyz 20!") = 3`, `somme des carres (n = 3) = 14`, `taille du fichier = 3 blocs de 24 octets`, `Sana 17.0` (mise à jour du bloc de position $1$).
+
+<Piege>
+
+`lettres` ne compte pas les lettres accentuées (`é`, `è`, `à`), le test ne couvrant que `A`–`Z` et `a`–`z`. Le cours le signale lui-même ; les valeurs de $20$ et $4$ octets de l'exemple sont illustratives : la taille réelle d'un champ dépend du langage et de la machine (ici `sizeof` donne bien $24$).
+
+</Piege>
+
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="al6" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="al6" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/algo/cours/chap6.pdf" titre="Cours : chapitre 6, les fichiers (31 pages)" />
+
+</Ressources>

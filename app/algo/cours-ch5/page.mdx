@@ -1,0 +1,100 @@
+export const metadata = {
+  title: "Ch. 5 — Enregistrements",
+  description: "Enregistrements, déclaration, affectation, lecture et affichage champ par champ, représentation en mémoire, tableaux d'enregistrements.",
+};
+
+# Chapitre 5 — Les enregistrements
+
+<p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1, 2026-2027), chapitre 5. Un enregistrement regroupe des données de types <b>différents</b> pour former une entité logique.</p>
+
+<h2 id="motivation">1. Pourquoi ?</h2>
+
+Pour gérer des élèves (numéro d'ordre, code alphanumérique, nom, date de naissance, moyenne), cinq tableaux parallèles (`NumOrd`, `CodeE`, `NP`, `DateNais`, `Moy`) fonctionnent mais : l'élève est éparpillé sans lien explicite (le programmeur maintient la cohérence des indices), passer un élève à une fonction demande six paramètres, trier impose de trier cinq tableaux en parallèle, ajouter une information oblige à créer un nouveau tableau. Un tableau ne contient que des éléments de même type : il faut un <b>enregistrement</b> (`struct` en C, `record` en Pascal).
+
+<h2 id="declaration">2. Déclaration et affectation</h2>
+
+```text
+Type Nom_type = Enregistrement
+        Champ1 : Type1
+        ...
+        ChampN : TypeN
+     Fin Nom_type
+```
+
+Un champ peut être lui-même un enregistrement défini <b>avant</b> : `Date = Enregistrement jj, mm, aa : entier Fin Date`, puis `DateNais : Date`. Accès : `E.NumOrd ← 1`, `E.DateNais.jj ← 10`. L'affectation `E1 ← E` recopie tous les champs (types identiques) ; une comparaison se fait champ par champ. <b>Lecture et affichage se font champ par champ</b> : `Lire(E)` et `Écrire(E)` sont interdits.
+
+<h2 id="memoire">3. Mémoire et tableaux d'enregistrements</h2>
+
+Les champs occupent des places successives : `@(d.mois) = @d + taille(d.jour)`, `@(d.annee) = @d + taille(d.jour) + taille(d.mois)`. Un <b>tableau d'enregistrements</b> (`Tab = Tableau[1..50] de Eleve`) stocke $N$ fiches ; on y parcourt les éléments comme un tableau simple.
+
+<Piege>
+
+Dans la seconde méthode de déclaration de l'exemple <i>Élève</i>, une diapositive écrit `CodeE: entier` alors que l'activité précise que le code est alphanumérique (`A10120`) : le champ doit être de type `chaîne`.
+
+</Piege>
+
+
+<h2 id="c">4. Traduction en C</h2>
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+typedef struct {
+    int jj, mm, aa;
+} Date;
+
+typedef struct {
+    int num_ord;
+    char code[8];
+    char np[30];
+    Date date_nais; /* champ qui est lui-même un enregistrement */
+    double moy;
+} Eleve;
+
+#define N 3
+
+void afficher(const Eleve *e) {
+    printf("%d %s %s %02d/%02d/%d %.2f\n", e->num_ord, e->code, e->np, e->date_nais.jj,
+           e->date_nais.mm, e->date_nais.aa, e->moy);
+}
+
+int main(void) {
+    Eleve t[N] = {{1, "A10120", "Gabsi Sami", {10, 12, 1991}, 14.5},
+                  {2, "A10121", "Ben Ali Sana", {3, 5, 1992}, 16},
+                  {3, "A10122", "Trabelsi Omar", {21, 9, 1990}, 9.75}};
+    Eleve e1 = t[0]; /* affectation globale : tous les champs sont recopiés */
+    double s = 0;
+
+    e1.moy += 1;
+    printf("copie : %.2f, original : %.2f\n", e1.moy, t[0].moy);
+    for (int i = 0; i < N; i++) {
+        afficher(&t[i]);
+        s += t[i].moy;
+    }
+    printf("moyenne generale = %.4f\n", s / N);
+    /* une comparaison d'enregistrements se fait champ par champ */
+    printf("memes eleves : %d\n", strcmp(t[0].code, e1.code) == 0 && t[0].num_ord == e1.num_ord);
+    return 0;
+}
+```
+
+Sortie : `copie : 15.50, original : 14.50` (affectation de la structure puis modification de la copie seulement), puis les trois élèves et `moyenne generale = 13.4167`.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="al5" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="al5" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/algo/cours/chap5.pdf" titre="Cours : chapitre 5, les enregistrements (23 pages)" />
+
+</Ressources>

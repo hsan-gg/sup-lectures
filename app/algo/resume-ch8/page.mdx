@@ -1,0 +1,26 @@
+export const metadata = {
+  title: "Résumé du chapitre 8 (1) — Listes chaînées simples",
+  description: "Cellule, tête, `Nil`, parcours, recherche, suppression. Méthodes, pièges et quiz.",
+};
+
+# Résumé du chapitre 8 (1) — Listes chaînées simples
+
+<p className="sub">Cellule, tête, `Nil`, parcours, recherche, suppression.</p>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Parcours : pointeur auxiliaire `P ← Tête` ; arrêt quand `P = Nil`.
+2. Insertion en tête : `P^.Suivant ← Tête` <b>puis</b> `Tête ← P`.
+3. Suppression : cas liste vide, premier élément, élément quelconque (garder `Prec`).
+4. Une fonction qui peut changer la tête reçoit l'adresse de la tête (`Liste *`).
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Avancer `Tête` au lieu d'un pointeur auxiliaire : liste perdue.
+- Libérer une cellule avant d'avoir sauvegardé son suivant.
+- Déréférencer `Nil` (tester `P ≠ Nil` d'abord).
+- Insertion en tête : ordre inverse de la saisie.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="al8" />
