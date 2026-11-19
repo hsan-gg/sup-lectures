@@ -283,7 +283,13 @@ export const algo: Subject = {
   ],
 };
 
-export const subjects: Subject[] = [signal, proba, ip, cisco, circuits, antennes, so, cprog, algo];
+export const anglais: Subject = {
+  slug: "anglais",
+  name: "Anglais",
+  pages: [{ href: "/anglais", label: "Ressources", title: "Anglais", group: "Accueil" }],
+};
+
+export const subjects: Subject[] = [signal, proba, ip, cisco, circuits, antennes, so, cprog, algo, anglais];
 
 export type Period = {
   id: string;
@@ -306,7 +312,7 @@ export const periods: Period[] = [
       { name: "Systèmes d'exploitation", slug: "so", icon: "🐧" },
       { name: "Algorithmique", slug: "algo", icon: "🧩" },
       { name: "Programmation C", slug: "c", icon: "{ }" },
-      { name: "Anglais", icon: "Aa" },
+      { name: "Anglais", slug: "anglais", icon: "Aa" },
       { name: "CCNA 1 (Cisco)", slug: "cisco", icon: "🔌" },
     ],
   },
