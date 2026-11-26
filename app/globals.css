@@ -105,6 +105,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   scroll-padding-top: 72px;
 }
 
@@ -122,6 +124,18 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+.sub,
+.card-desc,
+.demo-note {
+  text-wrap: pretty;
 }
 
 a {
@@ -248,29 +262,45 @@ kbd {
 }
 
 /* ---------- recherche ---------- */
-.search-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  background: rgba(15, 20, 32, 0.45);
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  padding: 10vh 16px 16px;
-}
 .search-panel {
-  width: min(680px, 100%);
+  width: min(680px, calc(100% - 32px));
+  max-width: none;
+  margin: 10vh auto auto;
+  padding: 0;
   background: var(--sheet);
+  color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 10px;
   box-shadow: var(--shadow);
   overflow: hidden;
   font-family: var(--font-ui);
 }
+.search-panel::backdrop {
+  background: rgba(15, 20, 32, 0.45);
+}
+html:has(.search-panel[open]) {
+  overflow: hidden;
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.search-bar:focus-within {
+  border-bottom-color: var(--blue);
+  box-shadow: inset 0 -1px var(--blue);
+}
+.search-subject {
+  display: block;
+  font: 500 12.5px var(--font-ui);
+  color: var(--blue);
+}
 .search-input {
   width: 100%;
+  min-width: 0;
   border: 0;
-  border-bottom: 1px solid var(--line);
   background: transparent;
   color: var(--ink);
   font: 500 18px var(--font-ui);
@@ -322,9 +352,9 @@ kbd {
 .shell {
   flex: 1;
   display: grid;
-  grid-template-columns: 250px minmax(0, 1fr) 210px;
-  gap: 32px;
-  max-width: 1560px;
+  grid-template-columns: 240px minmax(0, 840px) 220px;
+  justify-content: center;
+  gap: 28px;
   width: 100%;
   margin: 0 auto;
   padding: 24px 20px 40px;
@@ -342,8 +372,7 @@ kbd {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 40px 44px 52px 64px;
-  max-width: 900px;
+  padding: 36px 40px 48px 60px;
 }
 /* marge rouge du cahier */
 .prose::before {
@@ -351,7 +380,7 @@ kbd {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 40px;
+  left: 36px;
   border-left: 1.5px solid var(--margin);
   pointer-events: none;
 }
@@ -376,24 +405,31 @@ kbd {
 .sidebar-subject {
   margin: 0 0 8px;
   font: 700 18px/1.2 var(--font-ui);
+  text-wrap: balance;
 }
 .sidebar-h {
-  margin: 16px 0 4px;
+  margin: 18px 0 6px;
   font: 500 11.5px var(--font-code);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
 }
 .sidebar ul {
+  display: flex;
+  flex-wrap: wrap;
   list-style: none;
   margin: 0;
   padding: 0;
+}
+.sidebar li {
+  width: 100%;
 }
 .sidebar li a {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
+  min-height: 32px;
+  padding: 5px 10px;
   border-left: 2px solid var(--line);
   color: var(--ink-2);
   text-decoration: none;
@@ -402,20 +438,34 @@ kbd {
 .sidebar li a:hover {
   color: var(--blue);
   border-left-color: var(--blue);
+  background: var(--blue-soft);
 }
 .sidebar li a[aria-current="page"] {
   color: var(--blue);
   border-left-color: var(--blue);
   font-weight: 600;
-  background: linear-gradient(90deg, var(--blue-soft), transparent);
+  background: var(--blue-soft);
 }
-.group-exams ul {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px 0;
+/* libellés courts (années, « TD 3 », « Ch. 7 ») : des cases côte à côte, le menu reste court */
+.sidebar li.is-short {
+  width: auto;
+  margin: 0 6px 6px 0;
 }
-.group-exams li:first-child {
-  grid-column: 1 / -1;
+.sidebar li.is-short a {
+  min-width: 62px;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  font-variant-numeric: tabular-nums;
+}
+.sidebar li.is-short a:hover,
+.sidebar li.is-short a[aria-current="page"] {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+.sidebar li.is-short .dot-prog {
+  margin-left: 0;
 }
 .dot-prog {
   width: 8px;
@@ -439,12 +489,21 @@ kbd {
   line-height: 1.4;
   scrollbar-width: thin;
 }
+.toc-toggle {
+  display: none;
+}
 .toc-h {
   margin: 0 0 8px;
   font: 500 11.5px var(--font-code);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
+}
+.toc .toc-top {
+  margin: 0 0 8px;
+  padding-left: 0;
+  border: 0;
+  color: var(--blue);
 }
 .toc ul {
   list-style: none;
@@ -496,7 +555,6 @@ kbd {
   color: var(--muted);
 }
 .page-end {
-  max-width: 860px;
   margin-top: 18px;
 }
 .page-mastery {
@@ -533,6 +591,36 @@ kbd {
 }
 .pn-title {
   font-weight: 600;
+}
+
+/* ---------- onglets du chapitre ---------- */
+.chapnav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.chapnav a {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--sheet);
+  color: var(--ink);
+  font: 500 14.5px var(--font-ui);
+  text-decoration: none;
+}
+.chapnav a:hover {
+  border-color: var(--blue);
+}
+.chapnav a[aria-current="page"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--sheet);
 }
 
 /* ---------- typographie de l'article ---------- */
@@ -852,6 +940,18 @@ details.sol[open] > summary::before {
 .btn:hover {
   filter: brightness(1.08);
 }
+.btn,
+.icon-btn,
+.search-btn,
+.choice {
+  transition-property: transform, border-color, background-color;
+  transition-duration: 120ms;
+}
+.btn:active:not(:disabled),
+.icon-btn:active,
+.choice:active:not(:disabled) {
+  transform: scale(0.97);
+}
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -901,6 +1001,7 @@ details.sol[open] > summary::before {
 }
 .card:hover {
   border-color: var(--blue);
+  box-shadow: var(--shadow);
   text-decoration: none;
 }
 .card-title {
@@ -925,8 +1026,14 @@ details.sol[open] > summary::before {
   background: var(--paper);
 }
 .demo-title {
-  font: 600 15.5px var(--font-ui);
-  margin-bottom: 8px;
+  font: 600 16px/1.35 var(--font-ui);
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  text-wrap: balance;
+}
+.canvas-scroll {
+  overflow-x: auto;
 }
 .plot {
   display: block;
@@ -1040,9 +1147,9 @@ details.sol[open] > summary::before {
 .ctls {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 22px;
+  gap: 8px 12px;
   align-items: center;
-  margin-top: 6px;
+  margin-top: 10px;
 }
 .ctl {
   display: inline-flex;
@@ -1294,66 +1401,98 @@ details.sol[open] > summary::before {
   width: 100%;
   max-width: 1080px;
   margin: 0 auto;
-  padding: 40px 20px 60px;
+  padding: 32px 20px 60px;
+}
+.home-title {
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid var(--ink);
+  font: 700 28px/1.2 var(--font-ui);
 }
 .tiles {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+}
+.tiles li {
+  display: grid;
 }
 .tile {
+  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  aspect-ratio: 1;
-  padding: 16px;
-  border: 1.5px solid var(--ink);
-  border-radius: 18px;
+  gap: 16px;
+  min-height: 104px;
+  padding: 16px 18px 16px 30px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--sheet);
   box-shadow: var(--shadow);
   color: var(--ink);
-  text-align: center;
   text-decoration: none;
   font-family: var(--font-ui);
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
+/* marge rouge du cahier, comme sur les pages */
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 16px;
+  border-left: 1.5px solid var(--margin);
+}
 a.tile:hover,
 a.tile:focus-visible {
   border-color: var(--blue);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   text-decoration: none;
 }
+a.tile:active {
+  transform: scale(0.98);
+}
 .tile-icon {
-  font: 600 44px/1 var(--font-ui);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius);
+  background: var(--blue-soft);
   color: var(--blue);
+  font: 600 28px/1 var(--font-ui);
+  white-space: nowrap;
+}
+.tile-text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
 }
 .tile-name {
-  font: 700 19px/1.2 var(--font-ui);
+  font: 700 19px/1.25 var(--font-ui);
+  text-wrap: balance;
+}
+.tile-meta {
+  font: 14.5px/1.4 var(--font-ui);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 .tile.is-off {
-  opacity: 0.55;
   border-style: dashed;
   box-shadow: none;
-}
-.tile-soon {
-  font: 500 12px var(--font-code);
-  color: var(--muted);
+  background: transparent;
 }
 .home-empty {
   color: var(--muted);
-  text-align: center;
 }
 @media (prefers-reduced-motion: reduce) {
-  .tile {
-    transition: none;
-  }
   a.tile:hover,
-  a.tile:focus-visible {
+  a.tile:focus-visible,
+  a.tile:active,
+  .btn:active:not(:disabled),
+  .icon-btn:active,
+  .choice:active:not(:disabled) {
     transform: none;
   }
 }
@@ -1423,16 +1562,32 @@ a.tile:focus-visible {
 
 /* ---------- PDF intégrés ---------- */
 .pdfdoc {
-  margin: 20px 0;
+  margin: 14px 0;
   font-family: var(--font-ui);
 }
 .pdfdoc figcaption {
-  margin-bottom: 8px;
-  font-size: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 15.5px;
+  line-height: 1.4;
+}
+.pdfdoc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
 }
 .pdfdoc iframe {
   width: 100%;
   height: min(80vh, 900px);
+  margin-top: 8px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--sheet);
@@ -1447,11 +1602,56 @@ a.tile:focus-visible {
 }
 
 /* ---------- responsive ---------- */
-@media (max-width: 1280px) {
+@media (max-width: 1179px) {
   .shell {
     grid-template-columns: 240px minmax(0, 1fr);
   }
-  .toc-col {
+  .toc {
+    position: fixed;
+    inset: auto 12px 12px auto;
+    z-index: 18;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 8px;
+    max-height: none;
+    overflow: visible;
+  }
+  .toc-toggle {
+    display: block;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--sheet);
+    box-shadow: var(--shadow);
+    font: 600 15px var(--font-ui);
+    cursor: pointer;
+  }
+  .toc-panel {
+    display: none;
+    width: min(340px, calc(100vw - 24px));
+    max-height: 62vh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--sheet);
+    box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.4);
+  }
+  .toc.is-open .toc-panel {
+    display: block;
+  }
+  .toc a {
+    padding-block: 8px;
+  }
+  .site-foot {
+    padding-bottom: 80px;
+  }
+  /* le bouton flottant ne doit pas recouvrir le menu ouvert */
+  .shell:has(.sidebar.is-open) .toc {
     display: none;
   }
 }
@@ -1465,23 +1665,47 @@ a.tile:focus-visible {
   }
 }
 @media (max-width: 860px) {
+  html {
+    scroll-padding-top: 122px;
+  }
   body {
     font-size: 17px;
   }
+  .topbar {
+    gap: 8px;
+    padding: 0 12px;
+  }
+  .icon-btn,
+  .search-btn {
+    height: 40px;
+    min-width: 40px;
+  }
+  .search-btn {
+    justify-content: center;
+    padding: 0;
+  }
+  .period-nav a {
+    padding-block: 8px;
+  }
+  /* bloc et non grille : le bouton du menu peut rester collé sous la barre pendant la lecture */
   .shell {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 12px 12px 30px;
-    gap: 12px;
+    display: block;
+    padding: 0 0 30px;
   }
   .sidebar {
-    position: static;
+    position: sticky;
+    top: 56px;
+    z-index: 15;
     max-height: none;
     overflow: visible;
-    padding-bottom: 0;
+    padding: 8px 12px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
   }
   .sidebar-toggle {
     display: block;
     width: 100%;
+    min-height: 44px;
     padding: 9px 12px;
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -1493,16 +1717,66 @@ a.tile:focus-visible {
   }
   .sidebar-nav {
     display: none;
-    padding: 12px 4px 4px;
+    position: absolute;
+    top: 100%;
+    left: 12px;
+    right: 12px;
+    max-height: calc(100vh - 140px);
+    max-height: calc(100dvh - 140px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--sheet);
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.4);
   }
   .sidebar.is-open .sidebar-nav {
     display: block;
   }
+  .sidebar li a {
+    min-height: 40px;
+  }
+  .crumbs {
+    padding: 10px 16px 0;
+  }
+  .crumbs ol {
+    margin-bottom: 10px;
+  }
+  .chapnav {
+    padding: 0 12px;
+  }
+  .chapnav a {
+    min-height: 40px;
+    padding: 0 12px;
+  }
+  /* la feuille prend toute la largeur : une vingtaine de pixels de texte en plus par ligne */
   .prose {
-    padding: 22px 16px 26px 30px;
+    padding: 22px 16px 26px 28px;
+    border-width: 1px 0;
+    border-radius: 0;
   }
   .prose::before {
-    left: 16px;
+    left: 14px;
+  }
+  .prose table {
+    font-size: 15px;
+  }
+  .prose th,
+  .prose td {
+    padding: 7px 8px;
+  }
+  .page-end {
+    padding: 0 12px;
+  }
+  .btn {
+    min-height: 40px;
+  }
+  .seg button {
+    min-height: 40px;
+  }
+  .plot-ticks text {
+    font-size: 17px;
   }
   .prose h1 {
     font-size: 30px;
@@ -1517,8 +1791,8 @@ a.tile:focus-visible {
   .plots2 {
     grid-template-columns: minmax(0, 1fr);
   }
-  .search-btn {
-    min-width: 0;
+  .search-help {
+    display: none;
   }
   .search-btn-text,
   .search-btn kbd {
@@ -1568,6 +1842,7 @@ a.tile:focus-visible {
   .sidebar,
   .toc-col,
   .crumbs,
+  .chapnav,
   .page-end,
   .site-foot,
   .soltools,
@@ -1659,7 +1934,7 @@ a.tile:focus-visible {
   text-align: center;
   background: var(--blue-soft);
   border-left: 1px solid var(--line);
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 .fields-cell:first-child {
   border-left: 0;
@@ -1767,4 +2042,31 @@ code.language-cisco .hljs-number {
 }
 code.language-cisco .hljs-comment {
   color: #8b949e;
+}
+
+/* petits écrans : les longues suites en ligne (formules, identifiants) ne doivent pas élargir la page */
+@media (max-width: 640px) {
+  .prose :not(pre) > code {
+    overflow-wrap: anywhere;
+  }
+  .prose :not(.katex-display) > .katex {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: bottom;
+  }
+}
+
+/* tableau de Karnaugh interactif : tient sur un écran étroit */
+.kmap {
+  overflow-x: auto;
+}
+.kmap table {
+  margin: 0 auto;
+}
+.kmap th,
+.kmap td {
+  padding: 0.25rem;
+  text-align: center;
 }

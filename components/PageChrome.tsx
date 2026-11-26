@@ -2,32 +2,69 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { findPage, pageKey } from "@/lib/nav";
+import { useEffect, useState } from "react";
+import { findPage, pageKey, periods, type NavPage, type Subject } from "@/lib/nav";
 import { Maitrise } from "@/components/Maitrise";
+
+/** Passer du cours au résumé, au quiz, aux flashcards et aux examens sans repasser par le menu. */
+function ChapterNav({ subject, page }: { subject: Subject; page: NavPage }) {
+  const [anchors, setAnchors] = useState<string[]>([]);
+  useEffect(() => setAnchors(["quiz", "flashcards"].filter((id) => document.getElementById(id))), [page.href]);
+  const chapter = /^(.*\/)(?:cours|resume)-([^/]+)$/.exec(page.href);
+  if (!chapter) return null;
+  const links = (["cours", "resume"] as const).flatMap((kind) => {
+    const href = `${chapter[1]}${kind}-${chapter[2]}`;
+    return subject.pages.some((p) => p.href === href) ? [{ href, label: kind === "cours" ? "Cours" : "Résumé" }] : [];
+  });
+  const exams = subject.pages.find((p) => p.href === `/${subject.slug}/examens`);
+  const all = [
+    ...links,
+    ...anchors.map((id) => ({ href: `#${id}`, label: id === "quiz" ? "Quiz" : "Flashcards" })),
+    ...(exams ? [{ href: exams.href, label: "Examens" }] : []),
+  ];
+  if (all.length < 2) return null;
+  return (
+    <nav className="chapnav" aria-label="Ce chapitre">
+      <ul>
+        {all.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} aria-current={l.href === page.href ? "page" : undefined}>
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
 export function Breadcrumb() {
   const found = findPage(usePathname());
   if (!found) return null;
   const { subject, page, index } = found;
+  const period = periods.find((p) => p.subjects.some((s) => s.slug === subject.slug));
   return (
-    <nav className="crumbs" aria-label="Fil d'Ariane">
-      <ol>
-        <li>
-          <Link href="/">Accueil</Link>
-        </li>
-        {index > 0 ? (
+    <>
+      <nav className="crumbs" aria-label="Fil d'Ariane">
+        <ol>
           <li>
-            <Link href={`/${subject.slug}`}>{subject.name}</Link>
+            <Link href={period ? `/?p=${period.id}` : "/"}>Accueil</Link>
           </li>
-        ) : null}
-        {page.group === "Examens" && page.href !== `/${subject.slug}/examens` ? (
-          <li>
-            <Link href={`/${subject.slug}/examens`}>Examens</Link>
-          </li>
-        ) : null}
-        <li aria-current="page">{index > 0 ? page.title : subject.name}</li>
-      </ol>
-    </nav>
+          {index > 0 ? (
+            <li>
+              <Link href={`/${subject.slug}`}>{subject.name}</Link>
+            </li>
+          ) : null}
+          {page.group === "Examens" && page.href !== `/${subject.slug}/examens` ? (
+            <li>
+              <Link href={`/${subject.slug}/examens`}>Examens</Link>
+            </li>
+          ) : null}
+          <li aria-current="page">{index > 0 ? page.title : subject.name}</li>
+        </ol>
+      </nav>
+      <ChapterNav subject={subject} page={page} />
+    </>
   );
 }
 

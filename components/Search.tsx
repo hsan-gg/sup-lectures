@@ -1,7 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { findPage } from "@/lib/nav";
+
+const subjectOf = (url: string) => findPage(url.split("#")[0])?.subject;
 
 type Entry = { url: string; page: string; section: string; text: string };
 type Hit = Entry & { score: number; snippet: string };
@@ -12,7 +15,7 @@ const norm = (s: string) =>
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "");
 
-function search(index: Entry[], query: string): Hit[] {
+function search(index: Entry[], query: string, here: string | undefined): Hit[] {
   const terms = norm(query).split(/\s+/).filter((t) => t.length > 1);
   if (!terms.length) return [];
   const hits: Hit[] = [];
@@ -38,6 +41,8 @@ function search(index: Entry[], query: string): Hit[] {
       }
     }
     if (!ok) continue;
+    // à score proche, la matière en cours de révision passe devant
+    if (here && e.url.startsWith(`/${here}/`)) score += 4;
     const from = Math.max(0, first - 50);
     const snippet = first < 0 ? e.text.slice(0, 120) : `${from ? "…" : ""}${e.text.slice(from, from + 150)}…`;
     hits.push({ ...e, score, snippet });
@@ -54,6 +59,8 @@ export function Search() {
   const [sel, setSel] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const router = useRouter();
+  const here = subjectOf(usePathname())?.slug;
+  const dialog = useRef<HTMLDialogElement>(null);
 
   const show = useCallback(() => setOpen(true), []);
 
@@ -72,7 +79,10 @@ export function Search() {
 
   useEffect(() => {
     if (!open) return;
+    // showModal retient le focus dans la fenêtre et le rend au bouton à la fermeture
+    if (!dialog.current?.open) dialog.current?.showModal();
     input.current?.focus();
+    input.current?.select(); // l'ancienne requête reste visible, la saisie la remplace
     if (index || failed) return;
     fetch("/search-index.json")
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
@@ -80,11 +90,17 @@ export function Search() {
       .catch(() => setFailed(true));
   }, [open, index, failed]);
 
-  const hits = useMemo(() => (index ? search(index, q) : []), [index, q]);
+  const hits = useMemo(() => (index ? search(index, q, here) : []), [index, q, here]);
   useEffect(() => setSel(0), [q]);
+  useEffect(() => {
+    // accolades : les navigateurs récents renvoient une promesse, que React prendrait pour un nettoyage
+    dialog.current?.querySelector(".is-sel")?.scrollIntoView({ block: "nearest" });
+  }, [sel]);
+
+  const close = () => dialog.current?.close();
 
   const go = (h: Hit) => {
-    setOpen(false);
+    close();
     setQ("");
     router.push(h.url);
   };
@@ -100,14 +116,17 @@ export function Search() {
         <kbd>Ctrl K</kbd>
       </button>
       {open ? (
-        <div
-          className="search-overlay"
-          role="presentation"
-          onMouseDown={(e) => {
-            if (e.target === e.currentTarget) setOpen(false);
+        <dialog
+          ref={dialog}
+          className="search-panel"
+          aria-label="Recherche dans le site"
+          onClose={() => setOpen(false)}
+          onClick={(e) => {
+            // clic sur le fond : la cible est la boîte elle-même
+            if (e.target === e.currentTarget) close();
           }}
         >
-          <div className="search-panel" role="dialog" aria-modal="true" aria-label="Recherche dans le site">
+          <div className="search-bar">
             <input
               ref={input}
               type="search"
@@ -117,45 +136,56 @@ export function Search() {
               onChange={(e) => setQ(e.target.value)}
               aria-controls="search-results"
               onKeyDown={(e) => {
-                if (e.key === "Escape") setOpen(false);
+                if (e.key === "Escape") close();
                 else if (e.key === "ArrowDown") {
                   e.preventDefault();
                   setSel((s) => Math.min(s + 1, hits.length - 1));
                 } else if (e.key === "ArrowUp") {
                   e.preventDefault();
                   setSel((s) => Math.max(s - 1, 0));
-                } else if (e.key === "Enter" && hits[sel]) go(hits[sel]);
+                } else if (e.key === "Enter" && hits[sel]) {
+                  // sans cela, Entrée « clique » le bouton qui reprend le focus à la fermeture
+                  e.preventDefault();
+                  go(hits[sel]);
+                }
               }}
             />
-            <ul id="search-results" className="search-results">
-              {failed ? <li className="search-empty">Index de recherche indisponible.</li> : null}
-              {!failed && !index ? <li className="search-empty">Chargement de l&apos;index…</li> : null}
-              {index && q.trim().length > 1 && hits.length === 0 ? <li className="search-empty">Aucun résultat.</li> : null}
-              {hits.map((h, k) => (
-                <li key={`${h.url}-${k}`}>
-                  <a
-                    href={h.url}
-                    className={k === sel ? "is-sel" : undefined}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      go(h);
-                    }}
-                    onMouseEnter={() => setSel(k)}
-                  >
-                    <span className="search-where">
-                      {h.page}
-                      {h.section ? <> › {h.section}</> : null}
-                    </span>
-                    <span className="search-snippet">{h.snippet}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-            <p className="search-help">
-              <kbd>↑</kbd> <kbd>↓</kbd> pour choisir, <kbd>Entrée</kbd> pour ouvrir, <kbd>Échap</kbd> pour fermer.
-            </p>
+            <button type="button" className="btn btn-ghost search-close" onClick={close}>
+              Fermer
+            </button>
           </div>
-        </div>
+          <p className="sr-only" role="status">
+            {index && q.trim().length > 1 ? `${hits.length} résultat${hits.length > 1 ? "s" : ""}` : ""}
+          </p>
+          <ul id="search-results" className="search-results">
+            {failed ? <li className="search-empty">Index de recherche indisponible.</li> : null}
+            {!failed && !index ? <li className="search-empty">Chargement de l&apos;index…</li> : null}
+            {index && q.trim().length > 1 && hits.length === 0 ? <li className="search-empty">Aucun résultat.</li> : null}
+            {hits.map((h, k) => (
+              <li key={`${h.url}-${k}`}>
+                <a
+                  href={h.url}
+                  className={k === sel ? "is-sel" : undefined}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    go(h);
+                  }}
+                  onMouseEnter={() => setSel(k)}
+                >
+                  <span className="search-where">
+                    {subjectOf(h.url) ? <span className="search-subject">{subjectOf(h.url)!.name}</span> : null}
+                    {h.page}
+                    {h.section ? <> › {h.section}</> : null}
+                  </span>
+                  <span className="search-snippet">{h.snippet}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="search-help">
+            <kbd>↑</kbd> <kbd>↓</kbd> pour choisir, <kbd>Entrée</kbd> pour ouvrir, <kbd>Échap</kbd> pour fermer.
+          </p>
+        </dialog>
       ) : null}
     </>
   );

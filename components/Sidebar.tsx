@@ -30,25 +30,49 @@ function PageDot({ href }: { href: string }) {
 export function Sidebar({ subject }: { subject: Subject }) {
   const pathname = usePathname().replace(/\/$/, "");
   const [open, setOpen] = useState(false);
-  const nav = useRef<HTMLElement>(null);
+  const aside = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => setOpen(false), [pathname]);
+  // dans un long menu, la page courante doit être visible (sans faire défiler la fenêtre)
+  useEffect(() => {
+    const box = open ? aside.current?.querySelector("nav") : aside.current;
+    const link = box?.querySelector('[aria-current="page"]');
+    if (!box || !link) return;
+    const b = box.getBoundingClientRect();
+    const l = link.getBoundingClientRect();
+    if (l.top < b.top || l.bottom > b.bottom) box.scrollTop += l.top - b.top - b.height / 2;
+  }, [pathname, open]);
   const groups = ["Accueil", "Cours", "TD", "Examens", "Résumés"] as const;
   return (
-    <aside className={`sidebar${open ? " is-open" : ""}`}>
-      <button type="button" className="sidebar-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+    <aside
+      ref={aside}
+      className={`sidebar${open ? " is-open" : ""}`}
+      onKeyDown={(e) => {
+        if (e.key !== "Escape" || !open) return;
+        setOpen(false);
+        toggle.current?.focus();
+      }}
+    >
+      <button ref={toggle} type="button" className="sidebar-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         {open ? "Fermer le menu" : `Menu · ${subject.name}`}
       </button>
-      <nav ref={nav} className="sidebar-nav" aria-label={subject.name}>
+      <nav
+        className="sidebar-nav"
+        aria-label={subject.name}
+        onClick={(e) => {
+          if ((e.target as Element).closest("a")) setOpen(false);
+        }}
+      >
         <p className="sidebar-subject">{subject.name}</p>
         {groups.map((g) => {
           const pages = subject.pages.filter((p) => p.group === g);
           if (!pages.length) return null;
           return (
-            <div key={g} className={`sidebar-group group-${g === "Examens" ? "exams" : "list"}`}>
+            <div key={g} className="sidebar-group">
               {g !== "Accueil" ? <p className="sidebar-h">{g}</p> : null}
               <ul>
                 {pages.map((p) => (
-                  <li key={p.href}>
+                  <li key={p.href} className={g !== "Accueil" && p.label.length <= 10 ? "is-short" : undefined}>
                     <Link href={p.href} aria-current={pathname === p.href ? "page" : undefined}>
                       {p.label}
                       {p.track ? <PageDot href={p.href} /> : null}
