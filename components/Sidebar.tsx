@@ -72,7 +72,7 @@ export function Sidebar({ subject }: { subject: Subject }) {
               {g !== "Accueil" ? <p className="sidebar-h">{g}</p> : null}
               <ul>
                 {pages.map((p) => (
-                  <li key={p.href} className={g !== "Accueil" && p.label.length <= 10 ? "is-short" : undefined}>
+                  <li key={p.href} className={g !== "Accueil" && p.label.length <= 10 && !p.label.includes(" — ") ? "is-short" : undefined}>
                     <Link href={p.href} aria-current={pathname === p.href ? "page" : undefined}>
                       {p.label}
                       {p.track ? <PageDot href={p.href} /> : null}
