@@ -1,0 +1,91 @@
+export const metadata = {
+  title: "Ch. 5 — Convergence, équations et convolution des distributions",
+  description: "Convergence dans D', équation gT = S, convolution des distributions, périodisation, distributions tempérées.",
+};
+
+# Chapitre 5 — Convergence, équations et convolution des distributions
+
+<p className="sub">Mathématiques pour les TIC, INDP1, période 1. D'après le support de S. Najeh et Z. Ben Jemaa (2020-2021), reformulé.</p>
+
+<h2 id="convergence">1. Convergence dans $\mathcal D'$</h2>
+
+<Def>
+
+$T_n\to T$ dans $\mathcal D'$ si $\langle T_n,\varphi\rangle\to\langle T,\varphi\rangle$ pour toute $\varphi\in\mathcal D$ (définition analogue pour une famille $T_a$, $a\to a_0$). Des fonctions $f_n$ convergent au sens des distributions si les $T_{f_n}$ convergent.
+
+</Def>
+
+- $\delta_n\to0$ : $\varphi(n)=0$ dès que $n$ sort du support.
+- $\dfrac{\tau_{-h}T-T}{h}\to T'$ quand $h\to0$ : la dérivée est bien une limite de taux d'accroissement.
+- Convergence uniforme, ou convergence $L^2$, sur tout segment $\Rightarrow$ convergence dans $\mathcal D'$ (par exemple les sommes partielles d'une série de Fourier).
+- La dérivation est <b>continue</b> : $T_n\to T\Rightarrow T_n'\to T'$ (immédiat avec la définition).
+
+<DiracDemo />
+
+<h2 id="equation">2. L'équation $gT=S$</h2>
+
+Si $T_0$ est une solution particulière, toutes les solutions sont $T=T_0+u$ avec $gu=0$.
+
+<Thm>
+
+$tT=0\iff T=k\,\delta$. Plus généralement $t^nT=0\iff T=\sum_{k=0}^{n-1}A_k\,\delta^{(k)}$, et $(t-a)^nT=0\iff T=\sum_{k=0}^{n-1}A_k\,\delta_a^{(k)}$.
+
+</Thm>
+
+Pour $t^nT=f$, si $f(t)/t^n$ est localement intégrable : $T=T_{f/t^n}+\sum_{k<n}A_k\delta^{(k)}$.
+
+<h2 id="convolution">3. Convolution de distributions</h2>
+
+<Def>
+
+Quand cela a un sens : $\langle T*S,\varphi\rangle=\big\langle T_x,\langle S_y,\varphi(x+y)\rangle\big\rangle$.
+
+</Def>
+
+La définition prolonge celle des fonctions (changement de variable et Fubini). Elle n'existe pas toujours : il faut que l'expression intérieure puisse être testée par l'autre distribution.
+
+<Thm titre="Cas d'existence">
+
+$T*S$ existe si l'une est à support compact (nulle hors d'un segment), ou si les deux sont <b>causales</b> (et $T*S$ est causale). Pour $\varphi\in\mathcal D$, $\varphi*T$ est une fonction $C^\infty$.
+
+</Thm>
+
+<Thm titre="Propriétés">
+
+- $T*S=S*T$ ; $\delta*T=T$ (élément neutre) ; $\delta_a*T=\tau_aT$ ; $\delta_a*\delta_b=\delta_{a+b}$.
+- $(S*T)'=S'*T=S*T'$ ; $\tau_a(S*T)=\tau_aS*T=S*\tau_aT$.
+- $\delta^{(n)}*T=T^{(n)}$.
+- Bilinéarité, et continuité pour des $T_n$ à supports dans un même segment.
+- Associativité pour trois distributions causales (ou à supports compacts).
+
+</Thm>
+
+<h2 id="primitive">4. Primitives et inverse</h2>
+
+Pour $T$ causale, $(H*T)'=\delta*T=T$ : $H*T$ est une primitive de $T$, et les primitives sont $H*T+k$. $H*T$ est la seule primitive causale.
+
+$T$ causale est <b>inversible</b> pour la convolution s'il existe $S$ causale avec $T*S=\delta$. Exemple : $H*\delta'=\delta$, donc $\delta'$ et $H$ sont inverses l'un de l'autre ; de même $(\delta'-a\delta)^{-1}=e^{at}H$.
+
+<h2 id="peigne">5. Périodisation</h2>
+
+Si $f$ est nulle hors de $[0,a]$, sa périodisée est $g=f*\Sha_a$ où $\Sha_a=\sum_{n\in\mathbb Z}\delta_{na}$. <b>Convoler</b> par un peigne périodise, <b>multiplier</b> par un peigne échantillonne.
+
+L'autocorrélation $K_T=T*T_\sigma$, quand elle existe : $K_\delta=\delta$, mais $K_{\Sha_1}$ n'existe pas.
+
+<h2 id="temperees">6. Distributions tempérées</h2>
+
+$\mathcal S(\mathbb R)$ : fonctions $C^\infty$ à décroissance rapide, $x^pf^{(k)}(x)\to0$ quand $|x|\to\infty$ pour tous $p,k$. Une distribution <b>tempérée</b> est une forme linéaire continue sur $\mathcal S$ ; leur ensemble est $\mathcal S'$. C'est le cadre de la transformée de Fourier des distributions, que le support de cours ne traite pas.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="mt5" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="mt5" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/maths-tic/cours-cours-sameh-najeh.pdf" titre="Support de S. Najeh et Z. Ben Jemaa" />
+
+<PdfDoc src="/pdf/p1/maths-tic/cours-distributions.pdf" titre="Distributions" />

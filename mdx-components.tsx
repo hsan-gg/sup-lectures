@@ -37,6 +37,13 @@ import { QuantizerDemo } from "@/components/demos/QuantizerDemo";
 import { BitsDemo, TableauDemo, PointeurDemo, StructDemo, ListeDemo, PileFileDemo, ArbreDemo, DijkstraDemo } from "@/components/demos/structures";
 import { CycleDemo, EtatsDemo, OrdonnancementDemo, PaginationDemo, SousReseauDemo } from "@/components/demos/systemes";
 import { DiagrammeDemo, ReseauDemo, LiaisonDemo } from "@/components/demos/ondes";
+import { BoucleDemo, TriDemo, ParametreDemo, PileAppelsDemo, FiboDemo, EnregistrementDemo, FichierDemo } from "@/components/demos/algobase";
+import { NormesDemo, ContratDemo, FondsDemo, ProcedureDemo, SocieteDemo, RetractationDemo } from "@/components/demos/droit";
+import { SwotDemo, DecisionDemo, EcolesDemo, StructureDemo, SeuilDemo, CritereDemo } from "@/components/demos/management";
+import { FriseDemo, EchantillonDemo, ModulationDemo, TrameDemo, ErlangDemo } from "@/components/demos/telecom";
+import { CircuitDemo, PibDemo, IndiceDemo, TravailDemo } from "@/components/demos/macro";
+import { MaillageDemo, CommutationDemo, EncapsulationDemo, CrcDemo, AlohaDemo, FenetreDemo, DebitsDemo } from "@/components/demos/reseaux";
+import { RiemannLebesgueDemo, SuiteDemo, SautDemo, DiracDemo } from "@/components/demos/maths";
 import { ConvergenceDemo, TrajectoireDemo, PoissonDemo, MarkovDemo } from "@/components/demos/aleatoire";
 import { KarnaughDemo, CompteurDemo, Fsm101Demo, AdditionneurDemo, LutDemo } from "@/components/demos/logique";
 
@@ -54,6 +61,13 @@ const components: MDXComponents = {
   OrdonnancementDemo,
   PaginationDemo,
   SousReseauDemo,
+  RiemannLebesgueDemo, SuiteDemo, SautDemo, DiracDemo,
+  MaillageDemo, CommutationDemo, EncapsulationDemo, CrcDemo, AlohaDemo, FenetreDemo, DebitsDemo,
+  CircuitDemo, PibDemo, IndiceDemo, TravailDemo,
+  FriseDemo, EchantillonDemo, ModulationDemo, TrameDemo, ErlangDemo,
+  SwotDemo, DecisionDemo, EcolesDemo, StructureDemo, SeuilDemo, CritereDemo,
+  NormesDemo, ContratDemo, FondsDemo, ProcedureDemo, SocieteDemo, RetractationDemo,
+  BoucleDemo, TriDemo, ParametreDemo, PileAppelsDemo, FiboDemo, EnregistrementDemo, FichierDemo,
   DiagrammeDemo,
   ReseauDemo,
   LiaisonDemo,

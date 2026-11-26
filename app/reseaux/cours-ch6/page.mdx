@@ -1,0 +1,76 @@
+export const metadata = {
+  title: "Ch. 6 — Suite IP et transmission",
+  description: "Adresses IP et MAC, TCP, UDP, ports, commandes de diagnostic, multiplexage MIC, PDH et SDH.",
+};
+
+# Chapitre 6 — Suite IP et transmission
+
+<p className="sub">Architectures des réseaux, INDP1, période 1. D'après les supports « La suite des protocoles IP » et « Cellules, PDH, SDH », reformulés.</p>
+
+<h2 id="adresses">1. Adresses</h2>
+
+<b>IPv4</b> : adresse logique de 32 bits en 4 octets, environ $4{,}3$ milliards de valeurs ($2^{32}$), d'où les adresses privées réutilisables derrière une adresse publique. <b>IPv6</b> : 128 bits en 8 groupes hexadécimaux de 16 bits. <b>MAC</b> : adresse physique de la carte (couche 2), à préfixe constructeur.
+
+<b>Commutation</b> : à l'intérieur d'un réseau, sur les adresses MAC (commutateur). <b>Routage</b> : entre réseaux, sur les adresses IP (routeur, qui assure souvent DHCP et pare-feu).
+
+<Piege>
+
+Le support écrit que « les adresses IP et MAC sont utilisées respectivement pour la commutation et le routage » : c'est <b>l'inverse</b> (MAC pour la commutation, IP pour le routage), comme le montre la diapositive suivante du même document.
+
+</Piege>
+
+<h2 id="transport">2. TCP et UDP</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th></th><th>TCP</th><th>UDP</th></tr>
+</thead>
+<tbody>
+<tr><td>Connexion</td><td>poignée de main en trois temps, point à point</td><td>aucune</td></tr>
+<tr><td>Fiabilité</td><td>acquittements, retransmissions</td><td>aucune garantie</td></tr>
+<tr><td>En-tête minimal</td><td>20 octets</td><td>8 octets (complément)</td></tr>
+<tr><td>Usage</td><td>transfert de fichiers, web, courrier</td><td>vidéo, visioconférence, diffusion</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="ports">3. Ports</h2>
+
+Numéro sur 16 bits (jusqu'à 65535) qui distingue les applications d'une machine : `192.168.0.13:80`. FTP 21, SFTP 22, SMTP 25, POP3 110, HTTP 80, HTTPS 443.
+
+<h2 id="commandes">4. Diagnostic sous Windows</h2>
+
+`ipconfig /all` (adresses IP, passerelle, DNS, DHCP, MAC), `ping` (écho : l'hôte répond-il ?), `tracert` (chemin étape par étape, localise un blocage).
+
+<h2 id="mic">5. Voix numérique et multiplexage E1</h2>
+
+La voix, limitée à 4 kHz, est échantillonnée à 8 kHz, quantifiée et codée sur 8 bits : $64$ kbit/s. La trame E1 dure $125$ µs et multiplexe 32 intervalles de temps : $32\times8\times8000=2{,}048$ Mbit/s.
+
+<h2 id="pdh">6. PDH puis SDH</h2>
+
+Des débits sont <b>plésiochrones</b> quand leurs horloges restent dans une plage autour d'une fréquence nominale. La PDH européenne multiplexe par 4 : $2{,}048\to8{,}448\to34{,}368\to139{,}264$ Mbit/s, avec des bits de <b>justification</b> pour synchroniser les affluents. Défaut : extraire un train à 2 Mbit/s d'un train à 140 impose tous les démultiplexages successifs, et les hiérarchies européenne, américaine et japonaise diffèrent.
+
+La <b>SDH</b> organise un multiplexage synchrone : conteneurs (C), conteneurs virtuels (VC), unités d'affluents (TU, TUG, AU, AUG) jusqu'au module de transport <b>STM-N</b>.
+
+<DebitsDemo />
+
+<Lacune>
+
+La structure détaillée des trames SDH et ATM n'est donnée que par des figures non reprises : voir le PDF.
+
+</Lacune>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ar6" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="ar6" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/reseaux/cours-suite-protocole-ip.pdf" titre="Suite du protocole IP" />
+
+<PdfDoc src="/pdf/p1/reseaux/cours-cellule-sdh.pdf" titre="Cellules, PDH et SDH" />

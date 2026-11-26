@@ -1,0 +1,26 @@
+export const metadata = {
+  title: "Résumé du chapitre 5 — Protocoles d'accès radio",
+  description: "Méthodes, pièges et quiz : protocoles d'accès radio.",
+};
+
+# Résumé du chapitre 5 — Protocoles d'accès radio
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Débit : choisir $Ge^{-2G}$ (pur) ou $Ge^{-G}$ (tranches), puis dériver pour le maximum.
+2. CSMA/CD : exiger durée de trame $\ge2\tau$.
+3. CSMA/CA : dérouler les compteurs de backoff avec gel.
+4. Terminal caché : RTS/CTS.
+
+<AlohaDemo />
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Intervertir les deux formules d'ALOHA.
+- Croire qu'augmenter G augmente toujours S.
+- Remettre à zéro un compteur de backoff gelé.
+- Proposer CSMA/CD en radio.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ar5" />

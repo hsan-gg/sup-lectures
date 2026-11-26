@@ -1,0 +1,112 @@
+export const metadata = {
+  title: "Ch. 4 — Distributions et dérivation",
+  description: "Fonctions tests, distributions régulières et singulières, support, produit par une fonction, dérivée et formule des sauts.",
+};
+
+# Chapitre 4 — Distributions et dérivation
+
+<p className="sub">Mathématiques pour les TIC, INDP1, période 1. D'après le support de S. Najeh et Z. Ben Jemaa (2020-2021), reformulé.</p>
+
+<h2 id="tests">1. Fonctions tests</h2>
+
+<Def titre="Espace D(ℝ)">
+
+Fonctions $C^\infty$ sur $\mathbb R$ à support borné. Exemple : $\varphi_a(x)=\exp\!\big(-\dfrac{a^2}{a^2-x^2}\big)$ si $|x|<a$, et $0$ sinon.
+
+</Def>
+
+$\varphi_n\to\varphi$ dans $\mathcal D$ si tous les supports sont dans un même compact et si, pour tout $p$, $\varphi_n^{(p)}\to\varphi^{(p)}$ uniformément. Le support de $\varphi$ est l'<b>adhérence</b> de $\{\varphi\ne0\}$.
+
+<Piege>
+
+Le support de cours définit $\operatorname{supp}\varphi=\{\varphi\ne0\}$ sans l'adhérence : avec cette définition un support ne serait pas fermé.
+
+</Piege>
+
+<h2 id="distribution">2. Distributions</h2>
+
+<Def titre="Distribution">
+
+Forme <b>linéaire et continue</b> $T:\mathcal D\to\mathbb R$ (ou $\mathbb C$), notée $\langle T,\varphi\rangle$. La continuité : $\varphi_n\to\varphi$ dans $\mathcal D\Rightarrow\langle T,\varphi_n\rangle\to\langle T,\varphi\rangle$. Leur ensemble est $\mathcal D'$.
+
+</Def>
+
+- <b>Dirac</b> : $\langle\delta_a,\varphi\rangle=\varphi(a)$ ; $\delta=\delta_0$.
+- <b>Régulière</b> : pour $f$ localement intégrable, $\langle T_f,\varphi\rangle=\int f\varphi$. Continuité : $|\langle T_f,\varphi\rangle|\le\|\varphi\|_\infty\int_{\operatorname{supp}\varphi}|f|$. De plus $T_f=T_g\iff f=g$ p.p.
+- <b>Heaviside</b> : $\langle H,\varphi\rangle=\int_0^{+\infty}\varphi$ ; le signe : $\operatorname{sgn}=2H-1$.
+- $\delta$ est <b>singulière</b> : aucune $f$ localement intégrable ne vérifie $\int f\varphi=\varphi(0)$ pour toute $\varphi$. Avec $\varphi_a$ et $a\to0$, le membre de gauche tend vers $0$ (convergence dominée) alors que $\varphi_a(0)=e^{-1}$.
+
+<h2 id="classes">3. Symétrie, périodicité, support</h2>
+
+- Symétrisée : $\langle T_\sigma,\varphi\rangle=\langle T,\varphi_\sigma\rangle$ avec $\varphi_\sigma(x)=\varphi(-x)$. $T$ paire si $T_\sigma=T$ ($\delta$ est paire).
+- Translatée : $\langle\tau_aT,\varphi\rangle=\langle T,\tau_{-a}\varphi\rangle$ avec $\tau_a\varphi(x)=\varphi(x-a)$. $\tau_a\delta_b=\delta_{a+b}$ ; $T$ est $a$-périodique si $\tau_aT=T$.
+- $T$ est nulle sur un ouvert $O$ si $\langle T,\varphi\rangle=0$ pour toute $\varphi$ à support dans $O$. Le <b>support</b> de $T$ est le complémentaire du plus grand tel ouvert : $\operatorname{supp}\delta=\{0\}$.
+- $T$ est <b>causale</b> si $\operatorname{supp}T\subset[0,+\infty[$.
+
+<h2 id="produit">4. Produit par une fonction $C^\infty$</h2>
+
+<Def>
+
+$\langle gT,\varphi\rangle=\langle T,g\varphi\rangle$ pour $g\in C^\infty$.
+
+</Def>
+
+Conséquence : $g\,\delta_a=g(a)\,\delta_a$, donc $x\,\delta=0$.
+
+<h2 id="derivee">5. Dérivée</h2>
+
+<Thm titre="Définition">
+
+$\langle T',\varphi\rangle=-\langle T,\varphi'\rangle$ et $\langle T^{(n)},\varphi\rangle=(-1)^n\langle T,\varphi^{(n)}\rangle$. Toute distribution est indéfiniment dérivable.
+
+</Thm>
+
+$H'=\delta$, car $\langle H',\varphi\rangle=-\int_0^\infty\varphi'=\varphi(0)$. $\langle\delta_a^{(p)},\varphi\rangle=(-1)^p\varphi^{(p)}(a)$.
+
+Propriétés : linéarité ; $(gT)'=g'T+gT'$ ; $(\tau_aT)'=\tau_aT'$ ; la dérivée d'une distribution paire est impaire (et inversement) ; $T'=0\iff T$ constante.
+
+<h2 id="sauts">6. Formule des sauts</h2>
+
+<Thm>
+
+Si $f$ est $C^1$ sauf en des points $a_n$ de sauts $\Delta f(a_n)=f(a_n^+)-f(a_n^-)$ : $\displaystyle(T_f)'=T_{f'}+\sum_n\Delta f(a_n)\,\delta_{a_n}$. Si $f$ est $C^2$ par morceaux : $(T_f)''=T_{f''}+\sum_n\Delta f(a_n)\,\delta'_{a_n}+\sum_n\Delta f'(a_n)\,\delta_{a_n}$.
+
+</Thm>
+
+Pour $f$ absolument continue (par exemple $|x|$), la dérivée au sens des distributions est la dérivée usuelle : $(|x|)'=\operatorname{sgn}x$.
+
+<Note>
+
+<b>Dent de scie</b> $f(t)=t$ sur $[0,1[$, de période $1$ : saut $-1$ en chaque entier, donc $f'=1-\sum_{n\in\mathbb Z}\delta_n$ et $f''=-\sum_{n\in\mathbb Z}\delta'_n$.
+
+</Note>
+
+<SautDemo />
+
+<h2 id="identites">7. Identités avec $\delta$</h2>
+
+<Thm>
+
+$t\,\delta^{(n)}=-n\,\delta^{(n-1)}$ $(n\ge1)$ ; $t^n\delta^{(n)}=(-1)^n\,n!\,\delta$ ; $t^p\delta^{(q)}=0$ si $p>q$.
+
+</Thm>
+
+<Methode>
+
+Appliquer à $\varphi$ : $\langle t^p\delta^{(q)},\varphi\rangle=(-1)^q(t^p\varphi)^{(q)}(0)$, puis la formule de Leibniz ; seul le terme qui dérive $p$ fois $t^p$ survit : $(-1)^q\binom qp p!\,\varphi^{(q-p)}(0)$ pour $q\ge p$. D'où $t^p\delta^{(q)}=(-1)^p\dfrac{q!}{(q-p)!}\delta^{(q-p)}$.
+
+</Methode>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="mt4" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="mt4" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/maths-tic/cours-cours-sameh-najeh.pdf" titre="Support de S. Najeh et Z. Ben Jemaa" />
+
+<PdfDoc src="/pdf/p1/maths-tic/cours-distributions.pdf" titre="Distributions" />

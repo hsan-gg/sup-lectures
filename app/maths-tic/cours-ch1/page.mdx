@@ -1,0 +1,111 @@
+export const metadata = {
+  title: "Ch. 1 — Mesure et fonctions mesurables",
+  description: "Limites de Riemann, ensembles dénombrables, tribus, mesures, mesure de Lebesgue, fonctions mesurables et étagées.",
+};
+
+# Chapitre 1 — Mesure et fonctions mesurables
+
+<p className="sub">Mathématiques pour les TIC, INDP1, période 1. D'après le support de S. Najeh et Z. Ben Jemaa (2020-2021), reformulé.</p>
+
+<h2 id="riemann">1. Pourquoi dépasser l'intégrale de Riemann ?</h2>
+
+Pour $f$ bornée sur $[a,b]$ et une subdivision $a=x_0<\dots<x_n=b$, la somme de Riemann est $\sum_{i=1}^n f(\xi_i)(x_i-x_{i-1})$ avec $\xi_i\in[x_{i-1},x_i]$. $f$ est Riemann-intégrable lorsque les intégrales inférieure et supérieure, obtenues avec des fonctions <b>en escalier</b> qui encadrent $f$, coïncident.
+
+Sont R-intégrables : les fonctions bornées continues sauf en un nombre fini de points, et les limites <b>uniformes</b> de fonctions R-intégrables.
+
+<Note>
+
+<b>Fonction de Dirichlet</b> $D=\chi_{\mathbb Q\cap[0,1]}$ : tout intervalle contient des rationnels et des irrationnels, donc toute fonction en escalier $\varphi\le D$ vérifie $\int\varphi\le 0$ et toute $\psi\ge D$ vérifie $\int\psi\ge1$. Les deux intégrales diffèrent : $D$ n'est pas R-intégrable.
+
+</Note>
+
+L'idée de Lebesgue : au lieu de découper l'ensemble de <b>départ</b>, on découpe l'ensemble d'<b>arrivée</b> en tranches $y_0<\dots<y_n$, et on somme $\mu_i\,m(E_i)$ où $E_i=\{x : y_{i-1}\le f(x)<y_i\}$. Tout repose alors sur la capacité à <b>mesurer</b> les ensembles $E_i$.
+
+<RiemannLebesgueDemo />
+
+<h2 id="denombrable">2. Ensembles dénombrables</h2>
+
+<Def titre="Ensemble dénombrable">
+
+$E$ est dénombrable s'il est en bijection avec $\mathbb N$ ou une partie de $\mathbb N$ (le vide est dénombrable).
+
+</Def>
+
+$\mathbb N$, $\mathbb Z$, $\mathbb Q$ et $\mathbb N^2$ sont dénombrables ; $\mathcal P(\mathbb N)$ et $\mathbb R$ ne le sont pas. Une <b>réunion dénombrable</b> d'ensembles dénombrables et un <b>produit fini</b> d'ensembles dénombrables sont dénombrables.
+
+<h2 id="tribu">3. Tribus</h2>
+
+<Def titre="Tribu (σ-algèbre)">
+
+Une famille $\tau$ de parties de $E$ est une tribu si : $\emptyset\in\tau$ ; $S\in\tau\Rightarrow S^c\in\tau$ ; $S_i\in\tau\ (i\in\mathbb N)\Rightarrow\bigcup_i S_i\in\tau$. Le couple $(E,\tau)$ est un <b>espace mesurable</b>.
+
+</Def>
+
+Par passage au complémentaire, $\tau$ est aussi stable par intersection dénombrable. Exemples : $\mathcal P(E)$ (tribu discrète), $\{\emptyset,E\}$ (grossière), $\{\emptyset,A,A^c,E\}$ (engendrée par la seule partie $A$). La <b>tribu engendrée</b> $\sigma(F)$ est l'intersection de toutes les tribus contenant $F$ : c'est la plus petite.
+
+La <b>tribu de Borel</b> $\mathcal B(\mathbb R^p)$ est engendrée par les ouverts. Sur $\mathbb R$, elle contient ouverts, fermés, unions dénombrables de fermés, intersections dénombrables d'ouverts ; elle est engendrée par les $]a,+\infty[$ avec $a\in\mathbb R$, et même $a\in\mathbb Q$.
+
+<h2 id="mesure">4. Mesures</h2>
+
+<Def titre="Mesure positive">
+
+$\mu:\tau\to[0,+\infty]$ avec $\mu(\emptyset)=0$ et, pour des $A_n$ <b>deux à deux disjoints</b>, $\mu\big(\bigcup_n A_n\big)=\sum_n\mu(A_n)$ (σ-additivité).
+
+</Def>
+
+Exemples : la mesure de Dirac $\delta_a(A)=1$ si $a\in A$ et $0$ sinon ; la mesure de comptage $\mu(A)=\operatorname{card}A$.
+
+<Thm titre="Propriétés d'une mesure">
+
+- Monotonie : $A\subset B\Rightarrow\mu(A)\le\mu(B)$.
+- Sous-additivité : $\mu\big(\bigcup_n A_n\big)\le\sum_n\mu(A_n)$.
+- Suite croissante : $\mu\big(\bigcup_n A_n\big)=\lim_n\mu(A_n)$.
+- Suite décroissante avec $\mu(A_0)<\infty$ : $\mu\big(\bigcap_n A_n\big)=\lim_n\mu(A_n)$.
+
+</Thm>
+
+<Piege>
+
+L'hypothèse $\mu(A_0)<\infty$ est indispensable. Pour la mesure de comptage et $A_n=\{n,n+1,\dots\}$ : $\bigcap_n A_n=\emptyset$ est de mesure $0$ alors que $\mu(A_n)=+\infty$ pour tout $n$.
+
+</Piege>
+
+<h2 id="lebesgue">5. Mesure de Lebesgue</h2>
+
+Il existe une unique mesure $\lambda$ sur $\mathcal B(\mathbb R)$ telle que $\lambda(]a,b[)=b-a$ ; sur $\mathbb R^p$, $\lambda$ d'un pavé est le produit des longueurs. Comme $\{x\}=\bigcap_{n}]x-\tfrac1n,x+\tfrac1n[$, on a $\lambda(\{x\})=\lim 2/n=0$ : la mesure ne charge pas les points. Donc les quatre intervalles d'extrémités $a,b$ ont la même mesure et <b>tout ensemble dénombrable est négligeable</b> ($\lambda(\mathbb Q)=0$).
+
+<h2 id="mesurable">6. Fonctions mesurables</h2>
+
+<Def titre="Fonction mesurable">
+
+$f:\mathbb R\to\mathbb R$ est mesurable si pour tout réel $a$, $f^{-1}(]a,+\infty[)=\{x : f(x)>a\}$ est mesurable (de façon équivalente : l'image réciproque de tout borélien est mesurable).
+
+</Def>
+
+Toute fonction continue est mesurable (la réciproque est fausse : $D$). $\chi_A$ est mesurable si et seulement si $A$ l'est. Si $f,g,f_n$ sont mesurables, le sont aussi $\lambda f$, $f+g$, $fg$, $|f|$, $\sup(f,g)$, $\inf(f,g)$, $f^+=\max(f,0)$, $f^-=\max(-f,0)$ et la limite simple de $(f_n)$ quand elle existe.
+
+<Def titre="Fonction étagée (simple)">
+
+Fonction mesurable ne prenant qu'un nombre fini de valeurs : $s=\sum_{i=1}^n a_i\chi_{E_i}$ avec $E_i$ mesurables.
+
+</Def>
+
+<Thm titre="Approximation">
+
+Toute fonction mesurable <b>positive</b> est limite d'une suite <b>croissante</b> de fonctions étagées positives.
+
+</Thm>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="mt1" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="mt1" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/maths-tic/cours-cours-sameh-najeh.pdf" titre="Support de S. Najeh et Z. Ben Jemaa" />
+
+<PdfDoc src="/pdf/p1/maths-tic/cours-mesure-et-integration.pdf" titre="Mesure et intégration" />

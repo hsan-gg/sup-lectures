@@ -11,10 +11,16 @@ import { pr5 } from "@/content/cards/pr5";
 import { circuitsCards } from "@/content/cards/circuits";
 import { antennesCards } from "@/content/cards/antennes";
 import { soCards } from "@/content/cards/so";
+import { mathsCards } from "@/content/cards/mathstic";
+import { reseauxCards } from "@/content/cards/reseaux";
+import { macroCards } from "@/content/cards/macro";
+import { telecomCards } from "@/content/cards/telecom";
+import { managementCards } from "@/content/cards/management";
+import { droitCards } from "@/content/cards/droit";
 import { cCards } from "@/content/cards/cprog";
 import { ip1 } from "@/content/cards/ip1";
 import { ip2 } from "@/content/cards/ip2";
 import { ip3 } from "@/content/cards/ip3";
 import { ip4 } from "@/content/cards/ip4";
 
-export const decks: Record<string, CardDeck> = { ch1, ch2, ch3, ch4, pr1, pr2, pr3, pr4, pr5, ip1, ip2, ip3, ip4, ...circuitsCards, ...antennesCards, ...soCards, ...cCards };
+export const decks: Record<string, CardDeck> = { ch1, ch2, ch3, ch4, pr1, pr2, pr3, pr4, pr5, ip1, ip2, ip3, ip4, ...circuitsCards, ...antennesCards, ...soCards, ...cCards, ...droitCards, ...managementCards, ...telecomCards, ...macroCards, ...reseauxCards, ...mathsCards };

@@ -1,0 +1,105 @@
+export const metadata = {
+  title: "Ch. 3 — Procédures et fonctions",
+  description: "Sous-algorithmes, procédures, fonctions, paramètres formels et effectifs, passage par valeur et par référence, portée des variables.",
+};
+
+# Chapitre 3 — Fonctions et procédures
+
+<p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1, 2026-2027), chapitre 3. On découpe un algorithme long en <b>sous-algorithmes</b> écrits séparément et appelés quand c'est nécessaire.</p>
+
+<h2 id="procedures">1. Procédures</h2>
+
+Une <b>procédure</b> regroupe des instructions sous un nom et renvoie zéro ou plusieurs valeurs :
+
+```text
+Procédure nom_proc(liste des paramètres formels : type)
+Variables
+   identificateurs : type
+Début
+   instructions
+Fin
+```
+
+Appel : `nom_proc(paramètres effectifs)` ; les paramètres effectifs doivent coïncider avec les formels en <b>nombre, type et ordre</b>. À l'appel, le programme suspend son déroulement, exécute la procédure, puis reprend à l'instruction suivante. L'exécution d'un algorithme commence toujours par la partie principale. Exemple : `nb_paire()` affiche les $15$ premiers entiers pairs strictement positifs.
+
+<h2 id="passage">2. Passage de paramètres</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Par valeur</th>
+<th>Par référence (variable, adresse)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Mot-clé</td><td>`donnée` ou aucun</td><td>`var`, `@` ou `résultat`</td></tr>
+<tr><td>Le formel reçoit</td><td>une copie</td><td>l'adresse de l'effectif</td></tr>
+<tr><td>L'effectif après l'appel</td><td><b>inchangé</b></td><td><b>modifié</b></td></tr>
+<tr><td>Exemple `A ← A * 2` avec `N = 5`</td><td>affiche $10$ dans la procédure, puis $5$</td><td>affiche $10$ puis $10$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+
+<h2 id="fonctions">3. Fonctions</h2>
+
+Une <b>fonction</b> renvoie <b>un seul</b> résultat de type simple, utilisable dans une expression ou à droite d'une affectation :
+
+```text
+Fonction nom_Fonct (paramètres formels : types) : type
+Variables ...
+Début
+   instructions
+   Retourner expression
+Fin
+```
+
+Les parenthèses sont obligatoires même sans paramètre. Exemple : `Max(X, Y)` retourne `X` si `X > Y`, sinon `Y` ; appel `M ← Max(A, B)`.
+
+<h2 id="portee">4. Portée des variables</h2>
+
+Une variable <b>globale</b> (déclarée dans le programme principal) est visible partout et vit tout le programme ; une variable <b>locale</b> (déclarée dans un module) n'est visible que dans ce module et n'existe que pendant son exécution.
+
+<h2 id="pseudo">5. Algorithmes en pseudo-code</h2>
+
+```text
+Procédure P1 (a : entier)          // passage par valeur : copie
+Début
+   a ← 2 * a
+Fin
+
+Procédure P2 (var a : entier)      // passage par adresse : l'original change
+Début
+   a ← 2 * a
+Fin
+
+Algorithme Essai
+Variable x : entier
+Début
+   x ← 5
+   P1(x) ; écrire(x)               // 5
+   P2(x) ; écrire(x)               // 10
+Fin
+```
+
+<ParametreDemo />
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="al3" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="al3" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/algo/cours/chap3.pdf" titre="Cours : chapitre 3, fonctions et procédures (20 pages)" />
+
+</Ressources>

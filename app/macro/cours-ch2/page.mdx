@@ -1,0 +1,98 @@
+export const metadata = {
+  title: "Ch. 2 — Agrégats économiques : le PIB et ses limites",
+  description: "Définition et trois calculs du PIB, PIB nominal et réel, croissance, PNB, revenu national, épargne, IDH.",
+};
+
+# Chapitre 2 — Agrégats économiques : le PIB et ses limites
+
+<p className="sub">Macroéconomie, INDP1, période 1. D'après le cours d'Inès Moussa (2026-2027), reformulé.</p>
+
+<h2 id="definition">1. Définition</h2>
+
+<Def titre="PIB">
+
+Valeur de marché de tous les biens et services <b>finaux</b> produits <b>dans un pays</b> pendant une période. C'est une notion <b>territoriale</b> : la nationalité des entreprises ne compte pas.
+
+</Def>
+
+<h2 id="calculs">2. Trois méthodes, un même résultat</h2>
+
+- Production : $PIB=\sum VA$ avec $VA=\text{production}-CI$.
+- Dépense : $PIB=C+I+G+X-M$.
+- Revenus : salaires $+$ intérêts $+$ impôts indirects $+$ profits.
+
+<Note>
+
+La firme 1 vend $100$ d'acier (salaires $80$, profit $20$). La firme 2 achète cet acier et vend $210$ de voitures (salaires $70$, profit $40$). $VA=100+(210-100)=210$ ; revenus : $150+60=210$ ; produit final : $210$. Additionner $310$ compterait l'acier deux fois.
+
+</Note>
+
+<h2 id="limites">3. Limites</h2>
+
+Le PIB ignore la production domestique, bénévole ou libre, les activités illégales, les inégalités ; il compte des dépenses « négatives » (accidents) et ne déduit ni pollution ni effets sanitaires. Il ne mesure pas le bonheur.
+
+<b>Économie noire</b> : activités illégales (contrebande, trafics, corruption). <b>Économie grise</b> (informelle) : activités légales partiellement dissimulées. Conséquences : PIB officiel sous-estimé, recettes fiscales perdues. L'<b>IDH</b> (de $0$ à $1$) combine espérance de vie, éducation et revenu par habitant.
+
+<h2 id="reel">4. Nominal, réel, déflateur</h2>
+
+<b>Nominal</b> : quantités aux prix courants. <b>Réel</b> (en volume) : quantités aux prix d'une année de base, ce qui retire l'inflation.
+
+$$\text{Déflateur}_t=\frac{PIB\ nominal_t}{PIB\ réel_t}\qquad g_{0/1}=\frac{Y_1-Y_0}{Y_0}\qquad TCAM=\Big(\frac{Y_f}{Y_i}\Big)^{1/n}-1$$
+
+avec $Y$ le PIB réel et $n$ le nombre d'années. PIB par tête $=$ PIB réel $/$ population. (Le déflateur est souvent multiplié par 100.)
+
+<Note>
+
+Huile d'olive, prix de base $2022$ ($17{,}6$ DT/kg), valeurs en MDT :
+
+</Note>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th></th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>
+</thead>
+<tbody>
+<tr><td>Prix (DT/kg)</td><td>17,6</td><td>26,5</td><td>26,4</td><td>13,6</td></tr>
+<tr><td>Quantité (milliers de t)</td><td>217</td><td>220</td><td>210</td><td>340</td></tr>
+<tr><td>Nominal</td><td>3819,2</td><td>5830</td><td>5544</td><td>4624</td></tr>
+<tr><td>Réel</td><td>3819,2</td><td>3872</td><td>3696</td><td>5984</td></tr>
+<tr><td>Croissance réelle</td><td></td><td>+1,38 %</td><td>−4,55 %</td><td>+61,90 %</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+En 2025 le volume bondit alors que la valeur nominale chute, à cause du prix.
+
+<PibDemo />
+
+<Piege>
+
+Le support écrit que l'activité est en récession quand « le taux de croissance diminue ». Un taux qui baisse en restant positif est un <b>ralentissement</b> ; la récession correspond à un PIB réel qui <b>recule</b> (croissance négative).
+
+</Piege>
+
+<h2 id="autres">5. Autres agrégats</h2>
+
+- <b>PNB</b> : production des nationaux, sur le territoire ou à l'étranger (convention du cours).
+- <b>RNDB</b> $=PNB+$ transferts courants extérieurs nets (reçus moins versés).
+- <b>Revenu national</b> $=PNB-$ impôts sur la production et les importations $+$ subventions.
+- <b>Épargne nationale brute</b> $ENB=RNDB-CF$.
+
+<Note>
+
+$PNB=7$, transferts reçus $1{,}5$ et versés $0{,}3$ : $RNDB=8{,}2$. Avec impôts $1$ et subventions $0{,}2$ : revenu national $6{,}2$. Avec $CF=6$ : $ENB=2{,}2$ (millions de dinars).
+
+</Note>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ec2" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="ec2" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/macro/cours-chap-2.pdf" titre="Chapitre 2" />

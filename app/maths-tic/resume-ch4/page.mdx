@@ -1,0 +1,25 @@
+export const metadata = {
+  title: "Résumé du chapitre 4 — Distributions et dérivation",
+  description: "Méthodes, pièges et quiz : distributions et dérivation.",
+};
+
+# Résumé du chapitre 4 — Distributions et dérivation
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Dériver une fonction par morceaux : dérivée usuelle plus un $\delta$ par saut.
+2. Calculer avec $\delta$ : toujours revenir à $\langle T,\varphi\rangle$.
+3. $x^p\delta^{(q)}$ : formule de Leibniz.
+4. Montrer que $T$ est une distribution : linéarité, puis continuité par une majoration sur le support.
+
+<SautDemo />
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Oublier le signe moins de la dérivée.
+- Oublier les sauts, ou se tromper de sens (droite moins gauche).
+- Écrire $\delta(x)$ comme une fonction valant $+\infty$ en 0 et l'intégrer comme telle.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="mt4" />

@@ -1,24 +1,32 @@
 export const metadata = {
   title: "Examens",
-  description: "Sujets d'examen de Algorithmique avancée.",
+  description: "Six devoirs surveillés d'algorithmique, de 2016 à 2025.",
 };
 
 # Examens
 
-<p className="sub">Algorithmique avancée : du plus récent au plus ancien.</p>
+<p className="sub">Six devoirs surveillés (octobre ou novembre), du plus récent au plus ancien.</p>
 
-<Cards>
+<h2 id="ds">Devoirs surveillés</h2>
 
-<Card href="/algo-p1/examens-2025" titre="Examen 2025">2 documents</Card>
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Sujet</th>
+<th>Thèmes</th>
+<th>Corrigé</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><a href="/algo-p1/exam-2025">22 octobre 2025</a></td><td>chaîne (RLE), tableau (rotation), récursivité, fichiers typés</td><td>corrigé du Drive</td></tr>
+<tr><td><a href="/algo-p1/exam-2024">23 octobre 2024</a></td><td>boucles, tableau symétrique, motif, fichiers</td><td>corrigé du Drive</td></tr>
+<tr><td><a href="/algo-p1/exam-2021">27 octobre 2021</a></td><td>primalité, comparaison de mots récursive, fichier de mots</td><td>corrigé du Drive (une erreur signalée)</td></tr>
+<tr><td><a href="/algo-p1/exam-2020">30 novembre 2020</a></td><td>code creux, fichier de séquences, récursivité sur chaîne</td><td>corrigé du Drive</td></tr>
+<tr><td><a href="/algo-p1/exam-2017">25 octobre 2017</a></td><td>tableaux, moyenne récursive, statistiques de fichier texte</td><td>solution rédigée</td></tr>
+<tr><td><a href="/algo-p1/exam-2016">18 octobre 2016</a></td><td>liste chaînée de mots, fichier, récursivité</td><td>solution rédigée</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
-<Card href="/algo-p1/examens-2024" titre="Examen 2024">2 documents</Card>
-
-<Card href="/algo-p1/examens-2021" titre="Examen 2021">1 document</Card>
-
-<Card href="/algo-p1/examens-2020" titre="Examen 2020">1 document</Card>
-
-<Card href="/algo-p1/examens-2017" titre="Examen 2017">1 document</Card>
-
-<Card href="/algo-p1/examens-2016" titre="Examen 2016">1 document</Card>
-
-</Cards>
+À chaque devoir : un exercice sur une <b>fonction ou procédure à deviner</b> ou à écrire, un exercice de <b>récursivité</b> et, le plus souvent, un exercice sur les <b>fichiers</b>.

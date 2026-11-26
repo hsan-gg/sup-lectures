@@ -1,0 +1,84 @@
+export const metadata = {
+  title: "Ch. 1 — Exploration des réseaux",
+  description: "Composants, types de réseaux, topologies, accès à Internet, réseau fiable et sécurité.",
+};
+
+# Chapitre 1 — Exploration des réseaux
+
+<p className="sub">Architectures des réseaux, INDP1, période 1. D'après les diapositives du cours (2026-2027), reformulées.</p>
+
+<h2 id="composants">1. Pourquoi et avec quoi ?</h2>
+
+Un réseau sert à <b>partager des ressources</b>, à gagner en fiabilité et en performance (données présentes à plusieurs endroits) et à <b>communiquer</b>. Ses composants :
+
+- <b>Périphériques finaux</b> (hôtes) : origine ou destination d'un message, équipés d'une carte réseau et d'une adresse. Un <b>serveur</b> fournit un service, un <b>client</b> le demande ; en pair à pair, chaque machine fait les deux.
+- <b>Périphériques intermédiaires</b> : accès (commutateurs, points d'accès), interréseau (routeurs), sécurité (pare-feu). Ils régénèrent les signaux, connaissent les chemins et signalent les erreurs.
+- <b>Supports</b> : cuivre (impulsions électriques), fibre (lumière), sans-fil (modulation d'ondes électromagnétiques).
+- <b>Services</b> : logiciels et processus.
+
+<h2 id="types">2. Types de réseaux</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Réseau</th><th>Étendue</th><th>Administration</th></tr>
+</thead>
+<tbody>
+<tr><td>LAN / WLAN</td><td>quelques mètres à quelques centaines de mètres, débit élevé</td><td>une seule entité</td></tr>
+<tr><td>WAN</td><td>ville, pays, continents, débit plus faible</td><td>un ou plusieurs fournisseurs</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Autres : MAN (métropolitain), PAN (personnel), SAN (stockage). <b>Internet</b> interconnecte des LAN et des WAN et n'appartient à personne (organismes : IETF, ICANN, IAB). Un <b>intranet</b> est privé à l'entreprise ; un <b>extranet</b> en ouvre une partie à des partenaires.
+
+<h2 id="topologies">3. Topologies</h2>
+
+La topologie <b>physique</b> décrit le câblage ; la topologie <b>logique</b>, la façon dont les données circulent.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Topologie LAN</th><th>Avantages</th><th>Inconvénients</th></tr>
+</thead>
+<tbody>
+<tr><td>Bus</td><td>ajout facile, panne d'un nœud sans effet, peu coûteux</td><td>coupure du câble, longueur limitée, collisions</td></tr>
+<tr><td>Anneau</td><td>un seul chemin, signal régénéré, hauts débits</td><td>une panne ou une modification arrête l'anneau</td></tr>
+<tr><td>Étoile</td><td>fiable, extension et dépannage simples</td><td>le nœud central est un point de panne unique ; plus de câble</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+L'étoile étendue relie plusieurs étoiles. Côté WAN : point à point, <b>hub and spoke</b> (un site central), <b>maillée</b> (robuste mais beaucoup de liaisons), hybride (maillage partiel).
+
+<MaillageDemo />
+
+<h2 id="acces">4. Accès à Internet et convergence</h2>
+
+DSL (ligne téléphonique, autre bande de fréquence), câble (coaxial de la télévision), cellulaire, satellite, ligne commutée (modem), ligne louée (circuit réservé). Un réseau <b>convergent</b> réunit données, voix et vidéo sur une même plate-forme.
+
+<h2 id="fiable">5. Réseau fiable et sécurité</h2>
+
+<Thm titre="Quatre qualités">
+
+<b>Tolérance aux pannes</b> (redondance), <b>évolutivité</b> (nouveaux utilisateurs sans dégrader le service), <b>qualité de service</b> (priorités : voix et vidéo avant le téléchargement), <b>sécurité</b>.
+
+</Thm>
+
+La sécurité vise la <b>confidentialité</b>, l'<b>intégrité</b> et la <b>disponibilité</b>. Menaces externes : virus, vers, chevaux de Troie, logiciels espions, attaques zero-day, déni de service, interception, vol d'identité. Menaces internes : usage involontaire ou malveillant par des employés. Parades : pare-feu, listes de contrôle d'accès (ACL), prévention d'intrusion (IPS), VPN.
+
+<h2 id="tendances">6. Tendances</h2>
+
+Cloud computing, Internet des objets, virtualisation (dont NFV : routeurs et pare-feu virtualisés), courant porteur en ligne.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ar1" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="ar1" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/reseaux/cours-chap-1-et-2.pdf" titre="Chapitres 1 et 2" />

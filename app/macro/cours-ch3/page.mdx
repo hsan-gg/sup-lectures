@@ -1,0 +1,100 @@
+export const metadata = {
+  title: "Ch. 3 — L'inflation",
+  description: "Définition, causes, déflation et désinflation, indices de Laspeyres, Paasche et Fisher, courbe de Phillips, taux directeur.",
+};
+
+# Chapitre 3 — L'inflation
+
+<p className="sub">Macroéconomie, INDP1, période 1. D'après le cours d'Inès Moussa (2026-2027), reformulé.</p>
+
+<h2 id="definition">1. Définition et niveaux</h2>
+
+<Def titre="Inflation">
+
+Hausse <b>durable et générale</b> des prix ; perte de pouvoir d'achat de la monnaie.
+
+</Def>
+
+Repères du cours : stabilité sous $2\ \%$, rampante de $2$ à $5\ \%$, ouverte de $5$ à $10\ \%$, galopante ou hyperinflation au-delà de $20\ \%$.
+
+<h2 id="causes">2. Causes</h2>
+
+- <b>Par la demande</b> (keynésienne) : demande supérieure à l'offre, capacités saturées (Ramadan).
+- <b>Par les coûts</b> : salaires (au-delà de la productivité), matières premières ; <b>importée</b> si elles viennent de l'étranger ou si la monnaie se déprécie. Boucle salaire-prix.
+- <b>Monétaire</b> : la monnaie croît plus vite que la production.
+- <b>Structurelle</b> : monopole qui impose ses prix.
+
+<h2 id="vocabulaire">3. Vocabulaire</h2>
+
+<b>Désinflation</b> : l'inflation ralentit mais reste positive. <b>Déflation</b> : les prix baissent durablement (les achats sont reportés). <b>Stagflation</b> : stagnation et chômage avec inflation. <b>Hyperinflation</b> : hausse extrême (Allemagne 1923, Zimbabwe 2008).
+
+<h2 id="mesure">4. Mesure</h2>
+
+$$\pi_t=\frac{A_t-A_{t-1}}{A_{t-1}}$$
+
+$$L=\frac{\sum p_t\,q_0}{\sum p_0\,q_0}\times100\qquad P=\frac{\sum p_t\,q_t}{\sum p_0\,q_t}\times100\qquad F=\sqrt{L\,P}$$
+
+<TableWrap>
+<table>
+<thead>
+<tr><th></th><th>IPC (Laspeyres)</th><th>Déflateur du PIB (Paasche)</th></tr>
+</thead>
+<tbody>
+<tr><td>Panier</td><td>fixe (année de base)</td><td>variable (année courante)</td></tr>
+<tr><td>Champ</td><td>consommation représentative</td><td>toute la production</td></tr>
+<tr><td>Biens importés</td><td>inclus</td><td>exclus</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Note>
+
+(prix ; quantité) pour pétrole, gaz, électricité : 2020 (50 ; 100), (10 ; 80), (15 ; 60) ; 2021 (60 ; 90), (12 ; 85), (18 ; 65) ; 2022 (75 ; 80), (15 ; 90), (22 ; 70). Base 2020 : en 2021, $L=P=F=120$ ; en 2022, $L\approx149{,}55$, $P\approx149{,}41$, $F\approx149{,}48$.
+
+</Note>
+
+<Piege>
+
+L'application demande de vérifier que Laspeyres et Paasche « donnent une évaluation différente » en 2021 et 2022. En <b>2021 ils sont égaux</b> ($120$), car tous les prix ont augmenté exactement de $20\ \%$ ; ils ne diffèrent qu'en 2022.
+
+</Piege>
+
+<IndiceDemo />
+
+Limites de l'indice : couverture partielle, ménage moyen, écart avec l'inflation ressentie, aucun lien avec les revenus.
+
+<h2 id="phillips">5. Courbe de Phillips</h2>
+
+Phillips (1958, Royaume-Uni 1867-1957) : relation <b>décroissante</b> entre chômage et croissance des salaires nominaux, étendue à l'inflation. Chômage faible : concurrence pour recruter, salaires puis prix en hausse. La relation vaut à <b>court terme</b> ; la stagflation la contredit.
+
+<Piege>
+
+Une phrase du support dit deux fois qu'une inflation « basse » va avec un chômage élevé. Il faut lire : inflation <b>basse</b> ↔ chômage <b>élevé</b>, inflation <b>forte</b> ↔ chômage <b>faible</b>.
+
+</Piege>
+
+<h2 id="effets">6. Effets et politique monétaire</h2>
+
+Nuisances : redistribution inégale des revenus, incertitude, perte de compétitivité, stagflation. Bénéfice à court terme : allègement des dettes à taux fixe, car taux réel $\approx$ taux nominal $-$ inflation (à $5\ \%$ avec $8\ \%$ d'inflation : environ $-3\ \%$, $-2{,}8\ \%$ exactement).
+
+<b>Taux directeur</b> : taux auquel la banque centrale prête ; le <b>TMM</b> est le taux moyen du marché interbancaire ; les ménages empruntent à TMM plus une marge. Relever le taux directeur réduit le crédit et la demande, donc freine les prix. Dans l'étude de cas, le passage du TMM de $4{,}32\ \%$ à $7{,}25\ \%$ fait passer la mensualité d'un crédit au taux TMM $+3$ de $1100$ à $1308$ DT.
+
+<Lacune>
+
+L'étude de cas ne donne pas la durée du crédit : les mensualités ne peuvent pas être recalculées.
+
+</Lacune>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ec3" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="ec3" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/macro/cours-chap-3.pdf" titre="Chapitre 3" />
+
+<PdfDoc src="/pdf/p1/macro/cours-tmm.pdf" titre="Étude de cas : le TMM" />

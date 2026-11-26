@@ -13,6 +13,41 @@ export const subjectsP1: Subject[] = [
         "group": "Accueil"
       },
       {
+        "href": "/maths-tic/cours-ch1",
+        "label": "Ch. 1",
+        "title": "Ch. 1 — Mesure et fonctions mesurables",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/maths-tic/cours-ch2",
+        "label": "Ch. 2",
+        "title": "Ch. 2 — Intégrale de Lebesgue et théorèmes de convergence",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/maths-tic/cours-ch3",
+        "label": "Ch. 3",
+        "title": "Ch. 3 — Produit de convolution",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/maths-tic/cours-ch4",
+        "label": "Ch. 4",
+        "title": "Ch. 4 — Distributions et dérivation",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/maths-tic/cours-ch5",
+        "label": "Ch. 5",
+        "title": "Ch. 5 — Convergence, équations et convolution des distributions",
+        "group": "Cours",
+        "track": true
+      },
+      {
         "href": "/maths-tic/cours-convolution",
         "label": "Convolution",
         "title": "Convolution",
@@ -67,6 +102,36 @@ export const subjectsP1: Subject[] = [
         "title": "Mesure et integration",
         "group": "Cours",
         "track": true
+      },
+      {
+        "href": "/maths-tic/resume-ch1",
+        "label": "Ch. 1",
+        "title": "Résumé du chapitre 1 — Mesure et fonctions mesurables",
+        "group": "Résumés"
+      },
+      {
+        "href": "/maths-tic/resume-ch2",
+        "label": "Ch. 2",
+        "title": "Résumé du chapitre 2 — Intégrale de Lebesgue et théorèmes de convergence",
+        "group": "Résumés"
+      },
+      {
+        "href": "/maths-tic/resume-ch3",
+        "label": "Ch. 3",
+        "title": "Résumé du chapitre 3 — Produit de convolution",
+        "group": "Résumés"
+      },
+      {
+        "href": "/maths-tic/resume-ch4",
+        "label": "Ch. 4",
+        "title": "Résumé du chapitre 4 — Distributions et dérivation",
+        "group": "Résumés"
+      },
+      {
+        "href": "/maths-tic/resume-ch5",
+        "label": "Ch. 5",
+        "title": "Résumé du chapitre 5 — Convergence, équations et convolution des distributions",
+        "group": "Résumés"
       },
       {
         "href": "/maths-tic/resumes-resume-lebesgue",
@@ -392,132 +457,6 @@ export const subjectsP1: Subject[] = [
     ]
   },
   {
-    "slug": "algo-p1",
-    "name": "Algorithmique avancée",
-    "pages": [
-      {
-        "href": "/algo-p1",
-        "label": "Accueil",
-        "title": "Algorithmique avancée",
-        "group": "Accueil"
-      },
-      {
-        "href": "/algo-p1/cours-chapitre-1",
-        "label": "Chapitre 1",
-        "title": "Chapitre 1",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/algo-p1/cours-chapitre-2",
-        "label": "Chapitre 2",
-        "title": "Chapitre 2",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/algo-p1/cours-chapitre-3",
-        "label": "Chapitre 3",
-        "title": "Chapitre 3",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/algo-p1/cours-chapitre-4",
-        "label": "Chapitre 4",
-        "title": "Chapitre 4",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/algo-p1/cours-chapitre-5",
-        "label": "Chapitre 5",
-        "title": "Chapitre 5",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/algo-p1/cours-chapitre-6",
-        "label": "Chapitre 6",
-        "title": "Chapitre 6",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/algo-p1/td-td-1",
-        "label": "TD 1",
-        "title": "TD 1",
-        "group": "TD"
-      },
-      {
-        "href": "/algo-p1/td-td-2",
-        "label": "TD 2",
-        "title": "TD 2",
-        "group": "TD"
-      },
-      {
-        "href": "/algo-p1/td-td-3",
-        "label": "TD 3",
-        "title": "TD 3",
-        "group": "TD"
-      },
-      {
-        "href": "/algo-p1/td-td-4",
-        "label": "TD 4",
-        "title": "TD 4",
-        "group": "TD"
-      },
-      {
-        "href": "/algo-p1/td-td-5",
-        "label": "TD 5",
-        "title": "TD 5",
-        "group": "TD"
-      },
-      {
-        "href": "/algo-p1/examens",
-        "label": "Tous les examens",
-        "title": "Examens",
-        "group": "Examens"
-      },
-      {
-        "href": "/algo-p1/examens-2025",
-        "label": "2025",
-        "title": "Examen 2025",
-        "group": "Examens"
-      },
-      {
-        "href": "/algo-p1/examens-2024",
-        "label": "2024",
-        "title": "Examen 2024",
-        "group": "Examens"
-      },
-      {
-        "href": "/algo-p1/examens-2021",
-        "label": "2021",
-        "title": "Examen 2021",
-        "group": "Examens"
-      },
-      {
-        "href": "/algo-p1/examens-2020",
-        "label": "2020",
-        "title": "Examen 2020",
-        "group": "Examens"
-      },
-      {
-        "href": "/algo-p1/examens-2017",
-        "label": "2017",
-        "title": "Examen 2017",
-        "group": "Examens"
-      },
-      {
-        "href": "/algo-p1/examens-2016",
-        "label": "2016",
-        "title": "Examen 2016",
-        "group": "Examens"
-      }
-    ]
-  },
-  {
     "slug": "circuits-p1",
     "name": "Circuits et systèmes",
     "pages": [
@@ -794,6 +733,48 @@ export const subjectsP1: Subject[] = [
         "group": "Accueil"
       },
       {
+        "href": "/reseaux/cours-ch1",
+        "label": "Ch. 1",
+        "title": "Ch. 1 — Exploration des réseaux",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/reseaux/cours-ch2",
+        "label": "Ch. 2",
+        "title": "Ch. 2 — Réseaux à commutation",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/reseaux/cours-ch3",
+        "label": "Ch. 3",
+        "title": "Ch. 3 — Modèles et protocoles",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/reseaux/cours-ch4",
+        "label": "Ch. 4",
+        "title": "Ch. 4 — Contrôle d'erreur et de flux",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/reseaux/cours-ch5",
+        "label": "Ch. 5",
+        "title": "Ch. 5 — Protocoles d'accès radio",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/reseaux/cours-ch6",
+        "label": "Ch. 6",
+        "title": "Ch. 6 — Suite IP et transmission",
+        "group": "Cours",
+        "track": true
+      },
+      {
         "href": "/reseaux/cours-cellule-sdh",
         "label": "Cellule SDH",
         "title": "Cellule SDH",
@@ -834,6 +815,42 @@ export const subjectsP1: Subject[] = [
         "title": "Suite protocole IP",
         "group": "Cours",
         "track": true
+      },
+      {
+        "href": "/reseaux/resume-ch1",
+        "label": "Ch. 1",
+        "title": "Résumé du chapitre 1 — Exploration des réseaux",
+        "group": "Résumés"
+      },
+      {
+        "href": "/reseaux/resume-ch2",
+        "label": "Ch. 2",
+        "title": "Résumé du chapitre 2 — Réseaux à commutation",
+        "group": "Résumés"
+      },
+      {
+        "href": "/reseaux/resume-ch3",
+        "label": "Ch. 3",
+        "title": "Résumé du chapitre 3 — Modèles et protocoles",
+        "group": "Résumés"
+      },
+      {
+        "href": "/reseaux/resume-ch4",
+        "label": "Ch. 4",
+        "title": "Résumé du chapitre 4 — Contrôle d'erreur et de flux",
+        "group": "Résumés"
+      },
+      {
+        "href": "/reseaux/resume-ch5",
+        "label": "Ch. 5",
+        "title": "Résumé du chapitre 5 — Protocoles d'accès radio",
+        "group": "Résumés"
+      },
+      {
+        "href": "/reseaux/resume-ch6",
+        "label": "Ch. 6",
+        "title": "Résumé du chapitre 6 — Suite IP et transmission",
+        "group": "Résumés"
       },
       {
         "href": "/reseaux/resumes-resume-architecture",
@@ -896,6 +913,34 @@ export const subjectsP1: Subject[] = [
         "group": "Accueil"
       },
       {
+        "href": "/telecom/cours-ch1",
+        "label": "Ch. 1",
+        "title": "Ch. 1 — Des télécommunications au monde digital",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/telecom/cours-ch2",
+        "label": "Ch. 2",
+        "title": "Ch. 2 — La chaîne de transmission numérique",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/telecom/cours-ch3",
+        "label": "Ch. 3",
+        "title": "Ch. 3 — Panorama des réseaux",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/telecom/cours-ch4",
+        "label": "Ch. 4",
+        "title": "Ch. 4 — Télétrafic et dimensionnement",
+        "group": "Cours",
+        "track": true
+      },
+      {
         "href": "/telecom/cours-chapitre-1",
         "label": "Chapitre 1",
         "title": "Chapitre 1",
@@ -922,6 +967,30 @@ export const subjectsP1: Subject[] = [
         "title": "Mohamed Ayadi Introduction aux telecom",
         "group": "Cours",
         "track": true
+      },
+      {
+        "href": "/telecom/resume-ch1",
+        "label": "Ch. 1",
+        "title": "Résumé du chapitre 1 — Des télécommunications au monde digital",
+        "group": "Résumés"
+      },
+      {
+        "href": "/telecom/resume-ch2",
+        "label": "Ch. 2",
+        "title": "Résumé du chapitre 2 — La chaîne de transmission numérique",
+        "group": "Résumés"
+      },
+      {
+        "href": "/telecom/resume-ch3",
+        "label": "Ch. 3",
+        "title": "Résumé du chapitre 3 — Panorama des réseaux",
+        "group": "Résumés"
+      },
+      {
+        "href": "/telecom/resume-ch4",
+        "label": "Ch. 4",
+        "title": "Résumé du chapitre 4 — Télétrafic et dimensionnement",
+        "group": "Résumés"
       },
       {
         "href": "/telecom/resumes-resume-intro",
@@ -996,6 +1065,34 @@ export const subjectsP1: Subject[] = [
         "group": "Accueil"
       },
       {
+        "href": "/macro/cours-ch1",
+        "label": "Ch. 1",
+        "title": "Ch. 1 — L'ingénieur et l'environnement économique",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/macro/cours-ch2",
+        "label": "Ch. 2",
+        "title": "Ch. 2 — Agrégats économiques : le PIB et ses limites",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/macro/cours-ch3",
+        "label": "Ch. 3",
+        "title": "Ch. 3 — L'inflation",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/macro/cours-ch4",
+        "label": "Ch. 4",
+        "title": "Ch. 4 — Le marché du travail",
+        "group": "Cours",
+        "track": true
+      },
+      {
         "href": "/macro/cours-chapitre-0",
         "label": "Chapitre 0",
         "title": "Chapitre 0",
@@ -1036,6 +1133,30 @@ export const subjectsP1: Subject[] = [
         "title": "TMM",
         "group": "Cours",
         "track": true
+      },
+      {
+        "href": "/macro/resume-ch1",
+        "label": "Ch. 1",
+        "title": "Résumé du chapitre 1 — L'ingénieur et l'environnement économique",
+        "group": "Résumés"
+      },
+      {
+        "href": "/macro/resume-ch2",
+        "label": "Ch. 2",
+        "title": "Résumé du chapitre 2 — Agrégats économiques : le PIB et ses limites",
+        "group": "Résumés"
+      },
+      {
+        "href": "/macro/resume-ch3",
+        "label": "Ch. 3",
+        "title": "Résumé du chapitre 3 — L'inflation",
+        "group": "Résumés"
+      },
+      {
+        "href": "/macro/resume-ch4",
+        "label": "Ch. 4",
+        "title": "Résumé du chapitre 4 — Le marché du travail",
+        "group": "Résumés"
       },
       {
         "href": "/macro/resumes-resume-macro",
@@ -1146,6 +1267,41 @@ export const subjectsP1: Subject[] = [
         "group": "Accueil"
       },
       {
+        "href": "/management/cours-ch1",
+        "label": "Ch. 1",
+        "title": "Ch. 1 — L'entreprise et son environnement",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/management/cours-ch2",
+        "label": "Ch. 2",
+        "title": "Ch. 2 — Structures organisationnelles",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/management/cours-ch3",
+        "label": "Ch. 3",
+        "title": "Ch. 3 — Fonctions, management et décision",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/management/cours-ch4",
+        "label": "Ch. 4",
+        "title": "Ch. 4 — La pensée managériale",
+        "group": "Cours",
+        "track": true
+      },
+      {
+        "href": "/management/cours-ch5",
+        "label": "Ch. 5",
+        "title": "Ch. 5 — Coûts et décision",
+        "group": "Cours",
+        "track": true
+      },
+      {
         "href": "/management/cours-back-market",
         "label": "Back Market",
         "title": "Back Market",
@@ -1179,6 +1335,36 @@ export const subjectsP1: Subject[] = [
         "title": "Cours sonia arsi",
         "group": "Cours",
         "track": true
+      },
+      {
+        "href": "/management/resume-ch1",
+        "label": "Ch. 1",
+        "title": "Résumé du chapitre 1 — L'entreprise et son environnement",
+        "group": "Résumés"
+      },
+      {
+        "href": "/management/resume-ch2",
+        "label": "Ch. 2",
+        "title": "Résumé du chapitre 2 — Structures organisationnelles",
+        "group": "Résumés"
+      },
+      {
+        "href": "/management/resume-ch3",
+        "label": "Ch. 3",
+        "title": "Résumé du chapitre 3 — Fonctions, management et décision",
+        "group": "Résumés"
+      },
+      {
+        "href": "/management/resume-ch4",
+        "label": "Ch. 4",
+        "title": "Résumé du chapitre 4 — La pensée managériale",
+        "group": "Résumés"
+      },
+      {
+        "href": "/management/resume-ch5",
+        "label": "Ch. 5",
+        "title": "Résumé du chapitre 5 — Coûts et décision",
+        "group": "Résumés"
       },
       {
         "href": "/management/resumes-resume-management",
@@ -1329,11 +1515,6 @@ export const tilesP1 = [
     "name": "Probabilités et processus",
     "slug": "proba-p1",
     "icon": "🎯"
-  },
-  {
-    "name": "Algorithmique avancée",
-    "slug": "algo-p1",
-    "icon": "🧮"
   },
   {
     "name": "Circuits et systèmes",

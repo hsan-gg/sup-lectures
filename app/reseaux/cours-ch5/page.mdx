@@ -1,0 +1,78 @@
+export const metadata = {
+  title: "Ch. 5 — Protocoles d'accès radio",
+  description: "ALOHA, S-ALOHA, variantes CSMA, CSMA/CA, RTS/CTS et R-ALOHA.",
+};
+
+# Chapitre 5 — Protocoles d'accès radio
+
+<p className="sub">Architectures des réseaux, INDP1, période 1. D'après le support « Les protocoles d'accès » (réseaux radio mobiles), reformulé.</p>
+
+<h2 id="probleme">1. Un canal partagé</h2>
+
+Dans une cellule, le nombre de mobiles varie et tous partagent le canal : il faut dire qui émet, quand, et quoi faire en cas de <b>collision</b>. Notations : $T$ durée d'une trame, $G$ trafic offert (tentatives par $T$, réémissions comprises), $S$ débit utile, $\tau$ délai de propagation, $a=\tau/T$.
+
+Familles : accès aléatoire, demande à contrôle centralisé (scrutation), à contrôle distribué (jeton), adaptatif (R-ALOHA, PRMA).
+
+<h2 id="aloha">2. ALOHA et S-ALOHA</h2>
+
+<b>ALOHA pur</b> : émettre immédiatement ; sans acquittement, attendre un délai <b>aléatoire</b> (sinon les mêmes collisions se répètent) et réémettre. Une trame est détruite si une autre débute dans une fenêtre de $2T$.
+
+$$S=G\,e^{-2G},\qquad S_{\max}=\frac1{2e}\approx18{,}4\ \%\ \text{ pour } G=0{,}5$$
+
+<b>S-ALOHA</b> : émission en début de tranche seulement ; vulnérabilité $T$, mais synchronisation nécessaire et attente moyenne $T/2$.
+
+$$S=G\,e^{-G},\qquad S_{\max}=\frac1e\approx36{,}8\ \%\ \text{ pour } G=1$$
+
+<AlohaDemo />
+
+<h2 id="csma">3. CSMA</h2>
+
+Écouter avant d'émettre ; les collisions restantes viennent de $\tau$, d'où l'efficacité quand $a\ll1$.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Variante</th><th>Canal occupé</th><th>Bilan</th></tr>
+</thead>
+<tbody>
+<tr><td>1-persistant</td><td>écouter, émettre dès la libération</td><td>délai court, collisions à forte charge</td></tr>
+<tr><td>non persistant</td><td>réessayer après un délai aléatoire</td><td>peu de collisions, délai plus long</td></tr>
+<tr><td>p-persistant</td><td>à la libération, émettre avec probabilité $p$ à chaque slot</td><td>compromis ; viser $Np\lt1$</td></tr>
+<tr><td>CD</td><td>arrêter dès la collision, brouiller, backoff</td><td>trame d'au moins $2\tau$ (64 octets à 10 Mb/s)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Backoff exponentiel binaire : après la $n$-ième collision, attendre $k$ slots avec $k$ tiré entre $0$ et $2^n-1$.
+
+<h2 id="ca">4. CSMA/CA</h2>
+
+En radio, l'émetteur est « aveuglé » par son propre signal et un <b>terminal caché</b> peut brouiller le récepteur : on évite les collisions au lieu de les détecter, et seul un <b>ACK</b> prouve le succès.
+
+1. Attendre le canal libre pendant DIFS. 2. Tirer $k\in[0,CW]$ ($CW_{\min}=15$). 3. Décompter les slots libres ; <b>geler</b> le compteur si le canal s'occupe. 4. À zéro, émettre. 5. ACK après SIFS : $CW$ revient au minimum ; sinon $CW$ double ($15, 31, 63, \dots, 1023$).
+
+Valeurs du support (OFDM) : SIFS $16$ µs, slot $9$ µs, DIFS $=$ SIFS $+2$ slots $=34$ µs. Comme SIFS $\lt$ DIFS, l'ACK passe en priorité.
+
+<Piege>
+
+Le support attribue ces valeurs à 802.11a/g/n : elles correspondent à la bande des 5 GHz ; à 2,4 GHz le SIFS vaut 10 µs (complément hors support).
+
+</Piege>
+
+<b>NAV</b> : chaque en-tête annonce la durée d'occupation ; les autres stations la décomptent. <b>RTS/CTS</b> : le CTS du récepteur est entendu par le terminal caché, qui se tait ; coût de deux trames, utilisé au-delà d'un seuil de taille. Limites : surcoût, charge élevée, terminal exposé, aucun délai garanti.
+
+<h2 id="raloha">5. R-ALOHA et synthèse</h2>
+
+Slots groupés en trames de $N$ slots : un slot gagné reste <b>réservé</b> à la station ; efficace pour les flux longs. Usages : ALOHA (liaisons satellite simples), S-ALOHA (canal d'accès RACH du GSM), CSMA/CD (Ethernet historique), CSMA/CA (Wi-Fi), R-ALOHA (satellite).
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ar5" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="ar5" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/reseaux/cours-les-protocoles-dacces-radio3.pdf" titre="Les protocoles d'accès radio" />

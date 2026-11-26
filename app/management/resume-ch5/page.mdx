@@ -1,0 +1,28 @@
+export const metadata = {
+  title: "Résumé du chapitre 5 — Coûts et décision",
+  description: "Méthodes, pièges et quiz : coûts et décision.",
+};
+
+# Résumé du chapitre 5 — Coûts et décision
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Point mort : $CF/(p-v)$.
+2. Multicritère : calculer T puis p/T, choisir le minimum.
+3. Arbre : remonter des extrémités vers la racine.
+4. Savage : soustraire chaque gain du meilleur gain de sa colonne.
+
+<SeuilDemo />
+
+<CritereDemo />
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Calculer les regrets par ligne au lieu de par état.
+- Oublier les coûts déjà engagés au bout d'une branche.
+- Additionner des probabilités qui ne font pas 1.
+- Choisir le prix pondéré le plus élevé.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="mg5" />

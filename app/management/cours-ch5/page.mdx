@@ -1,0 +1,100 @@
+export const metadata = {
+  title: "Ch. 5 — Coûts et décision",
+  description: "Coûts, seuil de rentabilité, choix multicritère, univers aléatoire, arbre de décision, critères en univers incertain.",
+};
+
+# Chapitre 5 — Coûts et décision
+
+<p className="sub">Management de l'entreprise, INDP1, période 1. D'après le chapitre « Techniques de prise de décision » du long support, reformulé ; calculs vérifiés.</p>
+
+<h2 id="couts">1. Les coûts</h2>
+
+Coût de revient $=$ achat $+$ fabrication $+$ distribution, ou charges <b>directes</b> $+$ <b>indirectes</b> (réparties par des clés). Coûts <b>fixes</b> (loyers, administration) et <b>variables</b> $CV=v\,Q$.
+
+$$CT=v\,Q+CF\qquad CM=\frac{CT}{Q}=v+\frac{CF}{Q}\qquad C_{marg}=\frac{\Delta CT}{\Delta Q}$$
+
+<Piege>
+
+Le support écrit $CT=Cvu+CF$ : il manque la quantité, $CT=Cvu\times Q+CF$.
+
+</Piege>
+
+<h2 id="seuil">2. Seuil de rentabilité</h2>
+
+Marge sur coût variable unitaire $m=p-v$. Au point mort, la marge totale couvre les coûts fixes :
+
+$$Q^*=\frac{CF}{p-v}\qquad CA^*=p\,Q^*$$
+
+<SeuilDemo />
+
+<h2 id="multicritere">3. Univers certain : choix d'un fournisseur</h2>
+
+Trois univers : <b>certain</b> (un résultat par décision), <b>aléatoire</b> (probabilités connues), <b>incertain</b> (aucune probabilité). Prix pondéré $P=p/T$ avec $T=1+\sum n_ic_i/100$ ; on retient le plus faible. Coefficients : qualité $1$, délai $0{,}75$, aléas $1{,}5$.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Fournisseur</th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th><th>f</th></tr>
+</thead>
+<tbody>
+<tr><td>Prix</td><td>190</td><td>220</td><td>210</td><td>210</td><td>247,2</td><td>220,5</td></tr>
+<tr><td>T</td><td>1,235</td><td>1,37</td><td>1,5325</td><td>1,22</td><td>1,38</td><td>1,365</td></tr>
+<tr><td>Prix pondéré</td><td>153,8</td><td>160,6</td><td><b>137,0</b></td><td>172,1</td><td>179,1</td><td>161,5</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+On choisit <b>c</b> (le support arrondit $T$ à $1{,}53$ et obtient $137{,}25$).
+
+<h2 id="aleatoire">4. Univers aléatoire</h2>
+
+États $(0{,}25 ; 0{,}75)$, gains D1 $(65 ; 40)$, D2 $(90 ; 20)$ : $E_1=46{,}25$, $E_2=37{,}5$ ; variances $117{,}2$ et $918{,}75$. D1 a la meilleure espérance et le moindre risque.
+
+<h2 id="arbre">5. Arbre de décision</h2>
+
+Carré : décision ; cercle : hasard ; on résout <b>de droite à gauche</b> (maximum aux carrés, espérance aux cercles).
+
+<Note>
+
+<b>Exercice du support</b> (solution rédigée ici ; les chiffres d'affaires de B sont pris comme recettes sans autre coût que ceux cités). Produit A (coût fixe $100\,000$, concurrents avec probabilité $0{,}7$) : $10\,000$ unités → $0{,}7\times50\,000+0{,}3\times100\,000=65\,000$ ; $20\,000$ → $-1\,000$ ; $50\,000$ → $62\,500$. Produit B (lancement $200\,000$) : si refus ($0{,}7$), remodeler vaut $0{,}9\times200\,000+0{,}1\times(-300\,000)=150\,000$, mieux que se retirer ($-200\,000$) ; $E_B=0{,}3\times500\,000+0{,}7\times150\,000=255\,000$. <b>Choix : B, et remodeler en cas de refus.</b>
+
+</Note>
+
+<h2 id="incertain">6. Univers incertain</h2>
+
+Gains E1 $(65 ; 40)$, E2 $(90 ; 20)$ :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Critère</th><th>Règle</th><th>Choix</th></tr>
+</thead>
+<tbody>
+<tr><td>Laplace</td><td>moyenne : 52,5 et 55</td><td>E2</td></tr>
+<tr><td>Wald (maximin)</td><td>meilleur des pires : 40 et 20</td><td>E1</td></tr>
+<tr><td>Maximax</td><td>meilleur des meilleurs : 65 et 90</td><td>E2</td></tr>
+<tr><td>Savage</td><td>plus petit regret maximal : 25 et 20</td><td>E2</td></tr>
+<tr><td>Hurwicz</td><td>H = (1−α) pire + α meilleur</td><td>E2 si α dépasse 4/9</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Piege>
+
+Dans le critère de Laplace, le support écrit $(90+20)/5=55$ : il faut diviser par $2$.
+
+</Piege>
+
+<CritereDemo />
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="mg5" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="mg5" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/management/cours-cours-idk.pdf" titre="Cours de management de l'entreprise" />

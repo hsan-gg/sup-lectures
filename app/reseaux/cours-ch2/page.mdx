@@ -1,0 +1,74 @@
+export const metadata = {
+  title: "Ch. 2 — Réseaux à commutation",
+  description: "Commutation de circuits, de messages, de paquets et de cellules ; modes connecté et non connecté.",
+};
+
+# Chapitre 2 — Réseaux à commutation
+
+<p className="sub">Architectures des réseaux, INDP1, période 1. D'après les diapositives du cours (2026-2027), reformulées.</p>
+
+<h2 id="pourquoi">1. Pourquoi commuter ?</h2>
+
+Relier directement toutes les stations demande $N(N-1)/2$ liaisons : coûteux, sous-utilisé, et chaque ajout impose de nouveaux supports. On relie plutôt les terminaux (<b>ETTD</b>, via un <b>ETCD</b> qui adapte le signal, comme un modem) à un sous-réseau de <b>commutateurs</b>, avec plusieurs chemins possibles.
+
+Un commutateur reçoit et stocke l'information, contrôle les erreurs (acquittement positif ou négatif), choisit la sortie (routage), met en file puis transmet.
+
+<h2 id="techniques">2. Les techniques</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Technique</th><th>Principe</th><th>Exemple</th></tr>
+</thead>
+<tbody>
+<tr><td>Circuits</td><td>lien physique dédié ; établissement, transfert, libération</td><td>téléphone</td></tr>
+<tr><td>Messages</td><td>le message entier est reçu puis retransmis (<i>store and forward</i>), sans chemin préétabli</td><td></td></tr>
+<tr><td>Paquets</td><td>message découpé, paquets acheminés indépendamment ou sur un circuit virtuel</td><td>Internet</td></tr>
+<tr><td>Cellules</td><td>paquets de taille fixe $53$ octets ($5$ d'en-tête, $48$ de données) sur circuit virtuel</td><td>ATM</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Découper en paquets améliore l'usage des liens, la fiabilité, la mémoire nécessaire dans les nœuds, le temps de réponse et l'équité.
+
+<h2 id="delai">3. Pourquoi découper : un calcul</h2>
+
+<Note>
+
+Un paquet de $240$ octets traverse deux commutateurs instantanés (donc trois liens) à $240$ octets/s. En un bloc : $3\times1=3$ s. En $5$ cellules de $48$ octets ($0{,}2$ s chacune) : la première arrive après $0{,}6$ s, les quatre suivantes à $0{,}2$ s d'intervalle, soit $1{,}4$ s (en-têtes négligés).
+
+</Note>
+
+<Thm titre="Formule">
+
+$K$ blocs identiques de durée d'émission $t$ sur $L$ liens (store and forward) : $T=(L+K-1)\,t$.
+
+</Thm>
+
+<Piege>
+
+Le support parle de « temps de propagation » : le calcul porte en réalité sur le <b>temps de transmission</b> (émission des octets) ; la propagation est ignorée.
+
+</Piege>
+
+<CommutationDemo />
+
+<h2 id="modes">4. Modes de communication</h2>
+
+<b>Connecté</b> (circuit virtuel, X.25) : établissement (chemin, ressources), transfert sur ce chemin avec acquittements, libération. Chaque nœud connaît son prédécesseur et son successeur. Avantages : routage simple, ordre et arrivée garantis, contrôle de flux. Inconvénients : temps d'établissement, peu souple face aux pannes et à la charge.
+
+<b>Non connecté</b> : aucun circuit ; les paquets sont traités séparément et peuvent suivre des chemins différents. Avantages : souplesse, pas de surcharge d'établissement. Inconvénients : aucune garantie d'arrivée ni d'ordre.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ar2" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="ar2" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/reseaux/cours-chap-1-et-2.pdf" titre="Chapitres 1 et 2" />
+
+<PdfDoc src="/pdf/p1/reseaux/cours-cellule-sdh.pdf" titre="Cellules, PDH et SDH" />

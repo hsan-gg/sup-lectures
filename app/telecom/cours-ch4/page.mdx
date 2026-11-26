@@ -1,0 +1,82 @@
+export const metadata = {
+  title: "Ch. 4 — Télétrafic et dimensionnement",
+  description: "Intensité de trafic, erlang, loi d'Erlang B, attente, efficacité des faisceaux, loi de Rigault.",
+};
+
+# Chapitre 4 — Télétrafic et dimensionnement
+
+<p className="sub">Introduction au monde digital, INDP1, période 1. D'après la partie « télétrafic » du support de Mohamed Ayadi, reformulée.</p>
+
+<h2 id="probleme">1. Le problème</h2>
+
+Avec autant de circuits que d'abonnés, on gaspille ; avec trop peu, on refuse des appels. On cherche le nombre $N$ de circuits qui garantit un taux de perte acceptable à l'<b>heure de pointe</b>.
+
+<h2 id="trafic">2. Mesurer le trafic</h2>
+
+Si $N(t)$ circuits sont occupés à l'instant $t$ :
+
+$$V=\int_0^T N(t)\,dt\qquad I=\frac VT\ \text{(erlang)}$$
+
+$I$ est le nombre moyen de circuits occupés.
+
+<Note>
+
+Cinq circuits occupés $35, 40, 35, 30$ et $25$ minutes sur une heure : $V=165$ min, $I=2{,}75$ erlangs.
+
+</Note>
+
+<h2 id="erlang">3. Erlang B (appels perdus)</h2>
+
+$$B(A,N)=\frac{A^N/N!}{\sum_{i=0}^{N}A^i/i!}\qquad B_0=1,\quad B_n=\frac{A\,B_{n-1}}{n+A\,B_{n-1}}$$
+
+La récurrence (complément) évite les factorielles.
+
+<Note>
+
+$A=4$ erlangs : $10$ circuits pour un taux de perte d'au plus $1\ \%$ ($B\approx0{,}53\ \%$ ; avec $9$, $1{,}33\ \%$) et $7$ circuits pour $10\ \%$ ($B\approx6{,}3\ \%$).
+
+</Note>
+
+<ErlangDemo />
+
+<h2 id="attente">4. Erlang C (mise en attente)</h2>
+
+Quand les appels attendent au lieu d'être refusés, avec $A<N$ :
+
+$$P_D=\frac{A^N}{N!}\left[\frac{A^N}{N!}+\Big(1-\frac AN\Big)\sum_{i=0}^{N-1}\frac{A^i}{i!}\right]^{-1}$$
+
+<h2 id="bilan">5. Trafic écoulé et perdu</h2>
+
+$\text{perdu}=A\,p$ et $\text{écoulé}=A(1-p)$ où $p$ est la probabilité de refus.
+
+<h2 id="efficacite">6. Effet de taille</h2>
+
+À qualité égale, un grand faisceau est plus efficace : $10$ circuits écoulent environ $5$ erlangs à $2\ \%$ ($0{,}5$ par circuit), $20$ circuits environ $13$ erlangs ($0{,}65$). Il est en revanche plus sensible à la surcharge : $+10\ \%$ de trafic le dégrade nettement, là où il faut $+30\ \%$ sur le petit.
+
+<Piege>
+
+Le document annonce « près de $5\ \%$ » de perte pour $14{,}3$ erlangs sur $20$ circuits : Erlang B donne environ <b>3,4 %</b>. Pour $6{,}5$ erlangs sur $10$ circuits, on trouve environ $6\ \%$ (annoncé : $5\ \%$). La tendance reste exacte.
+
+</Piege>
+
+<h2 id="rigault">7. Loi de Rigault</h2>
+
+Approximation : $N=A+k\sqrt A$.
+
+<Piege>
+
+Le document écrit $k=-10\log P_b$, ce qui donnerait $k=20$ à $1\ \%$ et $N=44$ pour $4$ erlangs. La forme cohérente est $k=-\log_{10}P_b$ (complément) : $N=4+2\times2=8$, à comparer aux $10$ d'Erlang B ; l'approximation est grossière à faible trafic.
+
+</Piege>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="dg4" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="dg4" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/telecom/cours-mohamed-ayadi-introduction-aux-telecom.pdf" titre="Support de M. Ayadi" />

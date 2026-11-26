@@ -1,0 +1,77 @@
+export const metadata = {
+  title: "Ch. 4 — Le marché du travail",
+  description: "Population active, taux d'activité et de chômage, définition du BIT, types de chômage, loi d'Okun.",
+};
+
+# Chapitre 4 — Le marché du travail
+
+<p className="sub">Macroéconomie, INDP1, période 1. D'après le cours d'Inès Moussa (2026-2027), reformulé.</p>
+
+<h2 id="population">1. Découpage de la population</h2>
+
+Population totale → population en âge de travailler (15 à 64 ans environ) → <b>actifs</b> $L=N+U$ (occupés et chômeurs) et <b>inactifs</b> (étudiants, personnes au foyer, incapacité, bénévoles).
+
+<h2 id="taux">2. Les taux</h2>
+
+$$\text{activité}=\frac{L}{\text{pop. en âge de travailler}}\qquad u=\frac{U}{L}=\frac{U}{N+U}\qquad \text{occupation (cours)}=\frac{N}{L}$$
+
+<Piege>
+
+La définition internationale usuelle du taux d'occupation (ou d'emploi) est $N$ rapporté à la <b>population en âge de travailler</b>. Le support écrit $N/L$ (soit $1-u$), puis utilise pourtant la population en âge de travailler dans l'application 1. Préciser la définition retenue à l'examen.
+
+</Piege>
+
+<h2 id="bit">3. Le chômeur au sens du BIT</h2>
+
+Trois conditions <b>simultanées</b> : sans emploi (pas une heure travaillée la semaine de référence), disponible sous 15 jours, en recherche active le mois précédent (ou emploi trouvé commençant sous 3 mois).
+
+<h2 id="types">4. Types de chômage</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Type</th><th>Cause</th></tr>
+</thead>
+<tbody>
+<tr><td>frictionnel (naturel)</td><td>délai entre deux emplois</td></tr>
+<tr><td>conjoncturel (keynésien)</td><td>demande globale en baisse</td></tr>
+<tr><td>structurel</td><td>qualifications inadaptées aux besoins</td></tr>
+<tr><td>technique</td><td>arrêt temporaire dans une entreprise</td></tr>
+<tr><td>saisonnier</td><td>tourisme, agriculture</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Tunisie, 2ᵉ trimestre 2026 (INS, cité par le cours) : chômage $14{,}9\ \%$, jeunes de 15 à 24 ans $35{,}4\ \%$, diplômés du supérieur $26{,}6\ \%$. Facteurs : inadéquation formation-emploi, croissance faible, disparités régionales.
+
+<h2 id="applications">5. Applications</h2>
+
+<Note>
+
+<b>1.</b> Âge de travailler $60$ M, occupés $37{,}5$, chômeurs $4{,}5$ : $L=42$, activité $70\ \%$, $u=4{,}5/42\approx10{,}71\ \%$, non-emploi $=22{,}5/60=37{,}5\ \%$.
+
+</Note>
+
+<Note>
+
+<b>2.</b> Population $60$ M, $68\ \%$ en âge de travailler ($40{,}8$), $18\ \%$ de ceux-ci inactifs ($7{,}344$), $12$ M occupés : $L=33{,}456$, $U=21{,}456$, $u\approx64{,}13\ \%$ (valeur d'exercice), activité $82\ \%$.
+
+</Note>
+
+<TravailDemo />
+
+<h2 id="okun">6. Loi d'Okun</h2>
+
+Relation empirique <b>inverse</b> entre la croissance du PIB et la variation du chômage : plus de production, plus d'embauches, moins de chômage.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ec4" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="ec4" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/macro/cours-chap-4.pdf" titre="Chapitre 4" />

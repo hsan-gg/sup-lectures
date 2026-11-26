@@ -1,0 +1,24 @@
+export const metadata = {
+  title: "Résumé du chapitre 2 — Réseaux à commutation",
+  description: "Méthodes, pièges et quiz : réseaux à commutation.",
+};
+
+# Résumé du chapitre 2 — Réseaux à commutation
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Délai store and forward : $(L+K-1)t$ avec $L$ liens et $K$ blocs.
+2. Mode connecté : citer les trois phases.
+3. Comparer les techniques sur : chemin dédié, découpage, ordre, ressources réservées.
+
+<CommutationDemo />
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Compter les commutateurs au lieu des liens ($L=$ commutateurs $+1$).
+- Confondre circuit virtuel et circuit physique.
+- Confondre transmission et propagation.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ar2" />

@@ -2,7 +2,8 @@
 
 Usage : python3 scripts/import-p1.py "~/Documents/supcom-drive/semestre 1/P1"
 Les PDF sont compressés dans public/pdf/p1/, les pages écrites dans app/<slug>/
-et la navigation dans lib/nav-p1.ts. Les pages cours-ch*.mdx écrites à la main sont conservées.
+et la navigation dans lib/nav-p1.ts. Les pages cours-ch* et resume-ch* écrites à la main sont conservées
+(vérifier ensuite le texte d'accueil de la matière, régénéré).
 """
 import json
 import re
@@ -20,7 +21,6 @@ ROOT = Path(__file__).resolve().parent.parent
 SUBJECTS = {
     "Mathématiques pour les TIC": ("maths-tic", "Mathématiques pour les TIC", "∫"),
     "Probabilités et processus aléatoires": ("proba-p1", "Probabilités et processus", "🎯"),
-    "Algorithmique et structures de données Avancées": ("algo-p1", "Algorithmique avancée", "🧮"),
     "Circuits et Systèmes Numériques": ("circuits-p1", "Circuits et systèmes", "🔋"),
     "Hyperfréquences": ("hf", "Hyperfréquences", "〰️"),
     "Architectures et Fonctions des Réseaux de Télécommunication": ("reseaux", "Architectures des réseaux", "🛰️"),
@@ -98,6 +98,15 @@ def write_page(slug, path, title, description, body):
     page.write_text(mdx(title, description, body))
 
 
+def written_page(slug, directory, group):
+    """Entrée de navigation d'une page rédigée à la main."""
+    text = (ROOT / "app" / slug / directory / "page.mdx").read_text()
+    heading = re.search(r'title: "([^"]+)"', text)[1]
+    label = f"Ch. {directory.rsplit('ch', 1)[1]}"
+    return {"href": f"/{slug}/{directory}", "label": label, "title": heading, "group": group,
+            **({"track": True} if group == "Cours" else {})}
+
+
 def build(folder, source):
     slug, name, icon = SUBJECTS[folder]
     jobs, skipped = [], []
@@ -142,13 +151,13 @@ def build(folder, source):
 
     written = sorted(p.parent.name for p in (ROOT / "app" / slug).glob("cours-ch[0-9]*/page.mdx"))
     nav = [{"href": f"/{slug}", "label": "Accueil", "title": name, "group": "Accueil"}]
-    for directory in written:
-        text = (ROOT / "app" / slug / directory / "page.mdx").read_text()
-        heading = re.search(r'title: "([^"]+)"', text)[1]
-        nav.append({"href": f"/{slug}/{directory}", "label": heading.split(" — ")[0], "title": heading, "group": "Cours", "track": True})
+    nav.extend(written_page(slug, d, "Cours") for d in written)
 
+    summaries = sorted(p.parent.name for p in (ROOT / "app" / slug).glob("resume-ch[0-9]*/page.mdx"))
     cards = []
     for group in GROUPS:
+        if group == "Résumés":
+            nav.extend(written_page(slug, d, "Résumés") for d in summaries)
         items = pages[group]
         if not items:
             continue

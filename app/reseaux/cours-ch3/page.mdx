@@ -1,0 +1,64 @@
+export const metadata = {
+  title: "Ch. 3 — Modèles et protocoles",
+  description: "Règles de communication, méthodes d'accès, modèle OSI et modèle TCP/IP, encapsulation.",
+};
+
+# Chapitre 3 — Modèles et protocoles
+
+<p className="sub">Architectures des réseaux, INDP1, période 1. D'après les diapositives du cours (2026-2027), reformulées.</p>
+
+<h2 id="regles">1. Les règles d'une communication</h2>
+
+Source, destination et canal ; un <b>protocole</b> fixe les règles : <b>codage</b> (bits vers signaux du support), <b>format et encapsulation</b> (adresses ajoutées autour des données), <b>taille</b> (unités trop courtes ou trop longues rejetées), <b>synchronisation</b> (contrôle de flux, délai de réponse, méthode d'accès). Remise : monodiffusion (un à un), multidiffusion (un à un groupe), diffusion (un à tous).
+
+<h2 id="acces">2. Méthodes d'accès</h2>
+
+- <b>Aléatoires</b> : ALOHA (on émet ; en cas de collision on réessaie après un délai aléatoire), ALOHA en tranches, CSMA (écouter avant d'émettre : moins de collisions, pas zéro). <b>CSMA/CD</b> (Ethernet) écoute pendant l'émission, abandonne et brouille en cas de collision ; <b>CSMA/CA</b> (Wi-Fi) cherche à l'éviter.
+- <b>Déterministe</b> : le <b>jeton</b> circule ; seul celui qui le prend libre émet ; le destinataire copie le message et acquitte ; l'émetteur libère le jeton. Aucune collision.
+
+<h2 id="couches">3. Pourquoi des couches ?</h2>
+
+Un modèle en couches aide la conception des protocoles, l'interopérabilité entre constructeurs, les évolutions et donne un vocabulaire commun. Fonctions des protocoles : adressage, fiabilité, contrôle de flux, séquencement, détection d'erreurs, interface applicative. Normalisation : IETF, IEEE, ISO.
+
+La couche $N$ offre un <b>service</b> à la couche $N+1$ (à l'interface, le point d'accès au service) et dialogue avec la couche $N$ distante par un <b>protocole</b>.
+
+<h2 id="osi">4. Modèle OSI</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>N°</th><th>Couche</th><th>Rôle principal</th><th>Exemples</th></tr>
+</thead>
+<tbody>
+<tr><td>7</td><td>Application</td><td>services aux applications</td><td>HTTP, SMTP, FTP</td></tr>
+<tr><td>6</td><td>Présentation</td><td>format, compression, chiffrement</td><td></td></tr>
+<tr><td>5</td><td>Session</td><td>dialogue, points de reprise</td><td></td></tr>
+<tr><td>4</td><td>Transport</td><td>bout en bout : segmentation, multiplexage, erreurs, flux, ordre</td><td>TCP, UDP</td></tr>
+<tr><td>3</td><td>Réseau</td><td>adressage, routage, interconnexion</td><td>IP, X.25</td></tr>
+<tr><td>2</td><td>Liaison</td><td>trames, acquittements, CRC, flux</td><td>HDLC, LLC, MAC</td></tr>
+<tr><td>1</td><td>Physique</td><td>bits, signaux, codage de ligne, connecteurs</td><td>Manchester, NRZ, 4B/5B</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="pdu">5. Encapsulation</h2>
+
+Données → <b>segment</b> (transport) → <b>paquet</b> (réseau) → <b>trame</b> (liaison) → <b>bits</b> (physique). La segmentation permet le multiplexage et ne retransmet que les morceaux perdus, au prix d'en-têtes et de complexité.
+
+<EncapsulationDemo />
+
+<h2 id="tcpip">6. TCP/IP face à OSI</h2>
+
+TCP/IP est un modèle <b>de protocoles</b> à quatre couches : Application (OSI 5 à 7), Transport (4), Internet (3), Accès réseau (1 et 2). OSI est un modèle <b>de référence</b> : il dit quoi faire à chaque couche, pas comment.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ar3" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="ar3" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/reseaux/cours-chap-3-et-4.pdf" titre="Chapitres 3 et 4" />

@@ -299,7 +299,59 @@ export const anglais: Subject = {
   ],
 };
 
-export const subjects: Subject[] = [signal, proba, ip, cisco, circuits, antennes, so, cprog, algo, anglais, ...subjectsP1];
+export const algoP1: Subject = {
+  slug: "algo-p1",
+  name: "Algorithmique avancée",
+  pages: [
+    { href: "/algo-p1", label: "Accueil", title: "Algorithmique avancée", group: "Accueil" },
+    { href: "/algo-p1/cours-ch1", label: "Ch. 1", title: "Ch. 1 — Notions de base", group: "Cours", track: true },
+    { href: "/algo-p1/cours-ch2", label: "Ch. 2", title: "Ch. 2 — Chaînes et tableaux", group: "Cours", track: true },
+    { href: "/algo-p1/cours-ch3", label: "Ch. 3", title: "Ch. 3 — Procédures et fonctions", group: "Cours", track: true },
+    { href: "/algo-p1/cours-ch4", label: "Ch. 4", title: "Ch. 4 — Récursivité", group: "Cours", track: true },
+    { href: "/algo-p1/cours-ch5", label: "Ch. 5", title: "Ch. 5 — Enregistrements", group: "Cours", track: true },
+    { href: "/algo-p1/cours-ch6", label: "Ch. 6", title: "Ch. 6 — Fichiers", group: "Cours", track: true },
+    { href: "/algo-p1/td1", label: "TD 1", title: "TD 1 — Instructions algorithmiques", group: "TD" },
+    { href: "/algo-p1/td2", label: "TD 2", title: "TD 2 — Tableaux, matrices, sous-programmes", group: "TD" },
+    { href: "/algo-p1/td3", label: "TD 3", title: "TD 3 — Récursivité", group: "TD" },
+    { href: "/algo-p1/td4", label: "TD 4", title: "TD 4 — Enregistrements", group: "TD" },
+    { href: "/algo-p1/td5", label: "TD 5", title: "TD 5 — Fichiers", group: "TD" },
+    { href: "/algo-p1/examens", label: "Tous les examens", title: "Examens", group: "Examens" },
+    { href: "/algo-p1/exam-2025", label: "DS 2025", title: "DS du 22 octobre 2025", group: "Examens" },
+    { href: "/algo-p1/exam-2024", label: "DS 2024", title: "DS du 23 octobre 2024", group: "Examens" },
+    { href: "/algo-p1/exam-2021", label: "DS 2021", title: "DS du 27 octobre 2021", group: "Examens" },
+    { href: "/algo-p1/exam-2020", label: "DS 2020", title: "DS du 30 novembre 2020", group: "Examens" },
+    { href: "/algo-p1/exam-2017", label: "DS 2017", title: "DS du 25 octobre 2017", group: "Examens" },
+    { href: "/algo-p1/exam-2016", label: "DS 2016", title: "DS du 18 octobre 2016", group: "Examens" },
+    { href: "/algo-p1/resume-ch1", label: "Ch. 1", title: "Résumé du chapitre 1 — Notions de base", group: "Résumés" },
+    { href: "/algo-p1/resume-ch2", label: "Ch. 2", title: "Résumé du chapitre 2 — Chaînes et tableaux", group: "Résumés" },
+    { href: "/algo-p1/resume-ch3", label: "Ch. 3", title: "Résumé du chapitre 3 — Procédures et fonctions", group: "Résumés" },
+    { href: "/algo-p1/resume-ch4", label: "Ch. 4", title: "Résumé du chapitre 4 — Récursivité", group: "Résumés" },
+    { href: "/algo-p1/resume-ch5", label: "Ch. 5", title: "Résumé du chapitre 5 — Enregistrements", group: "Résumés" },
+    { href: "/algo-p1/resume-ch6", label: "Ch. 6", title: "Résumé du chapitre 6 — Fichiers", group: "Résumés" },
+  ],
+};
+
+export const droit: Subject = {
+  slug: "droit",
+  name: "Droit des affaires",
+  pages: [
+    { href: "/droit", label: "Accueil", title: "Droit des affaires", group: "Accueil" },
+    { href: "/droit/cours-ch1", label: "Ch. 1", title: "Ch. 1 — Introduction au droit des affaires", group: "Cours", track: true },
+    { href: "/droit/cours-ch2", label: "Ch. 2", title: "Ch. 2 — Contrats et responsabilité", group: "Cours", track: true },
+    { href: "/droit/cours-ch3", label: "Ch. 3", title: "Ch. 3 — Commerçant et fonds de commerce", group: "Cours", track: true },
+    { href: "/droit/cours-ch4", label: "Ch. 4", title: "Ch. 4 — Les sociétés commerciales", group: "Cours", track: true },
+    { href: "/droit/cours-ch5", label: "Ch. 5", title: "Ch. 5 — Les entreprises en difficulté", group: "Cours", track: true },
+    { href: "/droit/cours-ch6", label: "Ch. 6", title: "Ch. 6 — Droit du numérique et propriété intellectuelle", group: "Cours", track: true },
+    { href: "/droit/resume-ch1", label: "Ch. 1", title: "Résumé du chapitre 1 — Introduction au droit des affaires", group: "Résumés" },
+    { href: "/droit/resume-ch2", label: "Ch. 2", title: "Résumé du chapitre 2 — Contrats et responsabilité", group: "Résumés" },
+    { href: "/droit/resume-ch3", label: "Ch. 3", title: "Résumé du chapitre 3 — Commerçant et fonds de commerce", group: "Résumés" },
+    { href: "/droit/resume-ch4", label: "Ch. 4", title: "Résumé du chapitre 4 — Les sociétés commerciales", group: "Résumés" },
+    { href: "/droit/resume-ch5", label: "Ch. 5", title: "Résumé du chapitre 5 — Les entreprises en difficulté", group: "Résumés" },
+    { href: "/droit/resume-ch6", label: "Ch. 6", title: "Résumé du chapitre 6 — Droit du numérique et propriété intellectuelle", group: "Résumés" },
+  ],
+};
+
+export const subjects: Subject[] = [signal, proba, ip, cisco, circuits, antennes, so, cprog, algo, anglais, droit, algoP1, ...subjectsP1];
 
 export type Period = {
   id: string;
@@ -309,7 +361,7 @@ export type Period = {
 
 /** Un `slug` indique une matière disponible ; sans slug, la tuile est « bientôt ». */
 export const periods: Period[] = [
-  { id: "s1p1", label: "S1 · P1", subjects: tilesP1 },
+  { id: "s1p1", label: "S1 · P1", subjects: [{ name: "Algorithmique avancée", slug: "algo-p1", icon: "🧮" }, ...tilesP1] },
   {
     id: "s1p2",
     label: "S1 · P2",
@@ -323,6 +375,7 @@ export const periods: Period[] = [
       { name: "Algorithmique", slug: "algo", icon: "🧩" },
       { name: "Programmation C", slug: "c", icon: "{ }" },
       { name: "Anglais", slug: "anglais", icon: "Aa" },
+      { name: "Droit des affaires", slug: "droit", icon: "⚖️" },
       { name: "CCNA 1 (Cisco)", slug: "cisco", icon: "🔌" },
     ],
   },

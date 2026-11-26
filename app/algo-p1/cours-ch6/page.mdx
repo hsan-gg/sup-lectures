@@ -1,0 +1,115 @@
+export const metadata = {
+  title: "Ch. 6 — Fichiers",
+  description: "Fichiers texte et fichiers typés : modes d'ouverture, lecture, écriture, fin de fichier, accès séquentiel et direct, mise à jour.",
+};
+
+# Chapitre 6 — Les fichiers
+
+<p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1, 2026-2027), chapitre 6. Les données en mémoire centrale sont volatiles ; un fichier les conserve sur disque, SSD ou clé flash entre deux exécutions.</p>
+
+<h2 id="types">1. Deux types de fichiers</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Critère</th>
+<th>Fichier texte</th>
+<th>Fichier binaire (typé, formaté)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Contenu</td><td>caractères en lignes</td><td>blocs (enregistrements) de même type</td></tr>
+<tr><td>Lisible dans un éditeur</td><td>oui</td><td>non</td></tr>
+<tr><td>Accès</td><td>séquentiel seulement</td><td>séquentiel et direct</td></tr>
+<tr><td>Taille d'un élément</td><td>variable (longueur de ligne)</td><td>fixe (taille du type)</td></tr>
+<tr><td>Déclaration</td><td>`f : texte`</td><td>`Type F = Fichier de enregistrement`</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+
+Un fichier est une collection de données de même nature, de taille indéfinie (limitée par le disque) et de durée de vie supérieure à l'exécution.
+
+<h2 id="texte">2. Fichiers texte</h2>
+
+`f ← Ouvrir("chemin\\nom", "mode")` avec le mode `"r"` (lecture ; erreur si le fichier n'existe pas), `"w"` (écriture ; crée ou <b>écrase</b>) ou `"a"` (ajout en fin). `Ecrire(f, v)` écrit sans changer de ligne, `Ecrire_nl(f, v)` écrit puis passe à la ligne ; `Lire(f, v)` lit une donnée, `Lire_nl(f, v)` lit la ligne puis passe à la suivante ; `Fin_fichier(f)` est vrai si la tête est à la fin (à tester avant chaque lecture) ; `Fermer(f)` libère la ressource et garantit l'enregistrement.
+
+```text
+f ← Ouvrir("fichier.txt", "r")
+Tant que non Fin_fichier(f) faire
+   Lire_nl(f, ch)          // puis traiter ch
+Fin tant que
+Fermer(f)
+```
+
+Un fichier se passe toujours <b>par adresse</b> (`@f`) à un module ; celui qui l'ouvre le ferme. Applications : afficher les lignes de `message.txt` ; compter les lettres de `paragraphe.txt` (fonction `lettres` par ligne, `lettres("xyz 20!") = 3`) ; créer `carres.txt` (carrés de $1$ à $n$ en mode `"w"`, puis leur somme en mode `"a"`).
+
+<h2 id="types2">3. Fichiers typés</h2>
+
+Suite de blocs de même taille $t$ ; le <b>pointeur</b> (tête) est la position du prochain bloc lu ou écrit, la première position est $0$ ; le bloc de position $p$ commence à l'octet $p\times t$ : c'est ce qui permet l'accès direct. Exemple : `Élève = (nom : chaîne[20], moy : réel)` de $24$ octets (illustratif) : l'élève de position $2$ commence à l'octet $48$, celui de position $100$ à l'octet $2400$.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Rôle</th>
+<th>Fichier inexistant</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>`"rb"`</td><td>lecture</td><td>erreur</td></tr>
+<tr><td>`"rb+"`</td><td>lecture et écriture (mise à jour)</td><td>erreur</td></tr>
+<tr><td>`"wb"`</td><td>écriture, ancien contenu écrasé</td><td>créé</td></tr>
+<tr><td>`"ab"`</td><td>écriture en fin</td><td>créé</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+
+Opérations : `Lire(f, obj)`, `Ecrire(f, obj)` (la tête avance de $1$), `Taille_fichier(f)` (nombre de blocs), `Positionner(f, p)` (avec $p\in[0,\text{Taille}-1]$), `Fin_fichier(f)`. <b>Mise à jour du bloc $p$ :</b> `Positionner(f, p)`, `Lire(f, e)` (la tête passe en $p+1$), modifier `e`, <b>`Positionner(f, p)` de nouveau</b>, `Ecrire(f, e)` : sans le second `Positionner`, on écraserait le bloc $p+1$.
+
+<h2 id="pseudo">4. Algorithmes en pseudo-code</h2>
+
+```text
+// Mise à jour en place du bloc de position p (positions à partir de 0)
+Procédure MajMoyenne (nom_physique : chaîne ; p : entier ; m : réel)
+Variables F : Fichier de Eleve ; e : Eleve
+Début
+   ouvrir(F, nom_physique, "lecture et écriture")
+   positionner(F, p)
+   lire(F, e)
+   e.moyenne ← m
+   positionner(F, p)        // la lecture a avancé la tête : revenir
+   écrire(F, e)
+   fermer(F)
+Fin
+```
+
+<Piege>
+
+`lettres` ne compte pas les lettres accentuées (`é`, `è`, `à`), le test ne couvrant que `A`–`Z` et `a`–`z`. Le cours le signale lui-même ; les valeurs de $20$ et $4$ octets de l'exemple sont illustratives : la taille réelle d'un champ dépend du langage et de la machine (l'alignement en mémoire peut l'augmenter).
+
+</Piege>
+
+
+<FichierDemo />
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="al6" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="al6" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/algo/cours/chap6.pdf" titre="Cours : chapitre 6, les fichiers (31 pages)" />
+
+</Ressources>

@@ -13,10 +13,16 @@ import { ciscoPrep } from "@/content/quiz/ciscoprep";
 import { circuitsQuiz } from "@/content/quiz/circuits";
 import { antennesQuiz } from "@/content/quiz/antennes";
 import { soQuiz } from "@/content/quiz/so";
+import { mathsQuiz } from "@/content/quiz/mathstic";
+import { reseauxQuiz } from "@/content/quiz/reseaux";
+import { macroQuiz } from "@/content/quiz/macro";
+import { telecomQuiz } from "@/content/quiz/telecom";
+import { managementQuiz } from "@/content/quiz/management";
+import { droitQuiz } from "@/content/quiz/droit";
 import { cQuiz } from "@/content/quiz/cprog";
 import { ip1 } from "@/content/quiz/ip1";
 import { ip2 } from "@/content/quiz/ip2";
 import { ip3 } from "@/content/quiz/ip3";
 import { ip4 } from "@/content/quiz/ip4";
 
-export const quizzes: Record<string, QuizData> = { ch1, ch2, ch3, ch4, pr1, pr2, pr3, pr4, pr5, ip1, ip2, ip3, ip4, ...cisco, ...ciscoPrep, ...circuitsQuiz, ...antennesQuiz, ...soQuiz, ...cQuiz };
+export const quizzes: Record<string, QuizData> = { ch1, ch2, ch3, ch4, pr1, pr2, pr3, pr4, pr5, ip1, ip2, ip3, ip4, ...cisco, ...ciscoPrep, ...circuitsQuiz, ...antennesQuiz, ...soQuiz, ...cQuiz, ...droitQuiz, ...managementQuiz, ...telecomQuiz, ...macroQuiz, ...reseauxQuiz, ...mathsQuiz };

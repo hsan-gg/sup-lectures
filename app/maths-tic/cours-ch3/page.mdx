@@ -1,0 +1,84 @@
+export const metadata = {
+  title: "Ch. 3 — Produit de convolution",
+  description: "Définition, propriétés algébriques, convolution dans L1 et L2, régularisation.",
+};
+
+# Chapitre 3 — Produit de convolution
+
+<p className="sub">Mathématiques pour les TIC, INDP1, période 1. D'après le support de S. Najeh et Z. Ben Jemaa (2020-2021), reformulé.</p>
+
+<h2 id="definition">1. Définition</h2>
+
+<Def titre="Convolution">
+
+Pour $f,g$ mesurables sur $\mathbb R$, quand l'intégrale a un sens : $\displaystyle(f*g)(x)=\int_{\mathbb R}f(x-y)\,g(y)\,dy$.
+
+</Def>
+
+Interprétation : on retourne une fonction, on la translate de $x$, et on intègre le produit avec l'autre.
+
+<ConvolutionDemo />
+
+<h2 id="proprietes">2. Propriétés algébriques</h2>
+
+Sous réserve d'existence :
+
+- commutativité : $f*g=g*f$ ;
+- distributivité : $f*(g+h)=f*g+f*h$ ;
+- associativité : $f*(g*h)=(f*g)*h$ ;
+- invariance par décalage : $f*g(\cdot-x_0)=f(\cdot-x_0)*g=(f*g)(\cdot-x_0)$.
+
+<Piege>
+
+La notation $f(x)*g(x-x_0)$ du support est un abus : on convole des <b>fonctions</b> ; le résultat est $(f*g)(x-x_0)$.
+
+</Piege>
+
+<h2 id="lp">3. Convolution dans les espaces $L^p$</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>$f$</th><th>$g$</th><th>$f*g$</th><th>Inégalité</th></tr>
+</thead>
+<tbody>
+<tr><td>$L^1$</td><td>$L^1$</td><td>définie p.p., dans $L^1$</td><td>$\|f*g\|_1\le\|f\|_1\|g\|_1$</td></tr>
+<tr><td>$L^2$</td><td>$L^2$</td><td>définie partout, continue, bornée</td><td>$\|f*g\|_\infty\le\|f\|_2\|g\|_2$</td></tr>
+<tr><td>$L^1$</td><td>$L^2$</td><td>définie p.p., dans $L^2$</td><td>$\|f*g\|_2\le\|f\|_1\|g\|_2$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+La ligne $L^2*L^2$ vient de l'inégalité de Cauchy-Schwarz : $|(f*g)(x)|\le\int|f(x-y)|\,|g(y)|\,dy\le\|f\|_2\|g\|_2$. La ligne $L^1*L^1$ vient de Fubini-Tonelli : $\int|f*g|\le\int|g(y)|\int|f(x-y)|\,dx\,dy$.
+
+<h2 id="regularisation">4. Régularisation</h2>
+
+<Thm>
+
+Si $f\in L^1$ et $g\in C^n$ avec $g^{(k)}$ bornées pour $k=0,\dots,n$, alors $f*g\in C^n$ et $(f*g)^{(n)}=f*g^{(n)}$.
+
+</Thm>
+
+La convolution hérite de la fonction la plus régulière : c'est une dérivation sous l'intégrale (chapitre 2).
+
+<h2 id="exemple">5. Exemple à savoir refaire</h2>
+
+<Note>
+
+$\Pi=\chi_{[-1/2,1/2]}$. $(\Pi*\Pi)(x)$ est la longueur du recouvrement de deux intervalles de longueur $1$ décalés de $x$ : c'est le triangle $\max(0,1-|x|)$, d'intégrale $1=\|\Pi\|_1^2$.
+
+</Note>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="mt3" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="mt3" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/maths-tic/cours-cours-sameh-najeh.pdf" titre="Support de S. Najeh et Z. Ben Jemaa" />
+
+<PdfDoc src="/pdf/p1/maths-tic/cours-convolution.pdf" titre="Convolution" />

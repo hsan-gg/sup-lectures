@@ -1,0 +1,122 @@
+export const metadata = {
+  title: "Ch. 4 — Récursivité",
+  description: "Principes de la récursivité, pile d'exécution, types de récursivité, factorielle, somme, parité, Fibonacci, Ackermann, comparaison avec l'itération.",
+};
+
+# Chapitre 4 — Récursivité
+
+<p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1, 2026-2027), chapitre 4.</p>
+
+<h2 id="definition">1. Définition et principes</h2>
+
+Une procédure ou fonction est <b>récursive</b> si elle s'appelle elle-même. Trois éléments : un <b>cas de base</b> (point terminal) qui renvoie directement une valeur, un <b>cas récursif</b> appelé sur un problème plus petit, et une <b>progression</b> qui garantit qu'on se rapproche du cas de base. Exemple : `Fact(n)` retourne $1$ si $n=0$, sinon `n * Fact(n-1)`. Le point terminal peut être caché (la procédure récursive `Saisie(@N)` ne fait rien quand $2\le N\le100$).
+
+<h2 id="pile">2. Pile d'exécution</h2>
+
+Chaque appel empile ses paramètres et variables locales (pile <b>LIFO</b>) ; le dernier appel démarré finit le premier. Pour `Fact(5)` : on empile $5\times\text{Fact}(4)$, …, $1\times\text{Fact}(0)$ ; `Fact(0)` retourne $1$ puis la pile se vide : $1,1,2,6,24,120$.
+
+<h2 id="types">3. Types de récursivité</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>directe (simple)</td><td>le module s'appelle lui-même</td><td>`Parite(N-2)`</td></tr>
+<tr><td>indirecte (croisée, mutuelle)</td><td>`P1` appelle `P2` qui appelle `P1`</td><td>`Pair(N)` et `Impair(N)`</td></tr>
+<tr><td>multiple</td><td>plusieurs appels récursifs dans le corps</td><td>Fibonacci</td></tr>
+<tr><td>imbriquée</td><td>un appel récursif dans les paramètres d'un autre</td><td>Ackermann</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+
+Applications du cours : somme des $N$ premiers entiers (itérative, récursive `N + Somme(N-1)`, ou avec un compteur `Somme(N, i)` appelée en `Somme(N, 1)`), parité d'un entier, suite de Fibonacci ($U_1=0$, $U_2=1$, $U_n=U_{n-1}+U_{n-2}$), fonction d'Ackermann-Péter.
+
+<h2 id="comparaison">4. Récursivité contre itération</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Itération</th>
+<th>Récursivité</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Principe</td><td>répète des instructions jusqu'à la condition de contrôle</td><td>la fonction s'appelle ; cas de base obligatoire</td></tr>
+<tr><td>Pile</td><td>aucune</td><td>un cadre par appel</td></tr>
+<tr><td>Vitesse, mémoire</td><td>rapide, mémoire constante</td><td>plus lente, mémoire proportionnelle à la profondeur</td></tr>
+<tr><td>Boucle infinie</td><td>CPU à 100 %</td><td>récursion infinie : débordement de pile</td></tr>
+<tr><td>Code</td><td>plus long</td><td>plus court, plus lisible, plus facile à prouver</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+
+À éviter quand la rapidité est critique ; certains langages (Fortran, Basic, Cobol, langages machine) ne la permettent pas.
+
+<h2 id="pseudo">5. Algorithmes en pseudo-code</h2>
+
+```text
+Fonction Fact (n : entier) : entier
+Début
+   Si n = 0 Alors retourner 1
+   Sinon retourner n * Fact(n - 1) Finsi
+Fin
+
+Fonction Pair (n : entier) : booléen          // récursivité croisée, n ≥ 0
+Début
+   Si n = 0 Alors retourner Vrai
+   Sinon retourner Impair(n - 1) Finsi
+Fin
+Fonction Impair (n : entier) : booléen
+Début
+   Si n = 0 Alors retourner Faux
+   Sinon retourner Pair(n - 1) Finsi
+Fin
+
+Fonction Fibo (n : entier) : entier           // U1 = 0, U2 = 1
+Début
+   Si n = 1 Alors retourner 0
+   Sinon Si n = 2 Alors retourner 1
+   Sinon retourner Fibo(n - 1) + Fibo(n - 2) Finsi Finsi
+Fin
+
+Fonction Ackermann (m, n : entier) : entier   // récursivité imbriquée
+Début
+   Si m = 0 Alors retourner n + 1
+   Sinon Si n = 0 Alors retourner Ackermann(m - 1, 1)
+   Sinon retourner Ackermann(m - 1, Ackermann(m, n - 1)) Finsi Finsi
+Fin
+```
+
+<b>Coût de Fibonacci récursif :</b> le nombre d'appels pour `fib(n)` vaut $a(n)=1+a(n-1)+a(n-2)$ avec $a(1)=a(2)=1$ : $1,1,3,5,9,15,\dots$ (vérifié). `fib(5)` fait donc $9$ appels, dont deux fois `fib(3)` : la version itérative est bien meilleure.
+
+<PileAppelsDemo />
+
+<FiboDemo />
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+
+<Quiz id="al4" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="al4" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="/pdf/algo/cours/chap4.pdf" titre="Cours : chapitre 4, récursivité (51 pages)" />
+
+</Ressources>

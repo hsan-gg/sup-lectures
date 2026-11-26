@@ -1,0 +1,28 @@
+export const metadata = {
+  title: "Résumé du chapitre 4 — Contrôle d'erreur et de flux",
+  description: "Méthodes, pièges et quiz : contrôle d'erreur et de flux.",
+};
+
+# Résumé du chapitre 4 — Contrôle d'erreur et de flux
+
+<h2 id="methodes">Méthodes</h2>
+
+1. CRC : ajouter autant de zéros que le degré de G, diviser par OU exclusif, coller le reste.
+2. VRC + LRC : repérer la ligne et la colonne fautives.
+3. Efficacité : calculer $a=t_p/t_t$ puis $W/(1+2a)$.
+4. Rejet total ou sélectif : comparer retransmissions et tampons.
+
+<CrcDemo />
+
+<FenetreDemo />
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Soustraire avec retenue dans la division CRC : c'est un OU exclusif.
+- Ajouter k+1 zéros au lieu de k.
+- Croire qu'un reste nul garantit l'absence d'erreur.
+- Croire que la parité détecte deux erreurs sur le même caractère.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ar4" />

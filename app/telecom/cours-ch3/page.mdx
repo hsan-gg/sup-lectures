@@ -1,0 +1,79 @@
+export const metadata = {
+  title: "Ch. 3 — Panorama des réseaux",
+  description: "Téléphonie fixe et mobile, réseau d'accès et de transport, xDSL, MIC, PDH, SDH, réseaux privés.",
+};
+
+# Chapitre 3 — Panorama des réseaux
+
+<p className="sub">Introduction au monde digital, INDP1, période 1. D'après le support de Mohamed Ayadi « Les réseaux de télécommunication », reformulé. Les débits et normes sont ceux de ce document, assez ancien.</p>
+
+<h2 id="fixe">1. Téléphonie fixe</h2>
+
+Réseau arborescent, une paire de cuivre par abonné : <b>poste</b> → branchement → <b>point de concentration</b> (7 ou 14 paires) → distribution → <b>sous-répartiteur</b> (structure souple) → transport → <b>répartiteur général</b> au central. En structure rigide, le point de concentration est relié directement au répartiteur.
+
+L'<b>autocommutateur</b> aiguille et concentre le trafic : unités de raccordement, réseau de connexion, organes de commande, traitement central. Commutation spatiale (électromécanique) puis <b>temporelle</b> (numérique). Les centres sont hiérarchisés sur 2 à 5 niveaux ; la signalisation n° 7 pilote l'établissement.
+
+<h2 id="mobile">2. Téléphonie mobile et sans fil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Système</th><th>Repères</th></tr>
+</thead>
+<tbody>
+<tr><td>DECT</td><td>sans-fil, 1,88 à 1,90 GHz, 24 intervalles (12 par sens), duplex temporel, voix à 32 kbit/s</td></tr>
+<tr><td>GSM</td><td>890 à 915 MHz (montant), 935 à 960 MHz (descendant), parole à 13 kbit/s, carte SIM</td></tr>
+<tr><td>DCS 1800</td><td>variante du GSM à 1800 MHz, pour les zones denses</td></tr>
+<tr><td>GPRS</td><td>données par paquets, environ 144 kbit/s annoncés</td></tr>
+<tr><td>UMTS</td><td>144 kbit/s à 2 Mbit/s, multimédia</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Piege>
+
+Le document développe DCS en « Digital Cordless System » : il s'agit du <b>Digital Cellular System</b> 1800, un système cellulaire (complément hors support).
+
+</Piege>
+
+<h2 id="acces">3. Accès et transport</h2>
+
+Le réseau <b>d'accès</b> dessert chaque abonné ; le réseau de <b>transport</b> porte voix et données à l'échelle nationale et internationale. Accès : satellite, radio, courant porteur, <b>xDSL</b>, hybride fibre-coaxial (HFC), fibre jusqu'au domicile (FTTH).
+
+<b>ADSL / DMT</b> : la bande de $30$ kHz à $1{,}1$ MHz est découpée en $256$ sous-porteuses d'environ $4{,}3$ kHz, chacune chargée selon la qualité de son canal, sans gêner le téléphone.
+
+<h2 id="mic">4. MIC et PDH</h2>
+
+Voix : $8000$ échantillons/s sur $8$ bits, soit $64$ kbit/s. Trame <b>E1</b> : $32$ intervalles de $8$ bits, $8000$ fois par seconde, $2{,}048$ Mbit/s ; IT0 pour la synchronisation, IT16 pour la signalisation, $30$ voies utiles. Trame <b>T1</b> (Amérique du Nord) : $24\times8+1=193$ bits, soit $1{,}544$ Mbit/s.
+
+<TrameDemo />
+
+Réseau <b>synchrone</b> : une seule horloge ; <b>plésiochrone</b> : horloges indépendantes de fréquences voisines.
+
+<h2 id="sdh">5. SDH</h2>
+
+Dérivée de SONET, structurée en octets ; un affluent s'extrait en une seule opération. $\text{STM-1}=8000\times270\times9\times8=155{,}52$ Mbit/s, dont $150{,}336$ utiles ; $\text{STM-}N=N\times155{,}52$ Mbit/s : STM-4 $=622{,}08$, STM-16 $=2488{,}32$, STM-64 $=9953{,}28$ Mbit/s.
+
+<Piege>
+
+La liste du document donne « STM-16 : 2,488 M/s » (c'est environ $2{,}488$ <b>Gbit/s</b>), STM-64 à $9952{,}64$ au lieu de $9953{,}28$ Mbit/s et STM-8 à $1244{,}12$ au lieu de $1244{,}16$.
+
+</Piege>
+
+<h2 id="prive">6. Réseaux privés</h2>
+
+<b>LAN</b> : machines autonomes partageant des ressources (câblage et topologie, méthode d'accès, adressage, protocoles, système d'exploitation réseau, applications) ; contrairement au terminal passif, le poste client traite lui-même.
+
+<b>PABX</b> : autocommutateur d'entreprise : appels internes et accès au réseau public, messagerie, <b>sélection directe à l'arrivée</b> (un numéro public par poste).
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="dg3" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="dg3" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/telecom/cours-mohamed-ayadi-introduction-aux-telecom.pdf" titre="Support de M. Ayadi" />

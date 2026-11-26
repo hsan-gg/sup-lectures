@@ -1,0 +1,91 @@
+export const metadata = {
+  title: "Ch. 2 — La chaîne de transmission numérique",
+  description: "Numérisation, codage source et canal, modes de transmission, modulation, capacité, multiplexage, supports.",
+};
+
+# Chapitre 2 — La chaîne de transmission numérique
+
+<p className="sub">Introduction au monde digital, INDP1, période 1. D'après le chapitre 2 de H. Khedher, reformulé.</p>
+
+<h2 id="signaux">1. Données et signaux</h2>
+
+La <b>donnée</b> représente l'information ; le <b>signal</b> (électrique, radio, lumineux) la transporte. Analogique : variation continue ; numérique : nombre fini de niveaux. Bandes usuelles : téléphonie $300$ à $3400$ Hz, sons audibles $20$ Hz à $20$ kHz. Avantages du numérique : régénération, correction d'erreurs, compression, traitement peu coûteux.
+
+La <b>numérisation</b> convertit en bits sans changer le processus ; la <b>digitalisation</b> utilise les technologies pour transformer le modèle économique.
+
+<h2 id="numerisation">2. Numérisation de la source</h2>
+
+1. <b>Échantillonnage</b> (en temps), de période $T_e$ ; condition de Shannon : $F_e\ge2f_{\max}$.
+2. <b>Quantification</b> (en amplitude) : par arrondi, par défaut ou par excès ; elle crée le bruit de quantification.
+3. <b>Codage</b> : un mot binaire par niveau.
+
+<Piege>
+
+La reconstruction sans perte exige $F_e\gt 2f_{\max}$ (inégalité stricte dans le cas général) : à $F_e=2f_{\max}$, une sinusoïde échantillonnée à ses zéros est perdue.
+
+</Piege>
+
+<EchantillonDemo />
+
+<h2 id="codage">3. Codages</h2>
+
+<b>Codage source</b> : supprimer la redondance (ZIP, JPEG, MP3). <b>Codage canal</b> : en ajouter, de façon utile, pour détecter ou corriger. Parité paire : bit à 1 si le nombre de 1 est impair ; deux inversions passent inaperçues. CRC : reste d'une division polynomiale, transmis avec les données.
+
+<h2 id="modes">4. Modes de transmission</h2>
+
+- <b>Série synchrone</b> : horloge commune, bits réguliers (très hauts débits). <b>Série asynchrone</b> : caractères irréguliers encadrés par Start et Stop.
+- <b>Parallèle</b> : un fil par bit ; rapide mais désynchronisation, donc courtes distances.
+- <b>Simplex</b> (un sens), <b>half-duplex</b> (alterné), <b>full-duplex</b> (simultané).
+
+Une liaison relie des ETTD par des ETCD qui adaptent le signal au support (atténuation, déformation, parasites).
+
+<h2 id="adaptation">5. Bande de base et modulation</h2>
+
+<b>Bande de base</b> : impulsions après codage en ligne ; courtes distances (moins de $5$ km). <b>Large bande</b> : une porteuse $A\sin(\omega t+\varphi)$ dont on modifie l'amplitude (<b>ASK</b>, sensible aux parasites), la fréquence (<b>FSK</b>) ou la phase (<b>PSK</b>) ; la <b>QAM</b> combine amplitude et phase.
+
+<ModulationDemo />
+
+<h2 id="capacite">6. Débit et capacité</h2>
+
+$$R=\frac1\Delta\ \text{(bauds)}\qquad D=n\,R\ \text{avec } n=\log_2 M \text{ bits par symbole}\qquad C=W\log_2\Big(1+\frac{P_s}{P_b}\Big)$$
+
+$W$ est la largeur de bande ; $P_s/P_b$ le rapport signal sur bruit (en puissance, pas en dB).
+
+<Note>
+
+Quatre phases : $n=2$, le débit binaire vaut deux fois la rapidité de modulation ; huit amplitudes : $n=3$.
+
+</Note>
+
+<h2 id="multiplexage">7. Multiplexage et accès multiple</h2>
+
+<b>FDM</b> : une bande par signal ; <b>TDM</b> : un intervalle de temps à tour de rôle ; <b>WDM/DWDM</b> : longueurs d'onde sur fibre. Accès : <b>FDMA</b>, <b>TDMA</b>, <b>CDMA</b> (toute la bande en même temps, séparation par codes) ; le GSM combine F et TDMA.
+
+<h2 id="supports">8. Supports</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Support</th><th>Pour</th><th>Contre</th></tr>
+</thead>
+<tbody>
+<tr><td>paire torsadée</td><td>simple, peu chère</td><td>bruit, bande limitée</td></tr>
+<tr><td>coaxial</td><td>peu sensible au bruit, centaines de MHz</td><td>cher, encombrant</td></tr>
+<tr><td>fibre optique</td><td>très grande bande, léger, immunité électromagnétique, confidentiel</td><td>bruit des équipements d'extrémité</td></tr>
+<tr><td>faisceau hertzien (2 à 40 GHz)</td><td>sans support matériel</td><td>visibilité directe, interférences</td></tr>
+<tr><td>radio</td><td>sans visibilité directe</td><td>canal très variable</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="dg2" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="dg2" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/telecom/cours-chap-2.pdf" titre="Chapitre 2" />

@@ -1,0 +1,139 @@
+export const metadata = {
+  title: "Ch. 2 — Intégrale de Lebesgue et théorèmes de convergence",
+  description: "Construction de l'intégrale, presque partout, espaces Lp, Beppo-Levi, convergence dominée, intégrales à paramètre, Fubini.",
+};
+
+# Chapitre 2 — Intégrale de Lebesgue et théorèmes de convergence
+
+<p className="sub">Mathématiques pour les TIC, INDP1, période 1. D'après le support de S. Najeh et Z. Ben Jemaa (2020-2021), reformulé.</p>
+
+<h2 id="construction">1. Construction en trois étapes</h2>
+
+1. <b>Étagée positive</b> $s=\sum a_i\chi_{E_i}$ : $\int s\,d\lambda=\sum_i a_i\,\lambda(E_i)\in[0,+\infty]$ (avec $0\cdot\infty=0$).
+2. <b>Mesurable positive</b> : $\int f\,d\lambda=\sup\{\int s\,d\lambda : 0\le s\le f,\ s\text{ étagée}\}$.
+3. <b>Signe quelconque</b> : $f$ est intégrable si $\int f^+$ et $\int f^-$ sont finies, et $\int f=\int f^+-\int f^-$.
+
+Sur un ensemble mesurable $F$ : $\int_F f=\int f\chi_F$.
+
+<Thm titre="Propriétés">
+
+- Linéarité et croissance ($f\le g\Rightarrow\int f\le\int g$).
+- $f$ intégrable $\iff|f|$ intégrable, et $|\int f|\le\int|f|$.
+- $E\cap F=\emptyset\Rightarrow\int_{E\cup F}f=\int_Ef+\int_Ff$.
+- Pour $f\ge0$ : $\int f=0\iff f=0$ presque partout.
+
+</Thm>
+
+<Def titre="Presque partout (p.p.)">
+
+Une propriété est vraie p.p. si l'ensemble où elle est fausse est de mesure nulle. $f=g$ p.p. est une relation d'équivalence ; deux fonctions égales p.p. ont la même intégrale.
+
+</Def>
+
+Ainsi la fonction de Dirichlet est nulle p.p. et $\int D=0$. L'échelon $H$ ($H(x)=1$ si $x\ge0$, $0$ sinon) est continu et dérivable p.p.
+
+<h2 id="lp">2. Espaces $L^p$ et $L^\infty$</h2>
+
+Pour $p\ge1$, $L^p(\mathbb R)$ est l'ensemble des classes (égalité p.p.) de fonctions mesurables telles que $\|f\|_p=\big(\int|f|^p\big)^{1/p}<\infty$. Sur les fonctions, $\|\cdot\|_p$ n'est qu'une semi-norme ($\|f\|_p=0$ signifie $f=0$ p.p.) ; sur les classes c'est une <b>norme</b>, et $L^p$ est <b>complet</b>. $L^2$ est un espace de Hilbert, avec $\langle f,g\rangle=\int f\,\overline g$.
+
+$L^\infty$ : fonctions essentiellement bornées, $\|f\|_\infty=\inf\{c\ge0 : \lambda(\{|f|>c\})=0\}$ ; il est complet.
+
+<Note>
+
+$f(x)=x$ si $x\in\mathbb Z$ et $1$ sinon : $f$ n'est pas bornée, mais $f=1$ p.p., donc $\|f\|_\infty=1$.
+
+</Note>
+
+<Piege>
+
+Le support de S. Najeh écrit le produit scalaire de $L^2$ sans conjugaison, $\int fg$ : c'est correct pour des fonctions <b>réelles</b> seulement.
+
+</Piege>
+
+<h2 id="monotone">3. Convergence monotone (Beppo-Levi)</h2>
+
+<Thm>
+
+Si $(f_n)$ est une suite <b>croissante</b> de fonctions mesurables <b>positives</b>, de limite $f$, alors $f$ est mesurable et $\lim_n\int f_n=\int f$ (les deux membres pouvant valoir $+\infty$).
+
+</Thm>
+
+<Note>
+
+$f_n(x)=\dfrac{n\,e^{-x}}{n\sqrt x+1}$ sur $]0,+\infty[$. Comme $f_n(x)=\dfrac{e^{-x}}{\sqrt x+1/n}$, la suite est positive, croissante, de limite $e^{-x}/\sqrt x$. Donc $\lim\int_0^\infty f_n=\int_0^\infty\dfrac{e^{-x}}{\sqrt x}dx=2\int_0^\infty e^{-t^2}dt=\sqrt\pi$ (poser $x=t^2$).
+
+</Note>
+
+<h2 id="dominee">4. Convergence dominée</h2>
+
+<Thm titre="Lebesgue">
+
+Si $f_n\to f$ p.p. et s'il existe $g$ <b>intégrable</b>, indépendante de $n$, avec $|f_n|\le g$ p.p., alors $f$ est intégrable et $\lim_n\int_X f_n=\int_X f$ pour tout mesurable $X$.
+
+</Thm>
+
+<Methode>
+
+1. Limite simple $f(x)$ à $x$ fixé. 2. Majorant $g(x)$ valable pour tout $n$. 3. Vérifier que $g$ est intégrable. 4. Conclure. Si l'intégrale se concentre (facteur $n$ devant), faire d'abord le changement de variable $y=nx$.
+
+</Methode>
+
+<Note>
+
+$u_n=\int_{\mathbb R}\dfrac{n\,e^{-x^2}\cos x}{1+n^2x^2}dx$. Avec $y=nx$ : $u_n=\int\dfrac{e^{-y^2/n^2}\cos(y/n)}{1+y^2}dy$. L'intégrande est dominé par $1/(1+y^2)$ et tend vers $1/(1+y^2)$, donc $u_n\to\pi$.
+
+</Note>
+
+<Piege>
+
+$f_n(x)=n^2xe^{-nx}$ sur $[0,+\infty[$ tend simplement vers $0$ mais $\int_0^\infty f_n=1$ pour tout $n$ : la limite et l'intégrale ne commutent pas, faute de domination (et la suite n'est pas monotone). Sur $[a,+\infty[$ avec $a>0$, $\int_a^\infty f_n=(1+na)e^{-na}\to0$.
+
+</Piege>
+
+<SuiteDemo />
+
+<h2 id="parametre">5. Intégrales à paramètre</h2>
+
+Soit $I(t)=\int_{\mathbb R}f(t,x)\,dx$, avec $x\mapsto f(t,x)$ mesurable.
+
+<Thm titre="Continuité en t₀">
+
+Si $t\mapsto f(t,x)$ est continue en $t_0$ pour presque tout $x$ et $|f(t,x)|\le g(x)$ avec $g$ intégrable, pour tout $t$ voisin de $t_0$, alors $I$ est continue en $t_0$.
+
+</Thm>
+
+<Thm titre="Dérivabilité">
+
+Si de plus $t\mapsto f(t,x)$ est dérivable au voisinage de $t_0$ p.p., $x\mapsto f(t,x)$ intégrable, et $\big|\partial_tf(t,x)\big|\le g(x)$ intégrable sur ce voisinage, alors $I'(t_0)=\int\partial_tf(t_0,x)\,dx$.
+
+</Thm>
+
+La continuité se démontre en appliquant la convergence dominée à $f_n(x)=f(t_n,x)$ pour toute suite $t_n\to t_0$.
+
+<h2 id="fubini">6. Théorème de Fubini</h2>
+
+<Thm>
+
+Si $f$ est <b>intégrable sur</b> $\mathbb R^2$, les fonctions partielles sont intégrables p.p. et $\displaystyle\iint f(x,y)\,dx\,dy=\int\Big(\int f\,dx\Big)dy=\int\Big(\int f\,dy\Big)dx$.
+
+</Thm>
+
+<Piege>
+
+Il faut d'abord prouver $\iint|f|<\infty$ ; pour une fonction positive, les intégrales itérées peuvent être calculées directement (théorème de Tonelli, complément au support).
+
+</Piege>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="mt2" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="mt2" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/maths-tic/cours-cours-sameh-najeh.pdf" titre="Support de S. Najeh et Z. Ben Jemaa" />
+
+<PdfDoc src="/pdf/p1/maths-tic/cours-mesure-et-integration.pdf" titre="Mesure et intégration" />

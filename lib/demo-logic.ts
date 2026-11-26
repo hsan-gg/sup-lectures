@@ -172,3 +172,94 @@ export function rng(seed: number) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
+
+export type SortStep = { values: number[]; pair: [number, number] | null; swapped: boolean };
+
+/** Tri à bulles du TD 2 : un état par comparaison, arrêt après un passage sans échange. */
+export function bubbleSteps(input: number[]): SortStep[] {
+  let values = [...input];
+  const steps: SortStep[] = [{ values, pair: null, swapped: false }];
+  for (let end = values.length - 1, moved = true; end > 0 && moved; end--) {
+    moved = false;
+    for (let j = 0; j < end; j++) {
+      const swapped = values[j] > values[j + 1];
+      if (swapped) {
+        values = values.map((v, i) => (i === j ? values[j + 1] : i === j + 1 ? values[j] : v));
+        moved = true;
+      }
+      steps.push({ values, pair: [j, j + 1], swapped });
+    }
+  }
+  return steps;
+}
+
+/** Pile d'exécution de Fact(n) : empilement jusqu'à Fact(0), puis dépilement. */
+export function factorialStack(n: number): { stack: number[]; result: number | null }[] {
+  const down = Array.from({ length: n + 1 }, (_, d) => ({ stack: Array.from({ length: d + 1 }, (_, i) => n - i), result: null as number | null }));
+  let result = 1;
+  const up = Array.from({ length: n + 1 }, (_, k) => {
+    result *= Math.max(k, 1);
+    return { stack: Array.from({ length: n - k }, (_, i) => n - i), result: result as number | null };
+  });
+  return [...down, ...up];
+}
+
+/** Nombre d'appels de Fibo(n) récursif avec U1 = 0, U2 = 1. */
+export function fiboCalls(n: number): number {
+  return n <= 2 ? 1 : 1 + fiboCalls(n - 1) + fiboCalls(n - 2);
+}
+
+/** Somme inférieure de Lebesgue de f(x) = 4x(1−x) sur [0,1] avec n tranches : m{f ≥ y} = √(1−y). */
+export function lebesgueLower(n: number): number {
+  return Array.from({ length: n - 1 }, (_, k) => Math.sqrt(1 - (k + 1) / n) / n).reduce((a, b) => a + b, 0);
+}
+
+/** Somme de Riemann (points milieux) de la même fonction. */
+export function riemannMid(n: number): number {
+  return Array.from({ length: n }, (_, k) => (k + 0.5) / n).reduce((s, x) => s + (4 * x * (1 - x)) / n, 0);
+}
+
+/** Intégrale de n²x·e^(−nx) sur [a, +∞[. */
+export function tailMass(n: number, a: number): number {
+  return (1 + n * a) * Math.exp(-n * a);
+}
+
+/** Store and forward : K blocs égaux sur L liens, en secondes. */
+export function pipelineDelay(blocks: number, links: number, bytes: number, bytesPerSecond: number): number {
+  return ((links + blocks - 1) * bytes) / blocks / bytesPerSecond;
+}
+
+/** Division CRC (OU exclusif) : un état par bit de tête traité ; le dernier état porte le reste. */
+export function crcSteps(message: string, generator: string): { bits: string; at: number | null }[] {
+  let bits = message + "0".repeat(generator.length - 1);
+  const steps: { bits: string; at: number | null }[] = [];
+  for (let at = 0; at < message.length; at++) {
+    if (bits[at] !== "1") continue;
+    steps.push({ bits, at });
+    bits = [...bits].map((b, i) => (i >= at && i < at + generator.length ? String(Number(b) ^ Number(generator[i - at])) : b)).join("");
+  }
+  return [...steps, { bits, at: null }];
+}
+
+/** Débit utile d'ALOHA (pur ou en tranches) pour un trafic offert G. */
+export function aloha(g: number, slotted: boolean): number {
+  return g * Math.exp(-(slotted ? 1 : 2) * g);
+}
+
+/** Efficacité d'une fenêtre de W trames, a = propagation / émission. */
+export function windowEfficiency(w: number, a: number): number {
+  return Math.min(1, w / (1 + 2 * a));
+}
+
+/** Indices de prix à partir de paniers [prix, quantité] : base puis année courante. */
+export function priceIndices(base: number[][], now: number[][]) {
+  const value = (prices: number[][], quantities: number[][]) => prices.reduce((s, [p], i) => s + p * quantities[i][1], 0);
+  const laspeyres = (100 * value(now, base)) / value(base, base);
+  const paasche = (100 * value(now, now)) / value(base, now);
+  return { laspeyres, paasche, fisher: Math.sqrt(laspeyres * paasche) };
+}
+
+/** Probabilité de blocage d'Erlang B (récurrence). */
+export function erlangB(traffic: number, circuits: number): number {
+  return Array.from({ length: circuits }, (_, i) => i + 1).reduce((b, n) => (traffic * b) / (n + traffic * b), 1);
+}

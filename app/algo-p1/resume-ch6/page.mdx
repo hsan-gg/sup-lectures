@@ -1,0 +1,27 @@
+export const metadata = {
+  title: "Résumé du chapitre 6 — Fichiers",
+  description: "Texte contre typé, modes, mise à jour. Méthodes, pièges et quiz.",
+};
+
+# Résumé du chapitre 6 — Fichiers
+
+<p className="sub">Texte contre typé, modes, mise à jour.</p>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Texte : `r`, `w` (écrase), `a` (ajoute) ; typé : `rb`, `rb+`, `wb`, `ab`.
+2. Parcours : `tant que non Fin_fichier`.
+3. Mise à jour : `Positionner(p)`, `Lire`, modifier, `Positionner(p)`, `Écrire`.
+4. Passer le fichier par adresse ; fermer là où on l'a ouvert.
+
+<FichierDemo />
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- `w` détruit les données existantes.
+- Oublier le second `Positionner` : on écrase le bloc suivant.
+- Oublier `Fermer`.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="al6" />

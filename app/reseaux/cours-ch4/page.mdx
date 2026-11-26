@@ -1,0 +1,93 @@
+export const metadata = {
+  title: "Ch. 4 — Contrôle d'erreur et de flux",
+  description: "Types d'erreurs, parité VRC et LRC, CRC, protocole envoyer et attendre, fenêtre d'anticipation.",
+};
+
+# Chapitre 4 — Contrôle d'erreur et de flux
+
+<p className="sub">Architectures des réseaux, INDP1, période 1. D'après les diapositives du cours (2026-2027), reformulées.</p>
+
+<h2 id="types">1. Les erreurs</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Erreur</th><th>Détection</th><th>Remède</th></tr>
+</thead>
+<tbody>
+<tr><td>Transmission (atténuation, bruit)</td><td>code détecteur</td><td>correction ou retransmission</td></tr>
+<tr><td>Perte (congestion, panne)</td><td>pas d'acquittement, rupture de séquence</td><td>retransmission ; contrôle de flux et de congestion</td></tr>
+<tr><td>Duplication (acquittement perdu ou tardif)</td><td>numéro déjà reçu</td><td>destruction du doublon</td></tr>
+<tr><td>Mauvaise insertion (erreur de routage)</td><td>paquet inattendu</td><td>destruction et réémission</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Détecter ou corriger demande de la <b>redondance</b>. Rendement d'un code : $m/(m+k)$ pour $m$ bits utiles et $k$ bits de contrôle. Répéter le message deux fois (rendement $0{,}5$) détecte et localise sans pouvoir corriger ; trois fois (rendement $1/3$) permet un vote majoritaire.
+
+<h2 id="parite">2. Parité</h2>
+
+<b>VRC</b> : un bit par caractère de 7 bits ; en parité paire, le nombre total de 1 est pair. Seules les erreurs en nombre <b>impair</b> sont détectées. <b>LRC</b> : un bit par colonne sur un bloc.
+
+<Note>
+
+« IUT » : I = 1001001 (VRC 1), U = 1010101 (VRC 0), T = 1010100 (VRC 1). LRC pair = I ⊕ U ⊕ T = 1001000, de VRC 0.
+
+</Note>
+
+Avec VRC et LRC, une erreur unique est localisée à l'intersection d'une ligne et d'une colonne, donc corrigeable ; quatre erreurs aux sommets d'un rectangle passent inaperçues.
+
+<h2 id="crc">3. CRC (codes polynomiaux)</h2>
+
+Les bits sont les coefficients d'un polynôme sur $\mathbb Z/2\mathbb Z$ (addition = OU exclusif). Le polynôme générateur $G$ de degré $k$ est connu des deux côtés.
+
+<Methode>
+
+1. $P(x)=x^kM(x)$ (ajouter $k$ zéros). 2. Reste $R(x)$ de la division de $P$ par $G$. 3. Émettre $P+R$ : le message suivi des $k$ bits de $R$. 4. À la réception, un reste non nul prouve une erreur.
+
+</Methode>
+
+<Note>
+
+$M=110111$, $G=x^2+x+1$ (111) : le reste de $11011100$ par $111$ vaut $11$ ; on émet $11011111$.
+
+</Note>
+
+HDLC : $x^{16}+x^{12}+x^5+1$ ; Ethernet utilise un générateur de degré 32. Un reste nul n'exclut pas toute erreur : les erreurs multiples de $G$ sont invisibles.
+
+<CrcDemo />
+
+<h2 id="flux">4. Contrôle de flux</h2>
+
+L'émetteur ne peut émettre qu'avec l'autorisation, implicite ou explicite, du récepteur : acquittements, temporisateurs, numéros, limite de trames en attente.
+
+<b>Envoyer et attendre</b> : une trame, puis attente de l'acquittement (réémission à l'expiration). Simple, mais le lien reste inoccupé si la propagation est longue.
+
+<Thm titre="Efficacité (complément au support)">
+
+Avec $a=t_p/t_t$ (propagation sur émission), sans erreur et acquittement négligeable : $\eta=\dfrac1{1+2a}$ ; avec une fenêtre de $W$ trames : $\eta=\min\big(1,\dfrac{W}{1+2a}\big)$.
+
+</Thm>
+
+<h2 id="fenetre">5. Fenêtre d'anticipation</h2>
+
+Plusieurs trames sans attendre ; numéros sur $n$ bits, modulo $2^n$ ; acquittements glissés dans les trames de retour. <b>Fenêtre d'émission</b> : numéros autorisés à l'envoi ; <b>fenêtre de réception</b> : numéros acceptés. Les trames non acquittées restent en tampon. Acquittement individuel ou collectif (dernier reçu ou prochain attendu).
+
+- <b>Rejet total</b> : tout ce qui suit la trame erronée est rejeté puis réémis ; pas de tampon au récepteur, lien mal utilisé.
+- <b>Rejet sélectif</b> : les trames correctes sont gardées, seule l'erronée est réémise ; tampons nécessaires.
+
+<FenetreDemo />
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="ar4" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="ar4" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/reseaux/cours-chap-5.pdf" titre="Contrôle d'erreur et de flux" />
+
+<PdfDoc src="/pdf/p1/reseaux/cours-chap-3-et-4.pdf" titre="Chapitres 3 et 4" />

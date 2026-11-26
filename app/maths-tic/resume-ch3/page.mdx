@@ -1,0 +1,25 @@
+export const metadata = {
+  title: "Résumé du chapitre 3 — Produit de convolution",
+  description: "Méthodes, pièges et quiz : produit de convolution.",
+};
+
+# Résumé du chapitre 3 — Produit de convolution
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Calculer $f*g$ : écrire les conditions sur $y$ pour que les deux facteurs soient non nuls, puis distinguer les cas selon $x$.
+2. Choisir l'inégalité selon les espaces (tableau du cours).
+3. Dériver sur la fonction la plus régulière.
+4. Contrôle : $\int f*g=\int f\int g$.
+
+<ConvolutionDemo />
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- $(f*g)'$ n'est pas $f'g+fg'$.
+- Appliquer deux fois le décalage.
+- Écrire une convolution sans vérifier son existence.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="mt3" />

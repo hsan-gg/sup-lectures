@@ -1,0 +1,26 @@
+export const metadata = {
+  title: "Résumé du chapitre 2 — Intégrale de Lebesgue et théorèmes de convergence",
+  description: "Méthodes, pièges et quiz : intégrale de lebesgue et théorèmes de convergence.",
+};
+
+# Résumé du chapitre 2 — Intégrale de Lebesgue et théorèmes de convergence
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Limite d'intégrales : monotone si suite positive croissante, sinon dominée.
+2. Intégrale concentrée (facteur $n$) : poser $y=nx$ avant de dominer.
+3. Série de fonctions positives : convergence monotone sur les sommes partielles.
+4. Fonction définie par une intégrale : domination locale de $f$ puis de $\partial_tf$.
+5. Fubini : vérifier $\iint|f|<\infty$.
+
+<SuiteDemo />
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Un majorant qui dépend de $n$.
+- Confondre convergence simple et convergence des intégrales.
+- Traiter $\|\cdot\|_p$ comme une norme sur les fonctions et non sur les classes.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="mt2" />

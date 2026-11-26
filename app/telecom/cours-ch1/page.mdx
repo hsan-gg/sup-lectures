@@ -1,0 +1,79 @@
+export const metadata = {
+  title: "Ch. 1 — Des télécommunications au monde digital",
+  description: "Les grandes étapes, de Chappe à l'IA : réseaux, traitement de l'information, données ; modulation, codage et acteurs.",
+};
+
+# Chapitre 1 — Des télécommunications au monde digital
+
+<p className="sub">Introduction au monde digital, INDP1, période 1. D'après le chapitre 1 de Sami Tabbane (2024-2025), reformulé.</p>
+
+<h2 id="couches">1. Un monde en trois couches</h2>
+
+1. <b>Réseaux et infrastructures de communication</b> (XVIIIᵉ au XXᵉ siècle).
+2. <b>Informatique</b> : centres de données, serveurs, cloud (fin XXᵉ).
+3. <b>Traitement des données</b> : big data et intelligence artificielle (début XXIᵉ), où se déplace la création de valeur.
+
+<h2 id="histoire">2. Une suite de problèmes résolus</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Problème</th><th>Réponse (date)</th></tr>
+</thead>
+<tbody>
+<tr><td>transmettre vite à distance</td><td>télégraphe optique de Chappe (fin XVIIIᵉ), télégraphe électrique (1837), Morse (1838), câble transatlantique (1866), téléphone de Bell (1876)</td></tr>
+<tr><td>relier sans tirer un câble par paire</td><td>commutateur manuel (1878), automatique de Strowger (1892)</td></tr>
+<tr><td>communiquer sans fil</td><td>ondes de Hertz (1887), TSF de Marconi (1896), liaison intercontinentale (1901)</td></tr>
+<tr><td>aller plus loin</td><td>bobines de Pupin (1900)</td></tr>
+<tr><td>traiter automatiquement et protéger</td><td>machine de Turing, étalement de spectre (Hedy Lamarr, 1941), théorie de Shannon (1948)</td></tr>
+<tr><td>miniaturiser</td><td>transistor (1947), microprocesseur (1971), loi de Moore (1965)</td></tr>
+<tr><td>augmenter les débits</td><td>faisceau hertzien (1951), liaison numérique MIC (1966), fibre optique (1970)</td></tr>
+<tr><td>partager entre ordinateurs, résister aux pannes</td><td>commutation de paquets, ARPANET (1969), modèle OSI (1976), X.25 (1978), Internet (1983), Web (1995)</td></tr>
+<tr><td>communiquer en mobilité</td><td>réseau cellulaire (1973), UMTS (2001), 4G (2010), 5G (2020)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le mot « télécommunications » est introduit par Estaunié en 1904. L'<b>UIT</b> (trois secteurs : radiocommunications, normalisation, développement) remonte au 17 mai 1865.
+
+<Piege>
+
+La diapositive écrit « 17/5/1865 : CCITT ». La date est celle de la fondation de l'union ancêtre de l'<b>UIT</b> ; le CCITT, son comité de normalisation, a été créé en 1956 (complément hors support).
+
+</Piege>
+
+<FriseDemo />
+
+La <b>loi de Moore</b> (formulation du cours) : la densité de transistors double tous les 18 mois. Les câbles sous-marins transportent environ $98\ \%$ du trafic Internet mondial.
+
+<h2 id="fondements">3. Fondements techniques</h2>
+
+La chaîne de Shannon : codage source, codage canal, chiffrement, modulation, canal, puis les opérations inverses. En analogique, on module l'amplitude (AM), la phase ou la fréquence (FM) d'une porteuse ; en numérique, chaque mot binaire choisit un <b>symbole</b> parmi $M$ (QPSK, QAM).
+
+<Def titre="Distance de Hamming">
+
+Nombre de positions où deux mots diffèrent. Un code <b>détecte</b> $n$ erreurs si sa distance minimale est au moins $n+1$ ; il en <b>corrige</b> $n$ si elle est au moins $2n+1$.
+
+</Def>
+
+Le code de Hamming présenté (16 mots de 7 bits) a une distance minimale de $3$ : il détecte $2$ erreurs ou en corrige $1$.
+
+<b>Signalisation hors bande</b> (canal sémaphore) : sur un canal distinct de la conversation ; débit plus élevé, disponible pendant tout l'appel, échanges possibles entre équipements.
+
+<h2 id="aujourdhui">4. Évolution actuelle</h2>
+
+Convergence vers le tout-IP (NGN et IMS : services indépendants de l'accès), puis automatisation (réseaux auto-organisés, cloud, Internet of Everything) et intelligence : prévision du trafic, allocation de bande, détection d'anomalies, services personnalisés. Un algorithme <b>déterministe</b> donne les mêmes sorties pour les mêmes entrées ; un algorithme <b>apprenant</b> produit le programme à partir des données et des résultats. Défis : emplois, contrôle des résultats, énergie (le cours estime la part du numérique dans les émissions de CO₂ à $3{,}7\ \%$ en 2020).
+
+La chaîne de valeur s'est élargie : aux ministère, régulateur, équipementiers et opérateurs se sont ajoutés opérateurs d'infrastructure, MVNO, fournisseurs de services à valeur ajoutée, OTT et développeurs.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="dg1" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="dg1" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/telecom/cours-chap-1.pdf" titre="Chapitre 1" />

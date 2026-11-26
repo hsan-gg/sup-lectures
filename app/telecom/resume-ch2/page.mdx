@@ -1,0 +1,27 @@
+export const metadata = {
+  title: "Résumé du chapitre 2 — La chaîne de transmission numérique",
+  description: "Méthodes, pièges et quiz : la chaîne de transmission numérique.",
+};
+
+# Résumé du chapitre 2 — La chaîne de transmission numérique
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Débit : $D=R\log_2M$.
+2. Capacité : convertir le SNR en linéaire ($10^{dB/10}$) avant d'appliquer Shannon.
+3. Échantillonnage : $F_e$ au moins le double de la fréquence maximale.
+4. Débit MIC : fréquence fois bits par échantillon.
+
+<EchantillonDemo />
+
+<ModulationDemo />
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Confondre bauds et bits par seconde.
+- Mettre le SNR en dB dans la formule de Shannon.
+- Confondre codage source et codage canal.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="dg2" />

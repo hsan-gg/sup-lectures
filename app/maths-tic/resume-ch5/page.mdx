@@ -1,0 +1,25 @@
+export const metadata = {
+  title: "Résumé du chapitre 5 — Convergence, équations et convolution des distributions",
+  description: "Méthodes, pièges et quiz : convergence, équations et convolution des distributions.",
+};
+
+# Résumé du chapitre 5 — Convergence, équations et convolution des distributions
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Limite dans $\mathcal D'$ : calculer $\langle T_n,\varphi\rangle$ (intégration par parties, changement de variable).
+2. Résoudre $t^nT=S$ : solution particulière plus $\sum_{k<n}A_k\delta^{(k)}$.
+3. Convolution : se ramener à $\delta_a$ et $\delta^{(n)}$.
+4. Inverser $\delta'-a\delta$ : $e^{at}H$.
+
+<DiracDemo />
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Oublier les constantes dans la solution générale.
+- Convoler deux distributions sans condition de support.
+- Confondre périodisation et échantillonnage.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="mt5" />
