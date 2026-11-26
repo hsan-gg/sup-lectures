@@ -1,38 +1,167 @@
 export const metadata = {
   title: "Module 17 — Construire un petit réseau",
-  description: "CCNA 1 (Cisco ITN), module 17 : Build a Small Network. Points à retenir, commandes, pièges et quiz.",
+  description: "CCNA 1 (Cisco ITN), module 17 : Build a Small Network. Conception, vérification, dépannage et quiz.",
 };
 
 # Module 17 — Construire un petit réseau
 
-<p className="sub">CCNA 1 · Introduction to Networks · Module 17 : Build a Small Network. Équipements et protocoles d'un petit réseau, croissance, vérification et dépannage. Recoupe tous les modules précédents.</p>
+<p className="sub">CCNA 1 · Introduction to Networks · Module 17 : Build a Small Network. Objectif : mettre en œuvre un petit réseau avec un routeur, un switch et des terminaux.</p>
 
-<h2 id="petit-reseau">Petit réseau</h2>
+<h2 id="m17-1">17.1 Équipements d'un petit réseau</h2>
 
-Un routeur, quelques switchs, un point d'accès, peu de serveurs. Conception : adressage planifié (utiliser des plages par type d'équipement), redondance minimale, protocoles courants (HTTP, SMTP, DNS, DHCP) et applications en temps réel (voix, vidéo) en tenant compte de la QoS. Pour <b>grandir</b> : documenter, analyser le trafic, prévoir la bande passante et les équipements.
+Topologie simple : un routeur, un ou plusieurs switchs, un point d'accès, une seule connexion WAN. Critères de choix d'un équipement : <b>coût</b>, <b>vitesse et types de ports</b>, <b>extensibilité</b>, <b>fonctions et services du système d'exploitation</b> (sécurité, QoS, VoIP, commutation de couche 3, NAT, DHCP).
 
-<h2 id="commandes-de-verification">Commandes de vérification</h2>
+- <b>Plan d'adressage IP</b> : le préparer et le documenter, par catégorie (terminaux, serveurs et périphériques, équipements intermédiaires).
+- <b>Redondance</b> : liens, switchs ou serveurs doublés, pour limiter les points de défaillance uniques.
+- <b>Gestion du trafic</b> : donner la priorité au trafic critique (voix, vidéo en temps réel) par la QoS : files à priorité haute, moyenne, normale et basse.
 
-- Hôte Windows : `ipconfig /all`, `ping`, `tracert`, `arp -a`, `nslookup`, `netstat`.
-- IOS : `show ip interface brief`, `show ip route`, `show interfaces`, `show running-config`, `show version`, `show cdp neighbors` (voisins directs), `show vlan brief`, `show mac address-table`.
-- Utiliser `show running-config | section interface` ou `| include` pour filtrer.
+<h2 id="m17-2">17.2 Applications et protocoles</h2>
 
-<h2 id="methode-de-depannage">Méthode de dépannage</h2>
+- <b>Applications réseau</b> : elles accèdent directement au réseau (navigateur, messagerie).
+- <b>Services de couche application</b> : ils font l'interface pour des programmes qui ne gèrent pas le réseau (file d'impression, partage de fichiers).
 
-Identifier le problème ; établir une théorie ; tester ; planifier et corriger ; vérifier ; documenter. Approches : <b>de bas en haut</b> (physique vers application), <b>de haut en bas</b>, <b>diviser pour régner</b> (commencer à la couche du milieu, par exemple le ping).
+<TableWrap>
+<table>
+<thead>
+<tr><th>Service courant</th><th>Serveur</th></tr>
+</thead>
+<tbody>
+<tr><td>Terminal distant</td><td>Telnet, SSH</td></tr>
+<tr><td>Courrier</td><td>SMTP, POP3, IMAP</td></tr>
+<tr><td>Fichiers</td><td>FTP, SFTP</td></tr>
+<tr><td>Web</td><td>HTTP, HTTPS</td></tr>
+<tr><td>Adressage et noms</td><td>DHCP, DNS</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
-<h2 id="pannes-frequentes">Pannes fréquentes</h2>
+Un protocole fixe les processus aux deux extrémités, les types et la syntaxe des messages, le sens des champs et l'interaction avec la couche inférieure.
 
-- <b>Passerelle par défaut</b> absente ou fausse : l'hôte joint son LAN mais pas les autres réseaux.
-- <b>Duplex mismatch :</b> lien actif, débit très faible, collisions tardives.
-- <b>Masque ou adresse erronés</b> : l'hôte croit un voisin distant ou inversement.
-- <b>Interface désactivée</b> (`no shutdown` manquant), câble faux (droit ou croisé).
-- <b>DNS</b> : on joint l'adresse IP mais pas le nom.
+<h3 id="m17-2-voix">Voix et vidéo</h3>
+
+- <b>VoIP</b> : une passerelle ou un adaptateur convertit la voix analogique en paquets ; moins coûteux, mais fonctions limitées.
+- <b>Téléphonie IP</b> : des téléphones IP et un serveur de gestion des appels.
+- Applications <b>temps réel</b> : protocoles <b>RTP</b> (transport) et <b>RTCP</b> (contrôle) ; elles demandent une infrastructure capable et la QoS.
+
+<h2 id="m17-3">17.3 Faire évoluer le réseau</h2>
+
+Il faut : une <b>documentation</b> (topologies physique et logique), un <b>inventaire</b> des équipements, un <b>budget</b> et une <b>analyse du trafic</b>.
+
+- <b>Analyse de protocoles</b> : capturer le trafic (par exemple avec Wireshark) aux heures de pointe et sur plusieurs segments pour connaître les flux.
+- <b>Utilisation par les employés</b> : sur Windows, le Gestionnaire des tâches, l'Observateur d'événements et les paramètres d'utilisation des données montrent le système et ses applications consommatrices.
+
+<h2 id="m17-4">17.4 Vérifier la connectivité</h2>
+
+```cisco
+R1#ping 192.168.10.3
+R1#ping
+Protocol [ip]:
+Target IP address: 10.1.1.10
+Repeat count [5]:
+Extended commands [n]: y
+Source address or interface: 192.168.10.1
+```
+
+Le <b>ping étendu</b> (mode privilégié, `ping` sans argument) choisit notamment l'adresse source : utile pour vérifier que le chemin de retour vers un LAN existe.
+
+- <b>Référence de base</b> (baseline) : enregistrer régulièrement les résultats de `ping` et `tracert` quand le réseau fonctionne bien, avec la date, pour comparer en cas de problème.
+- `tracert` / `traceroute` localisent le saut où le trafic s'arrête ou ralentit. Un traceroute étendu (`traceroute` sans argument) ajuste ses paramètres.
+
+<h2 id="m17-5">17.5 Commandes des hôtes et de l'IOS</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Système</th><th>Commande</th><th>Affiche</th></tr>
+</thead>
+<tbody>
+<tr><td>Windows</td><td>`ipconfig`, `ipconfig /all`</td><td>configuration IP, MAC, DNS, bail</td></tr>
+<tr><td>Windows</td><td>`ipconfig /release`, `ipconfig /renew`</td><td>libérer et renouveler le bail DHCP</td></tr>
+<tr><td>Windows</td><td>`ipconfig /displaydns`</td><td>cache DNS</td></tr>
+<tr><td>Linux</td><td>`ip address`, `ifconfig`</td><td>interfaces et adresses</td></tr>
+<tr><td>macOS</td><td>`ifconfig`, `networksetup -listallnetworkservices`</td><td>interfaces et services réseau</td></tr>
+<tr><td>Tous</td><td>`arp -a`</td><td>cache ARP</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Commande IOS</th><th>Information</th></tr>
+</thead>
+<tbody>
+<tr><td>`show running-config`</td><td>configuration active</td></tr>
+<tr><td>`show interfaces`</td><td>état et erreurs des interfaces</td></tr>
+<tr><td>`show ip interface brief`</td><td>résumé des interfaces</td></tr>
+<tr><td>`show ip route`</td><td>table de routage</td></tr>
+<tr><td>`show arp`</td><td>table ARP</td></tr>
+<tr><td>`show protocols`</td><td>protocoles de couche 3 actifs et adresses des interfaces</td></tr>
+<tr><td>`show version`</td><td>version de l'IOS, matériel, mémoire, registre de configuration</td></tr>
+<tr><td>`show cdp neighbors detail`</td><td>voisins Cisco directement connectés, avec leurs adresses IP</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>CDP</b> (Cisco Discovery Protocol, couche 2) donne l'identifiant, le port local et distant, les capacités et la plateforme des voisins. `no cdp run` le désactive globalement, `no cdp enable` sur une interface.
+
+<h2 id="m17-6">17.6 Méthodes de dépannage</h2>
+
+<Thm titre="Les six étapes">
+
+1. Identifier le problème (interroger l'utilisateur).
+2. Établir une théorie des causes probables.
+3. Tester la théorie pour trouver la cause.
+4. Établir un plan d'action et appliquer la solution.
+5. Vérifier la solution et mettre en place des mesures préventives.
+6. Documenter les constats, les actions et les résultats.
+
+</Thm>
+
+Si une théorie n'est pas confirmée, on en formule une autre ou on <b>transmet</b> le problème à un niveau supérieur (escalade).
+
+Pour localiser la panne en suivant les couches : <b>de bas en haut</b> (du physique vers l'application), <b>de haut en bas</b>, ou <b>diviser pour régner</b> (commencer au milieu, par exemple par un ping, puis monter ou descendre selon le résultat).
+
+<h3 id="m17-6-debug">debug et terminal monitor</h3>
+
+```cisco
+R1#debug ip icmp
+R1#undebug all
+R1#terminal monitor
+R1#terminal no monitor
+```
+
+`debug` affiche les événements en temps réel et consomme du processeur : l'arrêter après usage. Sur une session distante (SSH, Telnet), `terminal monitor` est nécessaire pour voir les messages.
+
+<h2 id="m17-7">17.7 Scénarios de dépannage</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Symptôme</th><th>Cause probable</th><th>Vérification</th></tr>
+</thead>
+<tbody>
+<tr><td>lien actif mais très lent</td><td><b>incompatibilité de duplex</b> (collisions tardives ; CDP la signale)</td><td>`show interfaces`</td></tr>
+<tr><td>conflit ou aucune communication</td><td>adresse IP ou masque erronés ; adresse en double</td><td>`show ip interface brief`, `ipconfig`</td></tr>
+<tr><td>adresse `169.254.x.x`</td><td>serveur DHCP injoignable</td><td>`ipconfig /all`</td></tr>
+<tr><td>LAN joignable, pas les autres réseaux</td><td><b>passerelle par défaut</b> absente ou fausse</td><td>`ipconfig`, `show ip route`, configuration du switch</td></tr>
+<tr><td>IP joignable, pas le nom</td><td><b>DNS</b></td><td>`nslookup`</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="m17-resume">17.8 Résumé du module</h2>
+
+- Choisir les équipements, planifier l'adressage, la redondance et la QoS.
+- Documenter et analyser le trafic avant de faire grandir le réseau.
+- Vérifier avec ping, traceroute et les commandes show.
+- Dépanner en six étapes.
 
 <h2 id="pieges">Pièges</h2>
 
-- Tester dans l'ordre : sa propre adresse, la passerelle, un hôte distant par IP, un hôte distant par nom.
-- Sauvegarder la configuration avant et après un changement.
+- Documenter vient en dernier, identifier en premier.
+- Toujours couper `debug` avec `undebug all`.
+- Sans baseline, impossible de dire qu'un délai est anormal.
 
 <h2 id="lab">Pour s'entraîner</h2>
 

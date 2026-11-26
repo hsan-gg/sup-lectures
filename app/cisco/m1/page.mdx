@@ -1,57 +1,245 @@
 export const metadata = {
   title: "Module 1 — Les réseaux aujourd'hui",
-  description: "CCNA 1 (Cisco ITN), module 1 : Networking Today. Points à retenir, commandes, pièges et quiz.",
+  description: "CCNA 1 (Cisco ITN), module 1 : Networking Today. Cours complet et quiz.",
 };
 
 # Module 1 — Les réseaux aujourd'hui
 
-<p className="sub">CCNA 1 · Introduction to Networks · Module 1 : Networking Today. Composants d'un réseau, types de réseaux, connexions Internet, réseaux fiables, tendances et menaces de sécurité. Module surtout lexical : les questions portent sur des définitions précises.</p>
+<p className="sub">CCNA 1 · Introduction to Networks · Module 1 : Networking Today. Objectif : expliquer les évolutions des réseaux modernes.</p>
 
-<h2 id="composants-dun-reseau">Composants d'un réseau</h2>
+<h2 id="m1-1">1.1 Les réseaux dans notre quotidien</h2>
 
-- <b>Hôtes</b> (terminaux) : ordinateurs, imprimantes, téléphones IP, caméras. Un hôte qui fournit des ressources est un <b>serveur</b>, celui qui les demande un <b>client</b> ; un même appareil peut jouer les deux rôles (poste à poste, <i>peer-to-peer</i>).
-- <b>Équipements intermédiaires</b> : switchs, routeurs, points d'accès, pare-feu. Ils relient les hôtes, choisissent les chemins et régénèrent ou filtrent les signaux.
-- <b>Supports</b> : câble cuivre, fibre optique, sans fil.
-- <b>Interface et port</b> : une carte réseau (NIC) est une interface ; le port est la prise physique.
-- <b>Topologies</b> : le schéma <b>physique</b> montre l'emplacement des équipements et des câbles, le schéma <b>logique</b> montre les adresses et les ports.
+Les réseaux suppriment la distance : des personnes éloignées communiquent, apprennent, travaillent et jouent comme si elles étaient au même endroit. L'ensemble de ces réseaux interconnectés forme un « réseau humain » mondial (cours en ligne, travail à distance, messagerie, visioconférence, commerce, objets connectés). La disponibilité du réseau est devenue une exigence : une panne interrompt l'activité.
 
-<h2 id="types-de-reseaux-et-connexions">Types de réseaux et connexions</h2>
+<h2 id="m1-2">1.2 Composants d'un réseau</h2>
 
-- <b>LAN</b> : zone géographique réduite, administré par une seule entité, haut débit. <b>WAN</b> : grande zone, plusieurs fournisseurs, débit plus faible.
-- <b>Internet</b> : interconnexion mondiale de réseaux ; <b>intranet</b> : réseau privé d'une organisation ; <b>extranet</b> : accès contrôlé pour des partenaires.
-- <b>Connexions domestiques :</b> câble, DSL, cellulaire, satellite, ligne commutée. <b>Connexions d'entreprise :</b> ligne louée dédiée, Metro Ethernet, DSL professionnel, satellite.
-- <b>Réseau convergé :</b> voix, vidéo et données sur une même infrastructure.
+Tout réseau, du plus petit au plus grand, combine trois catégories de composants : des <b>terminaux</b>, des <b>équipements intermédiaires</b> et des <b>supports</b>.
 
-<h2 id="reseaux-fiables-les-quatre-exigences">Réseaux fiables : les quatre exigences</h2>
+<h3 id="m1-2-hotes">Terminaux (hôtes)</h3>
+
+Un <b>hôte</b> est un équipement qui envoie ou reçoit des données sur le réseau et qui possède une adresse : ordinateur, imprimante, téléphone IP, smartphone, caméra, capteur. Il est la source ou la destination finale d'un message.
+
+- <b>Serveur</b> : hôte dont le logiciel fournit un service (courrier, web, fichiers).
+- <b>Client</b> : hôte dont le logiciel demande ce service (navigateur, client de messagerie).
+- Un même ordinateur peut exécuter plusieurs logiciels serveurs et clients.
+
+<h3 id="m1-2-pair">Réseau poste à poste (peer-to-peer)</h3>
+
+Dans une petite structure, chaque ordinateur peut être à la fois client et serveur.
 
 <TableWrap>
 <table>
 <thead>
-<tr>
-<th>Exigence</th>
-<th>Idée</th>
-</tr>
+<tr><th>Avantages</th><th>Inconvénients</th></tr>
 </thead>
 <tbody>
-<tr><td>Tolérance aux pannes</td><td>chemins redondants : une panne n'interrompt pas le service</td></tr>
-<tr><td>Évolutivité</td><td>le réseau grandit sans dégrader les performances</td></tr>
-<tr><td>Qualité de service (QoS)</td><td>trafic prioritaire (voix, vidéo) traité avant le reste en cas de congestion</td></tr>
-<tr><td>Sécurité</td><td>confidentialité, intégrité, disponibilité</td></tr>
+<tr><td>facile à installer</td><td>pas d'administration centralisée</td></tr>
+<tr><td>peu complexe, peu coûteux (pas de serveur dédié)</td><td>peu sécurisé</td></tr>
+<tr><td>suffisant pour des tâches simples (partage d'un fichier, d'une imprimante)</td><td>non évolutif, performances réduites quand les machines jouent les deux rôles</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
-<h2 id="tendances-et-securite">Tendances et sécurité</h2>
+<h3 id="m1-2-intermediaires">Équipements intermédiaires</h3>
 
-- <b>Tendances :</b> BYOD (apportez votre équipement), collaboration en ligne, vidéo, cloud (public, privé, hybride, communautaire), courant porteur en ligne, haut débit sans fil.
-- <b>Menaces :</b> logiciels malveillants (virus, vers, chevaux de Troie), attaque zero-day, attaque par déni de service, interception de données, vol d'identité.
-- <b>Protections :</b> antivirus, pare-feu, listes de contrôle d'accès (ACL), systèmes de prévention d'intrusion (IPS), VPN.
+Ils relient les terminaux entre eux et les réseaux entre eux : switchs, points d'accès sans fil, routeurs, pare-feu. Leurs fonctions :
+
+- régénérer et retransmettre les signaux ;
+- tenir à jour les chemins disponibles dans le réseau ;
+- signaler les erreurs et les échecs de communication ;
+- diriger les données selon des priorités (qualité de service) ;
+- autoriser ou bloquer des flux selon des règles de sécurité.
+
+<h3 id="m1-2-supports">Supports</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Support</th><th>Signal transmis</th></tr>
+</thead>
+<tbody>
+<tr><td>Câble cuivre</td><td>impulsions électriques</td></tr>
+<tr><td>Fibre optique (verre ou plastique)</td><td>impulsions lumineuses</td></tr>
+<tr><td>Sans fil</td><td>ondes électromagnétiques modulées</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le choix dépend de la distance maximale, de l'environnement, du débit voulu et du coût (matériel et installation).
+
+<h2 id="m1-3">1.3 Représentations et topologies</h2>
+
+Les schémas de topologie utilisent des icônes normalisées. Trois termes à distinguer :
+
+- <b>Carte réseau</b> (NIC) : connecte physiquement un terminal au réseau.
+- <b>Port physique</b> : connecteur sur un équipement où l'on branche un support.
+- <b>Interface</b> : port spécialisé d'un équipement réseau qui le relie à un réseau donné. Sur un routeur, on parle d'interfaces. Dans la pratique, « port » et « interface » sont souvent employés l'un pour l'autre.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Schéma</th><th>Ce qu'il montre</th></tr>
+</thead>
+<tbody>
+<tr><td>Topologie <b>physique</b></td><td>emplacement des équipements, salles, baies, trajet des câbles</td></tr>
+<tr><td>Topologie <b>logique</b></td><td>équipements, interfaces (ports) et plan d'adressage</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="m1-4">1.4 Types courants de réseaux</h2>
+
+<h3 id="m1-4-tailles">Selon la taille</h3>
+
+Petits réseaux domestiques ; réseaux SOHO (petit bureau, bureau à domicile) ; réseaux de moyennes et grandes entreprises (nombreux sites) ; réseaux mondiaux (Internet).
+
+<h3 id="m1-4-lan-wan">LAN et WAN</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th></th><th>LAN (réseau local)</th><th>WAN (réseau étendu)</th></tr>
+</thead>
+<tbody>
+<tr><td>Zone</td><td>limitée : maison, école, bâtiment, campus</td><td>vaste : villes, pays, continents</td></tr>
+<tr><td>Rôle</td><td>relie des terminaux</td><td>relie des LAN entre eux</td></tr>
+<tr><td>Administration</td><td>une seule organisation ou personne</td><td>un ou plusieurs fournisseurs de services</td></tr>
+<tr><td>Débit</td><td>élevé</td><td>généralement plus faible entre les LAN</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="m1-4-internet">Internet, intranet, extranet</h3>
+
+- <b>Internet</b> : interconnexion mondiale de LAN et de WAN. Il n'appartient à personne ; des organismes (IETF, ICANN, IAB) coordonnent les standards et les ressources.
+- <b>Intranet</b> : réseau privé d'une organisation, réservé à ses membres.
+- <b>Extranet</b> : accès sécurisé accordé à des personnes d'autres organisations (fournisseurs, partenaires, clients) qui ont besoin des données de l'entreprise.
+
+<h2 id="m1-5">1.5 Connexions Internet</h2>
+
+On passe par un <b>fournisseur d'accès</b> (FAI, en anglais ISP).
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Domicile et petit bureau</th><th>Principe</th></tr>
+</thead>
+<tbody>
+<tr><td>Câble</td><td>signal de données sur le câble de la télévision, haut débit, toujours actif</td></tr>
+<tr><td>DSL</td><td>sur la ligne téléphonique ; en domicile, souvent asymétrique (ADSL : descendant plus rapide)</td></tr>
+<tr><td>Cellulaire</td><td>réseau de téléphonie mobile ; dépend de la couverture</td></tr>
+<tr><td>Satellite</td><td>antenne en vue dégagée du satellite ; zones sans autre accès</td></tr>
+<tr><td>Ligne commutée (dial-up)</td><td>modem sur ligne téléphonique ; peu coûteuse, très faible débit</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Entreprise</th><th>Principe</th></tr>
+</thead>
+<tbody>
+<tr><td>Ligne louée dédiée</td><td>circuit réservé chez le fournisseur entre des sites distants, facturé au mois ou à l'année</td></tr>
+<tr><td>Metro Ethernet (Ethernet WAN)</td><td>étend la technologie Ethernet du LAN jusqu'au WAN</td></tr>
+<tr><td>DSL d'entreprise</td><td>par exemple SDSL, symétrique (même débit dans les deux sens)</td></tr>
+<tr><td>Satellite</td><td>quand aucune liaison filaire n'est disponible</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Un <b>réseau convergé</b> transporte données, voix et vidéo sur une même infrastructure, avec les mêmes règles et standards, alors qu'on avait autrefois un réseau séparé pour chaque service.
+
+<h2 id="m1-6">1.6 Réseaux fiables</h2>
+
+L'architecture d'un réseau désigne les technologies qui le soutiennent. Elle doit répondre à quatre exigences.
+
+<h3 id="m1-6-pannes">Tolérance aux pannes</h3>
+
+Une panne touche le moins d'équipements possible et la reprise est rapide. Elle repose sur la <b>redondance</b> des chemins. La <b>commutation de paquets</b> la facilite : le message est découpé en paquets qui portent leur adresse et peuvent chacun suivre un chemin différent. Dans la commutation de circuits (téléphonie classique), un circuit dédié est réservé pour toute la durée de l'appel : si le circuit tombe, l'appel est coupé.
+
+<h3 id="m1-6-evolutivite">Évolutivité</h3>
+
+Le réseau s'étend pour accueillir de nouveaux utilisateurs et applications sans dégrader le service existant, grâce à une conception hiérarchique et à des standards communs.
+
+<h3 id="m1-6-qos">Qualité de service (QoS)</h3>
+
+Quand la demande dépasse la bande passante disponible, il y a <b>congestion</b> : les équipements mettent des paquets en file d'attente ou les perdent. Une politique de QoS donne la priorité au trafic sensible au délai (voix, vidéo en direct) sur le trafic tolérant (page web, courrier).
+
+<h3 id="m1-6-securite">Sécurité</h3>
+
+Deux volets : la sécurité de l'<b>infrastructure</b> (accès physique aux équipements, accès administratif) et la sécurité de l'<b>information</b>.
+
+<Def titre="Les trois objectifs de la sécurité (triade CIA)">
+
+<b>Confidentialité</b> : seuls les destinataires prévus lisent les données. <b>Intégrité</b> : les données n'ont pas été modifiées en route. <b>Disponibilité</b> : les utilisateurs autorisés accèdent au service quand ils en ont besoin.
+
+</Def>
+
+<h2 id="m1-7">1.7 Tendances</h2>
+
+- <b>BYOD</b> (apportez votre équipement) : l'utilisateur travaille avec son propre appareil, partout.
+- <b>Collaboration en ligne</b> : travail à plusieurs sur un même projet via des outils partagés.
+- <b>Vidéo</b> : visioconférence entre des personnes distantes.
+- <b>Informatique en nuage (cloud)</b> : données et applications hébergées dans des centres de données et accessibles par le réseau.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Cloud</th><th>Pour qui</th></tr>
+</thead>
+<tbody>
+<tr><td>Public</td><td>ouvert au grand public, gratuit ou payant à l'usage</td></tr>
+<tr><td>Privé</td><td>réservé à une organisation</td></tr>
+<tr><td>Hybride</td><td>combinaison de plusieurs clouds (par exemple privé et public) reliés par une même architecture</td></tr>
+<tr><td>Communautaire</td><td>réservé à un groupe d'organisations aux besoins communs</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+- <b>Maison connectée</b> : appareils domestiques reliés et pilotés à distance.
+- <b>Courant porteur en ligne (CPL)</b> : le réseau passe par les prises électriques, utile là où le câblage ou le Wi-Fi est impossible.
+- <b>Haut débit sans fil</b> : fournisseurs d'accès sans fil (WISP, surtout en zone rurale) et accès cellulaire.
+
+<h2 id="m1-8">1.8 Sécurité des réseaux</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Menaces externes courantes</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Virus, vers, chevaux de Troie</td><td>logiciels malveillants exécutés sur la machine</td></tr>
+<tr><td>Logiciels espions et publicitaires</td><td>collectent des informations à l'insu de l'utilisateur</td></tr>
+<tr><td>Attaque zero-day (jour zéro)</td><td>exploite une faille le jour où elle est connue, avant tout correctif</td></tr>
+<tr><td>Attaque d'un acteur malveillant</td><td>personne qui attaque les équipements ou les ressources</td></tr>
+<tr><td>Déni de service</td><td>ralentit ou fait tomber un service</td></tr>
+<tr><td>Interception et vol de données</td><td>capture d'informations privées sur le réseau</td></tr>
+<tr><td>Vol d'identité</td><td>vol des identifiants d'une personne</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Les menaces <b>internes</b> comptent aussi : appareils perdus ou volés, erreurs d'employés, employés malveillants.
+
+La sécurité s'organise en <b>couches</b>. À la maison : antivirus et anti-logiciel espion sur les terminaux, pare-feu filtrant. En entreprise, on ajoute : pare-feu dédiés, <b>listes de contrôle d'accès</b> (ACL), <b>systèmes de prévention d'intrusion</b> (IPS), <b>réseaux privés virtuels</b> (VPN).
+
+<h2 id="m1-9">1.9 Le professionnel de l'informatique</h2>
+
+La certification <b>CCNA</b> atteste des bases : fondamentaux des réseaux, accès au réseau, connectivité IP, services IP, sécurité, automatisation et programmabilité. Les métiers évoluent avec les réseaux définis par logiciel (SDN), l'automatisation et le cloud (administrateur et ingénieur réseau, sécurité, développement DevNet).
+
+<h2 id="m1-resume">1.10 Résumé du module</h2>
+
+- Un réseau réunit terminaux, équipements intermédiaires et supports.
+- LAN, WAN, Internet, intranet et extranet se distinguent par leur portée et leurs utilisateurs.
+- Un réseau fiable est tolérant aux pannes, évolutif, assure la QoS et la sécurité.
+- BYOD, collaboration, vidéo et cloud transforment les usages ; la sécurité se pense en couches.
 
 <h2 id="pieges">Pièges</h2>
 
-- Confondre <b>intranet</b> (interne) et <b>extranet</b> (partenaires).
-- QoS : elle ne crée pas de bande passante, elle ordonne le trafic.
-- Les réseaux de petites entreprises n'ont pas besoin de routeur dédié aux services dans tous les cas : ne pas généraliser.
+- <b>Intranet</b> : membres de l'organisation ; <b>extranet</b> : partenaires extérieurs autorisés.
+- La QoS ne crée pas de bande passante : elle ordonne le trafic.
+- Tolérance aux pannes : pense « redondance » et « commutation de paquets ».
 
 <h2 id="quiz">Quiz interactif</h2>
 

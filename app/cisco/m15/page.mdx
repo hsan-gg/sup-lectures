@@ -1,37 +1,178 @@
 export const metadata = {
   title: "Module 15 — Couche application",
-  description: "CCNA 1 (Cisco ITN), module 15 : Application Layer. Points à retenir, commandes, pièges et quiz.",
+  description: "CCNA 1 (Cisco ITN), module 15 : Application Layer. Web, courrier, DNS, DHCP, partage de fichiers et quiz.",
 };
 
 # Module 15 — Couche application
 
-<p className="sub">CCNA 1 · Introduction to Networks · Module 15 : Application Layer. Protocoles du web et du courrier, DNS, DHCP, partage de fichiers, modèles client-serveur et poste à poste.</p>
+<p className="sub">CCNA 1 · Introduction to Networks · Module 15 : Application Layer. Objectif : expliquer le rôle des protocoles de couche application au service des utilisateurs.</p>
 
-<h2 id="couche-application">Couche application</h2>
+<h2 id="m15-1">15.1 Application, présentation et session</h2>
 
-Dans OSI, elle regroupe application, présentation et session ; dans TCP/IP, ces rôles sont dans une seule couche. Modèles : <b>client-serveur</b> (le serveur héberge, le client demande) et <b>poste à poste</b> (chaque hôte est client et serveur).
+Les trois couches hautes d'OSI correspondent à la couche application de TCP/IP.
 
-<h2 id="web-et-courrier">Web et courrier</h2>
+<TableWrap>
+<table>
+<thead>
+<tr><th>Couche OSI</th><th>Fonctions</th><th>Exemples</th></tr>
+</thead>
+<tbody>
+<tr><td>Application</td><td>interface avec les applications de l'utilisateur</td><td>HTTP, FTP, DNS, DHCP, SMTP</td></tr>
+<tr><td>Présentation</td><td>formater les données, les compresser, les chiffrer</td><td>MKV, MPG, MOV ; GIF, JPEG, PNG</td></tr>
+<tr><td>Session</td><td>créer, entretenir et reprendre les dialogues entre applications</td><td>relance d'une session inactive ou interrompue</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
-- <b>HTTP</b> ($80$, texte clair) et <b>HTTPS</b> ($443$, chiffré) : requêtes GET, POST, PUT ; réponses avec code de statut ($200$ OK, $404$ introuvable, $500$ erreur serveur).
-- <b>SMTP</b> ($25$) envoie le courrier ; <b>POP3</b> ($110$) le télécharge (supprime du serveur) ; <b>IMAP</b> ($143$) le synchronise (laisse sur le serveur).
+Les protocoles d'application doivent être mis en œuvre des deux côtés avec des formats compatibles.
 
-<h2 id="dns">DNS</h2>
+<h3 id="m15-1-protocoles">Protocoles d'application TCP/IP</h3>
 
-Résolution <b>nom vers adresse IP</b> : hiérarchie (racine, domaines de premier niveau, domaines). Le résolveur interroge un serveur DNS récursif qui garde en cache ; enregistrements : A (IPv4), AAAA (IPv6), NS, MX (courrier). Commande : `nslookup`.
+<TableWrap>
+<table>
+<thead>
+<tr><th>Service</th><th>Protocoles</th></tr>
+</thead>
+<tbody>
+<tr><td>Noms</td><td>DNS</td></tr>
+<tr><td>Configuration des hôtes</td><td>DHCPv4, DHCPv6, SLAAC</td></tr>
+<tr><td>Courrier</td><td>SMTP, POP3, IMAP</td></tr>
+<tr><td>Transfert de fichiers</td><td>FTP, SFTP, TFTP</td></tr>
+<tr><td>Web</td><td>HTTP, HTTPS, REST</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
-<h2 id="dhcp">DHCP</h2>
+<h2 id="m15-2">15.2 Poste à poste</h2>
 
-Attribution dynamique d'adresse, masque, passerelle, DNS. Échange en quatre messages : <b>DHCPDISCOVER</b> (diffusion), <b>DHCPOFFER</b>, <b>DHCPREQUEST</b>, <b>DHCPACK</b>. Le bail a une durée et se renouvelle. Ports UDP $67$ (serveur) et $68$ (client).
+- <b>Client-serveur</b> : le client demande, le serveur répond. Envoi vers le serveur : <b>téléversement</b> (upload) ; depuis le serveur : <b>téléchargement</b> (download).
+- <b>Réseau P2P</b> : les machines partagent des ressources sans serveur dédié ; chaque pair est à la fois client et serveur.
+- <b>Application P2P</b> : un même équipement est client et serveur dans une même communication ; certaines utilisent un serveur d'index central (modèle hybride). Exemples : BitTorrent, clients Gnutella.
 
-<h2 id="fichiers">Fichiers</h2>
+<h2 id="m15-3">15.3 Protocoles web et courrier</h2>
 
-<b>FTP</b> (TCP $20$/$21$, deux connexions : contrôle et données), <b>TFTP</b> (UDP $69$, simple, sans authentification), <b>SMB</b> (partage de fichiers et d'imprimantes).
+<h3 id="m15-3-web">HTTP et HTTPS</h3>
+
+Quand on saisit `http://www.cisco.com/index.html`, le navigateur lit le schéma (`http`), le nom du serveur et le fichier ; il résout le nom par DNS, envoie une requête <b>GET</b> au serveur, reçoit la page HTML et l'affiche.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Message HTTP</th><th>Rôle</th></tr>
+</thead>
+<tbody>
+<tr><td>GET</td><td>demander des données</td></tr>
+<tr><td>POST</td><td>envoyer des données (formulaire)</td></tr>
+<tr><td>PUT</td><td>déposer une ressource sur le serveur</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+La réponse porte un <b>code de statut</b> : 200 (succès), 404 (ressource introuvable), 500 (erreur du serveur).
+
+HTTP (TCP 80) circule en clair ; <b>HTTPS</b> (TCP 443) authentifie et chiffre avec TLS.
+
+<h3 id="m15-3-mail">Courrier électronique</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Protocole</th><th>Port</th><th>Rôle</th></tr>
+</thead>
+<tbody>
+<tr><td><b>SMTP</b></td><td>TCP 25</td><td>envoyer le courrier : du client vers son serveur et entre serveurs (en-tête et corps ; message gardé en file si le destinataire est indisponible)</td></tr>
+<tr><td><b>POP3</b></td><td>TCP 110</td><td>télécharger les messages puis les supprimer du serveur par défaut</td></tr>
+<tr><td><b>IMAP4</b></td><td>TCP 143</td><td>garder les originaux sur le serveur et synchroniser les copies et les dossiers</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="m15-4">15.4 Services d'adressage IP</h2>
+
+<h3 id="m15-4-dns">DNS</h3>
+
+DNS traduit les noms de domaine en adresses IP (UDP et TCP 53).
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Enregistrement</th><th>Contenu</th></tr>
+</thead>
+<tbody>
+<tr><td>A</td><td>adresse IPv4</td></tr>
+<tr><td>AAAA</td><td>adresse IPv6</td></tr>
+<tr><td>NS</td><td>serveur de noms faisant autorité</td></tr>
+<tr><td>MX</td><td>serveur de courrier du domaine</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le serveur consulte d'abord ses propres enregistrements et son <b>cache</b> ; sinon il interroge d'autres serveurs. La hiérarchie est un arbre : <b>racine</b>, <b>domaines de premier niveau</b> (`.com`, `.org`, `.tn`), puis les domaines de second niveau et les sous-domaines. Aucun serveur ne connaît tout.
+
+```text
+C:\> nslookup www.cisco.com
+C:\> ipconfig /displaydns
+```
+
+<h3 id="m15-4-message">Format d'un message DNS</h3>
+
+Requêtes et réponses partagent le même format : un en-tête, puis quatre sections.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Section</th><th>Contenu</th></tr>
+</thead>
+<tbody>
+<tr><td>Question</td><td>le nom demandé et le type d'enregistrement</td></tr>
+<tr><td>Réponse</td><td>les enregistrements qui répondent</td></tr>
+<tr><td>Autorité</td><td>les serveurs faisant autorité</td></tr>
+<tr><td>Additionnelle</td><td>informations complémentaires (par exemple leurs adresses)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="m15-4-dhcp">DHCP</h3>
+
+DHCP fournit adresse, masque, passerelle, serveurs DNS pour une durée limitée (<b>bail</b>). L'adressage statique reste utilisé pour les routeurs, switchs, serveurs et imprimantes.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Étape DHCPv4</th><th>Émetteur</th><th>Contenu</th></tr>
+</thead>
+<tbody>
+<tr><td>DHCPDISCOVER</td><td>client (diffusion)</td><td>cherche un serveur</td></tr>
+<tr><td>DHCPOFFER</td><td>serveur</td><td>propose un bail</td></tr>
+<tr><td>DHCPREQUEST</td><td>client</td><td>accepte une offre (les autres serveurs sont informés)</td></tr>
+<tr><td>DHCPACK</td><td>serveur</td><td>confirme (DHCPNAK en cas de refus : recommencer)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Ports UDP <b>67</b> (serveur) et <b>68</b> (client). <b>DHCPv6</b> emploie les messages SOLICIT, ADVERTISE, REQUEST ou INFORMATION-REQUEST, REPLY ; il ne fournit pas la passerelle, qui vient des annonces de routeur.
+
+<h2 id="m15-5">15.5 Partage de fichiers</h2>
+
+<h3 id="m15-5-ftp">FTP</h3>
+
+<b>Deux connexions TCP</b> : contrôle (port <b>21</b>, commandes et réponses) et données (port <b>20</b>, transfert). Le client peut télécharger ou téléverser.
+
+<h3 id="m15-5-smb">SMB</h3>
+
+<b>Server Message Block</b> : protocole client-serveur de requêtes et réponses pour partager fichiers, répertoires et imprimantes. Le client établit une connexion durable et accède aux ressources comme si elles étaient locales ; il peut s'authentifier, accéder aux fichiers et échanger des messages.
+
+<h2 id="m15-resume">15.6 Résumé du module</h2>
+
+- Les couches hautes servent les applications, en client-serveur ou en pair à pair.
+- HTTP, SMTP, POP, IMAP.
+- DNS et DHCP fournissent noms et adresses ; FTP et SMB partagent les fichiers.
 
 <h2 id="pieges">Pièges</h2>
 
-- POP supprime en général le courrier du serveur après téléchargement, IMAP non.
-- Telnet envoie tout en clair : préférer SSH.
+- SMTP envoie ; POP et IMAP récupèrent.
+- POP retire en général le courrier du serveur ; IMAP le laisse.
+- DHCPDISCOVER, OFFER, REQUEST, ACK : retenir l'ordre.
 
 <h2 id="lab">Pour s'entraîner</h2>
 

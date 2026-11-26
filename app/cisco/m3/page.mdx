@@ -1,73 +1,205 @@
 export const metadata = {
   title: "Module 3 — Protocoles et modèles",
-  description: "CCNA 1 (Cisco ITN), module 3 : Protocols and Models. Points à retenir, commandes, pièges et quiz.",
+  description: "CCNA 1 (Cisco ITN), module 3 : Protocols and Models. Cours complet et quiz.",
 };
 
 # Module 3 — Protocoles et modèles
 
-<p className="sub">CCNA 1 · Introduction to Networks · Module 3 : Protocols and Models. Rôle des protocoles, suites TCP/IP, normalisation, modèles OSI et TCP/IP, encapsulation et adresses utilisées à chaque couche. Le noyau théorique de tout l'examen.</p>
+<p className="sub">CCNA 1 · Introduction to Networks · Module 3 : Protocols and Models. Objectif : expliquer comment les protocoles permettent d'accéder à des ressources locales et distantes.</p>
 
-<h2 id="les-protocoles">Les protocoles</h2>
+<h2 id="m3-1">3.1 Les règles</h2>
 
-Un protocole définit : le <b>codage</b> du message, son <b>format et encapsulation</b>, sa <b>taille</b>, son <b>synchronisme</b> (contrôle de flux, délai de réponse, méthode d'accès) et ses <b>options de remise</b> : monodiffusion (un), multidiffusion (un groupe), diffusion (tous).
+Toute communication a une <b>source</b>, une <b>destination</b> et un <b>canal</b> (support). Elle suit des <b>protocoles</b> : les interlocuteurs doivent s'identifier, partager un langage, s'accorder sur la vitesse et le rythme, et confirmer la réception. Un protocole réseau définit :
 
-<h2 id="suite-tcp-ip">Suite TCP/IP</h2>
+<h3 id="m3-1-codage">Codage, format, taille</h3>
 
-<TableWrap>
-<table>
-<thead>
-<tr>
-<th>Couche TCP/IP</th>
-<th>Exemples</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>Application</td><td>HTTP, HTTPS, DNS, DHCP, SMTP, FTP, TFTP, Telnet, SSH</td></tr>
-<tr><td>Transport</td><td>TCP (fiable, avec connexion), UDP (sans connexion)</td></tr>
-<tr><td>Internet</td><td>IPv4, IPv6, ICMP, NAT, protocoles de routage</td></tr>
-<tr><td>Accès réseau</td><td>Ethernet, WLAN, ARP (à la frontière), PPP</td></tr>
-</tbody>
-</table>
-</TableWrap>
+- <b>Codage</b> : conversion des informations en une forme acceptable pour la transmission (bits, puis signaux lumineux, électriques ou radio) ; le décodage fait l'inverse.
+- <b>Format et encapsulation</b> : chaque message a une structure précise ; placer un message dans un autre format s'appelle l'<b>encapsulation</b> (une lettre dans une enveloppe portant les adresses).
+- <b>Taille</b> : un long message est découpé en morceaux respectant une taille minimale et maximale.
 
-<h2 id="organismes-de-normalisation">Organismes de normalisation</h2>
+<h3 id="m3-1-synchro">Synchronisation</h3>
 
-IEEE (802.3 Ethernet, 802.11 Wi-Fi), IETF (RFC), ICANN et IANA (noms de domaine, adresses, ports), ISO (modèle OSI), ITU, TIA/EIA (câblage). Un standard ouvert favorise l'interopérabilité entre fabricants.
+- <b>Contrôle de flux</b> : régule la quantité et la vitesse d'envoi.
+- <b>Délai de réponse</b> : temps d'attente d'une réponse et action en cas d'absence.
+- <b>Méthode d'accès</b> : détermine quand un nœud peut émettre sur un support partagé (collisions).
 
-<h2 id="modeles-osi-et-tcp-ip">Modèles OSI et TCP/IP</h2>
+<h3 id="m3-1-remise">Options de remise</h3>
 
 <TableWrap>
 <table>
 <thead>
-<tr>
-<th>OSI</th>
-<th>TCP/IP</th>
-<th>PDU</th>
-</tr>
+<tr><th>Remise</th><th>Destinataires</th></tr>
 </thead>
 <tbody>
-<tr><td>7 Application, 6 Présentation, 5 Session</td><td>Application</td><td>données</td></tr>
-<tr><td>4 Transport</td><td>Transport</td><td>segment (TCP) ou datagramme (UDP)</td></tr>
-<tr><td>3 Réseau</td><td>Internet</td><td>paquet</td></tr>
-<tr><td>2 Liaison de données</td><td rowspan="2">Accès réseau</td><td>trame</td></tr>
-<tr><td>1 Physique</td><td>bits</td></tr>
+<tr><td>Monodiffusion (unicast)</td><td>un seul</td></tr>
+<tr><td>Multidiffusion (multicast)</td><td>un groupe</td></tr>
+<tr><td>Diffusion (broadcast)</td><td>tous les hôtes du réseau (n'existe pas en IPv6)</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
-Moyen mnémotechnique (de 7 à 1) : <i>All People Seem To Need Data Processing</i>.
+<h2 id="m3-2">3.2 Les protocoles</h2>
 
-<h2 id="encapsulation-et-adresses">Encapsulation et adresses</h2>
+<TableWrap>
+<table>
+<thead>
+<tr><th>Famille</th><th>Rôle</th><th>Exemples</th></tr>
+</thead>
+<tbody>
+<tr><td>Communication réseau</td><td>permettre l'échange entre équipements</td><td>IP, TCP, HTTP</td></tr>
+<tr><td>Sécurité</td><td>authentifier, protéger l'intégrité, chiffrer</td><td>SSH, SSL, TLS</td></tr>
+<tr><td>Routage</td><td>échanger des routes et choisir le meilleur chemin</td><td>OSPF, BGP</td></tr>
+<tr><td>Découverte de services</td><td>détecter automatiquement équipements et services</td><td>DHCP, DNS</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
-- À l'émission, chaque couche ajoute son en-tête (encapsulation) ; à la réception, la couche retire le sien (désencapsulation).
-- <b>Même réseau :</b> adresse MAC destination = celle de l'hôte. <b>Réseau distant :</b> adresse MAC destination = celle de la passerelle, adresse IP destination = celle de l'hôte lointain.
-- Les <b>ports</b> (couche transport) désignent le service ; les <b>adresses IP</b> (couche réseau) désignent la machine ; les <b>adresses MAC</b> (couche liaison) désignent l'interface sur le lien.
+Fonctions qu'un protocole peut assurer : <b>adressage</b>, <b>fiabilité</b> (remise garantie), <b>contrôle de flux</b>, <b>séquencement</b> (numéroter les segments), <b>détection d'erreurs</b>, <b>interface avec les applications</b>.
+
+<h3 id="m3-2-interaction">Interaction des protocoles</h3>
+
+Une requête web mobilise plusieurs protocoles à la fois : <b>HTTP</b> régit l'échange entre client et serveur web ; <b>TCP</b> gère la conversation et la fiabilité ; <b>IP</b> achemine les paquets de bout en bout ; <b>Ethernet</b> transmet les trames d'une carte à l'autre sur le lien.
+
+<h2 id="m3-3">3.3 Suites de protocoles</h2>
+
+Une <b>suite</b> est un ensemble de protocoles liés, organisés en couches : les couches basses déplacent les données et servent les couches hautes. La suite <b>TCP/IP</b> est la norme d'Internet : <b>ouverte</b> (utilisable par tous) et <b>normalisée</b>. Autres suites historiques : OSI de l'ISO, AppleTalk (Apple), Novell NetWare.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Couche TCP/IP</th><th>Protocoles</th></tr>
+</thead>
+<tbody>
+<tr><td>Application</td><td>DNS, DHCPv4, DHCPv6, SLAAC, SMTP, POP3, IMAP, FTP, SFTP, TFTP, HTTP, HTTPS, REST</td></tr>
+<tr><td>Transport</td><td>TCP, UDP</td></tr>
+<tr><td>Internet</td><td>IPv4, IPv6, NAT, ICMPv4, ICMPv6, ND, OSPF, EIGRP, BGP</td></tr>
+<tr><td>Accès réseau</td><td>ARP, Ethernet, WLAN</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="m3-3-exemple">Le processus sur un exemple</h3>
+
+Un serveur web envoie une page : les données HTTP reçoivent un en-tête TCP (segment), puis un en-tête IP (paquet), puis un en-tête et un en-queue Ethernet (trame), transmise en bits. Le client retire les en-têtes dans l'ordre inverse et remet la page au navigateur.
+
+<h2 id="m3-4">3.4 Organismes de normalisation</h2>
+
+Des standards <b>ouverts</b> favorisent l'interopérabilité, la concurrence et l'innovation, et évitent le monopole d'un fabricant. Les organismes sont en général neutres et à but non lucratif.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Organisme</th><th>Rôle</th></tr>
+</thead>
+<tbody>
+<tr><td>ISOC</td><td>promeut le développement ouvert d'Internet</td></tr>
+<tr><td>IAB</td><td>supervise le développement des standards Internet</td></tr>
+<tr><td>IETF</td><td>développe et maintient les protocoles TCP/IP (documents RFC)</td></tr>
+<tr><td>IRTF</td><td>recherche à long terme sur Internet</td></tr>
+<tr><td>ICANN</td><td>coordonne l'attribution des adresses IP, des noms de domaine et d'autres identifiants</td></tr>
+<tr><td>IANA</td><td>gère pour l'ICANN les adresses, les noms de domaine et les identifiants de protocoles (numéros de ports)</td></tr>
+<tr><td>IEEE</td><td>normes électroniques : 802.3 (Ethernet), 802.11 (WLAN)</td></tr>
+<tr><td>EIA</td><td>câblage électrique, connecteurs, baies de 19 pouces</td></tr>
+<tr><td>TIA</td><td>équipements radio, antennes cellulaires, VoIP, communications par satellite</td></tr>
+<tr><td>ITU-T</td><td>télécommunications : compression vidéo, IPTV, DSL</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="m3-5">3.5 Modèles de référence</h2>
+
+Un modèle en couches aide à concevoir les protocoles, favorise la concurrence entre fabricants, isole les changements d'une couche et fournit un vocabulaire commun. Le modèle <b>OSI</b> est un modèle de référence ; le modèle <b>TCP/IP</b> est un modèle de protocoles, calqué sur la suite réellement utilisée.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>N°</th><th>Couche OSI</th><th>Rôle</th><th>TCP/IP</th></tr>
+</thead>
+<tbody>
+<tr><td>7</td><td>Application</td><td>protocoles des échanges entre processus</td><td rowspan="3">Application</td></tr>
+<tr><td>6</td><td>Présentation</td><td>représentation commune des données</td></tr>
+<tr><td>5</td><td>Session</td><td>organisation et gestion du dialogue</td></tr>
+<tr><td>4</td><td>Transport</td><td>segmentation, transfert et réassemblage des données</td><td>Transport</td></tr>
+<tr><td>3</td><td>Réseau</td><td>échange des paquets entre terminaux identifiés</td><td>Internet</td></tr>
+<tr><td>2</td><td>Liaison de données</td><td>échange de trames sur un support commun</td><td rowspan="2">Accès réseau</td></tr>
+<tr><td>1</td><td>Physique</td><td>moyens électriques, mécaniques et procéduraux de transmission des bits</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="m3-5-comparaison">Comparer OSI et TCP/IP</h3>
+
+La couche <b>accès réseau</b> de TCP/IP ne précise pas quels protocoles employer sur le support : les couches 1 et 2 d'OSI les détaillent. La couche <b>Internet</b> correspond à la couche réseau, la couche <b>transport</b> porte le même nom et assure les mêmes fonctions, et la couche <b>application</b> réunit les couches 5, 6 et 7.
+
+<h2 id="m3-6">3.6 Encapsulation des données</h2>
+
+<h3 id="m3-6-segmentation">Segmentation et multiplexage</h3>
+
+La <b>segmentation</b> découpe un flux en unités plus petites. Elle permet d'intercaler plusieurs conversations sur le même lien (<b>multiplexage</b>), augmente la vitesse apparente et l'efficacité : seul un segment perdu est retransmis. Le <b>séquencement</b> numérote les segments pour les remettre dans l'ordre (TCP).
+
+<h3 id="m3-6-pdu">Unités de données de protocole (PDU)</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Couche</th><th>PDU</th></tr>
+</thead>
+<tbody>
+<tr><td>Application</td><td>données</td></tr>
+<tr><td>Transport</td><td>segment (TCP) ou datagramme (UDP)</td></tr>
+<tr><td>Réseau</td><td>paquet</td></tr>
+<tr><td>Liaison de données</td><td>trame</td></tr>
+<tr><td>Physique</td><td>bits</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+L'<b>encapsulation</b> descend la pile (données, segment, paquet, trame, bits). La <b>désencapsulation</b> remonte : chaque couche lit et retire son en-tête.
+
+<h2 id="m3-7">3.7 Accès aux données</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Adresses</th><th>Portée</th><th>Rôle</th></tr>
+</thead>
+<tbody>
+<tr><td>IP source et destination (couche 3)</td><td>de bout en bout</td><td>remettre le paquet à la destination finale</td></tr>
+<tr><td>MAC source et destination (couche 2)</td><td>un seul lien</td><td>remettre la trame d'une carte à la suivante</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Une adresse IP a une partie <b>réseau</b> (ou préfixe) et une partie <b>hôte</b> (ou identifiant d'interface).
+
+<h3 id="m3-7-meme">Destination sur le même réseau</h3>
+
+IP source : l'émetteur ; IP destination : l'hôte visé. MAC source : l'émetteur ; MAC destination : <b>l'hôte visé</b>.
+
+<h3 id="m3-7-distant">Destination sur un réseau distant</h3>
+
+IP source et destination : toujours les deux hôtes. MAC destination : <b>l'interface de la passerelle par défaut</b> (routeur du réseau local). Chaque routeur désencapsule la trame et en construit une nouvelle pour le lien suivant.
+
+<Note titre="Exemple : PC1 vers un serveur distant">
+
+PC1 `192.168.1.110` (MAC `AA`), passerelle R1 `192.168.1.1` (MAC `11`), serveur `172.16.1.99` (MAC `BB`) derrière R2.
+
+Premier lien : MAC `AA` vers `11`. Dernier lien : MAC de l'interface de R2 vers `BB`. Sur tous les liens : IP `192.168.1.110` vers `172.16.1.99`.
+
+</Note>
+
+<h2 id="m3-resume">3.8 Résumé du module</h2>
+
+- Un protocole fixe codage, format, taille, synchronisation et mode de remise.
+- TCP/IP et OSI organisent les protocoles en couches ; des organismes ouverts les normalisent.
+- L'encapsulation produit données, segment, paquet, trame, bits.
+- L'IP désigne les extrémités, la MAC le prochain saut.
 
 <h2 id="pieges">Pièges</h2>
 
-- L'ARP est classé tantôt en couche 2, tantôt en couche 3 : retenir qu'il relie les deux.
-- Les PDU : segment (4), paquet (3), trame (2). On ne dit pas « paquet » pour la couche 2.
-- Un routeur change les adresses MAC à chaque saut, jamais les adresses IP (hors NAT).
+- En transit, les adresses MAC changent à chaque saut ; les adresses IP restent (hors NAT).
+- Pour un hôte distant, la MAC destination est celle de la passerelle, jamais celle de l'hôte lointain.
+- PDU : segment (couche 4), paquet (3), trame (2).
 
 <h2 id="ressources">Pour aller plus loin</h2>
 

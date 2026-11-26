@@ -1,47 +1,109 @@
 export const metadata = {
   title: "Module 13 — ICMP",
-  description: "CCNA 1 (Cisco ITN), module 13 : ICMP. Points à retenir, commandes, pièges et quiz.",
+  description: "CCNA 1 (Cisco ITN), module 13 : ICMP. Messages, ping, traceroute et quiz.",
 };
 
 # Module 13 — ICMP
 
-<p className="sub">CCNA 1 · Introduction to Networks · Module 13 : ICMP. Messages de contrôle et d'erreur, ping et traceroute, ICMPv6. Voir le chapitre 4 du cours Sup'Com.</p>
+<p className="sub">CCNA 1 · Introduction to Networks · Module 13 : ICMP. Objectif : tester la connectivité d'un réseau avec les outils fondés sur ICMP. Voir aussi le <a href="/ip/cours-ch4">chapitre 4 du cours Sup'Com</a>.</p>
 
-<h2 id="messages-icmpv4">Messages ICMPv4</h2>
+<h2 id="m13-1">13.1 Messages ICMP</h2>
+
+IP ne garantit rien ; <b>ICMP</b> renvoie des informations sur le traitement des paquets. Il <b>signale</b>, il ne rend pas IP fiable, et il est souvent filtré pour des raisons de sécurité. ICMPv4 accompagne IPv4 (protocole 1) ; ICMPv6 accompagne IPv6.
 
 <TableWrap>
 <table>
 <thead>
-<tr>
-<th>Message</th>
-<th>Type</th>
-<th>Usage</th>
-</tr>
+<tr><th>Message</th><th>ICMPv4 (type)</th><th>ICMPv6 (type)</th></tr>
 </thead>
 <tbody>
-<tr><td>Echo request / reply</td><td>$8$ / $0$</td><td>`ping`</td></tr>
-<tr><td>Destination inaccessible</td><td>$3$</td><td>code $0$ réseau, $1$ hôte, $2$ protocole, $3$ port</td></tr>
-<tr><td>Temps dépassé</td><td>$11$</td><td>TTL à $0$ (`traceroute`)</td></tr>
+<tr><td>Demande d'écho / réponse d'écho</td><td>8 / 0</td><td>128 / 129</td></tr>
+<tr><td>Destination inaccessible</td><td>3</td><td>1</td></tr>
+<tr><td>Temps dépassé</td><td>11</td><td>3</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
-ICMP signale, il ne corrige pas ; il est transporté dans IP (protocole $1$). [Détail](/ip/cours-ch4).
+<TableWrap>
+<table>
+<thead>
+<tr><th>Code « destination inaccessible »</th><th>ICMPv4</th><th>ICMPv6</th></tr>
+</thead>
+<tbody>
+<tr><td>0</td><td>réseau inaccessible</td><td>pas de route vers la destination</td></tr>
+<tr><td>1</td><td>hôte inaccessible</td><td>communication interdite (pare-feu)</td></tr>
+<tr><td>2</td><td>protocole inaccessible</td><td>au-delà de la portée de l'adresse source</td></tr>
+<tr><td>3</td><td>port inaccessible</td><td>adresse inaccessible</td></tr>
+<tr><td>4</td><td>fragmentation nécessaire</td><td>port inaccessible</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
-<h2 id="icmpv6">ICMPv6</h2>
+<b>Temps dépassé</b> : un routeur qui amène le TTL (ou la limite de sauts) à 0 détruit le paquet et prévient la source.
 
-Mêmes messages que ICMPv4 (écho, destination inaccessible, temps dépassé) auxquels s'ajoutent : <b>sollicitation de routeur</b> (RS) et <b>annonce de routeur</b> (RA), <b>sollicitation de voisin</b> (NS) et <b>annonce de voisin</b> (NA) (remplace ARP), détection d'adresse dupliquée.
+<h3 id="m13-1-nd">Messages propres à ICMPv6</h3>
 
-<h2 id="ping-et-traceroute">Ping et traceroute</h2>
+<TableWrap>
+<table>
+<thead>
+<tr><th>Message</th><th>Type</th><th>Rôle</th></tr>
+</thead>
+<tbody>
+<tr><td>Sollicitation de routeur (RS)</td><td>133</td><td>un hôte demande un RA</td></tr>
+<tr><td>Annonce de routeur (RA)</td><td>134</td><td>préfixe, passerelle, DNS ; envoyée périodiquement (toutes les 200 s sur un routeur Cisco) et en réponse à un RS</td></tr>
+<tr><td>Sollicitation de voisin (NS)</td><td>135</td><td>résolution d'adresse et détection d'adresse dupliquée</td></tr>
+<tr><td>Annonce de voisin (NA)</td><td>136</td><td>réponse à un NS</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
-- `ping` teste la connectivité : `ping 127.0.0.1` (pile TCP/IP locale), `ping` de sa propre adresse (carte), `ping` de la passerelle (réseau local), `ping` d'un hôte distant.
-- `ping` renvoie : `!` (succès), `.` (délai dépassé) et `U` (destination inaccessible) sur un routeur Cisco.
-- `tracert` (Windows) ou `traceroute` (Linux, IOS) : sondes à TTL croissant ; chaque saut répond « temps dépassé ».
+<h2 id="m13-2">13.2 Tests avec ping et traceroute</h2>
+
+<h3 id="m13-2-ping">ping</h3>
+
+`ping` envoie des demandes d'écho, attend les réponses et indique le taux de réussite et les délais aller-retour.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Ordre de test</th><th>Vérifie</th></tr>
+</thead>
+<tbody>
+<tr><td>`ping 127.0.0.1` ou `ping ::1`</td><td>la pile IP locale (pas la carte ni le câble)</td></tr>
+<tr><td>ping de la passerelle</td><td>la communication sur le réseau local</td></tr>
+<tr><td>ping d'un hôte distant</td><td>le routage de bout en bout, aller et retour</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+```cisco
+R1#ping 192.168.40.1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 192.168.40.1, timeout is 2 seconds:
+.!!!!
+Success rate is 80 percent (4/5), round-trip min/avg/max = 1/1/1 ms
+```
+
+`!` réponse reçue ; `.` délai dépassé (souvent le premier paquet pendant la résolution ARP) ; `U` destination inaccessible.
+
+<h3 id="m13-2-trace">traceroute</h3>
+
+`tracert` (Windows) et `traceroute` (Linux, IOS) listent les sauts du chemin. La première sonde a un TTL de 1 : le premier routeur répond « temps dépassé » et révèle son adresse ; la suivante a un TTL de 2, et ainsi de suite jusqu'à la destination. Des astérisques indiquent une absence de réponse (panne, ou équipement qui filtre). Le délai affiché est l'aller-retour jusqu'à chaque saut.
+
+```cisco
+R1#traceroute 192.168.40.2
+```
+
+<h2 id="m13-resume">13.3 Résumé du module</h2>
+
+- ICMP signale la joignabilité, les destinations inaccessibles et le temps dépassé.
+- ping teste la connectivité, traceroute montre le chemin.
 
 <h2 id="pieges">Pièges</h2>
 
-- Un ping qui échoue ne signifie pas toujours une panne : un pare-feu peut bloquer ICMP.
-- Pour un ping étendu sur IOS : `ping` sans argument.
+- Un ping qui échoue peut venir d'un pare-feu et non d'une panne.
+- `traceroute` repose sur le TTL et les messages « temps dépassé ».
+- Réussir `ping 127.0.0.1` ne prouve rien sur le câble.
 
 <h2 id="lab">Pour s'entraîner</h2>
 

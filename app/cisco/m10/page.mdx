@@ -1,13 +1,23 @@
 export const metadata = {
   title: "Module 10 — Configuration de base d'un routeur",
-  description: "CCNA 1 (Cisco ITN), module 10 : Basic Router Configuration. Points à retenir, commandes, pièges et quiz.",
+  description: "CCNA 1 (Cisco ITN), module 10 : Basic Router Configuration. Cours complet, commandes et quiz.",
 };
 
 # Module 10 — Configuration de base d'un routeur
 
-<p className="sub">CCNA 1 · Introduction to Networks · Module 10 : Basic Router Configuration. Configurer un routeur (nom, mots de passe, interfaces IPv4 et IPv6, passerelle des hôtes) et vérifier. Cœur des Packet Tracer.</p>
+<p className="sub">CCNA 1 · Introduction to Networks · Module 10 : Basic Router Configuration. Objectif : appliquer la configuration initiale à un routeur et aux terminaux.</p>
 
-<h2 id="configuration-initiale">Configuration initiale</h2>
+<h2 id="m10-1">10.1 Configuration initiale du routeur</h2>
+
+Les étapes sont presque celles du switch (module 2) :
+
+1. nom de l'équipement ;
+2. mot de passe du mode privilégié ;
+3. accès console ;
+4. accès distant (SSH ou Telnet) ;
+5. chiffrement des mots de passe ;
+6. bannière légale ;
+7. sauvegarde.
 
 ```cisco
 Router>enable
@@ -21,52 +31,112 @@ R1(config-line)#exit
 R1(config)#line vty 0 4
 R1(config-line)#password cisco
 R1(config-line)#login
+R1(config-line)#transport input ssh telnet
 R1(config-line)#exit
 R1(config)#service password-encryption
-R1(config)#banner motd #Acces reserve#
+R1(config)#banner motd #Acces reserve aux personnes autorisees#
 R1(config)#end
 R1#copy running-config startup-config
 ```
 
-<h2 id="interfaces-ipv4">Interfaces IPv4</h2>
+`transport input` choisit les protocoles acceptés sur les lignes vty. Pour que SSH fonctionne réellement, il faut aussi un nom de domaine, des clés RSA et des utilisateurs (voir le module 16).
+
+<h2 id="m10-2">10.2 Configurer les interfaces</h2>
+
+Un routeur relie des réseaux : <b>chaque interface appartient à un réseau différent</b>. Une interface se configure avec une adresse, une description facultative et `no shutdown`.
 
 ```cisco
-Router(config)#interface gigabitethernet 0/0
-Router(config-if)#description LAN 192.168.10.0/24
-Router(config-if)#ip address 192.168.10.1 255.255.255.0
-Router(config-if)#no shutdown
+R1(config)#interface gigabitethernet 0/0/0
+R1(config-if)#description Lien vers le LAN 1
+R1(config-if)#ip address 192.168.10.1 255.255.255.0
+R1(config-if)#ipv6 address 2001:db8:acad:10::1/64
+R1(config-if)#no shutdown
+R1(config-if)#exit
+R1(config)#interface gigabitethernet 0/0/1
+R1(config-if)#description Lien vers R2
+R1(config-if)#ip address 209.165.200.225 255.255.255.252
+R1(config-if)#ipv6 address 2001:db8:feed:224::1/64
+R1(config-if)#no shutdown
+R1(config-if)#exit
+R1(config)#ipv6 unicast-routing
 ```
-- Une interface de routeur est <b>désactivée par défaut</b> : `no shutdown`.
-- Chaque interface du routeur doit être dans un <b>réseau différent</b>.
-- Interface de bouclage : `interface loopback 0`, utile pour les tests.
-- Interface série : `clock rate 64000` côté DCE.
 
-<h2 id="interfaces-ipv6">Interfaces IPv6</h2>
+- Une interface de routeur est <b>désactivée par défaut</b> : `no shutdown` l'active ; elle doit aussi être câblée à un autre équipement actif.
+- La description est limitée à 240 caractères.
+- `ipv6 unicast-routing` fait du routeur un routeur IPv6 (il envoie alors des annonces RA).
+
+<h3 id="m10-2-verifier">Vérifier</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Commande</th><th>Affiche</th></tr>
+</thead>
+<tbody>
+<tr><td>`show ip interface brief`, `show ipv6 interface brief`</td><td>résumé : adresses et état de toutes les interfaces</td></tr>
+<tr><td>`show ip route`, `show ipv6 route`</td><td>tables de routage</td></tr>
+<tr><td>`show interfaces`</td><td>détails et compteurs de chaque interface</td></tr>
+<tr><td>`show ip interface`</td><td>paramètres IPv4 détaillés</td></tr>
+<tr><td>`show running-config interface gigabitethernet 0/0/0`</td><td>commandes appliquées à une interface</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Status / Protocol</th><th>Diagnostic</th></tr>
+</thead>
+<tbody>
+<tr><td>up / up</td><td>interface opérationnelle</td></tr>
+<tr><td>administratively down / down</td><td>`no shutdown` manquant</td></tr>
+<tr><td>down / down</td><td>problème de couche 1 : câble absent, voisin éteint</td></tr>
+<tr><td>up / down</td><td>problème de couche 2 : encapsulation, absence d'horloge sur un lien série</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Dans la table de routage, chaque interface active ajoute une route `C` (réseau connecté) et une route `L` (adresse de l'interface).
+
+<h3 id="m10-2-filtrer">Filtrer la sortie d'une commande</h3>
 
 ```cisco
-Router(config)#ipv6 unicast-routing
-Router(config)#interface gigabitethernet 0/0
-Router(config-if)#ipv6 address 2001:db8:acad:1::1/64
-Router(config-if)#ipv6 address fe80::1 link-local
-Router(config-if)#no shutdown
+R1#show running-config | section line vty
+R1#show ip interface brief | include up
+R1#show ip interface brief | exclude unassigned
+R1#show ip route | begin Gateway
+R1#terminal length 0
+R1#show history
 ```
-`ipv6 unicast-routing` active le routage IPv6 (et les annonces RA) ; une adresse link-local fixe facilite la lecture des tables.
 
-<h2 id="verification">Vérification</h2>
+`section` affiche un bloc entier, `include` les lignes correspondantes, `exclude` les autres, `begin` tout à partir de la première correspondance. `terminal length 0` supprime la pagination.
 
-- `show ip interface brief` : état de toutes les interfaces ; `show ipv6 interface brief` pour IPv6.
-- `show interfaces` : état physique et protocole, erreurs ; `show ip route` : routes connectées (`C`) et locales (`L`) ; `show running-config` ; `show version`.
-- États : <b>up/up</b> normal ; <b>up/down</b> (couche 2, ex. encapsulation ou horloge) ; <b>down/down</b> (couche 1, câble absent) ; <b>administratively down</b> (interface non activée par `no shutdown`).
+<h2 id="m10-3">10.3 Passerelle par défaut</h2>
 
-<h2 id="passerelle-des-h-tes-et-des-switchs">Passerelle des hôtes et des switchs</h2>
+<h3 id="m10-3-hote">Sur un hôte</h3>
 
-Les PC et le switch doivent avoir pour passerelle par défaut l'adresse de l'interface du routeur située sur leur réseau (`ip default-gateway` sur un switch de couche 2).
+La passerelle est l'adresse de l'<b>interface du routeur reliée au réseau de l'hôte</b>. Sans elle, l'hôte joint son LAN mais pas les autres réseaux.
+
+<h3 id="m10-3-switch">Sur un switch</h3>
+
+```cisco
+S1(config)#ip default-gateway 192.168.10.1
+```
+
+Elle sert seulement au trafic émis par le switch lui-même (administration par SSH depuis un autre réseau). La commutation des trames des hôtes n'en dépend pas.
+
+<h2 id="m10-resume">10.4 Résumé du module</h2>
+
+- Configuration initiale : nom, mots de passe, bannière, enregistrement.
+- Chaque interface a son réseau et exige no shutdown.
+- La passerelle des hôtes et du switch est l'interface du routeur sur leur réseau.
 
 <h2 id="pieges">Pièges</h2>
 
 - `administratively down` : il manque `no shutdown`.
-- Deux interfaces dans le même réseau : refus de la commande.
-- Passerelle de l'hôte d'un autre réseau que l'hôte : pas de sortie du réseau local.
+- Deux interfaces d'un routeur dans le même sous-réseau : l'IOS refuse (chevauchement).
+- La passerelle d'un hôte doit être dans son propre réseau.
+- Enregistrer avec `copy running-config startup-config`.
 
 <h2 id="lab">Pour s'entraîner</h2>
 

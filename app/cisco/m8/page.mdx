@@ -1,38 +1,153 @@
 export const metadata = {
   title: "Module 8 — Couche réseau",
-  description: "CCNA 1 (Cisco ITN), module 8 : Network Layer. Points à retenir, commandes, pièges et quiz.",
+  description: "CCNA 1 (Cisco ITN), module 8 : Network Layer. Cours complet, tables de routage et quiz.",
 };
 
 # Module 8 — Couche réseau
 
-<p className="sub">CCNA 1 · Introduction to Networks · Module 8 : Network Layer. IPv4 et IPv6 (paquets, limites d'IPv4), routage d'un hôte, composants et démarrage d'un routeur, table de routage. Voir le chapitre 2 et le chapitre 3 du cours Sup'Com.</p>
+<p className="sub">CCNA 1 · Introduction to Networks · Module 8 : Network Layer. Objectif : expliquer comment les routeurs utilisent les protocoles de couche réseau pour assurer la connectivité de bout en bout.</p>
 
-<h2 id="caracteristiques-dip">Caractéristiques d'IP</h2>
+<h2 id="m8-1">8.1 Caractéristiques de la couche réseau</h2>
 
-Sans connexion, au mieux (<i>best effort</i>), indépendant du support. L'unité maximale de transmission (MTU) du lien limite la taille des paquets : trop grand, le paquet est fragmenté. [En-tête IPv4 détaillé](/ip/cours-ch2).
+La couche réseau (couche 3) échange des données entre terminaux à travers des réseaux avec quatre opérations : <b>adresser</b> les terminaux, <b>encapsuler</b> le segment en paquet, <b>router</b> vers la destination, <b>désencapsuler</b> à l'arrivée. Ses protocoles principaux : IPv4 et IPv6.
 
-<h2 id="ipv4-limites">IPv4 : limites</h2>
+L'IP encapsule le segment de transport ; l'en-tête est lu à chaque routeur, tandis que le segment reste intact.
 
-Épuisement des adresses ($2^{32}$ au total), tables de routage Internet très grandes, manque de connectivité de bout en bout (NAT). IPv6 résout ces trois points.
+<TableWrap>
+<table>
+<thead>
+<tr><th>Propriété d'IP</th><th>Signification</th></tr>
+</thead>
+<tbody>
+<tr><td><b>Sans connexion</b></td><td>aucun établissement avant l'envoi : ni accusé ni préavis au destinataire</td></tr>
+<tr><td><b>Au mieux</b> (best effort)</td><td>aucune garantie de remise ni d'ordre ; la fiabilité relève de TCP</td></tr>
+<tr><td><b>Indépendant du support</b></td><td>fonctionne sur cuivre, fibre ou sans fil</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
-<h2 id="ipv6">IPv6</h2>
+La <b>MTU</b> (unité de transmission maximale) est communiquée par la couche liaison. En IPv4, un routeur peut <b>fragmenter</b> un paquet trop grand, ce qui coûte de la latence ; en IPv6, les routeurs ne fragmentent pas.
 
-Adresse de $128$ bits ; en-tête de longueur fixe ($40$ octets, moins de champs : pas de somme de contrôle, pas de fragmentation par les routeurs). Champs : version, classe de trafic, étiquette de flux, longueur des données, en-tête suivant, limite de sauts (équivalent du TTL), source, destination.
+<h2 id="m8-2">8.2 Le paquet IPv4</h2>
 
-<h2 id="routage-dun-h-te">Routage d'un hôte</h2>
+En-tête de 20 octets au minimum. Champs principaux (voir aussi le [chapitre 2 du cours](/ip/cours-ch2)) :
 
-Un hôte envoie directement si la destination est sur son réseau ; sinon il passe par la <b>passerelle par défaut</b>. Sa table contient : le bouclage, le réseau local, la route par défaut. Affichage : `route print` ou `netstat -r` (Windows), `ip route` (Linux).
+<TableWrap>
+<table>
+<thead>
+<tr><th>Champ</th><th>Bits</th><th>Rôle</th></tr>
+</thead>
+<tbody>
+<tr><td>Version</td><td>4</td><td>vaut 4</td></tr>
+<tr><td>Services différenciés (DS)</td><td>8</td><td>priorité (DSCP, 6 bits) et notification de congestion (ECN, 2 bits)</td></tr>
+<tr><td>Durée de vie (TTL)</td><td>8</td><td>décrémentée à chaque routeur ; à 0, paquet détruit et message ICMP « temps dépassé »</td></tr>
+<tr><td>Protocole</td><td>8</td><td>1 ICMP, 6 TCP, 17 UDP</td></tr>
+<tr><td>Somme de contrôle d'en-tête</td><td>16</td><td>détecte une corruption de l'en-tête</td></tr>
+<tr><td>Adresse source</td><td>32</td><td>monodiffusion</td></tr>
+<tr><td>Adresse destination</td><td>32</td><td>monodiffusion, multidiffusion ou diffusion</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
-<h2 id="le-routeur">Le routeur</h2>
+Autres champs : longueur d'en-tête (IHL), longueur totale, identification, drapeaux et décalage de fragment (fragmentation), options.
 
-- <b>Composants :</b> CPU ; RAM (running-config, table de routage, cache ARP) ; ROM (programme de démarrage) ; NVRAM (startup-config) ; flash (image de l'IOS).
-- <b>Démarrage :</b> POST, chargement du programme d'amorçage, localisation et chargement de l'IOS (flash), chargement de la startup-config (sinon assistant de configuration).
-- <b>Table de routage :</b> origine (`C` connecté, `L` local, `S` statique, `O` OSPF, `D` EIGRP, `R` RIP), réseau et masque, distance administrative et métrique, saut suivant, interface. Affichage : `show ip route`. Principe : le routeur retient la route au <b>masque le plus long</b> ; à défaut, la route par défaut ; à défaut, il détruit le paquet. [Détail sur le routage](/ip/cours-ch3).
+<h2 id="m8-3">8.3 Le paquet IPv6</h2>
+
+IPv4 souffre de trois limites : <b>épuisement des adresses</b>, <b>perte de la connectivité de bout en bout</b> (NAT), <b>complexité accrue du réseau</b>. IPv6 apporte : un espace d'adresses de 128 bits, un en-tête simplifié et plus efficace, la suppression du besoin de NAT.
+
+En-tête fixe de <b>40 octets</b> :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Champ</th><th>Bits</th><th>Équivalent IPv4</th></tr>
+</thead>
+<tbody>
+<tr><td>Version</td><td>4</td><td>Version (vaut 6)</td></tr>
+<tr><td>Classe de trafic</td><td>8</td><td>DS</td></tr>
+<tr><td>Étiquette de flux</td><td>20</td><td>nouveau : même traitement pour les paquets d'un flux</td></tr>
+<tr><td>Longueur des données (payload)</td><td>16</td><td>longueur totale, sans l'en-tête principal</td></tr>
+<tr><td>En-tête suivant</td><td>8</td><td>Protocole</td></tr>
+<tr><td>Limite de sauts</td><td>8</td><td>TTL</td></tr>
+<tr><td>Adresse source</td><td>128</td><td></td></tr>
+<tr><td>Adresse destination</td><td>128</td><td></td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Pas de somme de contrôle ni de champs de fragmentation dans l'en-tête principal ; les options passent dans des <b>en-têtes d'extension</b>.
+
+<h2 id="m8-4">8.4 Comment un hôte route</h2>
+
+Un hôte envoie un paquet :
+
+- <b>à lui-même</b> : bouclage `127.0.0.1` ou `::1` ;
+- <b>à un hôte local</b> : même réseau, remise directe par le switch ;
+- <b>à un hôte distant</b> : autre réseau, envoi à la <b>passerelle par défaut</b>.
+
+Test « local ou distant » : en IPv4, l'hôte compare, avec <b>son masque</b>, la partie réseau de sa propre adresse et de la destination ; en IPv6, le routeur local annonce le préfixe du réseau.
+
+La passerelle par défaut doit : avoir une adresse dans le même réseau que l'hôte, recevoir le trafic sortant et le router vers d'autres réseaux. Elle s'obtient manuellement, par DHCP (IPv4) ou par les annonces de routeur (IPv6).
+
+```text
+C:\> netstat -r
+C:\> route print
+```
+
+La table d'un hôte contient : le bouclage, les réseaux directement connectés et la route par défaut (`0.0.0.0` avec le masque `0.0.0.0`, ou `::/0`).
+
+<h2 id="m8-5">8.5 Tables de routage des routeurs</h2>
+
+À réception d'un paquet, le routeur désencapsule la trame, cherche dans sa table l'entrée dont le préfixe correspond le mieux à l'IP destination (<b>correspondance la plus longue</b>), réencapsule et transmet. Sans correspondance ni route par défaut, il détruit le paquet.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Type de route</th><th>Origine</th></tr>
+</thead>
+<tbody>
+<tr><td><b>Directement connectée</b></td><td>ajoutée quand une interface est configurée et active</td></tr>
+<tr><td><b>Distante</b></td><td>apprise par route <b>statique</b> ou par un <b>protocole de routage dynamique</b></td></tr>
+<tr><td><b>Par défaut</b></td><td>utilisée si rien d'autre ne correspond</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Statique</b> : saisie à la main, adaptée aux petits réseaux stables, à refaire si la topologie change. <b>Dynamique</b> (OSPF, EIGRP) : les routeurs découvrent les réseaux, échangent les informations, choisissent le meilleur chemin et s'adaptent aux pannes.
+
+<Note titre="Complément : mémoires d'un routeur">
+
+<b>RAM</b> : `running-config`, table de routage, table ARP. <b>ROM</b> : programme d'amorçage. <b>NVRAM</b> : `startup-config`. <b>Flash</b> : image de l'IOS.
+
+</Note>
+
+<h3 id="m8-5-lire">Lire `show ip route`</h3>
+
+```cisco
+R1#show ip route
+Gateway of last resort is 209.165.200.226 to network 0.0.0.0
+S*    0.0.0.0/0 [1/0] via 209.165.200.226, GigabitEthernet0/0/1
+O     10.1.1.0/24 [110/2] via 209.165.200.226, 00:02:45, GigabitEthernet0/0/1
+C     192.168.10.0/24 is directly connected, GigabitEthernet0/0/0
+L     192.168.10.1/32 is directly connected, GigabitEthernet0/0/0
+```
+
+- Codes : `C` connectée, `L` locale (adresse de l'interface, /32 ou /128), `S` statique, `O` OSPF, `D` EIGRP, `*` candidate par défaut.
+- `[110/2]` : <b>distance administrative</b> / <b>métrique</b>.
+- `via` : prochain saut ; puis âge de la route et interface de sortie.
+
+<h2 id="m8-resume">8.6 Résumé du module</h2>
+
+- IP est sans connexion, au mieux et indépendant du support.
+- En-têtes IPv4 et IPv6.
+- L'hôte envoie en local ou à sa passerelle.
+- Le routeur choisit la route au préfixe le plus long.
 
 <h2 id="pieges">Pièges</h2>
 
-- La passerelle apparaît dans l'adresse MAC de la trame, jamais comme destination IP.
-- La limite de sauts d'IPv6 est l'équivalent exact du TTL d'IPv4.
+- IP ne garantit rien : sans connexion et au mieux.
+- La limite de sauts IPv6 joue le rôle du TTL ; l'en-tête suivant celui du champ protocole.
+- Plusieurs routes possibles : le préfixe le plus long gagne.
 
 <h2 id="ressources">Pour aller plus loin</h2>
 

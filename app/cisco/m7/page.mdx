@@ -1,39 +1,127 @@
 export const metadata = {
   title: "Module 7 — Commutation Ethernet",
-  description: "CCNA 1 (Cisco ITN), module 7 : Ethernet Switching. Points à retenir, commandes, pièges et quiz.",
+  description: "CCNA 1 (Cisco ITN), module 7 : Ethernet Switching. Cours complet, commandes et quiz.",
 };
 
 # Module 7 — Commutation Ethernet
 
-<p className="sub">CCNA 1 · Introduction to Networks · Module 7 : Ethernet Switching. Trame Ethernet, adresses MAC, table d'adresses du switch, méthodes de commutation, domaines de collision et de diffusion, duplex. Recouvre le chapitre 1 du cours Sup'Com.</p>
+<p className="sub">CCNA 1 · Introduction to Networks · Module 7 : Ethernet Switching. Objectif : expliquer le fonctionnement d'Ethernet dans un réseau commuté.</p>
 
-<h2 id="trame-ethernet">Trame Ethernet</h2>
+<h2 id="m7-1">7.1 La trame Ethernet</h2>
 
-Préambule et SFD ($8$ octets), destination ($6$), source ($6$), type ($2$), données ($46$ à $1500$), FCS ($4$) : <b>$64$ à $1518$ octets</b> hors préambule. Moins de $64$ : fragment de collision ; plus de $1518$ : trop longue (<i>giant</i>). Détails : [chapitre 1 du cours](/ip/cours-ch1).
+Ethernet (IEEE 802.2 et 802.3) agit aux couches physique et liaison, de 10 Mb/s à 100 Gb/s et au-delà.
 
-<h2 id="adresses-mac">Adresses MAC</h2>
+- Sous-couche <b>LLC</b> (802.2) : identifie le protocole de couche réseau.
+- Sous-couche <b>MAC</b> (802.3, 802.11, 802.15) : <b>encapsulation</b> (trame, adresses MAC, FCS) et <b>accès au support</b> (CSMA/CD en half duplex ; en full duplex, il n'est pas utilisé).
 
-$48$ bits : OUI ($24$ bits, constructeur) + numéro de série ($24$ bits). Monodiffusion, diffusion `FF-FF-FF-FF-FF-FF`, multidiffusion IPv4 `01-00-5E-xx-xx-xx`, multidiffusion IPv6 `33-33-xx-xx-xx-xx`.
+<TableWrap>
+<table>
+<thead>
+<tr><th>Champ</th><th>Taille (octets)</th><th>Rôle</th></tr>
+</thead>
+<tbody>
+<tr><td>Préambule et délimiteur de début (SFD)</td><td>8</td><td>synchroniser le récepteur (non compté dans la taille de trame)</td></tr>
+<tr><td>MAC destination</td><td>6</td><td>destinataire sur le lien</td></tr>
+<tr><td>MAC source</td><td>6</td><td>émetteur</td></tr>
+<tr><td>Type / longueur</td><td>2</td><td>protocole encapsulé : `0x0800` IPv4, `0x86DD` IPv6, `0x0806` ARP</td></tr>
+<tr><td>Données</td><td>46 à 1500</td><td>paquet ; bourrage si moins de 46</td></tr>
+<tr><td>FCS</td><td>4</td><td>CRC de détection d'erreurs</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
-<h2 id="table-dadresses-mac-du-switch">Table d'adresses MAC du switch</h2>
+Taille d'une trame : de <b>64 à 1518 octets</b>. Moins de 64 octets : <b>fragment de collision</b> (runt) ; plus de 1518 : trame <b>jumbo</b> ou trop longue. Les trames hors limites ou au FCS faux sont rejetées. Voir aussi le [chapitre 1 du cours Sup'Com](/ip/cours-ch1).
 
-Le switch <b>apprend</b> avec l'adresse <b>source</b> (une entrée par adresse, avec le port d'arrivée) et <b>décide</b> avec l'adresse <b>destination</b> : port connu, un seul port ; inconnue ou diffusion, <b>inondation</b> sur tous les ports sauf celui d'entrée ; même port, la trame est filtrée. Affichage : `show mac address-table` ; effacement : `clear mac address-table dynamic`.
+<h2 id="m7-2">7.2 L'adresse MAC Ethernet</h2>
 
-<h2 id="methodes-de-commutation">Méthodes de commutation</h2>
+<b>48 bits</b>, écrits en 12 chiffres hexadécimaux. Elle doit être unique :
 
-<b>Store-and-forward</b> : reçoit toute la trame, contrôle le FCS, puis transmet (détecte les erreurs, utilisée par défaut). <b>Cut-through</b> : transmet dès la lecture de l'adresse destination (<i>fast-forward</i>, latence minimale) ou après $64$ octets (<i>fragment-free</i>).
+- 6 premiers chiffres : <b>OUI</b>, attribué au fabricant par l'IEEE ;
+- 6 derniers : valeur choisie par le fabricant.
 
-<h2 id="domaines-et-parametres">Domaines et paramètres</h2>
+Gravée dans la carte (adresse « burned-in »), elle est copiée en RAM au démarrage et peut être modifiée par logiciel. La carte accepte une trame dont la destination est son adresse, la diffusion ou un groupe auquel elle appartient ; sinon elle l'ignore.
 
-- Un switch crée <b>un domaine de collision par port</b> ; tous les ports sont dans <b>un même domaine de diffusion</b> (sans VLAN). Un routeur sépare les domaines de diffusion.
-- <b>Duplex et vitesse</b> : négociation automatique ; une incompatibilité (un côté full, l'autre half) provoque des collisions tardives et des performances très faibles. Commandes d'interface : `duplex full`, `speed 100`, `mdix auto`.
-- Un switch ne sépare ni les adresses IP ni les sous-réseaux.
+<TableWrap>
+<table>
+<thead>
+<tr><th>Type</th><th>Adresse destination</th><th>Remarque</th></tr>
+</thead>
+<tbody>
+<tr><td>Monodiffusion</td><td>MAC d'une carte</td><td>trouvée par ARP (IPv4) ou ND (IPv6)</td></tr>
+<tr><td>Diffusion</td><td>`FF-FF-FF-FF-FF-FF`</td><td>inondée sur le LAN, non routée ; IP `255.255.255.255` ou diffusion du sous-réseau (DHCP, ARP)</td></tr>
+<tr><td>Multidiffusion IPv4</td><td>`01-00-5E-xx-xx-xx`</td><td>IP `224.0.0.0` à `239.255.255.255`</td></tr>
+<tr><td>Multidiffusion IPv6</td><td>`33-33-xx-xx-xx-xx`</td><td>IP en `ff00::/8`</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+L'adresse <b>source</b> est toujours une monodiffusion.
+
+<h2 id="m7-3">7.3 La table d'adresses MAC</h2>
+
+Un switch de couche 2 décide uniquement à partir des adresses MAC. Sa table (aussi appelée table CAM) est vide au démarrage.
+
+<Thm titre="Les deux étapes pour chaque trame">
+
+1. <b>Apprendre</b> (adresse source) : noter l'adresse source et le port d'arrivée. Si elle est déjà connue sur ce port, relancer le minuteur ; sur un autre port, mettre à jour. Par défaut, une entrée expire après 5 minutes d'inactivité.
+2. <b>Transmettre</b> (adresse destination) : monodiffusion connue, sortie sur le seul port correspondant ; monodiffusion <b>inconnue</b>, diffusion ou multidiffusion, <b>inondation</b> sur tous les ports sauf le port d'entrée. Si le port de sortie est le port d'entrée, la trame est filtrée.
+
+</Thm>
+
+```cisco
+S1#show mac address-table
+S1#clear mac address-table dynamic
+```
+
+Un port relié à un autre switch peut apparaître pour plusieurs adresses MAC. Quand un hôte envoie à un réseau distant, la MAC destination est celle de la passerelle.
+
+<h2 id="m7-4">7.4 Méthodes de commutation et réglages des ports</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Méthode</th><th>Fonctionnement</th><th>Erreurs</th><th>Latence</th></tr>
+</thead>
+<tbody>
+<tr><td><b>Store-and-forward</b></td><td>reçoit la trame entière, vérifie le CRC, puis transmet</td><td>trames fausses éliminées</td><td>la plus élevée</td></tr>
+<tr><td><b>Cut-through fast-forward</b></td><td>transmet dès la lecture de l'adresse destination</td><td>propage les trames fausses</td><td>la plus faible</td></tr>
+<tr><td><b>Cut-through fragment-free</b></td><td>attend les 64 premiers octets</td><td>élimine les fragments de collision</td><td>intermédiaire</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le store-and-forward est nécessaire à la QoS et à l'adaptation entre ports de débits différents.
+
+<h3 id="m7-4-tampons">Mise en mémoire tampon</h3>
+
+- <b>Par port</b> : files rattachées à chaque port d'entrée ; une destination occupée peut bloquer les trames suivantes.
+- <b>Mémoire partagée</b> : tampon commun alloué dynamiquement ; adapté aux ports asymétriques.
+
+<h3 id="m7-4-duplex">Vitesse, duplex, auto-MDIX</h3>
+
+- <b>Autonégociation</b> : les deux extrémités choisissent la meilleure vitesse et le meilleur duplex communs. Le Gigabit Ethernet ne fonctionne qu'en <b>full duplex</b>.
+- <b>Incompatibilité de duplex</b> : un côté en half, l'autre en full ; collisions côté half et performances très faibles. Souvent causée par un réglage manuel d'un seul côté.
+- <b>Auto-MDIX</b> : détecte le type de câble nécessaire.
+
+```cisco
+S1(config)#interface fastethernet 0/1
+S1(config-if)#speed auto
+S1(config-if)#duplex auto
+S1(config-if)#mdix auto
+```
+
+<h2 id="m7-resume">7.5 Résumé du module</h2>
+
+- Trame Ethernet de 64 à 1518 octets.
+- Adresses MAC sur 48 bits : monodiffusion, diffusion, multidiffusion.
+- Le switch apprend avec la source et transmet selon la destination.
+- Store-and-forward ou cut-through ; duplex et vitesse doivent concorder.
 
 <h2 id="pieges">Pièges</h2>
 
-- Le switch apprend avec la source, il décide avec la destination.
-- Un switch de couche 2 ne bloque pas les diffusions.
-- Duplex mismatch : le lien « monte » mais le débit s'effondre.
+- Le switch <b>apprend avec la source</b> et <b>décide avec la destination</b>.
+- Un switch de couche 2 transmet les diffusions : un seul domaine de diffusion par VLAN, un domaine de collision par port.
+- Seul le store-and-forward vérifie le FCS.
 
 <h2 id="lab">Pour s'entraîner</h2>
 

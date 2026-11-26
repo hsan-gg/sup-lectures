@@ -1,34 +1,129 @@
 export const metadata = {
   title: "Module 6 — Couche liaison de données",
-  description: "CCNA 1 (Cisco ITN), module 6 : Data Link Layer. Points à retenir, commandes, pièges et quiz.",
+  description: "CCNA 1 (Cisco ITN), module 6 : Data Link Layer. Cours complet et quiz.",
 };
 
 # Module 6 — Couche liaison de données
 
-<p className="sub">CCNA 1 · Introduction to Networks · Module 6 : Data Link Layer. Sous-couches LLC et MAC, topologies, duplex, méthodes d'accès au support (CSMA/CD, CSMA/CA) et structure d'une trame. Voir aussi le chapitre 1 du cours de réseaux Sup'Com.</p>
+<p className="sub">CCNA 1 · Introduction to Networks · Module 6 : Data Link Layer. Objectif : expliquer comment le contrôle d'accès au support permet la communication entre réseaux.</p>
 
-<h2 id="r-le">Rôle</h2>
+<h2 id="m6-1">6.1 Rôle de la couche liaison de données</h2>
 
-La couche 2 permet aux couches supérieures d'accéder au support, encapsule les paquets en <b>trames</b>, contrôle le placement sur le support et détecte les erreurs. <b>LLC</b> (sous-couche haute) dialogue avec la couche réseau ; <b>MAC</b> (sous-couche basse) délimite les trames, adresse et contrôle l'accès.
+La couche 2 assure la communication entre les cartes réseau de deux nœuds voisins :
 
-<h2 id="topologies">Topologies</h2>
+- elle permet aux couches supérieures d'accéder au support, sans qu'elles connaissent son type ;
+- elle <b>encapsule</b> les paquets (IPv4, IPv6) en <b>trames</b> ;
+- elle contrôle le placement et la réception des données sur le support ;
+- elle détecte les erreurs et rejette les trames corrompues.
 
-<b>Physiques :</b> point à point, étoile (la plus courante), étoile étendue, bus, anneau, maillée. <b>Logiques :</b> point à point (liaisons WAN entre deux nœuds), accès multiple (plusieurs nœuds partagent le support). WAN : point à point, hub-and-spoke (étoile), maillage ; LAN : étoile, étoile étendue.
+Un <b>nœud</b> est un équipement capable de recevoir, créer, stocker ou transmettre des données.
 
-<h2 id="duplex-et-acces-au-support">Duplex et accès au support</h2>
+<h3 id="m6-1-sous-couches">Les deux sous-couches IEEE 802</h3>
 
-- <b>Half duplex</b> : un seul sens à la fois (CSMA/CD). <b>Full duplex</b> : deux sens simultanés, aucune collision.
-- <b>Accès par contention</b> : <b>CSMA/CD</b> (Ethernet half duplex : écoute, détection de collision, backoff), <b>CSMA/CA</b> (Wi-Fi : évite la collision, accusé de réception).
-- <b>Accès contrôlé</b> : jeton, un nœud à la fois (Token Ring, FDDI).
+<TableWrap>
+<table>
+<thead>
+<tr><th>Sous-couche</th><th>Rôle</th></tr>
+</thead>
+<tbody>
+<tr><td><b>LLC</b> (Logical Link Control, 802.2)</td><td>interface avec les couches supérieures ; indique le protocole de couche réseau transporté dans la trame</td></tr>
+<tr><td><b>MAC</b> (Media Access Control : 802.3, 802.11, 802.15)</td><td>encapsulation (délimitation de trame, adressage, détection d'erreurs) et contrôle d'accès au support</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
-<h2 id="trame">Trame</h2>
+<h3 id="m6-1-routeur">À chaque saut</h3>
 
-En-tête (adresses, type, contrôle), données (le paquet), <b>fin de trame</b> (FCS, contrôle d'erreur par CRC). Les champs typiques : délimiteurs de début et de fin, adressage, type, contrôle, données, détection d'erreur. Les adresses de couche 2 n'ont de sens que sur le lien local.
+Le routeur : accepte la trame, la désencapsule, lit le paquet, le réencapsule dans une nouvelle trame adaptée au support suivant et la transmet. Les normes de couche 2 viennent de l'IEEE, de l'ITU, de l'ISO et de l'ANSI.
+
+<h2 id="m6-2">6.2 Topologies</h2>
+
+<b>Topologie physique</b> : connexions matérielles entre les équipements. <b>Topologie logique</b> : liens virtuels et chemin des trames, vus par la couche 2.
+
+<h3 id="m6-2-wan">Topologies WAN</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Topologie</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td><b>Point à point</b></td><td>lien permanent entre deux extrémités ; la plus simple et la plus courante</td></tr>
+<tr><td><b>Hub and spoke</b></td><td>étoile : un site central relie les sites distants</td></tr>
+<tr><td><b>Maillée</b></td><td>chaque site est relié aux autres : très disponible, coûteuse</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Une topologie hybride combine ces formes. Sur un point à point logique, les deux nœuds peuvent traverser des équipements intermédiaires sans que la topologie logique change.
+
+<h3 id="m6-2-lan">Topologies LAN</h3>
+
+Aujourd'hui : <b>étoile</b> et <b>étoile étendue</b> (autour de switchs). Anciennes : <b>bus</b> (câble commun terminé aux deux bouts) et <b>anneau</b> (chaque nœud relié à ses voisins).
+
+<h3 id="m6-2-duplex">Half duplex et full duplex</h3>
+
+- <b>Half duplex</b> : les deux extrémités émettent à tour de rôle sur un support partagé (WLAN, anciens bus avec hubs).
+- <b>Full duplex</b> : émission et réception simultanées ; fonctionnement par défaut des switchs Ethernet.
+
+<h3 id="m6-2-acces">Méthodes d'accès au support</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Méthode</th><th>Principe</th><th>Exemples</th></tr>
+</thead>
+<tbody>
+<tr><td><b>Contention</b> : CSMA/CD</td><td>écouter avant d'émettre ; détecter la collision ; émettre un signal de brouillage ; attendre un délai aléatoire ; réessayer</td><td>Ethernet half duplex</td></tr>
+<tr><td><b>Contention</b> : CSMA/CA</td><td>écouter, annoncer la durée de la transmission, attendre ; le récepteur envoie un accusé</td><td>WLAN 802.11</td></tr>
+<tr><td><b>Accès contrôlé</b></td><td>chaque nœud a son tour (déterministe)</td><td>Token Ring, ARCNET (anciens)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le Wi-Fi ne peut pas détecter les collisions pendant qu'il émet : il cherche à les <b>éviter</b>.
+
+<h2 id="m6-3">6.3 La trame</h2>
+
+Toute trame a trois parties : <b>en-tête</b>, <b>données</b>, <b>en-queue</b>.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Champ</th><th>Rôle</th></tr>
+</thead>
+<tbody>
+<tr><td>Début et fin de trame</td><td>délimiter la trame</td></tr>
+<tr><td>Adressage</td><td>nœuds source et destination sur le support</td></tr>
+<tr><td>Type</td><td>protocole de couche 3 transporté</td></tr>
+<tr><td>Contrôle</td><td>services particuliers (par exemple priorité)</td></tr>
+<tr><td>Données</td><td>le paquet de couche 3</td></tr>
+<tr><td>Détection d'erreurs (FCS)</td><td>contrôle de redondance cyclique (CRC) : le récepteur recalcule et rejette la trame si les valeurs diffèrent</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+La structure dépend de l'environnement : un support perturbé (sans fil) demande plus de contrôle qu'un support protégé.
+
+<h3 id="m6-3-adresses">Adresses de couche 2</h3>
+
+Appelées adresses <b>physiques</b>, placées dans l'en-tête, elles ne servent que sur le lien local et changent à chaque saut. Protocoles de liaison courants : <b>Ethernet</b> (802.3), <b>WLAN 802.11</b>, <b>PPP</b>, <b>HDLC</b>, Frame Relay.
+
+<h3 id="m6-3-lan-wan">Trames LAN et WAN</h3>
+
+Le protocole de couche 2 dépend de la topologie et du support. Sur un LAN : Ethernet (802.3) et WLAN (802.11), conçus pour de nombreux nœuds et des débits élevés. Sur une liaison WAN : PPP, HDLC ou Frame Relay selon l'opérateur ; Ethernet y est aussi de plus en plus utilisé. À chaque changement de support, le routeur remplace la trame.
+
+<h2 id="m6-resume">6.4 Résumé du module</h2>
+
+- La couche 2 (LLC et MAC) met les paquets en trames et accède au support.
+- Topologies WAN et LAN, half et full duplex, CSMA/CD et CSMA/CA.
+- Une trame comporte en-tête, données et en-queue avec FCS.
 
 <h2 id="pieges">Pièges</h2>
 
-- Le full duplex supprime les collisions : CSMA/CD n'est alors plus utilisé.
-- Le Wi-Fi utilise CSMA/<b>CA</b> (évitement), Ethernet half duplex CSMA/<b>CD</b> (détection).
+- LLC regarde vers la couche 3 ; MAC vers le support.
+- CSMA/<b>CD</b> : Ethernet half duplex ; CSMA/<b>CA</b> : Wi-Fi ; en full duplex, aucun des deux n'est nécessaire.
+- Le FCS détecte les erreurs, il ne les corrige pas.
 
 <h2 id="quiz">Quiz interactif</h2>
 

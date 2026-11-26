@@ -1,51 +1,167 @@
 export const metadata = {
   title: "Module 16 — Fondamentaux de la sécurité réseau",
-  description: "CCNA 1 (Cisco ITN), module 16 : Network Security Fundamentals. Points à retenir, commandes, pièges et quiz.",
+  description: "CCNA 1 (Cisco ITN), module 16 : Network Security Fundamentals. Menaces, attaques, atténuation, durcissement et quiz.",
 };
 
 # Module 16 — Fondamentaux de la sécurité réseau
 
-<p className="sub">CCNA 1 · Introduction to Networks · Module 16 : Network Security Fundamentals. Acteurs de menace, vulnérabilités, types d'attaques, mesures d'atténuation (AAA, pare-feu, sécurité des terminaux) et sécurisation des équipements.</p>
+<p className="sub">CCNA 1 · Introduction to Networks · Module 16 : Network Security Fundamentals. Objectif : configurer des switchs et des routeurs avec des mesures de durcissement.</p>
 
-<h2 id="menaces-et-attaquants">Menaces et attaquants</h2>
+<h2 id="m16-1">16.1 Menaces et vulnérabilités</h2>
 
-Acteurs : script kiddies, hackers (white, grey, black hat), hacktivistes, criminels, États. Menaces : vol d'informations, perte ou altération de données, vol d'identité, interruption de service.
+Une intrusion peut causer quatre types de dommages : <b>vol d'informations</b>, <b>perte ou altération de données</b>, <b>vol d'identité</b>, <b>interruption de service</b>.
 
-<h2 id="types-dattaques">Types d'attaques</h2>
+Une <b>vulnérabilité</b> est une faiblesse d'un réseau ou d'un équipement.
 
-- <b>Logiciels malveillants :</b> virus (nécessite une action), ver (se propage seul), cheval de Troie (déguisé), rançongiciel, logiciel espion.
-- <b>Reconnaissance :</b> balayage de ports et de réseau.
-- <b>Accès :</b> force brute de mots de passe, hameçonnage, interception (<i>man in the middle</i>).
-- <b>Déni de service (DoS, DDoS) :</b> saturer un serveur ou un lien.
+<TableWrap>
+<table>
+<thead>
+<tr><th>Origine</th><th>Exemples</th></tr>
+</thead>
+<tbody>
+<tr><td>Technologique</td><td>faiblesses de TCP/IP, des systèmes d'exploitation, des équipements réseau</td></tr>
+<tr><td>Configuration</td><td>comptes non sécurisés, mots de passe faibles, services mal configurés, réglages par défaut</td></tr>
+<tr><td>Politique de sécurité</td><td>absence de politique écrite, pas de plan de reprise, installations non contrôlées</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
-<h2 id="attenuation">Atténuation</h2>
+<h3 id="m16-1-physique">Menaces physiques</h3>
 
-- <b>Défense en profondeur :</b> pare-feu, IPS, antivirus, correctifs, sauvegardes.
-- <b>AAA :</b> <b>A</b>uthentification (qui es-tu ?), <b>A</b>utorisation (que peux-tu faire ?), <b>A</b>ccounting (comptabilité : traçabilité des actions).
-- <b>Pare-feu :</b> filtrage de paquets, état des connexions, application, proxy.
-- <b>Terminaux :</b> antivirus, pare-feu personnel, gestion des correctifs.
+<TableWrap>
+<table>
+<thead>
+<tr><th>Menace</th><th>Exemple</th></tr>
+</thead>
+<tbody>
+<tr><td>Matérielle</td><td>dégradation des serveurs, routeurs, switchs, câblage</td></tr>
+<tr><td>Environnementale</td><td>température ou humidité extrêmes</td></tr>
+<tr><td>Électrique</td><td>surtensions, baisses de tension, bruit, coupures</td></tr>
+<tr><td>Maintenance</td><td>mauvaise manipulation (décharges électrostatiques), manque de pièces de rechange, câblage non étiqueté</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
-<h2 id="securiser-les-equipements">Sécuriser les équipements</h2>
+<h2 id="m16-2">16.2 Attaques réseau</h2>
+
+<h3 id="m16-2-malware">Logiciels malveillants</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Type</th><th>Propagation</th></tr>
+</thead>
+<tbody>
+<tr><td><b>Virus</b></td><td>se greffe sur un fichier ou un programme ; s'active quand l'utilisateur l'exécute</td></tr>
+<tr><td><b>Ver</b></td><td>se réplique et se propage seul à travers le réseau en exploitant une faille</td></tr>
+<tr><td><b>Cheval de Troie</b></td><td>se fait passer pour un logiciel utile ; ne se réplique pas</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="m16-2-categories">Trois catégories d'attaques</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Catégorie</th><th>But et techniques</th></tr>
+</thead>
+<tbody>
+<tr><td><b>Reconnaissance</b></td><td>découvrir et cartographier : requêtes d'information, balayages de ping, balayages de ports</td></tr>
+<tr><td><b>Accès</b></td><td>exploiter une faille pour entrer : attaques de mots de passe (force brute, dictionnaire, capture), exploitation de confiance, redirection de port, intermédiaire (man-in-the-middle)</td></tr>
+<tr><td><b>Déni de service (DoS)</b></td><td>rendre un service indisponible en le saturant ; <b>DDoS</b> quand de nombreuses machines compromises (botnet) attaquent ensemble</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+L'<b>ingénierie sociale</b> manipule les personnes plutôt que les machines ; l'<b>hameçonnage</b> (phishing) imite un expéditeur de confiance pour obtenir des identifiants.
+
+<h2 id="m16-3">16.3 Atténuation</h2>
+
+<b>Défense en profondeur</b> : plusieurs couches (VPN, pare-feu ASA, IPS, filtrage du courrier et du web, serveur AAA).
+
+- <b>Sauvegardes</b> : définir la fréquence, le lieu de stockage (y compris hors site), la protection par mots de passe, et <b>valider</b> la restauration.
+- <b>Mises à niveau et correctifs</b> : tenir systèmes et antivirus à jour.
+- <b>AAA</b> : <b>authentification</b> (qui êtes-vous ?), <b>autorisation</b> (que pouvez-vous faire ?), <b>comptabilité</b> ou traçabilité (accounting : qu'avez-vous fait ?).
+- <b>Pare-feu</b> : filtre le trafic entre réseaux ; une <b>DMZ</b> isole les serveurs publics.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Filtrage</th><th>Critère</th></tr>
+</thead>
+<tbody>
+<tr><td>Paquets</td><td>adresses IP ou MAC</td></tr>
+<tr><td>Applications</td><td>numéros de ports</td></tr>
+<tr><td>URL</td><td>adresses ou mots-clés de sites web</td></tr>
+<tr><td>Inspection avec état (SPI)</td><td>n'accepte que les paquets entrants répondant à une demande interne ; reconnaît certaines attaques</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+- <b>Terminaux</b> : politiques écrites, antivirus, formation des utilisateurs, contrôle d'accès.
+
+<h2 id="m16-4">16.4 Sécurité des équipements</h2>
+
+Mesures de base sur tout équipement : changer les identifiants par défaut, restreindre l'accès aux seules personnes autorisées, désactiver les services inutiles, appliquer les mises à jour. Sur un routeur, la fonction <b>AutoSecure</b> applique un ensemble de réglages : `auto secure`.
+
+<h3 id="m16-4-mdp">Mots de passe</h3>
+
+Au moins 8 caractères (10 ou plus de préférence), mélange de classes de caractères, aucune information personnelle ni mot du dictionnaire, changement régulier ; une phrase de passe est plus sûre.
 
 ```cisco
-R1(config)#enable secret Cisco123
 R1(config)#service password-encryption
-R1(config)#security passwords min-length 10
+R1(config)#security passwords min-length 8
 R1(config)#login block-for 120 attempts 3 within 60
+R1(config)#line vty 0 4
+R1(config-line)#password cisco123
+R1(config-line)#exec-timeout 5 30
+R1(config-line)#login
+```
+
+`login block-for 120 attempts 3 within 60` : après 3 échecs en 60 s, connexions bloquées 120 s. `exec-timeout 5 30` : déconnexion après 5 min 30 s d'inactivité.
+
+<h3 id="m16-4-ssh">Activer SSH</h3>
+
+```cisco
+Router(config)#hostname R1
 R1(config)#ip domain-name exemple.local
-R1(config)#crypto key generate rsa modulus 1024
-R1(config)#username admin secret Pass123
+R1(config)#crypto key generate rsa general-keys modulus 2048
+R1(config)#username admin secret Admin12345
 R1(config)#line vty 0 4
 R1(config-line)#transport input ssh
 R1(config-line)#login local
-R1(config-line)#exec-timeout 5 0
+R1(config-line)#exit
+R1(config)#ip ssh version 2
+R1#show ip ssh
 ```
-Pour sécuriser un switch : désactiver les ports inutilisés (`shutdown`), SSH à la place de Telnet, mots de passe forts, sécurité de port.
+
+Les cinq prérequis : un <b>nom d'hôte</b> unique, un <b>nom de domaine</b>, des <b>clés RSA</b>, un <b>utilisateur local</b>, des lignes vty avec `login local` et `transport input ssh`.
+
+<h3 id="m16-4-services">Désactiver les services inutiles</h3>
+
+```cisco
+R1#show ip ports all
+R1#show control-plane host open-ports
+R1(config)#no ip http server
+R1(config)#line vty 0 4
+R1(config-line)#transport input ssh
+```
+
+La première commande convient à IOS XE, la seconde aux versions IOS plus anciennes. Sur un switch, désactiver aussi les ports non utilisés (`shutdown`).
+
+<h2 id="m16-resume">16.5 Résumé du module</h2>
+
+- Menaces, vulnérabilités et sécurité physique.
+- Maliciels, reconnaissance, accès, déni de service.
+- Défense en profondeur : sauvegardes, correctifs, AAA, pare-feu.
+- Durcir les équipements : mots de passe, SSH, services inutiles désactivés.
 
 <h2 id="pieges">Pièges</h2>
 
-- Un ver se propage sans action de l'utilisateur ; un virus attend qu'on l'exécute.
-- L'accès à distance sécurisé exige SSH <b>et</b> un nom de domaine et des clés RSA générées.
+- Le ver se propage sans action de l'utilisateur ; le virus attend d'être exécuté.
+- SSH exige nom d'hôte, nom de domaine, clés RSA et utilisateur local.
+- Reconnaissance, accès, déni de service : savoir classer un scénario.
 
 <h2 id="lab">Pour s'entraîner</h2>
 

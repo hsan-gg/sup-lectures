@@ -1,34 +1,121 @@
 export const metadata = {
   title: "Module 9 — Résolution d'adresse",
-  description: "CCNA 1 (Cisco ITN), module 9 : Address Resolution. Points à retenir, commandes, pièges et quiz.",
+  description: "CCNA 1 (Cisco ITN), module 9 : Address Resolution. ARP et découverte de voisins, cours complet et quiz.",
 };
 
 # Module 9 — Résolution d'adresse
 
-<p className="sub">CCNA 1 · Introduction to Networks · Module 9 : Address Resolution. ARP (IPv4) et découverte de voisins (IPv6). Voir le chapitre 4 du cours Sup'Com pour le détail et les trames décodées.</p>
+<p className="sub">CCNA 1 · Introduction to Networks · Module 9 : Address Resolution. Objectif : expliquer comment ARP et la découverte de voisins permettent la communication sur un réseau. Voir aussi le <a href="/ip/cours-ch4">chapitre 4 du cours Sup'Com</a>.</p>
 
-<h2 id="mac-et-ip">MAC et IP</h2>
+<h2 id="m9-1">9.1 MAC et IP</h2>
 
-Pour envoyer, il faut l'adresse IP (logique, bout en bout) et l'adresse MAC (physique, locale). <b>ARP</b> trouve la MAC d'une IP du même réseau ; pour une destination distante, l'hôte résout l'IP de la <b>passerelle</b>.
+Chaque hôte d'un LAN Ethernet a une adresse <b>physique</b> (MAC, communication de carte à carte sur le lien) et une adresse <b>logique</b> (IP, de la source à la destination finale).
 
-<h2 id="fonctionnement-darp">Fonctionnement d'ARP</h2>
+<TableWrap>
+<table>
+<thead>
+<tr><th>Destination</th><th>MAC destination dans la trame</th><th>IP destination dans le paquet</th></tr>
+</thead>
+<tbody>
+<tr><td>Même réseau</td><td>celle de l'hôte visé</td><td>celle de l'hôte visé</td></tr>
+<tr><td>Réseau distant</td><td>celle de la passerelle par défaut</td><td>celle de l'hôte visé</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
-- <b>Requête ARP</b> : diffusion (`FF:FF:FF:FF:FF:FF`) « qui a cette IP ? » ; <b>réponse ARP</b> : monodiffusion avec l'adresse MAC.
-- Le <b>cache ARP</b> mémorise les correspondances (durée limitée, quelques minutes) : `arp -a` (hôte), `show ip arp` (routeur), `arp -d` pour effacer.
-- Les routeurs ne transmettent pas les diffusions ARP.
+Pour trouver la MAC associée à une IP : <b>ARP</b> en IPv4, <b>ND</b> (Neighbor Discovery) en IPv6.
 
-<h2 id="securite">Sécurité</h2>
+<h2 id="m9-2">9.2 ARP</h2>
 
-La <b>falsification ARP</b> (ARP spoofing) : un attaquant répond de façon mensongère pour se faire passer pour la passerelle. Les switchs peuvent inspecter ARP pour s'en protéger. Les diffusions ARP excessives peuvent aussi dégrader un réseau.
+ARP a deux fonctions : <b>résoudre une adresse IPv4 en adresse MAC</b> et <b>tenir une table de correspondances</b> (table ou cache ARP, en RAM).
 
-<h2 id="ipv6-decouverte-de-voisins">IPv6 : découverte de voisins</h2>
+<h3 id="m9-2-fonctionnement">Fonctionnement</h3>
 
-IPv6 n'utilise pas ARP : ICMPv6 envoie une <b>sollicitation de voisin</b> (NS) en multidiffusion et reçoit une <b>annonce de voisin</b> (NA). Même idée : trouver la MAC d'une adresse sur le lien.
+1. L'hôte cherche dans sa table ARP l'IPv4 à joindre (la destination si elle est locale, la passerelle sinon).
+2. Si l'entrée existe, il utilise la MAC correspondante.
+3. Sinon il émet une <b>requête ARP</b> et attend.
+4. L'hôte concerné répond ; l'entrée est ajoutée à la table.
+5. Sans réponse, le paquet est abandonné.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th></th><th>Requête ARP</th><th>Réponse ARP</th></tr>
+</thead>
+<tbody>
+<tr><td>MAC destination</td><td>diffusion `FF-FF-FF-FF-FF-FF`</td><td>monodiffusion vers le demandeur</td></tr>
+<tr><td>MAC source</td><td>demandeur</td><td>hôte qui répond</td></tr>
+<tr><td>Type Ethernet</td><td>`0x0806`</td><td>`0x0806`</td></tr>
+<tr><td>Contenu</td><td>« quelle est la MAC de cette IPv4 ? »</td><td>IPv4 et MAC demandées</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le message ARP est encapsulé <b>directement dans la trame</b>, sans en-tête IP. Il n'est pas routé.
+
+<h3 id="m9-2-exemple">Exemple : requête, réponse et hôte distant</h3>
+
+H1 `192.168.1.10` veut envoyer à H2 `192.168.1.20`, sa table ARP étant vide.
+
+1. H1 diffuse une requête : « qui a 192.168.1.20 ? ». Tous les hôtes du LAN la reçoivent ; seul H2 reconnaît son adresse.
+2. H2 note la correspondance de H1, puis répond en monodiffusion avec sa MAC.
+3. H1 enregistre la réponse et envoie sa trame vers la MAC de H2.
+
+Si la destination est `10.0.0.5` (autre réseau), H1 résout par ARP l'adresse de sa <b>passerelle</b> `192.168.1.1` : la trame porte la MAC du routeur, le paquet garde l'IP `10.0.0.5`. Le routeur refait ensuite la résolution sur le lien suivant.
+
+<h3 id="m9-2-table">Table ARP</h3>
+
+Une entrée dynamique expire après un délai qui dépend du système ; on peut la supprimer à la main.
+
+```cisco
+R1#show ip arp
+```
+
+```text
+C:\> arp -a
+```
+
+<h3 id="m9-2-securite">Problèmes liés à ARP</h3>
+
+- <b>Diffusions</b> : de nombreux hôtes démarrant ensemble peuvent charger brièvement le réseau.
+- <b>Usurpation ARP</b> (spoofing ou empoisonnement) : un attaquant répond avec sa propre MAC à la place de la passerelle et intercepte le trafic. Les switchs d'entreprise s'en protègent avec l'inspection ARP dynamique (DAI).
+
+<h2 id="m9-3">9.3 Découverte de voisins IPv6</h2>
+
+<b>ND</b> utilise des messages <b>ICMPv6</b> :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Message</th><th>Entre</th><th>Rôle</th></tr>
+</thead>
+<tbody>
+<tr><td>Sollicitation de voisin (NS)</td><td>deux nœuds</td><td>demander une adresse MAC</td></tr>
+<tr><td>Annonce de voisin (NA)</td><td>deux nœuds</td><td>la fournir</td></tr>
+<tr><td>Sollicitation de routeur (RS)</td><td>hôte et routeur</td><td>demander les informations de configuration</td></tr>
+<tr><td>Annonce de routeur (RA)</td><td>routeur et hôtes</td><td>annoncer préfixe et paramètres</td></tr>
+<tr><td>Redirection</td><td>routeur vers hôte</td><td>indiquer un meilleur prochain saut</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+La sollicitation de voisin est envoyée à une adresse de <b>multidiffusion « nœud sollicité »</b> : la carte filtre la trame sans déranger tous les hôtes, contrairement à la diffusion ARP.
+
+```cisco
+R1#show ipv6 neighbors
+```
+
+<h2 id="m9-resume">9.4 Résumé du module</h2>
+
+- ARP associe IPv4 et MAC sur le lien.
+- Requête en diffusion, réponse en monodiffusion, table ARP.
+- IPv6 utilise la découverte de voisins par ICMPv6.
 
 <h2 id="pieges">Pièges</h2>
 
-- Le message ARP n'est pas encapsulé dans IP : il va directement dans une trame (type `0806`).
-- La table ARP et la table MAC du switch sont deux choses différentes : la première associe IP et MAC, la seconde MAC et port.
+- La table ARP associe IPv4 et MAC ; la table MAC du switch associe MAC et port.
+- Pour un hôte distant, la requête ARP porte sur l'IP de la passerelle.
+- IPv6 : pas d'ARP, pas de diffusion.
 
 <h2 id="lab">Pour s'entraîner</h2>
 

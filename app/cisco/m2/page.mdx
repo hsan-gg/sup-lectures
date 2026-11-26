@@ -1,87 +1,236 @@
 export const metadata = {
   title: "Module 2 — Configuration de base d'un switch et des terminaux",
-  description: "CCNA 1 (Cisco ITN), module 2 : Basic Switch and End Device Configuration. Points à retenir, commandes, pièges et quiz.",
+  description: "CCNA 1 (Cisco ITN), module 2 : Basic Switch and End Device Configuration. Cours complet, commandes et quiz.",
 };
 
 # Module 2 — Configuration de base d'un switch et des terminaux
 
-<p className="sub">CCNA 1 · Introduction to Networks · Module 2 : Basic Switch and End Device Configuration. Accès à Cisco IOS, modes de commande, configuration initiale d'un switch (nom, mots de passe, bannière, adresse de gestion), enregistrement de la configuration. Très présent au Packet Tracer final.</p>
+<p className="sub">CCNA 1 · Introduction to Networks · Module 2 : Basic Switch and End Device Configuration. Objectif : appliquer la configuration initiale (mots de passe, adresse IP, passerelle) à un switch et à des terminaux.</p>
 
-<h2 id="acceder-a-lios">Accéder à l'IOS</h2>
+<h2 id="m2-1">2.1 Accès à Cisco IOS</h2>
 
-- <b>Console</b> (câble console, hors bande, sans configuration préalable) ; <b>SSH</b> (chiffré, recommandé) ; <b>Telnet</b> (texte clair, déconseillé).
-- Un switch peut être administré à distance par une adresse IP sur l'interface virtuelle `interface vlan 1` (SVI) ; sans cette adresse, seule la console fonctionne.
-
-<h2 id="modes-de-commande">Modes de commande</h2>
+Un système d'exploitation comporte le <b>shell</b> (interface avec l'utilisateur, en ligne de commande CLI ou graphique GUI), le <b>noyau</b> (kernel, qui fait le lien entre logiciel et matériel) et le <b>matériel</b>. Les équipements Cisco exécutent <b>Cisco IOS</b>, administré surtout en CLI : plus précise, moins gourmande et disponible même quand le réseau ne fonctionne pas.
 
 <TableWrap>
 <table>
 <thead>
-<tr>
-<th>Mode</th>
-<th>Invite</th>
-<th>Accès</th>
-</tr>
+<tr><th>Méthode d'accès</th><th>Caractéristiques</th></tr>
 </thead>
 <tbody>
-<tr><td>Utilisateur (user EXEC)</td><td>`Switch>`</td><td>mode d'arrivée, commandes limitées</td></tr>
-<tr><td>Privilégié (privileged EXEC)</td><td>`Switch#`</td><td>`enable`</td></tr>
-<tr><td>Configuration globale</td><td>`Switch(config)#`</td><td>`configure terminal`</td></tr>
-<tr><td>Configuration de ligne</td><td>`Switch(config-line)#`</td><td>`line console 0` ou `line vty 0 15`</td></tr>
-<tr><td>Configuration d'interface</td><td>`Switch(config-if)#`</td><td>`interface fastethernet 0/1`</td></tr>
+<tr><td><b>Console</b></td><td>port physique, accès <b>hors bande</b>, sans aucune configuration réseau préalable (première configuration, dépannage)</td></tr>
+<tr><td><b>SSH</b></td><td>accès distant <b>dans la bande</b>, chiffré (authentification et données) ; méthode recommandée</td></tr>
+<tr><td><b>Telnet</b></td><td>accès distant en <b>texte clair</b> ; déconseillé</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
-Retour : `exit` remonte d'un niveau, `end` ou Ctrl+Z revient directement au mode privilégié, `disable` revient au mode utilisateur.
+SSH et Telnet exigent au moins une interface configurée et active. Logiciels d'émulation de terminal : PuTTY, Tera Term, SecureCRT.
 
-<h2 id="aide-et-raccourcis">Aide et raccourcis</h2>
+<h2 id="m2-2">2.2 Navigation dans l'IOS</h2>
 
-- `?` liste les commandes possibles ; `show ?` liste les mots qui suivent `show` ; `sh` ou `conf t` : abréviations tant qu'elles sont non ambiguës ; Tab complète.
-- Flèche haut : commande précédente. Ctrl+A début de ligne, Ctrl+E fin, Ctrl+C annule, Ctrl+Z quitte la configuration, Ctrl+Shift+6 interrompt un ping ou un traceroute.
-- Messages d'erreur : `% Incomplete command` (il manque un mot), `% Invalid input detected` (faute de frappe), `% Ambiguous command` (abréviation trop courte).
-
-<h2 id="configuration-de-base-dun-switch">Configuration de base d'un switch</h2>
+<TableWrap>
+<table>
+<thead>
+<tr><th>Mode</th><th>Invite</th><th>Entrée</th><th>Usage</th></tr>
+</thead>
+<tbody>
+<tr><td>Utilisateur (user EXEC)</td><td>`Switch>`</td><td>mode d'arrivée</td><td>quelques commandes de consultation</td></tr>
+<tr><td>Privilégié (privileged EXEC)</td><td>`Switch#`</td><td>`enable`</td><td>toutes les commandes de consultation, accès à la configuration</td></tr>
+<tr><td>Configuration globale</td><td>`Switch(config)#`</td><td>`configure terminal`</td><td>réglages de tout l'équipement</td></tr>
+<tr><td>Configuration de ligne</td><td>`Switch(config-line)#`</td><td>`line console 0`, `line vty 0 15`</td><td>accès console, SSH, Telnet</td></tr>
+<tr><td>Configuration d'interface</td><td>`Switch(config-if)#`</td><td>`interface vlan 1`, `interface fa0/1`</td><td>un port ou une interface</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
 ```cisco
 Switch>enable
 Switch#configure terminal
-Switch(config)#hostname S1
-S1(config)#enable secret class
-S1(config)#line console 0
-S1(config-line)#password cisco
-S1(config-line)#login
-S1(config-line)#exit
-S1(config)#line vty 0 15
-S1(config-line)#password cisco
-S1(config-line)#login
-S1(config-line)#exit
-S1(config)#service password-encryption
-S1(config)#banner motd #Acces reserve#
-S1(config)#interface vlan 1
-S1(config-if)#ip address 192.168.1.2 255.255.255.0
-S1(config-if)#no shutdown
-S1(config-if)#exit
-S1(config)#ip default-gateway 192.168.1.1
-S1(config)#end
-S1#copy running-config startup-config
+Switch(config)#line console 0
+Switch(config-line)#interface fastethernet 0/1
+Switch(config-if)#exit
+Switch(config)#exit
+Switch#disable
+Switch>
 ```
-- `enable secret` est chiffré, `enable password` ne l'est pas (et `enable secret` l'emporte s'il existe).
-- `service password-encryption` chiffre faiblement les mots de passe des lignes dans `running-config`.
-- Sans `login`, le mot de passe de la ligne n'est jamais demandé.
-- La SVI est désactivée par défaut : `no shutdown` est indispensable.
 
-<h2 id="enregistrer-et-verifier">Enregistrer et vérifier</h2>
+- `exit` remonte d'un niveau.
+- `end` ou Ctrl+Z revient directement au mode privilégié.
+- On peut passer d'un sous-mode à un autre sans revenir au mode global (ligne 4 ci-dessus).
 
-- <b>running-config</b> est en RAM (perdue au redémarrage), <b>startup-config</b> est en NVRAM : `copy running-config startup-config` (ou `write memory`) enregistre. `erase startup-config` puis `reload` remet à zéro.
-- Vérifier : `show running-config`, `show startup-config`, `show ip interface brief`, `show interfaces`, `show version`.
-- Terminaux : configurer l'adresse IP, le masque et la passerelle par défaut sur l'hôte ; tester avec `ping`.
+<h2 id="m2-3">2.3 Structure des commandes</h2>
+
+Une commande se compose d'un <b>mot-clé</b> (défini par l'IOS) puis d'<b>arguments</b> (valeurs choisies par l'utilisateur). Dans `ping 192.168.10.5`, `ping` est la commande et l'adresse est l'argument.
+
+Conventions de la documentation : <b>gras</b> pour les mots à taper tels quels ; <i>italique</i> pour les arguments ; crochets pour un élément facultatif ; accolades pour un élément obligatoire ; accolades avec barre verticale entre crochets pour un choix obligatoire à l'intérieur d'un élément facultatif.
+
+<h3 id="m2-3-aide">Aide intégrée et vérification de syntaxe</h3>
+
+- `?` seul : commandes disponibles dans le mode courant ; `cl?` : commandes commençant par `cl` ; `show ?` : mots possibles après `show`.
+- L'IOS vérifie la ligne quand on appuie sur Entrée.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Message</th><th>Cause</th></tr>
+</thead>
+<tbody>
+<tr><td>`% Ambiguous command`</td><td>trop peu de caractères pour identifier la commande</td></tr>
+<tr><td>`% Incomplete command`</td><td>il manque un mot-clé ou un argument</td></tr>
+<tr><td>`% Invalid input detected at '^' marker`</td><td>erreur à la position du caractère `^`</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="m2-3-raccourcis">Raccourcis clavier</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Touche</th><th>Effet</th></tr>
+</thead>
+<tbody>
+<tr><td>Tab</td><td>complète un mot abrégé non ambigu</td></tr>
+<tr><td>Retour arrière</td><td>efface le caractère à gauche</td></tr>
+<tr><td>Ctrl+D</td><td>efface le caractère sous le curseur</td></tr>
+<tr><td>Ctrl+A / Ctrl+E</td><td>début / fin de ligne</td></tr>
+<tr><td>Flèche haut ou Ctrl+P</td><td>commande précédente</td></tr>
+<tr><td>Espace / Entrée à `--More--`</td><td>page suivante / ligne suivante</td></tr>
+<tr><td>Ctrl+C</td><td>abandonne la commande ; en configuration, revient au mode privilégié</td></tr>
+<tr><td>Ctrl+Z</td><td>revient au mode privilégié</td></tr>
+<tr><td>Ctrl+Shift+6</td><td>interrompt une recherche DNS, un ping ou un traceroute</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Les commandes peuvent être abrégées tant que l'abréviation est unique : `conf t`, `sh ip int br`.
+
+<h2 id="m2-4">2.4 Configuration de base d'un équipement</h2>
+
+<h3 id="m2-4-nom">Nom d'hôte</h3>
+
+Le nom doit commencer par une lettre, finir par une lettre ou un chiffre, ne contenir que lettres, chiffres et tirets, sans espace, et faire moins de 64 caractères.
+
+```cisco
+Switch(config)#hostname Sw-Floor-1
+Sw-Floor-1(config)#no hostname
+Switch(config)#
+```
+
+Le préfixe `no` annule une commande.
+
+<h3 id="m2-4-mdp">Mots de passe</h3>
+
+Un bon mot de passe fait plus de 8 caractères, mélange majuscules, minuscules, chiffres et symboles, n'est pas un mot courant et diffère d'un équipement à l'autre. (Les exemples de cours utilisent `cisco` et `class` pour la lisibilité seulement.)
+
+```cisco
+Sw1(config)#line console 0
+Sw1(config-line)#password cisco
+Sw1(config-line)#login
+Sw1(config-line)#exit
+Sw1(config)#enable secret class
+Sw1(config)#line vty 0 15
+Sw1(config-line)#password cisco
+Sw1(config-line)#login
+Sw1(config-line)#exit
+Sw1(config)#service password-encryption
+```
+
+- `password` définit le mot de passe, `login` impose de le demander : les deux sont nécessaires.
+- `enable secret` protège le mode privilégié et stocke une empreinte ; `enable password` (ancienne commande) stocke le mot de passe en clair.
+- Les <b>lignes vty</b> sont les accès distants (16 sur un switch courant, numérotées 0 à 15).
+- `service password-encryption` chiffre faiblement les mots de passe en clair de la configuration : il empêche la lecture directe, pas une attaque.
+
+<h3 id="m2-4-banniere">Bannière</h3>
+
+```cisco
+Sw1(config)#banner motd #Acces reserve aux personnes autorisees#
+```
+
+Le caractère `#` délimite le message (tout caractère absent du texte convient). La bannière avertit que l'accès non autorisé est interdit ; elle ne doit pas souhaiter la bienvenue.
+
+<h2 id="m2-5">2.5 Enregistrer la configuration</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Fichier</th><th>Mémoire</th><th>Contenu</th></tr>
+</thead>
+<tbody>
+<tr><td>`startup-config`</td><td>NVRAM (non volatile)</td><td>configuration chargée au démarrage</td></tr>
+<tr><td>`running-config`</td><td>RAM (volatile)</td><td>configuration en cours ; toute commande agit immédiatement ici</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+```cisco
+Sw1#copy running-config startup-config
+Sw1#show running-config
+Sw1#show startup-config
+```
+
+Annuler des changements non enregistrés : supprimer les commandes une par une, ou `reload` (redémarrage, donc coupure ; répondre non à la question d'enregistrement). Revenir à zéro :
+
+```cisco
+Sw1#erase startup-config
+Sw1#delete flash:vlan.dat
+Sw1#reload
+```
+
+La seconde ligne concerne les switchs (fichier des VLAN). On peut aussi sauvegarder la configuration en capturant la sortie de `show running-config` dans un fichier texte avec le logiciel de terminal, puis la recoller en mode de configuration.
+
+<h2 id="m2-6">2.6 Ports et adresses</h2>
+
+- Chaque terminal d'un réseau IP a une <b>adresse IP</b>. En <b>IPv4</b> : 32 bits écrits en décimal pointé (`192.168.1.10`), accompagnés d'un <b>masque</b> qui sépare la partie réseau de la partie hôte, et d'une <b>passerelle par défaut</b> pour sortir du réseau.
+- En <b>IPv6</b> : 128 bits écrits en hexadécimal, en groupes séparés par `:`.
+- La connexion physique passe par une <b>interface</b> et un <b>support</b> (cuivre, fibre, sans fil). Un type d'interface correspond à un type de support.
+- Les <b>ports d'un switch</b> de couche 2 n'ont pas d'adresse IP. Pour administrer le switch à distance, on configure une <b>SVI</b> (interface virtuelle de switch), en général `interface vlan 1` sur un switch non modifié.
+
+<h2 id="m2-7">2.7 Configurer l'adressage IP</h2>
+
+<h3 id="m2-7-hote">Sur un hôte</h3>
+
+- <b>Manuellement</b> : propriétés IPv4 de la carte : adresse, masque, passerelle, serveur DNS.
+- <b>Automatiquement</b> : option « obtenir une adresse automatiquement », le serveur <b>DHCP</b> fournit ces paramètres. Une adresse `169.254.x.x` indique qu'aucun serveur DHCP n'a répondu (Windows).
+- IPv6 : configuration manuelle, DHCPv6 ou SLAAC (module 12).
+
+<h3 id="m2-7-switch">Sur le switch (SVI)</h3>
+
+```cisco
+Sw1(config)#interface vlan 1
+Sw1(config-if)#ip address 192.168.1.20 255.255.255.0
+Sw1(config-if)#no shutdown
+Sw1(config-if)#exit
+Sw1(config)#ip default-gateway 192.168.1.1
+Sw1(config)#end
+Sw1#show ip interface brief
+Sw1#copy running-config startup-config
+```
+
+La passerelle par défaut du switch n'est nécessaire que pour l'administrer depuis un autre réseau.
+
+<h2 id="m2-8">2.8 Vérifier la connectivité</h2>
+
+```cisco
+Sw1#show ip interface brief
+Sw1#ping 192.168.1.10
+```
+
+`show ip interface brief` résume l'adresse et l'état (`Status` et `Protocol`) de chaque interface : on attend `up` / `up`. Depuis un PC : `ping` vers un autre PC puis vers la SVI du switch. Le premier ping peut perdre un paquet (résolution ARP).
+
+<h2 id="m2-resume">2.9 Résumé du module</h2>
+
+- Accès à l'IOS : console, SSH ou Telnet.
+- Modes utilisateur, privilégié et configuration.
+- Configurer nom, mots de passe et bannière, puis enregistrer dans la startup-config.
+- Adresser les hôtes et la SVI, vérifier avec ping.
 
 <h2 id="pieges">Pièges</h2>
 
-- Une adresse IP sur le switch ne sert pas à commuter, seulement à l'administrer à distance.
-- Oublier `login` sur les lignes vty, ou `no shutdown` sur la SVI.
-- Oublier d'enregistrer : après un redémarrage, tout est perdu.
+- Sans `login`, le mot de passe d'une ligne n'est jamais demandé.
+- La SVI exige `no shutdown`.
+- L'adresse IP d'un switch sert à l'administrer, pas à commuter les trames.
+- Non enregistré dans la `startup-config` = perdu au redémarrage.
 
 <h2 id="lab">Pour s'entraîner</h2>
 

@@ -1,56 +1,206 @@
 export const metadata = {
   title: "Module 12 — Adressage IPv6",
-  description: "CCNA 1 (Cisco ITN), module 12 : IPv6 Addressing. Points à retenir, commandes, pièges et quiz.",
+  description: "CCNA 1 (Cisco ITN), module 12 : IPv6 Addressing. Représentation, types, configuration, sous-réseaux et quiz.",
 };
 
 # Module 12 — Adressage IPv6
 
-<p className="sub">CCNA 1 · Introduction to Networks · Module 12 : IPv6 Addressing. Représentation et compression des adresses, types, configuration statique et dynamique (SLAAC, DHCPv6), sous-réseaux. Beaucoup de questions de lecture d'adresses.</p>
+<p className="sub">CCNA 1 · Introduction to Networks · Module 12 : IPv6 Addressing. Objectif : mettre en œuvre un plan d'adressage IPv6.</p>
 
-<h2 id="representation">Représentation</h2>
+<h2 id="m12-1">12.1 Les limites d'IPv4</h2>
 
-$128$ bits en $8$ groupes de $4$ chiffres hexadécimaux séparés par `:`. <b>Règles de compression :</b> (1) supprimer les zéros de tête de chaque groupe ; (2) remplacer <b>une seule</b> suite de groupes entièrement nuls par `::`. Exemple : `2001:0DB8:0000:0000:0000:0000:0000:0001` devient `2001:db8::1`.
-
-<h2 id="types-dadresses">Types d'adresses</h2>
+L'espace IPv4 (environ 4,3 milliards d'adresses) est épuisé, alors que le nombre d'utilisateurs et d'objets connectés augmente. La transition vers IPv6 prendra des années ; trois techniques assurent la cohabitation :
 
 <TableWrap>
 <table>
 <thead>
-<tr>
-<th>Type</th>
-<th>Préfixe</th>
-<th>Rôle</th>
-</tr>
+<tr><th>Technique</th><th>Principe</th></tr>
 </thead>
 <tbody>
-<tr><td>Globale (GUA)</td><td>`2000::/3`</td><td>routable sur Internet</td></tr>
-<tr><td>Link-local (LLA)</td><td>`FE80::/10`</td><td>sur le lien seulement, obligatoire sur chaque interface</td></tr>
-<tr><td>Unique locale (ULA)</td><td>`FC00::/7`</td><td>privée, non routée sur Internet</td></tr>
-<tr><td>Multidiffusion</td><td>`FF00::/8`</td><td>`FF02::1` tous les nœuds, `FF02::2` tous les routeurs</td></tr>
-<tr><td>Bouclage</td><td>`::1/128`</td><td>la machine elle-même</td></tr>
-<tr><td>Non spécifiée</td><td>`::/128`</td><td>adresse inconnue (au démarrage)</td></tr>
+<tr><td><b>Double pile</b></td><td>les équipements exécutent IPv4 et IPv6 en même temps</td></tr>
+<tr><td><b>Tunnel</b></td><td>le paquet IPv6 est encapsulé dans un paquet IPv4 pour traverser un réseau IPv4</td></tr>
+<tr><td><b>Traduction (NAT64)</b></td><td>un équipement traduit entre IPv6 et IPv4</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
-IPv6 n'a <b>pas de diffusion</b> : elle est remplacée par la multidiffusion.
+L'objectif reste un IPv6 natif de bout en bout.
 
-<h2 id="structure-dune-gua">Structure d'une GUA</h2>
+<h2 id="m12-2">12.2 Représentation des adresses</h2>
 
-Préfixe global (souvent $/48$ attribué au site), <b>identifiant de sous-réseau</b> (jusqu'à $/64$), <b>identifiant d'interface</b> ($64$ bits). Le $/64$ est la taille normale d'un LAN. Avec un préfixe $/48$, il y a $16$ bits pour numéroter les sous-réseaux : $2^{16}=65536$.
+128 bits, soit 32 chiffres hexadécimaux en 8 <b>hextets</b> séparés par `:`.
 
-<h2 id="configuration">Configuration</h2>
+1. <b>Règle 1</b> : omettre les zéros de tête de chaque hextet (`0db8` devient `db8`, `0000` devient `0`).
+2. <b>Règle 2</b> : remplacer par `::` la plus longue suite d'hextets nuls, <b>une seule fois</b> par adresse.
 
-- <b>Statique :</b> `ipv6 address 2001:db8:acad:1::1/64`.
-- <b>SLAAC</b> : l'hôte construit son adresse avec le préfixe annoncé par le routeur (message RA) et son identifiant d'interface (EUI-64 ou aléatoire).
-- <b>DHCPv6 sans état</b> (SLAAC + serveur pour DNS) ou <b>avec état</b> (le serveur attribue l'adresse).
-- <b>EUI-64</b> : insérer `FFFE` au milieu de l'adresse MAC et inverser le 7e bit du premier octet. Exemple : MAC `00:50:56:12:34:56` donne `0250:56FF:FE12:3456`.
+<TableWrap>
+<table>
+<thead>
+<tr><th>Forme</th><th>Adresse</th></tr>
+</thead>
+<tbody>
+<tr><td>Complète</td><td>`2001:0db8:0000:1111:0000:0000:0000:0200`</td></tr>
+<tr><td>Règle 1</td><td>`2001:db8:0:1111:0:0:0:200`</td></tr>
+<tr><td>Règle 2</td><td>`2001:db8:0:1111::200`</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="m12-3">12.3 Types d'adresses IPv6</h2>
+
+Trois catégories : <b>monodiffusion</b>, <b>multidiffusion</b>, <b>anycast</b> (même adresse sur plusieurs équipements, le paquet va au plus proche). <b>Pas de diffusion.</b> La longueur de préfixe va de /0 à /128 ; un LAN utilise normalement <b>/64</b>.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Monodiffusion</th><th>Préfixe</th><th>Rôle</th></tr>
+</thead>
+<tbody>
+<tr><td>Globale (GUA)</td><td>`2000::/3`</td><td>unique et routable sur Internet</td></tr>
+<tr><td>Link-local (LLA)</td><td>`fe80::/10`</td><td>obligatoire sur chaque interface IPv6, valable sur le lien seulement, jamais routée</td></tr>
+<tr><td>Unique locale (ULA)</td><td>`fc00::/7`</td><td>usage privé, non routée sur Internet</td></tr>
+<tr><td>Bouclage</td><td>`::1/128`</td><td>la machine elle-même</td></tr>
+<tr><td>Non spécifiée</td><td>`::/128`</td><td>source quand aucune adresse n'est encore attribuée</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+La passerelle par défaut d'un hôte IPv6 est en général l'<b>adresse link-local du routeur</b>.
+
+<h3 id="m12-3-gua">Structure d'une GUA</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Préfixe de routage global</th><th>ID de sous-réseau</th><th>ID d'interface</th></tr>
+</thead>
+<tbody>
+<tr><td>souvent 48 bits, attribué par le FAI</td><td>16 bits</td><td>64 bits</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Il n'y a pas d'adresse de diffusion à réserver : on peut utiliser des identifiants d'interface tout à zéro ou tout à un (le tout à zéro est réservé à l'anycast « routeur du sous-réseau »).
+
+<h2 id="m12-4">12.4 Configuration statique d'une GUA et d'une LLA</h2>
+
+```cisco
+R1(config)#interface gigabitethernet 0/0/0
+R1(config-if)#ipv6 address 2001:db8:acad:1::1/64
+R1(config-if)#ipv6 address fe80::1:1 link-local
+R1(config-if)#no shutdown
+R1(config-if)#exit
+R1#show ipv6 interface brief
+```
+
+Sur un hôte, on saisit l'adresse, la longueur de préfixe et la passerelle (la LLA du routeur de préférence). La même LLA peut être réutilisée sur plusieurs interfaces d'un routeur, puisqu'elle ne vaut que sur son lien.
+
+<h3 id="m12-4-windows">Sur un hôte Windows</h3>
+
+Dans les propriétés IPv6 de la carte : adresse `2001:db8:acad:1::10`, longueur du préfixe `64`, passerelle `fe80::1` (ou la GUA du routeur), serveur DNS. La saisie manuelle ne passe pas à l'échelle : on préfère l'attribution dynamique.
+
+<h2 id="m12-5">12.5 Attribution dynamique des GUA</h2>
+
+Avec `ipv6 unicast-routing`, le routeur envoie des <b>annonces de routeur (RA)</b> périodiquement et en réponse à une <b>sollicitation (RS)</b>. Le RA indique le préfixe, la longueur et la méthode, au moyen des drapeaux <b>A</b> (autoconfiguration), <b>O</b> (autre configuration) et <b>M</b> (configuration gérée).
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Méthode</th><th>Drapeaux</th><th>Adresse</th><th>DNS et autres</th></tr>
+</thead>
+<tbody>
+<tr><td><b>SLAAC</b> seul (défaut Cisco)</td><td>A=1, O=0, M=0</td><td>construite par l'hôte à partir du préfixe du RA</td><td>contenus dans le RA</td></tr>
+<tr><td><b>SLAAC et DHCPv6 sans état</b></td><td>A=1, O=1, M=0</td><td>construite par l'hôte</td><td>serveur DHCPv6</td></tr>
+<tr><td><b>DHCPv6 avec état</b></td><td>M=1, A=0</td><td>attribuée par le serveur DHCPv6</td><td>serveur DHCPv6</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Dans tous les cas, la passerelle par défaut est apprise par le <b>RA</b> (adresse source link-local).
+
+<h3 id="m12-5-id">Identifiant d'interface : EUI-64 ou aléatoire</h3>
+
+<b>EUI-64</b> à partir de la MAC (48 bits) :
+
+1. couper la MAC en deux moitiés de 24 bits ;
+2. insérer `fffe` au milieu ;
+3. inverser le <b>7e bit</b> du premier octet.
+
+<Note titre="MAC fc:99:47:75:ce:e0">
+
+`fc` vaut `11111100` ; 7e bit inversé : `11111110`, soit `fe`. Identifiant : `fe99:47ff:fe75:cee0`.
+
+</Note>
+
+Un identifiant EUI-64 se reconnaît à `fffe` au milieu. Beaucoup de systèmes utilisent un identifiant <b>aléatoire</b> pour protéger la vie privée. La <b>détection d'adresse dupliquée</b> (DAD) envoie une sollicitation de voisin pour vérifier que l'adresse est libre.
+
+<h2 id="m12-6">12.6 Attribution dynamique des LLA</h2>
+
+Toute interface IPv6 se donne une LLA : préfixe `fe80::/64` et identifiant EUI-64 ou aléatoire, selon le système. Les routeurs Cisco utilisent <b>EUI-64</b> par défaut ; on configure souvent une LLA statique (`fe80::1`) pour la lisibilité. Sur une machine : `ipconfig` (Windows) ; sur un routeur : `show ipv6 interface brief`.
+
+<h3 id="m12-6-verifier">Vérifier la configuration</h3>
+
+```text
+C:\> ipconfig
+```
+
+```cisco
+R1#show ipv6 interface brief
+R1#show ipv6 interface gigabitethernet 0/0/0
+R1#show ipv6 route
+R1#ping 2001:db8:acad:1::10
+```
+
+Sous Windows, l'adresse link-local est suivie de `%` et d'un identifiant de zone (l'interface). `show ipv6 interface` liste aussi les groupes de multidiffusion rejoints.
+
+<h2 id="m12-7">12.7 Adresses de multidiffusion</h2>
+
+Préfixe `ff00::/8`, uniquement en destination.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Adresse</th><th>Groupe</th></tr>
+</thead>
+<tbody>
+<tr><td>`ff02::1`</td><td>tous les nœuds du lien (équivalent de la diffusion)</td></tr>
+<tr><td>`ff02::2`</td><td>tous les routeurs IPv6 du lien (reçoit les RS)</td></tr>
+<tr><td>`ff02::1:ffxx:xxxx`</td><td>nœud sollicité : les 24 derniers bits de l'adresse recherchée ; utilisée par les sollicitations de voisin</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="m12-8">12.8 Découper un réseau IPv6</h2>
+
+On utilise l'<b>ID de sous-réseau</b>. Avec un préfixe /48 : $2^{16}=65536$ sous-réseaux /64, sans emprunt de bits d'hôte ni calcul de capacité.
+
+<Note titre="2001:db8:acad::/48">
+
+`2001:db8:acad:0000::/64`, `2001:db8:acad:0001::/64`, `2001:db8:acad:0002::/64`, … jusqu'à `2001:db8:acad:ffff::/64`.
+
+</Note>
+
+```cisco
+R1(config)#interface gigabitethernet 0/0/0
+R1(config-if)#ipv6 address 2001:db8:acad:1::1/64
+R1(config-if)#no shutdown
+R1(config-if)#interface gigabitethernet 0/0/1
+R1(config-if)#ipv6 address 2001:db8:acad:2::1/64
+R1(config-if)#no shutdown
+```
+
+<h2 id="m12-resume">12.9 Résumé du module</h2>
+
+- IPv6 : 128 bits, deux règles de compression.
+- GUA, LLA, ULA et multidiffusion ; pas de diffusion.
+- Adressage statique, SLAAC ou DHCPv6.
+- Le sous-réseau se numérote dans l'ID de sous-réseau.
 
 <h2 id="pieges">Pièges</h2>
 
 - Un seul `::` par adresse.
-- Une interface a toujours une adresse link-local, même sans adresse globale.
-- Pas de diffusion en IPv6.
+- Une LLA existe sur toute interface IPv6 active, même sans GUA.
+- Sans `ipv6 unicast-routing`, pas d'annonces de routeur.
 
 <h2 id="lab">Pour s'entraîner</h2>
 

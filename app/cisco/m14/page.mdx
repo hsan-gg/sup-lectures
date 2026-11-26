@@ -1,72 +1,163 @@
 export const metadata = {
   title: "Module 14 — Couche transport",
-  description: "CCNA 1 (Cisco ITN), module 14 : Transport Layer. Points à retenir, commandes, pièges et quiz.",
+  description: "CCNA 1 (Cisco ITN), module 14 : Transport Layer. TCP, UDP, ports, fiabilité, contrôle de flux et quiz.",
 };
 
 # Module 14 — Couche transport
 
-<p className="sub">CCNA 1 · Introduction to Networks · Module 14 : Transport Layer. TCP et UDP, numéros de ports, établissement de connexion, fiabilité, contrôle de flux. Les numéros de ports usuels sont à connaître par cœur.</p>
+<p className="sub">CCNA 1 · Introduction to Networks · Module 14 : Transport Layer. Objectif : comparer le fonctionnement des protocoles de transport dans la communication de bout en bout.</p>
 
-<h2 id="r-le">Rôle</h2>
+<h2 id="m14-1">14.1 Le transport des données</h2>
 
-Suivre les conversations individuelles, segmenter les données et les réassembler, identifier l'application par un <b>numéro de port</b>, assurer éventuellement la fiabilité. Une connexion est identifiée par le <b>socket</b> : adresse IP et port de chaque côté.
+La couche transport établit la communication logique entre applications. Ses responsabilités :
 
-<h2 id="tcp-et-udp">TCP et UDP</h2>
+- <b>suivre</b> chaque conversation entre applications ;
+- <b>segmenter</b> les données et réassembler les segments ;
+- ajouter un <b>en-tête</b> ;
+- <b>identifier les applications</b> par des numéros de port ;
+- <b>multiplexer</b> les conversations sur le même support.
 
-<TableWrap>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>TCP</th>
-<th>UDP</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>Connexion</td><td>oui (poignée de main en trois temps)</td><td>non</td></tr>
-<tr><td>Fiabilité</td><td>accusés de réception, retransmission, ordre</td><td>aucune (au mieux)</td></tr>
-<tr><td>En-tête</td><td>$20$ octets minimum</td><td>$8$ octets</td></tr>
-<tr><td>Usages</td><td>web, courrier, fichiers, SSH</td><td>DNS, DHCP, voix, vidéo, streaming</td></tr>
-</tbody>
-</table>
-</TableWrap>
-
-<h2 id="ports">Ports</h2>
-
-<b>Connus</b> $0$–$1023$, <b>enregistrés</b> $1024$–$49151$, <b>dynamiques/privés</b> $49152$–$65535$ (ports sources côté client).
+IP n'indique pas comment les paquets sont remis : c'est TCP ou UDP qui le définit selon les besoins.
 
 <TableWrap>
 <table>
 <thead>
-<tr>
-<th>Port</th>
-<th>Service</th>
-<th>Port</th>
-<th>Service</th>
-</tr>
+<tr><th></th><th>TCP</th><th>UDP</th></tr>
 </thead>
 <tbody>
-<tr><td>20/21</td><td>FTP (TCP)</td><td>67/68</td><td>DHCP (UDP)</td></tr>
-<tr><td>22</td><td>SSH (TCP)</td><td>69</td><td>TFTP (UDP)</td></tr>
-<tr><td>23</td><td>Telnet (TCP)</td><td>80</td><td>HTTP (TCP)</td></tr>
-<tr><td>25</td><td>SMTP (TCP)</td><td>110</td><td>POP3 (TCP)</td></tr>
-<tr><td>53</td><td>DNS (UDP, TCP)</td><td>143</td><td>IMAP (TCP)</td></tr>
-<tr><td>161</td><td>SNMP (UDP)</td><td>443</td><td>HTTPS (TCP)</td></tr>
+<tr><td>Principe</td><td>fiable, orienté connexion</td><td>sans connexion, au mieux</td></tr>
+<tr><td>PDU</td><td>segment</td><td>datagramme</td></tr>
+<tr><td>Contrepartie</td><td>surcharge et délai</td><td>pertes possibles, mais rapide</td></tr>
+<tr><td>Exemples</td><td>HTTP, HTTPS, SMTP, FTP, SSH</td><td>DNS, DHCP, TFTP, VoIP, vidéo en direct</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
-<h2 id="fonctionnement-de-tcp">Fonctionnement de TCP</h2>
+<h3 id="m14-1-choix">Choisir le protocole selon l'application</h3>
 
-- <b>Poignée de main :</b> SYN, SYN-ACK, ACK. <b>Fermeture :</b> FIN et ACK de chaque côté.
-- <b>Fiabilité :</b> numéros de séquence, accusés de réception, retransmission après délai.
-- <b>Contrôle de flux :</b> la <b>taille de fenêtre</b> annoncée par le récepteur limite les données en vol. <b>Contrôle de congestion :</b> l'émetteur réduit son débit si des segments se perdent.
-- Les ports : le client choisit un port source dynamique, le serveur écoute sur un port connu.
+Si chaque octet doit arriver, dans l'ordre (page web, courrier, fichier, base de données) : <b>TCP</b>. Si le retard est plus gênant qu'une perte (voix, vidéo en direct, jeux) ou si l'échange tient en une requête et une réponse (DNS, DHCP) : <b>UDP</b>.
+
+<h2 id="m14-2">14.2 TCP</h2>
+
+Services : <b>établissement d'une session</b>, <b>remise fiable</b>, <b>remise dans l'ordre</b>, <b>contrôle de flux</b>. TCP est <b>avec état</b> : il mémorise les données envoyées et acquittées.
+
+En-tête de 20 octets au minimum :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Champ</th><th>Bits</th></tr>
+</thead>
+<tbody>
+<tr><td>Port source / port destination</td><td>16 / 16</td></tr>
+<tr><td>Numéro de séquence</td><td>32</td></tr>
+<tr><td>Numéro d'accusé de réception</td><td>32</td></tr>
+<tr><td>Longueur d'en-tête / réservé</td><td>4 / 6</td></tr>
+<tr><td>Bits de contrôle (drapeaux)</td><td>6</td></tr>
+<tr><td>Fenêtre</td><td>16</td></tr>
+<tr><td>Somme de contrôle / pointeur urgent</td><td>16 / 16</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Drapeaux : <b>URG</b> (données urgentes), <b>ACK</b> (accusé valide), <b>PSH</b> (remettre sans attendre), <b>RST</b> (réinitialiser), <b>SYN</b> (synchroniser les séquences), <b>FIN</b> (plus de données à envoyer).
+
+<h2 id="m14-3">14.3 UDP</h2>
+
+En-tête de <b>8 octets</b> : port source, port destination, longueur, somme de contrôle. UDP est <b>sans état</b> : pas de session, d'ordre ni de retransmission ; les données sont remises dans l'ordre d'arrivée. Il convient aux applications temps réel (qui tolèrent des pertes), aux échanges requête-réponse simples (DNS, DHCP) et aux applications qui gèrent elles-mêmes la fiabilité (TFTP, SNMP).
+
+<h2 id="m14-4">14.4 Numéros de port</h2>
+
+Chaque segment porte un <b>port source</b> (choisi dynamiquement par le client) et un <b>port destination</b> (le service demandé). Le couple <b>adresse IP : port</b> est un <b>socket</b> ; la paire de sockets identifie une conversation, ce qui permet à un client d'ouvrir plusieurs sessions vers le même serveur.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Groupe</th><th>Plage</th><th>Usage</th></tr>
+</thead>
+<tbody>
+<tr><td>Réservés (bien connus)</td><td>0 à 1023</td><td>services courants</td></tr>
+<tr><td>Enregistrés</td><td>1024 à 49151</td><td>applications enregistrées auprès de l'IANA</td></tr>
+<tr><td>Privés ou dynamiques</td><td>49152 à 65535</td><td>ports éphémères des clients</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Port</th><th>Transport</th><th>Service</th></tr>
+</thead>
+<tbody>
+<tr><td>20, 21</td><td>TCP</td><td>FTP (données, contrôle)</td></tr>
+<tr><td>22</td><td>TCP</td><td>SSH</td></tr>
+<tr><td>23</td><td>TCP</td><td>Telnet</td></tr>
+<tr><td>25</td><td>TCP</td><td>SMTP</td></tr>
+<tr><td>53</td><td>UDP et TCP</td><td>DNS</td></tr>
+<tr><td>67, 68</td><td>UDP</td><td>DHCP (serveur, client)</td></tr>
+<tr><td>69</td><td>UDP</td><td>TFTP</td></tr>
+<tr><td>80</td><td>TCP</td><td>HTTP</td></tr>
+<tr><td>110</td><td>TCP</td><td>POP3</td></tr>
+<tr><td>143</td><td>TCP</td><td>IMAP</td></tr>
+<tr><td>161</td><td>UDP</td><td>SNMP</td></tr>
+<tr><td>443</td><td>TCP</td><td>HTTPS</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+```text
+C:\> netstat
+```
+
+`netstat` liste les connexions actives (adresses, ports, état) ; une connexion inconnue peut signaler un problème de sécurité.
+
+<h2 id="m14-5">14.5 Établissement et fin d'une session TCP</h2>
+
+Chaque processus serveur écoute sur un port ; deux services ne partagent pas le même port avec le même protocole.
+
+<h3 id="m14-5-ouverture">Poignée de main en trois temps</h3>
+
+1. Le client envoie <b>SYN</b> avec son numéro de séquence initial.
+2. Le serveur répond <b>SYN, ACK</b> : il acquitte et propose son propre numéro.
+3. Le client envoie <b>ACK</b>.
+
+Elle vérifie que la destination existe, qu'un service écoute sur le port, et annonce l'ouverture.
+
+<h3 id="m14-5-fermeture">Fermeture en quatre échanges</h3>
+
+1. A envoie <b>FIN</b> ; 2. B répond <b>ACK</b> ; 3. B envoie <b>FIN</b> ; 4. A répond <b>ACK</b>. Chaque sens se ferme séparément.
+
+<h2 id="m14-6">14.6 Fiabilité et contrôle de flux</h2>
+
+- <b>Numéros de séquence</b> : numérotent les octets ; le récepteur remet les segments dans l'ordre.
+- <b>Accusé de réception</b> : indique le <b>prochain octet attendu</b>.
+
+<Note titre="Exemple">
+
+Un segment de séquence 1 portant 1460 octets est acquitté par ACK 1461.
+
+</Note>
+
+- <b>Retransmission</b> : les données non acquittées à temps sont renvoyées ; l'<b>acquittement sélectif</b> (SACK) permet de ne renvoyer que les segments manquants.
+- <b>Taille de fenêtre</b> : nombre d'octets que le récepteur accepte avant un accusé ; il l'ajuste selon sa capacité. La <b>fenêtre glissante</b> permet d'envoyer en continu au fil des accusés.
+- <b>MSS</b> : taille maximale des données d'un segment, typiquement 1460 octets sur Ethernet ($1500 - 20 - 20$).
+- <b>Évitement de congestion</b> : en cas de pertes, l'émetteur réduit la quantité envoyée avant accusé, puis l'augmente quand le réseau se rétablit.
+
+<h2 id="m14-7">14.7 Communication UDP</h2>
+
+Pas de réordonnancement : les datagrammes sont remis tels qu'ils arrivent. Le serveur écoute sur un port connu ou enregistré ; le client choisit un port source dynamique ; la réponse inverse les ports. Aucune session n'est établie.
+
+<h2 id="m14-resume">14.8 Résumé du module</h2>
+
+- La couche transport segmente et identifie les applications par les ports.
+- TCP : connexion, fiabilité, ordre, contrôle de flux.
+- UDP : léger et sans connexion.
 
 <h2 id="pieges">Pièges</h2>
 
-- Le DNS utilise surtout UDP $53$ (TCP $53$ pour les grosses réponses et les transferts de zone).
-- UDP n'est pas « mauvais » : il est préféré quand le retard compte plus que la perte (voix).
+- Le numéro d'accusé désigne le prochain octet attendu, pas le dernier reçu.
+- La fenêtre est fixée par le récepteur.
+- DNS utilise surtout UDP 53, et TCP 53 pour les grosses réponses et les transferts de zone.
 
 <h2 id="lab">Pour s'entraîner</h2>
 

@@ -1,54 +1,193 @@
 export const metadata = {
   title: "Module 4 — Couche physique",
-  description: "CCNA 1 (Cisco ITN), module 4 : Physical Layer. Points à retenir, commandes, pièges et quiz.",
+  description: "CCNA 1 (Cisco ITN), module 4 : Physical Layer. Cours complet et quiz.",
 };
 
 # Module 4 — Couche physique
 
-<p className="sub">CCNA 1 · Introduction to Networks · Module 4 : Physical Layer. Supports cuivre, fibre et sans fil, câblage UTP, termes de performance (bande passante, débit, débit utile, latence). Questions de reconnaissance : quel câble, pour quelle liaison.</p>
+<p className="sub">CCNA 1 · Introduction to Networks · Module 4 : Physical Layer. Objectif : expliquer comment les protocoles, services et supports de la couche physique permettent la communication.</p>
 
-<h2 id="r-le-et-notions-de-performance">Rôle et notions de performance</h2>
+<h2 id="m4-1">4.1 Rôle de la couche physique</h2>
 
-- La couche physique transporte les <b>bits</b> sur le support : composants physiques (supports, connecteurs, cartes), codage (NRZ, Manchester), signalisation et modulation.
-- <b>Bande passante</b> : capacité théorique (bit/s). <b>Débit</b> (<i>throughput</i>) : débit mesuré, inférieur à la bande passante. <b>Débit utile</b> (<i>goodput</i>) : données applicatives utiles, sans en-têtes ni retransmissions. <b>Latence</b> : délai de transmission.
-- Unités : kb/s, Mb/s, Gb/s (puissances de $10^3$ en réseau).
+Avant tout échange, il faut une connexion physique au réseau local : câble ou sans fil. Un terminal utilise une <b>carte réseau</b> (NIC) Ethernet ou WLAN, parfois les deux.
 
-<h2 id="c-ble-cuivre">Câble cuivre</h2>
+La couche physique reçoit une <b>trame</b> complète de la couche liaison de données, la <b>code</b> en une série de signaux et la transmet sur le support, bit par bit. Le nœud suivant reconstitue les bits et remet la trame à sa couche 2.
+
+<h2 id="m4-2">4.2 Caractéristiques de la couche physique</h2>
+
+Les standards de couche physique (ISO, TIA/EIA, ITU-T, ANSI, IEEE, et autorités nationales comme la FCC) couvrent trois domaines.
 
 <TableWrap>
 <table>
 <thead>
-<tr>
-<th>Type</th>
-<th>Usage</th>
-</tr>
+<tr><th>Domaine</th><th>Contenu</th></tr>
 </thead>
 <tbody>
-<tr><td>UTP (paires torsadées non blindées)</td><td>le plus courant en LAN ; connecteur RJ-45 ; 100 m maximum ; sensible aux interférences (EMI, RFI) et à la diaphonie</td></tr>
-<tr><td>STP (blindé)</td><td>meilleure protection, plus cher et plus rigide</td></tr>
-<tr><td>Coaxial</td><td>câble TV et large bande</td></tr>
+<tr><td><b>Composants physiques</b></td><td>cartes, interfaces, connecteurs, matériaux et brochages des câbles</td></tr>
+<tr><td><b>Codage</b></td><td>conversion des bits en un motif prédéfini reconnaissable (exemples : Manchester, 4B/5B, 8B/10B)</td></tr>
+<tr><td><b>Signalisation</b></td><td>représentation physique des 1 et des 0 sur le support (électrique, lumineuse, radio)</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
-- <b>Câble droit</b> (même norme T568A ou T568B aux deux bouts) : hôte vers switch, switch vers routeur. <b>Câble croisé</b> (T568A d'un côté, T568B de l'autre) : équipements de même nature (switch–switch, hôte–hôte, routeur–hôte). Auto-MDIX sur les équipements récents corrige un mauvais choix.
-- <b>Câble console</b> (rollover) : poste d'administration vers port console.
-- Causes de dégradation : diaphonie, bruit électromagnétique, atténuation (distance), qualité des connecteurs.
+<h3 id="m4-2-performance">Bande passante, latence, débit</h3>
 
-<h2 id="fibre-optique">Fibre optique</h2>
+<TableWrap>
+<table>
+<thead>
+<tr><th>Terme</th><th>Définition</th></tr>
+</thead>
+<tbody>
+<tr><td><b>Bande passante</b></td><td>capacité du support : quantité de données transportable par unité de temps (bit/s)</td></tr>
+<tr><td><b>Latence</b></td><td>temps mis par les données pour aller d'un point à un autre, délais compris</td></tr>
+<tr><td><b>Débit</b> (throughput)</td><td>bits réellement transférés sur le support pendant une période</td></tr>
+<tr><td><b>Débit utile</b> (goodput)</td><td>données applicatives utilisables : débit moins les en-têtes, accusés de réception, établissements de session et retransmissions</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
-- Transporte la lumière : pas d'interférence électromagnétique, très haut débit, longue distance, plus chère.
-- <b>Monomode</b> (cœur fin, laser, plusieurs dizaines de km) et <b>multimode</b> (cœur plus large, LED, quelques centaines de mètres).
-- Connecteurs : ST, SC, LC (paire pour émettre et recevoir).
+$$\text{débit utile} \le \text{débit} \le \text{bande passante}$$
 
-<h2 id="sans-fil">Sans fil</h2>
+Unités (puissances de 1000) : 1 kb/s $=10^3$ b/s, 1 Mb/s $=10^6$ b/s, 1 Gb/s $=10^9$ b/s, 1 Tb/s $=10^{12}$ b/s. Le débit dépend de la quantité et du type de trafic et de la latence des équipements traversés.
 
-Wi-Fi (IEEE 802.11), Bluetooth (802.15), WiMAX (802.16). Limites : zone de couverture, interférences, sécurité de l'accès (partage du support), CSMA/CA.
+<h2 id="m4-3">4.3 Câblage en cuivre</h2>
+
+Le cuivre est peu coûteux, facile à installer et de faible résistance, mais limité par la distance et sensible aux perturbations.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Limite</th><th>Cause</th><th>Parade</th></tr>
+</thead>
+<tbody>
+<tr><td><b>Atténuation</b></td><td>le signal s'affaiblit avec la distance</td><td>respecter les longueurs maximales</td></tr>
+<tr><td><b>EMI et RFI</b></td><td>ondes radio, moteurs, néons</td><td>blindage métallique et mise à la terre</td></tr>
+<tr><td><b>Diaphonie</b></td><td>champ du fil voisin</td><td>torsadage des paires</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Câble</th><th>Construction</th><th>Usage</th></tr>
+</thead>
+<tbody>
+<tr><td><b>UTP</b></td><td>4 paires torsadées, gaine plastique, pas de blindage ; connecteur RJ-45</td><td>le plus répandu en LAN</td></tr>
+<tr><td><b>STP</b></td><td>paires blindées par feuillard et tresse, mise à la terre</td><td>meilleure protection, plus cher, plus difficile à poser</td></tr>
+<tr><td><b>Coaxial</b></td><td>conducteur central, isolant, tresse, gaine ; connecteurs BNC, N, F</td><td>antennes sans fil, accès Internet par câble</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="m4-4">4.4 Câblage UTP</h2>
+
+L'UTP limite la diaphonie sans blindage par deux moyens : l'<b>annulation</b> (les deux fils d'une paire portent des champs opposés) et un <b>nombre de torsades différent</b> par paire.
+
+La norme <b>TIA/EIA-568</b> fixe les types de câbles, longueurs, connecteurs et tests ; l'IEEE classe les performances par catégories.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Catégorie</th><th>Débit typique</th></tr>
+</thead>
+<tbody>
+<tr><td>3</td><td>voix, 10 Mb/s</td></tr>
+<tr><td>5 et 5e</td><td>100 Mb/s ; 1000 Mb/s en 5e (minimum recommandé)</td></tr>
+<tr><td>6</td><td>1 Gb/s et plus, séparateur entre les paires</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Longueur maximale d'un lien Ethernet en UTP : <b>100 m</b>.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Câble</th><th>Brochage</th><th>Usage</th></tr>
+</thead>
+<tbody>
+<tr><td>Droit</td><td>même norme aux deux bouts (T568A ou T568B)</td><td>hôte vers switch ou hub, switch vers routeur</td></tr>
+<tr><td>Croisé</td><td>T568A d'un côté, T568B de l'autre</td><td>équipements de même nature : switch à switch, hôte à hôte, routeur à routeur, hôte à routeur</td></tr>
+<tr><td>Inversé (rollover)</td><td>propriétaire Cisco</td><td>port série d'un PC vers le port console</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le croisé est devenu rare : l'<b>auto-MDIX</b> des interfaces récentes détecte le type de câble et s'adapte. On vérifie un câble avec un testeur (continuité, brochage, longueur, atténuation, diaphonie).
+
+<h2 id="m4-5">4.5 Câblage à fibre optique</h2>
+
+La fibre porte la lumière dans un cœur de verre : très haut débit, longues distances, faible atténuation, <b>immunité totale aux EMI et RFI</b>.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th></th><th>Monomode (SMF)</th><th>Multimode (MMF)</th></tr>
+</thead>
+<tbody>
+<tr><td>Cœur</td><td>très petit (environ 9 µm)</td><td>plus gros (50 ou 62,5 µm)</td></tr>
+<tr><td>Source</td><td>laser</td><td>LED</td></tr>
+<tr><td>Trajet</td><td>un seul, droit</td><td>plusieurs angles, d'où une <b>dispersion</b> plus forte</td></tr>
+<tr><td>Distance</td><td>longue (des kilomètres, dorsales)</td><td>jusqu'à environ 550 m à 10 Gb/s (LAN)</td></tr>
+<tr><td>Coût</td><td>plus élevé</td><td>plus faible</td></tr>
+<tr><td>Couleur usuelle de la jarretière</td><td>jaune</td><td>orange ou turquoise</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+- <b>Usages :</b> réseaux d'entreprise (dorsales), fibre jusqu'au domicile (FTTH), longue distance, câbles sous-marins.
+- <b>Connecteurs :</b> ST (baïonnette), SC (enfichable, carré), LC simplex et duplex (petit format). Une liaison utilise en général <b>deux fibres</b> (émission et réception).
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Critère</th><th>UTP</th><th>Fibre</th></tr>
+</thead>
+<tbody>
+<tr><td>Débit</td><td>10 Mb/s à 10 Gb/s</td><td>10 Mb/s à 100 Gb/s et plus</td></tr>
+<tr><td>Distance</td><td>1 à 100 m</td><td>jusqu'à plus de 100 km</td></tr>
+<tr><td>Immunité aux EMI et risques électriques</td><td>faible</td><td>totale</td></tr>
+<tr><td>Coût et compétence d'installation</td><td>les plus faibles</td><td>les plus élevés</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="m4-5-jarretieres">Jarretières optiques</h3>
+
+Une jarretière est un court cordon de fibre qui relie des équipements. Elle se désigne par ses deux connecteurs (SC-SC, LC-LC, ST-LC, SC-ST) et par son type de fibre : gaine jaune pour le monomode, orange ou turquoise pour le multimode. La fibre est fragile : protéger l'extrémité inutilisée par un capuchon.
+
+<h2 id="m4-6">4.6 Supports sans fil</h2>
+
+Le sans fil transporte les bits par ondes radio ou micro-ondes et offre la mobilité. Limites : <b>zone de couverture</b> (obstacles, matériaux), <b>interférences</b> (téléphones sans fil, néons, micro-ondes), <b>sécurité</b> (tout le monde à portée peut écouter), <b>support partagé</b> (half duplex, la bande passante se divise entre les utilisateurs).
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Norme</th><th>Technologie</th></tr>
+</thead>
+<tbody>
+<tr><td>IEEE 802.11</td><td>Wi-Fi (WLAN), accès CSMA/CA</td></tr>
+<tr><td>IEEE 802.15</td><td>Bluetooth (WPAN), quelques mètres à 100 m</td></tr>
+<tr><td>IEEE 802.16</td><td>WiMAX, accès à large bande point à multipoint</td></tr>
+<tr><td>IEEE 802.15.4</td><td>Zigbee : faible débit, faible consommation (IoT)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Un WLAN demande un <b>point d'accès</b> (concentre les signaux et les relie au réseau filaire) et des <b>cartes réseau sans fil</b>. Dans les foyers, le routeur sans fil réunit routeur, switch et point d'accès.
+
+<h2 id="m4-resume">4.7 Résumé du module</h2>
+
+- La couche physique code et signale les bits.
+- Cuivre (UTP, STP, coaxial), fibre (monomode, multimode) et sans fil.
+- Bande passante, débit et débit utile mesurent la performance.
 
 <h2 id="pieges">Pièges</h2>
 
-- Débit mesuré et bande passante ne sont pas la même chose ; le débit utile est le plus faible des trois.
-- Fibre : pas de croisement, la paire émission/réception doit s'inverser aux deux bouts.
+- Bande passante (capacité), débit (mesuré), débit utile (données applicatives) : trois valeurs distinctes.
+- Annulation et torsadage luttent contre la diaphonie ; le blindage contre les EMI et RFI.
+- Environnement électriquement bruyant ou très longue distance : fibre.
 
 <h2 id="quiz">Quiz interactif</h2>
 

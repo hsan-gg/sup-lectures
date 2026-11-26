@@ -1,63 +1,238 @@
 export const metadata = {
   title: "Module 11 — Adressage IPv4",
-  description: "CCNA 1 (Cisco ITN), module 11 : IPv4 Addressing. Points à retenir, commandes, pièges et quiz.",
+  description: "CCNA 1 (Cisco ITN), module 11 : IPv4 Addressing. Structure, types, sous-réseaux, VLSM et quiz.",
 };
 
 # Module 11 — Adressage IPv4
 
-<p className="sub">CCNA 1 · Introduction to Networks · Module 11 : IPv4 Addressing. Structure d'une adresse, types, adresses privées et spéciales, sous-réseaux, VLSM. Module à fort poids à l'examen. Voir les chapitres 2 et 3 du cours Sup'Com.</p>
+<p className="sub">CCNA 1 · Introduction to Networks · Module 11 : IPv4 Addressing. Objectif : calculer un découpage IPv4 pour segmenter efficacement un réseau. Voir les chapitres <a href="/ip/cours-ch2">2</a> et <a href="/ip/cours-ch3">3</a> du cours Sup'Com.</p>
 
-<h2 id="structure">Structure</h2>
+<h2 id="m11-1">11.1 Structure d'une adresse IPv4</h2>
 
-$32$ bits, partie réseau et partie hôte séparées par le masque (`/n`). Réseau $=$ IP ET masque ; diffusion : bits d'hôte à $1$ ; machines : le reste ; $2^h-2$ machines. [Détails](/ip/cours-ch2).
+32 bits divisés en une partie <b>réseau</b> et une partie <b>hôte</b>. Le <b>masque</b> (suite de 1 puis suite de 0) indique la frontière ; la <b>longueur de préfixe</b> `/n` compte les 1.
 
-<h2 id="types-dadresses">Types d'adresses</h2>
+Le <b>ET logique</b> bit à bit entre l'adresse et le masque donne l'adresse du réseau.
 
-- <b>Monodiffusion, diffusion</b> (dirigée ou limitée $255.255.255.255$), <b>multidiffusion</b> ($224.0.0.0$ à $239.255.255.255$).
-- <b>Privées :</b> $10.0.0.0/8$, $172.16.0.0/12$, $192.168.0.0/16$ (NAT pour sortir). <b>Bouclage :</b> $127.0.0.0/8$. <b>Link-local :</b> $169.254.0.0/16$ (APIPA). <b>TEST-NET :</b> $192.0.2.0/24$ pour la documentation.
-- <b>Classes :</b> A $1$–$127$ ($/8$), B $128$–$191$ ($/16$), C $192$–$223$ ($/24$), D multidiffusion, E expérimental. Aujourd'hui on raisonne en <b>sans classe</b> (CIDR).
+<Note titre="192.168.10.10 avec 255.255.255.0">
 
-<h2 id="sous-reseaux">Sous-réseaux</h2>
+$192.168.10.10 \wedge 255.255.255.0 = 192.168.10.0$.
 
-$b$ bits empruntés : $2^b$ sous-réseaux ; $h$ bits restants : $2^h-2$ hôtes. Taille de bloc dans l'octet de coupure : $256-$ valeur du masque dans cet octet.
+</Note>
 
 <TableWrap>
 <table>
 <thead>
-<tr>
-<th>Préfixe</th>
-<th>Masque</th>
-<th>Hôtes</th>
-</tr>
+<tr><th>Dans un réseau</th><th>Bits d'hôte</th><th>Exemple en /24</th></tr>
 </thead>
 <tbody>
-<tr><td>$/25$</td><td>$255.255.255.128$</td><td>$126$</td></tr>
-<tr><td>$/26$</td><td>$255.255.255.192$</td><td>$62$</td></tr>
-<tr><td>$/27$</td><td>$255.255.255.224$</td><td>$30$</td></tr>
-<tr><td>$/28$</td><td>$255.255.255.240$</td><td>$14$</td></tr>
-<tr><td>$/29$</td><td>$255.255.255.248$</td><td>$6$</td></tr>
-<tr><td>$/30$</td><td>$255.255.255.252$</td><td>$2$</td></tr>
+<tr><td>Adresse de réseau</td><td>tous à 0</td><td>192.168.10.0</td></tr>
+<tr><td>Première adresse d'hôte</td><td>tous à 0 sauf le dernier</td><td>192.168.10.1</td></tr>
+<tr><td>Dernière adresse d'hôte</td><td>tous à 1 sauf le dernier</td><td>192.168.10.254</td></tr>
+<tr><td>Adresse de diffusion</td><td>tous à 1</td><td>192.168.10.255</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
-Exemple : $192.168.1.0/24$ en $4$ sous-réseaux ($/26$) : $.0$, $.64$, $.128$, $.192$ ; le deuxième va de $192.168.1.65$ à $192.168.1.126$, diffusion $192.168.1.127$.
+Avec $h$ bits d'hôte : $2^h-2$ adresses utilisables.
 
-<h2 id="vlsm-et-plan-dadressage">VLSM et plan d'adressage</h2>
+<h2 id="m11-2">11.2 Monodiffusion, diffusion, multidiffusion</h2>
 
-Trier les besoins par taille décroissante, attribuer le plus petit préfixe suffisant à chacun, placer les blocs à la suite ; une liaison point à point entre deux routeurs : $/30$ (ou $/31$ dans les versions récentes du cours). [Exemples complets](/ip/cours-ch3).
+- <b>Monodiffusion</b> : un destinataire ; l'adresse source est toujours une monodiffusion.
+- <b>Diffusion limitée</b> `255.255.255.255` : tous les hôtes du réseau local ; les routeurs ne la transmettent pas.
+- <b>Diffusion dirigée</b> : adresse de diffusion d'un réseau donné (`192.168.10.255`) ; désactivée par défaut sur les routeurs.
+- <b>Multidiffusion</b> : `224.0.0.0` à `239.255.255.255`. La plage `224.0.0.0/24` reste sur le lien (protocoles de routage). Les hôtes rejoignent un groupe.
 
-<h2 id="conseils-pour-lexamen">Conseils pour l'examen</h2>
+<h2 id="m11-3">11.3 Types d'adresses IPv4</h2>
 
-- Repérer l'octet de coupure, calculer la taille de bloc, placer les sous-réseaux.
-- Pour $N$ hôtes : trouver $h$ avec $2^h-2\ge N$ ; pour $N$ sous-réseaux : $2^b\ge N$.
-- Vérifier si une adresse est adresse réseau, diffusion ou hôte valide : regarder les bits d'hôte.
+<TableWrap>
+<table>
+<thead>
+<tr><th>Plage</th><th>Usage</th></tr>
+</thead>
+<tbody>
+<tr><td>`10.0.0.0/8`</td><td>privée (RFC 1918)</td></tr>
+<tr><td>`172.16.0.0/12` (172.16.x.x à 172.31.x.x)</td><td>privée</td></tr>
+<tr><td>`192.168.0.0/16`</td><td>privée</td></tr>
+<tr><td>`127.0.0.0/8`</td><td>bouclage</td></tr>
+<tr><td>`169.254.0.0/16`</td><td>link-local (APIPA : pas de serveur DHCP)</td></tr>
+<tr><td>autres monodiffusions non réservées</td><td>publiques, routées sur Internet</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Les adresses privées ne sont pas routées sur Internet : le <b>NAT</b> les traduit en adresse publique en bordure du réseau.
+
+<h3 id="m11-3-classes">Ancien adressage par classes</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Classe</th><th>Premier octet</th><th>Masque par défaut</th></tr>
+</thead>
+<tbody>
+<tr><td>A</td><td>0 à 127</td><td>/8</td></tr>
+<tr><td>B</td><td>128 à 191</td><td>/16</td></tr>
+<tr><td>C</td><td>192 à 223</td><td>/24</td></tr>
+<tr><td>D (multidiffusion)</td><td>224 à 239</td><td>sans objet</td></tr>
+<tr><td>E (expérimentale)</td><td>240 à 255</td><td>sans objet</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Gaspilleur, il a été remplacé par l'adressage <b>sans classe</b> (CIDR). L'<b>IANA</b> distribue les blocs aux registres régionaux : AfriNIC (Afrique), APNIC, ARIN, LACNIC, RIPE NCC.
+
+<h2 id="m11-4">11.4 Segmentation du réseau</h2>
+
+Les diffusions (ARP, DHCP) sont propagées par les switchs et arrêtées par les routeurs : <b>chaque interface de routeur délimite un domaine de diffusion</b>. Un domaine trop grand ralentit le réseau et les équipements. Le découpage en <b>sous-réseaux</b> réduit le trafic, permet des politiques de sécurité entre groupes et limite l'effet des anomalies. On découpe par emplacement, par fonction ou par type d'équipement.
+
+<h2 id="m11-5">11.5 Découper un réseau /24</h2>
+
+On <b>emprunte</b> $b$ bits à la partie hôte : $2^b$ sous-réseaux, chacun avec $2^h-2$ hôtes.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Préfixe</th><th>Masque</th><th>Sous-réseaux d'un /24</th><th>Hôtes</th><th>Taille de bloc</th></tr>
+</thead>
+<tbody>
+<tr><td>/25</td><td>255.255.255.128</td><td>2</td><td>126</td><td>128</td></tr>
+<tr><td>/26</td><td>255.255.255.192</td><td>4</td><td>62</td><td>64</td></tr>
+<tr><td>/27</td><td>255.255.255.224</td><td>8</td><td>30</td><td>32</td></tr>
+<tr><td>/28</td><td>255.255.255.240</td><td>16</td><td>14</td><td>16</td></tr>
+<tr><td>/29</td><td>255.255.255.248</td><td>32</td><td>6</td><td>8</td></tr>
+<tr><td>/30</td><td>255.255.255.252</td><td>64</td><td>2</td><td>4</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="m11-5-octet">Découper à la limite d'un octet</h3>
+
+Le cas le plus simple place la frontière en /8, /16 ou /24.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Préfixe</th><th>Masque</th><th>Hôtes par réseau</th></tr>
+</thead>
+<tbody>
+<tr><td>/8</td><td>255.0.0.0</td><td>16 777 214</td></tr>
+<tr><td>/16</td><td>255.255.0.0</td><td>65 534</td></tr>
+<tr><td>/24</td><td>255.255.255.0</td><td>254</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Découper `10.0.0.0/8` en /16 donne 256 sous-réseaux (`10.0.0.0`, `10.1.0.0`, …, `10.255.0.0`) ; en /24, il en donne 65 536.
+
+<h3 id="m11-5-interieur">Découper à l'intérieur d'un octet</h3>
+
+<Thm titre="Méthode">
+
+Taille de bloc $= 256 - $ octet du masque à la frontière. Les adresses de réseau sont les multiples de cette taille ; la diffusion est l'adresse juste avant le réseau suivant.
+
+</Thm>
+
+<Note titre="192.168.1.0/24 en /26">
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Réseau</th><th>Hôtes</th><th>Diffusion</th></tr>
+</thead>
+<tbody>
+<tr><td>192.168.1.0</td><td>.1 à .62</td><td>192.168.1.63</td></tr>
+<tr><td>192.168.1.64</td><td>.65 à .126</td><td>192.168.1.127</td></tr>
+<tr><td>192.168.1.128</td><td>.129 à .190</td><td>192.168.1.191</td></tr>
+<tr><td>192.168.1.192</td><td>.193 à .254</td><td>192.168.1.255</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+</Note>
+
+<h2 id="m11-6">11.6 Découper un /16 et un /8</h2>
+
+Même méthode ; la frontière peut tomber dans le 2e, 3e ou 4e octet.
+
+<Note titre="172.16.0.0/16 : il faut 100 sous-réseaux">
+
+$2^6=64<100\le 2^7=128$ : emprunter 7 bits, préfixe /23, masque `255.255.254.0`, $2^9-2=510$ hôtes. Taille de bloc au 3e octet : 2. Sous-réseaux : `172.16.0.0`, `172.16.2.0`, `172.16.4.0`, … Le premier va de `172.16.0.1` à `172.16.1.254`, diffusion `172.16.1.255`.
+
+</Note>
+
+<Note titre="10.0.0.0/8 : il faut 1000 sous-réseaux">
+
+$2^{10}=1024\ge1000$ : préfixe /18, masque `255.255.192.0`, $2^{14}-2=16382$ hôtes. Sous-réseaux : `10.0.0.0`, `10.0.64.0`, `10.0.128.0`, `10.0.192.0`, `10.1.0.0`, …
+
+</Note>
+
+<h2 id="m11-7">11.7 Découper selon des besoins</h2>
+
+Arbitrer entre le nombre de sous-réseaux ($2^b\ge N$) et le nombre d'hôtes ($2^h-2\ge H$). Compter toutes les adresses nécessaires, y compris les interfaces de routeur. Les réseaux se répartissent entre <b>intranet</b> (adresses privées) et <b>DMZ</b> (serveurs accessibles depuis Internet).
+
+<Note titre="172.16.0.0/22, 5 sites, le plus grand de 40 hôtes">
+
+Disponible : 10 bits d'hôte. Pour 40 hôtes : $h=6$ ($62$ hôtes), préfixe /26. Il reste 4 bits empruntés : 16 sous-réseaux, ce qui couvre les 5 sites.
+
+</Note>
+
+<h2 id="m11-8">11.8 VLSM (masques de longueur variable)</h2>
+
+Un découpage à masque unique gaspille des adresses (une liaison entre deux routeurs n'en utilise que 2). Le <b>VLSM</b> redécoupe un sous-réseau avec un préfixe adapté à chaque besoin.
+
+1. Trier les besoins du plus grand au plus petit.
+2. Pour chacun, prendre le plus petit bloc suffisant.
+3. Placer les blocs à la suite, alignés sur leur taille.
+
+<h2 id="m11-9">11.9 Conception structurée : exemple complet</h2>
+
+Bloc `192.168.20.0/24` : LAN A 100 hôtes, LAN B 50, LAN C 25, une liaison entre routeurs.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Besoin</th><th>Préfixe</th><th>Réseau</th><th>Hôtes</th><th>Diffusion</th></tr>
+</thead>
+<tbody>
+<tr><td>LAN A (100)</td><td>/25</td><td>192.168.20.0</td><td>.1 à .126</td><td>192.168.20.127</td></tr>
+<tr><td>LAN B (50)</td><td>/26</td><td>192.168.20.128</td><td>.129 à .190</td><td>192.168.20.191</td></tr>
+<tr><td>LAN C (25)</td><td>/27</td><td>192.168.20.192</td><td>.193 à .222</td><td>192.168.20.223</td></tr>
+<tr><td>Liaison (2)</td><td>/30</td><td>192.168.20.224</td><td>.225 à .226</td><td>192.168.20.227</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Adresses libres : `192.168.20.228` à `192.168.20.255`. Dans un plan d'adressage, réserver des plages cohérentes (passerelle, switchs, serveurs, imprimantes, plage DHCP pour les clients) et documenter.
+
+<h3 id="m11-9-equipements">Attribuer les adresses aux équipements</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Équipement</th><th>Adressage conseillé</th></tr>
+</thead>
+<tbody>
+<tr><td>Clients (PC, mobiles)</td><td>dynamique par DHCP</td></tr>
+<tr><td>Serveurs et périphériques (imprimantes)</td><td>statique, dans une plage réservée</td></tr>
+<tr><td>Serveurs accessibles depuis Internet</td><td>adresse privée traduite par NAT, souvent en DMZ</td></tr>
+<tr><td>Équipements intermédiaires (switchs, points d'accès)</td><td>statique, pour l'administration</td></tr>
+<tr><td>Passerelle (interface du routeur)</td><td>statique, par convention la première ou la dernière adresse du réseau</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="m11-resume">11.10 Résumé du module</h2>
+
+- Le masque sépare réseau et hôte.
+- Adresses publiques, privées et spéciales ; monodiffusion, diffusion, multidiffusion.
+- Sous-réseaux : bits empruntés, taille de bloc.
+- VLSM : du plus grand besoin au plus petit, puis documenter le plan.
 
 <h2 id="pieges">Pièges</h2>
 
-- $172.32.x.x$ n'est pas privée.
-- Un $/25$ offre $126$ machines, pas $128$.
-- Une adresse dont les bits d'hôte sont tous à $0$ est un réseau, tous à $1$ une diffusion.
+- `172.32.0.1` n'est pas privée.
+- Un /25 offre 126 hôtes, pas 128.
+- En VLSM, toujours commencer par le plus grand besoin.
 
 <h2 id="lab">Pour s'entraîner</h2>
 
