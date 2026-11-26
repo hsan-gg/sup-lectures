@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sup'Com Révisions — identité « cahier d'ingénieur »
+   Sup'Lectures — identité « cahier d'ingénieur »
    Papier millimétré discret, encre bleu nuit, marge rouge de cahier,
    annotations en chasse fixe. Palette des graphes validée daltonisme
    (script du skill dataviz) en clair et en sombre.
@@ -199,10 +199,12 @@ kbd {
   align-items: center;
   gap: 16px;
   height: 56px;
-  padding: 0 20px;
-  background: color-mix(in srgb, var(--sheet) 92%, transparent);
-  backdrop-filter: blur(6px);
+  /* aligné sur la largeur maximale de .shell */
+  padding: 0 max(20px, calc((100% - 1356px) / 2));
+  background: color-mix(in srgb, var(--sheet) 85%, transparent);
+  backdrop-filter: blur(12px) saturate(1.4);
   border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow);
   font-family: var(--font-ui);
 }
 .brand {
@@ -215,14 +217,15 @@ kbd {
 }
 .brand-mark {
   display: inline-flex;
-  color: var(--ink);
 }
 .brand-txt {
-  font-size: 17px;
-  letter-spacing: 0.01em;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
 }
 .brand-txt b {
   font-weight: 700;
+  color: var(--blue);
 }
 .topbar-tools {
   margin-left: auto;
@@ -235,22 +238,22 @@ kbd {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 34px;
+  height: 36px;
   border: 1px solid var(--line);
-  background: var(--sheet);
+  background: var(--paper);
   color: var(--ink);
-  border-radius: var(--radius);
+  border-radius: 999px;
   cursor: pointer;
   font: 500 14px var(--font-ui);
 }
 .icon-btn {
-  width: 34px;
+  width: 36px;
   justify-content: center;
 }
 .search-btn {
-  padding: 0 8px 0 10px;
+  padding: 0 8px 0 14px;
   color: var(--muted);
-  min-width: 190px;
+  min-width: 230px;
 }
 .search-btn kbd {
   margin-left: auto;
@@ -1498,22 +1501,29 @@ a.tile:active {
 }
 .period-nav {
   display: flex;
-  gap: 4px;
+  gap: 2px;
   margin-left: 8px;
+  padding: 3px;
+  background: var(--line-2);
+  border-radius: 999px;
 }
 .period-nav a {
   font: 500 13px var(--font-code);
-  padding: 4px 10px;
+  padding: 5px 14px;
   white-space: nowrap;
-  border: 1px solid var(--line);
+  border: 1px solid transparent;
   border-radius: 999px;
   color: var(--muted);
   text-decoration: none;
 }
+.period-nav a:hover {
+  color: var(--ink);
+}
 .period-nav a[aria-current="true"] {
-  color: var(--sheet);
-  background: var(--ink);
-  border-color: var(--ink);
+  color: var(--blue);
+  background: var(--sheet);
+  border-color: var(--line);
+  box-shadow: var(--shadow);
 }
 
 /* ---------- source des corrigés PDF : corrigé, réponse et méthode seulement ---------- */
@@ -1684,8 +1694,11 @@ a.tile:active {
     justify-content: center;
     padding: 0;
   }
+  .period-nav {
+    margin-left: 0;
+  }
   .period-nav a {
-    padding-block: 8px;
+    padding: 7px 10px;
   }
   /* bloc et non grille : le bouton du menu peut rester collé sous la barre pendant la lecture */
   .shell {
@@ -1820,6 +1833,9 @@ a.tile:active {
 }
 
 @media (forced-colors: active) {
+  .period-nav a[aria-current="true"] {
+    outline: 2px solid Highlight;
+  }
   .ln {
     stroke: CanvasText;
   }

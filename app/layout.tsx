@@ -31,7 +31,7 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Sup'Com Révisions INDP1", template: "%s · Sup'Com Révisions" },
+  title: { default: "Sup'Lectures INDP1", template: "%s · Sup'Lectures" },
   description: "Cours complets, TD et examens corrigés pour l'INDP1 de Sup'Com, matière par matière.",
 };
 
@@ -53,15 +53,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Aller au contenu
         </a>
         <header className="topbar">
-          <Link href="/" className="brand" aria-label="Sup'Com Révisions, accueil">
+          <Link href="/" className="brand" aria-label="Sup'Lectures, accueil">
             <span className="brand-mark" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 26 26">
-                <rect x="1" y="1" width="24" height="24" rx="4" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                <path d="M4 15c2.2 0 2.2-6 4.4-6s2.2 8 4.4 8 2.2-10 4.4-10 2.2 8 4.4 8" fill="none" stroke="var(--blue)" strokeWidth="1.8" strokeLinecap="round" />
+              <svg width="32" height="32" viewBox="0 0 26 26">
+                <rect width="26" height="26" rx="7" fill="var(--blue)" />
+                <path d="M4 15c2.2 0 2.2-6 4.4-6s2.2 8 4.4 8 2.2-10 4.4-10 2.2 8 4.4 8" fill="none" stroke="var(--sheet)" strokeWidth="1.8" strokeLinecap="round" />
               </svg>
             </span>
             <span className="brand-txt">
-              Sup&apos;Com <b>Révisions</b>
+              Sup&apos;<b>Lectures</b>
             </span>
           </Link>
           <Suspense>

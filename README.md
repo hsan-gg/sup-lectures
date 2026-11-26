@@ -1,4 +1,4 @@
-# Sup'Com Révisions INDP1
+# Sup'Lectures INDP1
 
 Site de révision pour l'INDP1 de Sup'Com (semestre 1, période 2) : cours complets, TD et examens corrigés,
 quiz, flashcards et démos interactives. Première matière en ligne : **théorie du signal** (cours de M. Siala).
