@@ -6,10 +6,10 @@ import { useEffect, useState } from "react";
 import { findPage, pageKey, periods, type NavPage, type Subject } from "@/lib/nav";
 import { Maitrise } from "@/components/Maitrise";
 
-/** Passer du cours au résumé, au quiz, aux flashcards et aux examens sans repasser par le menu. */
+/** Passer du cours au résumé, aux TD, aux flashcards et aux examens sans repasser par le menu. */
 function ChapterNav({ subject, page }: { subject: Subject; page: NavPage }) {
-  const [anchors, setAnchors] = useState<string[]>([]);
-  useEffect(() => setAnchors(["quiz", "flashcards"].filter((id) => document.getElementById(id))), [page.href]);
+  const [hasCards, setHasCards] = useState(false);
+  useEffect(() => setHasCards(Boolean(document.getElementById("flashcards"))), [page.href]);
   const chapter = /^(.*\/)(?:cours|resume)-([^/]+)$/.exec(page.href);
   if (!chapter) return null;
   const links = (["cours", "resume"] as const).flatMap((kind) => {
@@ -17,9 +17,12 @@ function ChapterNav({ subject, page }: { subject: Subject; page: NavPage }) {
     return subject.pages.some((p) => p.href === href) ? [{ href, label: kind === "cours" ? "Cours" : "Résumé" }] : [];
   });
   const exams = subject.pages.find((p) => p.href === `/${subject.slug}/examens`);
+  // Les TD ne suivent pas le découpage en chapitres : on ouvre le premier de la matière.
+  const td = subject.pages.find((p) => p.group === "TD");
   const all = [
     ...links,
-    ...anchors.map((id) => ({ href: `#${id}`, label: id === "quiz" ? "Quiz" : "Flashcards" })),
+    ...(td ? [{ href: td.href, label: "TD" }] : []),
+    ...(hasCards ? [{ href: "#flashcards", label: "Flashcards" }] : []),
     ...(exams ? [{ href: exams.href, label: "Examens" }] : []),
   ];
   if (all.length < 2) return null;
