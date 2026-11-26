@@ -42,6 +42,12 @@ Définition récursive : un arbre binaire est vide, ou une racine à laquelle so
 - <b>En profondeur</b> (branche par branche) : <b>préfixe</b> (racine, FG, FD), <b>infixe</b> (FG, racine, FD), <b>postfixe</b> (FG, FD, racine). Les trois diffèrent par le moment où l'on traite la racine. Sur l'arbre du cours : préordre `ABDHIECFG`, inordre `HDIBEAFCG`, postordre `HIDEBFGCA`.
 - <b>En largeur</b> (niveau par niveau, de gauche à droite) : résultat `ABCDEFGHI` ; il n'est pas récursif, on utilise une <b>file</b> : on défile un nœud, on l'écrit, on enfile ses fils.
 
+{/* anim:debut */}
+
+<ArbreDemo />
+
+{/* anim:fin */}
+
 <h2 id="abr">3. Arbres binaires de recherche (ABR)</h2>
 
 Un ABR est un arbre binaire ordonné : pour tout nœud $n$, les valeurs du sous-arbre gauche sont inférieures (ou égales) à celle de $n$ et celles du sous-arbre droit supérieures ou égales ; en général les valeurs sont uniques, et si une valeur apparaît deux fois, la seconde est rangée dans le sous-arbre droit. Le parcours <b>infixe</b> d'un ABR donne les valeurs triées (d'où le tri par arbre ordonné : on insère les valeurs du tableau puis on le relit en infixe).
@@ -176,3 +182,11 @@ Hauteur : le cours définit la hauteur comme le <b>maximum des niveaux</b> (une 
 <Ressource type="cours" href="/pdf/algo/p2/chap10-arbres.pdf" titre="Cours : chapitre 10, les arbres (56 pages)" />
 
 </Ressources>
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/algo/p2/chap10-arbres.pdf" titre="Chapitre 10 : arbres (56 pages)" />
+
+{/* support:fin */}

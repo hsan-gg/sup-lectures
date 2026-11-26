@@ -7,12 +7,26 @@ export const metadata = {
 
 <p className="sub">`&`, `*`, pointeur sur pointeur, `malloc`, `realloc`, `free`.</p>
 
+<h2 id="essentiel">L'essentiel</h2>
+
+- Pointeur : variable contenant une adresse. `&x` adresse de `x` ; `*p` valeur pointée ; `NULL` ne désigne rien.
+- Modifier une variable de l'appelant : passer son adresse ; modifier un pointeur : passer un pointeur sur pointeur.
+- `t[i]` équivaut à `*(t + i)` ; `q + 2` avance de `2 * sizeof(*q)` octets.
+- `malloc(n)` (non initialisé), `calloc(k, taille)` (mis à zéro), `realloc(p, n)` (via un pointeur temporaire), `free(p)`.
+- Règle : chaque `malloc` a exactement un `free`, et on teste le retour de `malloc`.
+
 <h2 id="methodes">Méthodes</h2>
 
 1. `*p` : valeur pointée ; `&x` : adresse ; `t[i]` $\equiv$ `*(t+i)`.
 2. Modifier une variable de l'appelant : passer son adresse ; modifier un pointeur : passer l'adresse du pointeur.
 3. `p = malloc(n * sizeof *p)` puis <b>tester `NULL`</b> puis `free(p)`.
 4. `realloc` : utiliser un pointeur temporaire.
+
+{/* anim:debut */}
+
+<PointeurDemo />
+
+{/* anim:fin */}
 
 <h2 id="pieges">Pièges à éviter</h2>
 
@@ -21,6 +35,21 @@ export const metadata = {
 - Oublier le `+1` du `'\0'` dans `malloc(len + 1)`.
 - Libérer le tableau de pointeurs avant ses éléments.
 
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="https://fr.wikibooks.org/wiki/Programmation_C/Pointeurs" titre="Wikilivres, Pointeurs">Pointeurs en C, en français.</Ressource>
+
+<Ressource type="cours" href="https://beej.us/guide/bgc/html/split/manual-memory-allocation.html" titre="Beej's Guide to C : Manual Memory Allocation">malloc, calloc, realloc, free (anglais).</Ressource>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=rSq7vXro2go" titre="Langage C-10 : allocation dynamique (Hassan El Bahi)">malloc, calloc, realloc, free.</Ressource>
+
+<Ressource type="article" href="https://clang.llvm.org/docs/AddressSanitizer.html" titre="AddressSanitizer (Clang)">Détecter débordements et usages après libération.</Ressource>
+
+</Ressources>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="c3" />
+

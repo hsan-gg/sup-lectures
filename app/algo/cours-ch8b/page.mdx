@@ -19,6 +19,12 @@ Chaque élément a deux pointeurs, `Prec` et `Suivant` : on lit dans les deux se
 
 Insertion en tête : `n^.Prec ← Nil`, `n^.Suivant ← Tête`, si `Tête ≠ Nil` alors `Tête^.Prec ← n`, puis `Tête ← n`. Suppression de `x` : relier son prédécesseur à son successeur (en traitant les cas « premier » et « dernier ») puis libérer `x`.
 
+{/* anim:debut */}
+
+<ListeDemo double algo />
+
+{/* anim:fin */}
+
 <h2 id="circulaire">2. Liste circulaire</h2>
 
 Le dernier élément pointe sur le premier. On ne retrouve plus la fin par `Suivant = Nil` : on s'arrête quand on revient au point de départ (boucle `Répéter … Jusqu'à`). En conservant un pointeur sur le <b>dernier</b> maillon, l'insertion en queue et en tête sont en $O(1)$. Un seul maillon pointe sur lui-même ; une liste vide vaut `Nil`.
@@ -240,3 +246,11 @@ Concatenee avec 9 -> 8 : 5 -> 4 -> 3 -> 1 -> 9 -> 8 -> NIL
 <Ressource type="cours" href="/pdf/algo/p2/chap8-listes-chainees.pdf" titre="Cours complet : chapitre 8, listes chaînées (144 pages)" />
 
 </Ressources>
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/algo/p2/chap8-listes-chainees.pdf" titre="Chapitre 8 : listes chaînées (144 pages)" />
+
+{/* support:fin */}

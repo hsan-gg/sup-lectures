@@ -7,6 +7,25 @@ export const metadata = {
 
 <p className="sub">LIFO et FIFO, implémentations statique et dynamique.</p>
 
+<h2 id="essentiel">L'essentiel</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Critère</th><th>Pile</th><th>File</th></tr>
+</thead>
+<tbody>
+<tr><td>Discipline</td><td>LIFO</td><td>FIFO</td></tr>
+<tr><td>Ajout</td><td>au sommet (tête)</td><td>en queue</td></tr>
+<tr><td>Suppression</td><td>au sommet (tête)</td><td>en tête</td></tr>
+<tr><td>Usage en parcours</td><td>profondeur</td><td>largeur</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+- Pile statique : `T : tableau[1..N]`, `plafond` ; vide si `plafond = 0`, pleine si `plafond = N`.
+- File dynamique : pointeurs de tête et de queue ; file vide à l'enfilage : les deux désignent le nouvel élément ; dernier défilé : queue à `Nil`.
+
 <h2 id="methodes">Méthodes</h2>
 
 1. Pile : insertion et suppression en tête ; file : insertion en queue, suppression en tête.
@@ -14,12 +33,31 @@ export const metadata = {
 3. File dynamique : pointeurs de tête et de queue.
 4. Palindrome : pile et file ; parenthèses ou `S*S` inversée : pile.
 
+{/* anim:debut */}
+
+<PileFileDemo />
+
+{/* anim:fin */}
+
 <h2 id="pieges">Pièges à éviter</h2>
 
 - Défiler le dernier élément sans remettre la queue à `Nil`.
 - Dépiler une pile vide.
 - Mélanger les disciplines LIFO et FIFO.
 
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="https://algs4.cs.princeton.edu/13stacks/" titre="Princeton Algorithms 1.3, Stacks and Queues">Piles et files (Java, anglais).</Ressource>
+
+<Ressource type="simulation" href="https://www.cs.usfca.edu/~galles/visualization/StackLL.html" titre="USFCA, pile chaînée">Animation de la pile.</Ressource>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=v_g1yizlUxc" titre="Piles et files (Infotéo)">Principe LIFO et FIFO.</Ressource>
+
+</Ressources>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="al9" />
+

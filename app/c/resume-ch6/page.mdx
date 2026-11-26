@@ -1,0 +1,61 @@
+export const metadata = {
+  title: "Résumé du chapitre 6 — Piles et files",
+  description: "Méthodes, pièges, quiz et cartes.",
+};
+
+# Résumé du chapitre 6 — Piles et files
+
+<p className="sub">LIFO, FIFO, tableau circulaire, liste avec tête et queue.</p>
+
+<h2 id="essentiel">L'essentiel</h2>
+
+- Pile (LIFO) : ajout et retrait au <b>sommet</b>. File (FIFO) : enfiler en <b>queue</b>, défiler en <b>tête</b>. Toutes les opérations de pile sont en $O(1)$.
+- Pile-tableau : sommet à l'indice `nb_elem - 1`, capacité fixée. Pile-liste : le sommet est la tête.
+- File circulaire : `queue = (queue + 1) % max` ; un compteur (ou une case sacrifiée) distingue vide et pleine.
+- File chaînée : pointeurs `tete` et `queue` pour deux opérations en $O(1)$ ; file vidée : `queue = NULL`.
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Pile : un seul point d'accès, le sommet.
+2. File : enfiler en queue, défiler en tête.
+3. Tester vide et pleine avant d'accéder.
+4. File circulaire : indices modulo la capacité et compteur d'éléments.
+
+{/* anim:debut */}
+
+<PileFileDemo />
+
+{/* anim:fin */}
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Dépiler une pile vide.
+- File chaînée vidée sans remettre `queue` à `NULL`.
+- Passer la structure par valeur à une fonction qui doit la modifier.
+
+<Lacune>
+
+Aucun sujet d'examen de programmation C dans les sources : la fréquence aux examens est inconnue.
+
+</Lacune>
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="simulation" href="https://www.cs.usfca.edu/~galles/visualization/StackLL.html" titre="USFCA, pile sur liste chaînée">Animation de push et pop.</Ressource>
+
+<Ressource type="simulation" href="https://www.cs.usfca.edu/~galles/visualization/QueueLL.html" titre="USFCA, file sur liste chaînée">Animation d'enfiler et défiler.</Ressource>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=v_g1yizlUxc" titre="Piles et files (Infotéo)">Principe LIFO et FIFO.</Ressource>
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="c6" />
+
+<h2 id="cartes">Cartes</h2>
+
+<Flashcards id="c6" />
+

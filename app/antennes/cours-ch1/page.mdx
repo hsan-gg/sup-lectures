@@ -5,11 +5,30 @@ export const metadata = {
 
 # Chapitre 1 — Paramètres d'une antenne
 
-<p className="sub">Antennes, INDP1, cours de R. Barrak et F. Choubani. Le Drive ne contient pas le support de cours, seulement les TD et les examens : ce chapitre est reconstitué à partir de ces documents (quiz et corrigés des TD, énoncés d'examens). Toutes les valeurs numériques ont été recalculées.</p>
+<p className="sub">Antennes, INDP1, cours de R. Barrak et F. Choubani. Chapitre d'abord reconstitué d'après les TD et les examens, puis confronté aux diapositives de 2020 des deux enseignants (jointes en fin de page) et complété. Les exemples chiffrés viennent des TD et des examens et ont été recalculés. Les développements issus des équations de Maxwell (potentiels, calcul complet des champs) restent à lire dans les diapositives.</p>
 
 <h2 id="rayonnement">1. Rayonner et recevoir</h2>
 
 Une antenne transforme une onde guidée (dans la ligne) en onde se propageant dans l'espace libre (émission), et inversement (réception) ; elle <b>concentre</b> l'énergie dans certaines directions et la supprime dans d'autres. Un rayonnement exige un <b>courant variable dans le temps</b> et une <b>charge accélérée</b> (discontinuité, courbure du fil). Par <b>réciprocité</b>, les caractéristiques d'une antenne sont les mêmes en émission et en réception. Familles : <b>filaires</b> (dipôle, hélice, Yagi, log-périodique), <b>à ouverture</b> (cornet, parabole, Cassegrain), <b>imprimées</b> (microbande ou patch). Une antenne mal adaptée à sa ligne crée une onde réfléchie : l'onde incidente et l'onde réfléchie forment une <b>onde stationnaire</b>.
+
+Bandes de fréquences citées par le cours : VHF ($30$ à $300$ MHz), UHF ($0{,}3$ à $1$ GHz), L ($1$ à $2$ GHz, mobiles), S ($2$ à $3{,}4$ GHz), C ($3{,}7$ à $7{,}2$ GHz), X ($7{,}2$ à $10{,}5$ GHz), Ku ($10{,}5$ à $18$ GHz), Ka ($18$ à $40$ GHz).
+
+<h3 id="zones">Zones de rayonnement</h3>
+
+Les champs d'une antenne contiennent des termes en $1/r$ (rayonnement), $1/r^2$ (induction) et $1/r^3$ (électrostatique). Pour une antenne de plus grande dimension $D$ (à ne pas confondre avec la directivité), on distingue :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Zone</th><th>Distance</th><th>Propriétés</th></tr>
+</thead>
+<tbody>
+<tr><td>Champ proche (Rayleigh)</td><td>$r<0{,}62\sqrt{D^3/\lambda}$</td><td>$E$ et $H$ en quadrature, impédance d'onde réactive, énergie accumulée</td></tr>
+<tr><td>Fresnel (champ proche rayonnant)</td><td>$0{,}62\sqrt{D^3/\lambda}\le r<2D^2/\lambda$</td><td>le diagramme dépend encore de la distance</td></tr>
+<tr><td>Champ lointain (Fraunhofer)</td><td>$r\ge 2D^2/\lambda$</td><td>$E\perp H$, en phase, en $1/r$, onde localement plane, diagramme indépendant de $r$</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
 <h2 id="grandeurs">2. Grandeurs de rayonnement</h2>
 
@@ -60,6 +79,12 @@ C'est la représentation de $U$, du champ ou du gain en fonction de la direction
 - <b>Ouverture à mi-puissance</b> (<i>HPBW</i>, $\theta_{3dB}$) : séparation angulaire entre les deux directions où la puissance vaut la moitié du maximum ($-3$ dB), soit $0{,}707$ du champ.
 - <b>Niveau des lobes secondaires</b> (SLL) : rapport en dB du lobe principal au premier lobe secondaire (réjection) ; <b>protection arrière</b> : rapport du gain avant au gain arrière.
 - <b>Omnidirectionnel</b> : rayonnement constant dans un plan (ex. un dipôle vertical dans le plan horizontal), pour la diffusion ou la radio mobile ; <b>directif</b> : un lobe étroit (liaison point à point).
+
+{/* anim:debut */}
+
+<DiagrammeDemo />
+
+{/* anim:fin */}
 
 <h2 id="impedance">4. Impédance, adaptation, ROS</h2>
 
@@ -136,3 +161,19 @@ Exemples : un fil court sans pertes ($D=1{,}5$) de $10$ cm à $100$ MHz ($\lambd
 <Ressource type="cours" href="/pdf/antennes/td/td1-corrige.pdf" titre="TD 1 corrigé : quiz 1 et 2, diagramme, densité de puissance, directivité">32 pages, avec les rappels de cours en commentaire.</Ressource>
 
 </Ressources>
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/antennes/cours/rb1-rayonnement.pdf" titre="R. Barrak 2020, bases du rayonnement (24 pages)" />
+
+<PdfDoc src="/pdf/antennes/cours/rb2-doublet-caracteristiques.pdf" titre="R. Barrak 2020, doublet de Hertz et caractéristiques (27 pages)" />
+
+<PdfDoc src="/pdf/antennes/cours/fc1-fondements.pdf" titre="F. Choubani 2020, fondements théoriques (51 pages)" />
+
+<PdfDoc src="/pdf/antennes/resume/astuces.pdf" titre="Astuces manuscrites (8 pages)" />
+
+<PdfDoc src="/pdf/antennes/td/td1-corrige.pdf" titre="TD 1 corrigé (32 pages)" />
+
+{/* support:fin */}

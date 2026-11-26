@@ -35,6 +35,12 @@ export const metadata = {
 3. Comparer à la sensibilité : marge $=P_r-$ sensibilité (positive : lien maintenu).
 4. Retrouver un gain ou une puissance manquante en inversant le bilan.
 
+{/* anim:debut */}
+
+<LiaisonDemo />
+
+{/* anim:fin */}
+
 <h2 id="pieges">Pièges à éviter</h2>
 
 - Pluie : multiplier par la longueur de la liaison.
@@ -46,6 +52,30 @@ export const metadata = {
 
 <Frequence source="antennes" themes={["liaison"]} />
 
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=EXK7dPWMBzI" titre="Bilan de liaison (T. Capdeville)">Vidéo de cours en français.</Ressource>
+
+<Ressource type="article" href="https://www.antenna-theory.com/basics/friis.php" titre="Antenna-Theory, Friis Equation">Formule de Friis.</Ressource>
+
+<Ressource type="cours" href="https://pysdr.org/content/link_budgets" titre="PySDR, Link Budgets">Bilan de liaison chiffré avec bruit (anglais).</Ressource>
+
+<Ressource type="article" href="https://www.itu.int/rec/R-REC-P.525/fr" titre="UIT-R P.525, propagation en espace libre">Recommandation officielle.</Ressource>
+
+</Ressources>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="an4" />
+
+{/* support:debut */}
+
+<h2 id="support">Résumés en PDF</h2>
+
+<PdfDoc src="/pdf/antennes/resume/astuces.pdf" titre="Astuces manuscrites (A. Abbes) (8 pages)" />
+
+<PdfDoc src="/pdf/antennes/resume/resume-manuscrit.pdf" titre="Résumé manuscrit (A. Abbes) (22 pages)" />
+
+{/* support:fin */}

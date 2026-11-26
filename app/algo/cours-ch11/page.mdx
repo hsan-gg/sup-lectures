@@ -51,6 +51,12 @@ Visiter tous les sommets accessibles depuis un sommet de départ, en <b>colorant
 
 Pour un graphe muni d'un coût $A\to\mathbb{R}$, le coût d'un chemin est la somme des coûts de ses arcs et $\delta(s_i,s_j)$ le minimum sur les chemins (un circuit absorbant est un circuit de longueur négative). Principe : $d[s_0]=0$, $d[s]=+\infty$ ailleurs ; on <b>relâche</b> les arcs : si $d[s_j]>d[s_i]+\text{coût}(s_i,s_j)$ alors $d[s_j]\leftarrow d[s_i]+\text{coût}(s_i,s_j)$. <b>Dijkstra</b> (stratégie gloutonne) : tant qu'il existe un sommet gris, prendre le gris de $d$ minimal, relâcher ses arcs sortants, le colorier en noir ; <b>il exige des coûts positifs</b> ; à chaque instant, pour un sommet gris $d[s]$ est la longueur du plus court chemin ne passant que par des sommets noirs.
 
+{/* anim:debut */}
+
+<DijkstraDemo />
+
+{/* anim:fin */}
+
 <h2 id="algo">6. Algorithmes (parcours)</h2>
 
 ```text
@@ -151,3 +157,11 @@ Résultats vérifiés (graphe non orienté d'arêtes $AB,AC,BD,CD,DE,EF$ ; $G$ i
 <Ressource type="cours" href="/pdf/algo/p2/chap11-graphes.pdf" titre="Cours : chapitre 11, les graphes (186 pages)" />
 
 </Ressources>
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/algo/p2/chap11-graphes.pdf" titre="Chapitre 11 : graphes (186 pages)" />
+
+{/* support:fin */}

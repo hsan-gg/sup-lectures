@@ -5,7 +5,7 @@ export const metadata = {
 
 # Chapitre 2 — Antennes élémentaires et adaptation
 
-<p className="sub">Reconstitué d'après les TD 2 et 3 et les examens du Drive (le support de cours n'y est pas). Les directivités, résistances de rayonnement et ouvertures ont été recalculées numériquement.</p>
+<p className="sub">Chapitre d'abord reconstitué d'après les TD 2 et 3 et les examens, puis confronté aux diapositives de 2020 (R. Barrak, parties 2 et 3 ; F. Choubani, chapitres 2 et 3) et complété. Les directivités, résistances de rayonnement et ouvertures du doublet et du dipôle demi-onde ont été recalculées numériquement. L'antenne patch vient des TD et des examens.</p>
 
 <h2 id="hertz">1. Doublet de Hertz</h2>
 
@@ -41,9 +41,37 @@ Résultats vérifiés par intégration numérique : directivité $D=1{,}64$ ($2{
 
 Relation courant–puissance : avec $I_0$ amplitude du courant, $P_{ray}=\tfrac12R_rI_0^2$ et la densité maximale à la distance $r$ est $S_{max}=\dfrac{D\,P_{ray}}{4\pi r^2}=\dfrac{D\,R_r\,I_0^2}{8\pi r^2}$. TD 2, exercice 4 : $S_{max}=50\ \mu\text{W/m}^2$ à $1$ km donne $I_0^2=\dfrac{8\pi r^2S_{max}}{D\,R_r}=10{,}5$, soit $I_0=3{,}24$ A (réponse B ; en valeur efficace on trouverait $2{,}29$ A).
 
+Si on alimente le dipôle à la distance $z$ du milieu, le courant y vaut $I_0\cos(2\pi z/\lambda)$ et la résistance vue augmente : $R'(z)=\dfrac{73}{\cos^2(2\pi z/\lambda)}\ \Omega$, un moyen d'adapter l'antenne à sa ligne. La réactance d'un dipôle demi-onde réel s'annule pour une longueur un peu inférieure à $\lambda/2$ (environ $0{,}95\,\lambda/2$). Une longueur proche de $\lambda$ correspond à une <b>anti-résonance</b> (impédance réelle de plusieurs milliers d'ohms). Le gain maximal du dipôle d'une longueur d'une onde est d'environ $3{,}8$ dBi.
+
+{/* anim:debut */}
+
+<DiagrammeDemo />
+
+{/* anim:fin */}
+
+<h3 id="replie">Dipôle replié (trombone)</h3>
+
+On ajoute au dipôle demi-onde un brin parallèle, très proche, relié à ses deux extrémités. Les courants des brins sont en phase : le même champ est obtenu avec un courant d'alimentation deux fois plus faible, donc la résistance est multipliée par $4$ : $R'=4\times73\approx292\ \Omega$ (voisine de $300\ \Omega$), avec le même rayonnement et une bande passante plus large. Avec $n$ brins identiques : $R'=n^2R$.
+
+<h3 id="boucle">Boucle élémentaire</h3>
+
+Petite boucle de rayon $a$ (surface $S=\pi a^2$, circonférence $C=2\pi a$, $C\ll\lambda$) parcourue par un courant uniforme d'amplitude $I_0$ : $U\propto\sin^2\theta$ et $D=1{,}5$ comme le doublet (axe perpendiculaire au plan de la boucle), et
+
+$$
+R_r=320\pi^4\left(\frac{S}{\lambda^2}\right)^2=20\pi^2\left(\frac{C}{\lambda}\right)^4,\qquad P_{ray}=10\pi^2I_0^2\,(ka)^4 .
+$$
+
+La boucle est <b>inductive</b> : on la fait résonner avec un condensateur série. Exercice du cours (boucle d'un lecteur RFID à $13{,}56$ MHz, $L=780$ nH, $R_r=8$ m$\Omega$, $R_p=48$ m$\Omega$) : $C=\dfrac{1}{(2\pi f)^2L}=177$ pF (le support donne $176$ pF), rendement $\dfrac{8}{56}=14\ \%$, $G=1{,}5\times0{,}14=0{,}21$, soit $-6{,}7$ dBi : on l'exploite surtout en champ proche (couplage inductif).
+
+<h3 id="helice">Antenne hélicoïdale</h3>
+
+Hélice de diamètre $D$, de circonférence $C=\pi D$, de pas $S$ entre spires et de $N$ tours (hauteur $H=NS$). Angle de pas : $\alpha=\arctan\dfrac{S}{\pi D}$ ; longueur de fil par spire $L_0=\sqrt{C^2+S^2}$. Elle fonctionne en mode radial ou en mode <b>axial</b> ; le mode axial correspond à $\dfrac34\le\dfrac C\lambda\le\dfrac43$ et donne une polarisation circulaire. Exemple simulé du cours ($N=8$, $C=\lambda$, $S=0{,}25\lambda$) : $\alpha=14{,}04^{\circ}$, $L_0=1{,}03\lambda$, rapport axial $\dfrac{2N+1}{2N}=1{,}0625$, impédance d'entrée $140\ \Omega$, ouverture à mi-puissance $51{,}9^{\circ}$, directivité $11{,}4$ dB.
+
 <h2 id="monopole">4. Monopôle sur plan de masse</h2>
 
 Par la <b>méthode des images</b>, un conducteur parfait se remplace par l'image des sources. Un monopôle vertical de hauteur $\lambda/4$ sur un plan de masse équivaut à un dipôle demi-onde dans le demi-espace supérieur : même diagramme, <b>moitié de la puissance</b> donc moitié de la résistance de rayonnement ($R_r\approx36{,}6\ \Omega$) et directivité doublée ($D=3{,}28$, $5{,}2$ dBi). Un dipôle <b>horizontal</b> à la distance $d$ d'un plan de masse parfait est équivalent à <b>deux dipôles</b> de même nature alimentés en <b>opposition de phase</b> (déphasage de $\pi$), distants de $2d$ : le champ est le produit du diagramme du dipôle par un facteur de réseau (TD 3, exercice 2 ; voir le [chapitre 3](/antennes/cours-ch3)).
+
+Le sol conducteur renvoie l'onde comme un miroir : pour un doublet <b>vertical</b>, la source et son image sont <b>en phase</b> ; pour un doublet <b>horizontal</b>, elles sont <b>en opposition</b>. Quand le sol conduit mal, on crée un plan de masse artificiel (brins horizontaux d'au moins $\lambda/4$, carrosserie métallique).
 
 <h2 id="patch">5. Antenne patch (microbande)</h2>
 
@@ -59,7 +87,7 @@ Antenne imprimée, plane, compacte, à faible profil, de gain typique $5$ à $8$
 </tr>
 </thead>
 <tbody>
-<tr><td>$130\,\dfrac{I_0}{r}\sin\theta\sin^2\varphi$</td><td>$8$ ($9$ dBi)</td><td>$70{,}4\ \Omega\approx70\ \Omega$</td></tr>
+<tr><td>$130\,\dfrac{I_0}{r}\sin\theta\sin^{3/2}\varphi$ (TD 2 ex. 3, examen 2023)</td><td>$7{,}07\approx7$</td><td>$79{,}7\ \Omega\approx80\ \Omega$</td></tr>
 <tr><td>$136\,\dfrac{I_0}{r}\sin\theta\sin^{3/2}\varphi$</td><td>$7{,}07\approx7$</td><td>$87{,}2\ \Omega\approx88\ \Omega$ (le TD annonce $88$)</td></tr>
 </tbody>
 </table>
@@ -69,7 +97,7 @@ Méthode : $P_{ray}=\dfrac{1}{\eta}\displaystyle\int E^2r^2d\Omega=\dfrac{A_0^2}
 
 <Piege>
 
-L'énoncé du TD 2 (exercice 3) et de l'examen 2023 dit « $130\,\sin\theta\sin\varphi$ » dans le texte extrait du PDF : avec $\sin\varphi$ à la puissance $1$ on obtient $R_r=93{,}9\ \Omega$, qui n'est pas dans les choix $50,60,70,80\ \Omega$ ; avec $\sin^2\varphi$ on obtient $70{,}4\ \Omega$ ($70\ \Omega$). L'exposant est donc très probablement $2$ ; vérifier sur le sujet.
+L'extraction de texte des PDF casse l'exposant $\dfrac32$ de $\sin^{3/2}\varphi$ (il se lit comme $\sin^2\varphi$ ou $\sin\varphi$, ce qui donnerait $70{,}4$ ou $93{,}9\ \Omega$). L'énoncé imprimé porte bien $\sin^{3/2}\varphi$.
 
 </Piege>
 
@@ -102,3 +130,19 @@ L'énoncé du TD 2 (exercice 3) et de l'examen 2023 dit « $130\,\sin\theta\sin\
 <Ressource type="cours" href="/pdf/antennes/td/td2-corrige.pdf" titre="TD 2 corrigé (18 pages)">résistance de rayonnement, antenne patch, dipôles.</Ressource>
 
 </Ressources>
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/antennes/cours/rb3-dipoles.pdf" titre="R. Barrak 2020, les dipôles (20 pages)" />
+
+<PdfDoc src="/pdf/antennes/cours/fc2-doublet.pdf" titre="F. Choubani 2020, doublet de Hertz (43 pages)" />
+
+<PdfDoc src="/pdf/antennes/cours/fc3-antennes.pdf" titre="F. Choubani 2020, antennes filaires (14 pages)" />
+
+<PdfDoc src="/pdf/antennes/resume/resume-manuscrit.pdf" titre="Résumé manuscrit (22 pages)" />
+
+<PdfDoc src="/pdf/antennes/td/td2-corrige.pdf" titre="TD 2 corrigé (18 pages)" />
+
+{/* support:fin */}

@@ -45,6 +45,12 @@ Opérations : `Empiler` (push), `Dépiler` (pop), `PileVide`, `InitPile`. Le som
 
 Pour ne pas parcourir la liste à chaque ajout, on garde un pointeur de <b>tête</b> (premier élément, à défiler) et un pointeur de <b>queue</b> (dernier, où l'on enfile). Cas particuliers : enfiler dans une file vide (tête et queue pointent sur le nouvel élément) ; défiler le dernier élément (la queue doit repasser à `Nil`).
 
+{/* anim:debut */}
+
+<PileFileDemo />
+
+{/* anim:fin */}
+
 <h2 id="algo">5. Algorithmes</h2>
 
 ```text
@@ -145,3 +151,11 @@ Dans `defiler`, oublier de remettre la queue à `Nil` quand la file devient vide
 <Ressource type="cours" href="/pdf/algo/p2/chap9-piles-files.pdf" titre="Cours : chapitre 9, piles et files (81 pages)" />
 
 </Ressources>
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/algo/p2/chap9-piles-files.pdf" titre="Chapitre 9 : piles et files (81 pages)" />
+
+{/* support:fin */}

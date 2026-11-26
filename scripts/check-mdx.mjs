@@ -6,7 +6,7 @@ import { join } from "node:path";
 
 const KNOWN = new Set([
   "Def", "Thm", "Piege", "Note", "Methode", "Reponse", "Lacune", "Enonce", "Exercice", "Corrige", "Indices", "Indice",
-  "Figure", "Cards", "Card", "TableWrap", "Quiz", "Flashcards", "SolTools", "Maitrise", "ConvolutionDemo", "AliasDemo",
+  "Figure", "Cards", "Card", "BitsDemo", "TableauDemo", "PointeurDemo", "StructDemo", "ListeDemo", "PileFileDemo", "ArbreDemo", "DijkstraDemo", "CycleDemo", "EtatsDemo", "OrdonnancementDemo", "PaginationDemo", "SousReseauDemo", "DiagrammeDemo", "ReseauDemo", "LiaisonDemo", "ConvergenceDemo", "TrajectoireDemo", "PoissonDemo", "MarkovDemo", "KarnaughDemo", "CompteurDemo", "Fsm101Demo", "AdditionneurDemo", "LutDemo", "TableWrap", "Quiz", "Flashcards", "SolTools", "Maitrise", "ConvolutionDemo", "AliasDemo",
   "LloydDemo", "AutocorrDemo", "FourierDemo", "DftDemo", "QuantizerDemo", "PdfDoc", "Ressources", "Ressource", "Frequence", "GaussBell", "EthFrame", "Ipv4Header", "IcmpHeader",
 ]);
 const HTML = new Set(["p", "b", "i", "a", "br", "sub", "sup", "span", "h2", "h3", "h4", "table", "thead", "tbody", "tr", "td", "th", "div", "ul", "ol", "li", "small"]);
@@ -57,6 +57,7 @@ for (const file of walk("app")) {
       return;
     }
     raw = raw.replace(/`[^`]*`/g, "C");
+    raw = raw.replace(/\{\/\*.*?\*\/\}/g, ""); // commentaires MDX
     const dollars = (raw.replace(/\\\$/g, "").match(/\$/g) ?? []).length;
     if (dollars % 2) report(file, n, "nombre impair de $");
     let rest = raw.replace(/\$\$[^$]+\$\$|\$[^$]+\$/g, "M");

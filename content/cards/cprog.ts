@@ -10,7 +10,7 @@ export const cCards: Record<string, CardDeck> = {
       { front: r`$\texttt{scanf}$ et $\texttt{\&}$`, back: r`on passe l'adresse de la variable` },
       { front: r`Division entière`, back: r`$\texttt{7/2 = 3}$ ; $\texttt{(double)7/2 = 3.5}$` },
       { front: r`$\texttt{while}$ / $\texttt{do while}$`, back: r`test avant / test après (au moins un tour)` },
-      { front: r`Opérateurs bit à bit`, back: r`$\texttt{\&}$, $\texttt{\textbar{}}$, $\texttt{\^{}}$, $\texttt{\textless{}\textless{}}$, $\texttt{\textgreater{}\textgreater{}}$, $\texttt{\~{}}$` },
+      { front: r`Opérateurs bit à bit`, back: r`$\texttt{\&}$, $\texttt{\textbar{}}$, $\texttt{\textasciicircum{}}$, $\texttt{\textless{}\textless{}}$, $\texttt{\textgreater{}\textgreater{}}$, $\texttt{\textasciitilde{}}$` },
       { front: r`$\texttt{goto}$`, back: r`sortie de boucles imbriquées vers une étiquette de la même fonction` },
       { front: r`Ternaire`, back: r`$\texttt{signe = x \textgreater{} 0 ? 1 : -1;}$` },
     ],
@@ -125,6 +125,39 @@ export const cCards: Record<string, CardDeck> = {
       { front: r`Deduction present, future`, back: r`$\texttt{must be}$, $\texttt{might be}$, $\texttt{can't be}$` },
       { front: r`Inversion`, back: r`auxiliary before the subject: «Never have I...», «Not only did he...»` },
       { front: r`Collocations: journalism`, back: r`verbs and nouns that go together in news writing` },
+    ],
+  },
+  c4: {
+    title: "Cartes — structures",
+    cards: [
+      { front: r`Définir une structure`, back: r`$\texttt{struct nom { champs };}$` },
+      { front: r`Accès par un pointeur`, back: r`$\texttt{p->champ}$` },
+      { front: r`Nouveau nom de type`, back: r`$\texttt{typedef struct nom Alias;}$` },
+      { front: r`Tableau de structures`, back: r`$\texttt{rep[i].champ}$` },
+      { front: r`Allouer une structure`, back: r`$\texttt{p = malloc(sizeof *p);}$` },
+      { front: r`Ordre de libération`, back: r`les champs alloués, puis la structure` },
+    ],
+  },
+  c5: {
+    title: "Cartes — listes",
+    cards: [
+      { front: r`Liste vide`, back: r`$\texttt{L == NULL}$` },
+      { front: r`Insertion en tête`, back: r`$O(1)$ : nouveau->suivant = L` },
+      { front: r`Parcours`, back: r`$\texttt{for (p = L; p != NULL; p = p->suivant)}$` },
+      { front: r`Supprimer`, back: r`relier la précédente, puis $\texttt{free}$` },
+      { front: r`Liste double`, back: r`precedent et suivant` },
+      { front: r`Éviter le cas de la tête`, back: r`utiliser un pointeur sur le lien` },
+    ],
+  },
+  c6: {
+    title: "Cartes — piles et files",
+    cards: [
+      { front: r`LIFO`, back: r`pile : sommet` },
+      { front: r`FIFO`, back: r`file : queue puis tête` },
+      { front: r`Pile chaînée`, back: r`le sommet est la tête` },
+      { front: r`File circulaire`, back: r`indices modulo la capacité` },
+      { front: r`File chaînée`, back: r`pointeurs tête et queue` },
+      { front: r`Complexité`, back: r`toutes les opérations en $O(1)$` },
     ],
   },
 };

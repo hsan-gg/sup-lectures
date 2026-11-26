@@ -1,0 +1,223 @@
+export const metadata = {
+  title: "Ch. 4 — Structures",
+  description: "Cours de N. Zaghdoud · struct, typedef, tableaux de structures, pointeurs et structures.",
+};
+
+# Chapitre 4 — Les enregistrements (structures)
+
+<p className="sub">Support « Programmation C », chapitre 4, N. Zaghdoud (plan : enregistrements, tableaux d'enregistrements, enregistrements et pointeurs). Programmes compilés avec `-fsanitize=address,undefined`.</p>
+
+<h2 id="struct">1. Définir et utiliser une structure</h2>
+
+<Def titre="Enregistrement">
+
+Type qui regroupe dans une seule variable plusieurs données (les <b>champs</b>), de types identiques ou différents.
+
+</Def>
+
+- Définition : `struct point { float x, y; double z; };` (point-virgule obligatoire ; en C, pas de valeur initiale dans la définition).
+- Variable : `struct point P;` ; accès par le point : `P.x`.
+- Initialisation : `struct point P = {1.5, 2.5, 2.0};` (ordre des champs).
+- `typedef` évite de répéter `struct` : `typedef struct point Point3D;`.
+- L'affectation `Q = P` copie tous les champs ; la comparaison `P == Q` n'existe pas (comparer champ par champ).
+
+{/* anim:debut */}
+
+<StructDemo />
+
+{/* anim:fin */}
+
+<h2 id="complexes">2. Structures imbriquées et tableaux</h2>
+
+Un champ peut être une autre structure (`e.adresse.ville`) ou un tableau (`e.heures_travaillees[m]`). Un <b>tableau de structures</b> modélise un répertoire : `Etudiant rep[N];` puis `rep[i].nom`.
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+#define NB_MOIS 12
+#define N 3
+
+struct point {
+    float x, y; /* les champs se declarent comme des variables */
+    double z;
+}; /* ne pas oublier le point-virgule */
+
+typedef struct point Point3D; /* Point3D est un autre nom de struct point */
+
+struct Adresse {
+    char rue[100];
+    char ville[50];
+    int code_postal;
+};
+
+typedef struct {
+    int id;
+    char nom[50];
+    char prenom[50];
+    float salaire;
+    struct Adresse adresse;               /* structure dans une structure */
+    int heures_travaillees[NB_MOIS];      /* tableau dans une structure */
+} Employe;
+
+typedef struct {
+    char nom[50];
+    int telephone;
+    char email[50];
+} Etudiant;
+
+/* passage par valeur : la fonction recoit une copie de toute la structure */
+void afficher_point(Point3D p) {
+    printf("(%.2f, %.2f, %.2f)\n", p.x, p.y, p.z);
+}
+
+/* passage par adresse : la fonction modifie la structure de l'appelant */
+void homothetie(Point3D *p, double k) {
+    p->x *= (float)k;
+    p->y *= (float)k;
+    p->z *= k;
+}
+
+int main(void) {
+    struct point P = {1.5f, 2.5f, 2.0}; /* initialisation dans l'ordre des champs */
+    Point3D Q = P;                      /* l'affectation copie tous les champs */
+
+    homothetie(&Q, 3);
+    afficher_point(P); /* P inchange */
+    afficher_point(Q);
+
+    Employe e = {7, "Ben Salah", "Amira", 2500.0f,
+                 {"12 rue de Carthage", "Ariana", 2083},
+                 {160, 152, 170, 165, 158, 162, 150, 140, 168, 171, 166, 160}};
+    int total = 0;
+    for (int m = 0; m < NB_MOIS; m++)
+        total += e.heures_travaillees[m];
+    printf("%s %s, %s %d : %d h sur l'annee\n", e.prenom, e.nom,
+           e.adresse.ville, e.adresse.code_postal, total);
+
+    Etudiant repertoire[N] = {
+        {"ahmed", 55224466, "ahmed@supcom.tn"},
+        {"salma", 22113344, "salma@supcom.tn"},
+        {"youssef", 98765432, "youssef@supcom.tn"},
+    };
+    Etudiant *pe = &repertoire[1]; /* pointeur sur une structure */
+    strcpy(pe->nom, "salma b."); /* pe->nom equivaut a (*pe).nom */
+    for (int i = 0; i < N; i++)
+        printf("Etudiant %d : %s | %d | %s\n", i + 1, repertoire[i].nom,
+               repertoire[i].telephone, repertoire[i].email);
+
+    printf("sizeof(struct point) = %zu, sizeof(Etudiant) = %zu\n",
+           sizeof(struct point), sizeof(Etudiant));
+    return 0;
+}
+```
+
+<h2 id="pointeurs">3. Structures et pointeurs</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>On a</th><th>Accès à un champ</th></tr>
+</thead>
+<tbody>
+<tr><td>une variable `e`</td><td>`e.nom`</td></tr>
+<tr><td>un pointeur `p`</td><td>`p->nom` (équivaut à `(*p).nom`)</td></tr>
+<tr><td>un tableau dynamique `rep`</td><td>`rep[i].nom` ou `(rep + i)->nom`</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Un pointeur sur structure doit désigner une structure existante (`p = &e;`) ou allouée (`p = malloc(sizeof *p);`). Un champ pointeur (`char *nom`) ne contient qu'une adresse : il faut allouer la chaîne avant d'y écrire.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef struct {
+    char *nom;  /* champ pointeur : la chaine est ailleurs en memoire */
+    int telephone;
+    char *email;
+} Etudiant;
+
+/* copie une chaine sur le tas (taille exacte, +1 pour le '\0') */
+char *dupliquer(const char *s) {
+    char *copie = malloc(strlen(s) + 1);
+    if (copie != NULL)
+        strcpy(copie, s);
+    return copie;
+}
+
+void liberer_repertoire(Etudiant *rep, int n) {
+    for (int i = 0; i < n; i++) {
+        free(rep[i].nom);   /* d'abord les champs alloues... */
+        free(rep[i].email);
+    }
+    free(rep);              /* ...puis le tableau de structures */
+}
+
+int main(void) {
+    /* 1. champ pointeur vers un entier alloue (version 2 de pointeurs1.c) */
+    struct {
+        char *nom;
+        int *telephone;
+    } c;
+    c.nom = "ahmed"; /* pointe vers une chaine constante : ne pas la modifier */
+    c.telephone = malloc(sizeof *c.telephone);
+    if (c.telephone == NULL)
+        return 1;
+    *c.telephone = 55224466;
+    printf("Nom: %s, telephone: %d\n", c.nom, *c.telephone);
+    free(c.telephone);
+
+    /* 2. pointeur vers une structure : . pour la variable, -> pour le pointeur */
+    Etudiant e;
+    Etudiant *p = &e;
+    p->nom = "ahmed";
+    p->telephone = 55224466;
+    p->email = "ahmed@supcom.tn";
+    printf("(*p).nom = %s, p->telephone = %d, e.email = %s\n",
+           (*p).nom, p->telephone, e.email);
+
+    /* 3. tableau dynamique de structures (pointeurstab.c, avec liberation) */
+    const char *noms[] = {"ahmed", "salma", "youssef"};
+    const int tels[] = {55224466, 22113344, 98765432};
+    int n = 3;
+    Etudiant *rep = malloc((size_t)n * sizeof *rep);
+    if (rep == NULL)
+        return 1;
+    for (int i = 0; i < n; i++) {
+        char email[50];
+        snprintf(email, sizeof email, "%s@supcom.tn", noms[i]);
+        (rep + i)->nom = dupliquer(noms[i]); /* (rep + i)->nom == rep[i].nom */
+        rep[i].telephone = tels[i];
+        rep[i].email = dupliquer(email);
+        if (rep[i].nom == NULL || rep[i].email == NULL) {
+            liberer_repertoire(rep, i + 1); /* free(NULL) est sans effet */
+            return 1;
+        }
+    }
+    for (int i = 0; i < n; i++)
+        printf("%d. %s | %d | %s\n", i + 1, (rep + i)->nom, (rep + i)->telephone,
+               rep[i].email);
+    liberer_repertoire(rep, n);
+    return 0;
+}
+```
+
+<Piege titre="Erreurs présentes dans les diapositives">
+
+- Première version de `pointeurs1.c` : `printf("... %d ...", c.telephone)` alors que `c.telephone` est un `int *` ; il faut `*(c.telephone)` (ce que fait la version suivante).
+- `pointeurstab.c` n'appelle jamais `free` : libérer les champs, puis le tableau.
+- Des guillemets typographiques et un `;` oublié après un `scanf` empêchent de compiler les copier-coller.
+- `scanf("%s", ...)` sans largeur maximale déborde : écrire `%49s` pour un tableau de 50.
+
+</Piege>
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/c/cours/4-structures.pdf" titre="Support : enregistrements (29 pages)" />
+
+{/* support:fin */}

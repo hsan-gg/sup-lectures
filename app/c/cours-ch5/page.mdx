@@ -1,0 +1,267 @@
+export const metadata = {
+  title: "Ch. 5 — Listes chaînées",
+  description: "Cours de N. Zaghdoud · listes simplement et doublement chaînées, exercices corrigés.",
+};
+
+# Chapitre 5 — Les listes chaînées
+
+<p className="sub">Support « Atelier C : les listes », N. Zaghdoud (2026-2027). Les six exercices de fin de cours sont corrigés dans le programme ci-dessous.</p>
+
+<h2 id="definition">1. Principe</h2>
+
+<Def titre="Liste chaînée">
+
+Ensemble de cellules reliées par des pointeurs. Chaque cellule contient une donnée et l'adresse de la suivante ; `L` désigne la tête ; le champ `suivant` de la dernière vaut `NULL`.
+
+</Def>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th></th><th>Tableau</th><th>Liste chaînée</th></tr>
+</thead>
+<tbody>
+<tr><td>Mémoire</td><td>contiguë</td><td>cellules dispersées</td></tr>
+<tr><td>Taille</td><td>généralement fixée</td><td>dynamique</td></tr>
+<tr><td>Accès</td><td>direct par indice</td><td>séquentiel</td></tr>
+<tr><td>Insertion, suppression</td><td>avec décalages</td><td>en modifiant les liens</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="operations">2. Opérations</h2>
+
+- <b>Insertion en tête</b>, $O(1)$ : `nouveau->suivant = L; return nouveau;` (appel : `L = insererTete(L, x);`). Construire par la tête donne l'ordre inverse de la saisie.
+- <b>Insertion en queue</b> : $O(n)$, donc $O(n^2)$ pour $n$ éléments ; avec un pointeur de queue, $O(1)$ et $O(n)$.
+- <b>Parcours et recherche</b> : `for (p = L; p != NULL; p = p->suivant)`.
+- <b>Suppression</b> : mémoriser la cellule précédente ; en tête, la tête devient `L->suivant` ; toujours `free`.
+- <b>Libération</b> : `liberer(&L)` reçoit un pointeur sur pointeur pour remettre la tête à `NULL`.
+
+{/* anim:debut */}
+
+<ListeDemo />
+
+{/* anim:fin */}
+
+<h2 id="double">3. Liste doublement chaînée</h2>
+
+Chaque cellule a `precedent` et `suivant` : parcours dans les deux sens, suppression d'une cellule connue sans chercher la précédente, au prix d'un pointeur de plus par cellule. Insérer entre deux cellules demande <b>quatre</b> affectations : les deux liens de la nouvelle, puis `precedent->suivant` et `suivant->precedent`.
+
+<Piege titre="Diapositive « parcours dans les deux sens »">
+
+La fonction `afficherAllerRetour` affiche la dernière cellule deux fois (une fois après la première boucle, puis au début de la boucle retour). Pour ne l'écrire qu'une fois, commencer le retour à `p->precedent`.
+
+</Piege>
+
+<h2 id="exercices">4. Exercices corrigés</h2>
+
+Somme et longueur, copie, suppression de toutes les occurrences, concaténation, insertion triée, suppression de la dernière occurrence (liste double). La technique du <b>pointeur sur le lien</b> (`TypeCellule **lien`) évite de traiter la tête à part.
+
+```c
+/* Listes chainees : operations du cours et exercices 1 a 6 */
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef int TypeDonnee;
+
+typedef struct Cell {
+    TypeDonnee donnee;
+    struct Cell *suivant;
+} TypeCellule;
+
+typedef struct CellD {
+    TypeDonnee donnee;
+    struct CellD *precedent;
+    struct CellD *suivant;
+} CelluleD;
+
+TypeCellule *insererTete(TypeCellule *L, TypeDonnee x) {
+    TypeCellule *nouveau = malloc(sizeof *nouveau);
+    if (nouveau == NULL) {
+        fprintf(stderr, "Erreur d'allocation\n");
+        exit(EXIT_FAILURE);
+    }
+    nouveau->donnee = x;
+    nouveau->suivant = L;
+    return nouveau;
+}
+
+TypeCellule *insererQueue(TypeCellule *L, TypeDonnee x) {
+    TypeCellule *nouveau = insererTete(NULL, x);
+    if (L == NULL)
+        return nouveau;
+    TypeCellule *p = L;
+    while (p->suivant != NULL)
+        p = p->suivant;
+    p->suivant = nouveau;
+    return L;
+}
+
+void afficher(const TypeCellule *L) {
+    for (; L != NULL; L = L->suivant)
+        printf("%d ", L->donnee);
+    printf("\n");
+}
+
+void liberer(TypeCellule **pL) {
+    while (*pL != NULL) {
+        TypeCellule *p = *pL;
+        *pL = p->suivant;
+        free(p);
+    }
+}
+
+/* Exercice 1 : somme et longueur */
+void sommeLongueur(const TypeCellule *L, long *somme, int *longueur) {
+    *somme = 0;
+    *longueur = 0;
+    for (; L != NULL; L = L->suivant) {
+        *somme += L->donnee;
+        (*longueur)++;
+    }
+}
+
+/* Exercice 2 : copie independante (un pointeur sur le dernier lien : O(n)) */
+TypeCellule *copier(const TypeCellule *L) {
+    TypeCellule *tete = NULL;
+    TypeCellule **fin = &tete;
+    for (; L != NULL; L = L->suivant) {
+        *fin = insererTete(NULL, L->donnee);
+        fin = &(*fin)->suivant;
+    }
+    return tete;
+}
+
+/* Exercice 3 : supprimer toutes les occurrences */
+TypeCellule *supprimerToutes(TypeCellule *L, TypeDonnee x) {
+    TypeCellule **lien = &L;
+    while (*lien != NULL) {
+        if ((*lien)->donnee == x) {
+            TypeCellule *p = *lien;
+            *lien = p->suivant;
+            free(p);
+        } else {
+            lien = &(*lien)->suivant;
+        }
+    }
+    return L;
+}
+
+/* Exercice 4 : concatener (L2 appartient ensuite au resultat) */
+TypeCellule *concatener(TypeCellule *L1, TypeCellule *L2) {
+    TypeCellule **lien = &L1;
+    while (*lien != NULL)
+        lien = &(*lien)->suivant;
+    *lien = L2;
+    return L1;
+}
+
+/* Exercice 5 : insertion dans une liste triee (ordre croissant) */
+TypeCellule *insererTriee(TypeCellule *L, TypeDonnee x) {
+    TypeCellule **lien = &L;
+    while (*lien != NULL && (*lien)->donnee < x)
+        lien = &(*lien)->suivant;
+    *lien = insererTete(*lien, x);
+    return L;
+}
+
+CelluleD *insererQueueDouble(CelluleD *L, TypeDonnee x) {
+    CelluleD *nouveau = malloc(sizeof *nouveau);
+    if (nouveau == NULL) {
+        fprintf(stderr, "Erreur d'allocation\n");
+        exit(EXIT_FAILURE);
+    }
+    nouveau->donnee = x;
+    nouveau->suivant = NULL;
+    nouveau->precedent = NULL;
+    if (L == NULL)
+        return nouveau;
+    CelluleD *p = L;
+    while (p->suivant != NULL)
+        p = p->suivant;
+    p->suivant = nouveau;
+    nouveau->precedent = p;
+    return L;
+}
+
+/* Exercice 6 : supprimer la derniere occurrence (liste double) */
+CelluleD *supprimerDerniere(CelluleD *L, TypeDonnee x) {
+    CelluleD *trouve = NULL;
+    for (CelluleD *p = L; p != NULL; p = p->suivant)
+        if (p->donnee == x)
+            trouve = p;
+    if (trouve == NULL)
+        return L;
+    if (trouve->precedent != NULL)
+        trouve->precedent->suivant = trouve->suivant;
+    else
+        L = trouve->suivant;
+    if (trouve->suivant != NULL)
+        trouve->suivant->precedent = trouve->precedent;
+    free(trouve);
+    return L;
+}
+
+int main(void) {
+    TypeCellule *L = NULL;
+    int saisie[] = {4, 7, 4, 9, 4};
+    for (int i = 0; i < 5; i++)
+        L = insererQueue(L, saisie[i]);
+    afficher(L);
+
+    long s;
+    int n;
+    sommeLongueur(L, &s, &n);
+    printf("somme = %ld, longueur = %d\n", s, n);
+
+    TypeCellule *C = copier(L);
+    L = supprimerToutes(L, 4);
+    afficher(L);
+    afficher(C);
+
+    L = concatener(L, C); /* C ne doit plus etre liberee seule */
+    afficher(L);
+
+    TypeCellule *T = NULL;
+    for (int i = 0; i < 5; i++)
+        T = insererTriee(T, saisie[i]);
+    afficher(T);
+
+    CelluleD *D = NULL;
+    for (int i = 0; i < 5; i++)
+        D = insererQueueDouble(D, saisie[i]);
+    D = supprimerDerniere(D, 4);
+    for (CelluleD *p = D; p != NULL; p = p->suivant)
+        printf("%d ", p->donnee);
+    printf("\n");
+
+    liberer(&L);
+    liberer(&T);
+    while (D != NULL) {
+        CelluleD *p = D;
+        D = D->suivant;
+        free(p);
+    }
+    return 0;
+}
+```
+
+Sortie, avec la saisie `4 7 4 9 4` :
+
+```text
+4 7 4 9 4
+somme = 28, longueur = 5
+7 9
+4 7 4 9 4
+7 9 4 7 4 9 4
+4 4 4 7 9
+4 7 4 9
+```
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/c/cours/5-listes.pdf" titre="Support : listes chaînées (30 pages)" />
+
+{/* support:fin */}

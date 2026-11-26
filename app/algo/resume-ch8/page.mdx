@@ -7,12 +7,34 @@ export const metadata = {
 
 <p className="sub">Cellule, tête, `Nil`, parcours, recherche, suppression.</p>
 
+<h2 id="essentiel">L'essentiel</h2>
+
+- <b>Liste chaînée simple</b> : éléments (`Info`, `Suivant`) ; définie par sa <b>tête</b> ; vide si `Tête = Nil` ; dernier : `Suivant = Nil`.
+
+```text
+Type Liste = ^Element
+     Element = Enregistrement
+        Info    : chaîne de caractères
+        Suivant : Liste
+     Fin Element
+```
+
+- Tableau : dimension fixe, accès direct. Liste : dimension variable, accès séquentiel.
+- Insertion en tête : `P^.Suivant ← Tête` <b>puis</b> `Tête ← P`.
+- Parcours avec un pointeur auxiliaire : `P ← Tête`, `Tant que P ≠ Nil`, `P ← P^.Suivant`.
+
 <h2 id="methodes">Méthodes</h2>
 
 1. Parcours : pointeur auxiliaire `P ← Tête` ; arrêt quand `P = Nil`.
 2. Insertion en tête : `P^.Suivant ← Tête` <b>puis</b> `Tête ← P`.
 3. Suppression : cas liste vide, premier élément, élément quelconque (garder `Prec`).
 4. Une fonction qui peut changer la tête reçoit l'adresse de la tête (`Liste *`).
+
+{/* anim:debut */}
+
+<ListeDemo algo />
+
+{/* anim:fin */}
 
 <h2 id="pieges">Pièges à éviter</h2>
 
@@ -21,6 +43,19 @@ export const metadata = {
 - Déréférencer `Nil` (tester `P ≠ Nil` d'abord).
 - Insertion en tête : ordre inverse de la saisie.
 
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Liste_cha%C3%AEn%C3%A9e" titre="Wikipédia, Liste chaînée">Variantes et opérations.</Ressource>
+
+<Ressource type="simulation" href="https://visualgo.net/en/list" titre="VisuAlgo, listes chaînées">Animations des opérations.</Ressource>
+
+<Ressource type="cours" href="https://opendatastructures.org/ods-python/3_1_SLList_Singly_Linked_Li.html" titre="Open Data Structures, SLList">Chapitre libre sur la liste simple (anglais).</Ressource>
+
+</Ressources>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="al8" />
+

@@ -15,6 +15,12 @@ La mémoire centrale est une suite d'octets repérés par une <b>adresse</b>. Un
 - `NULL` : pointeur qui ne désigne rien ; ne jamais le déréférencer.
 - <b>Passage par adresse :</b> pour qu'une fonction modifie une variable de l'appelant, ou rende plusieurs résultats, on lui transmet l'adresse (`echanger(&x, &y)`). Pour modifier un <b>pointeur</b> de l'appelant, il faut l'adresse du pointeur : un pointeur sur pointeur (`char **`, `int **`).
 
+{/* anim:debut */}
+
+<PointeurDemo />
+
+{/* anim:fin */}
+
 <h2 id="tableaux">2. Pointeurs et tableaux</h2>
 
 Le nom d'un tableau est l'adresse de sa première case : `t[i]` équivaut à `*(t + i)`. L'arithmétique de pointeurs est exprimée en <b>éléments</b> : `q + 2` avance de `2 * sizeof(*q)` octets. Les chaînes sont des `char *` terminés par `'\0'` (voir le [chapitre 2](/c/cours-ch2#chaines)).
@@ -110,3 +116,11 @@ Erreurs classiques : oublier de tester le retour de `malloc` ; écrire `p = real
 <Ressource type="cours" href="/pdf/c/cours/3-pointeurs.pdf" titre="Cours 3 : pointeurs et gestion de la mémoire (29 pages)" />
 
 </Ressources>
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/c/cours/3-pointeurs.pdf" titre="Support : pointeurs et mémoire (29 pages)" />
+
+{/* support:fin */}

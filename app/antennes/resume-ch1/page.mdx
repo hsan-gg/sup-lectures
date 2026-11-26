@@ -38,6 +38,12 @@ export const metadata = {
 4. <b>Puissance rayonnée réelle :</b> puissance $\times\,(1-|\Gamma|^2)\times\eta_{ray}$.
 5. <b>PLF :</b> normaliser les deux vecteurs de polarisation, produit scalaire, carré.
 
+{/* anim:debut */}
+
+<DiagrammeDemo />
+
+{/* anim:fin */}
+
 <h2 id="pieges">Pièges à éviter</h2>
 
 - Efficacité de rayonnement et efficacité d'adaptation sont deux facteurs distincts.
@@ -50,6 +56,30 @@ export const metadata = {
 
 <Frequence source="antennes" themes={["param", "pol", "datasheet"]} />
 
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="https://instru.lpem.espci.fr/sites/instru.lpem.espci.fr/IMG/pdf/capteurs_electromagnetiques_-_antennes_-_t.ditchi_-_2024.pdf" titre="ESPCI, Antennes (T. Ditchi, 2024)">Polycopié français de 45 pages (utile pour les ch. 1 à 4).</Ressource>
+
+<Ressource type="cours" href="https://lms.fun-mooc.fr/c4x/MinesTelecom/04009/asset/MOOC_fiche_antenne_v4.pdf" titre="MOOC Mines-Télécom, caractéristiques des antennes (A. C. Lepage)">Fiche de 5 pages sur les paramètres.</Ressource>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=A2lCQK47f-Q" titre="Caractéristiques des antennes (T. Capdeville)">Vidéo de cours en français.</Ressource>
+
+<Ressource type="article" href="https://www.antenna-theory.com/basics/directivity.php" titre="Antenna-Theory, Directivity">Définition et calcul de la directivité.</Ressource>
+
+</Ressources>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="an1" />
+
+{/* support:debut */}
+
+<h2 id="support">Résumés en PDF</h2>
+
+<PdfDoc src="/pdf/antennes/resume/astuces.pdf" titre="Astuces manuscrites (A. Abbes) (8 pages)" />
+
+<PdfDoc src="/pdf/antennes/resumes/fiche-mooc.pdf" titre="Fiche A. C. Lepage (Télécom ParisTech) : caractéristiques des antennes (5 pages)" />
+
+{/* support:fin */}

@@ -35,6 +35,12 @@ export const metadata = {
 3. Remplacement : dérouler la suite sur les cadres, compter les défauts (FIFO : le plus ancien ; LRU : le moins récent ; seconde chance : FIFO avec bit de référence).
 4. Défaut de page : détection (exception), lecture du disque, cadre libre ou victime, mise à jour de la table, relance de l'instruction.
 
+{/* anim:debut */}
+
+<PaginationDemo />
+
+{/* anim:fin */}
+
 <h2 id="pieges">Pièges à éviter</h2>
 
 - Calculer la page avec $\lfloor a/T\rfloor$ ($2581/512$ donne $5$, pas $6$).
@@ -45,6 +51,28 @@ export const metadata = {
 
 <Frequence source="so" themes={["mem"]} />
 
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="https://cours.polymtl.ca/inf2610/documentation/notes/chap10.pdf" titre="Polytechnique Montréal, INF2610 ch. 10 Mémoire virtuelle">Polycopié en français : pagination, traduction d'adresses.</Ressource>
+
+<Ressource type="cours" href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-paging.pdf" titre="OSTEP, Paging: Introduction">Tables de pages et traduction d'adresses (anglais).</Ressource>
+
+<Ressource type="cours" href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf" titre="OSTEP, Beyond Physical Memory: Policies">Algorithmes de remplacement FIFO, LRU, optimal.</Ressource>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=dsvP0xOg7is" titre="Utilité de la mémoire virtuelle (R. Lachaize, Wandida EPFL)">Pourquoi la mémoire virtuelle ; suite : vidéo « Implémentation ».</Ressource>
+
+</Ressources>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="so4" />
+
+{/* support:debut */}
+
+<h2 id="support">Résumés en PDF</h2>
+
+<PdfDoc src="/pdf/so/chapitres/ch4-resume-amir-abbes-p3-4.pdf" titre="Résumé SE (A. Abbes) : mémoire et calcul d'adresse, pages 3 à 4 (2 pages)" />
+
+{/* support:fin */}

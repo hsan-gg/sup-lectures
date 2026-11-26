@@ -80,6 +80,12 @@ Trois propriétés : `P ← Tête` initialise le parcours sans modifier la tête
 
 <b>Supprimer le premier élément</b> : (1) `P ← Tête`, (2) `Tête ← P^.Suivant`, (3) `Libérer(P)`. Deux cas à traiter : liste vide (rien à supprimer) et liste à un seul élément (la liste devient vide). <b>Supprimer un élément donné</b> : traiter à part le premier élément (la tête change), sinon trouver `P` en gardant l'élément précédent `Prec`, faire `Prec^.Suivant ← P^.Suivant`, puis libérer `P`.
 
+{/* anim:debut */}
+
+<ListeDemo algo />
+
+{/* anim:fin */}
+
 <h2 id="algo">5. Algorithmes complets</h2>
 
 ```text
@@ -212,3 +218,11 @@ Ce chapitre suit la séance 1 du PDF du Drive officiel (listes simples). Le cour
 <Ressource type="cours" href="/pdf/algo/seance-1-listes-chainees.pdf" titre="Cours : structures dynamiques, séance 1 (52 pages)" />
 
 </Ressources>
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/algo/seance-1-listes-chainees.pdf" titre="Listes chaînées, séance 1 (52 pages)" />
+
+{/* support:fin */}

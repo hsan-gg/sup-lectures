@@ -1,0 +1,53 @@
+export const metadata = {
+  title: "Astuces et formules d'examen",
+  description: "Fiche d'astuces d'antennes : doublet de Hertz, dipôles, directivité, rendement, bilan de liaison et bruit.",
+};
+
+# Astuces et formules d'examen
+
+<p className="sub">D'après les notes manuscrites « Astuces » d'Amir Abbes (INDP1, Drive). Les formules reprises ici ont été revérifiées.</p>
+
+<h2 id="dipoles">Dipôle demi-onde et doublet de Hertz</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th></th><th>Dipôle $\lambda/2$</th><th>Doublet de Hertz</th></tr>
+</thead>
+<tbody>
+<tr><td>Directivité</td><td>$1{,}64\left(\dfrac{\cos(\frac{\pi}{2}\cos\theta)}{\sin\theta}\right)^2$</td><td>$1{,}5\sin^2\theta$</td></tr>
+<tr><td>Gain maximal sans pertes</td><td>$2{,}15$ dBi</td><td>$1{,}76$ dBi</td></tr>
+<tr><td>Ouverture à $-3$ dB</td><td>$78^{\circ}$</td><td>$90^{\circ}$</td></tr>
+<tr><td>Résistance de rayonnement</td><td>$\approx73\ \Omega$ ($Z=73{,}2+j42{,}5\ \Omega$)</td><td>$80\pi^2(L/\lambda)^2$</td></tr>
+<tr><td>Densité de puissance ($I_0$ amplitude)</td><td>$\dfrac{15}{\pi}\left(\dfrac{I_0}{r}\right)^2\left(\dfrac{\cos(\frac{\pi}{2}\cos\theta)}{\sin\theta}\right)^2$</td><td>$15\pi\left(\dfrac{I_0L\sin\theta}{\lambda r}\right)^2$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+- Petite boucle de surface $S$ : $D=1{,}5\sin^2\theta$, $R_r=320\pi^4(S/\lambda^2)^2$ ; avec $N$ spires, $R_r\propto N^2$. La boucle est inductive : un condensateur série la fait résonner.
+- Monopôle $\lambda/4$ sur plan de masse : $Z$ moitié et directivité double de celles du dipôle $\lambda/2$.
+- Dipôle court (courant triangulaire) : résistance quatre fois plus faible que celle du doublet de même longueur, champ moitié.
+
+<h2 id="diagramme">Diagrammes et directivité</h2>
+
+- Diagramme normalisé en puissance $R_p$ (à ne pas confondre avec la résistance de pertes) et en champ $R_c$ : $R_p=R_c^2$ ; en décibels $10\log R_p=20\log R_c$. Mi-puissance : $-3$ dB, soit $R_c=1/\sqrt2$.
+- $D(\theta,\varphi)=\dfrac{4\pi\,R_p(\theta,\varphi)}{\int R_p\,d\Omega}$.
+- Réjection minimale (dB) : gain du lobe principal moins gain du plus fort lobe secondaire.
+- $\eta=\dfrac{R_r}{R_r+R_p}$ ; adaptation : $\eta_{ad}=1-|S_{11}|^2$ ; $S_{11}$ en dB vaut $20\log|S_{11}|$.
+
+<h2 id="liaison">Bilan de liaison et bruit</h2>
+
+$$
+P_R(\text{dBm})=P_F(\text{dBm})+G_E(\text{dB})+G_R(\text{dB})-L(\text{dB}),\qquad L=32{,}4+20\log d_{\text{km}}+20\log f_{\text{MHz}}.
+$$
+
+- $A_{eq}=\dfrac{\lambda^2}{4\pi}G_R$ ; puissance reçue $S\,A_{eq}$, multipliée par $1-|S_{11}|^2$ si le récepteur n'est pas adapté.
+- Facteur d'antenne : $\dfrac{E_{eff}}{V_R}=\dfrac{4\pi}{\lambda}\sqrt{\dfrac{30}{R\,G_R}}$.
+- Bruit : $P_N=kT_AB$ ; à $290$ K, $P_N(\text{dBm})=-174+10\log B$ ($B$ en Hz).
+- La liaison fonctionne si la puissance reçue dépasse la sensibilité du récepteur.
+
+<h2 id="drive">Notes manuscrites</h2>
+
+<PdfDoc src="/pdf/antennes/resume/astuces.pdf" titre="Astuces d'antennes (A. Abbes, 8 pages)" />
+
+<PdfDoc src="/pdf/antennes/resume/resume-manuscrit.pdf" titre="Résumé manuscrit d'antennes (A. Abbes, 22 pages)" />

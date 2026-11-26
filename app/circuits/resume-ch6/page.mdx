@@ -42,6 +42,12 @@ export const metadata = {
 2. Choisir la cible : volumes élevés $\to$ ASIC ; prototype ou volumes faibles $\to$ FPGA ; calcul intensif $\to$ blocs DSP.
 3. Soft-core pour la flexibilité, hard-core pour la performance.
 
+{/* anim:debut */}
+
+<LutDemo />
+
+{/* anim:fin */}
+
 <h2 id="pieges">Pièges à éviter</h2>
 
 - LUT à $n$ entrées : $2^n$ bits (pas $n^2$).
@@ -54,8 +60,13 @@ export const metadata = {
 
 <Ressource type="article" href="https://fr.wikipedia.org/wiki/Field-programmable_gate_array" titre="Wikipédia, FPGA" />
 
+<Ressource type="article" href="https://docs.amd.com/v/u/en-US/ds180_7Series_Overview" titre="AMD, 7 Series FPGAs Overview">Fiche officielle : CLB, LUT, BRAM, DSP.</Ressource>
+
+<Ressource type="cours" href="https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/" titre="MIT 6.111 Digital Systems Laboratory">Cours et labos sur FPGA.</Ressource>
+
 </Ressources>
 
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="cc6" />
+

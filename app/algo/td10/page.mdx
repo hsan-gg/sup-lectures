@@ -5,7 +5,7 @@ export const metadata = {
 
 # TD 10 — Graphes
 
-<p className="sub">Trois exercices : gestion d'acteurs modélisée par un graphe non orienté étiqueté et valué (questions 1 à 6), puis deux exécutions de Dijkstra. Corrigés du Drive pour l'exercice 1 ; les graphes des exercices 2 et 3 sont des figures.</p>
+<p className="sub">Trois exercices : gestion d'acteurs modélisée par un graphe non orienté étiqueté et valué (questions 1 à 6), puis deux exécutions de Dijkstra. Corrigés du Drive pour l'exercice 1 ; les deux graphes sont recalculés ci-dessous.</p>
 
 <h2 id="enonce">Énoncé et corrigé</h2>
 
@@ -15,6 +15,14 @@ export const metadata = {
 
 <PdfDoc src="/pdf/algo/p2/td10-corrige.pdf" titre="TD 10 : corrigé (5 pages)" />
 
+
+<PdfDoc src="/pdf/algo/p2/td10-corrige-2.pdf" titre="TD 10 : second corrigé sur les graphes (3 pages)" />
+
+<Note>
+
+Ces corrigés ajoutés au Drive n'ont pas été relus ligne à ligne : en cas d'écart, les solutions de cette page ont été testées par programme.
+
+</Note>
 
 <h2 id="modele">Modèle et structures</h2>
 
@@ -31,7 +39,7 @@ Dans la procédure `FilmsCommuns` du corrigé, la boucle interne n'avance `p2` q
 
 <h2 id="dijkstra">Dijkstra</h2>
 
-À chaque étape on fixe (noircit) le sommet non fixé de plus petite distance, puis on relâche ses arcs sortants ; coûts positifs obligatoires ; la distance de la source est $0$. Les graphes des exercices 2 et 3 sont des images du PDF, non reproduites : l'algorithme est vérifié sur un graphe d'essai classique (sommets $a$ à $f$, arêtes $ab=7$, $ac=9$, $af=14$, $bc=10$, $bd=15$, $cd=11$, $cf=2$, $de=6$, $ef=9$) : distances depuis $a$ : $0,7,9,20,20,11$ avec pères $-,a,a,c,f,c$ ; plus court chemin $a\to e$ : $a,c,f,e$ de longueur $20$.
+À chaque étape on fixe (noircit) le sommet non fixé de plus petite distance, puis on relâche ses arcs sortants ; coûts positifs obligatoires ; la distance de la source est $0$. Les graphes du sujet sont traités plus bas ; l'algorithme est aussi vérifié sur un graphe d'essai classique (sommets $a$ à $f$, arêtes $ab=7$, $ac=9$, $af=14$, $bc=10$, $bd=15$, $cd=11$, $cf=2$, $de=6$, $ef=9$) : distances depuis $a$ : $0,7,9,20,20,11$ avec pères $-,a,a,c,f,c$ ; plus court chemin $a\to e$ : $a,c,f,e$ de longueur $20$.
 
 ```text
 Type Acteur = Enregistrement
@@ -143,9 +151,61 @@ Fin
 
 Résultats vérifiés : actrices partenaires de $A_2$ : $A_5$, $A_4$, $A_3$ ; nombre de films : $A_1$ $3$, $A_2$ $7$, $A_4$ $9$ (genres et nationalités des acteurs choisis pour le test) ; partenaires communs de $A_1$ et $A_2$ : $A_4$ et $A_3$ ; les six distances de Dijkstra ci-dessus.
 
-<Lacune>
+### Exercice 2 : graphe orienté, depuis a
 
-Les graphes des exercices 2 et 3 (Dijkstra sur le graphe du sujet, puis chemin de A vers G) sont des figures : leur résultat n'est pas recalculé. Les questions 3 à 6 de l'exercice 1 sont traitées sur l'exemple de l'énoncé, avec des genres et nationalités inventés pour le test.
+Arcs : a→c $20$, a→e $3$, c→b $4$, e→b $10$, e→d $2$, d→b $1$. Chaque case donne la distance provisoire et le père ; en gras, la distance définitive du sommet fixé à cette ligne.
 
-</Lacune>
+<TableWrap>
+<table>
+<thead>
+<tr><th>Sommet fixé</th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th></tr>
+</thead>
+<tbody>
+<tr><td>a</td><td>$\mathbf{0}$</td><td>$\infty$</td><td>$20$ (a)</td><td>$\infty$</td><td>$3$ (a)</td></tr>
+<tr><td>e</td><td>—</td><td>$13$ (e)</td><td>$20$ (a)</td><td>$5$ (e)</td><td>$\mathbf{3}$</td></tr>
+<tr><td>d</td><td>—</td><td>$6$ (d)</td><td>$20$ (a)</td><td>$\mathbf{5}$</td><td>—</td></tr>
+<tr><td>b</td><td>—</td><td>$\mathbf{6}$</td><td>$20$ (a)</td><td>—</td><td>—</td></tr>
+<tr><td>c</td><td>—</td><td>—</td><td>$\mathbf{20}$</td><td>—</td><td>—</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Reponse>
+
+Distances depuis a : a $0$, e $3$, d $5$, b $6$, c $20$. Plus court chemin vers b : a, e, d, b (longueur $6$).
+
+</Reponse>
+
+### Exercice 3 : réseau routier, de A à G
+
+Arêtes (non orientées) : AB $1$, AC $2$, BD $2$, BF $3$, CD $3$, CE $4$, DF $3$, DG $3$, DE $2$, EG $5$, FG $4$.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Sommet fixé</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr>
+</thead>
+<tbody>
+<tr><td>A</td><td>$\mathbf{0}$</td><td>$1$ (A)</td><td>$2$ (A)</td><td>$\infty$</td><td>$\infty$</td><td>$\infty$</td><td>$\infty$</td></tr>
+<tr><td>B</td><td>—</td><td>$\mathbf{1}$</td><td>$2$ (A)</td><td>$3$ (B)</td><td>$\infty$</td><td>$4$ (B)</td><td>$\infty$</td></tr>
+<tr><td>C</td><td>—</td><td>—</td><td>$\mathbf{2}$</td><td>$3$ (B)</td><td>$6$ (C)</td><td>$4$ (B)</td><td>$\infty$</td></tr>
+<tr><td>D</td><td>—</td><td>—</td><td>—</td><td>$\mathbf{3}$</td><td>$5$ (D)</td><td>$4$ (B)</td><td>$6$ (D)</td></tr>
+<tr><td>F</td><td>—</td><td>—</td><td>—</td><td>—</td><td>$5$ (D)</td><td>$\mathbf{4}$</td><td>$6$ (D)</td></tr>
+<tr><td>E</td><td>—</td><td>—</td><td>—</td><td>—</td><td>$\mathbf{5}$</td><td>—</td><td>$6$ (D)</td></tr>
+<tr><td>G</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>$\mathbf{6}$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Reponse>
+
+Plus court chemin de A à G : A, B, D, G, de longueur $6$ km.
+
+</Reponse>
+
+<Note>
+
+Les questions 3 à 6 de l'exercice 1 sont testées sur l'exemple de l'énoncé, avec des genres et nationalités inventés pour le test.
+
+</Note>
 

@@ -92,6 +92,12 @@ $X[k]=G[k]+W_N^kH[k]$, $X[k+\frac N2]=G[k]-W_N^kH[k]$, avec $G$ et $H$ les TFD d
 4. <b>Deux signaux réels, une FFT.</b> Forme $z=x+jy$, calcule $Z[k]$, puis $X[k]=\frac{Z[k]+Z^*[N-k]}2$ et $Y[k]=\frac{Z[k]-Z^*[N-k]}{2j}$.
 5. <b>Transformée en Z.</b> Décompose la fraction rationnelle en éléments simples, puis choisis la région de convergence qui donne le bon signal (causal ou non).
 
+{/* anim:debut */}
+
+<DftDemo />
+
+{/* anim:fin */}
+
 <h2 id="astuces">Astuces</h2>
 
 - La TFD est un échantillonnage de la TFTD : $X[k]=X(\nu)|_{\nu=k/N}$ dès que $L\le N$.
@@ -122,8 +128,11 @@ $X[k]=G[k]+W_N^kH[k]$, $X[k+\frac N2]=G[k]-W_N^kH[k]$, avec $G$ et $H$ les TFD d
 <Ressource type="article" href="https://fr.wikipedia.org/wiki/Transform%C3%A9e_en_Z" titre="Wikipédia, Transformation en Z" />
 <Ressource type="livre" titre="A. V. Oppenheim et R. W. Schafer, Discrete-Time Signal Processing">la référence sur la TFD, la FFT et la TZ (Pearson).</Ressource>
 
+<Ressource type="livre" href="https://ccrma.stanford.edu/~jos/mdft/" titre="J. O. Smith, Mathematics of the DFT">Livre en ligne sur la TFD.</Ressource>
+
 </Ressources>
 
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="ch4" />
+

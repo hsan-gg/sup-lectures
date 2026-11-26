@@ -7,6 +7,14 @@ export const metadata = {
 
 <p className="sub">Terminologie, parcours, ABR.</p>
 
+<h2 id="essentiel">L'essentiel</h2>
+
+- <b>Arbre</b> : connexe et acyclique, $N$ nœuds et $N-1$ arêtes. Racine, feuille (sans fils), niveau (distance à la racine), hauteur (niveau maximal dans le cours).
+- <b>Arbre binaire</b> : vide, ou une racine avec un sous-arbre gauche (`FG`) et droit (`FD`).
+- Parcours : préfixe (racine, G, D), infixe (G, racine, D), postfixe (G, D, racine) ; en largeur avec une file.
+- <b>ABR</b> : gauche inférieur (ou égal), droite supérieur ou égal ; l'infixe donne les valeurs triées.
+- Suppression : feuille (retirer) ; un fils (rattacher au père) ; deux fils (remplacer par le successeur ou le prédécesseur).
+
 <h2 id="methodes">Méthodes</h2>
 
 1. Préfixe R,G,D ; infixe G,R,D ; postfixe G,D,R ; largeur avec une file.
@@ -14,12 +22,31 @@ export const metadata = {
 3. Infixe d'un ABR $=$ valeurs triées.
 4. Taille, hauteur, feuilles : récursivité sur FG et FD.
 
+{/* anim:debut */}
+
+<ArbreDemo />
+
+{/* anim:fin */}
+
 <h2 id="pieges">Pièges à éviter</h2>
 
 - Vérifier l'ordre d'un ABR sur les fils directs seulement.
 - Confondre hauteur (niveau maximal) et nombre de niveaux.
 - Oublier le cas de l'arbre vide.
 
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=e6m__g6Be9A" titre="Arbre binaire de recherche et parcours (Méthode Maths)">Construction et quatre parcours.</Ressource>
+
+<Ressource type="simulation" href="https://visualgo.net/en/bst" titre="VisuAlgo, ABR et AVL">Insertion, recherche, suppression animées.</Ressource>
+
+<Ressource type="cours" href="https://membres-ljk.imag.fr/Bruno.Grenet/AlgoComplexite/2.Arbres.pdf" titre="B. Grenet, arbres binaires et graphes (L2 Montpellier)">Diapositives en français.</Ressource>
+
+</Ressources>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="al10" />
+

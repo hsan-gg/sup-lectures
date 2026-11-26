@@ -95,6 +95,12 @@ Le SE charge le programme en mémoire, lance son exécution, l'isole des autres 
 
 Exemple du cours : programme `IN L ; LOAD L ; ADD P ; STORE S ; OUT S` avec $P=10000001$ en `0100` et $L$ en `0101`. Si l'utilisateur saisit $L=4$ : après `LOAD L`, $ACC=4$ ; après `ADD P`, $ACC=4+10000001=10000005$ ; `STORE S` écrit $10000005$ en `0102` ; `OUT S` l'envoie à l'écran. Adressage indirect (`LOAD [[2000]]`) : une instruction, <b>trois accès mémoire</b> (instruction, pointeur, opérande).
 
+{/* anim:debut */}
+
+<CycleDemo />
+
+{/* anim:fin */}
+
 <h2 id="es">6. Entrées/sorties</h2>
 
 Le processeur dialogue avec un <b>contrôleur d'E/S</b> (registres de données, d'état et de commande), jamais directement avec le périphérique ; côté logiciel, un <b>pilote</b>. Deux façons d'attendre : la <b>scrutation</b> (le processeur lit l'état en boucle : attente active, gaspillage) et l'<b>interruption</b> (le processeur lance l'E/S et fait autre chose ; le contrôleur le prévient) : c'est ce qui rend possible la multiprogrammation.
@@ -129,3 +135,11 @@ Le processeur dialogue avec un <b>contrôleur d'E/S</b> (registres de données, 
 <Ressource type="cours" href="/pdf/so/cours/resume-amir-abbes.pdf" titre="Résumé SE d'Amir Abbes (4 pages)">fichier du Drive dont le texte est filigrané : à lire dans le PDF.</Ressource>
 
 </Ressources>
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/so/cours/ch1-architecture-des-ordinateurs.pdf" titre="Chapitre 1 : architecture (65 pages)" />
+
+{/* support:fin */}

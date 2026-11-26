@@ -7,6 +7,14 @@ export const metadata = {
 
 <p className="sub">Matrice, listes, BFS, DFS, Dijkstra.</p>
 
+<h2 id="essentiel">L'essentiel</h2>
+
+- Graphe $G=(S,A)$ : orienté (arcs) ou non (arêtes) ; étiqueté (sommets), valué (arcs) ; ordre : nombre de sommets.
+- Orienté : degré $=d^++d^-$ ; isolé : degré $0$ ; pendant : degré $1$.
+- Matrice d'adjacence (symétrique si non orienté, coûteuse en mémoire) ou listes d'adjacence (flexibles).
+- Couleurs : blanc, gris, noir. <b>File</b> : parcours en largeur ; <b>pile</b> ou récursivité : profondeur.
+- <b>Dijkstra</b> (coûts positifs) : fixer le gris de distance minimale, relâcher : si $d[v]>d[u]+c(u,v)$ alors $d[v]\leftarrow d[u]+c(u,v)$.
+
 <h2 id="methodes">Méthodes</h2>
 
 1. Non orienté : matrice symétrique ; degré $=$ somme de la ligne ; arêtes $=$ entrées à $1$ divisées par $2$.
@@ -14,12 +22,33 @@ export const metadata = {
 3. Couleurs : blanc, gris, noir.
 4. Dijkstra : gris de $d$ minimal, relâcher, noircir ; coûts positifs.
 
+{/* anim:debut */}
+
+<DijkstraDemo />
+
+{/* anim:fin */}
+
 <h2 id="pieges">Pièges à éviter</h2>
 
 - Dijkstra avec un coût négatif.
 - Parcours sans marquage : boucle infinie dans un circuit.
 - Matrice pour un grand graphe creux.
 
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=lw_GbcA36HA" titre="Parcours en largeur et en profondeur (Alexandre TL)">BFS et DFS expliqués.</Ressource>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=rHylCtXtdNs" titre="Algorithme de Dijkstra (Yvan Monka)">Dijkstra à la main sur un exemple.</Ressource>
+
+<Ressource type="simulation" href="https://visualgo.net/en/dfsbfs" titre="VisuAlgo, parcours de graphes">BFS et DFS animés.</Ressource>
+
+<Ressource type="cours" href="https://algs4.cs.princeton.edu/44sp/" titre="Princeton Algorithms 4.4, Shortest Paths">Plus courts chemins (anglais).</Ressource>
+
+</Ressources>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="al11" />
+

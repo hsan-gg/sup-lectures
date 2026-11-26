@@ -1,23 +1,108 @@
 export const metadata = {
   title: "Examen du 2 janvier 2024",
-  description: "Examen d'architecture et systèmes d'exploitation (session principale), copie annotée du Drive.",
+  description: "Examen d'architecture et systèmes d'exploitation (session principale), énoncé (copie annotée du Drive) et corrigé recalculé.",
 };
 
 # Examen du 2 janvier 2024
 
-<p className="sub">Architecture et systèmes d'exploitation, INDP1, 1 h 30, session principale (W. Zemzem et un second enseignant, nom illisible sur le scan). Le Drive contient une <b>copie d'étudiant annotée</b> (scan manuscrit), pas un sujet propre ni un corrigé officiel. Le fichier s'appelle « Examen SE 2023 » mais la date écrite est « 02/01/2024 ».</p>
+<p className="sub">Architecture et systèmes d'exploitation, INDP1, 1 h 30, session principale (W. Zemzem et un second enseignant, nom illisible sur le scan). Le Drive contient une <b>copie d'étudiant annotée</b> (scan manuscrit), pas de corrigé officiel : les résultats ci-dessous sont recalculés par simulation. Le fichier s'appelle « Examen SE 2023 » mais la date écrite est « 02/01/2024 ».</p>
 
 ## Copie annotée du Drive
 
 <PdfDoc src="/pdf/so/exam/exam-2024-copie-annotee.pdf" titre="Examen du 2 janvier 2024 : copie annotée (4 pages)" />
 
-## Ce que le sujet couvre
+## Corrigé recalculé
 
-- <b>Exercice 1 (2 points) :</b> compléter des phrases sur les composants du microprocesseur : compteur ordinal (adresse de la prochaine instruction), UAL (calculs), registre d'état PSW, unité de commande (décode et commande) : [chapitre 1](/so/cours-ch1#processeur).
-- <b>Ordonnancement :</b> un tableau à remplir (processus, instant d'arrivée, temps CPU, début, fin, durée de séjour) avec un tourniquet : [chapitre 3](/so/cours-ch3).
+<h3 id="ex1">Exercice 1 (2 points) : composants du processeur</h3>
+
+Compteur ordinal (adresse de la prochaine instruction) ; unité arithmétique et logique (calculs) ; <b>registre d'état (PSW)</b> (mode, indicateurs de condition) ; unité de commande (lit, décode et coordonne l'exécution). Voir le [chapitre 1](/so/cours-ch1#processeur).
 
 <Piege>
 
-Les réponses de cette copie sont celles d'un étudiant et n'ont pas été vérifiées : ne pas les utiliser comme corrigé.
+La copie répond « PCB » à la troisième phrase : le PCB (bloc de contrôle de processus) est une structure du SE en mémoire ; l'élément du processeur demandé est le PSW.
+
+</Piege>
+
+<h3 id="ex2">Exercice 2 (10 points) : priorité préemptive, quantum 50 ms, deux CPU</h3>
+
+Données (arrivée, temps CPU, E/S, priorité ; $1$ est la plus forte) : P1 $(0, 200, \text{aucune}, 3)$ ; P2 $(40, 30, 100 \text{ ms toutes les } 10, 1)$ ; P3 $(40, 200, \text{aucune}, 2)$ ; P4 $(80, 40, 100 \text{ ms toutes les } 20, 1)$ ; P5 $(90, 150, \text{aucune}, 2)$. Une seule unité d'E/S. Ordre des événements simultanés : fin de quantum, E/S, arrivées, choix.
+
+<Note>
+
+Convention retenue (celle du [chapitre 3](/so/cours-ch3#algorithmes)) : un processus plus prioritaire qui devient prêt réquisitionne le CPU occupé par le moins prioritaire, s'il n'y a pas de CPU libre. Si les deux CPU exécutent des processus de même priorité (P3 et P5 à $t=150$), on réquisitionne ici le dernier élu (P5) ; réquisitionner P3 déplace leurs fins à $250$ ms chacune, avec la même moyenne. La copie du Drive ne réquisitionne qu'en fin de quantum et obtient d'autres dates : annoncer la convention choisie le jour de l'examen.
+
+</Note>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Ressource</th><th>Occupation en ms (début-fin processus)</th></tr>
+</thead>
+<tbody>
+<tr><td>CPU1</td><td>0-40 P1 ; 40-240 P3 ; 240-250 P1 ; 250-270 P4 ; 310-380 P1</td></tr>
+<tr><td>CPU2</td><td>40-50 P2 ; 50-80 P1 ; 80-100 P4 ; 100-150 P5 ; 150-160 P2 ; 160-260 P5 ; 260-310 P1 ; 350-360 P2</td></tr>
+<tr><td>E/S</td><td>50-150 P2 ; 150-250 P4 ; 250-350 P2</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Processus</th><th>Arrivée</th><th>Début</th><th>Fin</th><th>Séjour</th></tr>
+</thead>
+<tbody>
+<tr><td>P1</td><td>$0$</td><td>$0$</td><td>$380$</td><td>$380$</td></tr>
+<tr><td>P2</td><td>$40$</td><td>$40$</td><td>$360$</td><td>$320$</td></tr>
+<tr><td>P3</td><td>$40$</td><td>$40$</td><td>$240$</td><td>$200$</td></tr>
+<tr><td>P4</td><td>$80$</td><td>$80$</td><td>$270$</td><td>$190$</td></tr>
+<tr><td>P5</td><td>$90$</td><td>$100$</td><td>$260$</td><td>$170$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Reponse>
+
+Séjour moyen $=(380+320+200+190+170)/5=252$ ms. Taux d'occupation moyen des deux CPU $=620/(2\times380)\approx81{,}6\ \%$.
+
+</Reponse>
+
+<h3 id="ex3">Exercice 3 (3 points) : allocation contiguë, Best Fit, 1000 blocs</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Étape</th><th>État de la mémoire (dans l'ordre des adresses)</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>A 300, B 200, C 260, libre 240</td></tr>
+<tr><td>2</td><td>E 250, libre 50, D 100, libre 600</td></tr>
+<tr><td>3</td><td>E 250, libre 150, G 150, H 120, libre 330</td></tr>
+<tr><td>4</td><td>libre 550, I 200, J 100, libre 150</td></tr>
+<tr><td>5</td><td>libre 1000</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Contiguë : un processus occupe un seul bloc ; traduction simple (base et limite), mais fragmentation externe. Non contiguë : le processus est réparti en morceaux ; pas de fragmentation externe avec la pagination et mémoire virtuelle possible, au prix d'une table de traduction.
+
+<h3 id="ex4">Exercice 4 (5 points) : mémoire virtuelle paginée</h3>
+
+Pages de $1$ Ko, mémoire physique $32$ Mo, mémoire virtuelle $512$ Mo.
+
+1. Pages virtuelles : $2^{29}/2^{10}=2^{19}$.
+2. Cadres : $2^{25}/2^{10}=2^{15}$.
+3. Adresse virtuelle : $19+10=29$ bits ; adresse physique : $15+10=25$ bits.
+4. Seconde chance, $3$ cadres, suite $0,1,0,1,2,3,4,2,3,4,5,6,4,7$ (page chargée avec le bit à $0$, mis à $1$ à chaque nouvel accès, comme dans le [TD 4](/so/td4)). Défauts aux accès aux pages $0,1,2,3,4,2,5,6,7$ ; état final $\{6,4,7\}$.
+
+<Reponse>
+
+$9$ défauts de page, taux $9/14\approx64{,}3\ \%$.
+
+</Reponse>
+
+<Piege>
+
+Si la page est chargée avec le bit à $1$, on trouve $8$ défauts : préciser la convention.
 
 </Piege>

@@ -24,6 +24,8 @@ export const metadata = {
 <tr><td>Dipôle court (courant triangulaire)</td><td>$1{,}5$</td><td>$20\pi^2(h/\lambda)^2$</td><td>$90^{\circ}$</td></tr>
 <tr><td>Dipôle demi-onde</td><td>$1{,}64$ ($2{,}15$ dBi)</td><td>$73{,}1\ \Omega$</td><td>$78^{\circ}$</td></tr>
 <tr><td>Monopôle $\lambda/4$ sur plan de masse</td><td>$3{,}28$ ($5{,}2$ dBi)</td><td>$36{,}6\ \Omega$</td><td>—</td></tr>
+<tr><td>Petite boucle</td><td>$1{,}5$</td><td>$20\pi^2(C/\lambda)^4$</td><td>$90^{\circ}$</td></tr>
+<tr><td>Dipôle replié demi-onde</td><td>$1{,}64$</td><td>$\approx292\ \Omega$ ($4\times73$)</td><td>$78^{\circ}$</td></tr>
 <tr><td>Patch</td><td>$\approx7$ à $8$</td><td>$70$ à $90\ \Omega$ selon le diagramme</td><td>—</td></tr>
 </tbody>
 </table>
@@ -37,6 +39,12 @@ export const metadata = {
 4. <b>Patch :</b> $R_r=\frac{A_0^2}{\eta}\int\sin^3\theta\,d\theta\int\sin^{2p}\varphi\,d\varphi$ avec $\int_0^\pi\sin^3\theta\,d\theta=\frac43$.
 5. <b>Plan de masse :</b> méthode des images (deux sources en opposition de phase pour un dipôle parallèle).
 
+{/* anim:debut */}
+
+<DiagrammeDemo />
+
+{/* anim:fin */}
+
 <h2 id="pieges">Pièges à éviter</h2>
 
 - $R_{in}=R_r+R_p$ : la résistance d'entrée n'est pas la résistance de rayonnement.
@@ -47,6 +55,28 @@ export const metadata = {
 
 <Frequence source="antennes" themes={["elem"]} />
 
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="article" href="https://www.antenna-theory.com/antennas/shortdipole.php" titre="Antenna-Theory, Short Dipole">Dipôle court : rayonnement et résistance.</Ressource>
+
+<Ressource type="article" href="https://www.antenna-theory.com/antennas/halfwave.php" titre="Antenna-Theory, Half-Wave Dipole">Dipôle demi-onde.</Ressource>
+
+<Ressource type="article" href="https://www.antenna-theory.com/basics/impedance.php" titre="Antenna-Theory, Impedance">Impédance d'antenne et adaptation.</Ressource>
+
+<Ressource type="simulation" href="https://www.falstad.com/antenna/" titre="Falstad, Antenna Simulation">Champ rayonné par des dipôles, interactif.</Ressource>
+
+</Ressources>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="an2" />
+
+{/* support:debut */}
+
+<h2 id="support">Résumés en PDF</h2>
+
+<PdfDoc src="/pdf/antennes/resume/resume-manuscrit.pdf" titre="Résumé manuscrit (A. Abbes) (22 pages)" />
+
+{/* support:fin */}

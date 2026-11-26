@@ -37,6 +37,12 @@ export const metadata = {
 4. Dépointage : $\varphi=-kd\cos\theta_0$ (ou $-kd\sin\theta_0$).
 5. Pour baisser les lobes secondaires : pondérer les amplitudes ; pour tourner le faisceau : des déphaseurs.
 
+{/* anim:debut */}
+
+<ReseauDemo />
+
+{/* anim:fin */}
+
 <h2 id="pieges">Pièges à éviter</h2>
 
 - $d\ge\lambda$ : lobes de réseau.
@@ -47,6 +53,28 @@ export const metadata = {
 
 <Frequence source="antennes" themes={["reseau"]} />
 
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=KKGR1SR023I" titre="Antenna Array Factor, lecture 18 (P. Mojabi)">Cours universitaire sur le facteur de réseau (anglais).</Ressource>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=99FqfKw_-vE" titre="Réseaux d'antennes et formation de faisceaux (MOOC IMT)">Introduction en français.</Ressource>
+
+<Ressource type="article" href="https://www.antenna-theory.com/arrays/main.php" titre="Antenna-Theory, Arrays">Réseaux et facteur de réseau.</Ressource>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Antenne_r%C3%A9seau" titre="Wikipédia, Réseau d'antennes">Vue d'ensemble.</Ressource>
+
+</Ressources>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="an3" />
+
+{/* support:debut */}
+
+<h2 id="support">Résumés en PDF</h2>
+
+<PdfDoc src="/pdf/antennes/resume/resume-manuscrit.pdf" titre="Résumé manuscrit (A. Abbes) (22 pages)" />
+
+{/* support:fin */}

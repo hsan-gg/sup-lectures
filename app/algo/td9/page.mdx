@@ -14,6 +14,14 @@ export const metadata = {
 <PdfDoc src="/pdf/algo/p2/td9-corrige.pdf" titre="TD 9 : corrigé (6 pages)" />
 
 
+<PdfDoc src="/pdf/algo/p2/td9-corrige-2.pdf" titre="TD 9 : second corrigé sur les arbres binaires (13 pages)" />
+
+<Note>
+
+Ces corrigés ajoutés au Drive n'ont pas été relus ligne à ligne : en cas d'écart, les solutions de cette page ont été testées par programme.
+
+</Note>
+
 <h2 id="verif">Vérification</h2>
 
 Sur l'arbre de racine $4$ (fils $2$ et $6$, petits-fils $1$, $3$ et $7$) les parcours récursifs et itératifs donnent le même résultat : préfixe `4 2 1 3 6 7`, infixe `1 2 3 4 6 7`, postfixe `1 3 2 7 6 4`, largeur `4 2 6 1 3 7` ; taille $6$, $3$ feuilles. Les versions itératives du préfixe (pile) et de l'infixe sont celles du corrigé ; pour le postfixe chaque nœud est empilé deux fois avec un indicateur ($1$ : fils droit à visiter, $2$ : à traiter).

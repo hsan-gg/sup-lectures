@@ -54,6 +54,12 @@ export const metadata = {
 3. <b>Nombre de bits pour $N$ sous-réseaux.</b> $2^b\ge N$, puis nouveau préfixe $=$ ancien $+\,b$.
 4. <b>Numéro du sous-réseau d'une machine.</b> Lire les bits empruntés de son adresse ($172.16.97.130$ avec $/23$ : $0110000_2=48$).
 
+{/* anim:debut */}
+
+<SousReseauDemo />
+
+{/* anim:fin */}
+
 <h2 id="astuces">Astuces</h2>
 
 - Mémoriser les blocs : $.128,\ .192,\ .224,\ .240,\ .248,\ .252$ pour $/25$ à $/30$.
@@ -79,8 +85,13 @@ export const metadata = {
 <Ressource type="simulation" href="https://www.netacad.com/courses/packet-tracer" titre="Cisco Packet Tracer">tester son plan d'adressage sur une vraie topologie.</Ressource>
 <Ressource type="article" href="https://fr.wikipedia.org/wiki/Masque_de_sous-r%C3%A9seau" titre="Wikipédia, Masque de sous-réseau" />
 
+<Ressource type="video" href="https://www.youtube.com/watch?v=q_zwv22XMbg" titre="Comprendre le VLSM (Maria Saba)">Exercice VLSM comparé au découpage classique.</Ressource>
+
+<Ressource type="simulation" href="https://subnetipv4.com/" titre="SubnetIPv4">Exercices de sous-réseaux générés.</Ressource>
+
 </Ressources>
 
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="ip3" />
+

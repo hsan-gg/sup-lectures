@@ -7,12 +7,26 @@ export const metadata = {
 
 <p className="sub">Indices de $0$ à $N-1$, `'\0'`, passage par valeur.</p>
 
+<h2 id="essentiel">L'essentiel</h2>
+
+- Tableau `int t[100];` : cases `0` à `99`, contiguës ; <b>les bornes ne sont pas vérifiées</b>. Matrice : `type m[lignes][colonnes]`.
+- Chaîne : tableau de `char` terminé par `'\0'` ; `strlen` ne le compte pas, `sizeof` d'un tableau si.
+- `strcpy`, `strcat`, `strcmp` (négatif, nul ou positif), `strchr`, `strstr` dans `<string.h>` ; `strtol`, `strtod` dans `<stdlib.h>`.
+- Lire : `scanf("%10s", c)` (sans `&`) ou `fgets(s, n, stdin)` ; jamais `gets`.
+- Fonction : prototype avant l'appel, définition avec le corps. Passage <b>par valeur</b> (copie) ; un tableau est transmis par adresse.
+
 <h2 id="methodes">Méthodes</h2>
 
 1. Pas de contrôle de bornes : vérifier `n <= MAX` avant de remplir.
 2. Chaîne $=$ tableau de `char` terminé par `'\0'` : prévoir une case de plus.
 3. `fgets(s, sizeof s, stdin)` plutôt que `gets`.
 4. Une fonction travaille sur une copie ; un tableau est transmis par adresse.
+
+{/* anim:debut */}
+
+<TableauDemo />
+
+{/* anim:fin */}
 
 <h2 id="pieges">Pièges à éviter</h2>
 
@@ -21,6 +35,21 @@ export const metadata = {
 - Comparer deux chaînes avec `==` au lieu de `strcmp`.
 - Oublier le prototype avant l'appel.
 
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="https://beej.us/guide/bgc/html/split/arrays.html" titre="Beej's Guide to C : Arrays">Tableaux et passage aux fonctions (anglais).</Ressource>
+
+<Ressource type="cours" href="https://beej.us/guide/bgc/html/split/strings.html" titre="Beej's Guide to C : Strings">Chaînes et longueur, copie (anglais).</Ressource>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=wawOmMNbT0M" titre="Langage C-6 : Les tableaux (Hassan El Bahi)">Déclaration, remplissage et affichage.</Ressource>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=D4r-xz7k_PM" titre="Langage C-7 : Les fonctions (Hassan El Bahi)">Définition, appel, portée des variables.</Ressource>
+
+</Ressources>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="c2" />
+

@@ -33,6 +33,12 @@ export const metadata = {
 1. <b>Tracer un appel système :</b> mode utilisateur, bibliothèque, `trap`, noyau, pilote, contrôleur, interruption, ordonnanceur, retour.
 2. <b>Transitions :</b> E/S terminée $\to$ prêt ; fin de quantum $\to$ prêt ; demande d'E/S $\to$ en attente.
 
+{/* anim:debut */}
+
+<EtatsDemo />
+
+{/* anim:fin */}
+
 <h2 id="pieges">Pièges à éviter</h2>
 
 - Mode noyau $\ne$ administrateur.
@@ -43,6 +49,28 @@ export const metadata = {
 
 <Frequence source="so" themes={["intro"]} />
 
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="https://informatique.cnam.fr/fr/IMG/pdf/cours2-6.pdf" titre="CNAM, Introduction aux systèmes multiprogrammés (J. Delacroix)">Diapositives : structure de la machine, processus, ordonnancement.</Ressource>
+
+<Ressource type="cours" href="https://raievskc.gricad-pages.univ-grenoble-alpes.fr/enseignement/BUTInfo/OS/Supports/Introduction.pdf" titre="UGA, Programmation système : introduction (C. Raïevsky)">Rôles d'un système d'exploitation.</Ressource>
+
+<Ressource type="cours" href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf" titre="OSTEP, The Process">Chapitre de référence sur la notion de processus (anglais).</Ressource>
+
+<Ressource type="article" href="https://man7.org/linux/man-pages/man2/fork.2.html" titre="Page de manuel fork(2)">Documentation de l'appel système de création de processus.</Ressource>
+
+</Ressources>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="so2" />
+
+{/* support:debut */}
+
+<h2 id="support">Résumés en PDF</h2>
+
+<PdfDoc src="/pdf/so/chapitres/ch2-resume-amir-abbes-p1-2.pdf" titre="Résumé SE (A. Abbes) : système et processus, pages 1 à 2 (2 pages)" />
+
+{/* support:fin */}

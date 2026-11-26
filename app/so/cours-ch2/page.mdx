@@ -86,6 +86,12 @@ Le <b>contexte</b> d'un processus (CO, PSW, registres) est sauvegardé dans son 
 
 Transitions : nouveau $\to$ prêt ; prêt $\to$ en exécution (élu) ; en exécution $\to$ prêt (fin de quantum ou préemption) ; en exécution $\to$ en attente (demande d'E/S) ; en attente $\to$ <b>prêt</b> (fin d'E/S : jamais directement en exécution) ; en exécution $\to$ terminé.
 
+{/* anim:debut */}
+
+<EtatsDemo />
+
+{/* anim:fin */}
+
 <h2 id="demarrage">5. Démarrage</h2>
 
 À la mise sous tension le processeur démarre à une adresse fixe où se trouve le <b>firmware</b> (BIOS ou UEFI) qui teste le matériel de base (POST) et cherche un périphérique d'amorçage ; le code d'amorçage du MBR (premier secteur) lance le <b>chargeur d'amorçage</b> qui copie le noyau du disque en mémoire. Le noyau (mode noyau) initialise mémoire, ordonnanceur et tables, détecte le matériel et charge les pilotes, monte le système de fichiers racine ; puis (mode utilisateur) lance le premier processus (`init` ou `systemd` sous Linux, `smss` sous Windows), les services et l'ouverture de session.
@@ -137,3 +143,11 @@ Quiz du cours : une instruction privilégiée en mode utilisateur déclenche une
 <Ressource type="cours" href="/pdf/so/cours/ch2-introduction-aux-se.pdf" titre="Cours, chapitre 2 : introduction aux systèmes d'exploitation (37 pages)" />
 
 </Ressources>
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/so/cours/ch2-introduction-aux-se.pdf" titre="Chapitre 2 : introduction aux SE (37 pages)" />
+
+{/* support:fin */}

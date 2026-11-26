@@ -11,6 +11,8 @@
     "start": "npx serve out",
     "lint": "eslint .",
     "check:content": "node scripts/check-mdx.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "test:demos": "node scripts/test-demos.mjs",
     "preview": "next build && node scripts/serve.mjs"
   },
   "dependencies": {

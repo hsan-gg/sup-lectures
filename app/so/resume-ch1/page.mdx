@@ -37,6 +37,12 @@ export const metadata = {
 3. <b>Pile postfixée :</b> nombre : empiler ; opérateur : dépiler deux, calculer, empiler.
 4. <b>E/S :</b> interruption plutôt que scrutation ; DMA pour les gros blocs (une seule interruption).
 
+{/* anim:debut */}
+
+<CycleDemo />
+
+{/* anim:fin */}
+
 <h2 id="pieges">Pièges à éviter</h2>
 
 - CO $\ne$ RI (corrigé du TD 1 à corriger).
@@ -47,6 +53,28 @@ export const metadata = {
 
 <Frequence source="so" themes={["archi"]} />
 
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="https://wdi.centralesupelec.fr/architecture/" titre="CentraleSupélec, Cours d'architecture des ordinateurs (G. Quercini)">Site du cours : circuits, processeur, mémoire, assembleur.</Ressource>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=VCW2Axi6XSc" titre="Architecture de von Neumann (Denis B.)">Présentation courte du modèle de von Neumann.</Ressource>
+
+<Ressource type="simulation" href="https://peterhigginson.co.uk/LMC/" titre="Little Man Computer (P. Higginson)">Simulateur pas à pas du cycle d'exécution d'un processeur simplifié.</Ressource>
+
+<Ressource type="cours" href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/" titre="MIT 6.004 Computation Structures">Cours complet d'architecture (anglais), des portes au processeur.</Ressource>
+
+</Ressources>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="so1" />
+
+{/* support:debut */}
+
+<h2 id="support">Résumés en PDF</h2>
+
+<PdfDoc src="/pdf/so/chapitres/ch1-resume-amir-abbes-p1-1.pdf" titre="Résumé SE (A. Abbes) : ordinateur et système, pages 1 à 1 (1 pages)" />
+
+{/* support:fin */}

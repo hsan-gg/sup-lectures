@@ -7,6 +7,23 @@ export const metadata = {
 
 <p className="sub">Liste double, circulaire, versions récursives.</p>
 
+<h2 id="essentiel">L'essentiel</h2>
+
+- <b>Liste double</b> : `Precedent`, `Info`, `Suivant` ; parcours dans les deux sens ; suppression immédiate d'un maillon d'adresse connue.
+- <b>Liste circulaire</b> : le dernier pointe sur le premier ; arrêt quand on revient au départ (`Répéter … Jusqu'à`) ; avec un pointeur sur le dernier, insertion en tête et en queue en $O(1)$.
+- <b>Récursivité</b> : cas de base `T = Nil`, cas général sur `T^.Suivant`.
+
+```text
+Fonction LongueurRec (Donnée T : Liste) : entier
+Début
+   Si T = Nil Alors
+      Retourner 0
+   Sinon
+      Retourner 1 + LongueurRec(T^.Suivant)
+   Finsi
+Fin
+```
+
 <h2 id="methodes">Méthodes</h2>
 
 1. Double : deux liens à tenir à jour ; suppression directe d'un maillon connu.
@@ -14,12 +31,31 @@ export const metadata = {
 3. Récursif : cas de base `T = Nil`, puis traiter `T` et rappeler sur `T^.Suivant`.
 4. Dessiner la liste avant et après chaque modification.
 
+{/* anim:debut */}
+
+<ListeDemo double algo />
+
+{/* anim:fin */}
+
 <h2 id="pieges">Pièges à éviter</h2>
 
 - Parcourir une liste circulaire avec `Tant que P ≠ Nil`.
 - Oublier `Prec` du successeur (ou `Suivant` du prédécesseur) dans une liste double.
 - Récursivité trop profonde (pile) sur de longues listes.
 
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="https://opendatastructures.org/" titre="Open Data Structures">Livre libre ; chapitre 3 : listes simples et doubles.</Ressource>
+
+<Ressource type="simulation" href="https://visualgo.net/en/list" titre="VisuAlgo, listes doubles">Listes simples et doubles animées.</Ressource>
+
+<Ressource type="cours" href="https://pro.univ-lille.fr/fileadmin/user_upload/pages_pros/francois_boulier/GIS3-SD/support.pdf" titre="Polytech Lille, Structures de données (F. Boulier)">Types abstraits et listes.</Ressource>
+
+</Ressources>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="al8b" />
+

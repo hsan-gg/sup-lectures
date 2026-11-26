@@ -70,6 +70,12 @@ On observe un flux binaire $x$ ; la sortie $z$ doit valoir $1$ quand les trois d
 </table>
 </TableWrap>
 
+{/* anim:debut */}
+
+<Fsm101Demo />
+
+{/* anim:fin */}
+
 <h3 id="mealy">Machine de Mealy (3 états)</h3>
 
 États : A (rien reconnu), B (on a reçu « 1 »), C (on a reçu « 10 »). La sortie vaut $1$ sur la transition de C vers B quand $x=1$ (le dernier $1$ vient d'être lu) : la détection est immédiate, sans état supplémentaire.
@@ -201,3 +207,11 @@ Oublier le `RESET` : l'état initial est alors inconnu (`'U'` en simulation, ét
 <Ressource type="cours" href="/pdf/circuits/atelier/atelier5.pdf" titre="Atelier 5 : détecteur de séquence (Moore et Mealy) sur Basys 3" />
 
 </Ressources>
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/circuits/chapitres/ch5-cours-vhdl-fsm-fpga-p55-87.pdf" titre="Cours : machines à états, pages 55 à 87 (33 pages)" />
+
+{/* support:fin */}

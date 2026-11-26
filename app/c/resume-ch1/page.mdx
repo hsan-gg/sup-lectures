@@ -7,12 +7,27 @@ export const metadata = {
 
 <p className="sub">Types, opérateurs, conditions, boucles, compilation.</p>
 
+<h2 id="essentiel">L'essentiel</h2>
+
+- Un programme : `#include`, fonction `main`, autres fonctions ; `return 0` signale la réussite.
+- Chaîne de production : édition (`.c`), compilation (objet), édition de liens (exécutable), exécution. `gcc -Wall -Wextra -o prog prog.c`.
+- Déclaration `type nom = valeur;` ; noms sensibles à la casse, commençant par une lettre.
+- `y = x++` utilise puis incrémente ; `y = ++x` incrémente puis utilise.
+- Opérateurs : `+ - * / %` ; `== != < <= > >=` ; `&& || !` ; bit à bit `& | ^ ~ << >>`.
+- `while` teste avant le bloc, `do { } while (c);` après ; `for (init; test; maj)` ; ternaire `c ? a : b`.
+
 <h2 id="methodes">Méthodes</h2>
 
 1. `scanf` prend l'<b>adresse</b> (`&x`) ; `printf` prend la valeur.
 2. `7/2` vaut `3` ; convertir avant de diviser : `(double)7/2`.
 3. `while` teste avant, `do…while` après : au moins un tour.
 4. `goto` : sortir de plusieurs boucles imbriquées.
+
+{/* anim:debut */}
+
+<BitsDemo />
+
+{/* anim:fin */}
 
 <h2 id="pieges">Pièges à éviter</h2>
 
@@ -21,6 +36,21 @@ export const metadata = {
 - `unsigned int` : `~a` vaut $2^{32}-1-a$.
 - `=` (affectation) au lieu de `==` (comparaison).
 
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="https://zestedesavoir.com/tutoriels/755/le-langage-c-1/" titre="Zeste de Savoir, Le langage C">Cours libre et complet en français.</Ressource>
+
+<Ressource type="cours" href="https://fr.wikibooks.org/wiki/Programmation_C" titre="Wikilivres, Programmation C">Référence libre en français.</Ressource>
+
+<Ressource type="article" href="https://en.cppreference.com/c" titre="cppreference, référence C">Référence précise du langage et de la bibliothèque standard.</Ressource>
+
+<Ressource type="simulation" href="https://pythontutor.com/c.html" titre="Python Tutor, visualiseur C">Exécution pas à pas avec pile et tas visibles.</Ressource>
+
+</Ressources>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="c1" />
+

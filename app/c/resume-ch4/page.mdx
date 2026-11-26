@@ -1,0 +1,62 @@
+export const metadata = {
+  title: "Résumé du chapitre 4 — Structures",
+  description: "Méthodes, pièges, quiz et cartes.",
+};
+
+# Résumé du chapitre 4 — Structures
+
+<p className="sub">`struct`, `typedef`, `.` et `->`, tableaux de structures.</p>
+
+<h2 id="essentiel">L'essentiel</h2>
+
+- Structure : type regroupant des <b>champs</b> de types quelconques ; `struct point { float x, y; };` (point-virgule obligatoire).
+- `typedef struct point Point;` donne un autre nom au type.
+- Accès : `e.champ` (variable), `p->champ` équivalent à `(*p).champ` (pointeur), `rep[i].champ` (tableau).
+- `Q = P` copie tous les champs ; `P == Q` n'existe pas.
+- Un champ pointeur ne réserve que l'adresse : allouer la chaîne avant d'y écrire.
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Définir le type, `typedef`, puis déclarer.
+2. Variable : `.` ; pointeur : `->`.
+3. Modifier une structure dans une fonction : passer son adresse.
+4. Champs pointeurs : allouer `strlen + 1`, libérer les champs puis la structure.
+
+{/* anim:debut */}
+
+<StructDemo />
+
+{/* anim:fin */}
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Oublier le `;` après l'accolade de la définition.
+- `p->x` sur un pointeur non initialisé.
+- Comparer deux structures avec `==`.
+
+<Lacune>
+
+Aucun sujet d'examen de programmation C dans les sources : la fréquence aux examens est inconnue.
+
+</Lacune>
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="https://beej.us/guide/bgc/html/split/structs.html" titre="Beej's Guide to C : Structs">Structures, accès et passage par pointeur (anglais).</Ressource>
+
+<Ressource type="cours" href="https://perso.liris.cnrs.fr/samba-ndojh.ndiaye/fichiers/Cours_C/coursC.pdf" titre="LIRIS, Initiation au langage C (S. Ndiaye)">Polycopié de 52 pages en français.</Ressource>
+
+<Ressource type="article" href="https://c-faq.com/" titre="comp.lang.c FAQ">Réponses classiques sur pièges (structures, pointeurs).</Ressource>
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="c4" />
+
+<h2 id="cartes">Cartes</h2>
+
+<Flashcards id="c4" />
+

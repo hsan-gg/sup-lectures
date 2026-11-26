@@ -43,6 +43,12 @@ export const metadata = {
 3. <b>Structurel :</b> déclarer le composant, des signaux internes, instancier avec `port map` par nom.
 4. <b>Banc de test :</b> instancier le DUT, générer l'horloge et les stimuli dans des processus, vérifier avec `assert`.
 
+{/* anim:debut */}
+
+<CompteurDemo />
+
+{/* anim:fin */}
+
 <h2 id="astuces">Astuces</h2>
 
 - Associer par nom (`A => sa`) plutôt que par position.
@@ -63,8 +69,20 @@ export const metadata = {
 <Ressource type="simulation" href="https://ghdl.github.io/ghdl/" titre="GHDL">tester les bancs de test du cours.</Ressource>
 <Ressource type="simulation" href="https://www.edaplayground.com/" titre="EDA Playground" />
 
+<Ressource type="simulation" href="https://hdlbits.01xz.net/wiki/Problem_sets" titre="HDLBits, problèmes">Exercices (surtout Verilog : idées à transposer en VHDL).</Ressource>
+
+<Ressource type="cours" href="https://www.doulos.com/knowhow/vhdl/" titre="Doulos, VHDL KnowHow">Guides sur les constructions VHDL.</Ressource>
+
 </Ressources>
 
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="cc4" />
+
+{/* support:debut */}
+
+<h2 id="support">Résumés en PDF</h2>
+
+<PdfDoc src="/pdf/circuits/resumes/vhdl.pdf" titre="Résumé VHDL (Drive, période 1) (2 pages)" />
+
+{/* support:fin */}

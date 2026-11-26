@@ -5,15 +5,49 @@ export const metadata = {
 
 # Chapitre 3 — Processus et ordonnancement
 
-<p className="sub">Le support de cours du Drive ne contient que les chapitres 1 et 2 ; ce chapitre est reconstitué d'après le plan du cours, les TD 2 et 3, les exercices complémentaires et les examens. Tous les diagrammes et moyennes ont été recalculés avec un simulateur.</p>
+<p className="sub">Support officiel « Gestion et ordonnancement des processus » (W. Zemzem, 2026-2027, 44 diapositives), complété par les TD 2 et 3, les exercices complémentaires et les examens. Les diagrammes et moyennes ont été recalculés avec un simulateur.</p>
 
-<h2 id="notions">1. Processus et ordonnancement</h2>
+<h2 id="notions">1. Notions d'ordonnancement</h2>
 
-Un <b>processus</b> est un programme en cours d'exécution (le chapitre 2 donne ses états et son BCP). L'<b>ordonnanceur</b> choisit, parmi les processus prêts, celui qui reçoit le CPU. La <b>commutation de contexte</b> sauvegarde l'état du processus sortant et charge celui du processus entrant ; elle a un coût (supposé nul dans la plupart des exercices). Un ordonnancement est <b>non préemptif</b> (un processus garde le CPU jusqu'à la fin de sa rafale ou une demande d'E/S) ou <b>préemptif</b> (le noyau peut lui retirer le CPU : fin de quantum, arrivée d'un processus plus prioritaire).
+Un <b>processus</b> est un programme en cours d'exécution, décrit par son <b>BCP</b> (états et transitions : [chapitre 2](/so/cours-ch2)). La multiprogrammation met plusieurs processus à l'état prêt pour un seul CPU : le SE doit choisir.
+
+<Def titre="Ordonnanceur et répartiteur">
+
+L'<b>ordonnanceur</b> (<i>scheduler</i>) choisit le prochain processus prêt selon un algorithme. Le <b>répartiteur</b> (<i>dispatcher</i>) lui donne effectivement le CPU : commutation de contexte (sauvegarde et restauration du CO, du PSW et des registres via les BCP), retour en mode utilisateur, reprise à la bonne instruction. Il n'y a commutation que si le processus choisi n'est pas celui qui s'exécutait.
+
+</Def>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Événement</th>
+<th>Sans réquisition</th>
+<th>Avec réquisition</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Terminaison du processus</td><td>oui</td><td>oui</td></tr>
+<tr><td>Blocage (demande d'E/S)</td><td>oui</td><td>oui</td></tr>
+<tr><td>Fin de quantum (horloge)</td><td>non</td><td>oui (algorithmes à quantum)</td></tr>
+<tr><td>Arrivée d'un processus prêt (création, fin d'E/S)</td><td>non, sauf si le CPU est libre</td><td>ordonnanceur consulté ; commutation si le nouveau doit passer devant</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Sans réquisition</b> (non préemptif), le processus élu garde le CPU jusqu'à sa terminaison ou son blocage : FCFS, SJF, priorité. <b>Avec réquisition</b> (préemptif), le SE peut le lui retirer : tourniquet, SRTF, priorité préemptive.
 
 <h3 id="criteres">Critères et formules</h3>
 
-Pour un processus $P_i$ : <b>temps de séjour</b> (temps de rotation, de réponse dans les TD) $T_{séj}=t_{fin}-t_{arrivée}$ ; <b>temps d'attente</b> $T_{att}=T_{séj}-T_{exécution}$ (pour un processus sans E/S) ; moyennes $\text{TSM}=\dfrac1N\sum T_{séj}$ et $\text{TAM}=\dfrac1N\sum T_{att}$ ; <b>taux d'occupation du CPU</b> $=\dfrac{\text{temps CPU utile}}{\text{durée totale}}$. On trace un <b>diagramme de Gantt</b> : une barre par processus et par intervalle d'occupation du CPU.
+$$
+\text{rendement}=\frac{\text{temps CPU effectif}}{\text{temps total}}\times100,\qquad T_{\text{séjour}}=t_{\text{fin}}-t_{\text{arrivée}},
+$$
+
+$$
+T_{\text{attente}}=T_{\text{séjour}}-(\text{durée CPU}+\text{durée d'E/S}).
+$$
+
+Le temps d'attente est le temps cumulé dans la file des prêts ; les moyennes sont notées TSM et TAM. Objectifs : maximiser l'utilisation du CPU, réduire séjour et attente, rester équitable à priorité égale. Conventions du cours : commutation négligée sauf indication, et la <b>plus petite valeur</b> de priorité est la plus prioritaire.
 
 <h2 id="algorithmes">2. Algorithmes</h2>
 
@@ -27,13 +61,70 @@ Pour un processus $P_i$ : <b>temps de séjour</b> (temps de rotation, de répons
 </tr>
 </thead>
 <tbody>
-<tr><td>FCFS (premier arrivé, premier servi)</td><td>ordre d'arrivée, sans préemption</td><td>simple ; <b>effet de convoi</b> : un long processus retarde tous les autres</td></tr>
-<tr><td>SJF (plus court d'abord)</td><td>le plus court temps d'exécution parmi les prêts, sans préemption</td><td>minimise le temps d'attente moyen <b>si tous les travaux sont soumis en même temps</b> ; risque de famine pour les longs</td></tr>
-<tr><td>Priorité fixe</td><td>la plus forte priorité d'abord (un petit numéro = forte priorité dans les TD)</td><td>famine des faibles priorités (remède : vieillissement)</td></tr>
-<tr><td>Tourniquet (Round Robin)</td><td>file FIFO, chaque processus reçoit le CPU pendant au plus un <b>quantum</b> $q$ puis retourne en queue</td><td>équitable, adapté au temps partagé ; quantum trop grand $\to$ FCFS, trop petit $\to$ trop de commutations</td></tr>
+<tr><td>FCFS</td><td>file FIFO, sans réquisition ; après une E/S on retourne en queue</td><td>simple ; <b>effet de convoi</b> : un long processus retarde les courts</td></tr>
+<tr><td>SJF</td><td>plus courte durée estimée, sans réquisition ; égalité : FCFS</td><td>attente moyenne minimale <b>si tous sont prêts au même instant</b> et les durées connues</td></tr>
+<tr><td>SRTF (<i>Shortest Remaining Time First</i>)</td><td>SJF préemptif : plus petit temps restant</td><td>une arrivée plus courte réquisitionne le CPU</td></tr>
+<tr><td>Priorité (avec ou sans réquisition)</td><td>le plus prioritaire d'abord ; égalité : FCFS ou tourniquet</td><td>famine ; remède : <b>vieillissement</b> (priorité dynamique)</td></tr>
+<tr><td>Tourniquet (<i>Round Robin</i>)</td><td>au plus un quantum $Q$ chacun, puis retour en queue</td><td>quantum usuel de $10$ à $100$ ms</td></tr>
 </tbody>
 </table>
 </TableWrap>
+
+{/* anim:debut */}
+
+<OrdonnancementDemo />
+
+{/* anim:fin */}
+
+<h3 id="quantum">Choix du quantum</h3>
+
+Avec $10$ processus prêts et une commutation de $5$ ms : pour $Q=20$ ms le dixième attend $9\times25=225$ ms et $5/25=20\ \%$ du temps est perdu ; pour $Q=500$ ms il attend $9\times505=4545$ ms et la perte tombe à environ $1\ \%$. Trop court : trop de commutations. Trop long : on tend vers FCFS.
+
+<h3 id="exemples-cours">Exemples du cours</h3>
+
+<b>FCFS, effet de convoi</b> ($P1=24$, $P2=3$, $P3=3$ ms) : attentes $0,24,27$, moyenne $17$ ms. <b>SJF</b> sur les mêmes processus : $0,3,6$, moyenne $3$ ms.
+
+<b>Arrivées échelonnées</b> (arrivées $10$ ; $10{,}1$ ; $10{,}25$ et durées $2$ ; $1$ ; $0{,}25$) : TAM $=1{,}55$ en FCFS et $1{,}30$ en SJF.
+
+<b>SRTF</b> : A$(0,5)$, B$(1,2)$, C$(2,5)$, D$(3,3)$ (arrivée, durée). Gantt : A $[0,1]$, B $[1,3]$, D $[3,6]$, A $[6,10]$, C $[10,15]$ ; attentes $5,0,8,0$, TAM $=3{,}25$.
+
+<b>Tourniquet</b> : A$(0;30)$, B$(0{,}2;5)$, C$(0{,}5;2)$.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Quantum</th><th>Fins (A, B, C)</th><th>TSM</th><th>TAM</th></tr>
+</thead>
+<tbody>
+<tr><td>$1$</td><td>$37$ ; $12$ ; $6$</td><td>$18{,}10$</td><td>$5{,}77$</td></tr>
+<tr><td>$10$</td><td>$37$ ; $15$ ; $17$</td><td>$22{,}77$</td><td>$10{,}43$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Priorité statique</b> : (arrivée, durée, priorité) A$(0,10,3)$, B$(0,1,1)$, C$(10,2,2)$, D$(0,1,4)$, E$(0,5,2)$.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Variante</th><th>Gantt</th><th>TSM</th><th>TAM</th></tr>
+</thead>
+<tbody>
+<tr><td>sans réquisition</td><td>B 0-1, E 1-6, A 6-16, C 16-18, D 18-19</td><td>$10$</td><td>$6{,}2$</td></tr>
+<tr><td>avec réquisition</td><td>B 0-1, E 1-6, A 6-10, C 10-12, A 12-18, D 18-19</td><td>$9{,}2$</td><td>$5{,}4$</td></tr>
+<tr><td>réquisition et quantum $4$</td><td>même ordre (E est coupé à $t=5$ puis reprend, seul à sa priorité)</td><td>$9{,}2$</td><td>$5{,}4$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="questions-cours">Questions de fin de cours</h3>
+
+1. Ordonnanceur et répartiteur : le premier choisit, le second donne le CPU.
+2. Même sans réquisition, l'ordonnancement a lieu à la terminaison et au blocage.
+3. FCFS pénalise les courts (convoi) ; SJF, ou SRTF avec arrivées échelonnées, réduit l'attente moyenne.
+4. Quantum trop court : CPU gaspillé en commutations ; trop long : attente proche de FCFS.
+5. La priorité risque la famine ; on l'évite par le vieillissement.
+6. « En exécution » vers « prêt » : fin de quantum ou réquisition par un processus plus prioritaire ou plus court.
 
 <h3 id="exemples">Exemples vérifiés</h3>
 
@@ -112,8 +203,18 @@ Temps de séjour : $A=8$, $B=12-2=10$, $C=9-3{,}5=5{,}5$ ; $\text{TSM}=7{,}83$. 
 
 <Ressources>
 
+<Ressource type="cours" href="/pdf/so/cours/ch3-ordonnancement.pdf" titre="Chapitre 3 officiel : gestion et ordonnancement des processus (44 diapositives)" />
+
 <Ressource type="cours" href="/pdf/so/td/td3-enonce.pdf" titre="TD 3 : processus et ordonnancement (énoncé, 5 pages)" />
 
 <Ressource type="cours" href="/pdf/so/td/complement-ordonnancement-corrige.pdf" titre="Exercices complémentaires corrigés sur l'ordonnancement (7 pages)">issus d'un autre établissement, avec corrigés.</Ressource>
 
 </Ressources>
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/so/cours/ch3-ordonnancement.pdf" titre="Chapitre 3 : ordonnancement (44 pages)" />
+
+{/* support:fin */}

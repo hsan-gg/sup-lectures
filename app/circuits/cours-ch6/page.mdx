@@ -77,6 +77,12 @@ Une <b>LUT</b> (<i>Look-Up Table</i>, table de correspondance) à $n$ entrées e
 - Un slice contient des LUT couplées à des <b>bascules</b> (logique séquentielle), des <b>multiplexeurs</b> à fonctions étendues et des <b>chaînes de retenue</b> (<i>carry</i>) pour les additions rapides. Exemple de la famille citée : $4$ générateurs de fonctions (LUT), $8$ éléments de stockage, $8$ multiplexeurs étendus.
 - La taille des LUT a augmenté d'une génération à l'autre de FPGA (le cours montre cette évolution).
 
+{/* anim:debut */}
+
+<LutDemo />
+
+{/* anim:fin */}
+
 <h3 id="interconnexion">Interconnexion</h3>
 
 Chaque CLB est relié au réseau par des <b>matrices de commutation</b> (<i>switch matrix</i>, plusieurs transistors de commutation par point). Les lignes sont de plusieurs longueurs : lignes simples, <b>lignes doubles</b> (couvrent deux CLB) et <b>lignes longues</b> (traversent tous les CLB) pour les signaux globaux (horloge, remise à zéro). Les outils réalisent le <b>placement</b> (où mettre chaque fonction) puis le <b>routage</b> (quelles connexions utiliser).
@@ -177,3 +183,11 @@ FPGA SRAM : à la mise sous tension, le circuit est <b>vide</b> tant que le bits
 <Ressource type="cours" href="/pdf/circuits/cours/cours-vhdl-fsm-fpga.pdf" titre="Cours : langage VHDL, machines à états, FPGA (septembre 2024)">la partie « FPGA et Xilinx » : architectures, LUT, CLB, DSP, SoPC, outils de CAO.</Ressource>
 
 </Ressources>
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/circuits/chapitres/ch6-cours-vhdl-fsm-fpga-p88-157.pdf" titre="Cours : logique programmable et FPGA, pages 88 à 157 (70 pages)" />
+
+{/* support:fin */}

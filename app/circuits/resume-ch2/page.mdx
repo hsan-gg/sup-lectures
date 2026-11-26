@@ -57,6 +57,12 @@ export const metadata = {
 3. <b>Chronogramme :</b> changer l'état au front actif ; $Q_0$ bascule à chaque front, $Q_1$ tous les deux fronts selon les équations.
 4. <b>Multifonction :</b> déterminer les entrées pour chaque cas de $(a,b)$ puis les regrouper avec $a\oplus b$ et $\overline{a}\,\overline{b}$.
 
+{/* anim:debut */}
+
+<CompteurDemo />
+
+{/* anim:fin */}
+
 <h2 id="astuces">Astuces</h2>
 
 - Quand la bascule garde $0$ : $J=0$, $K$ indifférent ; quand elle garde $1$ : $K=0$, $J$ indifférent.
@@ -78,8 +84,20 @@ export const metadata = {
 
 <Ressource type="article" href="https://fr.wikipedia.org/wiki/Bascule_(circuit_logique)" titre="Wikipédia, Bascule (circuit logique)">D, JK, T et leurs équations.</Ressource>
 
+<Ressource type="video" href="https://www.youtube.com/watch?v=E7yqynq_LIg" titre="Logique séquentielle : les bascules (E. Elkacem)">Cours sur les bascules.</Ressource>
+
+<Ressource type="simulation" href="https://circuitverse.org/" titre="CircuitVerse">Simulateur logique en ligne.</Ressource>
+
 </Ressources>
 
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="cc2" />
+
+{/* support:debut */}
+
+<h2 id="support">Résumés en PDF</h2>
+
+<PdfDoc src="/pdf/circuits/resumes/sequentiel.pdf" titre="Résumé de logique séquentielle (Drive partagé) (6 pages)" />
+
+{/* support:fin */}

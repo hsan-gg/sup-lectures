@@ -35,6 +35,12 @@ Séjour $=t_{fin}-t_{arrivée}$ ; attente $=$ séjour $-$ exécution ; occupatio
 3. À la fin d'un quantum, ne suspendre que si la file des prêts n'est pas vide.
 4. Contrôler : la somme des durées CPU doit égaler le temps d'occupation total.
 
+{/* anim:debut */}
+
+<OrdonnancementDemo />
+
+{/* anim:fin */}
+
 <h2 id="pieges">Pièges à éviter</h2>
 
 - Fin d'E/S : le processus retourne dans la file des prêts, pas sur le CPU.
@@ -45,6 +51,28 @@ Séjour $=t_{fin}-t_{arrivée}$ ; attente $=$ séjour $-$ exécution ; occupatio
 
 <Frequence source="so" themes={["sched"]} />
 
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="cours" href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf" titre="OSTEP, CPU Scheduling">FIFO, SJF, STCF, tourniquet avec exemples chiffrés (anglais).</Ressource>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=3EwlUKMaOS4" titre="Cours ordonnancement FIFO et tourniquet (Dr N. Toubaline)">Déroulé d'ordonnancements FIFO et tourniquet.</Ressource>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=a_YAtFTjuTk" titre="Cours ordonnancement SJF et SRTF (Dr N. Toubaline)">Déroulé d'ordonnancements SJF et SRTF.</Ressource>
+
+<Ressource type="simulation" href="https://process-scheduling-solver.boonsuen.com/" titre="Process Scheduling Solver">Calcule diagramme de Gantt et temps d'attente pour vérifier un TD.</Ressource>
+
+</Ressources>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="so3" />
+
+{/* support:debut */}
+
+<h2 id="support">Résumés en PDF</h2>
+
+<PdfDoc src="/pdf/so/chapitres/ch3-resume-amir-abbes-p2-2.pdf" titre="Résumé SE (A. Abbes) : gestion des processus, pages 2 à 2 (1 pages)" />
+
+{/* support:fin */}

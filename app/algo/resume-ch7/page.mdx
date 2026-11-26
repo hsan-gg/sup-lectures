@@ -7,12 +7,26 @@ export const metadata = {
 
 <p className="sub">Adresse, déréférencement, allocation.</p>
 
+<h2 id="essentiel">L'essentiel</h2>
+
+- <b>Pointeur</b> : variable contenant l'adresse d'une autre variable, typé : `p : ^entier`.
+- Initialiser : `p ← Nil`, `p ← @a` ou `Allouer(p)` ; sinon pointeur pendant. `p^` désigne la valeur pointée.
+- Mémoire : text (code), data (globales, statiques), pile (locales, paramètres), tas (variables allouées, à libérer par `Libérer`).
+- `Allouer` n'initialise pas la valeur ; après `Libérer(p)`, mettre `p ← Nil`.
+- `p + k` avance de $k$ éléments ; `T[i]` correspond au contenu à l'adresse `T + i`.
+
 <h2 id="methodes">Méthodes</h2>
 
 1. `Nil` à l'initialisation ; `@x` pour l'adresse ; `p^` pour la valeur pointée.
 2. `Allouer` crée dans le tas, `Libérer` rend la zone.
 3. Pile : variables locales ; tas : variables dynamiques ; data : globales ; text : code.
 4. Arithmétique : $p+k$ avance de $k$ éléments.
+
+{/* anim:debut */}
+
+<PointeurDemo algo />
+
+{/* anim:fin */}
 
 <h2 id="pieges">Pièges à éviter</h2>
 
@@ -21,6 +35,19 @@ export const metadata = {
 - Confondre `Nil` et libérer.
 - Utiliser une zone après `Libérer`.
 
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=adnyaD1bVR4" titre="Langage C-8 : pointeurs et passage par adresse (Hassan El Bahi)">Pointeurs et arithmétique ; exemples en C.</Ressource>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=h-HBipu_1P0" titre="Introduction to pointers (mycodeschool)">Introduction visuelle (anglais).</Ressource>
+
+<Ressource type="simulation" href="https://pythontutor.com/c.html" titre="Python Tutor, visualiseur C">Voir les pointeurs en mémoire.</Ressource>
+
+</Ressources>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <Quiz id="al7" />
+

@@ -1,0 +1,74 @@
+export const metadata = {
+  title: "Résumé du chapitre 5 — Listes chaînées",
+  description: "Méthodes, pièges, quiz et cartes.",
+};
+
+# Résumé du chapitre 5 — Listes chaînées
+
+<p className="sub">Cellules, tête, insertion, suppression, liste double.</p>
+
+<h2 id="essentiel">L'essentiel</h2>
+
+- Liste chaînée : cellules (donnée, `suivant`) ; tête `L` ; dernier `suivant == NULL` ; liste double : `precedent` en plus.
+- Tableau : accès direct, décalages à l'insertion. Liste : accès séquentiel, insertion en modifiant les liens.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Opération</th><th>Coût</th></tr>
+</thead>
+<tbody>
+<tr><td>insertion en tête</td><td>$O(1)$</td></tr>
+<tr><td>insertion en queue sans pointeur de queue</td><td>$O(n)$</td></tr>
+<tr><td>insertion en queue avec pointeur de queue</td><td>$O(1)$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+- Insérer entre deux cellules d'une liste double : quatre affectations.
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Toujours traiter la liste vide.
+2. Retourner la nouvelle tête (ou passer `**L`).
+3. Suppression : relier, puis `free`.
+4. Liste double : mettre à jour les liens dans les deux sens.
+
+{/* anim:debut */}
+
+<ListeDemo />
+
+{/* anim:fin */}
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Utiliser `p->suivant` après `free(p)`.
+- Perdre la tête en parcourant avec `L` au lieu de `p`.
+- Oublier de tester `NULL` avant de lire `precedent->suivant`.
+
+<Lacune>
+
+Aucun sujet d'examen de programmation C dans les sources : la fréquence aux examens est inconnue.
+
+</Lacune>
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="simulation" href="https://visualgo.net/en/list" titre="VisuAlgo, listes chaînées, piles, files">Animations d'insertion et suppression.</Ressource>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=ps_5YNZMagE" titre="Liste simplement chaînée en C (Hassan El Bahi, en darija)">Création d'une liste en C.</Ressource>
+
+<Ressource type="cours" href="https://pro.univ-lille.fr/fileadmin/user_upload/pages_pros/francois_boulier/GIS3-SD/support.pdf" titre="Polytech Lille, Structures de données (F. Boulier)">Allocation, types abstraits, listes en C.</Ressource>
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<Quiz id="c5" />
+
+<h2 id="cartes">Cartes</h2>
+
+<Flashcards id="c5" />
+

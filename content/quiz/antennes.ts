@@ -240,10 +240,10 @@ export const antennesQuiz: Record<string, QuizData> = {
       },
       {
         kind: "application",
-        q: r`Une liaison reçoit $-40{,}2$ dBm sans pluie. Avec $20$ dB de pluie et une sensibilité de $-80$ dBm :`,
-        choices: [r`le lien est coupé`, r`la marge est de $40$ dB`, r`on ne peut pas conclure`, r`le lien est maintenu (marge $19{,}8$ dB)`],
+        q: r`Une liaison reçoit $-40{,}3$ dBm sans pluie. Avec $20$ dB de pluie et une sensibilité de $-80$ dBm :`,
+        choices: [r`le lien est coupé`, r`la marge est de $40$ dB`, r`on ne peut pas conclure`, r`le lien est maintenu (marge $19{,}7$ dB)`],
         answer: 3,
-        explain: r`$-40{,}2-20=-60{,}2$ dBm, supérieur à $-80$ dBm.`,
+        explain: r`$-40{,}3-20=-60{,}3$ dBm, supérieur à $-80$ dBm.`,
       },
     ],
   },

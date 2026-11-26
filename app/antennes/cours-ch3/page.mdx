@@ -5,7 +5,7 @@ export const metadata = {
 
 # Chapitre 3 — Réseaux d'antennes
 
-<p className="sub">Un <b>réseau</b> est un ensemble d'éléments rayonnants arrangés géométriquement (forme) et électriquement (alimentation : amplitudes et phases). Chapitre reconstitué d'après le TD 3 et les examens ; les résultats numériques ont été recalculés.</p>
+<p className="sub">Un <b>réseau</b> est un ensemble d'éléments rayonnants arrangés géométriquement (forme) et électriquement (alimentation : amplitudes et phases). Chapitre d'abord reconstitué d'après le TD 3 et les examens, puis confronté aux diapositives de 2020 (R. Barrak, partie 4 ; F. Choubani, chapitre 4) et complété ; les résultats numériques ont été recalculés.</p>
 
 <h2 id="deux-sources">1. Deux sources isotropes</h2>
 
@@ -29,13 +29,19 @@ Le diagramme en champ est donc $|\cos(\psi/2)|$.
 </thead>
 <tbody>
 <tr><td>$\lambda/2$</td><td>$0$</td><td>$\left|\cos\left(\frac\pi2\cos\theta\right)\right|$ : maximum à $\theta=90^{\circ}$, nuls sur l'axe</td><td>$60^{\circ}$</td></tr>
-<tr><td>$\lambda/4$</td><td>$0$</td><td>$\left|\cos\left(\frac\pi4\cos\theta\right)\right|$ : maximum à $90^{\circ}$, pas de nul</td><td>$90^{\circ}$</td></tr>
+<tr><td>$\lambda/4$</td><td>$0$</td><td>$\left|\cos\left(\frac\pi4\cos\theta\right)\right|$ : maximum à $90^{\circ}$, pas de nul</td><td>$180^{\circ}$ (mi-puissance atteinte seulement sur l'axe)</td></tr>
 <tr><td>$\lambda$</td><td>$0$</td><td>$\left|\cos(\pi\cos\theta)\right|$ : plusieurs maximums</td><td>$29^{\circ}$ (lobe à $90^{\circ}$)</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
 Plus $d$ est grand, plus les lobes sont étroits, mais des lobes de réseau (maximums supplémentaires) apparaissent dès que $d\ge\lambda$.
+
+<Note>
+
+Convention des diapositives : $\theta$ est mesuré à partir de la <b>normale</b> à l'alignement ($\psi=kd\sin\theta+\varphi$), et les deux sources y sont séparées de $2d$ avec un déphasage $\varphi$ entre elles : $|E|=|\cos(kd\sin\theta-\varphi/2)|$. Trois cas à connaître : en phase, maximum transversal (ouverture $60^{\circ}$ pour $2d=\lambda/2$) ; en opposition, $|\sin(kd\sin\theta)|$, toujours un zéro dans la direction normale (ouverture $120^{\circ}$ pour $2d=\lambda/2$) ; en quadrature avec $2d=\lambda/4$, <b>cardioïde</b> : maximum d'un côté de l'axe (vers la source en retard), zéro à l'opposé, ouverture $180^{\circ}$.
+
+</Note>
 
 <h2 id="multiplication">2. Principe de multiplication des diagrammes</h2>
 
@@ -69,6 +75,12 @@ $$
 - <b>Lobes secondaires :</b> le premier est à environ $-13{,}26$ dB du lobe principal quand $N$ est grand (sinus cardinal) ; vérifié : $-11{,}3$ dB pour $N=4$, $-12{,}4$ dB pour $N=6$, $-13{,}0$ dB pour $N=11$. Pour les réduire : <b>pondérer les amplitudes</b> (Chebyshev, binomial) au prix d'un lobe principal plus large.
 - <b>Gain :</b> $N$ sources isotropes équiphases espacées de $\lambda/2$ ont une directivité $D=N$ (vérifié pour $N=4,6,11,20$). $N$ éléments identiques de gain $G_e$ alimentés en phase et en amplitude égales donnent $G=N\,G_e$ : $8$ éléments de $8$ dBi donnent $8+10\log8=17$ dBi.
 
+{/* anim:debut */}
+
+<ReseauDemo />
+
+{/* anim:fin */}
+
 <h3 id="n-sources">Dimensionner un alignement (examens 2024 et TD 3)</h3>
 
 Cahier des charges : $f=10$ GHz ($\lambda=3$ cm), ouverture $10^{\circ}$, sources espacées de $\lambda/2=1{,}5$ cm, en phase.
@@ -89,9 +101,44 @@ $$
 
 C'est le diagramme du dipôle multiplié par le facteur de réseau à $4$ sources $\propto\cos(u/2)\cos(u)$ avec $u=kS\cos\theta=1{,}64\pi\cos\theta$. Résultats vérifiés : longueur totale $3S+\lambda/2=2{,}96\lambda=0{,}987$ m à $900$ MHz ; directivité $D=6{,}64$ ($8{,}2$ dBi) ; diagramme omnidirectionnel dans le plan horizontal (symétrie de révolution autour de l'axe), directif dans le plan vertical (lobe étroit, d'où son usage possible en station de base de réseau cellulaire). Pour <b>incliner</b> le faisceau de $-8^{\circ}$ par rapport à l'horizontale (éviter de rayonner vers le ciel), on prend $\theta_0=98^{\circ}$ (axe vertical) : $\varphi=-kS\cos98^{\circ}=+41{,}1^{\circ}$ (le signe dépend de la convention d'avance de phase).
 
+Ordres de grandeur donnés par le cours pour des dipôles demi-onde :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Nombre d'antennes</th><th>2</th><th>3</th><th>4</th></tr>
+</thead>
+<tbody>
+<tr><td>Gain, dipôles colinéaires (dB)</td><td>$1{,}9$</td><td>$3{,}2$</td><td>$4{,}3$</td></tr>
+<tr><td>Gain, dipôles parallèles (dB)</td><td>$4$</td><td>$5$</td><td>$6$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+(le support ne précise ni la référence de ces gains ni l'espacement).
+
 <h2 id="plan-masse">5. Dipôle devant un plan de masse</h2>
 
 Un dipôle à la distance $d$ d'un plan conducteur parfait équivaut, par la méthode des images, à deux dipôles de même nature alimentés avec un déphasage $\pi$ et distants de $2d$ : $F=2j\sin(kd\cos\alpha)$ où $\alpha$ est l'angle par rapport à la normale au plan, pour un dipôle parallèle au plan. Pour $d=\lambda/8$, le lobe se concentre du côté opposé au plan ; pour $d=\lambda/4$ le gain dans la direction normale est maximal ($\sin(\pi/2)=1$).
+
+<h2 id="yagi">6. Éléments parasites et antenne Yagi-Uda</h2>
+
+Un conducteur non alimenté (<b>parasite</b>) placé près d'une antenne alimentée (<b>pilote</b>) est le siège d'un courant induit, ce qui rend l'ensemble directif. Un parasite un peu <b>plus long</b> que $\lambda/2$ (inductif) agit en <b>réflecteur</b> ; un parasite un peu <b>plus court</b> (capacitif) agit en <b>directeur</b> : le rayonnement est favorisé de son côté. La Yagi associe un pilote (souvent un dipôle replié), un réflecteur et plusieurs directeurs ; les parasites augmentent le gain mais réduisent la résistance de rayonnement du pilote et la bande passante.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Élément</th><th>Longueur</th><th>Espacement</th></tr>
+</thead>
+<tbody>
+<tr><td>Réflecteur</td><td>$0{,}5$ à $0{,}525\,\lambda$</td><td>$0{,}2$ à $0{,}25\,\lambda$ du pilote</td></tr>
+<tr><td>Pilote</td><td>$0{,}47$ à $0{,}49\,\lambda$</td><td></td></tr>
+<tr><td>Directeurs</td><td>$0{,}4$ à $0{,}45\,\lambda$</td><td>$0{,}3$ à $0{,}4\,\lambda$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Exemple du cours (UHF) : dipôle replié, un réflecteur et trois directeurs, gain $12$ dB, ouverture $70^{\circ}$. Le <b>beamforming</b> pilote les amplitudes et les phases d'un réseau pour orienter le lobe principal vers l'utilisateur et placer des zéros vers les brouilleurs.
 
 <Piege>
 
@@ -116,3 +163,17 @@ Ne pas confondre l'angle par rapport à <b>l'axe du réseau</b> ($\cos\theta$) e
 <Ressource type="cours" href="/pdf/antennes/td/td3-corrige.pdf" titre="TD 3 corrigé (22 pages)">deux sources, dipôles colinéaires, alignement uniforme à 10 GHz.</Ressource>
 
 </Ressources>
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/antennes/cours/rb4-reseaux.pdf" titre="R. Barrak 2020, alignements et réseaux (18 pages)" />
+
+<PdfDoc src="/pdf/antennes/cours/fc4-reseaux.pdf" titre="F. Choubani 2020, groupement d'antennes (17 pages)" />
+
+<PdfDoc src="/pdf/antennes/td/td3-corrige.pdf" titre="TD 3 corrigé (22 pages)" />
+
+<PdfDoc src="/pdf/antennes/resume/resume-manuscrit.pdf" titre="Résumé manuscrit (22 pages)" />
+
+{/* support:fin */}

@@ -5,7 +5,7 @@ export const metadata = {
 
 # Chapitre 4 — Bilan de liaison radio
 
-<p className="sub">Du émetteur au récepteur : puissance rayonnée, PIRE, champ à distance, affaiblissement, puissance reçue et marge. Reconstitué d'après les examens du Drive ; chaque exemple chiffré a été recalculé.</p>
+<p className="sub">Du émetteur au récepteur : puissance rayonnée, PIRE, champ à distance, affaiblissement, puissance reçue et marge. Chapitre d'abord reconstitué d'après les examens, puis confronté aux diapositives de 2020 (R. Barrak, partie 5 ; F. Choubani, chapitre 5) et complété ; les exemples chiffrés ont été recalculés. Les modèles de propagation indoor et outdoor ne sont pas repris.</p>
 
 <h2 id="pire">1. Puissance rayonnée et PIRE</h2>
 
@@ -14,6 +14,12 @@ export const metadata = {
 - <b>Densité de puissance</b> à la distance $r$ dans la direction du maximum : $S=\dfrac{\text{PIRE}}{4\pi r^2}$. <b>Champ efficace</b> : $E=\sqrt{\eta S}=\dfrac{\sqrt{30\,\text{PIRE}}}{r}$ ; champ magnétique $H=E/\eta$.
 
 Exemple (examens 2022 et 2025) : un point d'accès Wi-Fi émet $13$ dBm ($20$ mW) avec une antenne de $8$ dBi ($6{,}31$) : à $10$ m, $S=\dfrac{0{,}02\times6{,}31}{4\pi\cdot100}=1{,}0\times10^{-4}$ W/m², $E=0{,}194$ V/m, $H=E/377=0{,}515$ mA/m, soit $-5{,}76$ dB(mA/m) ($54{,}2$ dB$\mu$A/m) : la réponse « $-5{,}7$ dBmA/m ».
+
+<Piege>
+
+<b>Crête ou efficace ?</b> $E=\sqrt{30\,\text{PIRE}}/r$ donne la valeur <b>efficace</b> ($S=E^2/\eta$). Les diapositives et leur exercice utilisent l'<b>amplitude</b> : $E=\sqrt{60\,\text{PIRE}}/r$ et $S=E^2/(2\eta)$, d'où $A_e=\dfrac{240\pi\,P_r}{E^2}$. Dire laquelle on calcule.
+
+</Piege>
 
 <h2 id="friis">2. Équation de Friis</h2>
 
@@ -38,9 +44,46 @@ Le terme de pluie s'exprime en dB/km et se multiplie par la <b>longueur de la li
 
 </Piege>
 
+{/* anim:debut */}
+
+<LiaisonDemo />
+
+{/* anim:fin */}
+
+<h3 id="reception">Antenne en réception</h3>
+
+Surface effective maximale d'un doublet sans pertes : $A_{em}=\dfrac{3\lambda^2}{8\pi}=\dfrac{\lambda^2}{4\pi}\times1{,}5$. Avec les deux désadaptations et la polarisation, la formule de Friis devient
+
+$$
+\frac{P_r}{P_t}=\eta_t\,\eta_r\,(1-|\Gamma_t|^2)(1-|\Gamma_r|^2)\left(\frac{\lambda}{4\pi r}\right)^2D_t\,D_r\,|\hat\rho_t\cdot\hat\rho_r|^2 .
+$$
+
+À l'adaptation conjuguée, la source ne peut délivrer à l'antenne que la puissance disponible $\dfrac{|V_g|^2}{8(R_r+R_p)}$ ; la même puissance est dissipée dans la résistance interne du générateur. Pour un fil en haute fréquence, la résistance de pertes vaut $R_p=\dfrac{l}{C}R_s$ avec $R_s=\sqrt{\omega\mu_0/(2\sigma)}$ ($C$ : périmètre de la section).
+
+<h3 id="deux-rayons">Modèle à deux rayons</h3>
+
+Sur un sol plan, le récepteur reçoit le trajet direct (longueur $r_1$) et le trajet réfléchi (longueur $r_2$, comme s'il venait de l'image de l'émettrice). Pour deux antennes isotropes de hauteurs $h_1$ et $h_2$ distantes horizontalement de $R$ :
+
+$$
+P_r=P_t\left(\frac{\lambda}{4\pi}\right)^2\left|\frac{e^{-jkr_1}}{r_1}+\Gamma(\theta)\,\frac{e^{-jkr_2}}{r_2}\right|^2,\qquad
+\Gamma(\theta)=\frac{\cos\theta-a\sqrt{\varepsilon_r-\sin^2\theta}}{\cos\theta+a\sqrt{\varepsilon_r-\sin^2\theta}},
+$$
+
+avec $\theta=90^{\circ}-\alpha$ l'angle d'incidence ($\alpha$ : angle rasant), $a=1/\varepsilon_r$ en polarisation verticale (TM) et $a=1$ en polarisation horizontale (TE). Géométriquement, $r_1=\sqrt{R^2+(h_1-h_2)^2}$ et $r_2=\sqrt{R^2+(h_1+h_2)^2}$.
+
+<h3 id="bruit">Bruit capté et facteur de mérite</h3>
+
+La puissance de bruit à la sortie de l'antenne est $P_N=k\,T_{ant}\,B$ ($k=1{,}38\times10^{-23}$ J/K). La température d'antenne moyenne la température de l'environnement pondérée par le diagramme : $T_{ant}=\dfrac{1}{4\pi}\displaystyle\int G\,T_{env}\,d\Omega$ (antenne sans pertes). Ordres de grandeur : sol et eau $290$ K, antenne terrestre $190$ K, antenne spatiale $20$ K. Une station de réception se juge par son <b>facteur de mérite</b> $G_r/T$.
+
 <h2 id="exemples">3. Exemples d'examens</h2>
 
-<b>Examen 2025 : Yagi de $6$ dBd à $900$ MHz, antenne parabolique de $1$ m, $2$ km.</b> $G=6+2{,}15=8{,}15$ dBi. Émetteur $2$ W $=33$ dBm ; câble de $2$ m à $0{,}5$ dB/m : $-1$ dB ; désadaptation ($55\ \Omega$ sur $75\ \Omega$) : $|\Gamma|=0{,}154$, $-0{,}10$ dB. Puissance rayonnée : $33-1-0{,}1=31{,}9$ dBm ; PIRE $=31{,}9+8{,}15=40$ dBm $=10$ W (« montrer que la PIRE est égale à $40$ dBm » : vérifié, $40{,}06$). Densité à $2$ km : $S=\dfrac{10}{4\pi\,(2000)^2}=2{,}0\times10^{-7}$ W/m². Surface de la parabole : $A_e=0{,}6\times\dfrac{\pi\cdot1^2}{4}=0{,}471$ m². Puissance reçue : $S\,A_e=9{,}5\times10^{-8}$ W $=-40{,}2$ dBm. Sous l'averse ($10$ dB/km $\times2$ km $=20$ dB) : $-60{,}2$ dBm, supérieure à la sensibilité $-80$ dBm : <b>le lien est maintenu</b> (marge $19{,}8$ dB).
+<Note>
+
+<b>Exercice du cours :</b> $900$ MHz, $10$ W fournis, gain $17$ dBi, pertes en ligne $7$ dB, distance $12{,}7$ km, champ mesuré $23{,}5$ dB$\mu$V/m, puissance reçue $-100$ dBm. $\text{PIRE}=40+17-7=50$ dBm $=100$ W ; champ en espace libre (amplitude) $\sqrt{60\times100}/12700=6{,}1$ mV/m $=75{,}7$ dB$\mu$V/m ; affaiblissement supplémentaire $75{,}7-23{,}5=52{,}2$ dB ; $A_e=240\pi P_r/E^2=0{,}34$ m² avec le champ mesuré (le support donne $0{,}33$ m² et écrit « dBV/m » pour dB$\mu$V/m) ; $G_r=4\pi A_e/\lambda^2\approx38$, soit $15{,}8$ dB (support : $15{,}7$).
+
+</Note>
+
+<b>Examen 2025 : Yagi de $6$ dBd à $900$ MHz, antenne parabolique de $1$ m, $2$ km.</b> $G=6+2{,}15=8{,}15$ dBi. Émetteur $2$ W $=33$ dBm ; câble de $2$ m à $0{,}5$ dB/m : $-1$ dB ; désadaptation ($55\ \Omega$ sur $75\ \Omega$) : $|\Gamma|=0{,}154$, $-0{,}10$ dB. Puissance rayonnée : $33-1-0{,}1=31{,}9$ dBm ; PIRE $=31{,}9+8{,}15=40$ dBm $=10$ W (« montrer que la PIRE est égale à $40$ dBm » : vérifié, $40{,}06$). Densité à $2$ km : $S=\dfrac{10}{4\pi\,(2000)^2}=2{,}0\times10^{-7}$ W/m². Surface de la parabole : $A_e=0{,}6\times\dfrac{\pi\cdot1^2}{4}=0{,}471$ m². Puissance reçue : $S\,A_e=9{,}4\times10^{-8}$ W $=-40{,}3$ dBm. Sous l'averse ($10$ dB/km $\times2$ km $=20$ dB) : $-60{,}3$ dBm, supérieure à la sensibilité $-80$ dBm : <b>le lien est maintenu</b> (marge $19{,}7$ dB).
 
 <b>Examen 2021 : liaison en bande X, $10$ GHz, $10$ km, gains $27$ et $30$ dBi, $|\Gamma_r|=0{,}2$.</b> $\lambda=3$ cm. (1) Antenne à ouverture circulaire : $G=\eta_a(\pi d/\lambda)^2\Rightarrow d=\dfrac\lambda\pi\sqrt{G/\eta_a}=0{,}276$ m pour $G=27$ dBi et $\eta_a=0{,}6$. (2) $P_t=2$ W : $S=\dfrac{P_tG_t}{4\pi r^2}=8{,}0\times10^{-7}$ W/m², $E=\sqrt{\eta S}=17{,}3$ mV/m ; $P_r=P_tG_tG_r\left(\dfrac{\lambda}{4\pi r}\right)^2(1-0{,}2^2)=-42{,}6$ dBm. (3) Pluie de $6$ dB/km $\times10$ km $=60$ dB : $-102{,}6$ dBm, inférieure à $-80$ dBm : <b>le lien ne fonctionne plus</b>.
 
@@ -69,3 +112,17 @@ Source isotrope : $S=\dfrac{P}{4\pi r^2}$. TD 1, exercice 3 : $E_{eff}=5$ V/m à
 <Ressource type="cours" href="/pdf/antennes/td/td1-corrige.pdf" titre="TD 1 corrigé : densité de puissance et directivité" />
 
 </Ressources>
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/antennes/cours/rb5-bilan.pdf" titre="R. Barrak 2020, bilan de liaison (11 pages)" />
+
+<PdfDoc src="/pdf/antennes/cours/fc5-emission-reception.pdf" titre="F. Choubani 2020, émission et réception (28 pages)" />
+
+<PdfDoc src="/pdf/antennes/resume/astuces.pdf" titre="Astuces manuscrites (8 pages)" />
+
+<PdfDoc src="/pdf/antennes/resume/resume-manuscrit.pdf" titre="Résumé manuscrit (22 pages)" />
+
+{/* support:fin */}
