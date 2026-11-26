@@ -1,3 +1,5 @@
+import { subjectsP1, tilesP1 } from "@/lib/nav-p1";
+
 export type NavPage = {
   /** chemin complet, sans extension (ex. "/signal/cours-ch1") */
   href: string;
@@ -42,6 +44,7 @@ export const signal: Subject = {
     { href: "/signal/exam-2013", label: "2013", title: "Examen 2013", group: "Examens" },
     { href: "/signal/exam-hatem", label: "Hatem", title: "Examen de H. Boujemaa (page 2)", group: "Examens" },
     { href: "/signal/exam-2012", label: "2012", title: "Examen 2012", group: "Examens" },
+    { href: "/signal/documents", label: "Documents de Hatem", title: "Documents de H. Boujemaa", group: "Cours" },
     { href: "/signal/resume", label: "Vue d'ensemble et statistiques", title: "Résumés et statistiques d'examens", group: "Résumés" },
     { href: "/signal/resume-ch1", label: "Ch. 1 — Introduction", title: "Résumé du chapitre 1", group: "Résumés" },
     { href: "/signal/resume-ch2", label: "Ch. 2 — Signaux continus", title: "Résumé du chapitre 2", group: "Résumés" },
@@ -195,6 +198,7 @@ export const antennes: Subject = {
     { href: "/antennes/exam-2017", label: "2017", title: "Examen du 22 mai 2017", group: "Examens" },
     { href: "/antennes/exam-2016", label: "2016", title: "Examen 2016", group: "Examens" },
     { href: "/antennes/resume", label: "Vue d'ensemble et statistiques", title: "Résumés et statistiques d'examens", group: "Résumés" },
+    { href: "/antennes/astuces", label: "Astuces et formules", title: "Astuces et formules d'examen", group: "Résumés" },
     { href: "/antennes/resume-ch1", label: "Ch. 1", title: "Résumé du chapitre 1", group: "Résumés" },
     { href: "/antennes/resume-ch2", label: "Ch. 2", title: "Résumé du chapitre 2", group: "Résumés" },
     { href: "/antennes/resume-ch3", label: "Ch. 3", title: "Résumé du chapitre 3", group: "Résumés" },
@@ -237,12 +241,18 @@ export const cprog: Subject = {
     { href: "/c/cours-ch1", label: "Ch. 1 — Les bases", title: "Ch. 1 — Les bases du C", group: "Cours", track: true },
     { href: "/c/cours-ch2", label: "Ch. 2 — Tableaux, chaînes", title: "Ch. 2 — Tableaux, chaînes et fonctions", group: "Cours", track: true },
     { href: "/c/cours-ch3", label: "Ch. 3 — Pointeurs", title: "Ch. 3 — Pointeurs et mémoire dynamique", group: "Cours", track: true },
+    { href: "/c/cours-ch4", label: "Ch. 4 — Structures", title: "Ch. 4 — Les structures", group: "Cours", track: true },
+    { href: "/c/cours-ch5", label: "Ch. 5 — Listes", title: "Ch. 5 — Les listes chaînées", group: "Cours", track: true },
+    { href: "/c/cours-ch6", label: "Ch. 6 — Piles et files", title: "Ch. 6 — Les piles et les files", group: "Cours", track: true },
     { href: "/c/pb1", label: "Problème 1", title: "Problème 1 — Code de Hamming étendu", group: "TD" },
     { href: "/c/pb2", label: "Problème 2", title: "Problème 2 — Tableau de mots dynamique", group: "TD" },
     { href: "/c/resume", label: "Vue d'ensemble", title: "Résumés", group: "Résumés" },
     { href: "/c/resume-ch1", label: "Ch. 1", title: "Résumé du chapitre 1", group: "Résumés" },
     { href: "/c/resume-ch2", label: "Ch. 2", title: "Résumé du chapitre 2", group: "Résumés" },
     { href: "/c/resume-ch3", label: "Ch. 3", title: "Résumé du chapitre 3", group: "Résumés" },
+    { href: "/c/resume-ch4", label: "Ch. 4", title: "Résumé du chapitre 4", group: "Résumés" },
+    { href: "/c/resume-ch5", label: "Ch. 5", title: "Résumé du chapitre 5", group: "Résumés" },
+    { href: "/c/resume-ch6", label: "Ch. 6", title: "Résumé du chapitre 6", group: "Résumés" },
   ],
 };
 
@@ -289,7 +299,7 @@ export const anglais: Subject = {
   ],
 };
 
-export const subjects: Subject[] = [signal, proba, ip, cisco, circuits, antennes, so, cprog, algo, anglais];
+export const subjects: Subject[] = [signal, proba, ip, cisco, circuits, antennes, so, cprog, algo, anglais, ...subjectsP1];
 
 export type Period = {
   id: string;
@@ -299,7 +309,7 @@ export type Period = {
 
 /** Un `slug` indique une matière disponible ; sans slug, la tuile est « bientôt ». */
 export const periods: Period[] = [
-  { id: "s1p1", label: "S1 · P1", subjects: [] },
+  { id: "s1p1", label: "S1 · P1", subjects: tilesP1 },
   {
     id: "s1p2",
     label: "S1 · P2",
