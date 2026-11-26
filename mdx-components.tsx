@@ -34,8 +34,38 @@ import { AutocorrDemo } from "@/components/demos/AutocorrDemo";
 import { FourierDemo } from "@/components/demos/FourierDemo";
 import { DftDemo } from "@/components/demos/DftDemo";
 import { QuantizerDemo } from "@/components/demos/QuantizerDemo";
+import { BitsDemo, TableauDemo, PointeurDemo, StructDemo, ListeDemo, PileFileDemo, ArbreDemo, DijkstraDemo } from "@/components/demos/structures";
+import { CycleDemo, EtatsDemo, OrdonnancementDemo, PaginationDemo, SousReseauDemo } from "@/components/demos/systemes";
+import { DiagrammeDemo, ReseauDemo, LiaisonDemo } from "@/components/demos/ondes";
+import { ConvergenceDemo, TrajectoireDemo, PoissonDemo, MarkovDemo } from "@/components/demos/aleatoire";
+import { KarnaughDemo, CompteurDemo, Fsm101Demo, AdditionneurDemo, LutDemo } from "@/components/demos/logique";
 
 const components: MDXComponents = {
+  BitsDemo,
+  TableauDemo,
+  PointeurDemo,
+  StructDemo,
+  ListeDemo,
+  PileFileDemo,
+  ArbreDemo,
+  DijkstraDemo,
+  CycleDemo,
+  EtatsDemo,
+  OrdonnancementDemo,
+  PaginationDemo,
+  SousReseauDemo,
+  DiagrammeDemo,
+  ReseauDemo,
+  LiaisonDemo,
+  ConvergenceDemo,
+  TrajectoireDemo,
+  PoissonDemo,
+  MarkovDemo,
+  KarnaughDemo,
+  CompteurDemo,
+  Fsm101Demo,
+  AdditionneurDemo,
+  LutDemo,
   Def,
   Thm,
   Piege,
