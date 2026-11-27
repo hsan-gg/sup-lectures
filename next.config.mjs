@@ -16,6 +16,8 @@ const nextConfig = {
   images: { unoptimized: true },
   // plusieurs centaines de pages MDX : la machine de build (8 Go) doit rester sous sa limite
   experimental: { webpackMemoryOptimizations: true, webpackBuildWorker: true, cpus: 2 },
+  // le cache webpack garde toutes les pages en mémoire (et gonfle .next/cache) : inutile pour un build complet
+  webpack: (config, { dev }) => (dev ? config : { ...config, cache: false }),
   // Le lint tourne à part (`npm run lint`) pour ne pas bloquer un déploiement.
   eslint: { ignoreDuringBuilds: true },
 };
