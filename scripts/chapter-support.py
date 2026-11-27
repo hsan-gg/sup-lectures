@@ -45,10 +45,10 @@ CHAPTERS = {
     ("circuits", "4"): ("<CompteurDemo />", [doc(VHDL, "Cours VHDL : processus, composants, test bench", (30, 54))]),
     ("circuits", "5"): ("<Fsm101Demo />", [doc(VHDL, "Cours : machines à états", (55, 87))]),
     ("circuits", "6"): ("<LutDemo />", [doc(VHDL, "Cours : logique programmable et FPGA", (88, 157))]),
-    ("antennes", "1"): ("<DiagrammeDemo />", [doc("antennes/cours/rb1-rayonnement.pdf", "R. Barrak 2020, bases du rayonnement"), doc("antennes/cours/rb2-doublet-caracteristiques.pdf", "R. Barrak 2020, doublet de Hertz et caractéristiques"), doc("antennes/cours/fc1-fondements.pdf", "F. Choubani 2020, fondements théoriques"), doc("antennes/resume/astuces.pdf", "Astuces manuscrites"), doc("antennes/td/td1-corrige.pdf", "TD 1 corrigé")]),
-    ("antennes", "2"): ("<DiagrammeDemo />", [doc("antennes/cours/rb3-dipoles.pdf", "R. Barrak 2020, les dipôles"), doc("antennes/cours/fc2-doublet.pdf", "F. Choubani 2020, doublet de Hertz"), doc("antennes/cours/fc3-antennes.pdf", "F. Choubani 2020, antennes filaires"), doc("antennes/resume/resume-manuscrit.pdf", "Résumé manuscrit"), doc("antennes/td/td2-corrige.pdf", "TD 2 corrigé")]),
-    ("antennes", "3"): ("<ReseauDemo />", [doc("antennes/cours/rb4-reseaux.pdf", "R. Barrak 2020, alignements et réseaux"), doc("antennes/cours/fc4-reseaux.pdf", "F. Choubani 2020, groupement d'antennes"), doc("antennes/td/td3-corrige.pdf", "TD 3 corrigé"), doc("antennes/resume/resume-manuscrit.pdf", "Résumé manuscrit")]),
-    ("antennes", "4"): ("<LiaisonDemo />", [doc("antennes/cours/rb5-bilan.pdf", "R. Barrak 2020, bilan de liaison"), doc("antennes/cours/fc5-emission-reception.pdf", "F. Choubani 2020, émission et réception"), doc("antennes/resume/astuces.pdf", "Astuces manuscrites"), doc("antennes/resume/resume-manuscrit.pdf", "Résumé manuscrit")]),
+    ("antennes", "1"): ("<DiagrammeDemo />", [doc("antennes/cours/2025-ch1-rayonnement.pdf", "Cours 2025-2026, chapitre 1 : introduction"), doc("antennes/cours/2025-ch2-caracteristiques.pdf", "Cours 2025-2026, chapitre 2 : caractéristiques et antennes élémentaires"), doc("antennes/td/td1-corrige.pdf", "TD 1 corrigé")]),
+    ("antennes", "2"): ("<DiagrammeDemo />", [doc("antennes/cours/2025-ch3-dipoles.pdf", "Cours 2025-2026, chapitre 3 : les dipôles"), doc("antennes/td/td2-corrige.pdf", "TD 2 corrigé")]),
+    ("antennes", "3"): ("<ReseauDemo />", [doc("antennes/cours/2025-ch4-reseaux.pdf", "Cours 2025-2026, chapitre 4 : alignements et réseaux"), doc("antennes/td/td3-corrige.pdf", "TD 3 corrigé")]),
+    ("antennes", "4"): ("<LiaisonDemo />", [doc("antennes/cours/rb5-bilan.pdf", "R. Barrak 2020, bilan de liaison"), doc("antennes/cours/fc5-emission-reception.pdf", "F. Choubani 2020, émission et réception")]),
     ("so", "1"): ("<CycleDemo />", [doc("so/cours/ch1-architecture-des-ordinateurs.pdf", "Chapitre 1 : architecture")]),
     ("so", "2"): ("<EtatsDemo />", [doc("so/cours/ch2-introduction-aux-se.pdf", "Chapitre 2 : introduction aux SE")]),
     ("so", "3"): ("<OrdonnancementDemo />", [doc("so/cours/ch3-ordonnancement.pdf", "Chapitre 3 : ordonnancement")]),
@@ -120,14 +120,6 @@ SECTIONS = {
 }
 C_SOURCES = {"4-structures": "4-C_programming (1).pdf", "5-listes": "5-C_programming.pdf", "6-piles-files": "6-C_programming.pdf"}
 
-# documents copiés (et compressés) avant d'être référencés : destination -> source
-ANTENNAS = "antennes/gba-antenne_/"
-SHARED = {
-    "rb1-rayonnement": "Chapitre1_RB.pdf", "rb2-doublet-caracteristiques": "Chapitre2_RB.pdf", "rb3-dipoles": "Chapitre3_RB (1).pdf",
-    "rb4-reseaux": "Chapitre4_RB.pdf", "rb5-bilan": "Chapitre5_RB.pdf", "fc1-fondements": "Chapitre1_FC.pdf",
-    "fc2-doublet": "Chapitre2_FC.pdf", "fc3-antennes": "Chapitre3_FC (2).pdf", "fc4-reseaux": "Chapitre4-FC.pdf",
-    "fc5-emission-reception": "Chapitre5_FC.pdf",
-}
 HATEM = "theorie du signal/cours hatem/"
 NOTES = "theorie du signal/notes hatem/"
 SIGNAL_EXTRA = [
@@ -143,9 +135,21 @@ SIGNAL_EXTRA = [
 ]
 
 
-# pages retirées avant publication : elles affichent le numéro personnel de l'enseignant
-KEPT_PAGES = {"fc1-fondements": "2-52", "fc2-doublet": "2-44", "fc3-antennes": "2-15", "fc4-reseaux": "2-15,17-19",
-              "fc5-emission-reception": "2-29"}
+# versions les plus récentes du Drive officiel (dossier P2), à recopier telles quelles puis compresser
+LATEST = {
+    "antennes/cours/2025-ch1-rayonnement": ["antennes/Pres_Ant_RB_INDP1-2025-2026_chapitre 1.pdf"],
+    "antennes/cours/2025-ch2-caracteristiques": ["antennes/Pres_Ant_INDP1-2025-2026_chapitre 2.pdf"],
+    "antennes/cours/2025-ch3-dipoles": ["antennes/Pres_Ant_INDP1-2025-2026_chapitre 3.pdf"],
+    "antennes/cours/2025-ch4-reseaux": ["antennes/Pres_Ant_INDP1-2025-2026_chapitre 4.pdf"],
+    "antennes/td/quiz1-2-corrige": ["antennes/TD/Correction Quiz1-2.pdf"],
+    "antennes/td/td1-corrige": ["antennes/TD/Correction TD1_2025-2026.pdf"],
+    "antennes/td/td2-corrige": ["antennes/TD/Correction TD2_Quiz3-2025-2026.pdf"],
+    "algo/p2/chap7-pointeurs": ["algo/cours/Chapitre 7 Les pointeurs.pdf"],
+    "algo/p2/chap8-listes-chainees": [f"algo/cours/CHAPITRE_8_SD_Dyn_Rec_listes_chainées_part_{n}.pdf" for n in (1, 2, 3)],
+    "algo/p2/chap9-piles-files": ["algo/cours/Les piles et les files v2.pdf"],
+    "algo/p2/chap10-arbres": ["algo/cours/Les_arbres_VF.pdf"],
+    "algo/p2/chap11-graphes": ["algo/cours/Les graphes.pdf"],
+}
 
 
 def gs(sources, out, pages=None):
@@ -229,10 +233,9 @@ def main():
     drive = Path(sys.argv[1]).expanduser()
     for name, original in C_SOURCES.items():
         shutil.copy(drive / "C" / original, PDF / f"c/cours/{name}.pdf")
-    shared = drive.parent.parent.parent / "supcom-drive-extra" / ANTENNAS
-    for name, original in SHARED.items():
-        gs([shared / original], PDF / f"antennes/cours/{name}.pdf", KEPT_PAGES.get(name))
     shutil.copy(drive / "proba/TD/Processus de poisson (1).pdf", PDF / "proba/cours/poisson-polycopie.pdf")
+    for name, sources in LATEST.items():
+        gs([drive / f for f in sources], PDF / f"{name}.pdf")
     signal_documents(drive)
     summaries(drive)
     count = 0
