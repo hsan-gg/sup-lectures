@@ -24,6 +24,19 @@ npm run build           # génère l'index de recherche puis le site statique da
 npx serve out           # aperçu du build
 ```
 
+## Mises à jour depuis le Drive
+
+```bash
+npm run check:drive              # nouveaux fichiers, fichiers modifiés ou disparus (ne modifie rien)
+npm run check:drive -- --apply   # reconstruit les PDF modifiés déjà placés et corrige les nombres de pages
+npm run check:drive -- --ack     # après avoir placé les nouveaux fichiers à la main : tout marquer comme vu
+```
+
+Les correspondances sont dans `scripts/drive-sources.json` (fichier du Drive → PDF du site) ; pour un nouveau
+document, l'ajouter à une page puis compléter son champ `site`. Règle : afficher la version la plus récente,
+et garder l'ancienne tant qu'aucune plus récente n'existe. Contrôle du script :
+`python3 -B scripts/drive-updates.py --selftest`.
+
 ## Déploiement (Vercel)
 
 Le projet est prévu pour Vercel avec le preset **Next.js** : chaque push sur `main` déclenche un build de production.

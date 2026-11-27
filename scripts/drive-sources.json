@@ -1,0 +1,2153 @@
+{
+ "P1/Algorithmique et structures de données Avancées/Exams/DS 2016": {
+  "md5": "ba583389e5924440e39bb10d36f515e7",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/Exams/DS 2017": {
+  "md5": "bbc97f6249854f80c8ddb7aaa5e14b85",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/Exams/DS 2020 + corr": {
+  "md5": "36c75cc930faf6cc123a70b1df3f9f1d",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/Exams/DS 2021 + corr": {
+  "md5": "2b227f9a4cdb66fc1b10cb4b3af302a0",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/Exams/DS 2024": {
+  "md5": "e3a241edb2796ab2db4b2436e78ed308",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/Exams/Ex 2024 corr": {
+  "md5": "226bbc1b4661cca05fbaf867c733e66d",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/Exams/Ex 2025": {
+  "md5": "a321017bc0f47415fa1fdec05dd8b0c3",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/Exams/Ex 2025 corr": {
+  "md5": "5fea119f5f74d357f2e93e241de7f86c",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/TD/TD 1": {
+  "md5": "16029659aa4480ee30156acb93559b2d",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/TD/TD 2": {
+  "md5": "631468be686134369f0a05b5ddc8d428",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/TD/TD 3": {
+  "md5": "5fb4524f04a639a5db3233dae5a47a50",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/TD/TD 3 corr": {
+  "md5": "eee3b0ae74638d7602624968bbebed09",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/TD/TD 4": {
+  "md5": "18ecc4309ba1859385be521239721bff",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/TD/TD 4 corr": {
+  "md5": "10c30f272d0aa68b78067e9f59bf9832",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/TD/TD 5": {
+  "md5": "0bb35b737383468c8fa430ba1b8064a4",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/TD/TD 5 corr ex1": {
+  "md5": "58d60d7441fb1d8cea67bf63f896cee9",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/TD/TD 5 corr ex2": {
+  "md5": "a820491a04d22c7047f419f5d6b5bebc",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/chap 1": {
+  "md5": "29882d0c2316f476c8f37e9009ce685a",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/chap 2": {
+  "md5": "5b04bfcf329d5d7147ec2f5fc74d7154",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/chap 3": {
+  "md5": "6eadfca763cb41d32564475189740ecc",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/chap 4": {
+  "md5": "22166346a2d1d2b1f33b20c39d741dc7",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/chap 5": {
+  "md5": "07fb69c0ff29f7ace766e5093fc050b1",
+  "site": []
+ },
+ "P1/Algorithmique et structures de données Avancées/chap 6": {
+  "md5": "65a55dd58ece37a4e3e8d5c3e442b138",
+  "site": []
+ },
+ "P1/Architectures et Fonctions des Réseaux de Télécommunication/Exams/Ex 2023 + corr": {
+  "md5": "e8f4992d615d15fa7330591b245084b7",
+  "site": []
+ },
+ "P1/Architectures et Fonctions des Réseaux de Télécommunication/Exams/Ex 2024": {
+  "md5": "c8ff51823da8fc024b70053f10ffe910",
+  "site": []
+ },
+ "P1/Architectures et Fonctions des Réseaux de Télécommunication/Exams/Ex 2025": {
+  "md5": "b189da0094ce0162919b094567f52343",
+  "site": []
+ },
+ "P1/Architectures et Fonctions des Réseaux de Télécommunication/Exams/Ex 2025 corr": {
+  "md5": "6d9ce67a03169dab54902b29de09daea",
+  "site": []
+ },
+ "P1/Architectures et Fonctions des Réseaux de Télécommunication/Les protocoles daccès radio3.pdf": {
+  "md5": "97eca8dc5f216e90860f67004ef6f605",
+  "site": [
+   "p1/reseaux/cours-les-protocoles-dacces-radio3.pdf"
+  ]
+ },
+ "P1/Architectures et Fonctions des Réseaux de Télécommunication/TD/TD 1": {
+  "md5": "88fd9618ff193f2f9551ee0487672bd2",
+  "site": []
+ },
+ "P1/Architectures et Fonctions des Réseaux de Télécommunication/TD/TD 1 corr": {
+  "md5": "bea1846386aedf1f5bd3f27e6db4e8e7",
+  "site": []
+ },
+ "P1/Architectures et Fonctions des Réseaux de Télécommunication/TD/TD 2": {
+  "md5": "fee8a9727fdb80d05b403e34a20d4474",
+  "site": []
+ },
+ "P1/Architectures et Fonctions des Réseaux de Télécommunication/TD/TD 2 corr": {
+  "md5": "5a864ac9a7e67cbbdfcbf159bca2c715",
+  "site": []
+ },
+ "P1/Architectures et Fonctions des Réseaux de Télécommunication/TD/TD 3 ": {
+  "md5": "81b4d8b6145dbdcca7e45cbfe9942d6f",
+  "site": []
+ },
+ "P1/Architectures et Fonctions des Réseaux de Télécommunication/TD/TD 3 corr": {
+  "md5": "1000d1b47e0589d8fe0c39091a37101b",
+  "site": []
+ },
+ "P1/Architectures et Fonctions des Réseaux de Télécommunication/cellule SDH.pdf": {
+  "md5": "6b510f2a9dff3767729907905587bf28",
+  "site": [
+   "p1/reseaux/cours-cellule-sdh.pdf"
+  ]
+ },
+ "P1/Architectures et Fonctions des Réseaux de Télécommunication/chap 1 et 2": {
+  "md5": "579bc7a1d59038f6765db0fd5b4e2474",
+  "site": []
+ },
+ "P1/Architectures et Fonctions des Réseaux de Télécommunication/chap 3 et 4": {
+  "md5": "c38892d40341fe00a2869bb7227d33d9",
+  "site": []
+ },
+ "P1/Architectures et Fonctions des Réseaux de Télécommunication/chap 5": {
+  "md5": "5b88494f10f107f62c56dd4a08ad481a",
+  "site": []
+ },
+ "P1/Architectures et Fonctions des Réseaux de Télécommunication/resume architecture": {
+  "md5": "d789c7847c7d9311d67391ab73f5dbaf",
+  "site": []
+ },
+ "P1/Architectures et Fonctions des Réseaux de Télécommunication/suite protocole IP": {
+  "md5": "7992f263ed9f01274d8db5595c69db04",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/Exams/EX 2016": {
+  "md5": "66bba229032f9607a62cfed5c4f091ab",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/Exams/EX 2016 corr": {
+  "md5": "875b97d6ab6489f453bbbcdefca3d01e",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/Exams/EX 2024": {
+  "md5": "54625bd36dd319b64fa499315c2e6a3b",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/Exams/EX 2024 corr": {
+  "md5": "36832714a871592e591d763591f7d163",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/Exams/Ex 2025": {
+  "md5": "3f02a3d555be99405055619490902ad0",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/Exams/Ex 2025 corr": {
+  "md5": "8c529031abd25888b034761fa93363c6",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/Exams/Ex 2025 corr v2": {
+  "md5": "b593897c80839bdd573e7ae7165981f4",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/Projets/HALF_ADD_TB.txt": {
+  "md5": "f181389349d70953e56dd0e4b90f5c83",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/Projets/Projet 1": {
+  "md5": "ce65c731a4395a9593fa866cdc128e6e",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/Projets/Projet 2": {
+  "md5": "7dc613b0293b2203d8e74f1c5769154b",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/Projets/Projet 3": {
+  "md5": "3398b5835e77e54a4c2951d472f7205d",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/Résumé VHDL.pdf": {
+  "md5": "50c07198a2ac3f97f774369c00ad01a7",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/Résumé électronique.pdf": {
+  "md5": "384a61d3ce4293007117c1f3f38e1a19",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/TD/Exercices Logique combinatoire.pdf": {
+  "md5": "040b57a090a98b00775850134d6fa53d",
+  "site": [
+   "p1/circuits-p1/td-exercices-logique-combinatoire.pdf"
+  ]
+ },
+ "P1/Circuits et Systèmes Numériques/TD/TD 1": {
+  "md5": "e98c53285b17f79db67e348bf84b09f5",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/TD/TD 1 corr": {
+  "md5": "3f90b892e276148b1bce669c0c9c49ed",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/TD/TD 2": {
+  "md5": "7469d62bb2192c9de92445a006d282f1",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/TD/TD 2 corr": {
+  "md5": "d71e05b5f0022d046ae6eea81600108c",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/TD/TD_CN.pdf": {
+  "md5": "3b3c9590934e4fce1650ce02a5ff4fc7",
+  "site": [
+   "p1/circuits-p1/td-td-cn.pdf"
+  ]
+ },
+ "P1/Circuits et Systèmes Numériques/cours partie 1": {
+  "md5": "8989bf8c38b8031f698cb8738dfe7b17",
+  "site": []
+ },
+ "P1/Circuits et Systèmes Numériques/cours partie 2": {
+  "md5": "3f2135838290ba04d3cc382d1f2ccd73",
+  "site": []
+ },
+ "P1/Français I/Exams/Ex 2024": {
+  "md5": "9716416fffadb76cb38e45a501c16715",
+  "site": []
+ },
+ "P1/Français I/Exams/Ex 2025": {
+  "md5": "d3443649dd7c48ecdb3c89f494e927ae",
+  "site": []
+ },
+ "P1/Français I/HOBBES-ET-ROUSSEAU-COURS.docx": {
+  "md5": "b6f3e4d20301350380411d46781a76be",
+  "site": []
+ },
+ "P1/Français I/Le-discours-de-la-méthode.docx": {
+  "md5": "e0fc8aef4eb003a5443192c059c94b72",
+  "site": []
+ },
+ "P1/Français I/Platon.docx": {
+  "md5": "cb8d37254657d2b01b358d4214df46e8",
+  "site": []
+ },
+ "P1/Français I/amir abbes": {
+  "md5": "752ec3866c7d7bdc301fd06f68169ac1",
+  "site": []
+ },
+ "P1/Français I/la-république.pptx": {
+  "md5": "8e952be7ee235664282d22e4f41192f3",
+  "site": []
+ },
+ "P1/Français I/le-léviathan.docx": {
+  "md5": "e3e450044fe461908f8698f6e877b1ea",
+  "site": []
+ },
+ "P1/Hyperfréquences/Exams/DS 2014": {
+  "md5": "21b03da3bd2524714a2baff31f051c4d",
+  "site": []
+ },
+ "P1/Hyperfréquences/Exams/DS 2017": {
+  "md5": "aa8387c6098fe39718fe188c695aec2e",
+  "site": []
+ },
+ "P1/Hyperfréquences/Exams/DS 2018 corr": {
+  "md5": "82a331d71e795859dc5d088c7e371915",
+  "site": []
+ },
+ "P1/Hyperfréquences/Exams/DS 2020": {
+  "md5": "42e99ea91f839859556696817241c0a1",
+  "site": []
+ },
+ "P1/Hyperfréquences/Exams/EX 2016 corr": {
+  "md5": "5745b948793dbb329abfc058c3087527",
+  "site": []
+ },
+ "P1/Hyperfréquences/Exams/EX 2021": {
+  "md5": "76b48c3bdbdf7e60dc07d6d6cd51cdc8",
+  "site": []
+ },
+ "P1/Hyperfréquences/Exams/EX 2021 rattrapage": {
+  "md5": "1c10d178e12c44d612df791f2b2a06ee",
+  "site": []
+ },
+ "P1/Hyperfréquences/Exams/EX 2021 rattrapage corr": {
+  "md5": "c57681b8c7161b8b6b0512705772ab7b",
+  "site": []
+ },
+ "P1/Hyperfréquences/Exams/EX 2022": {
+  "md5": "e7bfb78e8952ea4114098a7ef6fd1b3c",
+  "site": []
+ },
+ "P1/Hyperfréquences/Exams/EX 2022 corr": {
+  "md5": "52d9d94ee7b9e8a353b08275b07cea7a",
+  "site": []
+ },
+ "P1/Hyperfréquences/Exams/EX 2023 corr": {
+  "md5": "cbe4a42478b840fcaf47b090540a84f1",
+  "site": []
+ },
+ "P1/Hyperfréquences/Exams/EX 2024 rattrapage": {
+  "md5": "040cb6d20acae090f6c3decc83869328",
+  "site": []
+ },
+ "P1/Hyperfréquences/Exams/Ex 2021 corr": {
+  "md5": "794cefe508e7dba34dd8bc0d259fb66c",
+  "site": []
+ },
+ "P1/Hyperfréquences/Exams/Ex 2024": {
+  "md5": "bf05129bd82c83cfb59de9ea358f5e57",
+  "site": []
+ },
+ "P1/Hyperfréquences/Exams/Ex 2024 corr": {
+  "md5": "3c744abb1fa988991969656f55574336",
+  "site": []
+ },
+ "P1/Hyperfréquences/Exams/Ex 2025": {
+  "md5": "6cbc28e63071483f6855e986649e80b7",
+  "site": []
+ },
+ "P1/Hyperfréquences/Resume hyperfréquence": {
+  "md5": "b44900d5893cbcc703818732e42ccd47",
+  "site": []
+ },
+ "P1/Hyperfréquences/TD/TD 1": {
+  "md5": "aedad294a163fb267141631910f861a9",
+  "site": []
+ },
+ "P1/Hyperfréquences/TD/TD 1 corr": {
+  "md5": "80b209ec088802c8c8c6ce2afd8fe4d1",
+  "site": []
+ },
+ "P1/Hyperfréquences/TD/TD 2": {
+  "md5": "cc295798986ad1802a4406753c01d688",
+  "site": []
+ },
+ "P1/Hyperfréquences/TD/TD 2 corr": {
+  "md5": "347ce9f6b6e22f0186c41e31d5dd4200",
+  "site": []
+ },
+ "P1/Hyperfréquences/TD/TD 3": {
+  "md5": "226459f67b1a572edafef27866c46b81",
+  "site": []
+ },
+ "P1/Hyperfréquences/TD/TD 3 corr": {
+  "md5": "c5b23e24184d6128e577c05427c384a8",
+  "site": []
+ },
+ "P1/Hyperfréquences/TD/TD 4": {
+  "md5": "98faa640e2c299c8e48e073ed0d79e80",
+  "site": []
+ },
+ "P1/Hyperfréquences/TD/TD 4 corr": {
+  "md5": "4fede525ead50f883eea69dcd9d0db46",
+  "site": []
+ },
+ "P1/Hyperfréquences/astuces hf": {
+  "md5": "b472c8712718f3d3bbd06c294b71e06c",
+  "site": []
+ },
+ "P1/Hyperfréquences/chap 1": {
+  "md5": "e94d431ac964f635e538cf781cab10f1",
+  "site": []
+ },
+ "P1/Hyperfréquences/chap 2": {
+  "md5": "3640ecc8f5fff3e3abbd941f2ad0596e",
+  "site": []
+ },
+ "P1/Hyperfréquences/chap 3": {
+  "md5": "9c83695a2a6b757ceaa2cf349fbbf702",
+  "site": []
+ },
+ "P1/Hyperfréquences/chap 4": {
+  "md5": "89c0dfe026d4b34b52cec16e7001a178",
+  "site": []
+ },
+ "P1/Hyperfréquences/chap 5": {
+  "md5": "75071fd2d938cb9b29e3bfdea71e6304",
+  "site": []
+ },
+ "P1/Hyperfréquences/resume HF": {
+  "md5": "3117f4f1125cfc89f4b9f5cf3c73e51c",
+  "site": []
+ },
+ "P1/Hyperfréquences/smith chart": {
+  "md5": "f8ab179b1d6269b0ce6fccb65fe075a2",
+  "site": []
+ },
+ "P1/Hyperfréquences/smith chart couleur": {
+  "md5": "6ff2da395dfc69f8373fb74fa712ec43",
+  "site": []
+ },
+ "P1/Introduction aux Technologies du monde digital/Exams/EX 2023 ": {
+  "md5": "69d8ddd108e10c807c044ede93e83b00",
+  "site": []
+ },
+ "P1/Introduction aux Technologies du monde digital/Exams/EX 2023 Controle": {
+  "md5": "aacc15b3dfa9a46d3a810e585878f7e7",
+  "site": []
+ },
+ "P1/Introduction aux Technologies du monde digital/Exams/EX 2024": {
+  "md5": "4107c48831f0c84bf1296287e482b0d0",
+  "site": []
+ },
+ "P1/Introduction aux Technologies du monde digital/Exams/Ex 2011": {
+  "md5": "a1c341211ad9ca3f2e2fb047da5402d7",
+  "site": []
+ },
+ "P1/Introduction aux Technologies du monde digital/Exams/Ex 2017": {
+  "md5": "aa982d04186ea8a0bbd0f1ffd803f1f9",
+  "site": []
+ },
+ "P1/Introduction aux Technologies du monde digital/Exams/Ex 2025": {
+  "md5": "8e27123afa03fe694e8c012685fe6e6e",
+  "site": []
+ },
+ "P1/Introduction aux Technologies du monde digital/Mohamed Ayadi Introduction aux telecom": {
+  "md5": "dcc80dd35656c87c5e97bf2c25df2e20",
+  "site": []
+ },
+ "P1/Introduction aux Technologies du monde digital/TD/50 QCM intro.pdf": {
+  "md5": "999e4287f18aeebf1a2ffb728419a63f",
+  "site": [
+   "p1/telecom/td-50-qcm-intro.pdf"
+  ]
+ },
+ "P1/Introduction aux Technologies du monde digital/TD/exercices corrige": {
+  "md5": "54dc132a4838ae8dd2decc762f2922f6",
+  "site": []
+ },
+ "P1/Introduction aux Technologies du monde digital/TD/serie into aux telecom": {
+  "md5": "e7903aea69d2d492d333a79a2a7a8d42",
+  "site": []
+ },
+ "P1/Introduction aux Technologies du monde digital/chap 1": {
+  "md5": "70e4f3e849fd8753b3c75caaa6a989fd",
+  "site": []
+ },
+ "P1/Introduction aux Technologies du monde digital/chap 2": {
+  "md5": "fabc7f70f48d8a8d0bd4e7093aa59337",
+  "site": []
+ },
+ "P1/Introduction aux Technologies du monde digital/class notes intro aux telecom Ayadi.pdf": {
+  "md5": "a4cca46b7b3ccb1e9b932279210218ce",
+  "site": []
+ },
+ "P1/Introduction aux Technologies du monde digital/resume intro": {
+  "md5": "d90329811d78c8c70c12fe4740c831a3",
+  "site": []
+ },
+ "P1/Macroéconomie/Exams/Ex 2015": {
+  "md5": "0d58fc4d53d0b67a4fa6e0e9585dd074",
+  "site": []
+ },
+ "P1/Macroéconomie/Exams/Ex 2017": {
+  "md5": "05996f58088b70abc08805c8eda7e120",
+  "site": []
+ },
+ "P1/Macroéconomie/Exams/Ex 2017 corr": {
+  "md5": "d3d574c88c109d857c604951aa121833",
+  "site": []
+ },
+ "P1/Macroéconomie/Exams/Ex 2019": {
+  "md5": "c127393ee33307bf4e8d2a8aa556f70d",
+  "site": []
+ },
+ "P1/Macroéconomie/Exams/Ex 2019 Corr": {
+  "md5": "b586a422b196d409bce06611bbe534b9",
+  "site": []
+ },
+ "P1/Macroéconomie/Exams/Ex 2019 controle": {
+  "md5": "23692baf4ea58b81ed8204727fe34f4a",
+  "site": []
+ },
+ "P1/Macroéconomie/Exams/Ex 2019 rattrapage": {
+  "md5": "feaf3b2a4b0af13f8ea1e1f59e86fb5a",
+  "site": []
+ },
+ "P1/Macroéconomie/Exams/Ex 2020 Corr": {
+  "md5": "9b9478d0f9b433ef9bf86677cc40fdf0",
+  "site": []
+ },
+ "P1/Macroéconomie/Exams/Ex 2023": {
+  "md5": "ee91c837b65bed4a3379baa84710aef1",
+  "site": []
+ },
+ "P1/Macroéconomie/Exams/Ex 2023 Corr": {
+  "md5": "f9e3cfde862b4927f035d1b554810856",
+  "site": []
+ },
+ "P1/Macroéconomie/Exams/Ex 2024": {
+  "md5": "b73a2c2947910153ae734e5a7b6fa843",
+  "site": []
+ },
+ "P1/Macroéconomie/Exams/Ex 2024 corr": {
+  "md5": "03efde5514d679ae8ac54dd8f0b0cbab",
+  "site": []
+ },
+ "P1/Macroéconomie/Exams/Ex 2025": {
+  "md5": "1b7afee197520de0af749837997ca106",
+  "site": []
+ },
+ "P1/Macroéconomie/Exams/Ex 2025 controle": {
+  "md5": "66b2d5497b4b4886bfd87146d55e2c62",
+  "site": []
+ },
+ "P1/Macroéconomie/Exams/Ex 2025 controle corr": {
+  "md5": "1599b460b32b32f147ca5a0c6ba17d0f",
+  "site": []
+ },
+ "P1/Macroéconomie/TD/Quiz Chap 1": {
+  "md5": "00ca038c4174ae78da1669453f5178b4",
+  "site": []
+ },
+ "P1/Macroéconomie/TD/Quiz TMM": {
+  "md5": "19bd41b338835cb38a4df7d3dbabbe52",
+  "site": []
+ },
+ "P1/Macroéconomie/TD/Quiz chap 2": {
+  "md5": "b98978272c92a2e065f115eef566b7f0",
+  "site": []
+ },
+ "P1/Macroéconomie/TD/TD 1": {
+  "md5": "21b3080934627f4a9f0f9fa00597fe75",
+  "site": []
+ },
+ "P1/Macroéconomie/TD/TD 1 corr": {
+  "md5": "630e4822992201431b3fbf757ddf4081",
+  "site": []
+ },
+ "P1/Macroéconomie/TD/TD 2": {
+  "md5": "7d0420115724d0d3e1515ec889b463ca",
+  "site": []
+ },
+ "P1/Macroéconomie/TD/TD 2 corr": {
+  "md5": "12efe8d4735c18aed214e407996df420",
+  "site": []
+ },
+ "P1/Macroéconomie/TD/TD 3": {
+  "md5": "dec12897f3bf7af7d46d4a8b33103daa",
+  "site": []
+ },
+ "P1/Macroéconomie/TD/TD 3 corr": {
+  "md5": "3026241168fe1907c8d750ffe6022f98",
+  "site": []
+ },
+ "P1/Macroéconomie/TD/test": {
+  "md5": "bd06e0f6d30bd5baa0a9290d5caae278",
+  "site": []
+ },
+ "P1/Macroéconomie/TMM.pdf": {
+  "md5": "4081c0b77ddf948d53daa0de5c5120c1",
+  "site": [
+   "p1/macro/cours-tmm.pdf"
+  ]
+ },
+ "P1/Macroéconomie/chap 0": {
+  "md5": "27966f308d36587419b699a9ecd371fc",
+  "site": []
+ },
+ "P1/Macroéconomie/chap 1": {
+  "md5": "2bd0a91b56f6e13f0fe02ad01c988afb",
+  "site": []
+ },
+ "P1/Macroéconomie/chap 2": {
+  "md5": "92bf251482b74a5657aab2fe37af83cf",
+  "site": []
+ },
+ "P1/Macroéconomie/chap 3": {
+  "md5": "5d12f1f4fff39529c277b1d2b08d77d5",
+  "site": []
+ },
+ "P1/Macroéconomie/chap 4": {
+  "md5": "c0aa1df03692415c481973c24e45d7ee",
+  "site": []
+ },
+ "P1/Macroéconomie/resume macro": {
+  "md5": "6f8794f870c6921da13717aec4642631",
+  "site": []
+ },
+ "P1/Management de l’Entreprise/Back Market": {
+  "md5": "ebd066c59780bb5bfdf14a313b2e299e",
+  "site": []
+ },
+ "P1/Management de l’Entreprise/Examens/EX 2024": {
+  "md5": "5f780b7b49f9b06adab965f3e355c0f9",
+  "site": []
+ },
+ "P1/Management de l’Entreprise/Examens/Ex 2022": {
+  "md5": "6ebe643b1d74bb828ee964f353fa8e8b",
+  "site": []
+ },
+ "P1/Management de l’Entreprise/Examens/Ex 2022 corr": {
+  "md5": "815e4e666e171d52a512a2392976e0d8",
+  "site": []
+ },
+ "P1/Management de l’Entreprise/Examens/Ex 2023": {
+  "md5": "0c3b84eee559361e0208315dfd60a9d1",
+  "site": []
+ },
+ "P1/Management de l’Entreprise/Examens/Ex 2023 corr": {
+  "md5": "ced3506e690c222e7dd3f05c767e5f5f",
+  "site": []
+ },
+ "P1/Management de l’Entreprise/Examens/Ex 2025": {
+  "md5": "ea243767469a4d554feeeb95ac6956de",
+  "site": []
+ },
+ "P1/Management de l’Entreprise/TD/TD2": {
+  "md5": "4e6ca0616a92f27e9509e1566ecaac9e",
+  "site": []
+ },
+ "P1/Management de l’Entreprise/cours idk": {
+  "md5": "71daec7cfe559b851fb115f2c46922a2",
+  "site": []
+ },
+ "P1/Management de l’Entreprise/cours p1": {
+  "md5": "0c95b4af07f4b93b203256fbd472c14c",
+  "site": []
+ },
+ "P1/Management de l’Entreprise/cours p2": {
+  "md5": "914b626543cb69170c16c6daee27ba78",
+  "site": []
+ },
+ "P1/Management de l’Entreprise/cours sonia arsi": {
+  "md5": "44c75a4c474379123b9f66d2ff9dadf6",
+  "site": []
+ },
+ "P1/Management de l’Entreprise/resume management": {
+  "md5": "dd25992b70d1b365870377098aac64ca",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/Exams/EX 2016 + Corr": {
+  "md5": "fac366cffd833dc13173749403a92730",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/Exams/EX 2017 + Corr": {
+  "md5": "3fa5eab5313e01447d6b15e6da6999c7",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/Exams/EX 2018 + Corr": {
+  "md5": "6946c83370b92109fa52cfe5cfdb97a2",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/Exams/EX 2019 + Corr": {
+  "md5": "2d109eea74ce505a61d3f044b3dbe533",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/Exams/EX 2021 + Corr": {
+  "md5": "9bfe65c60c3e2372c3a0adf2d62d2cad",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/Exams/EX 2022 + Corr": {
+  "md5": "8b770cfa5f24aae83365f6c2a75aebe9",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/Exams/EX 2023 + Corr": {
+  "md5": "cb200a253af12cbc7b4731580c176fd2",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/Exams/EX 2024 + Corr": {
+  "md5": "1921f79750dc5eb6d9d16581ea4a348a",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/Exams/EX 2025": {
+  "md5": "914764f836498f5d6c11bff67cf298f2",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/Exams/Ex 2025 corr v1": {
+  "md5": "d4a6576c7653260b7b6e5b7bc9e0f0c2",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/Exams/Ex 2025 corr v2": {
+  "md5": "53c780d7946ed0b53a55d84c5e119be1",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/Résumé TIC.pdf": {
+  "md5": "ecc335cf589bac0e76940a2172369105",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/TD/S1": {
+  "md5": "8a5fb25ed539e0771458c2f8c68d62c9",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/TD/S2": {
+  "md5": "70d6c3a4fe8122f63847ef7cad55be15",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/TD/S3": {
+  "md5": "6c0759ca4b9494c6ca3539a39a75cddb",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/TD/S4": {
+  "md5": "40218677768b6bac7e14116af7d9898c",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/TD/S5": {
+  "md5": "47f65797eb29b3df9cbb0a07a1ad32b4",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/TD/S6": {
+  "md5": "ac9463615ae9f173ae2add23fc7c1de7",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/TD/S6 suite": {
+  "md5": "9596fa9b6c382ec59f8c963cc59d606c",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/TD/Série Distributions": {
+  "md5": "f3cbd10dbdd10632a71e86dd4111b04b",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/TD/Série Distributions2.pdf": {
+  "md5": "15a23b4a870a5d1398ebad9c48e988c1",
+  "site": [
+   "p1/maths-tic/td-serie-distributions2.pdf"
+  ]
+ },
+ "P1/Mathématiques pour les TIC/TD/Série Maths des TIC.pdf": {
+  "md5": "7853e053f158d22c3bbbbca834cb1e31",
+  "site": [
+   "p1/maths-tic/td-serie-maths-des-tic.pdf"
+  ]
+ },
+ "P1/Mathématiques pour les TIC/TD/TD 1": {
+  "md5": "0ac2f78c4f2a045b63f9131e200af270",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/TD/TD 1 Corr": {
+  "md5": "fd4899a2641826ba96985d800170ab04",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/TD/TD 2": {
+  "md5": "63d19456cbfbeb8ee9d3bc1694b70afa",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/TD/TD 2 corr": {
+  "md5": "45c61921db15028e2d3a6970fd020b8e",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/TD/TD 3": {
+  "md5": "63e0aa75830427dd14f132f7ced101e5",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/TD/TD 3 corr": {
+  "md5": "dad718ac1a31dcb25660706d9842fba7",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/TD/TD 4 + corr": {
+  "md5": "2002c3d7e948cc6e1304f8bff82d12e3",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/TD/exercices corrigés": {
+  "md5": "9e4dfccc11842d389ea43d0066d1300e",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/TD/exercices distributions": {
+  "md5": "849422d430d3c1c885493e8f69313e54",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/convolution": {
+  "md5": "ea1469b6027320ad8c47ad5fa1e6ccc8",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/cours lebesgue ali saada": {
+  "md5": "d162bd9b0c327f71f12a2fdb33427632",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/cours math france": {
+  "md5": "8e42abca7ab68679c25b2e4a8ab81ecd",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/cours sameh najeh": {
+  "md5": "c9ed7c70314dde19fa573d23d1df8480",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/derivés usuelles": {
+  "md5": "55a0e6b267ff357e5d5f884f524076e4",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/distributions": {
+  "md5": "5d4f58f57783a1bc165b9060b0517b4c",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/mathsDesSignaux.pdf": {
+  "md5": "da254ce16b9a52825c1b6e2783b8570f",
+  "site": [
+   "p1/maths-tic/cours-mathsdessignaux.pdf"
+  ]
+ },
+ "P1/Mathématiques pour les TIC/mesure et integration": {
+  "md5": "b42e4400f40507d88626b02467b657fe",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/resume TIC": {
+  "md5": "af217b645512c3b0c8c052d00535407a",
+  "site": []
+ },
+ "P1/Mathématiques pour les TIC/resumé Lebesgue": {
+  "md5": "3c02533b9ab7744ae15da00e02e1524c",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/Chap0": {
+  "md5": "f8740455b636700f667530fd828e1def",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/Chap1": {
+  "md5": "610778f3b371803945a80bb406c59e90",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/Chap2": {
+  "md5": "8151b2a7527256ff3c6b6dd8f6968f26",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/Chap3": {
+  "md5": "f1d8bcd97b3564e58f2ab6453d2e1201",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/Chap4": {
+  "md5": "60f75b5f2889122d8a77b810ee0c9d43",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/Chap5": {
+  "md5": "cc0854535159c20c26fe405abfacd30b",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/Chap5-PA1": {
+  "md5": "020ba29f3593bd8880214185fd415e78",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/Chap6-PA2": {
+  "md5": "53d45fcca23286c94ebc0f8e483e59a7",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/Chap6-PA3": {
+  "md5": "18599d58741f69dbe57950a103c3b87d",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/DS/DS 2016": {
+  "md5": "a715db29e41641d4718ee561f60898c5",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/DS/DS 2016 corr": {
+  "md5": "9c31ab81309c7ff2e98eea32d0d2098f",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/DS/DS 2017": {
+  "md5": "83743449b86fd0f674a26a3cc3e0f7c3",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/DS/DS 2017 corr": {
+  "md5": "11caed54b0196ecb8db975d30f4d8baa",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/DS/DS 2019": {
+  "md5": "9bcdb1ec014eb799e70c815cf22ee99f",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/DS/DS 2019 corr Partie 1": {
+  "md5": "a1a7bb5510095b6e1bf31b66ff51aeb9",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/DS/DS 2019 corr Partie 2": {
+  "md5": "af012f4e6b2519ebc3505ee1d6244f20",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/DS/DS 2022": {
+  "md5": "bbcede02d8c13b7e86318d41badf0d0b",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/DS/DS 2022 corr Partie 2": {
+  "md5": "49a0f3bf9b4fc57d56748b5e5f338fc0",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/DS/DS 2022 corr Partie1": {
+  "md5": "85265d79641622593f95b448d372dab4",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/DS/DS 2023": {
+  "md5": "cade6271e0de79cb6df44ac6c80c5acb",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/DS/DS 2024": {
+  "md5": "5ccf0b8bc9412c89d8e13c452fe6d19f",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/DS/DS 2025": {
+  "md5": "c469b82639471b08cb5bd7a4076a95b9",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/DS/DS 2025  corr": {
+  "md5": "d71edb4cb1c14ab7d63eeebe5a869ccb",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/Résumé Proba": {
+  "md5": "10735ec5eeed54302b4947cb2fb1e83a",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/TD/TD 1": {
+  "md5": "083b413d82d414d8340c5014a95fee83",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/TD/TD 1 corr": {
+  "md5": "79c80d3058812466695981ef8c655296",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/TD/TD 2": {
+  "md5": "ea9192aff7305d4a0cf8529a9ca7fe6c",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/TD/TD 2 corr": {
+  "md5": "c455d8400cbc1d5522e389034a3512a1",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/TD/TD 3": {
+  "md5": "267568c6be298d2b15cc3492e3a14dfd",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/TD/TD 3 corr": {
+  "md5": "8097bb581abfbeb373bfdd105f6996f1",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/TD/TD 4": {
+  "md5": "13d0fc660587bfe4de37cc09cdafa884",
+  "site": []
+ },
+ "P1/Probabilités et processus aléatoires/resume proba": {
+  "md5": "b143a25867aaacf9c7309623216da373",
+  "site": []
+ },
+ "P2/C/1-C_programming.pdf": {
+  "md5": "1170b60ef0d15a5ce0ac7822d0e20689",
+  "site": [
+   "c/cours/1-c-programming.pdf"
+  ]
+ },
+ "P2/C/2-C_programming.pdf": {
+  "md5": "6f24123a58f96bf5dddee4e1fd65dcd3",
+  "site": [
+   "c/cours/2-c-programming.pdf"
+  ]
+ },
+ "P2/C/3-pointeurs.pdf": {
+  "md5": "cfe2e74250d0280b988be27cd9596028",
+  "site": [
+   "c/cours/3-pointeurs.pdf"
+  ]
+ },
+ "P2/C/4-C_programming (1).pdf": {
+  "md5": "623c6bc39dc4f2139a667a094ea491ec",
+  "site": [
+   "c/cours/4-structures.pdf"
+  ]
+ },
+ "P2/C/5-C_programming.pdf": {
+  "md5": "0a1b86d3754bb0bdea99c53482e2a6f1",
+  "site": [
+   "c/cours/5-listes.pdf"
+  ]
+ },
+ "P2/C/6-C_programming.pdf": {
+  "md5": "7a6a492fbff594e91074bdcaf251248a",
+  "site": [
+   "c/cours/6-piles-files.pdf"
+  ]
+ },
+ "P2/C/problemes/Probeme_1_Programmation_C_INDP1C.pdf": {
+  "md5": "caa92d0ef240749d18a2fc388dc16da8",
+  "site": [
+   "c/problemes/probleme-1-enonce.pdf"
+  ]
+ },
+ "P2/C/problemes/Probeme_2_Programmation_C_INDP1C.pdf": {
+  "md5": "4776f71303e12288ff77b177fd8771bb",
+  "site": [
+   "c/problemes/probleme-2-enonce.pdf"
+  ]
+ },
+ "P2/C/problemes/probleme_1.c": {
+  "md5": "e469906884f154b9f22945a6df24984e",
+  "site": []
+ },
+ "P2/C/problemes/probleme_2.c": {
+  "md5": "5cbbd42e0a21d5f944cf1d6c1cb8d766",
+  "site": []
+ },
+ "P2/C/project_c/cahier_des_charges.md": {
+  "md5": "a37432c7ed37650619cf35ad7599eaa9",
+  "site": []
+ },
+ "P2/C/project_c/nta.zip": {
+  "md5": "4bd090624dc213bc6baec2934aab9512",
+  "site": []
+ },
+ "P2/C/project_c/nta/Makefile": {
+  "md5": "0733f599f8a41b589b5b766a3435942b",
+  "site": []
+ },
+ "P2/C/project_c/nta/README.md": {
+  "md5": "637225db1dcf2338ecc4aa1b1d3a402f",
+  "site": []
+ },
+ "P2/C/project_c/nta/cahier_des_charges.md": {
+  "md5": "10e3a7d5e5e209487cef302aebdd593d",
+  "site": []
+ },
+ "P2/C/project_c/nta/demo.pcap": {
+  "md5": "5a4294687724e1b2611f32abe60b0e05",
+  "site": []
+ },
+ "P2/C/project_c/nta/flux.csv": {
+  "md5": "f83e609ddc4375344250c275d9a6920e",
+  "site": []
+ },
+ "P2/C/project_c/nta/gen_traffic": {
+  "md5": "8d14fc983630bcc8cbad36a60fc7533d",
+  "site": []
+ },
+ "P2/C/project_c/nta/nta": {
+  "md5": "4e92a1fc264b7f612cdbdc7f8d7087d3",
+  "site": []
+ },
+ "P2/C/project_c/nta/rapport.txt": {
+  "md5": "86f1bef5fc2147a60e572da6cfdd71e0",
+  "site": []
+ },
+ "P2/C/project_c/nta/src/detector.c": {
+  "md5": "35028ee80328847fd97fb3f11d9415d2",
+  "site": []
+ },
+ "P2/C/project_c/nta/src/detector.h": {
+  "md5": "434adceae0797b8f7eacd352582a4b6d",
+  "site": []
+ },
+ "P2/C/project_c/nta/src/flow_table.c": {
+  "md5": "510b02dd86b42a986b9eddd3588c1709",
+  "site": []
+ },
+ "P2/C/project_c/nta/src/flow_table.h": {
+  "md5": "fa9bad0043662a2f8985fc09ab8c42be",
+  "site": []
+ },
+ "P2/C/project_c/nta/src/gen_traffic.c": {
+  "md5": "fc1a7f4ce009c40ebb15daf3048e15e8",
+  "site": []
+ },
+ "P2/C/project_c/nta/src/host_table.c": {
+  "md5": "1fdd83ffe8d637950a91ff27534e520e",
+  "site": []
+ },
+ "P2/C/project_c/nta/src/host_table.h": {
+  "md5": "5ab81ea9ea4ded57fb8d02642ccc9338",
+  "site": []
+ },
+ "P2/C/project_c/nta/src/main.c": {
+  "md5": "98fc6cbf784bc6dbfad277f929b17a8c",
+  "site": []
+ },
+ "P2/C/project_c/nta/src/packet.c": {
+  "md5": "d22aeac495a81376c922d99333aefac2",
+  "site": []
+ },
+ "P2/C/project_c/nta/src/packet.h": {
+  "md5": "2541b6439606209ff793de465fa2c8fd",
+  "site": []
+ },
+ "P2/C/project_c/nta/src/pcap_reader.c": {
+  "md5": "700003e4e2158dd46a9fcab0255a28a4",
+  "site": []
+ },
+ "P2/C/project_c/nta/src/pcap_reader.h": {
+  "md5": "436af6b9ed1b6688e5daf480ab2d5de3",
+  "site": []
+ },
+ "P2/C/project_c/nta/src/report.c": {
+  "md5": "a281e618c20eeb8eae223b762fb33b99",
+  "site": []
+ },
+ "P2/C/project_c/nta/src/report.h": {
+  "md5": "50b95c0e4a67917ed1699458e48e892d",
+  "site": []
+ },
+ "P2/C/project_c/nta/src/search.c": {
+  "md5": "0998fb69c09d8791cb0741bb95b302a1",
+  "site": []
+ },
+ "P2/C/project_c/nta/src/search.h": {
+  "md5": "64cb1e56d3e2312d6b76056bebf96e90",
+  "site": []
+ },
+ "P2/IP/Chapitre1 (1).pdf": {
+  "md5": "478abacaece71d5ec20d459d7eeb3611",
+  "site": []
+ },
+ "P2/IP/Exams/Examen 2021 + Corr.pdf": {
+  "md5": "ab97bc8a430c5cacd492e437e342f0b8",
+  "site": [
+   "ip/exam/exam-2021-enonce-corrige.pdf"
+  ]
+ },
+ "P2/IP/Exams/Examen 2022 + Corr.pdf": {
+  "md5": "8e681d68d84c79ee45cd90bff1f4fb2a",
+  "site": [
+   "ip/exam/exam-2022-enonce-corrige.pdf"
+  ]
+ },
+ "P2/IP/Exams/Examen 2023 + Corr.pdf": {
+  "md5": "32bde13c25f07daaae67fc63f91b2bf5",
+  "site": [
+   "ip/exam/exam-2023-enonce-corrige.pdf"
+  ]
+ },
+ "P2/IP/Exams/Examen 2024 + Corr.pdf": {
+  "md5": "49f2cb6b60a602e4bc7f31a63733b5ad",
+  "site": [
+   "ip/exam/exam-2024-enonce-corrige.pdf"
+  ]
+ },
+ "P2/IP/Exams/Examen Réseau 2025.pdf": {
+  "md5": "804fbe66b3c7cd3dfa2a6c27369d22d3",
+  "site": [
+   "ip/exam/exam-2025-enonce.pdf"
+  ]
+ },
+ "P2/IP/TD/Corr TD1.pdf": {
+  "md5": "d4712997431efe0326814ac75897320b",
+  "site": [
+   "ip/td/td1-corrige-officiel.pdf"
+  ]
+ },
+ "P2/IP/TD/Corr TD2 (1).pdf": {
+  "md5": "2e4d316bc9e67cce95094b8e953158e8",
+  "site": [
+   "ip/td/td2-corrige-officiel.pdf"
+  ]
+ },
+ "P2/IP/TD/Corr TD3 (1).pdf": {
+  "md5": "8904b188c563ce20504327f863138a25",
+  "site": [
+   "ip/td/td3-corrige-officiel.pdf"
+  ]
+ },
+ "P2/IP/TD/Exercices-Ethernet-Corrigés.pdf": {
+  "md5": "7dc8901fa6b01897fd4f246feafd1718",
+  "site": [
+   "ip/td/serie-ethernet-corrige.pdf"
+  ]
+ },
+ "P2/IP/TD/Exercices-IPV4-Corrigés.pdf": {
+  "md5": "0a2b3c304ea410b2b94820a97d0d8fe7",
+  "site": [
+   "ip/td/serie-ipv4-corrige.pdf"
+  ]
+ },
+ "P2/IP/TD/Exercices-QCM.pdf": {
+  "md5": "892a41fc2ff5b309d12cd012608a117f",
+  "site": [
+   "ip/td/qcm-enonce.pdf"
+  ]
+ },
+ "P2/IP/TD/TD1-Ethernet(1).pdf": {
+  "md5": "17d643f5f16c9dddeea335182449baae",
+  "site": [
+   "ip/td/td1-enonce.pdf"
+  ]
+ },
+ "P2/IP/TD/TD2 (1).pdf": {
+  "md5": "5801ac299865d230807fb024f075abda",
+  "site": [
+   "ip/td/td2-enonce.pdf"
+  ]
+ },
+ "P2/IP/TD/TD3 (1).pdf": {
+  "md5": "e9f4f497bd31f35d094bc14bd3adb6fa",
+  "site": [
+   "ip/td/td3-enonce.pdf"
+  ]
+ },
+ "P2/IP/cours hamza.pdf": {
+  "md5": "a6e7e2ce2c65a6da4d90973555b33500",
+  "site": [
+   "ip/cours/reseaux-locaux-et-ip-hamza-2024-2025.pdf"
+  ]
+ },
+ "P2/algo/SD Dyn Rec_listes chainées_séance_1.pdf": {
+  "md5": "0180acb973231bbea3a6c001fa558064",
+  "site": [
+   "algo/seance-1-listes-chainees.pdf"
+  ]
+ },
+ "P2/algo/TD/Serie_TD_10_GRAPHES_VF.pdf": {
+  "md5": "c890a350dc831934e7c7e3e8925de9cc",
+  "site": [
+   "algo/p2/td10-enonce.pdf"
+  ]
+ },
+ "P2/algo/TD/Serie_TD_6_INDP1_POINTEURS.pdf": {
+  "md5": "99ad15252933eea4f01dcfc60f898d82",
+  "site": [
+   "algo/p2/td6-enonce.pdf"
+  ]
+ },
+ "P2/algo/TD/Serie_TD_7_INDP1_Listes.pdf": {
+  "md5": "0094df99a14b476f82309473d938dcbd",
+  "site": [
+   "algo/p2/td7-enonce.pdf"
+  ]
+ },
+ "P2/algo/TD/Serie_TD_8_INDP1_PILES_FILES.pdf": {
+  "md5": "afe9176edc1f8e05c7a24d8123b24540",
+  "site": [
+   "algo/p2/td8-enonce.pdf"
+  ]
+ },
+ "P2/algo/TD/Serie_TD_9_INDP1_ARBRES_BINAIRES.pdf": {
+  "md5": "6b5393286f4540c4a72af9cb16825dcc",
+  "site": [
+   "algo/p2/td9-enonce.pdf"
+  ]
+ },
+ "P2/algo/TD/TD+correction/TD Arbre + Corr.pdf": {
+  "md5": "9a43182e63793ca46f4abf862fd4e054",
+  "site": [
+   "algo/p2/td9-corrige-2.pdf"
+  ]
+ },
+ "P2/algo/TD/TD+correction/TD Liste Chainée + Corr.pdf": {
+  "md5": "b06e6691c225955cb8b30faab154c5c4",
+  "site": [
+   "algo/p2/td7-corrige.pdf"
+  ]
+ },
+ "P2/algo/TD/TD+correction/TD Pile et File + Corr.pdf": {
+  "md5": "75bfa0a066be6e2ebc26b1d868bf8908",
+  "site": [
+   "algo/p2/td8-corrige.pdf"
+  ]
+ },
+ "P2/algo/TD/TD+correction/TD1 Graphe + Corr.pdf": {
+  "md5": "5835596e82a70c9eb15e1be3c8842f82",
+  "site": [
+   "algo/p2/td10-corrige.pdf"
+  ]
+ },
+ "P2/algo/TD/TD+correction/TD2 Graphe + Corr.pdf": {
+  "md5": "16b0b0e1904a254cbc1c40d8d19e008e",
+  "site": [
+   "algo/p2/td10-corrige-2.pdf"
+  ]
+ },
+ "P2/algo/TD/TD+correction/algo-td-liste.pdf": {
+  "md5": "ae672c80ea8e8279dcefc81681b72130",
+  "site": [
+   "algo/p2/td7-corrige-manuscrit.pdf"
+  ]
+ },
+ "P2/algo/TD/TD+correction/algo-td-pointeur.pdf": {
+  "md5": "639f0cc357012c8a105d6d405341a993",
+  "site": [
+   "algo/p2/td6-corrige-manuscrit.pdf"
+  ]
+ },
+ "P2/algo/cours/CHAPITRE_8_SD_Dyn_Rec_listes_chainées_part_1.pdf": {
+  "md5": "70f5e7e8c8c55a8b427410d629a5dd3c",
+  "site": [
+   "algo/p2/chap8-listes-chainees.pdf"
+  ]
+ },
+ "P2/algo/cours/CHAPITRE_8_SD_Dyn_Rec_listes_chainées_part_2.pdf": {
+  "md5": "309b78df68a751e80fc49391c84a9531",
+  "site": [
+   "algo/p2/chap8-listes-chainees.pdf"
+  ]
+ },
+ "P2/algo/cours/CHAPITRE_8_SD_Dyn_Rec_listes_chainées_part_3.pdf": {
+  "md5": "23cb33be5273a96479b279e62923ad75",
+  "site": [
+   "algo/p2/chap8-listes-chainees.pdf"
+  ]
+ },
+ "P2/algo/cours/Chapitre 7 Les pointeurs.pdf": {
+  "md5": "a8637f1e57ce76014f285e565d950ff9",
+  "site": [
+   "algo/p2/chap7-pointeurs.pdf"
+  ]
+ },
+ "P2/algo/cours/Les graphes.pdf": {
+  "md5": "d63ee7f29e7897dfe635e8c550a9e1d8",
+  "site": [
+   "algo/p2/chap11-graphes.pdf"
+  ]
+ },
+ "P2/algo/cours/Les piles et les files v2.pdf": {
+  "md5": "4eea7f0a67e18e0670ca7cd913df88c9",
+  "site": [
+   "algo/p2/chap9-piles-files.pdf"
+  ]
+ },
+ "P2/algo/cours/Les_arbres_VF.pdf": {
+  "md5": "426e43f0b3a8eefe2f917aeab30a98b8",
+  "site": [
+   "algo/p2/chap10-arbres.pdf"
+  ]
+ },
+ "P2/antennes/Astuces_Antennes_Amir Abbes.pdf": {
+  "md5": "8d2bba8939e0a924e4fed73ef8f507f0",
+  "site": [
+   "antennes/resume/astuces.pdf"
+  ]
+ },
+ "P2/antennes/Exams/Corr EX 2016.pdf": {
+  "md5": "0f118fd3d10c47bc6b9a1ec6a02f2c16",
+  "site": [
+   "antennes/exam/exam-2016-corrige.pdf"
+  ]
+ },
+ "P2/antennes/Exams/Corr EX 2017.pdf": {
+  "md5": "301b0c105abbf486ff229e4f5f4a3d03",
+  "site": [
+   "antennes/exam/exam-2017-corrige.pdf"
+  ]
+ },
+ "P2/antennes/Exams/Corr EX 2018 Contrôle.pdf": {
+  "md5": "ac35532cfecb92d71a75c7a48097611c",
+  "site": [
+   "antennes/exam/exam-2018c-corrige.pdf"
+  ]
+ },
+ "P2/antennes/Exams/Corr EX 2018 Principal.pdf": {
+  "md5": "be587b662cdd20c3c5e688bb37489dbc",
+  "site": [
+   "antennes/exam/exam-2018-corrige.pdf"
+  ]
+ },
+ "P2/antennes/Exams/Corr EX 2019.pdf": {
+  "md5": "23a5c3bf9e1ec562b66cf28910b6d17a",
+  "site": [
+   "antennes/exam/exam-2019-corrige.pdf"
+  ]
+ },
+ "P2/antennes/Exams/Corr EX 2020.pdf": {
+  "md5": "5683383c6d9cdd40ad544d5411e08055",
+  "site": [
+   "antennes/exam/exam-2020-corrige.pdf"
+  ]
+ },
+ "P2/antennes/Exams/Corr EX 2021.pdf": {
+  "md5": "7876cb66cd6d86ffac6a2b507a52cc01",
+  "site": [
+   "antennes/exam/exam-2021-corrige.pdf"
+  ]
+ },
+ "P2/antennes/Exams/Corr EX 2022.pdf": {
+  "md5": "ef44567ff9b52f2cdfae7657149c17c1",
+  "site": [
+   "antennes/exam/exam-2022-corrige.pdf"
+  ]
+ },
+ "P2/antennes/Exams/Corr EX 2023.pdf": {
+  "md5": "1d47d4691e4b6a6829fe77d3b925ec80",
+  "site": [
+   "antennes/exam/exam-2023-corrige.pdf"
+  ]
+ },
+ "P2/antennes/Exams/EX 2016.pdf": {
+  "md5": "d7c8c573df1b501958280408a28b1872",
+  "site": [
+   "antennes/exam/exam-2016-enonce.pdf"
+  ]
+ },
+ "P2/antennes/Exams/EX 2021.pdf": {
+  "md5": "05f094fb31fead3ac11c70e43bf10f8e",
+  "site": [
+   "antennes/exam/exam-2021-enonce.pdf"
+  ]
+ },
+ "P2/antennes/Exams/EX 2022.pdf": {
+  "md5": "62a633c34286515e7d7cadcc1bab4c8e",
+  "site": [
+   "antennes/exam/exam-2022-enonce.pdf"
+  ]
+ },
+ "P2/antennes/Exams/EX 2023.pdf": {
+  "md5": "a37f6ef8bcdad33e0dd07b5d0586b9c1",
+  "site": [
+   "antennes/exam/exam-2023-enonce.pdf"
+  ]
+ },
+ "P2/antennes/Exams/EX 2024.pdf": {
+  "md5": "79455d2c852fff93921afd889caf8dda",
+  "site": [
+   "antennes/exam/exam-2024-enonce.pdf"
+  ]
+ },
+ "P2/antennes/Exams/Examen Antennes 2025.pdf": {
+  "md5": "6a593c71cd780df389d175d8c451fb2d",
+  "site": [
+   "antennes/exam/exam-2025-enonce.pdf"
+  ]
+ },
+ "P2/antennes/Pres_Ant_INDP1-2025-2026_chapitre 2.pdf": {
+  "md5": "1dbd934cf7441d431304a5504a8f836e",
+  "site": [
+   "antennes/cours/2025-ch2-caracteristiques.pdf"
+  ]
+ },
+ "P2/antennes/Pres_Ant_INDP1-2025-2026_chapitre 3.pdf": {
+  "md5": "07dd181db15cc54ea2212ab86b56a35f",
+  "site": [
+   "antennes/cours/2025-ch3-dipoles.pdf"
+  ]
+ },
+ "P2/antennes/Pres_Ant_INDP1-2025-2026_chapitre 4.pdf": {
+  "md5": "ccf71697f5f38c69b8695ee71af6116c",
+  "site": [
+   "antennes/cours/2025-ch4-reseaux.pdf"
+  ]
+ },
+ "P2/antennes/Pres_Ant_RB_INDP1-2025-2026_chapitre 1.pdf": {
+  "md5": "67940e1d51c8ebd48e13d3cf81a6b3df",
+  "site": [
+   "antennes/cours/2025-ch1-rayonnement.pdf"
+  ]
+ },
+ "P2/antennes/Résumé_Antennes_Amir Abbes.pdf": {
+  "md5": "c8ae602d00ca1a34ffb39d07bf369e0f",
+  "site": [
+   "antennes/resume/resume-manuscrit.pdf"
+  ]
+ },
+ "P2/antennes/TD/Correction Quiz1-2.pdf": {
+  "md5": "6f87088ba0645c02fde853f7e44f9565",
+  "site": [
+   "antennes/td/quiz1-2-corrige.pdf"
+  ]
+ },
+ "P2/antennes/TD/Correction TD1.pdf": {
+  "md5": "04dfeedfd10c39a4febc43703387d40e",
+  "site": []
+ },
+ "P2/antennes/TD/Correction TD1_2025-2026.pdf": {
+  "md5": "d28472eb171ae0666153e0f1adb4ce0f",
+  "site": [
+   "antennes/td/td1-corrige.pdf"
+  ]
+ },
+ "P2/antennes/TD/Correction TD2.pdf": {
+  "md5": "11a105959daa1e955277dd8841879495",
+  "site": []
+ },
+ "P2/antennes/TD/Correction TD2_Quiz3-2025-2026.pdf": {
+  "md5": "83f414afc8b9cab13bc63afb2f37c618",
+  "site": [
+   "antennes/td/td2-corrige.pdf"
+  ]
+ },
+ "P2/antennes/TD/Correction TD3.pdf": {
+  "md5": "592a3842a1fd72954dd6185fff462f0d",
+  "site": [
+   "antennes/td/td3-corrige.pdf"
+  ]
+ },
+ "P2/antennes/TD/TD1_Ant_RB_INDP1-2025-2026.pdf": {
+  "md5": "4ed5da783c4694c3798442677eae80bf",
+  "site": [
+   "antennes/td/td1-enonce.pdf"
+  ]
+ },
+ "P2/antennes/TD/TD2_Ant_RB_INDP1-2025-2026.pdf": {
+  "md5": "b2251043814f96c5466abde834e4eba9",
+  "site": [
+   "antennes/td/td2-enonce.pdf"
+  ]
+ },
+ "P2/antennes/TD/TD3_Ant_RB_INDP1-2025-2026.pdf": {
+  "md5": "11693a404cacc7399b0ad4cb24e0adf5",
+  "site": [
+   "antennes/td/td3-enonce.pdf"
+  ]
+ },
+ "P2/circuits/Cours_circuits numériques (2).pdf": {
+  "md5": "3f2135838290ba04d3cc382d1f2ccd73",
+  "site": [
+   "circuits/cours/cours-vhdl-fsm-fpga.pdf",
+   "p1/circuits-p1/cours-cours-partie-2.pdf"
+  ]
+ },
+ "P2/circuits/Exams/examens/Correction_Circuits_Systèmes_Numériques_2024_2025.docx": {
+  "md5": "48baa02185e321ac58cb6654beea41b8",
+  "site": []
+ },
+ "P2/circuits/Exams/examens/Correction_Circuits_Systèmes_Numériques_2024_2025.pdf": {
+  "md5": "36832714a871592e591d763591f7d163",
+  "site": [
+   "circuits/exam/exam-2024-10-corrige-officiel.pdf",
+   "p1/circuits-p1/examens-ex-2024-corr.pdf"
+  ]
+ },
+ "P2/circuits/Exams/examens/Corrigé Partie OCN.jpg": {
+  "md5": "e6e7de2287dd30d2d1236617d81e6d7e",
+  "site": []
+ },
+ "P2/circuits/Exams/examens/EXAM_Circuits-Fonctions-Electroniques_INDP1_2022_2023_v2.pdf": {
+  "md5": "a80de3bc551c5778989cd2ca47862499",
+  "site": [
+   "circuits/exam/exam-2023-enonce.pdf"
+  ]
+ },
+ "P2/circuits/Exams/examens/EXAM_Circuits-Fonctions-Electroniques_INDP1_2023_2024_vers7.pdf": {
+  "md5": "eb79ad5770e1ccfd5062746b6a731cc2",
+  "site": [
+   "circuits/exam/exam-2024-enonce.pdf"
+  ]
+ },
+ "P2/circuits/Exams/examens/Exercices Logique combinatoire.pdf": {
+  "md5": "040b57a090a98b00775850134d6fa53d",
+  "site": [
+   "circuits/cours/recueil-logique-combinatoire.pdf"
+  ]
+ },
+ "P2/circuits/Exams/examens/TD_CN.pdf": {
+  "md5": "3b3c9590934e4fce1650ce02a5ff4fc7",
+  "site": []
+ },
+ "P2/circuits/Exams/examens/correction_examen_Circuits_Systèmes_Numériques_2025_2026.docx": {
+  "md5": "9b68df992471bf084457438e5e20c73d",
+  "site": []
+ },
+ "P2/circuits/Exams/examens/correction_examen_numerique_2022-2023.pdf": {
+  "md5": "9dba13d038d3cf689b5d7108b2cb4e99",
+  "site": [
+   "circuits/exam/exam-2023-corrige-officiel.pdf"
+  ]
+ },
+ "P2/circuits/Exams/examens/proposition_Circuits_Systèmes_Numériques_2024_2025_version5.pdf": {
+  "md5": "54625bd36dd319b64fa499315c2e6a3b",
+  "site": [
+   "circuits/exam/exam-2024-10-enonce.pdf",
+   "p1/circuits-p1/examens-ex-2024.pdf"
+  ]
+ },
+ "P2/circuits/Exams/examens/proposition_Circuits_Systèmes_Numériques_2025_2026_version1.docx": {
+  "md5": "53cf2d12cd1e5f8d9cfd47a26483661f",
+  "site": []
+ },
+ "P2/circuits/Projets/Projet_application1_Sept2026.pdf": {
+  "md5": "ce65c731a4395a9593fa866cdc128e6e",
+  "site": [
+   "circuits/atelier/atelier1.pdf",
+   "p1/circuits-p1/td-projet-1.pdf"
+  ]
+ },
+ "P2/circuits/Projets/Projet_application2_2026.pdf": {
+  "md5": "7dc613b0293b2203d8e74f1c5769154b",
+  "site": [
+   "circuits/atelier/atelier2.pdf",
+   "p1/circuits-p1/td-projet-2.pdf"
+  ]
+ },
+ "P2/circuits/Projets/Projet_application3_2026.pdf": {
+  "md5": "7d9688f4af572920ae8cec4273650111",
+  "site": [
+   "circuits/atelier/atelier3.pdf",
+   "p1/circuits-p1/td-projet-3.pdf"
+  ]
+ },
+ "P2/circuits/Projets/Projet_application4_2026.pdf": {
+  "md5": "b5c1ffc0307ec15dd4219719e89e4456",
+  "site": [
+   "circuits/atelier/atelier4.pdf"
+  ]
+ },
+ "P2/circuits/Projets/Projet_application5_2026.pdf": {
+  "md5": "ab43a5dd2cf6f4a7b984dab2ab4bc6d9",
+  "site": [
+   "circuits/atelier/atelier5.pdf"
+  ]
+ },
+ "P2/circuits/TD/TD1_2025.pdf": {
+  "md5": "e98c53285b17f79db67e348bf84b09f5",
+  "site": [
+   "circuits/td/td1-enonce.pdf",
+   "p1/circuits-p1/td-td-1.pdf"
+  ]
+ },
+ "P2/circuits/TD/TD1_corrigé.pdf": {
+  "md5": "3f90b892e276148b1bce669c0c9c49ed",
+  "site": [
+   "circuits/td/td1-corrige-officiel.pdf",
+   "p1/circuits-p1/td-td-1-corr.pdf"
+  ]
+ },
+ "P2/circuits/TD/TD2_2025.pdf": {
+  "md5": "7469d62bb2192c9de92445a006d282f1",
+  "site": [
+   "circuits/td/td2-enonce.pdf",
+   "p1/circuits-p1/td-td-2.pdf"
+  ]
+ },
+ "P2/circuits/TD/TD2_corrigé.pdf": {
+  "md5": "d71e05b5f0022d046ae6eea81600108c",
+  "site": [
+   "circuits/td/td2-corrige-officiel.pdf",
+   "p1/circuits-p1/td-td-2-corr.pdf"
+  ]
+ },
+ "P2/proba/Exams/Corr EX 2013.pdf": {
+  "md5": "e8ede080a1391eb494095a4fea94d524",
+  "site": [
+   "proba/exam/exam-2013-corrige-officiel.pdf"
+  ]
+ },
+ "P2/proba/Exams/Corr EX 2015.pdf": {
+  "md5": "b7bcb9d10dacaa15e90e5ff7db040851",
+  "site": [
+   "proba/exam/exam-2016r-corrige-officiel.pdf"
+  ]
+ },
+ "P2/proba/Exams/Corr EX 2019.pdf": {
+  "md5": "10e20c35fedf3f6237abaec584b0ad9e",
+  "site": [
+   "proba/exam/exam-2020-corrige-officiel.pdf"
+  ]
+ },
+ "P2/proba/Exams/Corr EX 2023.pdf": {
+  "md5": "6653e228800e9d0473a9ccb811ad43ee",
+  "site": [
+   "proba/exam/exam-2023-corrige-officiel.pdf"
+  ]
+ },
+ "P2/proba/Exams/Corr EX 2024.pdf": {
+  "md5": "858a8b5e2719b4f508b985082aa9afe2",
+  "site": [
+   "proba/exam/exam-2024-corrige-officiel.pdf"
+  ]
+ },
+ "P2/proba/Exams/EX 2013.pdf": {
+  "md5": "20c354eeeb53ccd5fbbccdf0a64349af",
+  "site": [
+   "proba/exam/exam-2013-enonce.pdf"
+  ]
+ },
+ "P2/proba/Exams/EX 2015.pdf": {
+  "md5": "705b3ea92b17e21d9562021c7a794d64",
+  "site": [
+   "proba/exam/exam-2016r-enonce.pdf"
+  ]
+ },
+ "P2/proba/Exams/EX 2019.pdf": {
+  "md5": "64e12223b53cc6aa215695d7059cd221",
+  "site": [
+   "proba/exam/exam-2020-enonce.pdf"
+  ]
+ },
+ "P2/proba/Exams/EX 2022 (1).pdf": {
+  "md5": "057e578055ba6a59d90546335064d96a",
+  "site": [
+   "proba/exam/exam-2022-enonce.pdf"
+  ]
+ },
+ "P2/proba/Exams/EX 2023.pdf": {
+  "md5": "1a33802e791b07bea3310c30ec9b928f",
+  "site": []
+ },
+ "P2/proba/Exams/EX 2024 (1).pdf": {
+  "md5": "430c526e51eac1062a9b8a7fbbe586c6",
+  "site": [
+   "proba/exam/exam-2024-enonce.pdf"
+  ]
+ },
+ "P2/proba/Exams/EX 2025.pdf": {
+  "md5": "eb3589d27c625f06e96d856cfb9d7bbb",
+  "site": [
+   "proba/exam/exam-2025-enonce.pdf"
+  ]
+ },
+ "P2/proba/TD/Corr TD4.pdf": {
+  "md5": "1e3331ffcea30f0b70dc7924e63064e9",
+  "site": [
+   "proba/td/td4-corrige-officiel.pdf"
+  ]
+ },
+ "P2/proba/TD/Corr TD5.pdf": {
+  "md5": "f5ff48c7c39e5bbbe1f0c5ae8c2471da",
+  "site": [
+   "proba/td/td5-corrige-officiel.pdf"
+  ]
+ },
+ "P2/proba/TD/Processus de poisson (1).pdf": {
+  "md5": "dc367caa17a61fbccafdfd0043c136f3",
+  "site": [
+   "proba/cours/poisson-polycopie.pdf"
+  ]
+ },
+ "P2/proba/TD/TD3 (1).pdf": {
+  "md5": "82baa014737f75ea9d95994f4a832df6",
+  "site": [
+   "p1/proba-p1/td-td-4.pdf"
+  ]
+ },
+ "P2/proba/TD/TD4.pdf": {
+  "md5": "d02298758e5dd11167f5c203c4d1cd6e",
+  "site": [
+   "proba/td/td4-enonce.pdf"
+  ]
+ },
+ "P2/proba/TD/TD5.pdf": {
+  "md5": "477dda7ad359f18360e29a870dcd80dc",
+  "site": [
+   "proba/td/td5-enonce.pdf"
+  ]
+ },
+ "P2/systeme d'exploitation/Ch1_Architecture_des_ordinateurs_2026-2027.pdf": {
+  "md5": "489530f51cbeabfa065e0367e09ee53e",
+  "site": [
+   "so/cours/ch1-architecture-des-ordinateurs.pdf"
+  ]
+ },
+ "P2/systeme d'exploitation/Ch2_Introduction_aux_SE_2026-2027.pdf": {
+  "md5": "e47899f50a68580d7b346940e4623f10",
+  "site": [
+   "so/cours/ch2-introduction-aux-se.pdf"
+  ]
+ },
+ "P2/systeme d'exploitation/Ch3_Gestion_ordonnancement_processus_2026-2027.pdf": {
+  "md5": "86f652649c4c217b00a5d780f18b3465",
+  "site": [
+   "so/cours/ch3-ordonnancement.pdf"
+  ]
+ },
+ "P2/systeme d'exploitation/Exams/Examen 2017 + Corr.pdf": {
+  "md5": "912bea5b754d38d981e3bf3e7b170b07",
+  "site": [
+   "so/exam/exam-2017-enonce-corrige.pdf"
+  ]
+ },
+ "P2/systeme d'exploitation/Exams/Examen SE 2017 + Corr.pdf": {
+  "md5": "912bea5b754d38d981e3bf3e7b170b07",
+  "site": []
+ },
+ "P2/systeme d'exploitation/Exams/Examen SE 2022.pdf": {
+  "md5": "d90150940b1564571f0a5080701f491e",
+  "site": [
+   "so/exam/exam-2022-enonce.pdf"
+  ]
+ },
+ "P2/systeme d'exploitation/Exams/Examen SE 2023.pdf": {
+  "md5": "16d07ae4a54ec6083682929595a7d742",
+  "site": [
+   "so/exam/exam-2024-copie-annotee.pdf"
+  ]
+ },
+ "P2/systeme d'exploitation/Exams/Examen SE 2024.pdf": {
+  "md5": "10e246e2d637a908d12eb25285879abd",
+  "site": [
+   "so/exam/exam-2025-copie-annotee.pdf"
+  ]
+ },
+ "P2/systeme d'exploitation/Résumé_SE_Amir_Abbes.pdf": {
+  "md5": "303510b593949c36405c4dc91e8fa627",
+  "site": [
+   "so/cours/resume-amir-abbes.pdf"
+  ]
+ },
+ "P2/systeme d'exploitation/TD/Exercices Corrigés1 (1) (1).pdf": {
+  "md5": "b745551d8cfb3b1b57c0114f6ce97d80",
+  "site": [
+   "so/td/complement-ordonnancement-corrige.pdf"
+  ]
+ },
+ "P2/systeme d'exploitation/TD/Exercices Corrigés2 (1).pdf": {
+  "md5": "859e34cfda9890115fba38932ead1b67",
+  "site": [
+   "so/td/complement-2-corrige.pdf"
+  ]
+ },
+ "P2/systeme d'exploitation/TD/TD1 SUP'COM + Corr (1).pdf": {
+  "md5": "0ee2c9450d3eff58adb5be9aa64d188f",
+  "site": [
+   "so/td/td1-corrige.pdf"
+  ]
+ },
+ "P2/systeme d'exploitation/TD/TD2 SUP'COM + Corr (1).pdf": {
+  "md5": "09b5e04657230af146a9d57fab580187",
+  "site": [
+   "so/td/td2-corrige.pdf"
+  ]
+ },
+ "P2/systeme d'exploitation/TD/TD3 SUP'COM (1).pdf": {
+  "md5": "8f94aff1bfc5193b893b06cc849c21f0",
+  "site": [
+   "so/td/td3-enonce.pdf"
+  ]
+ },
+ "P2/systeme d'exploitation/TD/TD4 SUP'COM + Corr (1).pdf": {
+  "md5": "104c78cd83853356cbd736a4d5f184ef",
+  "site": [
+   "so/td/td4-corrige.pdf"
+  ]
+ },
+ "P2/systeme d'exploitation/TD/TDs ISI Ariana Corrigés (1).pdf": {
+  "md5": "7b6b5fbf52dbc8a5ddea6f34bd2cfa90",
+  "site": [
+   "so/td/complement-isi-ariana-corrige.pdf"
+  ]
+ },
+ "P2/systeme d'exploitation/ch4_gestion memoire - partie1.pdf": {
+  "md5": "65cba978a6653b0b4111b2b6263cb19a",
+  "site": [
+   "so/cours/ch4-memoire-partie1.pdf"
+  ]
+ },
+ "P2/systeme d'exploitation/resume/Résumé 1.png": {
+  "md5": "9b4a6ab4b2c5d128ead6cdbeac96c5e3",
+  "site": []
+ },
+ "P2/systeme d'exploitation/resume/Résumé 2.png": {
+  "md5": "0c3a7056847a1f72e29c36a8a14c05e3",
+  "site": []
+ },
+ "P2/systeme d'exploitation/resume/Résumé 3.png": {
+  "md5": "005d4ee1d56b128eb4c5ff4a1d039e88",
+  "site": []
+ },
+ "P2/systeme d'exploitation/resume/Résumé 4.png": {
+  "md5": "45f2ed929cf9d7628781f13549a91d2c",
+  "site": []
+ },
+ "P2/theorie du signal/Cours_Complet_Théorie_Du_Signal.pdf": {
+  "md5": "aba11ecc30f88db60259badeda748e3d",
+  "site": [
+   "signal/cours/siala-cours-complet.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/Corr EX Signal 2013.pdf": {
+  "md5": "b73efa8cf9ab3732775bb499ce777e4b",
+  "site": [
+   "signal/exam/exam-2013-corrige-officiel.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/Corr EX Signal 2014.pdf": {
+  "md5": "4ff456c00d67c0d2147de19f9c98e2b5",
+  "site": [
+   "signal/exam/exam-2014-corrige-officiel.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/Corr EX Signal 2017.pdf": {
+  "md5": "4da2bfbb06b5a29961e9926fa16e02b7",
+  "site": [
+   "signal/exam/exam-2017-corrige-officiel.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/Corr EX Signal 2018.pdf": {
+  "md5": "f0cbf9e114336af74abf4f553f2c3b0a",
+  "site": [
+   "signal/exam/exam-2018-corrige-officiel.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/Corr EX Signal 2021.pdf": {
+  "md5": "d88294f755a7ecb2103bf2fa05a2bc1b",
+  "site": [
+   "signal/exam/exam-2021-corrige-officiel.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/Corr EX Signal 2022.pdf": {
+  "md5": "ccb12f3d3036d2a33f4d287776019fff",
+  "site": [
+   "signal/exam/exam-2022-corrige-officiel.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/Corr EX Signal 2023.pdf": {
+  "md5": "8926e603da0cd1cc76873d964570b396",
+  "site": [
+   "signal/exam/exam-2023-corrige-officiel.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/DSSignal16.pdf": {
+  "md5": "598e3586a4c1a44c6534b07daaa3cce5",
+  "site": [
+   "signal/exam/exam-2016-enonce.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/DSSignal2012RADAR.pdf": {
+  "md5": "034ffe24474e308b03e34d995972695c",
+  "site": [
+   "signal/exam/exam-2012-enonce.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/EX Signal 2013.pdf": {
+  "md5": "3a4fc7821e7d2f02522f5ae69cf156d7",
+  "site": [
+   "signal/exam/exam-2013-enonce.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/EX Signal 2014.pdf": {
+  "md5": "2d52d1d189a23e81fda0fce22bf44daa",
+  "site": [
+   "signal/exam/exam-2014-enonce.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/EX Signal 2015 + Corr.pdf": {
+  "md5": "9da91b007c1610e1f274739e00a9b91d",
+  "site": [
+   "signal/exam/exam-2015-enonce.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/EX Signal 2017.pdf": {
+  "md5": "c3a8153ee65a11f9c0b8a8a22df9586b",
+  "site": [
+   "signal/exam/exam-2017-enonce.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/EX Signal 2018.pdf": {
+  "md5": "a531b718e34d84afdfd472b5dc285d48",
+  "site": [
+   "signal/exam/exam-2018-enonce.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/EX Signal 2021.pdf": {
+  "md5": "c80c915fdd95fea13614a3b02dd3dd5f",
+  "site": [
+   "signal/exam/exam-2021-enonce.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/EX Signal 2022.pdf": {
+  "md5": "8d8237ff278d183af9bff4281a9bf047",
+  "site": [
+   "signal/exam/exam-2022-enonce.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/EX Signal 2023.pdf": {
+  "md5": "0e2d505f942264889087b6b80ca8dd02",
+  "site": [
+   "signal/exam/exam-2023-enonce.pdf"
+  ]
+ },
+ "P2/theorie du signal/Exams/Examen Signal 2024.pdf": {
+  "md5": "090ac3977e514442a520b1f1f7c7209e",
+  "site": [
+   "signal/exam/exam-2025-enonce.pdf"
+  ]
+ },
+ "P2/theorie du signal/TD/Exercice 2 Quantification - Jeudi.pdf": {
+  "md5": "859d82dbe3c9fe76685d37a714e1d02f",
+  "site": [
+   "signal/td/td2-quantif-ex2-drive.pdf"
+  ]
+ },
+ "P2/theorie du signal/TD/Exercice1QuantificationOptimaleCorrigé.pdf": {
+  "md5": "4491dc647ce1dcfe1c69b9659ad73b1f",
+  "site": [
+   "signal/td/td2-quantif-ex1-drive.pdf"
+  ]
+ },
+ "P2/theorie du signal/TD/ExerciceCorrigeQuantificationOptimale.pdf": {
+  "md5": "1554a10528bd02264c41cef54d5845a7",
+  "site": [
+   "signal/td/td2-quantif-ex3-drive.pdf"
+  ]
+ },
+ "P2/theorie du signal/TD/ExerciceEchantillonnageCorrigé.pdf": {
+  "md5": "9e45741bfd36dae6b4dcac6e129dd114",
+  "site": [
+   "signal/td/td2-echantillonnage-2012-drive.pdf"
+  ]
+ },
+ "P2/theorie du signal/TD/TD2Commun.pdf": {
+  "md5": "03c39f5a71201b946e8760297c982e3e",
+  "site": [
+   "signal/td/td2-enonce.pdf"
+  ]
+ },
+ "P2/theorie du signal/TD/TD3Commun.pdf": {
+  "md5": "ddf74caeb65cd307e4d78de7c80973a1",
+  "site": [
+   "signal/td/td3-enonce.pdf"
+  ]
+ },
+ "P2/theorie du signal/TD/TDcommun1.pdf": {
+  "md5": "94fe37308a8bd34b5e905b70f3f23f22",
+  "site": [
+   "signal/td/td1-commun1-enonce.pdf"
+  ]
+ },
+ "P2/theorie du signal/TD/td1commun.pdf": {
+  "md5": "e48c3960669b860e39f171740367ee50",
+  "site": [
+   "signal/td/td1-enonce.pdf"
+  ]
+ },
+ "P2/theorie du signal/cours hatem/Séance 1 Théorie du Signal.pptx": {
+  "md5": "a45f20fe16eb28ff934b4c6b5da3ad81",
+  "site": []
+ },
+ "P2/theorie du signal/cours hatem/Séance 2 Théorie du Signal.pptx": {
+  "md5": "b2888e91d118a8be7787009d98fb50e2",
+  "site": []
+ },
+ "P2/theorie du signal/cours hatem/Séance 3 Théorie du Signal.pptx": {
+  "md5": "f16266d4167512c18258d5138d11bece",
+  "site": []
+ },
+ "P2/theorie du signal/cours hatem/TFTD_et_TFD/DS_signal_correction_2015.pdf": {
+  "md5": "9da91b007c1610e1f274739e00a9b91d",
+  "site": []
+ },
+ "P2/theorie du signal/cours hatem/TFTD_et_TFD/Séance 4Théorie du Signal.pdf": {
+  "md5": "c5d554fcd711323a8cc1f3bcdc7a1dcf",
+  "site": [
+   "signal/cours/hatem-seance-4-tftd-tfd.pdf"
+  ]
+ },
+ "P2/theorie du signal/cours hatem/TFTD_et_TFD/TFTDTFDExercices.pdf": {
+  "md5": "b49e282e02378ce242c5e395efff27c4",
+  "site": [
+   "signal/documents/tftd-tfd-exercices.pdf",
+   "signal/td/td3-hatem-solutions-manuscrites.pdf"
+  ]
+ },
+ "P2/theorie du signal/cours hatem/TFTD_et_TFD/p1.pdf": {
+  "md5": "b5355c6190c6944d1711ea14f5a8ffbc",
+  "site": []
+ },
+ "P2/theorie du signal/cours hatem/TFTD_et_TFD/p10.pdf": {
+  "md5": "5059cf34ad6fe323bd4d95e84c39234c",
+  "site": [
+   "signal/exam/exam-hatem-copie-ex2-p1.pdf"
+  ]
+ },
+ "P2/theorie du signal/cours hatem/TFTD_et_TFD/p11.pdf": {
+  "md5": "3704572d29fa0f3c43d6a5d3f415fcaa",
+  "site": [
+   "signal/exam/exam-hatem-copie-ex2-p2.pdf"
+  ]
+ },
+ "P2/theorie du signal/cours hatem/TFTD_et_TFD/p2.pdf": {
+  "md5": "885b5b5e62aa97c559d796e9072f2430",
+  "site": []
+ },
+ "P2/theorie du signal/cours hatem/TFTD_et_TFD/p3.pdf": {
+  "md5": "fa1eca944250c593693eb74a639e5534",
+  "site": [
+   "signal/td/td3-hatem-enonce.pdf"
+  ]
+ },
+ "P2/theorie du signal/cours hatem/TFTD_et_TFD/p4.pdf": {
+  "md5": "32b7b838ff8505c0190cb20605f2a241",
+  "site": []
+ },
+ "P2/theorie du signal/cours hatem/TFTD_et_TFD/p5.pdf": {
+  "md5": "6d840ecf2e9c09ce12de14d637fb25aa",
+  "site": []
+ },
+ "P2/theorie du signal/cours hatem/TFTD_et_TFD/p6.pdf": {
+  "md5": "8e5a063ad81932226d06ddf1aa7852b7",
+  "site": []
+ },
+ "P2/theorie du signal/cours hatem/TFTD_et_TFD/p7.pdf": {
+  "md5": "2a8bf46a8e830c1c1e55c143acaedd98",
+  "site": []
+ },
+ "P2/theorie du signal/cours hatem/TFTD_et_TFD/p8.pdf": {
+  "md5": "70f2a2fc4c016e4e98f253950b289d53",
+  "site": []
+ },
+ "P2/theorie du signal/cours hatem/TFTD_et_TFD/p9.pdf": {
+  "md5": "32124966d22ab18ed37e7651fe519cc2",
+  "site": [
+   "signal/exam/exam-hatem-enonce.pdf"
+  ]
+ },
+ "P2/theorie du signal/cours hatem/TheorieDuSignal.pdf": {
+  "md5": "75d86ddb016fcb269d400dc507eaabcf",
+  "site": [
+   "signal/cours/hatem-support-de-cours.pdf"
+  ]
+ },
+ "P2/theorie du signal/cours riadh/Chap1-TheorieSignal27Octobre2025.pdf": {
+  "md5": "78a3a4cd3b0ba0ec394d370ea4433628",
+  "site": [
+   "signal/cours/riadh-chapitre-1.pdf"
+  ]
+ },
+ "P2/theorie du signal/cours riadh/CoursThéorieSignal2025-RiadhAbdelfattah.pdf": {
+  "md5": "adc5b7fb0b68d57cd722725c7fce0bd8",
+  "site": [
+   "signal/cours/riadh-cours-2025.pdf"
+  ]
+ },
+ "P2/theorie du signal/cours riadh/Traitement_Signal_2025_ch3EchtQuantif.pdf": {
+  "md5": "c332139944d67bb48280cc8e7b9cf59e",
+  "site": [
+   "signal/cours/riadh-chapitre-3.pdf"
+  ]
+ },
+ "P2/theorie du signal/notes hatem/AutocorrelationRecta(t).pdf": {
+  "md5": "21ee2b48c06ad7ced570f6b8a5ca4e5c",
+  "site": [
+   "signal/documents/autocorrelation-rect.pdf"
+  ]
+ },
+ "P2/theorie du signal/notes hatem/Dualité.png": {
+  "md5": "e3dd4468f8848b299efd17e3b8c0e0d5",
+  "site": []
+ },
+ "P2/theorie du signal/notes hatem/Finex1TD1commun.pdf": {
+  "md5": "9d634dd968937befc4e97f0d6b9e82c3",
+  "site": [
+   "signal/documents/td1-commun-fin.pdf"
+  ]
+ },
+ "P2/theorie du signal/notes hatem/Nouvelle Note 2026-10-28 09-20-51 Nvb .pdf": {
+  "md5": "e7b20cb276d895213570d0f3bce2d54b",
+  "site": [
+   "signal/documents/note-28-10.pdf"
+  ]
+ },
+ "P2/theorie du signal/notes hatem/Rect_aconvolueRect_c.pdf": {
+  "md5": "da69fa084ad92e787a2878bbd8768e40",
+  "site": [
+   "signal/documents/convolution-rect.pdf"
+  ]
+ }
+}

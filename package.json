@@ -13,6 +13,7 @@
     "check:content": "node scripts/check-mdx.mjs",
     "check:links": "node scripts/check-links.mjs",
     "test:demos": "node scripts/test-demos.mjs",
+    "check:drive": "python3 -B scripts/drive-updates.py",
     "preview": "next build && node scripts/serve.mjs"
   },
   "dependencies": {
