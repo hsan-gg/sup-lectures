@@ -22,7 +22,7 @@ for (const page of pages) {
   const from = "/" + relative(OUT, page).replace(/(index)?\.html$/, "");
   for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     if (/^(mailto:|data:|javascript:)/.test(url)) continue;
-    if (/^https?:/.test(url)) { external.set(url, from); continue; }
+    if (/^https?:/.test(url)) { external.set(url.replace(/&amp;/g, "&").replace(/&#x27;/g, "'"), from); continue; }
     const [path, hash] = url.replace(/&amp;/g, "&").split("#");
     const target = path ? resolve(decodeURIComponent(path.split("?")[0])) : page;
     if (!target) broken.push(`${from} → ${url} (fichier absent)`);
