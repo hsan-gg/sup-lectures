@@ -1,0 +1,284 @@
+export const metadata = {
+  title: "TP1 — Concepts de base — corrigé",
+  description: "Atelier de programmation C (INDP1C) : solutions complètes, compilées sans avertissement et exécutées avec AddressSanitizer et UBSan.",
+};
+
+# TP1 — Concepts de base — corrigé
+
+<p className="sub">Atelier de programmation C, INDP1C. Chaque programme est un fichier complet, compilé avec `gcc -Wall -Wextra -pedantic` et exécuté avec `-fsanitize=address,undefined` : aucune erreur. Les entrées sont validées (`scanf` et `fopen` testés).</p>
+
+<h2 id="ex1">Exercice 1 — Factorielle itérative</h2>
+
+Calculer $n!$ avec une boucle.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int n;
+    unsigned long long f = 1;
+
+    printf("n : ");
+    if (scanf("%d", &n) != 1 || n < 0 || n > 20) {   /* 21! dépasse 64 bits */
+        printf("n doit être compris entre 0 et 20.\n");
+        return 1;
+    }
+    for (int i = 2; i <= n; i++)
+        f *= i;
+    printf("%d! = %llu\n", n, f);
+    return 0;
+}
+```
+
+**Essai.** $5! = 120$ ; $20! = 2\,432\,902\,008\,176\,640\,000$ ; $n > 20$ refusé (dépassement de `unsigned long long`).
+
+<h2 id="ex2">Exercice 2 — Occurrences dans un tableau</h2>
+
+Compter les occurrences d'une valeur et l'indice de la première.
+
+```c
+#include <stdio.h>
+
+#define MAX 100
+
+static void remplir(int t[], int n)
+{
+    for (int i = 0; i < n; i++) {
+        printf("t[%d] = ", i);
+        if (scanf("%d", &t[i]) != 1)
+            t[i] = 0;
+    }
+}
+
+/* Renvoie le nombre d'occurrences de v ; *premier reçoit l'indice de la première (-1 si absente). */
+static int occurrences(const int t[], int n, int v, int *premier)
+{
+    int nb = 0;
+
+    *premier = -1;
+    for (int i = 0; i < n; i++)
+        if (t[i] == v) {
+            if (nb == 0)
+                *premier = i;
+            nb++;
+        }
+    return nb;
+}
+
+int main(void)
+{
+    int t[MAX], n, v, premier, nb;
+
+    printf("Taille du tableau (1 à %d) : ", MAX);
+    if (scanf("%d", &n) != 1 || n < 1 || n > MAX) {
+        printf("Taille invalide.\n");
+        return 1;
+    }
+    remplir(t, n);
+    printf("Valeur cherchée : ");
+    if (scanf("%d", &v) != 1)
+        return 1;
+    nb = occurrences(t, n, v, &premier);
+    if (nb == 0)
+        printf("%d n'apparaît pas dans le tableau.\n", v);
+    else
+        printf("%d apparaît %d fois, première fois à l'indice %d.\n", v, nb, premier);
+    return 0;
+}
+```
+
+**Essai.** 3 apparaît 3 fois, d'abord à l'indice 0 ; 8 est absent.
+
+<h2 id="ex3">Exercice 3 — Factorielle récursive</h2>
+
+Même travail que l'exercice 1 en récursif.
+
+```c
+#include <stdio.h>
+
+static unsigned long long factoriel(int n)
+{
+    return n <= 1 ? 1ULL : n * factoriel(n - 1);
+}
+
+int main(void)
+{
+    int n;
+
+    printf("n : ");
+    if (scanf("%d", &n) != 1 || n < 0 || n > 20) {
+        printf("n doit être compris entre 0 et 20.\n");
+        return 1;
+    }
+    printf("%d! = %llu\n", n, factoriel(n));
+    return 0;
+}
+```
+
+**Essai.** $6! = 720$.
+
+<h2 id="ex4">Exercice 4 — Palindrome</h2>
+
+Tester si un mot est un palindrome.
+
+```c
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+/* Renvoie 1 si le mot se lit pareil dans les deux sens (majuscules et minuscules confondues). */
+static int est_palindrome(const char *mot)
+{
+    size_t i = 0, j = strlen(mot);
+
+    while (j > i + 1) {
+        j--;
+        if (toupper((unsigned char)mot[i]) != toupper((unsigned char)mot[j]))
+            return 0;
+        i++;
+    }
+    return 1;
+}
+
+int main(void)
+{
+    char mot[64];
+
+    printf("Mot : ");
+    if (scanf("%63s", mot) != 1)
+        return 1;
+    printf("%s %s un palindrome.\n", mot, est_palindrome(mot) ? "est" : "n'est pas");
+    return 0;
+}
+```
+
+**Essai.** LAVAL et Elle sont des palindromes (casse ignorée), abc non.
+
+<h2 id="ex5">Exercice 5 — Récursivité</h2>
+
+Reprendre les exercices 2 et 4 en récursif.
+
+```c
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+/* Exercice 2 en récursif : nombre d'occurrences de v dans t[i..n-1]. */
+static int occurrences(const int t[], int n, int i, int v)
+{
+    if (i == n)
+        return 0;
+    return (t[i] == v) + occurrences(t, n, i + 1, v);
+}
+
+/* Indice de la première occurrence de v à partir de i, -1 si absente. */
+static int premiere(const int t[], int n, int i, int v)
+{
+    if (i == n)
+        return -1;
+    return t[i] == v ? i : premiere(t, n, i + 1, v);
+}
+
+/* Exercice 4 en récursif : on compare les extrémités puis on traite l'intérieur. */
+static int palindrome(const char *mot, size_t debut, size_t fin)
+{
+    if (fin <= debut)
+        return 1;
+    if (toupper((unsigned char)mot[debut]) != toupper((unsigned char)mot[fin]))
+        return 0;
+    return palindrome(mot, debut + 1, fin - 1);
+}
+
+int main(void)
+{
+    const int t[] = {4, 7, 2, 7, 9, 7};
+    const int n = (int)(sizeof t / sizeof t[0]);
+    const char *mots[] = {"LAVAL", "ELLE", "MUM", "RADAR", "ECOLE"};
+
+    printf("7 apparaît %d fois, première fois à l'indice %d.\n",
+           occurrences(t, n, 0, 7), premiere(t, n, 0, 7));
+    for (size_t k = 0; k < sizeof mots / sizeof mots[0]; k++)
+        printf("%s : %s\n", mots[k],
+               palindrome(mots[k], 0, strlen(mots[k]) - 1) ? "palindrome" : "pas un palindrome");
+    return 0;
+}
+```
+
+**Essai.** Mêmes résultats que les versions itératives : MUM, LAVAL, ELLE, RADAR oui ; ECOLE non.
+
+<h2 id="ex6">Exercice 6 — Occurrences d'un caractère</h2>
+
+Reprendre l'exercice 2 pour un caractère dans une chaîne.
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+int main(void)
+{
+    char texte[256], c;
+    int nb = 0, premier = -1;
+
+    printf("Chaîne : ");
+    if (scanf(" %255[^\n]", texte) != 1)
+        return 1;
+    printf("Caractère cherché : ");
+    if (scanf(" %c", &c) != 1)
+        return 1;
+    for (size_t i = 0; texte[i] != '\0'; i++)
+        if (texte[i] == c) {
+            if (nb == 0)
+                premier = (int)i;
+            nb++;
+        }
+    if (nb == 0)
+        printf("'%c' n'apparaît pas.\n", c);
+    else
+        printf("'%c' apparaît %d fois, première fois à l'indice %d.\n", c, nb, premier);
+    return 0;
+}
+```
+
+**Essai.** Dans « bonjour le monde », `o` apparaît 3 fois, d'abord à l'indice 1.
+
+<h2 id="ex7">Exercice 7 — Calculatrice</h2>
+
+Lire réel, opérateur, réel ; afficher le résultat ; boucler jusqu'à `f`.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    char ligne[100], op;
+    double a, b;
+
+    for (;;) {
+        printf("Calcul (ex. 6 / 3), f pour finir : ");
+        if (fgets(ligne, sizeof ligne, stdin) == NULL || ligne[0] == 'f')
+            break;
+        if (sscanf(ligne, "%lf %c %lf", &a, &op, &b) != 3) {
+            printf("Erreur : saisie invalide.\n");
+            continue;
+        }
+        switch (op) {
+        case '+': printf("%g + %g = %g\n", a, b, a + b); break;
+        case '-': printf("%g - %g = %g\n", a, b, a - b); break;
+        case '*': printf("%g * %g = %g\n", a, b, a * b); break;
+        case '/':
+            if (b == 0)
+                printf("Erreur : division par zéro.\n");
+            else
+                printf("%g / %g = %g\n", a, b, a / b);
+            break;
+        default:
+            printf("Erreur : opération '%c' inconnue.\n", op);
+        }
+    }
+    printf("Fin.\n");
+    return 0;
+}
+```
+
+**Essai.** `6 / 3 = 2` ; `5 / 0` : division par zéro ; `2 ^ 3` : opération inconnue ; `4 + x` : saisie invalide.

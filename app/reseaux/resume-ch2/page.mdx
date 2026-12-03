@@ -1,15 +1,24 @@
 export const metadata = {
   title: "Résumé du chapitre 2 — Réseaux à commutation",
-  description: "Méthodes, pièges et quiz : réseaux à commutation.",
+  description: "L'essentiel, méthodes et pièges : techniques de commutation, délais, modes connecté et non connecté.",
 };
 
 # Résumé du chapitre 2 — Réseaux à commutation
 
+<h2 id="essentiel">L'essentiel</h2>
+
+- <b>Pourquoi commuter</b> : relier tout le monde coûte $N(N-1)/2$ liaisons ; on passe par un sous-réseau de commutateurs (stockage, contrôle d'erreur, routage, file, transmission).
+- <b>Techniques</b> : circuits (chemin dédié : établissement, transfert, libération), messages (store and forward), paquets (découpage, circuit virtuel ou indépendants), cellules ATM ($53$ octets : $5$ d'en-tête, $48$ de données).
+- <b>Classes ATM</b> : CBR (E1/T1), RT-VBR (visioconférence), NRT-VBR (multimédia), ABR et UBR (transfert de fichiers).
+- <b>Connecté</b> (X.25) : routage simple, ordre garanti, mais temps d'établissement ; <b>non connecté</b> : souple, aucune garantie.
+- <b>Quatre délais</b> : injection $L/D$, propagation $d/v$, traitement, attente.
+
 <h2 id="methodes">Méthodes</h2>
 
-1. Délai store and forward : $(L+K-1)t$ avec $L$ liens et $K$ blocs.
-2. Mode connecté : citer les trois phases.
-3. Comparer les techniques sur : chemin dédié, découpage, ordre, ressources réservées.
+1. Délai store and forward : $(L+K-1)t$ avec $L$ liens et $K$ blocs. Exemple : $240$ octets à $240$ octets/s sur $3$ liens : $3$ s en un bloc ; en $5$ cellules de $0{,}2$ s : $(3+5-1)\times0{,}2=1{,}4$ s.
+2. Délai sur plusieurs liens : calculer $t_i$ et $t_p$ pour chaque lien, puis additionner (exercice : $12\,000$ bits, trois liens : $1{,}332$ ms de transmission $+$ $16{,}680$ ms de propagation $=18{,}012$ ms).
+3. Mode connecté : citer les trois phases (établissement, transfert, libération).
+4. Comparer les techniques sur : chemin dédié, découpage, ordre, ressources réservées.
 
 <CommutationDemo />
 
@@ -17,8 +26,5 @@ export const metadata = {
 
 - Compter les commutateurs au lieu des liens ($L=$ commutateurs $+1$).
 - Confondre circuit virtuel et circuit physique.
-- Confondre transmission et propagation.
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="ar2" />
+- Confondre transmission (mise des bits sur le support) et propagation (traversée du support) : le « temps de propagation » du support désigne en fait la transmission.
+- Croire que découper change tout quand un lien lent et long domine (12 paquets : $17{,}891$ ms au lieu de $18{,}012$).

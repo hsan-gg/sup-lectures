@@ -40,6 +40,8 @@ export const metadata = {
 
 <h2 id="essentiel">L'essentiel</h2>
 
+Règle d'or : discret dans un domaine $\Leftrightarrow$ périodique dans l'autre. Temps continu : TF (fréquence continue) et série de Fourier (fréquence discrète) ; temps discret : TFTD (spectre périodique) et TFD (signal et spectre périodiques, calcul rapide par FFT). La transformée en Z est à la TFTD ce que Laplace est à la TF.
+
 <b>TFTD</b> (fréquence réduite $\nu=f/f_e$, période 1) :
 
 $$
@@ -56,6 +58,7 @@ Paires :
 - $a^nu(n)\leftrightarrow\frac1{1-ae^{-j2\pi\nu}}$ ($|a|<1$)
 - porte de $L$ points $\leftrightarrow e^{-j\pi(L-1)\nu}\frac{\sin\pi L\nu}{\sin\pi\nu}$ (Dirichlet). Retard : $x[n-n_0]\leftrightarrow e^{-j2\pi\nu n_0}X(\nu)$
 - Parseval : $\sum|x|^2=\int_{-1/2}^{1/2}|X|^2$
+- $x*y\leftrightarrow X\,Y$, $xy\leftrightarrow$ convolution périodique ; $e^{j2\pi\nu_0n}x[n]\leftrightarrow X(\nu-\nu_0)$ (modulo 1) ; $x$ réel : $X(\nu)=X^*(-\nu)$
 
 <b>TFD</b> sur $N$ points, $W_N=e^{-j2\pi/N}$ :
 
@@ -131,8 +134,4 @@ $X[k]=G[k]+W_N^kH[k]$, $X[k+\frac N2]=G[k]-W_N^kH[k]$, avec $G$ et $H$ les TFD d
 <Ressource type="livre" href="https://ccrma.stanford.edu/~jos/mdft/" titre="J. O. Smith, Mathematics of the DFT">Livre en ligne sur la TFD.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="ch4" />
 

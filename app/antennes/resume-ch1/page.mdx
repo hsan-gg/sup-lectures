@@ -24,8 +24,12 @@ export const metadata = {
 <tr><td>Directivité</td><td>$D=4\pi U_{max}/P_{ray}$ ; $\cos^n$ sur l'hémisphère : $2(n+1)$</td></tr>
 <tr><td>Gain, efficacité</td><td>$G=\eta D$ ; $\eta=R_r/(R_r+R_p)$</td></tr>
 <tr><td>ROS, réflexion</td><td>$\Gamma=\frac{Z_{in}-Z_0}{Z_{in}+Z_0}$ ; $\text{ROS}=\frac{1+|\Gamma|}{1-|\Gamma|}$ ; $-10$ dB $\Rightarrow10\ \%$ réfléchi</td></tr>
+<tr><td>Doublet de Hertz (champ lointain)</td><td>$E_\theta=j\frac{60\pi I_0L}{\lambda r}\sin\theta\,e^{-jkr}$ ; $R_r=80\pi^2(L/\lambda)^2$ ; $D=1{,}5$ ; zones séparées par $kr=1$</td></tr>
 <tr><td>Surface effective</td><td>$A_e=\frac{\lambda^2}{4\pi}G$</td></tr>
 <tr><td>PLF</td><td>$|\hat\rho_w\cdot\hat\rho_a|^2$</td></tr>
+<tr><td>Zones de champ ($D$ : plus grande dimension)</td><td>Rayleigh $r<0{,}62\sqrt{D^3/\lambda}$ ; Fresnel jusqu'à $2D^2/\lambda$ ; Fraunhofer (champ lointain) $r\ge2D^2/\lambda$</td></tr>
+<tr><td>Bande passante</td><td>domaine où $S_{11}<-10$ dB (ROS $<2$)</td></tr>
+<tr><td>Trois familles d'antennes</td><td>filaires (dipôle, boucle, hélice, log-périodique, Yagi), à ouverture (cornet, parabole), imprimées (patch, PIFA)</td></tr>
 </tbody>
 </table>
 </TableWrap>
@@ -37,6 +41,9 @@ export const metadata = {
 3. <b>$R_r$ à partir de $U$ :</b> $R_r=2P_{ray}/I_0^2$ pour un courant crête $I_0$ (ou $P_{ray}/I_{eff}^2$).
 4. <b>Puissance rayonnée réelle :</b> puissance $\times\,(1-|\Gamma|^2)\times\eta_{ray}$.
 5. <b>PLF :</b> normaliser les deux vecteurs de polarisation, produit scalaire, carré.
+6. <b>Reconnaître le type de rayonnement :</b> unidirectionnel (Yagi), bidirectionnel (dipôle, plan vertical) ou omnidirectionnel (dipôle, plan horizontal) d'après les coupes du diagramme dans le plan $E$ et le plan $H$.
+7. <b>Adaptation :</b> $\Gamma=S_{11}=\frac{Z_{in}-Z_0}{Z_{in}+Z_0}$ ; $X<0$ capacitif (résonance par une inductance série), $X>0$ inductif (condensateur série).
+8. <b>Gain par trois antennes :</b> $s_{ij}=10\log(P_r/P_t)+L_p$ pour chaque paire, puis $G_1=(s_{12}+s_{13}-s_{23})/2$.
 
 {/* anim:debut */}
 
@@ -49,6 +56,9 @@ export const metadata = {
 - Efficacité de rayonnement et efficacité d'adaptation sont deux facteurs distincts.
 - « $-10$ dB » est $|\Gamma|^2=0{,}1$, pas $|\Gamma|=0{,}1$.
 - Champ efficace ou champ maximal : $E_{max}=\sqrt2E_{eff}$ ; relire l'énoncé (« valeur maximale », « efficace »).
+- Réciprocité : diagramme, impédance et adaptation sont les mêmes en émission et en réception.
+- Pas de rayonnement sans charges accélérées : un courant continu dans un fil droit ne rayonne pas, un coude, une extrémité ou un courant variable oui.
+- En champ proche ($kr\ll1$) $E$ et $H$ sont en quadrature et l'impédance d'onde n'est pas $377\ \Omega$ ; en champ lointain $E/H=120\pi$.
 - Le dBi se compare à l'isotrope, le dBd au dipôle : $G_{dBi}=G_{dBd}+2{,}15$.
 - Directivité en valeur linéaire ou en dB : $10$ linéaire vaut $10$ dB.
 
@@ -69,10 +79,6 @@ export const metadata = {
 <Ressource type="article" href="https://www.antenna-theory.com/basics/directivity.php" titre="Antenna-Theory, Directivity">Définition et calcul de la directivité.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="an1" />
 
 {/* support:debut */}
 

@@ -1,26 +1,48 @@
 export const metadata = {
   title: "Résumé du chapitre 3 — Procédures et fonctions",
-  description: "Valeur contre adresse, portée. Méthodes, pièges et quiz.",
+  description: "Valeur contre adresse, portée. Formules, méthodes et pièges.",
 };
 
 # Résumé du chapitre 3 — Procédures et fonctions
 
 <p className="sub">Valeur contre adresse, portée.</p>
 
+<h2 id="formules">À retenir</h2>
+
+- Sous-algorithme : écrit une fois, appelé là où on en a besoin. L'exécution commence toujours par la partie principale.
+- Procédure : zéro ou plusieurs valeurs renvoyées, appel = instruction (`nb_paire()`). Fonction : exactement une valeur de type simple, type déclaré après la liste, `Retourner expression`, appel dans une expression, parenthèses obligatoires même sans paramètre.
+- Paramètres effectifs et formels : même nombre, même type, même ordre.
+- Par valeur (`donnée` ou rien) : le formel est une copie, l'effectif reste inchangé. Par référence (`var`, `@`, `résultat`) : une seule case mémoire sous deux noms, l'effectif est modifié.
+- Avec `N = 5` et `A ← A * 2` : par valeur, la procédure affiche $10$ puis l'appelant $5$ ; par référence, $10$ puis $10$.
+- Variable globale : visible partout, vit tout le programme ; locale : visible et créée seulement pendant le module.
+- Trace de `nb_paire()` : écrit $2,4,\dots,30$ ; à la sortie `i` vaut $31$, `ctr` vaut $15$.
+
 <h2 id="methodes">Méthodes</h2>
 
-1. Un résultat : fonction ; plusieurs résultats : procédure avec paramètres par adresse.
-2. Paramètres effectifs et formels : même nombre, même type, même ordre.
-3. Variable locale : créée à chaque appel ; globale : durée du programme.
+1. Un résultat : fonction ; plusieurs résultats ou une action : procédure avec paramètres par adresse.
+2. Pour chaque paramètre : lecture seule, valeur ; résultat modifié, référence.
+3. Ne déclarer en local que ce qui sert au module.
+4. Tracer un appel : une colonne par variable de l'appelant et du module, noter copie ou même emplacement.
+5. `Max(X, Y)` : si $X=Y$ le test est faux et `Y` est retourné, ce qui reste juste.
 
 <ParametreDemo />
 
 <h2 id="pieges">Pièges à éviter</h2>
 
-- Attendre une modification avec un passage par valeur.
+- Attendre une modification avec un passage par valeur (`P1(x)` laisse $x=5$).
 - Oublier `Retourner`.
 - Oublier les parenthèses d'une fonction sans paramètre.
+- Permuter l'ordre des paramètres effectifs de même type : non détecté par la vérification de type.
+- Commencer la lecture par la première procédure écrite.
 
-<h2 id="quiz">Quiz interactif</h2>
+<Piege>
 
-<Quiz id="al3" />
+Les diapositives contiennent une faute de frappe (« Retouner X » dans `Max`) et deux écritures pour la fin d'une fonction (`Retourner variable_resultat` ou `nom_fonction variable_resultat`) ; on utilise `Retourner` uniquement.
+
+</Piege>
+
+<Lacune>
+
+Non traités par le support : variable locale de même nom qu'une globale, passage d'un tableau en paramètre, fonction qui s'appelle elle-même.
+
+</Lacune>

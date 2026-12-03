@@ -1,0 +1,93 @@
+export const metadata = {
+  title: "Résumé du chapitre 4 — Adaptation d'impédance",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens et quiz du chapitre 4 : adaptation conjuguée, réseaux en L, quart d'onde, stub simple et double stub.",
+};
+
+# Résumé du chapitre 4 — Adaptation d'impédance
+
+<p className="sub">L'adaptation est l'exercice type des examens : une charge complexe à adapter à une ligne par des éléments réactifs, un stub ou un quart d'onde, avec les valeurs en nH, pF ou en fraction de $\lambda$.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Résultat à retenir</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Adaptation conjuguée</td><td>$Z_L=Z_g^{*}$ ; puissance maximale $|V_g|^{2}/(8R_g)$</td></tr>
+<tr><td>Rapport à la puissance maximale</td><td>$\dfrac{P}{P_{\max}}=\dfrac{4R_LR_g}{(R_L+R_g)^{2}}$ : $0{,}331$ pour $R_L/R_g=0{,}1$ ou $10$, $0{,}889$ pour $0{,}5$ ou $2$ ; ROS $2$ coûte $|\Gamma|^{2}=1/9\approx11\ \%$. On n'adapte pas avec des résistances (elles dissipent)</td></tr>
+<tr><td>Éléments normalisés</td><td>$x_L=\dfrac{\omega L}{Z_0}$ ; $x_C=-\dfrac{1}{\omega CZ_0}$ ; $b_C=\omega CZ_0$ ; $b_L=-\dfrac{Z_0}{\omega L}$</td></tr>
+<tr><td>Sur l'abaque</td><td>élément <b>série</b> : cercle $r$ constant ; élément <b>parallèle</b> : cercle $g$ constant (admittances) ; $L$ ou $C$ horaire ou antihoraire selon le signe</td></tr>
+<tr><td>Réseau en L</td><td>parallèle côté charge puis série : il faut $g_L\le1$ ; série côté charge puis parallèle : il faut $r_L\le1$ ; deux solutions par montage</td></tr>
+<tr><td>Montage (b) : série côté charge, parallèle côté générateur</td><td>$B=\pm\dfrac{\sqrt{(Z_0-R_L)/R_L}}{Z_0}$ ; $X=BZ_0R_L-X_L$ ; existe si $R_L\le Z_0$</td></tr>
+<tr><td>Montage (a) : parallèle côté charge, série côté générateur</td><td>$B=\dfrac{X_L\pm\sqrt{R_L/Z_0}\sqrt{R_L^{2}+X_L^{2}-Z_0R_L}}{R_L^{2}+X_L^{2}}$ ; $X=\dfrac1B+\dfrac{X_LZ_0}{R_L}-\dfrac{Z_0}{BR_L}$ ; existe si $G_L\le1/Z_0$</td></tr>
+<tr><td>Conversion en composants</td><td>$X>0$ : $L=X/\omega$ ; $X<0$ : $C=-1/(\omega X)$ ; $B>0$ : $C=B/\omega$ ; $B<0$ : $L=-1/(\omega B)$</td></tr>
+<tr><td>Charge réelle, facteur $Q$</td><td>$Q=\sqrt{R_h/R_l-1}$ ; $B=Q/R_h$ ; $X=QR_l$</td></tr>
+<tr><td>Quart d'onde</td><td>$Z_c'=\sqrt{Z_0Z_L}$ pour une charge réelle ; au maximum $Z_c'=Z_0\sqrt s$, au minimum $Z_0/\sqrt s$</td></tr>
+<tr><td>Stub en parallèle</td><td>court-circuit : $b_s=-\cot\beta\ell$ ; circuit ouvert : $b_s=\tan\beta\ell$ ; pour compenser $y=1+jb$ : $b_s=-b$</td></tr>
+<tr><td>Longueur d'un stub de susceptance $b_s$</td><td>$\ell_{cc}=\dfrac{\lambda}{2\pi}\operatorname{arccot}(-b_s)$ ; $\ell_{co}=\dfrac{\lambda}{2\pi}\arctan b_s$ ($+\lambda/2$ si négatif) ; $\ell_{co}=\ell_{cc}\pm\lambda/4$</td></tr>
+<tr><td>Double stub</td><td>solution si $g_3\le\dfrac1{\sin^{2}\beta d_2}$ : $2$ pour $\lambda/8$, $1$ pour $\lambda/4$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Réseau en L :</b> normaliser ; si $r_L\le1$, ajouter l'élément série pour atteindre le cercle $g=1$, puis l'élément parallèle qui annule la susceptance ; si $g_L\le1$, l'ordre inverse. Convertir $x$ ou $b$ en $L$ ou $C$ à la fréquence de travail.
+2. <b>Stub simple :</b> passer en admittance ; tourner vers le générateur jusqu'au cercle $g=1$ (deux points) : cela donne $d$ et la susceptance $b$ ; choisir un stub de susceptance $-b$ ; en déduire $\ell$ (court-circuit ou ouvert).
+3. <b>Quart d'onde :</b> se placer à un maximum ou à un minimum de tension (impédance réelle), calculer $Z_c'$, puis la longueur $\lambda/4$ dans la ligne.
+4. <b>Double stub :</b> vérifier $g_3\le1/\sin^{2}\beta d_2$ ; sinon déplacer le premier stub.
+5. <b>Contrôle :</b> recalculer $Z_{in}$ ou $\Gamma_{in}$ avec les valeurs trouvées ; il doit valoir $Z_0$ (à la précision de l'abaque près).
+
+6. <b>Double stub :</b> $b_4=\dfrac{1\pm\sqrt{g(1+t^{2})-g^{2}t^{2}}}{t}$ avec $t=\tan\beta d_2$, $g=g_3$ ; $b_1=b_4-b_3$ ; $b_2=-b_5$. Exemple $y_3=0{,}5-j0{,}3$, $d_2=\lambda/8$ : $b_4=1\pm0{,}866$ ; avec $g_3=3>2$, aucune solution.
+7. <b>Exemples chiffrés du cours :</b> $120+j125\ \Omega$ sur $50\ \Omega$ à $2$ GHz (montage (a)) : $C_p=0{,}968$ pF puis $L_s=7{,}96$ nH, ou $L_p=20{,}75$ nH puis $C_s=0{,}795$ pF. $10-j10\ \Omega$ vers $50\ \Omega$ (montage (b)) : $B=0{,}04$ S, $X=30\ \Omega$, soit $4{,}77$ nH et $6{,}37$ pF à $1$ GHz. $100\ \Omega\to50\ \Omega$ à $2$ GHz : $Q=1$, $C=0{,}796$ pF, $L=3{,}98$ nH. Quart d'onde $100\ \Omega\to50\ \Omega$ à $1$ GHz : $Z_c'=70{,}71\ \Omega$, $\ell=7{,}5$ cm dans l'air ; $100+j50\ \Omega$ : $Z_c'=80{,}90\ \Omega$ au maximum ($0{,}0369\lambda$), $30{,}90\ \Omega$ au minimum ($0{,}2869\lambda$). Stub pour $60-j80\ \Omega$ : $d=0{,}1104\lambda$, $\ell_{cc}=0{,}0950\lambda$, ou $d=0{,}2594\lambda$, $\ell_{cc}=0{,}4050\lambda$.
+8. <b>Examen 2022, exercice 2</b> ($20+j20\ \Omega$ sur $100\ \Omega$, $2{,}4$ GHz, $\varepsilon_r=2$) : $L$ série puis $C$ parallèle ($1{,}33$ nH, $1{,}33$ pF, bande $14{,}8\ \%$) ; stub court-circuité ($d=0{,}033\lambda$, $\ell=0{,}421\lambda$, $3{,}3\ \%$) ; ligne puis condensateur série ($13{,}4$ mm, $0{,}36$ pF, $6{,}5\ \%$). Examen 2021 : stub court-circuité de $b_s=0{,}4$ : $\ell=0{,}3106\lambda$ (capacitif). Examen 2025 : $200\ \Omega\to50\ \Omega$ à $3$ GHz : $Z_c'=100\ \Omega$, $\lambda/4=2{,}5$ cm ; stub ouvert pour $b_s=-1$ : $\ell=3\lambda/8$.
+
+<h2 id="astuces">Astuces</h2>
+
+- Pour compenser la partie imaginaire $+jb$ d'une admittance, il faut un stub de susceptance $-b$ ; pour un stub ouvert, $\tan\beta\ell=-b$.
+- Un stub court-circuité plus long que $\lambda/4$ est capacitif ; plus court, inductif.
+- Deux solutions existent presque toujours : prendre la plus proche de la charge (distance et stub plus courts), en général moins sensible à la fréquence. Pour $60-j80\ \Omega$ sur $50\ \Omega$, la bande où $|\Gamma|\le0{,}1$ fait $0{,}102\,f_0$ avec $d=0{,}110\lambda$ contre $0{,}032\,f_0$ avec $d=0{,}259\lambda$.
+- Une charge avec $r_L\le1$ <b>et</b> $g_L\le1$ admet quatre topologies à deux éléments.
+- Quart d'onde : bande où $|\Gamma|\le0{,}1$ de $37\ \%$ de $f_0$ (rapport $2$), $17\ \%$ (rapport $4$), $10\ \%$ (rapport $8$) ; à $0{,}9f_0$ et $1{,}1f_0$, $|\Gamma|=0{,}055$ pour $100\ \Omega\to50\ \Omega$.
+- Le stub simple a toujours deux solutions (le cercle de ROS coupe $g=1$ en deux points). Double stub : au maximum de tension $g_3=1/s\le1$, toujours admis.
+- Compter les ordres de grandeur : à $2$ GHz et sur $50\ \Omega$, $1$ nH donne une réactance normalisée d'environ $0{,}25$ et $1$ pF une susceptance normalisée d'environ $0{,}63$.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Un élément série modifie $x$ (cercle $r$ constant) ; un élément parallèle modifie $b$ (cercle $g$ constant) : ne pas les mélanger.
+- Le quart d'onde n'adapte exactement qu'à une fréquence : la bande est étroite, et d'autant plus que le rapport des impédances est grand.
+- Oublier $2\pi f$ dans $\omega$, ou $Z_0$ dans la conversion $b\to C$.
+- Confondre $L_s$ et $C_p$ avec $L_p$ et $C_s$ : la même charge a des solutions différentes selon le montage.
+- Un énoncé qui ne précise pas la distance du stub est ambigu : le stub « le plus proche de la charge » correspond à la plus petite distance.
+
+<Piege>
+
+Examen 2022, exercice 2 : « élément réactif positif » est ambigu. Le corrigé retient un condensateur de $0{,}36$ pF après $13{,}4$ mm de ligne ; avec une réactance positive, la solution est $25{,}0$ mm de ligne puis $L=12{,}2$ nH (bande $3{,}9\ \%$) : les deux adaptent exactement. Le corrigé écrit aussi $C=1{,}32$ pF pour la technique 1, alors que $1{,}3263$ pF donne $1{,}33$ pF. Examen 2024, question 18 : la proposition échange $d$ et $\ell$ ($d=0{,}0757\lambda$, $\ell=0{,}1479\lambda$) ; question 19/20 : la proposition c reprend les chiffres d'une solution en bobine en les affectant à un condensateur.
+
+</Piege>
+
+<Lacune>
+
+Les figures de l'abaque et des zones interdites ne sont pas reproduites ; le double stub vient du cours de F. Choubani (le cours de R. Barrak s'arrête au stub parallèle) et les réseaux en Pi et en T sont cités sans calcul.
+
+</Lacune>
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="hf" themes={["adapt"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=GdSV2-6sYqk" titre="ECE3300, adaptation par stub parallèle">Vidéo en anglais : méthode du stub simple sur l'abaque (lien de la diapositive du cours).</Ressource>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Adaptation_d%27imp%C3%A9dance" titre="Wikipédia, Adaptation d'impédance">Principe et techniques d'adaptation.</Ressource>
+
+</Ressources>
+

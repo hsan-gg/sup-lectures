@@ -5,7 +5,7 @@ export const metadata = {
 
 # Résumé du chapitre 1 — Architecture des ordinateurs
 
-<p className="sub">Vocabulaire du processeur et de la mémoire, cycle d'exécution et exemples de la pile.</p>
+<p className="sub">Vocabulaire du processeur et de la mémoire, cycle d'exécution, pile, entrées/sorties et interruptions.</p>
 
 <h2 id="coup-doeil">En un coup d'œil</h2>
 
@@ -18,24 +18,29 @@ export const metadata = {
 </tr>
 </thead>
 <tbody>
-<tr><td>CO / PC</td><td>adresse de la <b>prochaine</b> instruction</td></tr>
+<tr><td>von Neumann</td><td>une <b>mémoire unique</b> pour les instructions et les données ; unité centrale (contrôle, UAL, accumulateur), mémoire, E/S, bus</td></tr>
+<tr><td>CO / PC</td><td>adresse de la <b>prochaine</b> instruction, incrémenté après chaque chargement, rechargé par un branchement</td></tr>
 <tr><td>RI</td><td>instruction en cours</td></tr>
-<tr><td>RA (MAR) / RD (MBR)</td><td>adresse accédée / donnée en transit</td></tr>
-<tr><td>ACC</td><td>résultat de l'UAL</td></tr>
-<tr><td>PSW</td><td>indicateurs S, Z, P, C, O, I et mode</td></tr>
+<tr><td>RA (MAR) / RD (MBR)</td><td>« où » : adresse accédée ; « quoi » : donnée ou instruction en transit</td></tr>
+<tr><td>ACC</td><td>résultat de l'UAL, opérande implicite (`ADD P` : $ACC\leftarrow ACC+P$)</td></tr>
+<tr><td>PSW</td><td>indicateurs S, Z, P, C, O, I et mode noyau ou utilisateur</td></tr>
 <tr><td>SP</td><td>sommet de la pile (LIFO)</td></tr>
-<tr><td>Bus</td><td>adresses ($2^n$ cases), données, commande</td></tr>
-<tr><td>Hiérarchie</td><td>registres, cache, RAM, SSD, HDD : plus rapide, plus petit, plus cher</td></tr>
+<tr><td>Bus</td><td>adresses ($n$ fils $\to2^n$ cases), données (bidirectionnel), commande (lecture, écriture, synchronisation)</td></tr>
+<tr><td>Hiérarchie</td><td>registres ($<1$ ns), cache ($1$ à $20$ ns), RAM ($50$ à $100$ ns), SSD ($\approx0{,}1$ ms), HDD ($5$ à $10$ ms) : plus rapide, plus petit, plus cher</td></tr>
+<tr><td>Programme en mémoire</td><td>TEXT, DATA, HEAP (croît vers le haut), STACK (croît vers le bas)</td></tr>
+<tr><td>E/S</td><td>contrôleur (registres de données, d'état, de commande) et pilote ; scrutation ou interruption ; DMA</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
 <h2 id="methodes">Méthodes</h2>
 
-1. <b>Cycle d'instruction :</b> $RA\leftarrow CO$, lecture, $RI\leftarrow RD$, $CO\leftarrow CO+1$ ; opérande ; exécution ; PSW.
-2. <b>Mémoire :</b> $n$ bits d'adresse $\Rightarrow2^n$ cases.
-3. <b>Pile postfixée :</b> nombre : empiler ; opérateur : dépiler deux, calculer, empiler.
-4. <b>E/S :</b> interruption plutôt que scrutation ; DMA pour les gros blocs (une seule interruption).
+1. <b>Cycle d'instruction :</b> $RA\leftarrow CO$, lecture, $RI\leftarrow RD$, $CO\leftarrow CO+1$ ; décodage et opérande ($RA\leftarrow$ adresse, $RD\leftarrow M[RA]$) ; exécution, résultat dans ACC ou en mémoire, PSW mis à jour ; retour à la recherche. Branchement : $CO\leftarrow$ destination, sans incrément.
+2. <b>Dérouler un programme :</b> pour chaque instruction, noter $CO$, $RA$, $RI$, $RD$, $ACC$. Exemple : `IN L ; LOAD L ; ADD P ; STORE S ; OUT S` avec $L=4$, $P=10000001$ donne $ACC=10000005$ rangé en $S$.
+3. <b>Mémoire :</b> $n$ bits d'adresse $\Rightarrow2^n$ cases. Adressage indirect `LOAD [[2000]]` : $3$ accès (instruction, pointeur, opérande).
+4. <b>Pile postfixée :</b> nombre : empiler ; opérateur : dépiler deux valeurs, calculer, empiler. $5\times(6+2)$ s'écrit `5 6 2 + ×` et vaut $40$. Appel de fonction : cadre empilé (adresse de retour, paramètres, locales), dépilé au retour.
+5. <b>E/S :</b> interruption (sauvegarde du contexte, routine, restauration) plutôt que scrutation ; DMA pour les gros blocs (une seule interruption à la fin). Types : matérielles, logicielles (appels système), exceptions.
+6. <b>Performance (hors support) :</b> $T=N\times\text{CPI}/f$, $\text{MIPS}=f/(\text{CPI}\times10^6)$.
 
 {/* anim:debut */}
 
@@ -45,9 +50,12 @@ export const metadata = {
 
 <h2 id="pieges">Pièges à éviter</h2>
 
-- CO $\ne$ RI (corrigé du TD 1 à corriger).
-- DRAM : rafraîchie, mémoire principale ; SRAM : rapide, caches.
-- Le cache s'appuie sur la <b>localité</b> temporelle et spatiale.
+- CO $\ne$ RI : le CO contient l'adresse de la prochaine instruction, le RI l'instruction elle-même (le corrigé du TD 1 les confond).
+- DRAM : rafraîchie, mémoire principale ; SRAM : rapide, chère, caches ; les deux sont volatiles.
+- Le cache s'appuie sur la <b>localité</b> temporelle (variable de boucle) et spatiale (tableau).
+- $C$ (retenue) concerne le non signé, $O$ (débordement) le signé.
+- Pile et tas croissent l'un vers l'autre ; le tas (`malloc`) sert aux variables dynamiques, la pile aux appels.
+- L'interruption est testée à la fin de chaque cycle d'instruction ; le DMA n'en envoie qu'une pour tout le transfert.
 
 <h2 id="frequence">Fréquence aux examens</h2>
 
@@ -66,10 +74,6 @@ export const metadata = {
 <Ressource type="cours" href="https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/" titre="MIT 6.004 Computation Structures">Cours complet d'architecture (anglais), des portes au processeur.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="so1" />
 
 {/* support:debut */}
 

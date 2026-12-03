@@ -1,11 +1,11 @@
 export const metadata = {
   title: "Ch. 1 — Réseaux locaux Ethernet",
-  description: "Cours de R. Hamza, Sup'Com · normes IEEE 802, sous-couches LLC et MAC, CSMA/CD et backoff, trame Ethernet, adresses MAC, supports, répéteurs et commutateurs",
+  description: "Cours de R. Hamza, Sup'Com · modèles OSI et TCP/IP, normes IEEE 802, sous-couches LLC et MAC, CSMA/CD et backoff, trame Ethernet, adresses MAC, supports, répéteurs, ponts et commutateurs",
 };
 
 # Chapitre 1 — Réseaux locaux Ethernet
 
-<p className="sub">Cours « Réseaux locaux et IP » de R. Hamza, Sup'Com (2024-2025) · normalisation IEEE 802, accès au support CSMA/CD, trame, adresses MAC, technologies Ethernet, commutation</p>
+<p className="sub">Cours « Réseaux locaux et IP » de R. Hamza, Sup'Com (2024-2025) · modèles OSI et TCP/IP, normalisation IEEE 802, accès au support CSMA/CD, trame, adresses MAC, technologies Ethernet, ponts et commutation</p>
 
 <h2 id="lan">1. Réseaux locaux et normalisation</h2>
 
@@ -35,7 +35,26 @@ Un <b>réseau local</b> (LAN) a une étendue géographique limitée, est adminis
 </table>
 </TableWrap>
 
-Les générations successives se distinguent par le débit : première génération (1 à 10 Mb/s : Ethernet, jeton sur bus 802.4, jeton sur boucle 802.5), deuxième (100 Mb/s : FDDI, DQDB, Fast Ethernet), troisième (Gb/s : Gigabit et 10-Gigabit Ethernet).
+Les générations successives se distinguent par le débit : première génération (1 à 10 Mb/s : Ethernet, jeton sur bus 802.4, jeton sur boucle 802.5), deuxième (100 Mb/s, flux synchrones : FDDI, DQDB, Fast Ethernet, Anylan), troisième (Gb/s : Gigabit et 10-Gigabit Ethernet).
+
+<h3 id="modeles">Où se placent les LAN : modèles OSI et TCP/IP</h3>
+
+Le modèle <b>OSI</b> est le modèle de référence à sept couches ; le modèle <b>TCP/IP</b>, celui des protocoles d'Internet, en regroupe plusieurs et n'en garde que quatre. Ethernet et la famille IEEE 802 ne décrivent que les deux plus basses, que TCP/IP réunit sous le nom d'<b>accès réseau</b> : tout ce chapitre s'y situe. Les adresses IP et le routage (chapitres suivants) relèvent de la couche Internet. Comparaison complète : [module 3 du cours Cisco](/cisco/m3).
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>N°</th><th>Modèle OSI</th><th>Modèle TCP/IP</th><th>Unité de données</th><th>Adresse et équipement</th></tr>
+</thead>
+<tbody>
+<tr><td>7, 6, 5</td><td>Application, Présentation, Session</td><td>Application</td><td>données</td><td>—</td></tr>
+<tr><td>4</td><td>Transport</td><td>Transport</td><td>segment (TCP), datagramme (UDP)</td><td>numéro de port</td></tr>
+<tr><td>3</td><td>Réseau</td><td>Internet</td><td>paquet</td><td>adresse IP ; routeur</td></tr>
+<tr><td>2</td><td>Liaison de données (LLC, MAC)</td><td rowspan="2">Accès réseau</td><td>trame</td><td>adresse MAC ; pont, commutateur</td></tr>
+<tr><td>1</td><td>Physique</td><td>bits</td><td>répéteur, hub, câbles</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
 <h2 id="ethernet">2. Ethernet</h2>
 
@@ -101,7 +120,7 @@ CSMA/CD n'est <b>pas déterministe</b> (aucune garantie sur le délai d'émissio
 - <b>Données + bourrage</b> : 46 à 1500 octets ; en dessous de 46 octets utiles, on complète pour atteindre la taille minimale.
 - <b>FCS</b> : CRC sur 4 octets ; le récepteur refait le calcul et jette la trame si le résultat diffère.
 
-Les normes Ethernet II et 802.3 imposent une trame de <b>64 octets au minimum</b> et <b>1518 au maximum</b> (de l'adresse destination au FCS). Une carte réseau compare l'adresse destination à sa propre adresse MAC : si elle ne correspond pas (et n'est ni diffusion ni multidiffusion souscrite), la trame est rejetée ; sinon, désencapsulation et remise à la couche supérieure.
+Les normes Ethernet II et 802.3 imposent une trame de <b>64 octets au minimum</b> et <b>1518 au maximum</b> (de l'adresse destination au FCS). Une trame hors de ces limites est ignorée par le récepteur. Une carte réseau compare l'adresse destination à sa propre adresse MAC : si elle ne correspond pas (et n'est ni diffusion ni multidiffusion souscrite), la trame est rejetée ; sinon, désencapsulation et remise à la couche supérieure.
 
 <Note>
 
@@ -197,7 +216,7 @@ Exemple de lecture : l'OUI `00-60-3E` est celui de Cisco, `08-00-5A` celui d'IBM
 </table>
 </TableWrap>
 
-Les supports : <b>coaxial</b> (large bande passante, bien protégé), <b>paires torsadées</b> (UTP non blindée, la plus utilisée en LAN ; STP blindée plus chère ; la torsade limite les interférences, mais l'affaiblissement limite la distance), <b>fibre optique</b> (débit élevé, aucune interférence, très onéreuse), <b>sans fil</b> (ondes dans l'air, couverture limitée, sensible aux interférences, pas de sécurité d'accès).
+Les supports : <b>coaxial</b> (câble central en cuivre entouré d'un isolant et d'un blindage tressé ; jusqu'à $100$ Mb/s, bande passante jusqu'à $400$ MHz, bien protégé, grandes distances), <b>paires torsadées</b> (UTP non blindée, la plus utilisée en LAN ; STP blindée plus chère ; la torsade limite les interférences, mais l'affaiblissement limite la distance), <b>fibre optique</b> (cœur de verre ou de plastique à fort indice de réfraction, entouré d'une gaine à faible indice qui retient la lumière ; deux fibres par câble ; débit élevé, aucune interférence, très onéreuse), <b>sans fil</b> (ondes dans l'air, couverture limitée, sensible aux interférences, pas de sécurité d'accès).
 
 <h2 id="half-duplex">7. Ethernet half duplex : répéteurs et hubs</h2>
 
@@ -206,6 +225,29 @@ Un <b>répéteur</b> (couche 1) reçoit, amplifie et retransmet le signal : il a
 <h2 id="commutateurs">8. Commutateurs (switchs)</h2>
 
 Un commutateur de couche 2 relie les équipements terminaux, commute et filtre <b>uniquement d'après l'adresse MAC</b>, construit sa <b>table d'adresses MAC</b> et <b>segmente le réseau : un domaine de collision par port</b> (mais un seul domaine de diffusion). Il remplace le hub et permet le full duplex.
+
+<h3 id="ponts">Du pont au commutateur : segmenter un LAN</h3>
+
+Un <b>pont</b> (<i>bridge</i>) relie des segments de LAN : il <b>stocke</b> chaque trame, lit l'adresse MAC de destination et ne la <b>transmet que vers le segment concerné</b>. Il travaille en couche 2 : il est <b>indépendant du protocole de couche 3</b> (IP ou autre), puisqu'il ne lit jamais le paquet. Segmenter donne moins d'utilisateurs par segment, donc moins de collisions ; en contrepartie, le pont stocke chaque trame avant de la réexpédier, ce qui <b>augmente la latence</b> du réseau.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Critère</th><th>Hub</th><th>Pont</th><th>Commutateur</th></tr>
+</thead>
+<tbody>
+<tr><td><b>Couche</b></td><td>1</td><td>2</td><td>2</td></tr>
+<tr><td><b>Ce qu'il lit</b></td><td>rien : il répète les bits</td><td>l'adresse MAC</td><td>l'adresse MAC</td></tr>
+<tr><td><b>Raccordement typique</b></td><td>toutes les stations d'un segment</td><td>quelques segments, chacun avec son hub</td><td>une station par port (microsegmentation)</td></tr>
+<tr><td><b>Domaines de collision</b></td><td>un seul</td><td>un par port</td><td>un par port</td></tr>
+<tr><td><b>Domaines de diffusion</b></td><td>un seul</td><td>un seul</td><td>un seul</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Exemple (diapositive 44) : quatre segments, chacun avec son hub, sont reliés par un pont. Chaque segment forme un domaine de collision : $4$ domaines de collision, mais toujours $1$ seul domaine de diffusion, car le pont retransmet les diffusions. Si l'on remplace le pont par un hub, tout fusionne en $1$ seul domaine de collision.
+
+Le commutateur reprend le principe du pont (table d'adresses MAC, couche 2) avec une station par port. Cette <b>microsegmentation</b> supprime l'effet des collisions (plus aucune en full duplex), avec une latence faible et des débits élevés sur chaque port, tout en restant compatible avec le câblage et les cartes réseau 802.3 (CSMA/CD) : diapositive 45.
 
 <h3 id="apprentissage">Apprentissage et décision</h3>
 

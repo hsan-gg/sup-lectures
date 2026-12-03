@@ -1,13 +1,26 @@
 export const metadata = {
   title: "Résumé du chapitre 3 — Panorama des réseaux",
-  description: "Méthodes, pièges et quiz : panorama des réseaux.",
+  description: "Formules, méthodes et pièges : panorama des réseaux.",
 };
 
 # Résumé du chapitre 3 — Panorama des réseaux
 
+<h2 id="formules">À retenir</h2>
+
+- Téléphonie fixe : poste, branchement, point de concentration (7 ou 14 paires), distribution, sous-répartiteur, transport, répartiteur général au central. Commutation temporelle (numérique) ; centres hiérarchisés sur 2 à 5 niveaux ; signalisation n° 7.
+- Mobile : DECT ($1{,}88$ à $1{,}90$ GHz, 24 intervalles, voix à $32$ kbit/s) ; GSM ($890$-$915$ MHz montant, $935$-$960$ MHz descendant, parole à $13$ kbit/s, SIM) ; DCS 1800 ; GPRS (environ $144$ kbit/s) ; UMTS ($144$ kbit/s à $2$ Mbit/s).
+- Accès : satellite, radio, courant porteur, xDSL, HFC, FTTH. ADSL/DMT : bande $30$ kHz à $1{,}1$ MHz, $256$ sous-porteuses d'environ $4{,}3$ kHz. Transport : national et international.
+- Voix MIC : $8000\times8=64$ kbit/s. E1 : $32$ IT de $8$ bits, $2{,}048$ Mbit/s ; IT0 synchronisation, IT16 signalisation, $30$ voies utiles. T1 : $24\times8+1=193$ bits, $1{,}544$ Mbit/s.
+- Synchrone : une seule horloge ; plésiochrone : horloges indépendantes voisines.
+- LAN : machines autonomes partageant des ressources. PABX : autocommutateur d'entreprise avec sélection directe à l'arrivée.
+
+$$D_{E1}=32\times8\times8000=2{,}048\ \text{Mbit/s}\qquad \text{STM-1}=8000\times270\times9\times8=155{,}52\ \text{Mbit/s}\qquad \text{STM-}N=N\times155{,}52$$
+
+STM-4 $=622{,}08$, STM-16 $=2488{,}32$, STM-64 $=9953{,}28$ Mbit/s.
+
 <h2 id="methodes">Méthodes</h2>
 
-1. Débit d'une trame : bits par trame fois $8000$.
+1. Débit d'une trame : bits par trame fois $8000$ (une trame par $125\ \mu$s).
 2. Retracer la chaîne abonné-central dans l'ordre.
 3. STM-N : multiplier $155{,}52$ par $N$.
 
@@ -15,10 +28,12 @@ export const metadata = {
 
 <h2 id="pieges">Pièges à éviter</h2>
 
-- Confondre réseau d'accès et réseau de transport.
-- Compter 32 voies utiles dans E1 : il y en a 30.
+- Confondre réseau d'accès (chaque abonné) et réseau de transport (national et international).
+- Compter 32 voies utiles dans E1 : il y en a 30 (IT0 et IT16 réservés).
 - Confondre Mbit/s et Gbit/s.
 
-<h2 id="quiz">Quiz interactif</h2>
+<Piege>
 
-<Quiz id="dg3" />
+Le support donne « STM-16 : 2,488 M/s » (c'est environ $2{,}488$ Gbit/s), STM-64 à $9952{,}64$ au lieu de $9953{,}28$ Mbit/s et STM-8 à $1244{,}12$ au lieu de $1244{,}16$. Il développe aussi DCS en « Digital Cordless System » : c'est le Digital Cellular System 1800 (hors support).
+
+</Piege>

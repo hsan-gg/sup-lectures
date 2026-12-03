@@ -7,6 +7,8 @@ export const metadata = {
 
 <p className="sub">Cours de M. Cherif, O. Ben Rhouma et F. Belakhdher : machines à états (<i>Finite State Machine</i>, FSM), modèles de Medvedev, Moore et Mealy, synthèse d'Huffman-Mealy, détecteur de la séquence 101 et écriture en VHDL. Les équations (par programme) et les codes (par simulation GHDL) de ce chapitre ont été vérifiés.</p>
 
+Rappel du cours : un système séquentiel <b>asynchrone</b> est un circuit combinatoire dont une sortie est rebouclée sur ses entrées ($e_i$, $Q_i$ vers $S_i$) ; un système séquentiel <b>synchrone</b> place des bascules cadencées par l'horloge $H$ dans la boucle.
+
 <h2 id="definition">1. Définition</h2>
 
 Une machine à états décrit un système séquentiel dont l'évolution est plus complexe que celle d'un compteur ou d'un registre. Elle passe d'un <b>état</b> à l'autre selon les séquences d'entrée qu'elle reçoit, à partir d'un <b>état initial</b> fixé. Elle est caractérisée par un vecteur d'entrée, un vecteur de sortie et une séquence d'états. On la retrouve dans les circuits numériques, les automatismes industriels, les processeurs (partie contrôle) et les programmes (distributeurs, feux piétons, programmateur de machine à laver).
@@ -188,6 +190,72 @@ Oublier le `RESET` : l'état initial est alors inconnu (`'U'` en simulation, ét
 
 </Piege>
 
+<h3 id="trois-process">Description en trois processus (cours, détecteur de la séquence 10)</h3>
+
+Le cours décrit une machine par trois blocs : un processus <b>séquentiel</b> (registre d'état, avec `reset` asynchrone actif à l'état bas), un processus <b>combinatoire</b> qui calcule l'état futur, un processus <b>combinatoire</b> qui calcule les sorties. Machine de <b>Moore</b> reconnaissant « 10 » (états `Etat0`, `Etat1` après un `1`, `Etat2` après `10` avec $S=1$) :
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity moore10 is
+  port (clk, reset, E : in std_logic;
+        S             : out std_logic);
+end moore10;
+
+architecture Behavioral of moore10 is
+  type Etat is (Etat0, Etat1, Etat2);
+  signal Etat_present, Etat_futur : Etat := Etat0;
+begin
+  Sequentiel_maj_etat : process (clk, reset)
+  begin
+    if reset = '0' then
+      Etat_present <= Etat0;
+    elsif clk'event and clk = '1' then
+      Etat_present <= Etat_futur;
+    end if;
+  end process;
+
+  Combinatoire_etats : process (E, Etat_present)
+  begin
+    case Etat_present is
+      when Etat0 => if E = '1' then Etat_futur <= Etat1; else Etat_futur <= Etat0; end if;
+      when Etat1 => if E = '0' then Etat_futur <= Etat2; else Etat_futur <= Etat1; end if;
+      when Etat2 => if E = '1' then Etat_futur <= Etat1; else Etat_futur <= Etat0; end if;
+    end case;
+  end process;
+
+  Combinatoire_sorties : process (Etat_present)
+  begin
+    case Etat_present is
+      when Etat0  => S <= '0';
+      when Etat1  => S <= '0';
+      when Etat2  => S <= '1';
+    end case;
+  end process;
+end Behavioral;
+```
+
+Pour <b>Mealy</b>, deux états : `Etat0` (dernier bit $0$) et `Etat1` (dernier bit $1$) ; le processus des états et le registre sont ceux ci-dessus (types `(Etat0, Etat1)`), avec $E=1$ vers `Etat1` et $E=0$ vers `Etat0` depuis chacun des deux états. La sortie dépend de l'état <b>et</b> de l'entrée :
+
+```vhdl
+  Combinatoire_sorties : process (E, Etat_present)
+  begin
+    case Etat_present is
+      when Etat0 => S <= '0';
+      when Etat1 => if E = '0' then S <= '1'; else S <= '0'; end if;
+    end case;
+  end process;
+```
+
+Chronogramme du cours (entrée $E=1$ pendant un cycle puis $0$) : en Moore, $S$ passe à $1$ après le front qui suit le $0$ (état `Etat2`), synchrone sur l'horloge ; en Mealy, $S$ passe à $1$ dès que $E$ retombe à $0$ dans `Etat1`, sans attendre le front. Vérifié par un modèle Python sur le flux `0110010` : sorties $0001001$ pour les deux (échantillonnées après chaque front). Non compilé : GHDL est indisponible dans cette session.
+
+<Note>
+
+Ces codes utilisent un `reset` actif à l'état bas, comme le cours ; les codes de la section précédente (détecteur 101) utilisent un `RESET` synchrone actif à l'état haut. Les deux conventions sont valides : l'important est d'en choisir une et de la tenir.
+
+</Note>
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
@@ -203,8 +271,6 @@ Oublier le `RESET` : l'état initial est alors inconnu (`'U'` en simulation, ét
 <Ressources>
 
 <Ressource type="cours" href="/pdf/circuits/cours/cours-vhdl-fsm-fpga.pdf" titre="Cours : langage VHDL, machines à états, FPGA (septembre 2024)">machines à états, Medvedev, Moore, Mealy, synthèse, écriture en VHDL.</Ressource>
-
-<Ressource type="cours" href="/pdf/circuits/atelier/atelier5.pdf" titre="Atelier 5 : détecteur de séquence (Moore et Mealy) sur Basys 3" />
 
 </Ressources>
 

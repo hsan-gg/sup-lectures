@@ -55,7 +55,7 @@ export const metadata = {
 
 ### Convolution
 
-$(x*y)(t)=\int x(u)\,y(t-u)\,du$ : commutative, associative, $\delta$ neutre, supports qui s'additionnent ; convolution circulaire pour les signaux périodiques.
+$(x*y)(t)=\int x(u)\,y(t-u)\,du$ : commutative, associative, $\delta$ neutre, supports qui s'additionnent ; $\Gamma_{xy}(\tau)=x^*(-t)*y(t)$, d'où $\operatorname{rect}(t/T)*\operatorname{rect}(t/T)=T\operatorname{tri}(t/T)=\Gamma_{\operatorname{rect}}$ ; convolution circulaire pour les signaux périodiques.
 
 <Figure src="/signal/fig-convolution.png" alt="Convolution de deux portes" width={1344} height={756}>La convolution de deux portes donne un trapèze (un triangle si les largeurs sont égales).</Figure>
 
@@ -106,14 +106,20 @@ $$
 
 Wiener-Khintchine : $S_{xx}=\mathcal F\{\Gamma_{xx}\}=|X|^2$ (énergie) ; pour un signal périodique, $S_{xx}=\sum_n|X_n|^2\delta(f-n/T)$.
 
+Classification spectrale : largeur de bande $\Delta f=f_{\max}-f_{\min}$, $f_{\text{moy}}=\frac{f_{\max}+f_{\min}}2$ ; bande étroite si $\Delta f/f_{\text{moy}}\ll1$, large bande si $\Delta f/f_{\text{moy}}\ge1$.
+
+### Hilbert et signal analytique
+
+$\tilde X(f)=-j\operatorname{sgn}(f)X(f)$ (déphasage de $-90^\circ$ pour $f>0$). Signal analytique $z=x+j\tilde x$ : $Z(f)=2X(f)$ pour $f>0$, $0$ sinon ; $z=a(t)e^{j\varphi(t)}$ donne l'enveloppe $|z|$ et la fréquence instantanée $\frac1{2\pi}\frac{d\varphi}{dt}$.
+
 ### Heisenberg-Gabor
 
-$\Delta t\,\Delta f\ge\frac1{4\pi}$ (écarts-types de $|x|^2/E$ et $|X|^2/E$), égalité pour la gaussienne.
+Positions $m_t,m_f$ et étalements $\sigma_t,\sigma_f$ : écarts-types calculés avec les densités $|x|^2/E_x$ et $|X|^2/E_x$. Après recentrage ($m_t=m_f=0$ par double translation, qui conserve $E_x$, $\sigma_t$ et $\sigma_f$) : $\sigma_t\sigma_f\ge\frac1{4\pi}$. Un signal court a un spectre large, et inversement. Égalité pour la gaussienne (hors support : vérifiée numériquement).
 
 <h2 id="methodes">Méthodes</h2>
 
 1. <b>Intercorrélation par recouvrement.</b> Écris $\Gamma_{xy}(\tau)=\int x^*(t)\,y(t+\tau)\,dt$, découpe l'axe des $\tau$ aux valeurs où les bords des deux signaux se croisent, puis intègre intervalle par intervalle.
-2. <b>Bilinéarité.</b> Décompose les signaux en portes et triangles et utilise $\Gamma_{\operatorname{rect}}=\operatorname{tri}$ plutôt que de refaire les intégrales.
+2. <b>Bilinéarité.</b> Décompose les signaux en portes et triangles et utilise $\operatorname{rect}(t/T)\to T\operatorname{tri}(\tau/T)$ (longueur du chevauchement : $T-|\tau|$) plutôt que de refaire les intégrales.
 3. <b>Transformée de Fourier.</b> Ramène le signal aux paires usuelles par décalage, dilatation, dérivation ou produit de convolution. Dériver un signal affine par morceaux fait apparaître des Dirac, dont la TF est immédiate.
 4. <b>Signal périodique.</b> Calcule la TF d'un motif sur une période : $X_n=\frac1TX_{\text{motif}}(n/T)$, puis $X(f)=\sum_nX_n\delta(f-n/T)$.
 5. <b>Intégrale difficile.</b> Passe par Parseval ou par la conservation du produit scalaire dans le domaine de Fourier.
@@ -150,8 +156,4 @@ $\Delta t\,\Delta f\ge\frac1{4\pi}$ (écarts-types de $|x|^2/E$ et $|X|^2/E$), �
 <Ressource type="article" href="https://www.thefouriertransform.com/" titre="The Fourier Transform">Propriétés et transformées usuelles (anglais).</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="ch2" />
 

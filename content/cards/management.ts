@@ -13,6 +13,9 @@ export const managementCards: Record<string, CardDeck> = {
       { front: r`SA`, back: r`au moins 7 actionnaires` },
       { front: r`RSE`, back: r`responsabilité sociétale` },
       { front: r`Rôle / objectif`, back: r`action / direction visée` },
+      { front: r`Cinq forces de Porter`, back: r`clients, fournisseurs, nouveaux entrants, produits de substitution, concurrence du secteur (l'État agit en plus, hors modèle)` },
+      { front: r`Méso-environnement`, back: r`acteurs qui influencent spécifiquement les relations d'un secteur, d'une branche ou d'une filière` },
+      { front: r`Barrières à l'entrée`, back: r`économies d'échelle, différenciation, besoins en capitaux, coûts de transfert, avantages de coût, accès à la distribution, brevets` },
     ],
   },
   mg2: {
@@ -24,6 +27,9 @@ export const managementCards: Record<string, CardDeck> = {
       { front: r`Divisionnelle`, back: r`produit, zone ou client` },
       { front: r`Matricielle`, back: r`deux autorités` },
       { front: r`Organigramme`, back: r`schéma de la structure` },
+      { front: r`Autorité staff`, back: r`conseille, informe, aide ; ne décide pas, suggère` },
+      { front: r`Centralisation / décentralisation`, back: r`autorité au sommet chez quelques-uns / partagée jusqu'aux niveaux inférieurs ; la différence tient à la délégation` },
+      { front: r`Cinq critères de découpage (long support)`, back: r`fonction, produit, géographie, client, matrice` },
     ],
   },
   mg3: {
@@ -35,6 +41,10 @@ export const managementCards: Record<string, CardDeck> = {
       { front: r`Styles`, back: r`directif, persuasif, participatif, délégatif` },
       { front: r`Décisions`, back: r`stratégique, tactique, opérationnelle` },
       { front: r`Freins`, back: r`inhibitions, peurs, risques` },
+      { front: r`Processus de gestion`, back: r`planifier, organiser, diriger, contrôler` },
+      { front: r`Herzberg`, back: r`motivation (travail, succès, considération, responsabilité, avancement) / hygiène (conditions, politiques, supervision, collègues, salaire)` },
+      { front: r`Likert`, back: r`autoritaire, autoritaire paternaliste, consultatif, participatif (le meilleur)` },
+      { front: r`Contrôle : trois étapes`, back: r`mesurer les résultats, identifier les écarts aux standards, corriger` },
     ],
   },
   mg4: {
@@ -46,6 +56,9 @@ export const managementCards: Record<string, CardDeck> = {
       { front: r`Maslow`, back: r`hiérarchie des besoins` },
       { front: r`Système`, back: r`éléments en interaction, objectif, régulation` },
       { front: r`Atomistique`, back: r`ignore l'environnement` },
+      { front: r`Approche atomistique`, back: r`le tout = somme d'éléments simples étudiés séparément (Descartes, Claude Bernard)` },
+      { front: r`Régulation : trois niveaux`, back: r`global (marché), organique (service), individuel (formation)` },
+      { front: r`Système selon Courbon`, back: r`boîte noire : entrées → transformation → sorties, avec régulation` },
     ],
   },
   mg5: {

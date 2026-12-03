@@ -1,0 +1,128 @@
+export const metadata = {
+  title: "TD 5 — Fichiers — corrigé",
+  description: "TD 5 d'algorithmique : votes d'un conseil, résultat d'un concours, gestion de salariés dans un fichier typé ; solutions en pseudo-code.",
+};
+
+
+# TD 5 — Fichiers — corrigé
+
+<p className="sub">Trois exercices sur les fichiers typés et texte (dépouillement, concours, salariés avec modification, ajout et suppression). Le Drive contient l'énoncé et des corrigés scannés pour les exercices 1 et 2 ; les algorithmes ci-dessous ont été rédigés pour ce site.</p>
+
+<SolTools />
+
+<h2 id="idees">Idées</h2>
+
+- <b>Exercice 1 :</b> `Vote = (cin : chaîne[8], nom : chaîne[15], avis : caractère)` ; fichier typé `vote.dat` ; compter $F/f$, $D/d$, $N/n$ (majuscule ou minuscule) puis la décision : « Reportée » si $\%N>50$, sinon « Acceptée » si $F>D$, sinon « Refusée » ; `resultat.txt` de cinq lignes (titre, trois effectifs, décision).
+- <b>Exercice 2 :</b> `Candidat = (nom, prénom, décision)` dans `resultat.FCH` ; un seul parcours : afficher les admis, écrire les ajournés (`nom prénom`) dans `ajour.TXT`, compter les refusés ; nombre d'éléments inconnu : la saisie continue tant que l'utilisateur répond oui.
+- <b>Exercice 3 :</b> un salarié est retraité si âge $\ge60$ ou (âge $\ge55$ et ancienneté $\ge30$) ; <b>modification en place</b> (lire, se repositionner, écrire), <b>ajout</b> et <b>suppression</b> à une position donnée par recopie dans un fichier intermédiaire puis remplacement de l'original ; menu à cinq choix.
+
+```text
+// Exercice 1 : dépouillement des votes
+Type Vote = Enregistrement cin : chaîne[8] ; nom : chaîne[15] ; avis : caractère Fin
+
+Procédure Depouiller (F : Fichier de Vote ; var G : Fichier texte)
+Variables v : Vote ; fav, def, neu : entier ; decision : chaîne
+Début
+   fav ← 0 ; def ← 0 ; neu ← 0
+   ouvrir(F, "vote.dat", "lecture")
+   Tant que non fin_de_fichier(F) faire
+      lire(F, v)
+      Selon majuscule(v.avis)
+         'F' : fav ← fav + 1
+         'D' : def ← def + 1
+         'N' : neu ← neu + 1
+      Fin selon
+   Fin tant que
+   fermer(F)
+   Si 100 * neu > 50 * (fav + def + neu) Alors decision ← "Reportée"
+   Sinon Si fav > def Alors decision ← "Acceptée"
+   Sinon decision ← "Refusée" Finsi Finsi
+   ouvrir(G, "resultat.txt", "écriture")
+   écrire(G, "** Le résultat de vote **", fav, def, neu, decision)    // une valeur par ligne
+   fermer(G)
+Fin
+
+// Exercice 2 : concours (1 admis, 2 ajourné, 3 refusé)
+Type Candidat = Enregistrement nom, prenom : chaîne[20] ; decision : entier Fin
+
+Fonction Traiter (F : Fichier de Candidat ; var G : Fichier texte) : entier
+Variables c : Candidat ; refuses : entier
+Début
+   refuses ← 0
+   ouvrir(F, "resultat.FCH", "lecture") ; ouvrir(G, "ajour.TXT", "écriture")
+   Tant que non fin_de_fichier(F) faire
+      lire(F, c)
+      Selon c.decision
+         1 : écrire("admis :", c.nom, c.prenom)
+         2 : écrire(G, c.nom, " ", c.prenom)
+         3 : refuses ← refuses + 1
+      Fin selon
+   Fin tant que
+   fermer(F) ; fermer(G)
+   retourner refuses
+Fin
+
+// Exercice 3 : salariés
+Type Salarie = Enregistrement matricule : chaîne[8] ; nom, prenom : chaîne[15] ; age, anciennete : entier Fin
+
+Fonction EstRetraite (s : Salarie) : booléen
+Début
+   retourner (s.age ≥ 60) ou ((s.age ≥ 55) et (s.anciennete ≥ 30))
+Fin
+
+Procédure Modifier (var F : Fichier de Salarie ; nom, prenom : chaîne ; age, anc : entier)
+Variables s : Salarie ; pos : entier ; trouve : booléen
+Début
+   ouvrir(F, "salaries.dat", "lecture et écriture")
+   pos ← 0 ; trouve ← Faux
+   Tant que (non trouve) et (non fin_de_fichier(F)) faire
+      lire(F, s)
+      Si (s.nom = nom) et (s.prenom = prenom) Alors
+         s.age ← age ; s.anciennete ← anc
+         positionner(F, pos)          // sinon on écraserait le bloc suivant
+         écrire(F, s)
+         trouve ← Vrai
+      Finsi
+      pos ← pos + 1
+   Fin tant que
+   fermer(F)
+Fin
+
+// Ajout à la position p (0 = en tête) via un fichier intermédiaire
+Procédure Ajouter (var F, I : Fichier de Salarie ; p : entier ; nouveau : Salarie)
+Variables s : Salarie ; k : entier
+Début
+   ouvrir(F, "salaries.dat", "lecture") ; ouvrir(I, "inter.dat", "écriture")
+   k ← 0
+   Tant que non fin_de_fichier(F) faire
+      lire(F, s)
+      Si k = p Alors écrire(I, nouveau) Finsi
+      écrire(I, s) ; k ← k + 1
+   Fin tant que
+   Si p ≥ k Alors écrire(I, nouveau) Finsi
+   fermer(F) ; fermer(I)
+   renommer("inter.dat", "salaries.dat")     // remplace l'original
+Fin
+
+Procédure Supprimer (var F, I : Fichier de Salarie ; p : entier)
+Variables s : Salarie ; k : entier
+Début
+   ouvrir(F, "salaries.dat", "lecture") ; ouvrir(I, "inter.dat", "écriture")
+   k ← 0
+   Tant que non fin_de_fichier(F) faire
+      lire(F, s)
+      Si k ≠ p Alors écrire(I, s) Finsi
+      k ← k + 1
+   Fin tant que
+   fermer(F) ; fermer(I)
+   renommer("inter.dat", "salaries.dat")
+Fin
+```
+
+Résultats sur les exemples : fichier `resultat.txt` avec `Favorable : 2`, `Defavorable : 1`, `Neutre : 1`, `Acceptee` ; `admis : Ben Salah Ali` et `refuses : 1` ; $2$ retraités, puis $3$ après modification d'un salarié ; $3$ salariés après un ajout et une suppression.
+
+<Lacune>
+
+Les corrigés de l'exercice 1 (scan) et de l'exercice 2 (scan) sont des images : la première page de l'exercice 1 (types `vote` et `F_vote`) a été lue, le reste non. L'exercice 3 n'a pas de corrigé sur le Drive. Le menu interactif à cinq choix n'est pas reproduit : seules les opérations sont écrites.
+
+</Lacune>

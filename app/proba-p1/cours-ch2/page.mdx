@@ -1,0 +1,290 @@
+export const metadata = {
+  title: "Ch. 2 — Variables aléatoires réelles",
+  description: "Variable aléatoire réelle, loi, fonction de répartition, variables discrètes et continues, lois usuelles, loi d'une fonction d'une variable aléatoire.",
+};
+
+# Chapitre 2 — Variables aléatoires réelles
+
+<p className="sub">Probabilités et processus, INDP1, période 1 · d'après le cours de F. Abdelkefi (septembre 2024) et le TD 2 (2026-2027). Les exemples chiffrés et les réponses d'examens (DS 2016 à 2025) ont été recalculés.</p>
+
+<h2 id="variable">1. Variable aléatoire et loi</h2>
+
+Une variable aléatoire transforme le résultat d'une expérience en un nombre : on ne s'intéresse plus au résultat $\omega$ lui-même, mais à une grandeur $X(\omega)$ (une somme, un nombre de bits erronés, une durée de vie).
+
+<Def titre="variable aléatoire réelle">
+
+Soit $(\Omega,\mathcal A,P)$ un espace de probabilité. Une <b>variable aléatoire réelle</b> (v.a.r.) est une application $X:\Omega\to\mathbb R$, $\omega\mapsto X(\omega)$, telle que $X^{-1}(B)\in\mathcal A$ pour tout borélien $B\in\mathcal B(\mathbb R)$. L'ensemble $R_X=X(\Omega)$ des valeurs prises est le <b>domaine de variation</b> (ou <b>support</b>) de $X$.
+
+</Def>
+
+Cette condition (mesurabilité) garantit que $\{X\in B\}=X^{-1}(B)$ est un événement, donc qu'il a une probabilité. Le cours écrit « pour tout $B\in\mathbb R$ » : il faut lire « tout borélien $B$ ». Convention : la variable s'écrit en majuscule ($X$), sa réalisation en minuscule ($x$), d'où l'événement $\{X=x\}$.
+
+<Def titre="loi (ou loi image) d'une variable aléatoire">
+
+La loi de $X$ est la mesure de probabilité $P_X$ sur $(\mathbb R,\mathcal B(\mathbb R))$ définie par $P_X(B)=P\big(X^{-1}(B)\big)=P(X\in B)$. Elle vérifie $P_X(\mathbb R)=1$ et $P_X\big(\bigcup_iB_i\big)=\sum_iP_X(B_i)$ pour des boréliens deux à deux disjoints. On note $P_X(a)=P(\{X=a\})$.
+
+</Def>
+
+Exemple : on lance deux dés et $X$ est la somme. Le support est $R_X=\{2,\dots,12\}$ et $P(X=k)=\dfrac{6-|k-7|}{36}$ : $\tfrac1{36},\tfrac1{18},\tfrac1{12},\tfrac19,\tfrac5{36},\tfrac16,\tfrac5{36},\dots,\tfrac1{36}$ pour $k=2,3,\dots,12$. La loi de $X$ est un nouveau modèle de probabilité, sur les valeurs de $X$ et non plus sur les couples de dés.
+
+On classe les variables en <b>discrètes</b> (support fini ou dénombrable, § 3) et <b>continues</b> (définies par une densité, § 4), <b>scalaires</b> ou <b>vectorielles</b> ($X=(X_1,\dots,X_n)$, chapitre suivant).
+
+<h2 id="repartition">2. Fonction de répartition</h2>
+
+<Def>
+
+La <b>fonction de répartition</b> de $X$ est $F_X(x)=P_X(\,]-\infty,x[\,)=P(X<x)$ pour $x\in\mathbb R$. Pour un vecteur, $F_X(x_1,\dots,x_n)=P(X_1<x_1,\dots,X_n<x_n)$.
+
+</Def>
+
+<Note titre="Convention du cours">
+
+Le cours définit $F_X$ avec une inégalité <b>stricte</b> : $F_X(x)=P(X<x)$, continue à gauche. Beaucoup d'ouvrages écrivent $F_X(x)=P(X\le x)$, continue à droite. Les deux définitions ne diffèrent qu'aux points $x$ tels que $P(X=x)>0$ (les sauts) ; pour une variable continue, elles coïncident. Ce chapitre suit le cours.
+
+</Note>
+
+<Thm titre="Propriétés de la fonction de répartition">
+
+(1) $0\le F_X\le1$ ; (2) $F_X$ est croissante ; (3) $\lim_{x\to-\infty}F_X(x)=0$ et $\lim_{x\to+\infty}F_X(x)=1$ ; (4) $F_X$ est continue à gauche ; (5) $F_X$ peut être discontinue à droite et $F_X(x^+)-F_X(x)=P(X=x)$ : <b>le saut en $x$ est la masse du point $x$</b> ; (6) si $F_X$ est continue, $P(X=x)=0$ pour tout $x$.
+
+</Thm>
+
+Pour $a<b$, les probabilités d'intervalles se lisent sur $F_X$, en tenant compte des masses aux extrémités :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Événement</th><th>Probabilité</th></tr>
+</thead>
+<tbody>
+<tr><td>$X\in[a,b[$</td><td>$F_X(b)-F_X(a)$</td></tr>
+<tr><td>$X\in[a,b]$</td><td>$F_X(b^+)-F_X(a)=F_X(b)+P(X=b)-F_X(a)$</td></tr>
+<tr><td>$X\in\,]a,b[$</td><td>$F_X(b)-F_X(a^+)=F_X(b)-F_X(a)-P(X=a)$</td></tr>
+<tr><td>$X\in\,]a,b]$</td><td>$F_X(b^+)-F_X(a^+)=F_X(b)-F_X(a)+P(X=b)-P(X=a)$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Note>
+
+Un dé $A$ équilibré porte $1$ sur quatre faces et $-2$ sur les deux autres (TD 2, exercice 2). La variable $X$ vaut $1$ avec la probabilité $\tfrac23$ et $-2$ avec la probabilité $\tfrac13$. Avec la convention du cours, $F_X(x)=0$ pour $x\le-2$, $\tfrac13$ pour $-2<x\le1$ et $1$ pour $x>1$ : deux sauts, de $\tfrac13$ en $-2$ et de $\tfrac23$ en $1$. Alors $P(-2\le X\le1)=F_X(1^+)-F_X(-2)=1-0=1$.
+
+</Note>
+
+<Piege>
+
+$F_X(x)$ n'est pas $P(X=x)$. En un point de saut, $P(X=x)$ est la hauteur du saut ; là où $F_X$ est continue, $P(X=x)=0$. Pour une variable continue, $P(a<X<b)=P(a\le X\le b)$ : les bornes ne comptent pas.
+
+</Piege>
+
+<h2 id="discretes">3. Variables discrètes</h2>
+
+Une variable aléatoire est <b>discrète</b> si son support est fini ou dénombrable, $R_X=\{x_1,x_2,\dots\}$ (le cours écrit « fini », mais les lois géométrique et de Poisson ont un support infini). Sa loi est la suite $p_i=P(X=x_i)$ avec $\sum_ip_i=1$ ; alors $P_X(B)=\sum_{x_i\in B}p_i$ et $F_X$ est une fonction en escalier.
+
+Pour un couple $(X,Y)$ de variables discrètes :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Notion</th><th>Formule</th></tr>
+</thead>
+<tbody>
+<tr><td>Loi conjointe</td><td>$p_{ij}=P(X=x_i,\,Y=y_j)$, avec $\sum_{i,j}p_{ij}=1$</td></tr>
+<tr><td>Lois marginales</td><td>$p_{i\cdot}=\sum_jp_{ij}=P(X=x_i)$ ; $p_{\cdot j}=\sum_ip_{ij}=P(Y=y_j)$</td></tr>
+<tr><td>Loi conditionnelle</td><td>$P(X=x_i\mid Y=y_j)=\dfrac{p_{ij}}{p_{\cdot j}}$</td></tr>
+<tr><td>Bayes</td><td>$P(x_i\mid y_j)=\dfrac{P(y_j\mid x_i)\,P_X(x_i)}{\sum_kP(y_j\mid x_k)\,P_X(x_k)}$</td></tr>
+<tr><td>Indépendance</td><td>$p_{ij}=p_{i\cdot}\,p_{\cdot j}$ pour tout $(i,j)$, ou $P(X=x_i\mid Y=y_j)=P_X(x_i)$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Note titre="Mêmes marginales, lois conjointes différentes">
+
+Le cours donne la loi conjointe suivante, sur $\{0,1\}^2$ :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th></th><th>$X=0$</th><th>$X=1$</th></tr>
+</thead>
+<tbody>
+<tr><th>$Y=0$</th><td>$0$</td><td>$\tfrac12$</td></tr>
+<tr><th>$Y=1$</th><td>$\tfrac12$</td><td>$0$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Les marginales sont $P(X=0)=P(X=1)=P(Y=0)=P(Y=1)=\tfrac12$ : $X$ et $Y$ sont uniformes. Elles ne sont pas indépendantes : $P(X=0,Y=0)=0\neq\tfrac14$ (ici $Y=1-X$). La loi conjointe où chaque case vaut $\tfrac14$ a les mêmes marginales et décrit des variables indépendantes. <b>La loi conjointe contient plus d'information que les deux marginales.</b>
+
+</Note>
+
+<Methode>
+
+Pour tester l'indépendance sur un tableau, comparer chaque case au produit des marges correspondantes. Une seule case qui diffère (par exemple une case nulle dont les deux marges ne sont pas nulles) suffit pour conclure à la dépendance ; pour conclure à l'indépendance, il faut les vérifier toutes.
+
+</Methode>
+
+<b>Lois discrètes usuelles.</b>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Loi</th><th>Support</th><th>$P(X=k)$</th><th>Modèle</th></tr>
+</thead>
+<tbody>
+<tr><td>Uniforme $\mathcal U(E)$</td><td>$E$ fini non vide</td><td>$\dfrac1{\operatorname{card}(E)}$</td><td>tirage équiprobable</td></tr>
+<tr><td>Bernoulli $\mathcal B(p)$</td><td>$\{0,1\}$</td><td>$P(X=1)=p$, $P(X=0)=1-p$</td><td>un succès ou un échec</td></tr>
+<tr><td>Binomiale $\mathcal B(n,p)$</td><td>$\{0,\dots,n\}$</td><td>$\binom nk\,p^k(1-p)^{n-k}$</td><td>nombre de succès en $n$ épreuves de Bernoulli indépendantes</td></tr>
+<tr><td>Géométrique $\mathcal G(p)$</td><td>$\mathbb N^*$</td><td>$p\,(1-p)^{k-1}$</td><td>rang du premier succès</td></tr>
+<tr><td>Poisson $\mathcal P(\lambda)$, $\lambda>0$</td><td>$\mathbb N$</td><td>$e^{-\lambda}\dfrac{\lambda^k}{k!}$</td><td>comptage d'événements rares</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+La binomiale est la somme $S_n=\sum_{i=1}^nY_i$ de $n$ variables de Bernoulli $\mathcal B(p)$ indépendantes. Sur un message de $n=3$ bits, chacun altéré avec la probabilité $p=0{,}01$ (DS 2019), le nombre de bits erronés suit $\mathcal B(3;0{,}01)$ : $P(X=k)=0{,}970299$, $0{,}029403$, $0{,}000297$, $10^{-6}$ pour $k=0,1,2,3$.
+
+<Thm titre="Loi géométrique : queue et absence de mémoire">
+
+Pour $X\sim\mathcal G(p)$ et $q=1-p$, $P(X>m)=\sum_{k>m}p\,q^{k-1}=q^m$. Donc, pour tous $k,n\ge1$,
+$$
+P(X>k+n\mid X>n)=\frac{q^{k+n}}{q^n}=q^k=P(X>k).
+$$
+Réciproquement, si $X$ à valeurs dans $\mathbb N^*$ vérifie cette égalité et si $q=P(X>1)$, alors $P(X>n+1)=q\,P(X>n)$, donc $P(X>n)=q^n$ et $P(X=n)=q^{n-1}(1-q)$ : $X$ suit $\mathcal G(1-q)$.
+
+</Thm>
+
+Interprétation : après $n$ échecs, l'attente du premier succès repart de zéro, comme si les épreuves précédentes n'avaient pas eu lieu (les épreuves sont indépendantes). La loi géométrique est la seule loi sans mémoire à valeurs dans $\mathbb N^*$.
+
+<Piege>
+
+L'énoncé de l'exercice 5 du TD 2 écrit $P(X<k+n\mid X>n)=P(X>k)$. Avec « $<$ » l'égalité est fausse : pour $k=1$, le membre de gauche vaut $0$ (aucun entier n'est strictement compris entre $n$ et $n+1$) alors que $P(X>1)=q$. L'absence de mémoire s'écrit $P(X>k+n\mid X>n)=P(X>k)$, et c'est ce que supposent les questions suivantes de l'exercice ($P(X>n)=q^n$).
+
+</Piege>
+
+<Note titre="Exemple : une matrice aléatoire (TD 2, exercice 6)">
+
+Soient $X_1$ et $X_2$ indépendantes de loi $\mathcal G(p)$ et $A=\begin{pmatrix}X_1&1\\0&X_2\end{pmatrix}$. Les valeurs propres de $A$ (triangulaire) sont $X_1$ et $X_2$. Si $X_1\neq X_2$, elles sont distinctes et $A$ est diagonalisable. Si $X_1=X_2=\lambda$, $A-\lambda I=\begin{pmatrix}0&1\\0&0\end{pmatrix}\neq0$ : le sous-espace propre est de dimension $1<2$, $A$ n'est pas diagonalisable. Or, par indépendance,
+$$
+P(X_1=X_2)=\sum_{k\ge1}p^2q^{2(k-1)}=\frac{p^2}{1-q^2}=\frac{p}{2-p},
+$$
+donc $P(A\text{ diagonalisable})=1-\dfrac p{2-p}=\dfrac{2(1-p)}{2-p}$ (pour $p=\tfrac12$ : $\tfrac23$).
+
+</Note>
+
+<h2 id="continues">4. Variables continues</h2>
+
+<Def titre="variable continue, densité">
+
+$X$ est <b>(absolument) continue</b> s'il existe une fonction $f_X:\mathbb R\to\mathbb R$, la <b>densité de probabilité</b>, telle que $f_X\ge0$, $\int_{\mathbb R}f_X(x)\,dx=1$ et $F_X(x)=\int_{-\infty}^xf_X(t)\,dt$.
+
+</Def>
+
+Conséquences : $F_X$ est continue, donc $P(X=x)=0$ pour tout $x$ ; $P(a\le X\le b)=P(a<X<b)=F_X(b)-F_X(a)=\int_a^bf_X(x)\,dx$ ; en tout point où $f_X$ est continue, $F_X$ est dérivable et $f_X(x)=F_X'(x)$.
+
+<Piege>
+
+Une densité n'est pas une probabilité : $f_X(x)\ne P(X=x)$ et $f_X$ peut dépasser $1$. La loi uniforme sur $[0,\tfrac12]$ a pour densité $2$ ; seule l'intégrale de $f_X$ sur un intervalle est une probabilité.
+
+</Piege>
+
+<b>Lois continues usuelles.</b>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Loi</th><th>Densité $f_X$</th><th>Fonction de répartition $F_X$</th></tr>
+</thead>
+<tbody>
+<tr><td>Uniforme $\mathcal U[a,b]$, $a<b$</td><td>$\dfrac1{b-a}\mathbf 1_{[a,b]}(x)$</td><td>$0$ si $x<a$ ; $\dfrac{x-a}{b-a}$ si $a\le x\le b$ ; $1$ si $x>b$</td></tr>
+<tr><td>Exponentielle $\mathcal E(\lambda)$, $\lambda>0$</td><td>$\lambda e^{-\lambda x}\mathbf 1_{[0,+\infty[}(x)$</td><td>$\big(1-e^{-\lambda x}\big)\mathbf 1_{[0,+\infty[}(x)$</td></tr>
+<tr><td>Gaussienne $\mathcal N(m,\sigma^2)$, $\sigma>0$</td><td>$\dfrac1{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-m)^2}{2\sigma^2}}$</td><td>pas d'expression élémentaire (table de la loi $\mathcal N(0,1)$)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+La densité gaussienne est symétrique par rapport à la droite verticale $x=m$ (les diapositives écrivent « $y=m$ »). Pour $X\sim\mathcal N(0,1)$ et $a\in\mathbb R$ : $F_X(a)+F_X(-a)=1$ et $P(|X|>a)=2\big(1-F_X(a)\big)$. Par exemple $P(|X|\le1)\approx0{,}683$, $P(|X|\le2)\approx0{,}954$, $P(|X|\le3)\approx0{,}997$. Une variable $\mathcal N(m,\sigma^2)$ se ramène à $\mathcal N(0,1)$ par $\dfrac{X-m}{\sigma}$ ; la loi gaussienne est étudiée au chapitre 4, rédigé dans <a href="/proba/cours-ch1">Probabilités (période 2)</a>.
+
+Pour $X\sim\mathcal E(\lambda)$, $P(X>t)=e^{-\lambda t}$ et $P(X>s+t\mid X>s)=\dfrac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=P(X>t)$ : l'exponentielle est la version continue de l'absence de mémoire.
+
+<h2 id="methodes">5. Méthodes de calcul</h2>
+
+<Methode>
+
+<b>Densité à une constante près.</b> Écrire $\int_{\mathbb R}f=1$ pour déterminer la constante, en intégrant seulement sur le support. <b>Fonction de répartition.</b> Intégrer $f$ morceau par morceau : $0$ avant le support, l'intégrale de $f$ sur le support, $1$ après ; vérifier la continuité aux jointures et la limite $1$.
+
+</Methode>
+
+<Note titre="Exemple : DS 2022, exercice 2">
+
+La densité est $f_X(x)=c\,e^{-2x}(1-e^{-x})$ pour $x\ge0$. Comme $\int_0^{+\infty}(e^{-2x}-e^{-3x})\,dx=\tfrac12-\tfrac13=\tfrac16$, on trouve $c=6$. Pour $x\ge0$, $F_X(x)=3(1-e^{-2x})-2(1-e^{-3x})=1-3e^{-2x}+2e^{-3x}$, et $F_X(x)=0$ pour $x<0$. Alors $P(X\ge1)=1-F_X(1)=3e^{-2}-2e^{-3}\approx0{,}3064$ et $P(-1\le X<1)=F_X(1)-F_X(-1)=F_X(1)\approx0{,}6936$.
+
+</Note>
+
+<Methode>
+
+<b>Loi de $Y=g(X)$ par la fonction de répartition.</b> (1) Trouver le support de $Y$. (2) Écrire $F_Y(y)=P(g(X)\le y)$ et isoler $X$ dans l'événement ; l'inégalité se retourne si $g$ est décroissante ; si $g$ n'est pas monotone (valeur absolue, carré), l'événement est un intervalle ou une réunion. (3) Dériver $F_Y$ pour obtenir $f_Y$. Si $g$ est strictement monotone et dérivable : $f_Y(y)=f_X\big(g^{-1}(y)\big)\,\big|(g^{-1})'(y)\big|$.
+
+</Methode>
+
+<Note titre="Exemple : une transformation décroissante (DS 2022, exercice 2)">
+
+Comme $X\ge0$, le support de $Y$ est $]0,1]$. La fonction $x\mapsto e^{-x}$ est décroissante : $Y\le y\iff X\ge-\ln y$, donc pour $0<y<1$,
+$$
+F_Y(y)=1-F_X(-\ln y)=1-\big(1-3y^2+2y^3\big)=3y^2-2y^3,\qquad f_Y(y)=6y(1-y).
+$$
+Enfin $P(|Y-1|\ge2)=0$ car $0\le1-Y<1$ sur le support.
+
+</Note>
+
+<Note titre="Exemple : la valeur absolue (DS 2016, exercice 3)">
+
+La densité $a\,e^{-|x|}$ sur $[-\ln2,\ln2]$ est normalisée pour $a=1$, puisque $\int_{-\ln2}^{\ln2}e^{-|x|}\,dx=2\big(1-\tfrac12\big)=1$. Alors $F_X(x)=e^x-\tfrac12$ sur $[-\ln2,0]$ et $F_X(x)=\tfrac32-e^{-x}$ sur $[0,\ln2]$. La valeur absolue n'est pas monotone : $|X|\le y\iff-y\le X\le y$, d'où $F_Y(y)=F_X(y)-F_X(-y)=2-2e^{-y}$ pour $0\le y\le\ln2$ (et $1$ au-delà), puis $f_Y(y)=2e^{-y}\,\mathbf 1_{[0,\ln2]}(y)$.
+
+</Note>
+
+<h2 id="examens">6. Examens : réponses vérifiées</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Examen</th><th>Question</th><th>Résultat</th></tr>
+</thead>
+<tbody>
+<tr><td>DS 2016, ex. 3</td><td>densité $a\,e^{-|x|}$ sur $[-\ln2,\ln2]$ ; $Y=|X|$</td><td>$a=1$ ; $f_Y(y)=2e^{-y}$ sur $[0,\ln2]$ (§ 5)</td></tr>
+<tr><td>DS 2017, ex. 2</td><td>loi conjointe $\dfrac a{n!\,m!}$ sur $\mathbb N^2$</td><td>$a=e^{-2}$ ; marginales $\mathcal P(1)$ ; indépendantes (la loi conjointe est le produit des marginales) ; $F_X(x)=e^{-1}\sum_{n<x}\dfrac1{n!}$</td></tr>
+<tr><td>DS 2019, ex. 1</td><td>nombre de bits erronés sur $n$ bits</td><td>$X\sim\mathcal B(n,p)$, support $\{0,\dots,n\}$ ; avec $n=3$ et $p=0{,}01$ : aucune erreur $0{,}970299$ ; au moins une $0{,}029701$ ; copies non toutes égales ($k=1$ ou $2$, notre lecture de « détecter ») $0{,}0297$</td></tr>
+<tr><td>DS 2022, ex. 2</td><td>densité $c\,e^{-2x}(1-e^{-x})$ ; $Y=e^{-X}$</td><td>$c=6$ ; $F_X=1-3e^{-2x}+2e^{-3x}$ ; $P(X\ge1)\approx0{,}3064$ ; $f_Y=6y(1-y)$ ; $P(|Y-1|\ge2)=0$ (§ 5)</td></tr>
+<tr><td>DS 2025, ex. 2</td><td>densité $k\,z^2$ sur $[0,2]$</td><td>$k=\tfrac38$ ; $F_Z(z)=\tfrac{z^3}8$ sur $[0,2]$ ; $P(1\le Z\le2)=\tfrac78$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Piege>
+
+<b>DS 2025, exercice 2, question 4.</b> La fonction $3xy^2\,\mathbf 1_{[0,2]\times[0,1]}$ a pour intégrale $2$, pas $1$ : ce n'est pas une densité. Si la forme voulue est $c\,xy^2$, la constante qui normalise est $c=\tfrac32$, et alors $f_X(x)=\tfrac x2\,\mathbf 1_{[0,2]}(x)$, $f_Y(y)=3y^2\,\mathbf 1_{[0,1]}(y)$, $X$ et $Y$ sont indépendantes et $P(X\le1,Y\le\tfrac12)=\tfrac1{32}$ (avec la constante $3$ de l'énoncé, $\tfrac1{16}$). Les probabilités $P(X=1)$ et $P(Y=\tfrac12)$ valent $0$ quelle que soit la constante, car les variables sont continues.
+
+</Piege>
+
+<h2 id="resume">Résumé du chapitre</h2>
+
+<Note titre="Résumé du chapitre">
+
+Une variable aléatoire réelle est une application mesurable $X:\Omega\to\mathbb R$ ; sa loi $P_X$ se lit sur $F_X(x)=P(X<x)$ (convention du cours), croissante, de limites $0$ et $1$, dont les sauts sont les masses des points. Une variable discrète est donnée par ses probabilités $p_i$ (somme $1$), un couple par sa loi conjointe, dont on tire marginales et conditionnelles ; l'indépendance exige $p_{ij}=p_{i\cdot}p_{\cdot j}$ pour toutes les cases. Une variable continue est donnée par une densité positive d'intégrale $1$ ; $P(X=x)=0$. Lois à connaître : uniforme, Bernoulli, binomiale, géométrique (sans mémoire), Poisson, uniforme et exponentielle continues, gaussienne. La loi de $g(X)$ se calcule par la fonction de répartition.
+
+</Note>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="pp2" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Définitions et formules du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="pp2" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/proba-p1/cours-chap2.pdf" titre="Cours de F. Abdelkefi, chapitre 2 : variables aléatoires réelles (16 pages)" />

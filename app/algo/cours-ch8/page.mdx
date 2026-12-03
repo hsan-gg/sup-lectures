@@ -5,9 +5,11 @@ export const metadata = {
 
 # Chapitre 8 (séance 1) — Structures dynamiques : listes chaînées simples
 
-<p className="sub">Cours « Structures de données dynamiques récursives » de H. Abbes Ghorbel (Sup'Com, INDP1, 2026-2027), séance 1. Les algorithmes du cours sont en pseudo-code (pointeur noté `^`, `Nil`) ; chaque algorithme a été vérifié par programme.</p>
+<p className="sub">Cours « Structures de données dynamiques récursives » de H. Abbes Ghorbel (Sup'Com, INDP1), séance 1 de 2026-2027, confrontée au cours complet 2025-2026 (joint en bas de page) : création, parcours, recherche, insertion et suppression (en tête, en queue, à une position), comptage, test de liste triée. Les algorithmes du cours sont en pseudo-code (pointeur noté `^`, `Nil`) ; chaque algorithme a été vérifié par programme.</p>
 
 <h2 id="positionnement">1. Pourquoi des structures dynamiques ?</h2>
+
+Objectifs de la séance : représenter une liste simplement chaînée en mémoire ; expliquer la différence entre une adresse, un pointeur et une cellule ; parcourir une liste sans perdre l'accès au premier élément ; insérer une cellule sans rompre le chaînage ; supprimer une cellule sans perdre le reste de la liste.
 
 Une structure est <b>récursive</b> quand sa définition fait intervenir des éléments de même nature. Les pointeurs relient les éléments entre eux et permettent de construire des structures dont la taille évolue à l'exécution : <b>linéaires</b> (listes, piles, files) ou <b>non linéaires</b> (arbres, graphes). Une cellule contient un pointeur vers une autre cellule :
 
@@ -17,6 +19,8 @@ Type Cellule = enregistrement
    suiv : ^Cellule
 fin Cellule
 ```
+
+Avec `c : ^Cellule`, `Allouer(c)` puis `c→val ← 7` et `c→suiv ← Nil` créent la cellule de la liste $7\to12\to4\to$ `Nil` : la notation `c→val` est la même chose que `c^.val`.
 
 <TableWrap>
 <table>
@@ -37,7 +41,7 @@ fin Cellule
 </TableWrap>
 
 
-Usages cités : playlists, historique de navigation (précédent, suivant), processus prêts dans l'ordonnancement en tourniquet, éditeurs de texte. Types de listes : <b>simple</b>, <b>ordonnée</b> (insertion qui garde le tri), <b>doublement chaînée</b>, <b>circulaire</b> ; elles peuvent se combiner.
+Usages cités : playlists, historique de navigation (précédent, suivant), processus prêts dans l'ordonnancement en tourniquet, éditeurs de texte. Types de listes : <b>simple</b> (chaque élément pointe sur le suivant), <b>ordonnée</b> (l'élément suivant est plus grand que le précédent ; insertion et suppression gardent la liste triée), <b>doublement chaînée</b> (deux pointeurs, vers le précédent et vers le suivant : lecture dans les deux sens), <b>circulaire</b> (le dernier élément pointe sur le premier ; si elle est aussi doublement chaînée, le premier pointe sur le dernier) ; ces types peuvent se combiner. On préfère une liste chaînée à un tableau quand la suite subit beaucoup d'ajouts et de suppressions.
 
 <h2 id="definitions">2. Définitions</h2>
 
@@ -77,6 +81,25 @@ Fin
 Trois propriétés : `P ← Tête` initialise le parcours sans modifier la tête ; `P ← P^.Suivant` passe à la cellule suivante ; `P = Nil` termine le parcours. <b>Pourquoi un pointeur auxiliaire ?</b> Avancer directement `Tête` ferait perdre les premières cellules (et `Tête` finirait à `Nil`). Après `AfficherListe(Tête)`, `Tête` garde son adresse initiale car seul `P` bouge.
 
 <b>Rechercher</b> : deux cas d'arrêt, valeur trouvée ou fin de liste ; la condition `P ≠ Nil ET Trouvé = Faux` évite de déréférencer un pointeur nul (l'ordre des tests compte : le test `P ≠ Nil` doit précéder `P^.Info`).
+
+<b>Modifier un élément</b> : le cours cite ce traitement parmi les traitements de base sans en donner l'algorithme ; en voici un (hors support) : on cherche la première cellule portant l'ancienne valeur, puis on change son `Info`, sans toucher aux pointeurs.
+
+```text
+Fonction ModifierValeur (Donnée Tete : Liste, Donnée ancienne, nouvelle : chaîne) : booléen
+Variable P : Liste
+Début
+   P ← Tete
+   Tant que (P ≠ Nil) et (P^.Info ≠ ancienne) faire
+      P ← P^.Suivant
+   Fin tantque
+   Si P ≠ Nil Alors
+      P^.Info ← nouvelle
+   Finsi
+   Retourner (P ≠ Nil)
+Fin
+```
+
+Sur $a\to b\to c$, `ModifierValeur(Tete, "b", "z")` renvoie vrai et donne $a\to z\to c$ ; avec `"x"` elle renvoie faux et ne change rien ; sur une liste vide elle renvoie faux.
 
 <b>Supprimer le premier élément</b> : (1) `P ← Tête`, (2) `Tête ← P^.Suivant`, (3) `Libérer(P)`. Deux cas à traiter : liste vide (rien à supprimer) et liste à un seul élément (la liste devient vide). <b>Supprimer un élément donné</b> : traiter à part le premier élément (la tête change), sinon trouver `P` en gardant l'élément précédent `Prec`, faire `Prec^.Suivant ← P^.Suivant`, puis libérer `P`.
 
@@ -172,6 +195,142 @@ Début
       SupprimerPremier(Tete)
    Fin tant que
 Fin
+
+// --- création d'une liste (diapositives 33 à 41) ---
+// nombre d'éléments connu, insertion au début : la liste est dans l'ordre inverse de la saisie
+Procédure CreationConnuTete (Résultat Tete : Liste)
+Variables P : Liste ; nb, compteur : entier
+Début
+   Lire(nb)
+   Tete ← Nil
+   Pour compteur de 1 à nb faire
+      Allouer(P)
+      Lire(P^.Info)
+      P^.Suivant ← Tete
+      Tete ← P
+   Fin pour
+Fin
+
+// nombre d'éléments connu, insertion à la fin : on garde L, le dernier élément créé
+Procédure CreationConnuFin (Résultat Tete : Liste)
+Variables L, P : Liste ; nb, compteur : entier
+Début
+   Lire(nb)
+   Tete ← Nil
+   Si nb ≥ 1 Alors                 // sans ce test, nb = 0 créerait quand même un élément
+      CreationElement(L)           // Allouer, Lire(Info), Suivant ← Nil
+      Tete ← L
+      Pour compteur de 2 à nb faire
+         CreationElement(P)
+         L^.Suivant ← P
+         L ← P
+      Fin pour
+   Finsi
+Fin
+
+// nombre d'éléments inconnu : la saisie s'arrête sur une valeur sentinelle ("XXX")
+Procédure CreationInconnuTete (Résultat Tete : Liste)
+Variables P : Liste ; valeur : chaîne
+Début
+   Tete ← Nil
+   Lire(valeur)
+   Tant que valeur ≠ "XXX" faire
+      Allouer(P)
+      P^.Info ← valeur
+      P^.Suivant ← Tete
+      Tete ← P
+      Lire(valeur)
+   Fin tant que
+Fin
+
+// --- exercices du cours sur les listes simples (diapositives 65 à 78) ---
+Fonction CompterNbElt (Donnée Tete : Liste) : entier
+Variables nb : entier ; P : Liste
+Début
+   nb ← 0
+   P ← Tete
+   Tant que P ≠ Nil faire
+      nb ← nb + 1
+      P ← P^.Suivant
+   Fin tant que
+   Retourner nb
+Fin
+
+Fonction CompterOcc (Donnée Tete : Liste, Donnée val : chaîne) : entier
+Variables nb : entier ; P : Liste
+Début
+   nb ← 0
+   P ← Tete
+   Tant que P ≠ Nil faire
+      Si P^.Info = val Alors
+         nb ← nb + 1
+      Finsi
+      P ← P^.Suivant
+   Fin tant que
+   Retourner nb
+Fin
+
+// précondition : la liste n'est pas vide (sinon Tete^.Suivant n'existe pas)
+Fonction EstTriee (Donnée Tete : Liste) : booléen
+Variables trie : booléen ; P : Liste
+Début
+   trie ← vrai
+   P ← Tete
+   Tant que (P^.Suivant ≠ Nil) et trie faire
+      Si P^.Info ≤ P^.Suivant^.Info Alors
+         P ← P^.Suivant
+      Sinon
+         trie ← faux
+      Finsi
+   Fin tant que
+   Retourner trie
+Fin
+
+// la position est le numéro du futur élément (le premier porte le numéro 1)
+Procédure InsererDansListe (Donnée/Résultat Tete : Liste, Donnée val : chaîne, Donnée pos : entier)
+Variables Precedent, P : Liste ; nb, i : entier
+Début
+   nb ← CompterNbElt(Tete)
+   Si (pos > nb + 1) ou (pos < 1) Alors
+      écrire("insertion impossible")
+   Sinon Si (pos = 1) ou (Tete = Nil) Alors
+      InsererEnTete(Tete, val)
+   Sinon Si pos = nb + 1 Alors
+      InsererEnQueue(Tete, val)
+   Sinon                              // 1 < pos <= nb : on cherche l'élément de numéro pos - 1
+      Precedent ← Tete
+      i ← 1
+      Tant que i ≤ pos - 2 faire
+         Precedent ← Precedent^.Suivant
+         i ← i + 1
+      Fin tant que
+      Allouer(P)
+      P^.Info ← val
+      P^.Suivant ← Precedent^.Suivant   // d'abord le lien avec le suivant...
+      Precedent^.Suivant ← P            // ... puis celui du précédent
+   Finsi
+Fin
+
+Procédure SupprimerDansListe (Donnée/Résultat Tete : Liste, Donnée pos : entier)
+Variables Precedent, Sauve : Liste ; nb, i : entier
+Début
+   nb ← CompterNbElt(Tete)
+   Si (pos < 1) ou (pos > nb) Alors
+      écrire("suppression impossible")
+   Sinon Si pos = 1 Alors
+      SupprimerPremier(Tete)
+   Sinon
+      Precedent ← Tete
+      i ← 1
+      Tant que i ≤ pos - 2 faire
+         Precedent ← Precedent^.Suivant
+         i ← i + 1
+      Fin tant que
+      Sauve ← Precedent^.Suivant
+      Precedent^.Suivant ← Sauve^.Suivant
+      Libérer(Sauve)
+   Finsi
+Fin
 ```
 
 Résultat vérifié :
@@ -187,6 +346,30 @@ Suppression de x : 0
 Liste vide : NIL
 ```
 
+Création (saisie `a`, `b`, `c`) : `CreationConnuTete` donne `c -> b -> a -> NIL`, `CreationConnuFin` donne `a -> b -> c -> NIL` et une liste vide pour $nb=0$, `CreationInconnuTete` (saisie `a b c XXX`) donne `c -> b -> a -> NIL`, et une liste vide si la première saisie est `XXX`.
+
+Exercices (liste a, b, c, b construite par insertions en queue) :
+
+```text
+liste : a -> b -> c -> b -> NIL
+nb = 4, occ(b) = 2, occ(z) = 0, EstTriee = faux      (a, b, b, c : EstTriee = vrai)
+InsererDansListe("x", 3) : a -> b -> x -> c -> b -> NIL
+InsererDansListe("y", 1) : y -> a -> b -> x -> c -> b -> NIL
+InsererDansListe("z", 7) : y -> a -> b -> x -> c -> b -> z -> NIL
+InsererDansListe("w", 9) : insertion impossible
+SupprimerDansListe(1)    : a -> b -> x -> c -> b -> z -> NIL
+SupprimerDansListe(6)    : a -> b -> x -> c -> b -> NIL
+SupprimerDansListe(3)    : a -> b -> c -> b -> NIL
+SupprimerDansListe(5)    : suppression impossible
+Liste vide : insertion en position 1 donne k ; position 3 impossible ; deux suppressions en position 1 : la seconde est impossible
+```
+
+<Piege>
+
+La création à la fin des diapositives (37) appelle `CreationElementV1(L)` <b>avant</b> la boucle `Pour compteur de 2 à NbElement` : avec `NbElement = 0`, elle crée tout de même un élément. Le test `Si nb ≥ 1` ci-dessus l'évite. Autre point des exercices : `EstTriee` et `Dernier` supposent une liste non vide (ils lisent `Tete^.Suivant`).
+
+</Piege>
+
 <Note>
 
 Les procédures `InsererEnTete`, `SupprimerPremier` et `SupprimerValeur` reçoivent `Tete` en mode « Donnée/Résultat » : elles doivent pouvoir changer la tête de l'appelant.
@@ -201,7 +384,7 @@ Ce chapitre suit la séance 1 du PDF du Drive officiel (listes simples). Le cour
 
 <h2 id="quiz">Quiz interactif</h2>
 
-<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+<p className="sub">Dix questions : rappel, compréhension, application, deux questions charnières. Réponds avant de lire l'explication.</p>
 
 <Quiz id="al8" />
 
@@ -214,8 +397,6 @@ Ce chapitre suit la séance 1 du PDF du Drive officiel (listes simples). Le cour
 <Ressources>
 
 <Ressource type="cours" href="/pdf/algo/p2/chap8-listes-chainees.pdf" titre="Cours complet 2025-2026 : chapitre 8, listes chaînées (142 pages)" />
-
-<Ressource type="cours" href="/pdf/algo/seance-1-listes-chainees.pdf" titre="Cours : structures dynamiques, séance 1 (52 pages)" />
 
 </Ressources>
 

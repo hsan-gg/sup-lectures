@@ -16,5 +16,7 @@ export const ch3: CardDeck = {
     { front: r`Lloyd-Max sur $N(0,1)$, 4 niveaux`, back: r`Seuils $0,\pm0{,}982$ ; niveaux $\pm0{,}453,\pm1{,}510$ ; $D\approx0{,}1175$ (9,30 dB)` },
     { front: r`Formule de Bennett (haute résolution)`, back: r`$D\approx\dfrac1{12}\sum_ip_i\Delta_i^2$ ; optimum : $D\approx\dfrac1{12N^2}\Big(\int f_X^{1/3}\Big)^3$` },
     { front: r`Loi $\mu$ (compresseur)`, back: r`$c(x)=\operatorname{sgn}(x)\dfrac{\ln(1+\mu|x|)}{\ln(1+\mu)}$, $|x|\le1$, $\mu=255$` },
+    { front: r`Bloqueur d'ordre 1 (causal)`, back: r`$x(nT_e+\tau)\approx x[n]+\dfrac{\tau}{T_e}\big(x[n]-x[n-1]\big)$ : droite par les deux derniers échantillons` },
+    { front: r`PSNR d'un quantificateur`, back: r`$10\log_{10}\dfrac{(u_M-u_m)^2}{D}$ dB ; uniforme : $10\log_{10}(12N^2)$, soit le RSB $+\,10{,}8$ dB` },
   ],
 };

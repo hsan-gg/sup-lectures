@@ -5,19 +5,21 @@ export const metadata = {
 
 # Chapitre 8 (suite) — Listes doubles, circulaires, récursivité et exercices
 
-<p className="sub">Ce chapitre couvre les listes doublement chaînées, les listes circulaires, des versions récursives et des exercices d'entraînement. Chaque algorithme a été vérifié par programme.</p>
+<p className="sub">Ce chapitre couvre les listes doublement chaînées (avec pointeurs de tête et de queue), les listes circulaires (anneaux), des versions récursives (création, parcours dans les deux sens) et des exercices d'entraînement. Chaque algorithme a été vérifié par programme.</p>
 
 <Note>
 
-Ce chapitre traite les sections « listes doublement chaînées » et « listes circulaires » du cours complet, ainsi que des exercices rédigés pour ce site. Le texte a été rédigé d'après la version 2024-2025 (lue par reconnaissance optique) ; le PDF joint est la version 2025-2026 (142 pages), non encore confrontée au texte : les notations peuvent différer.
+Ce chapitre traite les sections « listes doublement chaînées » et « listes circulaires » du cours complet, ainsi que des exercices rédigés pour ce site. Le texte a été confronté à la version 2025-2026 (142 pages, jointe en fin de page) : listes bidirectionnelles à deux pointeurs `Tete` et `Queue`, insertion avant une valeur donnée, suppression en quatre cas, parcours d'un anneau, création et parcours récursifs. Les notations des diapositives (`ListeDC`, `Precedent`, `PtV`) sont reprises dans les algorithmes ci-dessous.
 
 </Note>
 
 <h2 id="double">1. Liste doublement chaînée</h2>
 
-Chaque élément a deux pointeurs, `Prec` et `Suivant` : on lit dans les deux sens. Le premier élément a `Prec = Nil`, le dernier `Suivant = Nil`. Avantage : supprimer un maillon <b>dont on connaît l'adresse</b> est immédiat, sans chercher son prédécesseur. Coût : un pointeur de plus par cellule et deux liens à tenir à jour à chaque insertion ou suppression.
+Chaque élément a deux pointeurs, `Precedent` et `Suivant` : on lit dans les deux sens. Le premier élément a `Precedent = Nil`, le dernier `Suivant = Nil`. Avantage : supprimer un maillon <b>dont on connaît l'adresse</b> est immédiat, sans chercher son prédécesseur. Coût : un pointeur de plus par cellule et deux liens à tenir à jour à chaque insertion ou suppression.
 
-Insertion en tête : `n^.Prec ← Nil`, `n^.Suivant ← Tête`, si `Tête ≠ Nil` alors `Tête^.Prec ← n`, puis `Tête ← n`. Suppression de `x` : relier son prédécesseur à son successeur (en traitant les cas « premier » et « dernier ») puis libérer `x`.
+Insertion en tête : `n^.Precedent ← Nil`, `n^.Suivant ← Tete`, si `Tete ≠ Nil` alors `Tete^.Precedent ← n`, puis `Tete ← n`. Suppression de `x` : relier son prédécesseur à son successeur (en traitant les cas « premier » et « dernier ») puis libérer `x`.
+
+Dans le cours, la liste bidirectionnelle garde aussi un pointeur `Queue` sur le dernier élément (ils valent tous deux `Nil` à l'initialisation) : on peut afficher dans le sens direct (de `Tete`, par `Suivant`) ou inverse (de `Queue`, par `Precedent`), et elle ne se justifie que si l'on a souvent besoin de revenir en arrière. <b>Insertion avant une valeur donnée</b> (`PtV(Tete, val)` renvoie l'adresse du premier élément portant `val`, ou `Nil`) : liste vide (le nouveau devient `Tete` et `Queue`) ; valeur absente (insertion en tête) ; sinon insertion avant `PtVal` (en tête si `PtVal = Tete`). <b>Suppression d'une valeur</b> : quatre cas, le premier, le dernier, l'unique élément (`Tete` et `Queue` passent à `Nil`) et un élément quelconque ; l'écriture ci-dessous les traite par deux tests indépendants, sur `Tete` puis sur `Queue`.
 
 {/* anim:debut */}
 
@@ -27,11 +29,11 @@ Insertion en tête : `n^.Prec ← Nil`, `n^.Suivant ← Tête`, si `Tête ≠ Ni
 
 <h2 id="circulaire">2. Liste circulaire</h2>
 
-Le dernier élément pointe sur le premier. On ne retrouve plus la fin par `Suivant = Nil` : on s'arrête quand on revient au point de départ (boucle `Répéter … Jusqu'à`). En conservant un pointeur sur le <b>dernier</b> maillon, l'insertion en queue et en tête sont en $O(1)$. Un seul maillon pointe sur lui-même ; une liste vide vaut `Nil`.
+Le dernier élément pointe sur le premier. On ne retrouve plus la fin par `Suivant = Nil` : on s'arrête quand on revient au point de départ (boucle `Répéter … Jusqu'à`). En conservant un pointeur sur le <b>dernier</b> maillon, l'insertion en queue et en tête sont en $O(1)$. Un seul maillon pointe sur lui-même ; une liste vide vaut `Nil`. Un <b>anneau</b> n'a ni premier ni dernier : l'adresse d'un élément quelconque suffit pour parcourir tous les autres, en s'arrêtant quand on retombe sur l'élément de départ (liste non vide). Une liste doublement chaînée circulaire fait pointer le dernier sur le premier <b>et</b> le premier sur le dernier.
 
 <h2 id="recursivite">3. Versions récursives</h2>
 
-La liste est elle-même récursive : une liste est soit vide, soit un élément suivi d'une liste. D'où le schéma : <b>cas de base</b> `T = Nil` ; <b>cas général</b> traiter `T` puis la liste `T^.Suivant`. Exemples : `LongueurRec(T) = 0` si `T` est vide, sinon `1 + LongueurRec(T^.Suivant)` ; l'affichage <b>inverse</b> s'obtient en plaçant l'écriture <b>après</b> l'appel récursif. Chaque appel consomme de la pile : sur une liste de plusieurs centaines de milliers de maillons, préférer l'itératif.
+La liste est elle-même récursive : une liste est soit vide, soit un élément suivi d'une liste. D'où le schéma : <b>cas de base</b> `T = Nil` ; <b>cas général</b> traiter `T` puis la liste `T^.Suivant`. Exemples : `LongueurRec(T) = 0` si `T` est vide, sinon `1 + LongueurRec(T^.Suivant)` ; l'affichage <b>inverse</b> s'obtient en plaçant l'écriture <b>après</b> l'appel récursif. Chaque appel consomme de la pile : sur une liste de plusieurs centaines de milliers de maillons, préférer l'itératif. <b>Créer</b> une liste de $n$ éléments récursivement : si $n\le 0$, la liste est vide ; sinon on alloue un maillon, on lit sa valeur, puis son suivant est la liste de $n-1$ éléments. Les valeurs sont lues pendant l'<b>empilement</b> des appels, donc rangées dans l'ordre de saisie. <b>Parcourir</b> : écrire <b>avant</b> l'appel récursif (traitement à l'empilement) affiche dans l'ordre, écrire <b>après</b> (traitement au dépilement) affiche dans l'ordre inverse.
 
 ```text
 Type DListe = ^DElement
@@ -131,6 +133,151 @@ Début
 Fin
 ```
 
+Version du cours, avec `Tete` et `Queue` (diapositives 80 à 113) :
+
+```text
+Type ListeDC = ^Element
+     Element = Enregistrement
+        Precedent : ListeDC
+        Info : chaîne
+        Suivant : ListeDC
+     Fin Element
+
+Procédure AfficherAvant (Donnée Tete : ListeDC)
+Variable P : ListeDC
+Début
+   P ← Tete
+   Tant que P ≠ Nil faire
+      écrire(P^.Info)
+      P ← P^.Suivant
+   Fin tant que
+Fin
+
+Procédure AfficherArriere (Donnée Queue : ListeDC)
+Variable P : ListeDC
+Début
+   P ← Queue
+   Tant que P ≠ Nil faire
+      écrire(P^.Info)
+      P ← P^.Precedent
+   Fin tant que
+Fin
+
+// adresse du premier élément portant val, Nil si absent
+Fonction PtV (Donnée Tete : ListeDC, Donnée val : chaîne) : ListeDC
+Variable P : ListeDC
+Début
+   P ← Tete
+   Tant que (P ≠ Nil) et (P^.Info ≠ val) faire
+      P ← P^.Suivant
+   Fin tant que
+   Retourner P
+Fin
+
+// insère nouveau avant le premier élément de valeur val ; val absente ou liste vide : voir les cas
+Procédure InsererAvant (Donnée/Résultat Tete, Queue : ListeDC, Donnée val, nouveau : chaîne)
+Variables P, PtVal : ListeDC
+Début
+   Allouer(P)
+   P^.Info ← nouveau
+   PtVal ← PtV(Tete, val)
+   Si Tete = Nil Alors                  // liste vide : le nouveau est seul
+      P^.Precedent ← Nil
+      P^.Suivant ← Nil
+      Tete ← P
+      Queue ← P
+   Sinon Si PtVal = Nil Alors           // val absente : insertion en tête
+      P^.Precedent ← Nil
+      P^.Suivant ← Tete
+      Tete^.Precedent ← P
+      Tete ← P
+   Sinon                                // insertion avant PtVal
+      P^.Precedent ← PtVal^.Precedent
+      P^.Suivant ← PtVal
+      Si PtVal = Tete Alors
+         Tete ← P
+      Sinon
+         PtVal^.Precedent^.Suivant ← P
+      Finsi
+      PtVal^.Precedent ← P
+   Finsi
+Fin
+
+Procédure SupprimerValeurD (Donnée/Résultat Tete, Queue : ListeDC, Donnée val : chaîne)
+Variable PtVal : ListeDC
+Début
+   PtVal ← PtV(Tete, val)
+   Si PtVal ≠ Nil Alors
+      Si PtVal = Tete Alors            // premier (ou unique) élément
+         Tete ← Tete^.Suivant
+      Sinon
+         PtVal^.Precedent^.Suivant ← PtVal^.Suivant
+      Finsi
+      Si PtVal = Queue Alors           // dernier (ou unique) élément
+         Queue ← PtVal^.Precedent
+      Sinon
+         PtVal^.Suivant^.Precedent ← PtVal^.Precedent
+      Finsi
+      Libérer(PtVal)
+   Sinon
+      écrire("élément inexistant")
+   Finsi
+Fin
+
+// anneau : p est l'adresse d'un élément quelconque, la liste n'est pas vide
+Procédure ParcoursAnneau (Donnée Anneau : Liste)
+Variable P : Liste
+Début
+   P ← Anneau
+   Répéter
+      écrire(P^.Info)
+      P ← P^.Suivant
+   Jusqu'à P = Anneau
+Fin
+
+Procédure ParcoursAnneauRec (Donnée Courant, Depart : Liste)
+Début
+   écrire(Courant^.Info)
+   Si Courant^.Suivant ≠ Depart Alors
+      ParcoursAnneauRec(Courant^.Suivant, Depart)
+   Finsi
+Fin                                      // appel : ParcoursAnneauRec(Anneau, Anneau)
+
+// --- récursivité : création et parcours (diapositives 115 à 142) ---
+Fonction CreerListeRec (Donnée n : entier) : Liste
+Variable P : Liste
+Début
+   Si n ≤ 0 Alors
+      Retourner Nil
+   Sinon
+      Allouer(P)
+      Lire(P^.Info)                    // lu à l'empilement : ordre de saisie conservé
+      P^.Suivant ← CreerListeRec(n - 1)
+      Retourner P
+   Finsi
+Fin                                    // appel : Tete ← CreerListeRec(n)
+
+Procédure ParcoursRec (Donnée T : Liste)       // ordre direct
+Début
+   Si T ≠ Nil Alors
+      écrire(T^.Info)
+      ParcoursRec(T^.Suivant)
+   Finsi
+Fin                                    // AfficherInverseRec ci-dessus : ordre inverse
+```
+
+Résultat vérifié de cette version (liste bidirectionnelle de chaînes) :
+
+```text
+InsererAvant : "a" dans une liste vide, "10" avant "20", "5" (valeur absente : en tête), "25" avant "30", "15" avant "20"
+Sens direct   : 5 10 15 20 25 30
+Sens inverse  : 30 25 20 15 10 5
+SupprimerValeurD "5" (tête) : 10 15 20 25 30 ; "30" (queue) : 10 15 20 25 ; "15" (milieu) : 10 20 25 ; "inconnu" : élément inexistant
+Les trois derniers éléments supprimés un à un : Tete = Queue = Nil
+ParcoursAnneau depuis le 1er, puis depuis le 3e, de l'anneau 1 2 3 4 : 1 2 3 4 | 3 4 1 2 (la version récursive donne la même suite) ; anneau d'un seul élément : 7
+CreerListeRec(3) avec la saisie 40, 50, 100 : ParcoursRec écrit 40 50 100, AfficherInverseRec écrit 100 50 40 ; CreerListeRec(0) : liste vide
+```
+
 Résultat vérifié :
 
 ```text
@@ -141,6 +288,12 @@ Longueur recursive : 4
 Affichage inverse : 4 3 2 1 
 Apres suppression recursive de 3, longueur : 3
 ```
+
+<Piege>
+
+Dans la procédure finale d'insertion avant une valeur (diapositive 97), le cas « valeur absente » appelle `insertionEnTete` (diapositive 93), qui écrit `p^.suivant^.precedent ← p` : c'est un déréférencement de `Nil` quand la liste est <b>vide</b> (`PtV` renvoie alors `Nil`), et `Queue` n'est pas mise à jour. La liste vide est traitée à part (diapositive 91), mais la procédure finale n'y renvoie pas : exécutée en C sur une liste vide, elle plante (erreur de segmentation). `InsererAvant` ci-dessus regroupe les trois cas et teste d'abord `Tete = Nil`.
+
+</Piege>
 
 <Piege>
 
@@ -230,7 +383,7 @@ Concatenee avec 9 -> 8 : 5 -> 4 -> 3 -> 1 -> 9 -> 8 -> NIL
 
 <h2 id="quiz">Quiz interactif</h2>
 
-<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+<p className="sub">Dix questions : rappel, compréhension, application, deux questions charnières. Réponds avant de lire l'explication.</p>
 
 <Quiz id="al8b" />
 
@@ -238,14 +391,6 @@ Concatenee avec 9 -> 8 : 5 -> 4 -> 3 -> 1 -> 9 -> 8 -> NIL
 
 <Flashcards id="al8b" />
 
-
-<h2 id="drive">Documents du Drive</h2>
-
-<Ressources>
-
-<Ressource type="cours" href="/pdf/algo/p2/chap8-listes-chainees.pdf" titre="Cours complet : chapitre 8, listes chaînées (142 pages)" />
-
-</Ressources>
 
 {/* support:debut */}
 

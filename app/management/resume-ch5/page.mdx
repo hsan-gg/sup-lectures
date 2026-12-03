@@ -1,16 +1,27 @@
 export const metadata = {
   title: "Résumé du chapitre 5 — Coûts et décision",
-  description: "Méthodes, pièges et quiz : coûts et décision.",
+  description: "L'essentiel, méthodes et pièges : coûts, seuil de rentabilité, types de décisions, univers certain, aléatoire, incertain.",
 };
 
 # Résumé du chapitre 5 — Coûts et décision
 
+<h2 id="essentiel">L'essentiel</h2>
+
+- <b>Coûts</b> : $PR=$ achat $+$ fabrication $+$ distribution ; résultat $=CA-$ coût de revient ; fixes (structure) et variables ($CV=vQ$) ; $CT=vQ+CF$, coût moyen $CM=v+CF/Q$ (décroissant), coût marginal égal à $v$ si $CT$ est linéaire.
+- <b>Seuil de rentabilité</b> : $Q^*=CF/(p-v)$, $CA^*=pQ^*$ ; marge de sécurité $Q-Q^*$ (hors support). Plus le rapport CF/CV est élevé, plus la baisse de la demande est dangereuse.
+- <b>Décisions</b> : stratégique, tactique, opérationnelle ; trois étapes (définir le problème, analyser, choisir).
+- <b>Univers</b> : certain (un résultat par décision), aléatoire (probabilités connues), incertain (aucune probabilité).
+- <b>Certain</b> : prix pondéré $P=p/T$, $T=1+\sum n_ic_i/100$, on retient le minimum (fournisseur c : $137{,}03$).
+- <b>Aléatoire</b> : espérance $E=\sum p_ix_i$, variance $V=\sum p_i(x_i-E)^2$ ; exemple $E_1=46{,}25$, $E_2=37{,}5$ ; arbre résolu de droite à gauche.
+- <b>Incertain</b> : Laplace (moyenne), Wald (maximin), maximax, Savage (regret minimax), Hurwicz $H=(1-\alpha)m+\alpha M$ ($\alpha=0$ : Wald, $\alpha=1$ : maximax).
+
 <h2 id="methodes">Méthodes</h2>
 
-1. Point mort : $CF/(p-v)$.
-2. Multicritère : calculer T puis p/T, choisir le minimum.
-3. Arbre : remonter des extrémités vers la racine.
-4. Savage : soustraire chaque gain du meilleur gain de sa colonne.
+1. Point mort : $CF/(p-v)$. Exemple : $p=50$, $v=30$, $CF=60\,000$ : $Q^*=3000$, $CA^*=150\,000$ ; à $4000$ unités, résultat $20\,000$.
+2. Multicritère : calculer $T$ puis $p/T$, choisir le minimum.
+3. Arbre : remonter des extrémités vers la racine (maximum aux carrés, espérance aux cercles) ; intégrer les coûts déjà engagés (exercice : A $65\,000$, B $255\,000$, donc B puis remodeler en cas de refus).
+4. Savage : soustraire chaque gain du meilleur gain de sa colonne ; regrets maximaux $25$ et $20$, d'où E2.
+5. Hurwicz : $H_1=40+25\alpha$, $H_2=20+70\alpha$, égalité pour $\alpha=4/9$.
 
 <SeuilDemo />
 
@@ -22,7 +33,5 @@ export const metadata = {
 - Oublier les coûts déjà engagés au bout d'une branche.
 - Additionner des probabilités qui ne font pas 1.
 - Choisir le prix pondéré le plus élevé.
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="mg5" />
+- Oublier la quantité dans $CT=vQ+CF$ (le support l'omet).
+- Diviser par $5$ au lieu de $2$ dans le critère de Laplace (faute du support : $(90+20)/2=55$).

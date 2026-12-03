@@ -22,5 +22,7 @@ import { ip1 } from "@/content/cards/ip1";
 import { ip2 } from "@/content/cards/ip2";
 import { ip3 } from "@/content/cards/ip3";
 import { ip4 } from "@/content/cards/ip4";
+import { hfCards } from "@/content/cards/hf";
+import { probaP1Cards } from "@/content/cards/probap1";
 
-export const decks: Record<string, CardDeck> = { ch1, ch2, ch3, ch4, pr1, pr2, pr3, pr4, pr5, ip1, ip2, ip3, ip4, ...circuitsCards, ...antennesCards, ...soCards, ...cCards, ...droitCards, ...managementCards, ...telecomCards, ...macroCards, ...reseauxCards, ...mathsCards };
+export const decks: Record<string, CardDeck> = { ch1, ch2, ch3, ch4, pr1, pr2, pr3, pr4, pr5, ip1, ip2, ip3, ip4, ...circuitsCards, ...antennesCards, ...soCards, ...cCards, ...droitCards, ...managementCards, ...telecomCards, ...macroCards, ...reseauxCards, ...mathsCards, ...hfCards, ...probaP1Cards };

@@ -39,7 +39,7 @@ export const soCards: Record<string, CardDeck> = {
       { front: r`SJF`, back: r`plus court d'abord ; optimal si arrivées simultanées` },
       { front: r`Priorité`, back: r`petit numéro = forte priorité ; famine` },
       { front: r`Tourniquet`, back: r`quantum $q$, file FIFO` },
-      { front: r`Temps de séjour`, back: r`$t_{fin}-t_{arrivée}$` },
+      { front: r`Temps de séjour`, back: r`$t_{\text{fin}}-t_{\text{arrivée}}$` },
       { front: r`Temps d'attente`, back: r`séjour $-$ durée d'exécution` },
       { front: r`Taux d'occupation du CPU`, back: r`CPU utile / durée totale` },
       { front: r`Piège du tourniquet`, back: r`arrivée simultanée à une fin de quantum : l'arrivant passe avant` },
@@ -48,6 +48,7 @@ export const soCards: Record<string, CardDeck> = {
   so4: {
     title: "Flashcards — chapitre 4",
     cards: [
+      { front: r`Chaîne de production d'un programme`, back: r`Compilation (modules objets, adresses à partir de $0$) $\to$ édition de liens (carte d'implantation : un module commence à la somme des tailles des précédents) $\to$ chargement (on ajoute $A_0$) ; la MMU traduit à l'exécution` },
       { front: r`Page, déplacement`, back: r`$p=\lfloor a/T\rfloor$, $d=a\bmod T$` },
       { front: r`Adresse physique`, back: r`cadre $\times T+d$` },
       { front: r`Nombre de cadres`, back: r`taille MP / taille de page` },

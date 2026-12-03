@@ -1,11 +1,11 @@
 export const metadata = {
   title: "Ch. 3 — Produit de convolution",
-  description: "Définition, propriétés algébriques, convolution dans L1 et L2, régularisation.",
+  description: "Définition, propriétés algébriques, convolution dans L1 et L2, dérivation, suites régularisantes, densité, Fourier.",
 };
 
 # Chapitre 3 — Produit de convolution
 
-<p className="sub">Mathématiques pour les TIC, INDP1, période 1. D'après le support de S. Najeh et Z. Ben Jemaa (2020-2021), reformulé.</p>
+<p className="sub">Mathématiques pour les TIC, INDP1, période 1. D'après le support de S. Najeh et Z. Ben Jemaa (2020-2021) et du support « Convolution » de J. Ben Amor (scan, p. 28 à 32 et convolution des distributions), reformulés.</p>
 
 <h2 id="definition">1. Définition</h2>
 
@@ -61,11 +61,75 @@ Si $f\in L^1$ et $g\in C^n$ avec $g^{(k)}$ bornées pour $k=0,\dots,n$, alors $f
 
 La convolution hérite de la fonction la plus régulière : c'est une dérivation sous l'intégrale (chapitre 2).
 
-<h2 id="exemple">5. Exemple à savoir refaire</h2>
+<Methode>
+
+Preuve (support de J. Ben Amor, p. 28) : $x\mapsto f(t)\,g(x-t)$ est $n$ fois dérivable et $|f(t)\,g^{(k)}(x-t)|\le M_k|f(t)|$ avec $M_k=\sup_{\mathbb R}|g^{(k)}|$. Ce majorant est intégrable et ne dépend pas de $x$ : on dérive sous l'intégrale, d'où $(f*g)^{(k)}=f*g^{(k)}$. De plus $(f*g)^{(k)}$ est bornée, car c'est une convolution $L^1*L^\infty$.
+
+</Methode>
+
+<h3 id="regularisante">4.1 Suites régularisantes</h3>
+
+<Def titre="Suite régularisante">
+
+Une suite $(\rho_n)$ de fonctions de $\mathcal D(\mathbb R)$ telle que :
+
+1. $\rho_n\ge0$ ;
+2. $\displaystyle\int_{\mathbb R}\rho_n(x)\,dx=1$ ;
+3. le support de $\rho_n$ est dans $[-\varepsilon_n,\varepsilon_n]$, avec $\varepsilon_n>0$ et $\varepsilon_n\to0$.
+
+Les **régularisées** de $f\in L^1$ sont les fonctions $f*\rho_n$ ; elles sont $C^\infty$.
+
+</Def>
+
+Exemple du support : $\rho(x)=\frac1c\,e^{-1/(1-x^2)}$ si $|x|<1$, $0$ sinon, avec $c=\int_{-1}^1e^{-1/(1-x^2)}dx\approx0{,}444$ ; puis $\rho_n(x)=n\,\rho(nx)$ (support $[-1/n,1/n]$, intégrale $1$).
+
+<Thm titre="Régularisation et densité">
+
+- Si $f\in L^1(\mathbb R)$, alors $\|f-f*\rho_n\|_1\to0$. Même résultat dans $L^p$ pour $1\le p<\infty$.
+- $\mathcal D(\mathbb R)$ est **dense** dans $L^1(\mathbb R)$, et dans $L^p$ pour $1\le p<\infty$ ; donc $C(\mathbb R)$ aussi.
+- Si $f$ est continue, $f*\rho_n\to f$ uniformément sur tout compact.
+
+</Thm>
+
+<Piege>
+
+Le support scanné (p. 30) écrit « $C(\mathbb R)$ dense dans $L^p$ pour $1\le p\le\infty$ » : c'est faux pour $p=\infty$. L'échelon $H$ reste à distance au moins $1/2$ de toute fonction continue pour $\|\cdot\|_\infty$. Retenir $1\le p<\infty$.
+
+</Piege>
+
+Idée : $\rho_n$ concentre une masse $1$ sur un intervalle qui rétrécit ; $f*\rho_n(x)$ est une moyenne pondérée de $f$ autour de $x$. C'est l'approximation, par des fonctions, de l'impulsion de Dirac $\delta$ du [chapitre 4](/maths-tic/cours-ch4).
+
+<h3 id="schwartz">4.2 Convolution dans $\mathcal S(\mathbb R)$</h3>
+
+Si $f,g\in\mathcal S(\mathbb R)$, alors $f*g\in\mathcal S(\mathbb R)$, et la convolution est continue de $\mathcal S\times\mathcal S$ dans $\mathcal S$. Clé de la preuve : $x^p(f*g)^{(q)}=\sum_{j=0}^p\binom pj(x^{p-j}f)*(x^jg^{(q)})$, une somme de convolutions d'éléments de $\mathcal S$.
+
+<h2 id="fourier">5. Convolution et transformée de Fourier</h2>
+
+<Thm>
+
+Si $f,g\in L^1(\mathbb R)$ : $\mathcal F(f*g)=\mathcal Ff\cdot\mathcal Fg$.
+
+</Thm>
+
+La convolution devient un **produit** dans le domaine fréquentiel. C'est le lien avec le filtrage linéaire en théorie du signal : la sortie d'un filtre est $y=h*x$, donc $Y=H\cdot X$.
+
+<h2 id="exemple">6. Exemples à savoir refaire</h2>
 
 <Note>
 
 $\Pi=\chi_{[-1/2,1/2]}$. $(\Pi*\Pi)(x)$ est la longueur du recouvrement de deux intervalles de longueur $1$ décalés de $x$ : c'est le triangle $\max(0,1-|x|)$, d'intégrale $1=\|\Pi\|_1^2$.
+
+</Note>
+
+<Note titre="Deux exponentielles causales">
+
+$f(x)=e^{-x}H(x)$. Pour $x>0$ : $(f*f)(x)=\int_0^xe^{-(x-y)}e^{-y}\,dy=x\,e^{-x}$ ; pour $x<0$, le produit est nul. Donc $f*f=x\,e^{-x}H(x)$ : la convolution de deux fonctions causales est causale.
+
+</Note>
+
+<Note titre="Exponentielle bilatérale">
+
+$f(x)=e^{-|x|}$. On trouve $(f*f)(x)=(1+|x|)\,e^{-|x|}$ (découper l'intégrale en $y<0$, $0<y<x$, $y>x$ pour $x>0$, puis utiliser la parité). Contrôle : $\int(1+|x|)e^{-|x|}dx=2+2=4=\|f\|_1^2$. Valeurs vérifiées numériquement.
 
 </Note>
 
@@ -81,4 +145,4 @@ $\Pi=\chi_{[-1/2,1/2]}$. $(\Pi*\Pi)(x)$ est la longueur du recouvrement de deux 
 
 <PdfDoc src="/pdf/p1/maths-tic/cours-cours-sameh-najeh.pdf" titre="Support de S. Najeh et Z. Ben Jemaa" />
 
-<PdfDoc src="/pdf/p1/maths-tic/cours-convolution.pdf" titre="Convolution" />
+<PdfDoc src="/pdf/p1/maths-tic/cours-convolution.pdf" titre="Convolution (J. Ben Amor, scan)" />

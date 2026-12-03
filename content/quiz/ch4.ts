@@ -54,8 +54,8 @@ export const ch4: QuizData = {
       answer: 0,
       explain: r`Un décalage circulaire de $m$ multiplie la TFD par $W_N^{km}=e^{-j2\pi km/N}$ ; ici $m=1$.`,
       diagnostics: [
-        r`$X[k-1]$ correspond à une modulation $x[n]W_N^{-n}$, pas à un décalage temporel.`,
         "",
+        r`$X[k-1]$ correspond à une modulation $x[n]W_N^{-n}$, pas à un décalage temporel.`,
         r`Erreur de signe : un retard donne $e^{-j2\pi km/N}=W_N^{+km}$ avec $W_N=e^{-j2\pi/N}$.`,
         r`Le module $|X[k]|$ est inchangé, mais la phase tourne.`,
       ],
@@ -75,9 +75,9 @@ export const ch4: QuizData = {
       explain: r`La TFTD dépend des 16 points seulement : sa largeur de lobe ($\approx 2/L$) ne change pas. Pour séparer des raies, il faut observer plus longtemps ($L$ plus grand).`,
       diagnostics: [
         r`La résolution est fixée par la durée d'observation $L$, pas par le nombre de points de calcul $N$.`,
-        "",
         r`La fuite vient de la fenêtre de durée $L$ ; on la voit même mieux avec plus de points.`,
         r`Ajouter des zéros n'ajoute aucune information, ni signal ni bruit.`,
+        "",
       ],
     },
     {

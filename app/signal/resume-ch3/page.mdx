@@ -50,13 +50,13 @@ $$
 X_e(f)=\frac1{T_e}\sum_kX\Big(f-\frac k{T_e}\Big)=\sum_nx(nT_e)e^{-j2\pi nT_ef}
 $$
 
-Shannon : $f_e\ge2f_{\max}$ (strict pour une raie en $f_{\max}$). Bande de garde $f_e-2f_{\max}$. Préfiltre anti-repliement avant l'échantillonneur.
+Shannon : $f_e\ge2f_{\max}$ (strict pour une raie en $f_{\max}$ ; le chapitre 1 écrit $f_e>2f_{\max}$). Bande de garde $f_e-2f_{\max}$. Préfiltre anti-repliement avant l'échantillonneur.
 
 ### Reconstruction
 
 Idéale : $x(t)=\sum_nx(nT_e)\operatorname{sinc}\big(\frac{t-nT_e}{T_e}\big)$. Bloqueur d'ordre 0 : $H(f)=T_e\operatorname{sinc}(fT_e)e^{-j\pi fT_e}$, à compléter par un postfiltre anti-images et un égaliseur en $1/\operatorname{sinc}$.
 
-<b>Passe-bande</b> $[f_{\min},f_{\max}]$, $B=f_{\max}-f_{\min}$ :
+<b>Passe-bande</b> $[f_{\min},f_{\max}]$, $B=f_{\max}-f_{\min}$ : si $B/f_{\min}>1$ (bande large), il faut $f_e\ge2f_{\max}$ ; si $B/f_{\min}\le1$ (bande étroite), on peut descendre sous $2f_{\max}$ avec un entier $k$ tel que
 
 $$
 \frac{2f_{\max}}{k+1}\le f_e\le\frac{2f_{\min}}{k}
@@ -68,7 +68,7 @@ $$
 
 ### Quantification uniforme
 
-Pas $\Delta=\frac{x_{\max}-x_{\min}}{N}$, $D=\frac{\Delta^2}{12}$ en haute résolution, RSB $=6{,}02\,b+1{,}76$ dB pour une sinusoïde pleine échelle (6 dB par bit). Midtread : un niveau en 0 ; midrise : un seuil en 0.
+Pas $\Delta=\frac{x_{\max}-x_{\min}}{N}$, $D=\frac{\Delta^2}{12}$ en haute résolution, RSB $=6{,}02\,b+1{,}76$ dB pour une sinusoïde pleine échelle (6 dB par bit). Midtread (milieu de pas) : un niveau en 0, niveaux $0,\pm\Delta,\pm2\Delta,\dots$ ; midrise : un seuil en 0, niveaux $\pm\frac\Delta2,\pm\frac{3\Delta}2,\dots$ Bruit granulaire ($|e|\le\Delta/2$) dans la plage, de surcharge au-delà.
 
 <Figure src="/signal/fig-quantification.png" alt="Quantificateur uniforme et erreur en dents de scie" width={1344} height={792}>Quantificateur uniforme : l'erreur reste dans $[-\Delta/2,\Delta/2]$ et $D=\Delta^2/12$ ; chaque bit en plus gagne environ 6 dB.</Figure>
 
@@ -123,8 +123,4 @@ $D\approx\frac1{12}\sum_ip_i\Delta_i^2$ ; à l'optimum, $D\approx\frac1{12N^2}\b
 <Ressource type="video" href="https://www.youtube.com/watch?v=5LWqZ7ptrdI" titre="Critère de Shannon : démonstration (Méthode Maths)">Démonstration du critère d'échantillonnage.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="ch3" />
 

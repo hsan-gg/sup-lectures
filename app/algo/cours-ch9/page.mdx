@@ -5,7 +5,7 @@ export const metadata = {
 
 # Chapitre 9 — Les piles et les files
 
-<p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1), période 2, chapitre 9. Texte rédigé d'après la version 2024-2025 (diapositives lues par OCR) ; le PDF joint en bas de page est la version 2025-2026 du Drive, plus récente : le texte n'a pas encore été confronté à elle, le PDF fait foi.</p>
+<p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1), période 2, chapitre 9. Texte confronté à la version 2025-2026 du cours (PDF joint en bas de page) : piles et files dynamiques, pile statique, file par liste à deux pointeurs, file par liste circulaire à un seul pointeur, puis bilan sur les types abstraits.</p>
 
 <h2 id="notions">1. Deux listes particulières</h2>
 
@@ -35,15 +35,62 @@ Représentation en mémoire : <b>statique</b> (tableau) ou <b>dynamique</b> (lis
 
 <h2 id="pile">2. Pile dynamique</h2>
 
-Opérations : `Empiler` (push), `Dépiler` (pop), `PileVide`, `InitPile`. Le sommet est la tête de liste. <b>Empiler</b> $=$ insertion en tête : `Allouer(P)`, `P^.Info ← Valeur`, `P^.Suivant ← Tête`, `Tête ← P`. <b>Dépiler</b> $=$ suppression en tête, avec un pointeur local pour libérer : on teste d'abord que la pile n'est pas vide ; si elle n'avait qu'un élément, `Tête` devient `Nil`. Les piles dynamiques conviennent quand la taille n'est pas prévisible.
+Opérations : `Empiler` (push), `Dépiler` (pop), `PileVide`, `InitPile`. Le sommet est la tête de liste. <b>Empiler</b> $=$ insertion en tête : `Allouer(P)`, `P^.Info ← Valeur`, `P^.Suivant ← Tête`, `Tête ← P`. <b>Dépiler</b> $=$ suppression en tête, avec un pointeur local pour libérer : on teste d'abord que la pile n'est pas vide ; si elle n'avait qu'un élément, `Tête` devient `Nil`. Les piles dynamiques conviennent quand la taille n'est pas prévisible. Comme `Empiler` est une insertion en tête, on peut simplement écrire `Empiler(Tête, val)` $=$ `InsererEnTete(Tête, val)` (chapitre 8).
 
 <h2 id="pile-statique">3. Pile statique</h2>
 
 `pile = enregistrement T : tableau[1..N] de typeElement ; plafond : entier`. `PileVide` si `plafond = 0` ; `PilePleine` si `plafond = N` ; `Empiler` incrémente `plafond` puis range `X` ; `Dépiler` lit `T[plafond]` puis décrémente. Adaptée quand la taille maximale est connue.
 
+```text
+Type tab = tableau[1..N] de typeElement
+     Pile = Enregistrement
+        T : tab
+        plafond : entier
+     Fin Pile
+
+Procédure InitPile (Résultat p : Pile)
+Début
+   p.plafond ← 0
+Fin
+
+Fonction PileVide (Donnée p : Pile) : booléen
+Début
+   Retourner (p.plafond = 0)
+Fin
+
+Fonction PilePleine (Donnée p : Pile, Donnée N : entier) : booléen
+Début
+   Retourner (p.plafond = N)
+Fin
+
+Procédure Empiler (Donnée/Résultat p : Pile, Donnée X : typeElement, Donnée N : entier)
+Début
+   Si p.plafond < N Alors
+      p.plafond ← p.plafond + 1
+      p.T[p.plafond] ← X
+   Finsi
+Fin
+
+Procédure Dépiler (Donnée/Résultat p : Pile, Résultat X : typeElement)
+Début
+   Si p.plafond > 0 Alors
+      X ← p.T[p.plafond]
+      p.plafond ← p.plafond - 1
+   Finsi
+Fin
+```
+
+Avec $N=3$ : après `Empiler` de $5,6,7,8$, la pile contient $5,6,7$ (le $8$ est ignoré, `plafond` $=3$ et `PilePleine` est vrai) ; trois `Dépiler` rendent $7,6,5$ et `PileVide` devient vrai.
+
+<Piege>
+
+Dans la version des diapositives, `Empiler` sur une pile pleine et `Dépiler` sur une pile vide **ne font rien et ne signalent rien** : l'appelant doit tester `PilePleine` ou `PileVide` avant, sinon la valeur est perdue sans erreur (et `X` n'est pas affecté au dépilement).
+
+</Piege>
+
 <h2 id="file">4. File dynamique</h2>
 
-Pour ne pas parcourir la liste à chaque ajout, on garde un pointeur de <b>tête</b> (premier élément, à défiler) et un pointeur de <b>queue</b> (dernier, où l'on enfile). Cas particuliers : enfiler dans une file vide (tête et queue pointent sur le nouvel élément) ; défiler le dernier élément (la queue doit repasser à `Nil`).
+Pour ne pas parcourir la liste à chaque ajout, on garde un pointeur de <b>tête</b> (premier élément, à défiler) et un pointeur de <b>queue</b> (dernier, où l'on enfile). Exemple du cours : la file d'attente des demandes d'impression d'un serveur d'imprimante (les demandes arrivent en queue, `traiterPremier` retire la tête quand l'imprimante est libre). Une file peut très bien être simplement chaînée même avec un pointeur de queue. Cas particuliers : enfiler dans une file vide (tête et queue pointent sur le nouvel élément) ; défiler le dernier élément (la queue doit repasser à `Nil`).
 
 {/* anim:debut */}
 
@@ -51,7 +98,73 @@ Pour ne pas parcourir la liste à chaque ajout, on garde un pointeur de <b>tête
 
 {/* anim:fin */}
 
-<h2 id="algo">5. Algorithmes</h2>
+Comme pour la pile, `Défiler` peut réutiliser `SupprimerPremierElement` du chapitre 8 : on lit `Val ← Tête^.Info`, on supprime le premier élément, puis si `Tête = Nil` on met `Queue ← Nil`. Le cours montre aussi la file comme un enregistrement `f` à deux champs (`f.tête`, `f.queue`), avec `InitFile` (`f.tête ← Nil` et `f.queue ← Nil`), `FileVide` (`f.tête = Nil`), `Enfiler(f, X)` et `Défiler(f, X)` : mêmes instructions que ci-dessous, la file étant passée en un seul paramètre.
+
+<h2 id="circulaire">5. File par liste circulaire (un seul pointeur)</h2>
+
+On peut se passer du pointeur de tête : on garde <b>un seul pointeur $f$ sur le dernier élément</b> d'une liste <b>circulaire</b> (le suivant du dernier est le premier). Le premier élément est alors `f^.Suivant`, accessible en temps constant, comme le dernier : `Enfiler` et `Défiler` restent en $O(1)$.
+
+- **Enfiler** : on crée l'élément `q` (`q^.Val ← X`, `q^.Suivant ← Nil`). Si la file est vide, `f ← q` puis `f^.Suivant ← f` (l'élément se pointe lui-même). Sinon, `q^.Suivant ← f^.Suivant` (le nouveau pointe sur le premier), `f^.Suivant ← q` (l'ancien dernier pointe sur le nouveau), puis `f ← q`.
+- **Défiler** : si `f^.Suivant = f`, il n'y a qu'un élément : on le garde dans `q` et on réinitialise la file (`f ← Nil`). Sinon, `q ← f^.Suivant` (le premier), puis `f^.Suivant ← q^.Suivant` (le dernier saute le premier). Dans les deux cas on lit `X ← q^.Val` puis `Libérer(q)`.
+
+```text
+Type File = ^Element
+     Element = Enregistrement
+        Val : typeElement
+        Suivant : File
+     Fin Element
+
+Procédure InitFile (Résultat f : File)
+Début
+   f ← Nil
+Fin
+
+Fonction FileVide (Donnée f : File) : booléen
+Début
+   Retourner (f = Nil)
+Fin
+
+Procédure Enfiler (Donnée/Résultat f : File, Donnée X : typeElement)
+Variable q : File
+Début
+   Allouer(q)
+   q^.Val ← X
+   q^.Suivant ← Nil
+   Si f = Nil Alors            // file vide
+      f ← q
+      f^.Suivant ← f
+   Sinon
+      q^.Suivant ← f^.Suivant  // le nouveau pointe sur le premier
+      f^.Suivant ← q           // l'ancien dernier pointe sur le nouveau
+      f ← q
+   Finsi
+Fin
+
+Procédure Défiler (Donnée/Résultat f : File, Résultat X : typeElement)
+// précondition : la file n'est pas vide
+Variable q : File
+Début
+   Si f^.Suivant = f Alors     // un seul élément
+      q ← f
+      InitFile(f)
+   Sinon
+      q ← f^.Suivant           // le premier
+      f^.Suivant ← q^.Suivant
+   Finsi
+   X ← q^.Val
+   Libérer(q)
+Fin
+```
+
+Exemple : file $1,2,3,4,5$ avec `f` sur $5$ et `f^.Suivant` sur $1$. `Enfiler(f, 6)` donne `q^.Suivant` $=$ élément $1$, le suivant de $5$ devient $6$, et `f` pointe sur $6$ : le premier est toujours `f^.Suivant` $=$ $1$. Trois `Défiler` rendent $1,2,3$ dans cet ordre, et `f` ne bouge pas tant qu'il reste plusieurs éléments.
+
+<Piege>
+
+Dans la file circulaire, `Défiler` n'a aucun test de file vide : avec `f = Nil`, lire `f^.Suivant` est une erreur. Il faut appeler `FileVide` avant. Et quand il ne reste qu'un élément, il faut remettre `f` à `Nil` : sinon `f` pointerait sur une cellule libérée.
+
+</Piege>
+
+<h2 id="algo">6. Algorithmes (pile, file à deux pointeurs)</h2>
 
 ```text
 Type Pile = ^Element
@@ -119,7 +232,7 @@ Début
 Fin
 ```
 
-Résultats vérifiés : on empile `premiere`, `pile`, `voici` et on dépile dans l'ordre `voici pile premiere` (LIFO) ; on enfile `client1`, `client2`, `client3` et on défile dans l'ordre `client1 client2 client3` (FIFO) ; la pile et la file vides sont bien détectées, et la queue repasse à `Nil` quand la file se vide.
+Résultats vérifiés : on empile `premiere`, `pile`, `voici` et on dépile dans l'ordre `voici pile premiere` (LIFO) ; on enfile `client1`, `client2`, `client3` et on défile dans l'ordre `client1 client2 client3` (FIFO) ; la pile et la file vides sont bien détectées, et la queue repasse à `Nil` quand la file se vide. La file circulaire a été testée de la même façon : ordre FIFO sur $1,\dots,6$, cas d'un seul élément (`f^.Suivant = f`), puis alternance d'ajouts et de retraits ; la file redevient vide sans cellule libérée encore pointée.
 
 <Note>
 
@@ -134,23 +247,21 @@ Dans `defiler`, oublier de remettre la queue à `Nil` quand la file devient vide
 </Piege>
 
 
+<h2 id="bilan">7. Bilan : types abstraits et structures non linéaires</h2>
+
+Dans les langages orientés objet, pile et file sont des <b>types abstraits</b> : un type abstrait est un triplet formé d'un <b>nom</b>, d'un <b>ensemble de valeurs</b> et d'un <b>ensemble d'opérations</b> (les primitives) définies sur ces valeurs. L'utilisateur ne voit que les primitives (`Empiler`, `Dépiler`, `PileVide`…), pas la représentation, qui peut être un tableau ou une liste chaînée sans changer le programme qui s'en sert. Arbres, graphes et conteneurs sont d'autres types abstraits.
+
+On passe ensuite aux structures de données <b>récursives non linéaires</b> (arbres, graphes, chapitres 10 et 11) : leurs éléments sont répartis sur un plan, sans suivre une séquence linéaire comme dans un tableau, une liste, une pile ou une file.
+
 <h2 id="quiz">Quiz interactif</h2>
 
-<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+<p className="sub">Dix questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
 
 <Quiz id="al9" />
 
 <h2 id="flashcards">Flashcards</h2>
 
 <Flashcards id="al9" />
-
-<h2 id="drive">Documents du Drive</h2>
-
-<Ressources>
-
-<Ressource type="cours" href="/pdf/algo/p2/chap9-piles-files.pdf" titre="Cours : chapitre 9, piles et files (55 pages)" />
-
-</Ressources>
 
 {/* support:debut */}
 

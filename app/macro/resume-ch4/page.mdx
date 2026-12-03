@@ -1,15 +1,28 @@
 export const metadata = {
   title: "Résumé du chapitre 4 — Le marché du travail",
-  description: "Méthodes, pièges et quiz : le marché du travail.",
+  description: "Formules, méthodes et pièges : le marché du travail.",
 };
 
 # Résumé du chapitre 4 — Le marché du travail
 
+<h2 id="formules">À retenir</h2>
+
+- Population totale $=$ en âge de travailler (15 à 64/65 ans) $+$ hors âge. En âge de travailler $=L+\text{inactifs}$ avec la population active $L=N+U$ (occupés $N$, chômeurs $U$).
+- Chômeur au sens du BIT : trois conditions simultanées. Sans emploi (pas une heure travaillée en semaine de référence) ; disponible sous 15 jours ; recherche active dans le mois précédent (ou emploi trouvé commençant sous 3 mois).
+- Types de chômage : frictionnel (transition entre deux emplois), conjoncturel (baisse de la demande globale), structurel (qualifications inadaptées), technique (arrêt temporaire d'une entreprise), saisonnier.
+- Loi d'Okun : relation inverse entre croissance du PIB et variation du chômage (qualitative seulement dans le support).
+- Tunisie, 2e trimestre 2026 (INS) : chômage $14{,}9\ \%$, jeunes $35{,}4\ \%$, diplômés du supérieur $26{,}6\ \%$.
+
+$$\text{Activité}=\frac{L}{\text{âge de travailler}}\qquad u=\frac{U}{L}=\frac{U}{N+U}\qquad \text{Non-emploi}=\frac{U+\text{inactifs}}{\text{âge de travailler}}$$
+
 <h2 id="methodes">Méthodes</h2>
 
-1. Calculer dans l'ordre : âge de travailler, inactifs, actifs, chômeurs, taux.
-2. Vérifier le dénominateur de chaque taux.
+1. Calculer dans l'ordre : âge de travailler (pourcentage $\times$ population), inactifs, actifs $L=\text{âge de travailler}-\text{inactifs}$, chômeurs $U=L-N$, taux.
+2. Vérifier le dénominateur de chaque taux : activité et non-emploi sur la population en âge de travailler, chômage sur $L$.
 3. BIT : exiger les trois conditions.
+4. Contrôles : activité $=100\ \%-$ part des inactifs ; $N+U+\text{inactifs}=\text{âge de travailler}$.
+
+Application 1 du cours : $L=37{,}5+4{,}5=42$ M ; activité $70\ \%$ ; $u\approx10{,}71\ \%$ ; non-emploi $22{,}5/60=37{,}5\ \%$.
 
 <TravailDemo />
 
@@ -17,8 +30,22 @@ export const metadata = {
 
 - Diviser les chômeurs par la population totale.
 - Compter un étudiant sans recherche comme chômeur.
-- Confondre structurel et conjoncturel.
+- Confondre structurel (durable, qualifications) et conjoncturel (cycle de la demande).
 
-<h2 id="quiz">Quiz interactif</h2>
+<Piege>
 
-<Quiz id="ec4" />
+Le support définit le taux d'occupation par $N/L$ ($=1-u$), alors que la définition usuelle est $N$ sur la population en âge de travailler, et qu'il l'utilise ainsi dans l'application 1 : $N/60=62{,}5\ \%$ donne le non-emploi $37{,}5\ \%$, alors que $N/L\approx89{,}29\ \%$ ne le donne pas. Préciser la définition retenue.
+
+</Piege>
+
+<Piege>
+
+L'application 2 donne $u\approx64{,}13\ \%$ ($21{,}456$ M de chômeurs pour $12$ M d'occupés), résultat irréaliste mais conforme à la lecture littérale de l'énoncé. Ne pas corriger le calcul à l'examen ; reporter la valeur et la commenter si demandé.
+
+</Piege>
+
+<Lacune>
+
+Le support cite le « chômage partiel » sans le définir, et n'énonce la loi d'Okun que qualitativement (aucune formule ni coefficient). Les conséquences du chômage et les moyens d'action ne sont pas traités.
+
+</Lacune>

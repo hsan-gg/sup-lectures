@@ -42,7 +42,7 @@ export const metadata = {
 
 ### Classification
 
-Continu ou discret ; déterministe ou aléatoire ; causal (nul pour $t<0$) ; périodique ; pair, impair : $x_p=\frac12[x(t)+x(-t)]$, $x_i=\frac12[x(t)-x(-t)]$. Numériser = échantillonner (réversible si $f_e\ge2f_{\max}$) puis quantifier (irréversible).
+Continu ou discret ; déterministe (périodique, transitoire, pseudo-aléatoire) ou aléatoire ; causal (nul pour $t<0$), anti-causal (nul pour $t>0$) ou non causal ; périodique ; pair, impair ; de durée finie (support borné, donc énergie finie : signal transitoire) ou infinie : $x_p=\frac12[x(t)+x(-t)]$, $x_i=\frac12[x(t)-x(-t)]$. Numériser = échantillonner (réversible si $f_e>2f_{\max}$, Shannon, écrit $f_e>2f_{\max}$ dans les diapositives du chapitre 1 ; voir le chapitre 3) puis quantifier (irréversible).
 
 ### Énergie et puissance
 
@@ -76,7 +76,8 @@ $$
 - $\operatorname{sinc}(t)=\frac{\sin\pi t}{\pi t}$, nul aux entiers non nuls
 - $r(t)=t\,\varepsilon(t)$
 - $\operatorname{sgn}=2\varepsilon-1$
-- peigne $\Sha_T(t)=\sum_k\delta(t-kT)$
+- peigne $\Sha_T(t)=\sum_k\delta(t-kT)=\frac1T\Sha(t/T)$ : il décrit l'échantillonnage (chapitre 3) et la périodisation $x_{\text{pér}}=X*\Sha_T$
+- en discret : Kronecker $\delta(n)$ (vraie fonction), $u(n)=\sum_{k\le n}\delta(k)$, $\delta(n)=u(n)-u(n-1)$
 
 <Figure src="/signal/fig-singulieres.png" alt="Échelon, signe, porte, rampe, triangle et sinus cardinal" width={1500} height={1050}>Les six fonctions usuelles : échelon, signe, porte, rampe, triangle et sinus cardinal (zéros du sinc aux entiers non nuls).</Figure>
 
@@ -122,8 +123,4 @@ Un point $t_0$ de $x$ va en $t=(t_0-b)/a$ : décalage de $-b/a$, réflexion si $
 <Ressource type="cours" href="https://pysdr.org/fr/index-fr" titre="PySDR en français">Traitement du signal et radio logicielle avec Python.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="ch1" />
 

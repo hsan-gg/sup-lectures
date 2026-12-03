@@ -25,11 +25,14 @@ export const metadata = {
 
 - Pile statique : `T : tableau[1..N]`, `plafond` ; vide si `plafond = 0`, pleine si `plafond = N`.
 - File dynamique : pointeurs de tête et de queue ; file vide à l'enfilage : les deux désignent le nouvel élément ; dernier défilé : queue à `Nil`.
+- File circulaire : un seul pointeur `f` sur le dernier ; le premier est `f^.Suivant` ; `Enfiler` et `Défiler` en $O(1)$ ; un seul élément : `f^.Suivant = f`.
+- Pile et file sont des **types abstraits** (nom, valeurs, primitives) : l'utilisateur ne voit pas la représentation (tableau ou liste).
+- `Empiler` $=$ `InsererEnTete` ; `Défiler` réutilise `SupprimerPremierElement` puis ramène `Queue` à `Nil` si la file devient vide.
 
 <h2 id="methodes">Méthodes</h2>
 
 1. Pile : insertion et suppression en tête ; file : insertion en queue, suppression en tête.
-2. Pile statique : `plafond` ; tester `PileVide`, `PilePleine`.
+2. Pile statique : `plafond` ; tester `PileVide`, `PilePleine` avant `Dépiler` et `Empiler`.
 3. File dynamique : pointeurs de tête et de queue.
 4. Palindrome : pile et file ; parenthèses ou `S*S` inversée : pile.
 
@@ -42,7 +45,8 @@ export const metadata = {
 <h2 id="pieges">Pièges à éviter</h2>
 
 - Défiler le dernier élément sans remettre la queue à `Nil`.
-- Dépiler une pile vide.
+- Dépiler une pile vide, ou empiler sur une pile statique pleine : la version du cours ne fait rien et ne signale rien, il faut tester avant.
+- Défiler dans une file circulaire vide (`f = Nil`) ou oublier `f ← Nil` quand il ne reste qu'un élément.
 - Mélanger les disciplines LIFO et FIFO.
 
 <h2 id="ressources">Pour aller plus loin</h2>
@@ -56,8 +60,4 @@ export const metadata = {
 <Ressource type="video" href="https://www.youtube.com/watch?v=v_g1yizlUxc" titre="Piles et files (Infotéo)">Principe LIFO et FIFO.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="al9" />
 

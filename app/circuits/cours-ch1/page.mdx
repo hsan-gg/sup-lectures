@@ -7,9 +7,41 @@ export const metadata = {
 
 <p className="sub">Circuits et systèmes numériques, INDP1 · partie 1 du cours (la partie 2 du support du Drive est le VHDL). Ce chapitre rassemble les méthodes utilisées dans le TD 1, le recueil d'exercices et les examens ; les résultats chiffrés ont été vérifiés par programme.</p>
 
+<h2 id="numeration">0. Numération, codes et arithmétique binaire</h2>
+
+<p className="sub">Source : cours « Chapitre 1, Logique combinatoire » de O. Ben Rhouma (partie 1 : système de numération).</p>
+
+Dans une base $B$, un nombre s'écrit $N=a_{n-1}B^{n-1}+\dots+a_0B^0+a_{-1}B^{-1}+\dots+a_{-m}B^{-m}$ ; $a_{n-1}$ est le chiffre le plus significatif, $a_{-m}$ le moins significatif. Bases utilisées : $2$ (circuits numériques), $8$ et $16$ (écrire de gros nombres binaires), $10$.
+
+- <b>Base $B$ vers $10$ :</b> remplacer $B$ dans le polynôme : $(F1C)_{16}=15\cdot16^2+1\cdot16+12=3868$.
+- <b>Base $10$ vers $B$ :</b> divisions successives par $B$, les restes lus <b>dans le sens inverse</b> : $(1836)_{10}=(5232)_7$ ; $(363)_{10}=(101101011)_2=(16B)_{16}$.
+- <b>Partie fractionnaire :</b> multiplications successives par $B$, on garde les parties entières : $(0{,}375)_{10}=(0{,}011)_2$. Une longueur finie en base $10$ peut être infinie en base $2$ (ex. $0{,}45$).
+- <b>Octal ou hexadécimal $\leftrightarrow$ binaire :</b> un chiffre octal = $3$ bits, un chiffre hexadécimal = $4$ bits ; dans le sens inverse, on groupe les bits à partir du poids faible (compléter par des $0$ à gauche) : $(472)_8=(100\,111\,010)_2$, $(356)_8=(011\,101\,110)_2$.
+
+<h3 id="codes">Codes</h3>
+
+- <b>BCD</b> : chaque chiffre décimal est codé sur $4$ bits ; $6$ combinaisons sont interdites ($1010$ à $1111$). $(137)_{10}=(10001001)_2$ en binaire pur mais $(0001\,0011\,0111)_{BCD}$ : plus de bits, mais passage décimal vers code immédiat.
+- <b>Gray (binaire réfléchi)</b> : deux codes consécutifs ne diffèrent que d'<b>un bit</b>. Construction par symétrie « miroir » : on recopie la liste en sens inverse, on complète par $0$ la première moitié et par $1$ la seconde. Sur $4$ bits : $0000,0001,0011,0010,0110,0111,0101,0100,1100,1101,1111,1110,1010,1011,1001,1000$ (vérifié : Gray $=n\oplus(n\gg1)$).
+- <b>ASCII</b> : $7$ bits (étendu : $8$ bits) ; ex. A $=41_{16}$, E $=45_{16}$, I $=49_{16}$, M $=4D_{16}$, N $=4E_{16}$.
+
+<h3 id="signes">Nombres signés et complément à 2</h3>
+
+- <b>Signe + grandeur :</b> bit de signe ($0$ positif, $1$ négatif) puis la grandeur ; simple mais pénible pour l'arithmétique.
+- <b>Complément à 1 :</b> $CR(N)=\overline{N}$ (chaque bit inversé). <b>Complément à 2 :</b> $CV(N)=\overline{N}+1$ ; ex. sur $6$ bits : $010111\to101000\to101001$.
+- Un nombre négatif a pour grandeur le complément à $2$ de sa grandeur exacte, signe $1$ : $(54)_{10}=0\,110110$ et $(-54)_{10}=1\,001010$ sur $7$ bits. Sur $N$ bits on code $-2^{N-1}$ à $2^{N-1}-1$ (sur $8$ bits : $-128$ à $127$).
+- <b>Addition en complément à 2 :</b> le bit de signe est traité comme les autres, la <b>retenue sortante est rejetée</b>. Sur $5$ bits : $9+4=01101=13$ ; $-9+4=11011=-5$ ; $9+(-4)=1\,00101\to00101=5$ ; $-9+(-4)=1\,10011\to10011=-13$ (vérifiés).
+
+<Piege>
+
+La diapositive 23 note $(54)_{10}$ par la grandeur $0101100$ puis $(-54)_{10}$ par $1010100$ : $0101100_2=44$, pas $54$. Les bonnes écritures sur $7$ bits sont $0110110$ pour $54$ et $1001010$ pour $-54$ (les deux lignes de la diapositive sont cohérentes entre elles, mais pour $44$ et $-44$).
+
+</Piege>
+
 <h2 id="boole">1. Variables, fonctions et algèbre de Boole</h2>
 
 Une <b>fonction logique</b> de $n$ variables binaires est entièrement décrite par sa <b>table de vérité</b> ($2^n$ lignes). Opérateurs : ET ($A\cdot B$), OU ($A+B$), NON ($\overline{A}$), OU exclusif ($A\oplus B=\overline{A}B+A\overline{B}$), NON-ET et NON-OU.
+
+Les trois opérateurs ET, OU, NON forment un <b>groupe logique complet</b> : toute fonction s'en déduit. Une fonction est <b>complètement définie</b> si sa valeur est connue pour toutes les combinaisons des variables, <b>incomplètement définie</b> sinon (cases X). Un circuit est <b>combinatoire</b> si $S=f(a,b,\dots)$ (boucle ouverte : un changement des entrées se propage jusqu'aux sorties) et <b>séquentiel</b> si $S=f(a,b,\dots,S)$ (système bouclé). Symboles normalisés : français (rectangle avec $\&$, $>1$, $=1$) ou ANSI/IEEE 91-1984 (utilisé dans les <i>datasheets</i>).
 
 <TableWrap>
 <table>
@@ -56,6 +88,12 @@ Exemples vérifiés :
 - <b>Majoritaire à 4 variables</b> ($Y=1$ si au moins trois entrées valent $1$) : $Y=AB(C+D)+CD(A+B)=ABC+ABD+ACD+BCD$.
 - <b>Contrôle de qualité de boîtes</b> (poids $P$, diamètre $D$, hauteur $H$ ; $1$ = correct) : $A=P(D+H)$ ; $B=P\overline{D}\,\overline{H}+\overline{P}(D+H)$ ; $C=\overline{P}\,\overline{D}\,\overline{H}$. Les trois sorties sont exclusives : exactement une vaut $1$ pour chaque combinaison.
 - <b>Reste de la division par 4</b> d'un nombre $x=(x_3x_2x_1x_0)_2$ : $r=x\bmod4=(x_1x_0)_2$, donc $r_1=x_1$ et $r_0=x_0$ (examen 2023) : les deux bits de poids faible suffisent.
+
+<Note>
+
+Règles du cours : un groupement de $2^k$ cases simplifie $k$ variables et s'écrit avec $n-k$ lettres ; chaque $1$ est utilisé au moins une fois ; expression minimale = groupements les plus grands et les moins nombreux possible. Sur $4$ variables, un groupe de $8$ cases (octet) ne garde qu'un littéral. Pour passer d'une table de vérité à un circuit : un produit (ET) comportant toutes les variables par ligne à $1$, puis la somme (OU) des produits, que l'on simplifie.
+
+</Note>
 
 <Piege>
 
@@ -121,6 +159,33 @@ TD 1, exercice 5, question 3 : le corrigé du Drive écrit $S_3=\overline{S_1}\,
 
 </Piege>
 
+<h2 id="operateurs">5 bis. Autres opérateurs combinatoires</h2>
+
+<p className="sub">Source : cours de O. Ben Rhouma, partie 2 (opérateurs combinatoires). Le tableau 7 segments est complété ici (hors support : la diapositive le laisse vide) et vérifié par programme.</p>
+
+- <b>Multiplexeur $2\to1$ :</b> $S=\overline{sel}\,I_0+sel\,I_1$ ; <b>$4\to1$ :</b> $S=\overline{s_1}\,\overline{s_0}I_0+\overline{s_1}s_0I_1+s_1\overline{s_0}I_2+s_1s_0I_3$.
+- <b>Démultiplexeur</b> (fonction inverse : $1$ entrée $E$, $N$ sélections, $2^N$ sorties) : $Q_0=E\,\overline{S_1}\,\overline{S_0}$, $Q_1=E\,\overline{S_1}S_0$, etc. ; la sortie choisie recopie $E$, les autres sont à $0$. Application : conversion série vers parallèle.
+- <b>Codeur</b> : code en binaire un nombre décimal ($10$ entrées $E_0\dots E_9$, $4$ sorties) ; seule $E_5=1$ donne les sorties $0101$ (lues $C_0,C_1,C_2,C_3$ dans le cours). <b>Décodeur</b> : une seule sortie activée à la fois, celle dont l'indice est la valeur codée.
+- <b>Transcodeur</b> : passage d'un code $C_1$ ($n$ bits) à un code $C_2$ ($m$ bits), par exemple BCD vers afficheur $7$ segments ($S_0$ haut, $S_1$ haut gauche, $S_2$ bas gauche, $S_3$ bas, $S_4$ bas droite, $S_5$ milieu, $S_6$ haut droite) :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>BCD</th><th>$S_6S_5S_4S_3S_2S_1S_0$</th><th>BCD</th><th>$S_6S_5S_4S_3S_2S_1S_0$</th></tr>
+</thead>
+<tbody>
+<tr><td>$0000$</td><td>$1011111$</td><td>$0101$</td><td>$0111011$</td></tr>
+<tr><td>$0001$</td><td>$1010000$</td><td>$0110$</td><td>$0111111$</td></tr>
+<tr><td>$0010$</td><td>$1101101$</td><td>$0111$</td><td>$1010001$</td></tr>
+<tr><td>$0011$</td><td>$1111001$</td><td>$1000$</td><td>$1111111$</td></tr>
+<tr><td>$0100$</td><td>$1110010$</td><td>$1001$</td><td>$1111011$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+- <b>Comparateur</b> de deux bits : $E=1$ si $A=B$, $S=1$ si $A>B$, $I=1$ si $A<B$, avec $I=\overline{E+S}$. Sur $4$ bits : $E=1$ si $A_i=B_i$ pour tout $i$ ; $A>B$ si $A_3>B_3$, ou $A_3=B_3$ et $A_2>B_2$, etc. Boîtier <b>7485</b> : entrées de cascade $(A>B)_{in},(A=B)_{in},(A<B)_{in}$ pour les bits de poids faible ; pour un seul boîtier on impose $(A=B)_{in}=1$. En cascade (mots de $12$ bits), les sorties du boîtier de poids faible alimentent les entrées de cascade du suivant.
+- <b>UAL</b> (unité arithmétique et logique) : deux opérandes de $n$ bits, une retenue d'entrée $R_{in}$, un code $S$ qui choisit l'opération ($A+B$, $A+B+1$, $A$ ou $B$, $A$ NAND $B$…), un résultat de $n$ bits et une retenue $R_{out}$.
+
 <h2 id="methode-synthese">6. Méthode générale de synthèse</h2>
 
 1. Traduire l'énoncé en <b>table de vérité</b> (nommer les entrées et les sorties, fixer le sens de chaque valeur).
@@ -137,23 +202,3 @@ TD 1, exercice 5, question 3 : le corrigé du Drive écrit $S_3=\overline{S_1}\,
 <h2 id="flashcards">Flashcards</h2>
 
 <Flashcards id="cc1" />
-
-<h2 id="drive">Documents du Drive</h2>
-
-<Ressources>
-
-<Ressource type="cours" href="/pdf/circuits/cours/recueil-logique-combinatoire.pdf" titre="Recueil d'exercices sur les propriétés des variables et fonctions logiques">énoncés (formes canoniques, Karnaugh à 3, 4 et 5 variables, logigrammes) puis corrigés, 18 pages.</Ressource>
-
-<Ressource type="cours" href="/pdf/circuits/td/td1-corrige-officiel.pdf" titre="TD 1 corrigé (logique combinatoire)">majoritaire, multiplexeurs, additionneur/soustracteur, multiplieur, contrôle de qualité.</Ressource>
-
-</Ressources>
-
-{/* support:debut */}
-
-<h2 id="support">Les PDF de ce chapitre</h2>
-
-<PdfDoc src="/pdf/circuits/cours/recueil-logique-combinatoire.pdf" titre="Recueil de logique combinatoire (18 pages)" />
-
-<PdfDoc src="/pdf/circuits/td/td1-corrige-officiel.pdf" titre="TD 1 corrigé (10 pages)" />
-
-{/* support:fin */}

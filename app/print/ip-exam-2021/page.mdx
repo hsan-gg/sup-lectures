@@ -1,0 +1,23 @@
+export const metadata = {
+  title: "Examen « 2021 » (daté du 4 février 2020) — corrigé",
+  description: "Domaines de collision avec hub et switchs, encapsulation et masques, CSMA/CD avec temps d'attente moyen.",
+};
+
+
+# Examen « 2021 » (daté du 4 février 2020) — corrigé
+
+<p className="sub">Réseaux locaux et IP, 1 h 30, sans documents : domaines de collision et tables de commutation (6 points), encapsulation et adressage (7 points), CSMA/CD (7 points). Le Drive range ce sujet sous le nom « Examen 2021 » mais la feuille porte la date du 04.02.2020 : je garde l'intitulé du Drive.</p>
+
+<SolTools />
+
+## Ce qu'il faut savoir faire
+
+- <b>Exercice 1 :</b> $4$ domaines de collision (le hub fusionne ses liaisons) ; H1 est de couche physique, S1 de couche liaison ; après PC1 $\to$ PC2 puis PC3 $\to$ PC1, S1 et S2 ont `PC1 : port 1` et `PC3 : port 2` ; en remplaçant le hub par un switch : $6$ domaines.
+- <b>Exercice 2 :</b> étapes d'encapsulation TCP/IP ; seuls le TTL et la somme de contrôle changent à la traversée d'un routeur ; $172.22.0.0$ est de classe B ($255.255.0.0$), diffusion $172.22.255.255$ ; $172.22.0.126$ et $172.22.0.129$ sont dans le même réseau avec $/24$, dans deux réseaux avec $/25$.
+- <b>Exercice 3 :</b> description de CSMA/CD (avantage : stations indépendantes ; inconvénient : non déterministe) ; 10BaseT half duplex (paires torsadées, hub, $100$ m) ; diagramme à quatre stations (backoff nul pour la plus petite, $1$ slot pour l'autre) : S1 $0$–$3$, S2 $3$–$6$, collision de S3 et S4 à $6$, S3 $7$–$10$, S4 $10$–$13$ ; attente moyenne $(0+2+3+4)/4=9/4$ slots.
+
+<Note>
+
+L'exercice 1 se retrouve dans la série Ethernet (exercice 5), l'exercice 2 dans la série IPv4 (exercice 2).
+
+</Note>

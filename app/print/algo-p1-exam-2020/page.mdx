@@ -1,0 +1,57 @@
+export const metadata = {
+  title: "DS du 30 novembre 2020 — corrigé",
+  description: "DS 2020 d'algorithmique avec corrigé : décodage d'un tableau en code creux, moyennes de séquences dans un fichier, mot alphanumérique récursif ; vérifications sur exemples.",
+};
+
+
+# DS du 30 novembre 2020 — corrigé
+
+<p className="sub">Devoir surveillé, INDP1, 1 h 30. Exercice 1 (6 points) : procédure « mystère » ; exercice 2 (6 points) : fichier de séquences séparées par des zéros ; exercice 3 (8 points) : fonction récursive `Est_AN`. Corrigé officiel présent dans le PDF.</p>
+
+<SolTools />
+
+<h2 id="verif">Vérification du corrigé</h2>
+
+- <b>Exercice 1 :</b> la procédure décode un tableau en <b>code creux</b> : `M` contient les valeurs non nulles et leur position, `L` reçoit ces valeurs et des zéros entre elles. Sur `[(1,1) (2,2) (5,4) (8,5) (7,9)]` on obtient `1 2 0 5 8 0 0 0 7`, comme le corrigé.
+- <b>Exercice 2 :</b> sur `0 0 1 4 3 7 0 0 0 6 -9 2 7 -6 0 -10 3 0 0` le fichier `G` doit contenir `3,75 0,00 -3,50`. La première séquence $(1,4,3,7)$ a pour moyenne $15/4=3{,}75$, la deuxième $(6,-9,2,7,-6)$ a pour somme $0$, la troisième $(-10,3)$ pour moyenne $-3{,}5$.
+- <b>Exercice 3 :</b> `Est_AN` a deux cas d'arrêt (chaîne vide : vrai ; caractère non alphanumérique : faux) ; résultats : `123VivaLalgerie` vrai, `A` vrai, `Six-Douze` faux, `5_Wa_5mis` faux ; le corrigé donne les mêmes.
+
+```text
+// Exercice 1 : décodage d'un code creux (M[j] = (valeur, position), positions croissantes)
+Procédure Mystere (N : entier ; M : TabCreux ; var L : Tab)
+Variables i, j : entier
+Début
+   i ← 1
+   Pour j de 1 à N faire
+      Tant que i < M[j].position faire L[i] ← 0 ; i ← i + 1 Fin tant que
+      L[i] ← M[j].valeur ; i ← i + 1
+   Fin pour
+Fin
+
+// Exercice 2 : moyenne de chaque séquence séparée par des zéros
+Procédure Moyennes (var F, G : Fichier de réel)
+Variables x, s : réel ; nb : entier
+Début
+   s ← 0 ; nb ← 0
+   Tant que non fin_de_fichier(F) faire
+      lire(F, x)
+      Si x ≠ 0 Alors s ← s + x ; nb ← nb + 1
+      Sinon Si nb > 0 Alors écrire(G, s / nb) ; s ← 0 ; nb ← 0 Finsi Finsi
+   Fin tant que
+   Si nb > 0 Alors écrire(G, s / nb) Finsi          // dernière séquence sans zéro final
+Fin
+
+// Exercice 3
+Fonction Est_AN (CC : chaîne ; deb, fin : entier) : booléen
+Début
+   Si deb > fin Alors retourner Vrai
+   Sinon Si non alphanumerique(CC[deb]) Alors retourner Faux
+   Sinon retourner Est_AN(CC, deb + 1, fin) Finsi Finsi
+Fin
+```
+
+<Note>
+
+Dans le corrigé de l'exercice 3, la première version de `Est_AN` évalue `Est_AN(...)` même quand le premier caractère est invalide (si l'évaluation du `et` n'est pas paresseuse) : elle est <b>correcte mais inefficace</b> ; la seconde s'arrête dès le premier caractère invalide. L'énoncé de l'exercice 1 utilise `N'` (taille de `L`) sans le définir : on le lit comme la dernière position de `M`.
+
+</Note>

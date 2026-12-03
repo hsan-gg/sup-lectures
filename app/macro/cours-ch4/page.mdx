@@ -9,21 +9,49 @@ export const metadata = {
 
 <h2 id="population">1. Découpage de la population</h2>
 
-Population totale → population en âge de travailler (15 à 64 ans environ) → <b>actifs</b> $L=N+U$ (occupés et chômeurs) et <b>inactifs</b> (étudiants, personnes au foyer, incapacité, bénévoles).
+<b>Population totale</b> : ensemble des habitants d'un territoire à un moment donné. Elle se divise en :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Catégorie</th><th>Contenu</th></tr>
+</thead>
+<tbody>
+<tr><td>Population en âge de travailler</td><td>personnes de 15 à 64/65 ans (selon les définitions nationales ou internationales)</td></tr>
+<tr><td>Population hors âge</td><td>moins de 15 ans et plus de 65 ans (enfants, retraités)</td></tr>
+<tr><td>Population active $L=N+U$</td><td>actifs occupés $N$ et chômeurs $U$</td></tr>
+<tr><td>Population inactive</td><td>ne travaillent pas et n'en cherchent pas : scolarisés et étudiants, hommes et femmes au foyer, personnes en incapacité, bénévoles</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Actifs occupés $N$</b> : salariés et non-salariés ayant un emploi rémunéré. <b>Chômeurs $U$</b> : sans emploi mais à la recherche active d'un travail. Le cours range les inactifs dans la population en âge de travailler : en âge de travailler $=L+\text{inactifs}$.
 
 <h2 id="taux">2. Les taux</h2>
 
-$$\text{activité}=\frac{L}{\text{pop. en âge de travailler}}\qquad u=\frac{U}{L}=\frac{U}{N+U}\qquad \text{occupation (cours)}=\frac{N}{L}$$
+<TableWrap>
+<table>
+<thead>
+<tr><th>Taux</th><th>Formule du cours</th><th>Mesure</th></tr>
+</thead>
+<tbody>
+<tr><td>Activité (participation)</td><td>$\dfrac{L}{\text{pop. en âge de travailler}}\times100$</td><td>participation au marché du travail</td></tr>
+<tr><td>Occupation</td><td>$\dfrac{N}{L}\times100$</td><td>proportion des actifs ayant un emploi</td></tr>
+<tr><td>Chômage $u$</td><td>$\dfrac{U}{L}\times100=\dfrac{U}{N+U}\times100$</td><td>part des chômeurs dans la population active</td></tr>
+<tr><td>Non-emploi</td><td>$\dfrac{U+\text{inactifs}}{\text{pop. en âge de travailler}}\times100$</td><td>part de la population en âge de travailler sans emploi (application 1)</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
 <Piege>
 
-La définition internationale usuelle du taux d'occupation (ou d'emploi) est $N$ rapporté à la <b>population en âge de travailler</b>. Le support écrit $N/L$ (soit $1-u$), puis utilise pourtant la population en âge de travailler dans l'application 1. Préciser la définition retenue à l'examen.
+La définition internationale usuelle du taux d'occupation (ou d'emploi) est $N$ rapporté à la <b>population en âge de travailler</b>. Le support écrit $N/L$ (soit $1-u$), puis utilise pourtant la population en âge de travailler dans l'application 1 : « non-emploi $=100\ \%-$ taux d'occupation ». Avec les données de l'application 1, $N/L=37{,}5/42\approx89{,}29\ \%$ ($=1-u$), alors que $N/60=62{,}5\ \%$ et $100-62{,}5=37{,}5\ \%$ : seule la seconde lecture redonne le non-emploi trouvé. Préciser la définition retenue à l'examen.
 
 </Piege>
 
 <h2 id="bit">3. Le chômeur au sens du BIT</h2>
 
-Trois conditions <b>simultanées</b> : sans emploi (pas une heure travaillée la semaine de référence), disponible sous 15 jours, en recherche active le mois précédent (ou emploi trouvé commençant sous 3 mois).
+Trois conditions <b>simultanées</b> : (1) <b>sans emploi</b> : ne pas avoir travaillé, même une heure, pendant la semaine de référence ; (2) <b>disponible</b> : en mesure d'occuper un emploi dans un délai de 15 jours ; (3) <b>en recherche active</b> : démarches actives dans le mois précédent, ou emploi trouvé commençant sous 3 mois.
 
 <h2 id="types">4. Types de chômage</h2>
 
@@ -33,36 +61,60 @@ Trois conditions <b>simultanées</b> : sans emploi (pas une heure travaillée la
 <tr><th>Type</th><th>Cause</th></tr>
 </thead>
 <tbody>
-<tr><td>frictionnel (naturel)</td><td>délai entre deux emplois</td></tr>
-<tr><td>conjoncturel (keynésien)</td><td>demande globale en baisse</td></tr>
-<tr><td>structurel</td><td>qualifications inadaptées aux besoins</td></tr>
-<tr><td>technique</td><td>arrêt temporaire dans une entreprise</td></tr>
-<tr><td>saisonnier</td><td>tourisme, agriculture</td></tr>
+<tr><td>naturel ou frictionnel</td><td>temps de transition inévitable entre la recherche et la prise d'un nouvel emploi</td></tr>
+<tr><td>conjoncturel (keynésien)</td><td>baisse de l'activité économique (ralentissement de la demande globale)</td></tr>
+<tr><td>structurel</td><td>inadéquation qualitative durable entre qualifications offertes et compétences demandées</td></tr>
+<tr><td>technique</td><td>arrêt ou réduction temporaire d'activité dans une entreprise après un blocage ou une crise</td></tr>
+<tr><td>saisonnier</td><td>fluctuations régulières de l'activité selon la période de l'année (tourisme, agriculture)</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
-Tunisie, 2ᵉ trimestre 2026 (INS, cité par le cours) : chômage $14{,}9\ \%$, jeunes de 15 à 24 ans $35{,}4\ \%$, diplômés du supérieur $26{,}6\ \%$. Facteurs : inadéquation formation-emploi, croissance faible, disparités régionales.
+<Lacune>
+
+Le support cite aussi le « chômage partiel » (glossaire, tableau) sans le définir ; la seule note associée est un fragment illisible (« INS : travailleur, Bureau d'emploi chômeur »). Les conséquences du chômage et les moyens d'agir sur le marché du travail, annoncés dans les objectifs du cours, ne sont pas traités dans ce résumé.
+
+</Lacune>
+
+<b>Tunisie, 2ᵉ trimestre 2026</b> (INS, cité par le cours) : chômage national $14{,}9\ \%$, jeunes de 15 à 24 ans $35{,}4\ \%$, diplômés du supérieur $26{,}6\ \%$. Facteurs aggravants : inadéquation formation-emploi (compétences enseignées et besoins des secteurs technologiques et industriels), faiblesse de la croissance (secteurs peu créateurs d'emploi, freins à l'investissement), disparités régionales (opportunités réduites en zones rurales et intérieures).
 
 <h2 id="applications">5. Applications</h2>
 
-<Note>
+<Note titre="Application 1">
 
-<b>1.</b> Âge de travailler $60$ M, occupés $37{,}5$, chômeurs $4{,}5$ : $L=42$, activité $70\ \%$, $u=4{,}5/42\approx10{,}71\ \%$, non-emploi $=22{,}5/60=37{,}5\ \%$.
+Âge de travailler $60$ M, occupés $37{,}5$, chômeurs $4{,}5$. Population active $L=37{,}5+4{,}5=42$ M. Activité $=42/60=70\ \%$. $u=4{,}5/42\approx10{,}71\ \%$. Inactifs $=60-42=18$ M, non-occupés $=4{,}5+18=22{,}5$ M, non-emploi $=22{,}5/60=37{,}5\ \%$.
+
+</Note>
+
+<Note titre="Application 2">
+
+Population $60$ M, $68\ \%$ en âge de travailler : $40{,}8$ M. Inactifs $18\ \%\times40{,}8=7{,}344$ M. $L=40{,}8-7{,}344=33{,}456$ M. $U=33{,}456-12=21{,}456$ M. $u=21{,}456/33{,}456\approx64{,}13\ \%$. Activité $=33{,}456/40{,}8=82\ \%$ ($=100-18$).
 
 </Note>
 
-<Note>
+<Piege>
 
-<b>2.</b> Population $60$ M, $68\ \%$ en âge de travailler ($40{,}8$), $18\ \%$ de ceux-ci inactifs ($7{,}344$), $12$ M occupés : $L=33{,}456$, $U=21{,}456$, $u\approx64{,}13\ \%$ (valeur d'exercice), activité $82\ \%$.
+L'application 2 donne $u\approx64{,}13\ \%$ : $21{,}456$ M de chômeurs pour seulement $12$ M d'occupés. La méthode du support est correcte (c'est la lecture littérale de l'énoncé : les $18\ \%$ qui « ne souhaitent pas travailler » sont les inactifs, tous les autres actifs sans emploi sont chômeurs), mais le résultat n'a aucun réalisme (comparer aux $14{,}9\ \%$ de la Tunisie). Ne pas « corriger » le calcul à l'examen ; reporter la valeur de l'énoncé et la commenter si on le demande.
 
-</Note>
+</Piege>
+
+<Methode>
+
+Du général au particulier. (1) Pop. en âge de travailler $=$ pourcentage $\times$ population totale. (2) Inactifs, ou actifs, selon la donnée fournie ; $L=\text{âge de travailler}-\text{inactifs}$. (3) $U=L-N$ si $N$ est connu, sinon $L=N+U$. (4) Taux : activité $=L/\text{âge de travailler}$ ; $u=U/L$ ; non-emploi $=(U+\text{inactifs})/\text{âge de travailler}$. Vérification : $\text{activité}=100\ \%-\text{part des inactifs}$ ; $N+U+\text{inactifs}=\text{âge de travailler}$.
+
+</Methode>
 
 <TravailDemo />
 
 <h2 id="okun">6. Loi d'Okun</h2>
 
-Relation empirique <b>inverse</b> entre la croissance du PIB et la variation du chômage : plus de production, plus d'embauches, moins de chômage.
+Relation empirique <b>inverse</b> (négative) entre la croissance du PIB et la variation du taux de chômage. Chaîne du cours : forte croissance du PIB (l'économie produit davantage) $\to$ hausse de l'emploi (les entreprises embauchent pour soutenir la production) $\to$ baisse du chômage (une partie des chômeurs rejoint la population active occupée).
+
+<Lacune>
+
+Le support énonce la loi d'Okun de façon qualitative seulement : aucune formule, aucun coefficient, aucun exemple chiffré n'est donné.
+
+</Lacune>
 
 <h2 id="quiz">Quiz interactif</h2>
 

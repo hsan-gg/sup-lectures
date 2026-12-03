@@ -1,0 +1,86 @@
+export const metadata = {
+  title: "Résumé du chapitre 2 — Propagation sur une ligne de transmission",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens et quiz du chapitre 2 : télégraphistes, Zc, Γ, ROS, impédance ramenée, puissances.",
+};
+
+# Résumé du chapitre 2 — Propagation sur une ligne de transmission
+
+<p className="sub">Les lignes sont le thème le plus constant du module : elles figurent dans tous les sujets lus, en QCM (Zc, vitesse, ROS, minima) ou en exercice (impédance ramenée, mesures, puissances).</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Grandeur</th>
+<th>Formule</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Constante de propagation</td><td>$\gamma=\sqrt{(R+jL\omega)(G+jC\omega)}=\alpha+j\beta$ ; $Z_c=\sqrt{\dfrac{R+jL\omega}{G+jC\omega}}$</td></tr>
+<tr><td>Ligne sans pertes</td><td>$Z_c=\sqrt{L/C}$ ; $\beta=\omega\sqrt{LC}$ ; $v=1/\sqrt{LC}$</td></tr>
+<tr><td>Faibles pertes</td><td>$\alpha\approx\dfrac12\left(\dfrac{R}{Z_c}+GZ_c\right)$</td></tr>
+<tr><td>Coaxial</td><td>$Z_c\approx\dfrac{60}{\sqrt{\varepsilon_r}}\ln\dfrac{d_2}{d_1}$ ; $v=c/\sqrt{\varepsilon_r}$</td></tr>
+<tr><td>Réflexion</td><td>$\Gamma_L=\dfrac{Z_L-Z_c}{Z_L+Z_c}$ ; $\Gamma(d)=\Gamma_Le^{-2j\beta d}$</td></tr>
+<tr><td>ROS</td><td>$s=\dfrac{1+|\Gamma|}{1-|\Gamma|}$ ; $|\Gamma|=\dfrac{s-1}{s+1}$</td></tr>
+<tr><td>Impédance ramenée</td><td>$Z(d)=Z_c\dfrac{Z_L+jZ_c\tan\beta d}{Z_c+jZ_L\tan\beta d}$</td></tr>
+<tr><td>Quart d'onde, demi-onde</td><td>$Z_{in}=Z_c^{2}/Z_L$ ; $Z_{in}=Z_L$</td></tr>
+<tr><td>Court-circuit, circuit ouvert</td><td>$Z_{cc}=jZ_c\tan\beta d$ ; $Z_{co}=-jZ_c\cot\beta d$ ; $Z_c=\sqrt{Z_{cc}Z_{co}}$</td></tr>
+<tr><td>Extrema de tension</td><td>$Z_{max}=sZ_c$ ; $Z_{min}=Z_c/s$ ; premier maximum $d=\theta\lambda/4\pi$ ; minimum à $\lambda/4$ de plus</td></tr>
+<tr><td>Paramètres primaires</td><td>$R$ ($\Omega$/m), $L$ (H/m), $C$ (F/m), $G$ (S/m) ; coaxial $L=\dfrac{\mu_0}{2\pi}\ln\dfrac{d_2}{d_1}$, $C=\dfrac{2\pi\varepsilon_0\varepsilon_r}{\ln(d_2/d_1)}$, $G=\omega C\tan\delta$</td></tr>
+<tr><td>Microruban</td><td>$Z_c$ réglé par la largeur $W$ ($W/h\le1$ : $\dfrac{60}{\sqrt{\varepsilon_e}}\ln(\dfrac{8h}{W}+\dfrac W{4h})$) ; FR4 ($\varepsilon_r=4{,}4$, $h=1{,}6$ mm) : $50\ \Omega$ pour $W=3{,}08$ mm ; bande plus étroite, $Z_c$ plus grand</td></tr>
+<tr><td>Tronçon court-circuité</td><td>$0<d<\lambda/4$ : inductance ; $\lambda/4$ : circuit ouvert ; $\lambda/4<d<\lambda/2$ : capacité ; $\lambda/2$ : court-circuit (ligne ouverte : l'inverse)</td></tr>
+<tr><td>Tronçon très court</td><td>$Z_{in}\simeq Z_L+j\beta d\,(Z_c-Z_L^{2}/Z_c)$ ; $d\ll\lambda$ : presque $Z_L$</td></tr>
+<tr><td>Perte de désadaptation</td><td>$ML=-10\log(1-|\Gamma_L|^{2})$</td></tr>
+<tr><td>Puissances</td><td>$P_{ref}=|\Gamma|^{2}P_{inc}$ ; $P_L=(1-|\Gamma|^{2})P_{inc}$ ; $RL=-20\log|\Gamma|$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Ligne sur charge :</b> calculer $\lambda=v/f$ et $\beta d=2\pi d/\lambda$ en radians ; $\Gamma_L$, $s$ et $RL$ ; $Z_{in}$ par la formule de l'impédance ramenée ; positions de $V_{max}$ et $V_{min}$ ; puissances.
+2. <b>Retrouver $Z_c$ et $\lambda$ par mesure :</b> $Z_c=\sqrt{Z_{cc}Z_{co}}$, puis $\tan\beta l=Z_{cc}/(jZ_c)$ donne $\beta l$ (en supposant $l<\lambda/2$), donc $\lambda$ et $\varepsilon_r=(c/f\lambda)^{2}$.
+3. <b>Charge à partir du ROS et d'un minimum :</b> $|\Gamma_L|=(s-1)/(s+1)$ ; à un minimum, $\theta-2\beta d_{min}=-\pi$, soit $\theta=2\beta d_{min}-\pi$ ; puis $Z_L=Z_c(1+\Gamma_L)/(1-\Gamma_L)$.
+4. <b>Bilan de puissance avec pertes :</b> $P_{inc}=P_{in}-A$ ; réfléchie par la charge : $P_{inc}+20\log|\Gamma_L|$ ; délivrée : $P_{inc}+10\log(1-|\Gamma_L|^{2})$.
+5. <b>Tronçon court ou stub :</b> court-circuit $\to jZ_c\tan\beta d$, circuit ouvert $\to-jZ_c\cot\beta d$ ; selon $d$ par rapport à $\lambda/4$, la réactance est inductive ou capacitive.
+
+6. <b>Ligne fendue :</b> deux minima consécutifs à $\lambda/2$ ; $V_{max}/V_{min}$ donne $s$ puis $|\Gamma_L|$ ; le premier minimum donne $\theta$. Exemple : $s=2$, minimum à $\lambda/8$ : $\Gamma_L=-j/3$, $Z_L=40-j30\ \Omega$ sur $50\ \Omega$.
+7. <b>Exemples d'examen :</b> $Z_L=100+j50\ \Omega$ sur $50\ \Omega$ : $|\Gamma_L|=0{,}447$, $s=2{,}62$, $RL=6{,}99$ dB, $ML=0{,}97$ dB. Examen 2024 : $Z_{cc}=-j100$, $Z_{co}=j20$ donne $Z_c=44{,}7\ \Omega$, $\beta l=114{,}1^{\circ}$, $\varepsilon_r=2{,}14$. Atténuation : $0{,}2$ Np/m sur $5$ m laisse $e^{-2}=13{,}5\ \%$ de la puissance ; la puissance réfléchie revient atténuée de $A$ (perte de retour vue de l'entrée $RL+2A$).
+
+<h2 id="astuces">Astuces</h2>
+
+- À un maximum de tension, l'impédance est réelle et vaut $sZ_c$ ; à un minimum, $Z_c/s$ : c'est un raccourci pour les impédances aux extrema.
+- Une ligne ouverte de $3{,}25\lambda$ équivaut à une ligne ouverte de $0{,}25\lambda$ (tout se répète tous les $\lambda/2$), donc à un court-circuit.
+- $\lambda/8$ donne $\tan\beta d=1$ : les calculs de $Z_{in}$ se simplifient.
+- Avec $Z_L=Z_0$ sur une ligne d'impédance $2Z_0$, $\Gamma_L=-1/3$ ; à l'entrée, $\Gamma=-\tfrac13e^{-2j\beta l}$.
+- Coaxial $75\ \Omega$ en téflon ($\varepsilon_r=2{,}1$) : $d_2/d_1=6{,}12$. Ligne quart d'onde : inverseur d'impédance ($100\ \Omega\to25\ \Omega$ sur $50\ \Omega$) ; demi-onde : $Z_{in}=Z_L$.
+- Vérifier : $|\Gamma|\le1$, $s\ge1$ et $|\Gamma|$ constant le long de la ligne sans pertes.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Calculer $\tan\beta d$ avec $\beta d$ en degrés sur une calculatrice réglée en radians (et inversement).
+- Utiliser la longueur d'onde du vide au lieu de $\lambda=v/f$ dans la ligne.
+- Oublier que $d$ se compte de la <b>charge vers le générateur</b>, et que se déplacer vers le générateur <b>retranche</b> $2\beta d$ à la phase de $\Gamma$.
+- Confondre le ROS ($\ge1$) avec $|\Gamma|$ ($\le1$), ou avec le taux d'onde stationnaire du cours ($1/s$).
+- Confondre $\alpha$ en Np/m et en dB/m : $1$ Np $=8{,}686$ dB.
+- Le ROS vaut $1$ (pas $0$) pour une ligne adaptée ; le cours appelle TOS la grandeur $1/s\le1$, certains textes l'inverse : lire la définition de l'énoncé.
+- Dans la correction de l'examen 2022 (question 5), « $10\log(1-|\Gamma_L|^{2})=-9{,}5$ dB » est une coquille : c'est $10\log|\Gamma_L|^{2}$.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="hf" themes={["ligne"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Ligne_de_transmission" titre="Wikipédia, Ligne de transmission">Équations des télégraphistes, impédance caractéristique, adaptation.</Ressource>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Rapport_d%27onde_stationnaire" titre="Wikipédia, Rapport d'onde stationnaire">ROS, coefficient de réflexion, ondes stationnaires.</Ressource>
+
+<Ressource type="simulation" href="https://sbizet.alwaysdata.net/sn/ros/swr_anim.html" titre="Animation sur les ondes stationnaires">Visualiser l'onde stationnaire selon la charge (lien du cours, testé).</Ressource>
+
+</Ressources>
+

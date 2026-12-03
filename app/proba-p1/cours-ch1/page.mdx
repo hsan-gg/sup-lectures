@@ -1,0 +1,268 @@
+export const metadata = {
+  title: "Ch. 1 — Espace probabilisable",
+  description: "Expérience aléatoire, univers, événements, tribu, mesure de probabilité, indépendance, probabilité conditionnelle, probabilités totales et formule de Bayes.",
+};
+
+# Chapitre 1 — Espace probabilisable
+
+<p className="sub">Probabilités et processus, INDP1, période 1 · d'après le cours de F. Abdelkefi (septembre 2024) et les TD 2026-2027. Les exemples chiffrés et les réponses d'examens (DS 2016 à 2025) ont été recalculés.</p>
+
+<h2 id="hasard">1. Pourquoi des probabilités ?</h2>
+
+Une <b>expérience aléatoire</b> est une expérience dont on ne peut pas prévoir le résultat à l'avance : répétée dans les mêmes conditions, elle peut donner des résultats différents. Le caractère aléatoire vient d'un manque de connaissance précise du phénomène, de petites variations incontrôlables des conditions de l'expérience, ou d'une erreur de mesure. La théorie des probabilités <b>quantifie le hasard</b> : elle propose des modèles probabilistes pour ces phénomènes. Elle sert en télécommunications (codage source et canal, correction d'erreurs, compression), en traitement du signal et de la parole, en biologie, en médecine, en économie et en climatologie.
+
+<b>Probabilités et statistiques.</b> La théorie des probabilités donne un sens précis à des considérations vagues ; les statistiques confrontent les modèles à la réalité observée pour les valider ou les rejeter. Exemple : sur $n$ objets prélevés en sortie de chaîne, $k$ sont défectueux ; que dire de la qualité globale de la production ?
+
+Le cours se découpe en deux parties. <b>Probabilités :</b> espace probabilisable (ce chapitre), variables aléatoires réelles, vecteurs aléatoires, espérance, loi gaussienne, convergence. <b>Processus aléatoires :</b> généralités, processus de Poisson, processus de Markov. Ce chapitre et les deux suivants couvrent le début (espace probabilisable, variables aléatoires réelles, vecteurs aléatoires et espérance) ; la loi gaussienne, la convergence et les processus sont rédigés dans <a href="/proba/cours-ch1">Probabilités (période 2)</a>.
+
+<h2 id="evenements">2. Expérience, univers, événements</h2>
+
+<Def>
+
+Les résultats d'une expérience aléatoire appartiennent à l'<b>univers</b> (ou espace fondamental) $\Omega$ ; un point $\omega\in\Omega$ est un <b>résultat élémentaire</b>. Un <b>événement</b> $A$ est un sous-ensemble de $\Omega$ : après l'expérience, on peut dire s'il est réalisé ou non.
+
+</Def>
+
+Exemples : une pièce, $\Omega=\{P,F\}$ ; un dé, $\Omega=\{1,\dots,6\}$ ; deux dés, $\Omega=\{1,\dots,6\}^2$ et $A=\{x+y\ge11\}=\{(5,6),(6,5),(6,6)\}$ ; $n$ lancers, $\Omega=\{0,1\}^n$ et $A=\{\sum_i\omega(i)\ge n/2\}$ (« au moins autant de Face que de Pile »).
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Relation</th><th>Notation</th><th>Signification</th></tr>
+</thead>
+<tbody>
+<tr><td>Négation</td><td>$A^c=\Omega\setminus A$</td><td>réalisé si et seulement si $A$ ne l'est pas</td></tr>
+<tr><td>Intersection</td><td>$A\cap B$</td><td>« $A$ et $B$ » : les deux sont réalisés</td></tr>
+<tr><td>Réunion</td><td>$A\cup B$</td><td>« $A$ ou $B$ » : l'un des deux, ou les deux</td></tr>
+<tr><td>Incompatibles (disjoints)</td><td>$A\cap B=\emptyset$</td><td>jamais réalisés ensemble</td></tr>
+<tr><td>Événement certain / impossible</td><td>$\Omega$ / $\emptyset$</td><td>toujours / jamais réalisé</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Les opérations sont idempotentes, commutatives, associatives et distributives ; $A\cup A^c=\Omega$ et $A\cap A^c=\emptyset$. Les <b>lois de Morgan</b> échangent réunion et intersection :
+
+$$
+(A\cup B)^c=A^c\cap B^c,\qquad (A\cap B)^c=A^c\cup B^c,\qquad \Big(\bigcup_{i=1}^nA_i\Big)^c=\bigcap_{i=1}^nA_i^c,\qquad \Big(\bigcap_{i=1}^nA_i\Big)^c=\bigcup_{i=1}^nA_i^c.
+$$
+
+<Def titre="partition (système complet d'événements)">
+
+$\{A_1,\dots,A_n\}$ est une <b>partition</b> de $\Omega$ si : chaque $A_i$ est non vide ; les $A_i$ sont deux à deux incompatibles ($A_i\cap A_j=\emptyset$ pour $i\ne j$) ; leur réunion est $\Omega$.
+
+</Def>
+
+Avec deux événements, $\{A\cap B,\ A\cap B^c,\ A^c\cap B,\ A^c\cap B^c\}$ est une partition (on retire les parties vides). Si $(\Omega_i)$ est une partition de $\Omega$, alors $(A\cap\Omega_i)$ découpe $A$ : ces événements sont deux à deux incompatibles et leur réunion est $A$.
+
+<b>Traduire une phrase en ensembles</b> (trois événements $A$, $B$, $C$) :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Phrase</th><th>Ensemble</th></tr>
+</thead>
+<tbody>
+<tr><td>$A$ et $B$ seulement sont réalisés</td><td>$A\cap B\cap C^c$</td></tr>
+<tr><td>au moins un des trois</td><td>$A\cup B\cup C$</td></tr>
+<tr><td>aucun des trois</td><td>$A^c\cap B^c\cap C^c=(A\cup B\cup C)^c$</td></tr>
+<tr><td>un et un seul</td><td>$(A\cap B^c\cap C^c)\cup(A^c\cap B\cap C^c)\cup(A^c\cap B^c\cap C)$</td></tr>
+<tr><td>au moins deux</td><td>$(A\cap B)\cup(A\cap C)\cup(B\cap C)$</td></tr>
+<tr><td>au plus un</td><td>$(A^c\cap B^c)\cup(A^c\cap C^c)\cup(B^c\cap C^c)$ : au moins deux sont absents</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Methode>
+
+Pour traduire une phrase, énumérer les cas (les $8$ configurations réalisé ou non de $A$, $B$, $C$) et ne garder que ceux qui conviennent ; « au plus $k$ » se déduit de « au moins $k+1$ » par passage au complémentaire.
+
+</Methode>
+
+<h2 id="tribu">3. Tribu d'événements</h2>
+
+On ne peut pas toujours attribuer une probabilité à toutes les parties de $\Omega$. On choisit une famille $\mathcal A$ d'événements « mesurables » qui reste stable par les opérations usuelles.
+
+<Def titre="tribu (σ-algèbre)">
+
+$\mathcal A$, ensemble de parties de $\Omega$, est une <b>tribu</b> si : (i) $\Omega\in\mathcal A$ ; (ii) $A\in\mathcal A\Rightarrow A^c\in\mathcal A$ (stabilité par complémentaire) ; (iii) pour toute famille $(A_i)_{i\in I}$ d'éléments de $\mathcal A$ (dénombrable), $\bigcup_iA_i\in\mathcal A$ (stabilité par réunion). Conséquence : $\emptyset\in\mathcal A$.
+
+</Def>
+
+Le support écrit $\Omega\subset\mathcal A$ à la condition (i) : c'est une appartenance, $\Omega\in\mathcal A$. Exemples : $\{\emptyset,\Omega\}$ est la tribu grossière (la plus petite) ; $\mathcal P(\Omega)$, l'ensemble de toutes les parties, est la plus grande ; $\{\emptyset,\Omega,A,A^c\}$ est la tribu engendrée par $A$. Sur $\mathbb R$, la <b>tribu borélienne</b> $\mathcal B(\mathbb R)$ est la tribu engendrée par les intervalles.
+
+<h2 id="probabilite">4. Mesure de probabilité</h2>
+
+<Def titre="mesure de probabilité">
+
+Une <b>mesure</b> sur $\mathcal A$ est une application $\mu:\mathcal A\to[0,+\infty[$ telle que $\mu(\emptyset)=0$ et, pour toute famille $(A_n)$ d'éléments de $\mathcal A$ deux à deux incompatibles, $\mu\big(\bigcup_nA_n\big)=\sum_n\mu(A_n)$. Si de plus $\mu(\Omega)=1$, c'est une <b>mesure de probabilité</b>, notée $P:\mathcal A\to[0,1]$. Le triplet $(\Omega,\mathcal A,P)$ est un <b>espace de probabilité</b> (probabilisable, probabilisé).
+
+</Def>
+
+<Thm titre="Propriétés">
+
+$P(\emptyset)=0$ ; $P(A^c)=1-P(A)$ ; $P(A\cup B)=P(A)+P(B)-P(A\cap B)$ ; si $A\subset B$ alors $P(A)\le P(B)$ (monotonie) ; si les $A_i$ sont deux à deux incompatibles, $P\big(\bigcup_iA_i\big)=\sum_iP(A_i)$.
+
+</Thm>
+
+Pour trois événements (formule du crible) :
+
+$$
+P(A\cup B\cup C)=P(A)+P(B)+P(C)-P(A\cap B)-P(A\cap C)-P(B\cap C)+P(A\cap B\cap C).
+$$
+
+<b>Probabilité uniforme.</b> Si $\Omega=\{\omega_1,\dots,\omega_n\}$ est fini et $P(\{\omega_i\})=1/\operatorname{card}(\Omega)$, alors $P(A)=\operatorname{card}(A)/\operatorname{card}(\Omega)$. Pour deux dés, $P(x+y\ge11)=3/36=1/12$.
+
+<Note>
+
+<b>Vérification de la formule du crible.</b> Deux dés : $A$ = « le premier est pair », $B$ = « la somme vaut $7$ », $C$ = « le second est au moins $5$ ». Par dénombrement, $P(A)=\tfrac12$, $P(B)=\tfrac16$, $P(C)=\tfrac13$, $P(A\cap B)=\tfrac1{12}$, $P(A\cap C)=\tfrac16$, $P(B\cap C)=\tfrac1{18}$, $P(A\cap B\cap C)=\tfrac1{36}$, d'où $P(A\cup B\cup C)=\tfrac{18+6+12-3-6-2+1}{36}=\tfrac{26}{36}=\tfrac{13}{18}$, ce que donne aussi le dénombrement direct.
+
+</Note>
+
+<Piege>
+
+$P(A)=1$ n'implique pas $A=\Omega$, et $P(A)=0$ n'implique pas $A=\emptyset$. Pour une variable continue, l'événement $\{X=x\}$ n'est pas vide mais sa probabilité est nulle : $\{X\neq x\}$ est de probabilité $1$ sans être l'événement certain.
+
+</Piege>
+
+<h2 id="independance">5. Événements indépendants</h2>
+
+<Def>
+
+$A$ et $B$ sont <b>indépendants</b> si $P(A\cap B)=P(A)\,P(B)$. Une famille $(A_i)_{i\in I}$ est (mutuellement) indépendante si, pour toute partie finie $J\subset I$, $P\big(\bigcap_{i\in J}A_i\big)=\prod_{i\in J}P(A_i)$.
+
+</Def>
+
+<Piege>
+
+<b>Indépendants n'est pas incompatibles.</b> Pour $A$ et $A^c$ : $P(A\cap A^c)=0$ alors que $P(A)\,P(A^c)=P(A)(1-P(A))\neq0$ en général. Deux événements incompatibles de probabilités non nulles sont au contraire dépendants.
+
+</Piege>
+
+<Piege>
+
+<b>Deux à deux n'est pas mutuellement.</b> Sur $\Omega=\{\omega_1,\omega_2,\omega_3,\omega_4\}$ muni de la probabilité uniforme, $A_1=\{\omega_1,\omega_2\}$, $A_2=\{\omega_2,\omega_3\}$, $A_3=\{\omega_1,\omega_3\}$ ont chacun la probabilité $\tfrac12$ et sont indépendants deux à deux ($P(A_i\cap A_j)=\tfrac14$), mais $P(A_1\cap A_2\cap A_3)=P(\emptyset)=0\neq\tfrac18=\prod_iP(A_i)$.
+
+</Piege>
+
+<b>Tester l'indépendance sur un tableau d'effectifs.</b> On compare $P(A\cap B)$ au produit $P(A)\,P(B)$ (DS 2016). Sur $150$ élèves (anglais : $45$ rugby, $18$ natation, $27$ volley ; espagnol : $33$ rugby, $9$ natation, $18$ volley) :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Événements</th><th>$P(A)\,P(B)$</th><th>$P(A\cap B)$</th><th>Conclusion</th></tr>
+</thead>
+<tbody>
+<tr><td>espagnol, rugby</td><td>$0{,}40\times0{,}52=0{,}208$</td><td>$33/150=0{,}22$</td><td>dépendants</td></tr>
+<tr><td>anglais, volley</td><td>$0{,}60\times0{,}30=0{,}18$</td><td>$27/150=0{,}18$</td><td>indépendants</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Systèmes à composants indépendants</b> (fiabilité) : pour des composants qui fonctionnent avec les probabilités $p_i$, indépendamment, un montage en <b>série</b> fonctionne avec la probabilité $\prod_ip_i$, un montage en <b>parallèle</b> avec $1-\prod_i(1-p_i)$. Avec $p_1=0{,}9$ et $p_2=0{,}8$ : série $0{,}72$, parallèle $0{,}98$.
+
+<h2 id="conditionnelle">6. Probabilité conditionnelle</h2>
+
+<Def>
+
+La probabilité de $A$ <b>sachant</b> $B$, avec $P(B)\neq0$, est
+$$
+P(A\mid B)=\frac{P(A\cap B)}{P(B)}.
+$$
+
+</Def>
+
+Si $A$ et $B$ sont indépendants, $P(A\mid B)=P(A)$ et $P(B\mid A)=P(B)$ : savoir que $B$ est réalisé n'apprend rien sur $A$. La définition donne la <b>règle de multiplication</b> $P(A\cap B)=P(A\mid B)\,P(B)=P(B\mid A)\,P(A)$.
+
+<Note>
+
+Un dé non truqué. $A=\{4,5,6\}$ (« plus de trois points »), $P(A)=\tfrac12$. On apprend que le résultat est pair : $B=\{2,4,6\}$, $P(B)=\tfrac12$ et $P(A\cap B)=P(\{4,6\})=\tfrac13$, donc $P(A\mid B)=\dfrac{1/3}{1/2}=\dfrac23>P(A)$ : on a plus d'information.
+
+</Note>
+
+<Piege>
+
+$P(A\mid B)\neq P(B\mid A)$ en général : $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$ et $P(B\mid A)=\dfrac{P(A\cap B)}{P(A)}$ n'ont pas le même dénominateur.
+
+</Piege>
+
+<h2 id="bayes">7. Probabilités totales et formule de Bayes</h2>
+
+<Thm titre="Probabilités totales">
+
+Si $\{B_i\}_{i\in\mathbb N}$ est une partition de $\Omega$, alors pour tout événement $A$,
+$$
+P(A)=\sum_iP(A\cap B_i)=\sum_iP(A\mid B_i)\,P(B_i).
+$$
+
+</Thm>
+
+<i>Preuve.</i> Les événements $A\cap B_i$ sont deux à deux incompatibles et leur réunion est $A$ ; on applique l'additivité puis la définition de $P(A\mid B_i)$.
+
+<Thm titre="Formule de Bayes">
+
+Avec la même partition, si $P(A)\neq0$,
+$$
+P(B_i\mid A)=\frac{P(A\mid B_i)\,P(B_i)}{\sum_jP(A\mid B_j)\,P(B_j)}.
+$$
+
+</Thm>
+
+Les probabilités totales <b>remontent des causes aux effets</b> ($P(A\mid B_i)$ vers $P(A)$) ; Bayes <b>inverse</b> : connaissant l'effet $A$, il donne la probabilité de chaque cause $B_i$.
+
+<Note titre="Exemple : un test de dépistage">
+
+Une maladie touche $1\ \%$ de la population. Le test est positif pour $95\ \%$ des malades et pour $5\ \%$ des personnes saines. Partition : $M$ (malade, $0{,}01$) et $M^c$ ($0{,}99$). Probabilités totales : $P(+)=0{,}01\times0{,}95+0{,}99\times0{,}05=0{,}0095+0{,}0495=0{,}059$. Bayes : $P(M\mid +)=\dfrac{0{,}0095}{0{,}059}=\dfrac{19}{118}\approx16{,}1\ \%$. Un test positif ne prouve pas la maladie : la maladie est rare, donc la majorité des tests positifs sont de faux positifs.
+
+</Note>
+
+<Methode>
+
+Un problème de Bayes se résout en quatre temps : nommer la partition (les causes) ; écrire les probabilités a priori $P(B_i)$ et les vraisemblances $P(A\mid B_i)$ ; calculer $P(A)$ par les probabilités totales ; former le quotient $P(A\cap B_i)/P(A)$. Un arbre ou un tableau évite les oublis.
+
+</Methode>
+
+<h2 id="examens">8. Examens : réponses vérifiées</h2>
+
+Les résultats suivants ont été recalculés (exacts en fraction ou arrondis).
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Examen</th><th>Question</th><th>Résultat</th></tr>
+</thead>
+<tbody>
+<tr><td>DS 2016, ex. 1</td><td>anticorps $A$, $B$ ($P(A)=\tfrac12$, $P(B\mid A)=\tfrac25$, $P(\bar B\mid\bar A)=\tfrac45$)</td><td>$P(B)=\tfrac3{10}$ ; $P(A\mid B)=\tfrac23$ ; $P(\bar A\mid\bar B)=\tfrac47$</td></tr>
+<tr><td>DS 2017, ex. 1</td><td>deux urnes, urne du tirage suivant imposée par la couleur</td><td>$p_1=\tfrac{17}{35}$ ; $p_{n+1}=-\tfrac6{35}\,p_n+\tfrac47$ ; $p_n=\tfrac{20}{41}-\tfrac3{1435}\big(-\tfrac6{35}\big)^{n-1}$ (limite $\tfrac{20}{41}$)</td></tr>
+<tr><td>DS 2024, ex. 1</td><td>trois fournisseurs ($50$, $30$, $20\ \%$ ; défauts $2$, $3$, $4\ \%$)</td><td>$P(\text{défaut})=0{,}027$ ; $P(A\mid\text{défaut})=\tfrac{10}{27}\approx0{,}370$</td></tr>
+<tr><td>DS 2025, ex. 1</td><td>canal binaire ($P(X=1)=0{,}7$, $P(Y=1\mid X=1)=0{,}9$, $P(Y=1\mid X=0)=0{,}2$)</td><td>$P(Y=0\mid X=1)=0{,}1$ ; $P(Y=0\mid X=0)=0{,}8$ ; loi jointe $(1,1)\!:0{,}63$, $(1,0)\!:0{,}07$, $(0,1)\!:0{,}06$, $(0,0)\!:0{,}24$ ; $P(Y=1)=0{,}69$ ; $P(X=1\mid Y=1)\approx0{,}913$ ; $P(X=0\mid Y=0)\approx0{,}774$ ; $P(Y\ne X)=0{,}13$ ; le bit $1$ est le plus probable</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Pour le DS 2017, la récurrence vient de $P(B_{n+1})=\tfrac25\,p_n+\tfrac47(1-p_n)$ : après une boule blanche on tire dans $U_1$ (blanche avec la probabilité $\tfrac25$), sinon dans $U_2$ (blanche avec $\tfrac47$). Le point fixe de $p=-\tfrac6{35}p+\tfrac47$ est $\tfrac{20}{41}$ et le terme géométrique a pour raison $-\tfrac6{35}$.
+
+<h2 id="resume">Résumé du chapitre</h2>
+
+<Note titre="Résumé du chapitre">
+
+Un espace de probabilité $(\Omega,\mathcal A,P)$ comprend un univers, une tribu d'événements et une mesure de probabilité de masse $1$. On calcule avec le complémentaire, la réunion (formule du crible) et la monotonie. Deux événements sont indépendants si $P(A\cap B)=P(A)P(B)$ (pas : incompatibles ; deux à deux : pas mutuellement). La probabilité conditionnelle est $P(A\mid B)=P(A\cap B)/P(B)$ ; les probabilités totales et la formule de Bayes se fondent sur une partition de $\Omega$.
+
+</Note>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="pp1" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Définitions et formules du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="pp1" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/proba-p1/cours-chap0.pdf" titre="Cours de F. Abdelkefi, chapitre 0 : introduction (6 pages)" />
+
+<PdfDoc src="/pdf/p1/proba-p1/cours-chap1.pdf" titre="Cours de F. Abdelkefi, chapitre 1 : espace probabilisable (13 pages)" />

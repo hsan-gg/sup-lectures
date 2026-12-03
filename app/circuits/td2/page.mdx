@@ -13,20 +13,14 @@ export const metadata = {
 
 ## Corrigé
 
+<PdfDoc src="/pdf/circuits/corrige/td2.pdf" titre="TD 2 — Logique séquentielle : corrigé rédigé (1 page)" />
+
 <PdfDoc src="/pdf/circuits/td/td2-corrige-officiel.pdf" titre="TD 2 corrigé du Drive (8 pages)" />
 
-## Méthodes et résultats
+## Exercices complémentaires
 
-<b>Exercice 1 : compteur à commandes $a$, $b$.</b> Table de la bascule JK ($Q^+=J\overline{Q}+\overline{K}Q$) puis de transition ($0\to0$ : $J=0,K=$X ; $0\to1$ : $J=1,K=$X ; $1\to0$ : $J=$X$,K=1$ ; $1\to1$ : $J=$X$,K=0$). Cycle $1\to3\to4\to6\to7\to1$ : $J_2=Q_1$, $K_2=Q_0$, $J_1=1$, $K_1=Q_0$, $J_0=Q_1$, $K_0=\overline{Q_2}\,Q_1$. Remise à $0$ ($a=b=0$) : $J=0$, $K=1$ ; blocage ($a=b=1$) : $J=K=0$. Équations globales avec $x=a\oplus b$ : $J_2=Q_1x$, $K_2=Q_0x+\overline{a}\,\overline{b}$, $J_1=x$, $K_1=Q_0x+\overline{a}\,\overline{b}$, $J_0=Q_1x$, $K_0=\overline{Q_2}\,Q_1x+\overline{a}\,\overline{b}$. Simulé : le cycle est parcouru pour $a\ne b$, l'état est conservé pour $a=b=1$, remise à $0$ pour $a=b=0$ ; les états inutilisés $0,2,5$ rejoignent le cycle.
+Série d'exercices supplémentaires sur la logique séquentielle (bascules D et JK, chronogrammes, compteurs), trouvée dans le dossier de cours : énoncé et corrigé.
 
-<b>Exercice 2 : analyse d'un compteur à trois bascules.</b> Équations : $J_0=\overline{Q_1}+\overline{Q_2}$, $K_0=1$ ; $J_1=Q_0$, $K_1=Q_0+Q_2$ ; $J_2=Q_0Q_1$, $K_2=Q_1$. Table de succession depuis $000$ : $000\to001\to010\to011\to100\to101\to110\to000$ : <b>compteur modulo 7</b> (l'état $111$ retombe sur $000$).
+<PdfDoc src="/pdf/circuits/td/td3-complement-enonce.pdf" titre="Logique séquentielle, exercices complémentaires (énoncé, 4 pages)" />
 
-<b>Exercice 3 : décade.</b> $J_A=K_A=1$, $J_B=K_B=Q_A\overline{Q_D}$, $J_C=K_C=Q_AQ_B$, $J_D=Q_AQ_BQ_C$, $K_D=Q_A$. Séquence $0,1,\dots,9,0$ : <b>compteur modulo 10</b> ; les états $10$ à $15$ vont vers $11,6,13,4,15,2$ (donc rejoignent le cycle en un ou deux coups).
-
-<b>Exercice 4 : circuit à multiplexeur et registre.</b> Le circuit 1 donne $Y=S\,A+\overline{S}\,B$ : c'est un <b>multiplexeur $2\to1$</b> ($S=1$ choisit $A$, $S=0$ choisit $B$). Avec des bascules D : $D_0=S\,E_0+\overline{S}\,E_S$ et $D_1=S\,E_1+\overline{S}\,Q_0$. Le registre à $4$ bits : $D_0=S\,E_0+\overline{S}\,E_S$ et $D_i=S\,E_i+\overline{S}\,Q_{i-1}$ pour $i=1,2,3$ : $S=1$ chargement parallèle, $S=0$ décalage à droite (le bit série $E_S$ entre par $D_0$).
-
-<Note>
-
-Les trois derniers exercices sont tombés à l'examen : exercice 1 et exercice 2 à l'examen 2025/26 (exercices 2 et 3), exercice 3 et exercice 4 à l'examen d'octobre 2024 (exercices 2 et 3). Les chronogrammes (à tracer dans le sujet) sont des images dans le corrigé du Drive.
-
-</Note>
+<PdfDoc src="/pdf/circuits/td/td3-complement-corrige.pdf" titre="Logique séquentielle, exercices complémentaires (corrigé, 12 pages)" />

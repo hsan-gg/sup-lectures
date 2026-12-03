@@ -42,14 +42,14 @@ La topologie <b>physique</b> décrit le câblage ; la topologie <b>logique</b>, 
 <tr><th>Topologie LAN</th><th>Avantages</th><th>Inconvénients</th></tr>
 </thead>
 <tbody>
-<tr><td>Bus</td><td>ajout facile, panne d'un nœud sans effet, peu coûteux</td><td>coupure du câble, longueur limitée, collisions</td></tr>
-<tr><td>Anneau</td><td>un seul chemin, signal régénéré, hauts débits</td><td>une panne ou une modification arrête l'anneau</td></tr>
-<tr><td>Étoile</td><td>fiable, extension et dépannage simples</td><td>le nœud central est un point de panne unique ; plus de câble</td></tr>
+<tr><td>Bus (support à diffusion)</td><td>ajout ou retrait d'un nœud facile, panne d'un nœud sans effet, bon rapport performance/prix</td><td>coupure du câble (deux sous-réseaux), sensible à la longueur, collision si deux nœuds émettent en même temps</td></tr>
+<tr><td>Anneau (liaisons point à point, un seul sens)</td><td>un seul chemin, signal toujours de bonne qualité, hauts débits, extension relativement simple</td><td>une modification du réseau ou la panne d'un nœud arrête l'anneau</td></tr>
+<tr><td>Étoile (nœud central : concentrateur ou commutateur)</td><td>grande fiabilité, la panne d'un nœud externe ne paralyse pas le réseau, extension facile, détection des problèmes plus simple</td><td>la panne du nœud central arrête tout ; nombre de nœuds limité par ce nœud, débit fonction du nombre de nœuds, plus de câble</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
-L'étoile étendue relie plusieurs étoiles. Côté WAN : point à point, <b>hub and spoke</b> (un site central), <b>maillée</b> (robuste mais beaucoup de liaisons), hybride (maillage partiel).
+L'étoile étendue relie plusieurs étoiles. Côté WAN : point à point (physique : deux nœuds reliés directement ; logique : reliés indirectement, à travers des équipements intermédiaires), <b>hub and spoke</b> (un site central), <b>maillée</b> (robuste mais beaucoup de liaisons), hybride (maillage partiel).
 
 <MaillageDemo />
 
@@ -69,7 +69,10 @@ La sécurité vise la <b>confidentialité</b>, l'<b>intégrité</b> et la <b>dis
 
 <h2 id="tendances">6. Tendances</h2>
 
-Cloud computing, Internet des objets, virtualisation (dont NFV : routeurs et pare-feu virtualisés), courant porteur en ligne.
+- <b>Cloud computing</b> : stocker des fichiers ou des sauvegardes sur des serveurs d'Internet et utiliser des applications hébergées en ligne ; une petite entreprise loue serveurs et stockage dans les centres de données (<i>data centers</i>) de grandes organisations.
+- <b>Internet des objets (IoT)</b> : connecter à Internet tout type d'objet (appareil domestique ou médical, capteur de température ou d'humidité) pour automatiser des actions et rendre ces appareils plus intelligents. L'<b>IoE</b> (<i>Internet of Everything</i>) y associe les personnes, les processus et les données.
+- <b>Virtualisation</b> : créer et exécuter une ou plusieurs représentations virtuelles d'un ordinateur ou de ses ressources sur une même machine physique. La <b>NFV</b> virtualise les services réseau (routeurs, pare-feu, répartiteurs de charge) qui tournaient sur du matériel propriétaire.
+- <b>Courant porteur en ligne</b> (<i>powerline</i>) : le câblage électrique existant relie les appareils du réseau domestique par un adaptateur secteur ; aucun câble de données à installer.
 
 <h2 id="quiz">Quiz interactif</h2>
 

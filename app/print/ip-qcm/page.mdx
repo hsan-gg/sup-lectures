@@ -1,0 +1,51 @@
+export const metadata = {
+  title: "QCM de réseaux — corrigé",
+  description: "QCM de 18 questions (Ethernet, commutation, adressage IPv4, ARP) du Drive, avec réponses marquées et explications.",
+};
+
+
+# QCM de réseaux — corrigé
+
+<p className="sub">Dix-huit questions à choix multiples sur Ethernet, la commutation, l'adressage IPv4 et ARP. Dans le fichier du Drive, les bonnes réponses sont en gras et soulignées ; la 18e n'est pas marquée. Les explications ci-dessous reprennent chaque réponse et ont été recalculées.</p>
+
+<SolTools />
+
+## Réponses expliquées
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>N°</th>
+<th>Réponse</th>
+<th>Pourquoi</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>$172.32.0.0$</td><td>premier octet $172\in[128,191]$ : classe B, masque $/16$, partie réseau $172.32$</td></tr>
+<tr><td>2</td><td>PC2 envoie une réponse ARP avec sa propre adresse MAC</td><td>sur l'illustration PC1 et PC2 sont branchés au même switch SW1 : même réseau, la requête atteint PC2 qui répond</td></tr>
+<tr><td>3</td><td>$/27$</td><td>$255.255.255.224$ : $224=11100000_2$, trois bits à $1$ dans le dernier octet : $24+3$</td></tr>
+<tr><td>4</td><td>$192.133.219.1$</td><td>la passerelle de l'hôte A est l'interface du routeur RTA située dans son propre réseau $192.133.219.0/24$</td></tr>
+<tr><td>5</td><td>l'adresse MAC d'origine</td><td>le switch apprend avec l'adresse source de couche 2</td></tr>
+<tr><td>6</td><td>$172.16.35.2$, $192.168.2.10$, $10.55.3.168$</td><td>blocs $172.16.0.0/12$, $192.168.0.0/16$, $10.0.0.0/8$ ; $192.0.2.15$, $192.167.0.22$ et $209.165.201.30$ sont publiques</td></tr>
+<tr><td>7</td><td>mise en mémoire tampon partagée</td><td>elle permet de relayer entre ports de vitesses différentes ($1000$ vers $100$ Mb/s)</td></tr>
+<tr><td>8</td><td>résolution d'adresses IPv4 en adresses MAC</td><td>fonction d'ARP</td></tr>
+<tr><td>9</td><td>câble croisé</td><td>deux hôtes reliés directement sans switch</td></tr>
+<tr><td>10</td><td>contrôle d'accès aux supports ; ajout d'un en-tête et d'un code de fin</td><td>rôles de la sous-couche MAC ; la gestion du dialogue avec les couches supérieures et l'ajout d'informations de contrôle sont ceux de la sous-couche LLC</td></tr>
+<tr><td>11</td><td>la partie CRC</td><td>le FCS permet le contrôle d'erreur en store-and-forward</td></tr>
+<tr><td>12</td><td>envoi sur tous les ports sauf celui de réception</td><td>comportement d'un switch pour une diffusion</td></tr>
+<tr><td>13</td><td>adresse de diffusion</td><td>$/29$ : blocs de $8$ ; $192.168.1.15$ termine le bloc $192.168.1.8$–$192.168.1.15$</td></tr>
+<tr><td>14</td><td>$64$ et $1518$ octets</td><td>taille minimale et maximale d'une trame</td></tr>
+<tr><td>15</td><td>`FF:FF:FF:FF:FF:FF`</td><td>la requête ARP est une diffusion</td></tr>
+<tr><td>16</td><td>la trame est abandonnée</td><td>moins de $64$ octets : fragment de collision</td></tr>
+<tr><td>17</td><td>le filtrage des trames diminue le trafic et augmente la sécurité (réponse marquée)</td><td>voir la remarque ci-dessous</td></tr>
+<tr><td>18</td><td>10BaseT</td><td>$100$ m maximum entre station et hub ; 10Base2 : $185$ m, 10Base5 : $500$ m</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Piege>
+
+La question 17 (« quels sont les avantages d'Ethernet commuté par rapport à Ethernet partagé ? ») est ambiguë : le fichier du Drive marque le filtrage des trames, mais « Ethernet commuté augmente la largeur de bande disponible pour les stations » et « le full duplex permet des segments point à point sans limitation de longueur » sont aussi des avantages exposés dans le cours. Seule la quatrième proposition (le switch <i>partage</i> le support) est fausse. En cas de QCM à une seule réponse, retenir celle du Drive.
+
+</Piege>

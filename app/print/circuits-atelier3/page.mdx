@@ -1,0 +1,290 @@
+export const metadata = {
+  title: "Atelier 3 — Logique séquentielle : bascule D, registres, compteur modulo 8 — corrigé",
+  description: "Les cinq ateliers de VHDL (Vivado, carte Basys 3) avec leurs solutions complètes en code VHDL coloré : demi-additionneur, additionneur 4 bits et multiplieur, bascule D, registres et compteur, décodeurs, détecteur de séquence. Toutes les solutions ont été simulées avec GHDL.",
+};
+
+
+# Atelier 3 — Logique séquentielle : bascule D, registres, compteur modulo 8 — corrigé
+
+<p className="sub">Cinq ateliers sur l'environnement Vivado de Xilinx et la carte de test Basys 3 (FPGA `xc7a35tcpg236-1`). Les sujets sont ceux du Drive ; <b>les solutions ci-dessous sont les miennes</b> : chaque fichier est donné en entier, a été compilé et simulé avec GHDL (VHDL-2008) avec un banc de test qui vérifie les sorties par `assert`. Ce ne sont pas des corrigés officiels. La synthèse, le brochage et la programmation de la carte ne sont pas testables ici.</p>
+
+<SolTools />
+
+<Note>
+
+Dans Vivado, créez un fichier « design source » par entité et un fichier « simulation source » par banc de test, avec le même nom que l'entité. VHDL ne distingue pas les majuscules des minuscules : `Half_ADD` et `half_add` sont la même entité. Les fichiers lus par les bancs de test (`input_file.txt`) se placent dans le dossier de simulation du projet (`….sim/sim_1/behav/xsim`).
+
+</Note>
+
+La bascule D est décrite par un `process` sensible à `CLK` et `RST` (remise à zéro asynchrone), les registres à décalage par quatre instances de cette bascule, le registre $8\times4$ par des registres de $8$ bits en série. Le compteur modulo 8 est <b>asynchrone</b> : trois bascules JK à front descendant avec $J=K=1$, l'horloge de chaque étage étant la sortie de l'étage précédent.
+
+<b>Fichier</b> `bascule_d.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity bascule_d is
+  port (D, CLK, RST : in  std_logic;
+        Q           : out std_logic);
+end bascule_d;
+
+architecture Behavioral of bascule_d is
+begin
+  process (CLK, RST)
+  begin
+    if RST = '1' then                       -- remise à zéro asynchrone
+      Q <= '0';
+    elsif rising_edge(CLK) then             -- front montant
+      Q <= D;
+    end if;
+  end process;
+end Behavioral;
+```
+
+<b>Fichier</b> `shift_r.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- registre à décalage à droite sur 4 bascules D (front montant)
+entity shift_r is
+  port (CLK, RST, SI : in  std_logic;
+        Q            : out std_logic_vector(3 downto 0));
+end shift_r;
+
+architecture Structural of shift_r is
+  component bascule_d
+    port (D, CLK, RST : in std_logic; Q : out std_logic);
+  end component;
+  signal q_int : std_logic_vector(3 downto 0);
+begin
+  FF3 : bascule_d port map (D => SI,        CLK => CLK, RST => RST, Q => q_int(3));
+  FF2 : bascule_d port map (D => q_int(3),  CLK => CLK, RST => RST, Q => q_int(2));
+  FF1 : bascule_d port map (D => q_int(2),  CLK => CLK, RST => RST, Q => q_int(1));
+  FF0 : bascule_d port map (D => q_int(1),  CLK => CLK, RST => RST, Q => q_int(0));
+  Q <= q_int;
+end Structural;
+```
+
+<b>Fichier</b> `shift_l.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- registre à décalage à gauche sur 4 bascules D (front montant)
+entity shift_l is
+  port (CLK, RST, SI : in  std_logic;
+        Q            : out std_logic_vector(3 downto 0));
+end shift_l;
+
+architecture Structural of shift_l is
+  component bascule_d
+    port (D, CLK, RST : in std_logic; Q : out std_logic);
+  end component;
+  signal q_int : std_logic_vector(3 downto 0);
+begin
+  FF0 : bascule_d port map (D => SI,        CLK => CLK, RST => RST, Q => q_int(0));
+  FF1 : bascule_d port map (D => q_int(0),  CLK => CLK, RST => RST, Q => q_int(1));
+  FF2 : bascule_d port map (D => q_int(1),  CLK => CLK, RST => RST, Q => q_int(2));
+  FF3 : bascule_d port map (D => q_int(2),  CLK => CLK, RST => RST, Q => q_int(3));
+  Q <= q_int;
+end Structural;
+```
+
+<b>Fichier</b> `shift_reg_8x8.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- entrée 8 bits, quatre sorties de 8 bits ; RESET asynchrone force tout à 0
+entity shift_reg_8x8 is
+  port (CLK, RESET : in  std_logic;
+        DIN        : in  std_logic_vector(7 downto 0);
+        Q0, Q1, Q2, Q3 : out std_logic_vector(7 downto 0));
+end shift_reg_8x8;
+
+architecture Behavioral of shift_reg_8x8 is
+  signal r0, r1, r2, r3 : std_logic_vector(7 downto 0);
+begin
+  process (CLK, RESET)
+  begin
+    if RESET = '1' then
+      r0 <= (others => '0');  r1 <= (others => '0');
+      r2 <= (others => '0');  r3 <= (others => '0');
+    elsif rising_edge(CLK) then
+      r0 <= DIN;  r1 <= r0;  r2 <= r1;  r3 <= r2;   -- chaque étage mémorise le précédent
+    end if;
+  end process;
+  Q0 <= r0;  Q1 <= r1;  Q2 <= r2;  Q3 <= r3;
+end Behavioral;
+```
+
+<b>Fichier</b> `input8_file.txt (valeurs de 0 à 255, une par ligne)`
+
+```text
+165
+60
+240
+17
+99
+```
+
+<b>Fichier</b> `shift_tb.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+use STD.TEXTIO.ALL;
+
+-- Teste bascule D, registres 4 bits et registre 8x8 (valeurs lues dans input_file.txt)
+entity shift_tb is end shift_tb;
+
+architecture sim of shift_tb is
+  signal CLK : std_logic := '0';
+  signal RST, D, QD, SI : std_logic := '0';
+  signal QR, QL : std_logic_vector(3 downto 0);
+  signal DIN, O0, O1, O2, O3 : std_logic_vector(7 downto 0) := (others => '0');
+begin
+  CLK <= not CLK after 5 ns;                       -- horloge de période 10 ns
+
+  BD  : entity work.bascule_d     port map (D, CLK, RST, QD);
+  SR  : entity work.shift_r       port map (CLK, RST, SI, QR);
+  SL  : entity work.shift_l       port map (CLK, RST, SI, QL);
+  R88 : entity work.shift_reg_8x8 port map (CLK, RST, DIN, O0, O1, O2, O3);
+
+  stim : process
+    file fin  : text open read_mode  is "input8_file.txt";
+    file fout : text open write_mode is "output_file.txt";
+    variable l_in, l_out : line;
+    variable v : integer;
+    type tab is array (0 to 3) of integer;
+    variable hist : tab := (0, 0, 0, 0);
+  begin
+    RST <= '1'; wait for 12 ns; RST <= '0';
+    -- bascule D
+    D <= '1'; wait until rising_edge(CLK); wait for 1 ns; assert QD = '1' report "bascule D" severity error;
+    D <= '0'; wait until rising_edge(CLK); wait for 1 ns; assert QD = '0' report "bascule D" severity error;
+    -- registres 4 bits : on injecte 1, 0, 1, 1
+    RST <= '1'; wait for 1 ns; RST <= '0'; wait until falling_edge(CLK);
+    for i in 0 to 3 loop
+      if i = 1 then SI <= '0'; else SI <= '1'; end if;
+      wait until rising_edge(CLK);
+    end loop;
+    wait for 1 ns;
+    assert QR = "1101" report "décalage à droite faux" severity error;
+    assert QL = "1011" report "décalage à gauche faux" severity error;
+    -- registre 8x8 : valeurs lues dans le fichier
+    wait until falling_edge(CLK);
+    while not endfile(fin) loop
+      readline(fin, l_in);
+      read(l_in, v);
+      DIN <= std_logic_vector(to_unsigned(v, 8));
+      wait until rising_edge(CLK); wait for 1 ns;
+      hist := (v, hist(0), hist(1), hist(2));
+      assert to_integer(unsigned(O0)) = hist(0) and to_integer(unsigned(O1)) = hist(1)
+         and to_integer(unsigned(O2)) = hist(2) and to_integer(unsigned(O3)) = hist(3)
+         report "registre 8x8 faux" severity error;
+      write(l_out, to_integer(unsigned(O0))); write(l_out, string'(" "));
+      write(l_out, to_integer(unsigned(O1))); write(l_out, string'(" "));
+      write(l_out, to_integer(unsigned(O2))); write(l_out, string'(" "));
+      write(l_out, to_integer(unsigned(O3)));
+      writeline(fout, l_out);
+      wait until falling_edge(CLK);
+    end loop;
+    RST <= '1'; wait for 1 ns;
+    assert O0 = x"00" and O3 = x"00" report "reset asynchrone faux" severity error;
+    report "bascule D, registres : OK";
+    wait;
+  end process;
+end sim;
+```
+
+<b>Fichier</b> `count_8.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- bascule JK sensible au front descendant, remise à zéro asynchrone
+entity jk_ff is
+  port (J, K, CLK, RST : in  std_logic;
+        Q              : out std_logic);
+end jk_ff;
+
+architecture Behavioral of jk_ff is
+  signal q_int : std_logic := '0';
+begin
+  process (CLK, RST)
+  begin
+    if RST = '1' then
+      q_int <= '0';
+    elsif falling_edge(CLK) then
+      if    J = '0' and K = '0' then q_int <= q_int;       -- mémorisation
+      elsif J = '0' and K = '1' then q_int <= '0';         -- remise à 0
+      elsif J = '1' and K = '0' then q_int <= '1';         -- mise à 1
+      else                           q_int <= not q_int;   -- basculement
+      end if;
+    end if;
+  end process;
+  Q <= q_int;
+end Behavioral;
+
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- compteur modulo 8 asynchrone : J = K = 1, l'horloge de chaque étage est la sortie du précédent
+entity count_8 is
+  port (CLK, RST : in  std_logic;
+        Q        : out std_logic_vector(2 downto 0));
+end count_8;
+
+architecture Structural of count_8 is
+  signal q0, q1, q2 : std_logic;
+begin
+  FF0 : entity work.jk_ff port map (J => '1', K => '1', CLK => CLK, RST => RST, Q => q0);
+  FF1 : entity work.jk_ff port map (J => '1', K => '1', CLK => q0,  RST => RST, Q => q1);
+  FF2 : entity work.jk_ff port map (J => '1', K => '1', CLK => q1,  RST => RST, Q => q2);
+  Q <= q2 & q1 & q0;
+end Structural;
+```
+
+<b>Fichier</b> `count_8_tb.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity count_8_tb is end count_8_tb;
+
+architecture sim of count_8_tb is
+  signal CLK : std_logic := '0';
+  signal RST : std_logic := '1';
+  signal Q   : std_logic_vector(2 downto 0);
+begin
+  CLK <= not CLK after 5 ns;
+  DUT : entity work.count_8 port map (CLK => CLK, RST => RST, Q => Q);
+
+  process
+  begin
+    wait for 12 ns;  RST <= '0';
+    wait for 1 ns;
+    assert Q = "000" report "reset faux" severity error;
+    for i in 1 to 9 loop                         -- 9 fronts descendants : 1, 2, ..., 7, 0, 1
+      wait until falling_edge(CLK); wait for 1 ns;
+      assert to_integer(unsigned(Q)) = i mod 8 report "comptage faux" severity error;
+    end loop;
+    report "count_8 : OK";
+    wait;
+  end process;
+end sim;
+```
+
+<h2 id="sources">Rejouer les simulations</h2>
+
+Avec GHDL (dans Docker ou installé), pour chaque banc : `ghdl -a --std=08 fichiers.vhd`, `ghdl -e --std=08 banc`, `ghdl -r --std=08 banc`. Exemple pour l'atelier 2 : `ghdl -a --std=08 half_add.vhd full_add.vhd rca_4bit.vhd rca_4bit_tb.vhd` puis `ghdl -e --std=08 rca_4bit_tb` et `ghdl -r --std=08 rca_4bit_tb` (avec `input_file.txt` dans le dossier courant). Les fichiers sont aussi dans le dossier `public/vhdl/at` du dépôt.

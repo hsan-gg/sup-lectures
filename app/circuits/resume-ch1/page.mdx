@@ -34,6 +34,9 @@ export const metadata = {
 - Majoritaire à $3$ variables : $AB+AC+BC$ ; à $4$ (au moins $3$ à $1$) : $ABC+ABD+ACD+BCD$.
 - Multiplieur $2\times2$ : $P_0=a_0b_0$, $P_1=a_1b_0\oplus a_0b_1$, $P_2=a_1b_1\oplus a_1b_0a_0b_1$, $P_3=a_1a_0b_1b_0$.
 - Additionneur $N$ bits en cascade : retard $2NT$.
+- Numération : base $B$ vers $10$ par polynôme, $10$ vers $B$ par divisions (restes lus à l'envers) ; octal $=3$ bits, hexadécimal $=4$ bits ; BCD (chiffre sur $4$ bits, $1010$ à $1111$ interdits), Gray (un seul bit change), ASCII sur $7$ bits.
+- Complément à $2$ : $\overline{N}+1$ ; plage $-2^{N-1}$ à $2^{N-1}-1$ ; en addition la retenue sortante est rejetée ($9+(-4)=5$ sur $5$ bits).
+- Démultiplexeur (inverse du multiplexeur), codeur, décodeur, transcodeur (BCD vers $7$ segments), comparateur ($I=\overline{E+S}$, boîtier 7485 en cascade), UAL.
 
 <h2 id="methodes">Méthodes</h2>
 
@@ -75,10 +78,6 @@ export const metadata = {
 <Ressource type="video" href="https://www.youtube.com/watch?v=cLvCWdEvm0s" titre="Tableaux de Karnaugh (A. Lagoutte, Univ. Clermont Auvergne)">Méthode de simplification.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="cc1" />
 
 {/* support:debut */}
 

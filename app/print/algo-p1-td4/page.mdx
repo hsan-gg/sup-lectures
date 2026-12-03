@@ -1,0 +1,82 @@
+export const metadata = {
+  title: "TD 4 — Enregistrements — corrigé",
+  description: "TD 4 d'algorithmique : entreprises, sondage, éleveurs de moutons ; structures de données, signatures, solutions en pseudo-code.",
+};
+
+
+# TD 4 — Enregistrements — corrigé
+
+<p className="sub">Trois exercices sur le type enregistrement (champ calculé, sondage, statistiques d'éleveurs). Le Drive contient l'énoncé et un corrigé scanné ; les solutions ci-dessous ont été rédigées pour ce site.</p>
+
+<SolTools />
+
+<h2 id="idees">Idées</h2>
+
+- <b>Exercice 1 :</b> `Entreprise = (code, nbEmp, ca, ratio)` ; le `ratio` $=\text{CA}/\text{nbEmp}$ est un <b>champ calculé</b> rempli après la saisie ; tableau `tab[1..50]` ; `ratio_moyen` puis affichage des codes dont le ratio dépasse la moyenne. Exemple : ratios $100$, $200$, $50$, moyenne $116{,}67$, seule l'entreprise de ratio $200$ est affichée.
+- <b>Exercice 2 :</b> un enregistrement `Réponse = (avis_TV1, avis_TV2)` par personne ; une fonction de comptage par chaîne ; pourcentages $=100\times\text{effectif}/N$.
+- <b>Exercice 3 :</b> `Éleveur = (CIN, brebis, béliers, agneaux)` ; total $=$ somme des trois effectifs ; pourcentage d'agneaux $=100\times\text{agneaux}/\text{total}$ ; moyenne et maximum en un parcours.
+
+```text
+// Exercice 1 : entreprises (ratio = champ calculé)
+Type Entreprise = Enregistrement code, nbEmp : entier ; ca, ratio : réel Fin
+     TabE = tableau[1..50] de Entreprise
+
+Fonction RatioMoyen (T : TabE ; N : entier) : réel
+Variables s : réel ; i : entier
+Début
+   s ← 0
+   Pour i de 1 à N faire s ← s + T[i].ratio Fin pour
+   retourner s / N
+Fin
+
+Procédure AfficherSupMoyenne (T : TabE ; N : entier)
+Variables m : réel ; i : entier
+Début
+   m ← RatioMoyen(T, N)
+   Pour i de 1 à N faire
+      Si T[i].ratio > m Alors écrire(T[i].code) Finsi
+   Fin pour
+Fin
+
+// Exercice 2 : sondage (avis 'F', 'D' ou 'S' pour chaque chaîne)
+Type Reponse = Enregistrement avis : tableau[1..2] de caractère Fin
+
+Procédure Pourcentages (R : tableau[1..N] de Reponse ; N, chaine : entier)
+Variables f, d, i : entier
+Début
+   f ← 0 ; d ← 0
+   Pour i de 1 à N faire
+      Si R[i].avis[chaine] = 'F' Alors f ← f + 1
+      Sinon Si R[i].avis[chaine] = 'D' Alors d ← d + 1 Finsi Finsi
+   Fin pour
+   écrire(100 * f / N, 100 * d / N, 100 * (N - f - d) / N)
+Fin
+
+// Exercice 3 : éleveurs de moutons
+Type Eleveur = Enregistrement cin : chaîne[8] ; brebis, beliers, agneaux : entier Fin
+
+Fonction Total (e : Eleveur) : entier
+Début
+   retourner e.brebis + e.beliers + e.agneaux
+Fin
+
+Procédure Statistiques (T : tableau[1..N] de Eleveur ; N : entier)
+Variables i, imax, somme : entier
+Début
+   somme ← 0 ; imax ← 1
+   Pour i de 1 à N faire
+      écrire(T[i].cin, Total(T[i]), 100 * T[i].agneaux / Total(T[i]))
+      somme ← somme + Total(T[i])
+      Si Total(T[i]) > Total(T[imax]) Alors imax ← i Finsi
+   Fin pour
+   écrire("moyenne :", somme / N, "plus grand troupeau :", T[imax].cin)
+Fin
+```
+
+Résultats sur les exemples : `2 (ratio moyen 116.67)` ; `TV1 : favorable 50.0 %, defavorable 25.0 %, sans opinion 25.0 %` et `TV2 : favorable 25.0 %, defavorable 50.0 %, sans opinion 25.0 %` ; trois éleveurs de $20$, $50$ et $5$ animaux (`40.0 %`, `30.0 %`, `0.0 %` d'agneaux), `moyenne = 25.00`, plus grand troupeau `76543210 (50)`.
+
+<Lacune>
+
+Le corrigé du Drive est un scan : sa première page (types `entreprise` et `tab`, avec le champ `ratio` calculé) a été lue ; les 13 autres pages n'ont pas été relues ligne à ligne.
+
+</Lacune>

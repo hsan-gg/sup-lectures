@@ -1,0 +1,22 @@
+export const metadata = {
+  title: "Examen du 6 janvier 2023 — corrigé",
+  description: "Reste de la division par 4 avec multiplexeurs, analyse d'un compteur synchrone à bascules JK (modulo 12).",
+};
+
+
+# Examen du 6 janvier 2023 — corrigé
+
+<p className="sub">Circuits et fonctions électroniques, INDP1, 2 h, sans documents. Partie I (20 points) : circuits analogiques (non traitée ici). Partie II (20 points) : circuits numériques, reste de la division par 4 (8 points) et compteur synchrone (12 points). Le corrigé du Drive est un scan manuscrit de la partie numérique.</p>
+
+<SolTools />
+
+## Ce qu'il faut savoir faire
+
+- <b>Exercice 1 :</b> $r=(r_1r_0)_2$ reste de $x=(x_3x_2x_1x_0)_2$ par $4$, pour $0\le x\le13$ ($14$ et $15$ sont des cases indifférentes). Table de vérité : $r_1$ et $r_0$ sont les bits $x_1$ et $x_0$ ; Karnaugh : $r_1=x_1$, $r_0=x_0$. Chaque sortie se réalise avec quatre multiplexeurs $2\to1$ (le corrigé du Drive montre une cascade de multiplexeurs dont les entrées sont des constantes et des variables).
+- <b>Exercice 2 :</b> compteur à quatre bascules JK, $Q_0$ de poids faible : $J_0=K_0=1$, $J_1=K_1=Q_0$, $J_2=Q_0Q_1\overline{Q_3}$, $K_2=Q_0Q_1$, $J_3=Q_0Q_1Q_2$, $K_3=Q_0Q_1$. Séquence $0,1,\dots,11$ puis retour à $0$ : <b>modulo 12</b> ; les états $12$ à $15$ vont vers $13,14,15,0$ (auto-démarrage). Chronogramme : $Q_0$ change à chaque front ($T$ = période de l'horloge, période $2T$), $Q_1$ a pour période $4T$ ; au $12^{e}$ front le compteur revient à $0000$.
+
+<Note>
+
+Pour $x\le13$, $14$ et $15$ n'existent pas : ce sont des cases indifférentes, mais comme $r=(x_1x_0)_2$ pour toutes les valeurs, elles ne changent pas le résultat.
+
+</Note>

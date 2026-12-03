@@ -48,62 +48,6 @@ export const subjectsP1: Subject[] = [
         "track": true
       },
       {
-        "href": "/maths-tic/cours-convolution",
-        "label": "Convolution",
-        "title": "Convolution",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/maths-tic/cours-cours-lebesgue-ali-saada",
-        "label": "Cours lebesgue ali saada",
-        "title": "Cours lebesgue ali saada",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/maths-tic/cours-cours-math-france",
-        "label": "Cours math france",
-        "title": "Cours math france",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/maths-tic/cours-cours-sameh-najeh",
-        "label": "Cours sameh najeh",
-        "title": "Cours sameh najeh",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/maths-tic/cours-derives-usuelles",
-        "label": "Derivés usuelles",
-        "title": "Derivés usuelles",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/maths-tic/cours-distributions",
-        "label": "Distributions",
-        "title": "Distributions",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/maths-tic/cours-mathsdessignaux",
-        "label": "MathsDesSignaux",
-        "title": "MathsDesSignaux",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/maths-tic/cours-mesure-et-integration",
-        "label": "Mesure et integration",
-        "title": "Mesure et integration",
-        "group": "Cours",
-        "track": true
-      },
-      {
         "href": "/maths-tic/resume-ch1",
         "label": "Ch. 1",
         "title": "Résumé du chapitre 1 — Mesure et fonctions mesurables",
@@ -314,67 +258,43 @@ export const subjectsP1: Subject[] = [
         "group": "Accueil"
       },
       {
-        "href": "/proba-p1/cours-chapitre-0",
-        "label": "Chapitre 0",
-        "title": "Chapitre 0",
+        "href": "/proba-p1/cours-ch1",
+        "label": "Ch. 1",
+        "title": "Ch. 1 — Espace probabilisable",
         "group": "Cours",
         "track": true
       },
       {
-        "href": "/proba-p1/cours-chapitre-1",
-        "label": "Chapitre 1",
-        "title": "Chapitre 1",
+        "href": "/proba-p1/cours-ch2",
+        "label": "Ch. 2",
+        "title": "Ch. 2 — Variables aléatoires réelles",
         "group": "Cours",
         "track": true
       },
       {
-        "href": "/proba-p1/cours-chapitre-2",
-        "label": "Chapitre 2",
-        "title": "Chapitre 2",
+        "href": "/proba-p1/cours-ch3",
+        "label": "Ch. 3",
+        "title": "Ch. 3 — Vecteurs aléatoires et espérance",
         "group": "Cours",
         "track": true
       },
       {
-        "href": "/proba-p1/cours-chapitre-3",
-        "label": "Chapitre 3",
-        "title": "Chapitre 3",
-        "group": "Cours",
-        "track": true
+        "href": "/proba-p1/resume-ch1",
+        "label": "Ch. 1",
+        "title": "Résumé du chapitre 1 — Espace probabilisable",
+        "group": "Résumés"
       },
       {
-        "href": "/proba-p1/cours-chapitre-4",
-        "label": "Chapitre 4",
-        "title": "Chapitre 4",
-        "group": "Cours",
-        "track": true
+        "href": "/proba-p1/resume-ch2",
+        "label": "Ch. 2",
+        "title": "Résumé du chapitre 2 — Variables aléatoires réelles",
+        "group": "Résumés"
       },
       {
-        "href": "/proba-p1/cours-chapitre-5",
-        "label": "Chapitre 5",
-        "title": "Chapitre 5",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/proba-p1/cours-chapitre-5-pa1",
-        "label": "Chapitre 5 PA1",
-        "title": "Chapitre 5 PA1",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/proba-p1/cours-chapitre-6-pa2",
-        "label": "Chapitre 6 PA2",
-        "title": "Chapitre 6 PA2",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/proba-p1/cours-chapitre-6-pa3",
-        "label": "Chapitre 6 PA3",
-        "title": "Chapitre 6 PA3",
-        "group": "Cours",
-        "track": true
+        "href": "/proba-p1/resume-ch3",
+        "label": "Ch. 3",
+        "title": "Résumé du chapitre 3 — Vecteurs aléatoires et espérance",
+        "group": "Résumés"
       },
       {
         "href": "/proba-p1/resumes-resume-proba",
@@ -457,103 +377,6 @@ export const subjectsP1: Subject[] = [
     ]
   },
   {
-    "slug": "circuits-p1",
-    "name": "Circuits et systèmes",
-    "pages": [
-      {
-        "href": "/circuits-p1",
-        "label": "Accueil",
-        "title": "Circuits et systèmes",
-        "group": "Accueil"
-      },
-      {
-        "href": "/circuits-p1/cours-cours",
-        "label": "Cours",
-        "title": "Cours",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/circuits-p1/resumes-resume-vhdl",
-        "label": "Résumé VHDL",
-        "title": "Résumé VHDL",
-        "group": "Résumés"
-      },
-      {
-        "href": "/circuits-p1/resumes-resume-electronique",
-        "label": "Résumé électronique",
-        "title": "Résumé électronique",
-        "group": "Résumés"
-      },
-      {
-        "href": "/circuits-p1/td-exercices-logique-combinatoire",
-        "label": "Exercices Logique combinatoire",
-        "title": "Exercices Logique combinatoire",
-        "group": "TD"
-      },
-      {
-        "href": "/circuits-p1/td-projet-1",
-        "label": "Projet 1",
-        "title": "Projet 1",
-        "group": "TD"
-      },
-      {
-        "href": "/circuits-p1/td-projet-2",
-        "label": "Projet 2",
-        "title": "Projet 2",
-        "group": "TD"
-      },
-      {
-        "href": "/circuits-p1/td-projet-3",
-        "label": "Projet 3",
-        "title": "Projet 3",
-        "group": "TD"
-      },
-      {
-        "href": "/circuits-p1/td-td-1",
-        "label": "TD 1",
-        "title": "TD 1",
-        "group": "TD"
-      },
-      {
-        "href": "/circuits-p1/td-td-2",
-        "label": "TD 2",
-        "title": "TD 2",
-        "group": "TD"
-      },
-      {
-        "href": "/circuits-p1/td-td-cn",
-        "label": "TD_CN",
-        "title": "TD_CN",
-        "group": "TD"
-      },
-      {
-        "href": "/circuits-p1/examens",
-        "label": "Tous les examens",
-        "title": "Examens",
-        "group": "Examens"
-      },
-      {
-        "href": "/circuits-p1/examens-2025",
-        "label": "2025",
-        "title": "Examen 2025",
-        "group": "Examens"
-      },
-      {
-        "href": "/circuits-p1/examens-2024",
-        "label": "2024",
-        "title": "Examen 2024",
-        "group": "Examens"
-      },
-      {
-        "href": "/circuits-p1/examens-2016",
-        "label": "2016",
-        "title": "Examen 2016",
-        "group": "Examens"
-      }
-    ]
-  },
-  {
     "slug": "hf",
     "name": "Hyperfréquences",
     "pages": [
@@ -564,53 +387,69 @@ export const subjectsP1: Subject[] = [
         "group": "Accueil"
       },
       {
-        "href": "/hf/cours-chapitre-1",
-        "label": "Chapitre 1",
-        "title": "Chapitre 1",
+        "href": "/hf/cours-ch1",
+        "label": "Ch. 1",
+        "title": "Ch. 1 — Introduction aux hyperfréquences",
         "group": "Cours",
         "track": true
       },
       {
-        "href": "/hf/cours-chapitre-2",
-        "label": "Chapitre 2",
-        "title": "Chapitre 2",
+        "href": "/hf/cours-ch2",
+        "label": "Ch. 2",
+        "title": "Ch. 2 — Propagation sur une ligne de transmission",
         "group": "Cours",
         "track": true
       },
       {
-        "href": "/hf/cours-chapitre-3",
-        "label": "Chapitre 3",
-        "title": "Chapitre 3",
+        "href": "/hf/cours-ch3",
+        "label": "Ch. 3",
+        "title": "Ch. 3 — L'abaque de Smith",
         "group": "Cours",
         "track": true
       },
       {
-        "href": "/hf/cours-chapitre-4",
-        "label": "Chapitre 4",
-        "title": "Chapitre 4",
+        "href": "/hf/cours-ch4",
+        "label": "Ch. 4",
+        "title": "Ch. 4 — Adaptation d'impédance",
         "group": "Cours",
         "track": true
       },
       {
-        "href": "/hf/cours-chapitre-5",
-        "label": "Chapitre 5",
-        "title": "Chapitre 5",
+        "href": "/hf/cours-ch5",
+        "label": "Ch. 5",
+        "title": "Ch. 5 — Paramètres S et composants hyperfréquences",
         "group": "Cours",
         "track": true
       },
       {
-        "href": "/hf/cours-smith-chart",
-        "label": "Smith chart",
-        "title": "Smith chart",
-        "group": "Cours",
-        "track": true
+        "href": "/hf/resume-ch1",
+        "label": "Ch. 1",
+        "title": "Résumé du chapitre 1 — Introduction aux hyperfréquences",
+        "group": "Résumés"
       },
       {
-        "href": "/hf/cours-smith-chart-couleur",
-        "label": "Smith chart couleur",
-        "title": "Smith chart couleur",
-        "group": "Cours",
-        "track": true
+        "href": "/hf/resume-ch2",
+        "label": "Ch. 2",
+        "title": "Résumé du chapitre 2 — Propagation sur une ligne de transmission",
+        "group": "Résumés"
+      },
+      {
+        "href": "/hf/resume-ch3",
+        "label": "Ch. 3",
+        "title": "Résumé du chapitre 3 — L'abaque de Smith",
+        "group": "Résumés"
+      },
+      {
+        "href": "/hf/resume-ch4",
+        "label": "Ch. 4",
+        "title": "Résumé du chapitre 4 — Adaptation d'impédance",
+        "group": "Résumés"
+      },
+      {
+        "href": "/hf/resume-ch5",
+        "label": "Ch. 5",
+        "title": "Résumé du chapitre 5 — Paramètres S et composants hyperfréquences",
+        "group": "Résumés"
       },
       {
         "href": "/hf/resumes-astuces-hf",
@@ -652,6 +491,42 @@ export const subjectsP1: Subject[] = [
         "href": "/hf/td-td-4",
         "label": "TD 4",
         "title": "TD 4",
+        "group": "TD"
+      },
+      {
+        "href": "/hf/td-quiz-2023",
+        "label": "Quiz 2023",
+        "title": "Quiz 1 à 4 (2023) avec solutions",
+        "group": "TD"
+      },
+      {
+        "href": "/hf/td-quiz-barrak",
+        "label": "Quiz 1 à 5 (R. Barrak)",
+        "title": "Quiz 1 à 5 de R. Barrak",
+        "group": "TD"
+      },
+      {
+        "href": "/hf/td-td-2023",
+        "label": "TD 2023",
+        "title": "TD de F. Choubani (4 septembre 2023)",
+        "group": "TD"
+      },
+      {
+        "href": "/hf/td-exercices-smith",
+        "label": "Exercices abaque de Smith",
+        "title": "Exercices sur l'abaque de Smith",
+        "group": "TD"
+      },
+      {
+        "href": "/hf/td-cao",
+        "label": "CAO 1 à 4",
+        "title": "Travaux pratiques de CAO (2023)",
+        "group": "TD"
+      },
+      {
+        "href": "/hf/td-mini-projets",
+        "label": "Mini-projets",
+        "title": "Mini-projets d'hyperfréquences",
         "group": "TD"
       },
       {
@@ -775,48 +650,6 @@ export const subjectsP1: Subject[] = [
         "track": true
       },
       {
-        "href": "/reseaux/cours-cellule-sdh",
-        "label": "Cellule SDH",
-        "title": "Cellule SDH",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/reseaux/cours-chapitre-1-et-2",
-        "label": "Chapitre 1 et 2",
-        "title": "Chapitre 1 et 2",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/reseaux/cours-chapitre-3-et-4",
-        "label": "Chapitre 3 et 4",
-        "title": "Chapitre 3 et 4",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/reseaux/cours-chapitre-5",
-        "label": "Chapitre 5",
-        "title": "Chapitre 5",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/reseaux/cours-les-protocoles-dacces-radio3",
-        "label": "Les protocoles daccès radio3",
-        "title": "Les protocoles daccès radio3",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/reseaux/cours-suite-protocole-ip",
-        "label": "Suite protocole IP",
-        "title": "Suite protocole IP",
-        "group": "Cours",
-        "track": true
-      },
-      {
         "href": "/reseaux/resume-ch1",
         "label": "Ch. 1",
         "title": "Résumé du chapitre 1 — Exploration des réseaux",
@@ -877,6 +710,12 @@ export const subjectsP1: Subject[] = [
         "group": "TD"
       },
       {
+        "href": "/reseaux/td-td-4",
+        "label": "TD 4",
+        "title": "TD 4",
+        "group": "TD"
+      },
+      {
         "href": "/reseaux/examens",
         "label": "Tous les examens",
         "title": "Examens",
@@ -898,6 +737,12 @@ export const subjectsP1: Subject[] = [
         "href": "/reseaux/examens-2023",
         "label": "2023",
         "title": "Examen 2023",
+        "group": "Examens"
+      },
+      {
+        "href": "/reseaux/examens-2022",
+        "label": "2022",
+        "title": "Examen 2022",
         "group": "Examens"
       }
     ]
@@ -937,34 +782,6 @@ export const subjectsP1: Subject[] = [
         "href": "/telecom/cours-ch4",
         "label": "Ch. 4",
         "title": "Ch. 4 — Télétrafic et dimensionnement",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/telecom/cours-chapitre-1",
-        "label": "Chapitre 1",
-        "title": "Chapitre 1",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/telecom/cours-chapitre-2",
-        "label": "Chapitre 2",
-        "title": "Chapitre 2",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/telecom/cours-class-notes-intro-aux-telecom-ayadi",
-        "label": "Class notes intro aux telecom Ayadi",
-        "title": "Class notes intro aux telecom Ayadi",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/telecom/cours-mohamed-ayadi-introduction-aux-telecom",
-        "label": "Mohamed Ayadi Introduction aux telecom",
-        "title": "Mohamed Ayadi Introduction aux telecom",
         "group": "Cours",
         "track": true
       },
@@ -1089,48 +906,6 @@ export const subjectsP1: Subject[] = [
         "href": "/macro/cours-ch4",
         "label": "Ch. 4",
         "title": "Ch. 4 — Le marché du travail",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/macro/cours-chapitre-0",
-        "label": "Chapitre 0",
-        "title": "Chapitre 0",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/macro/cours-chapitre-1",
-        "label": "Chapitre 1",
-        "title": "Chapitre 1",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/macro/cours-chapitre-2",
-        "label": "Chapitre 2",
-        "title": "Chapitre 2",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/macro/cours-chapitre-3",
-        "label": "Chapitre 3",
-        "title": "Chapitre 3",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/macro/cours-chapitre-4",
-        "label": "Chapitre 4",
-        "title": "Chapitre 4",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/macro/cours-tmm",
-        "label": "TMM",
-        "title": "TMM",
         "group": "Cours",
         "track": true
       },
@@ -1302,41 +1077,6 @@ export const subjectsP1: Subject[] = [
         "track": true
       },
       {
-        "href": "/management/cours-back-market",
-        "label": "Back Market",
-        "title": "Back Market",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/management/cours-cours-idk",
-        "label": "Cours idk",
-        "title": "Cours idk",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/management/cours-cours-p1",
-        "label": "Cours p1",
-        "title": "Cours p1",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/management/cours-cours-p2",
-        "label": "Cours p2",
-        "title": "Cours p2",
-        "group": "Cours",
-        "track": true
-      },
-      {
-        "href": "/management/cours-cours-sonia-arsi",
-        "label": "Cours sonia arsi",
-        "title": "Cours sonia arsi",
-        "group": "Cours",
-        "track": true
-      },
-      {
         "href": "/management/resume-ch1",
         "label": "Ch. 1",
         "title": "Résumé du chapitre 1 — L'entreprise et son environnement",
@@ -1442,46 +1182,43 @@ export const subjectsP1: Subject[] = [
         "track": true
       },
       {
-        "href": "/francais/cours-amir-abbes",
-        "label": "Amir abbes",
-        "title": "Amir abbes",
+        "href": "/francais/cours-ch4",
+        "label": "Ch. 4",
+        "title": "Ch. 4 — Hobbes, Léviathan",
         "group": "Cours",
         "track": true
       },
       {
-        "href": "/francais/cours-hobbes-et-rousseau-cours",
-        "label": "HOBBES ET ROUSSEAU COURS",
-        "title": "HOBBES ET ROUSSEAU COURS",
+        "href": "/francais/cours-ch5",
+        "label": "Ch. 5",
+        "title": "Ch. 5 — Rousseau, Du contrat social",
         "group": "Cours",
         "track": true
       },
       {
-        "href": "/francais/cours-la-republique",
-        "label": "La république",
-        "title": "La république",
+        "href": "/francais/cours-ch6",
+        "label": "Ch. 6",
+        "title": "Ch. 6 — Synthèses, lexique et méthode de dissertation",
         "group": "Cours",
         "track": true
       },
       {
-        "href": "/francais/cours-le-discours-de-la-methode",
-        "label": "Le discours de la méthode",
-        "title": "Le discours de la méthode",
-        "group": "Cours",
-        "track": true
+        "href": "/francais/resume-ch4",
+        "label": "Ch. 4",
+        "title": "Résumé du chapitre 4 — Hobbes, Léviathan",
+        "group": "Résumés"
       },
       {
-        "href": "/francais/cours-le-leviathan",
-        "label": "Le léviathan",
-        "title": "Le léviathan",
-        "group": "Cours",
-        "track": true
+        "href": "/francais/resume-ch5",
+        "label": "Ch. 5",
+        "title": "Résumé du chapitre 5 — Rousseau, Du contrat social",
+        "group": "Résumés"
       },
       {
-        "href": "/francais/cours-platon",
-        "label": "Platon",
-        "title": "Platon",
-        "group": "Cours",
-        "track": true
+        "href": "/francais/resume-ch6",
+        "label": "Ch. 6",
+        "title": "Résumé du chapitre 6 — Synthèses, lexique et méthode",
+        "group": "Résumés"
       },
       {
         "href": "/francais/examens",
@@ -1515,11 +1252,6 @@ export const tilesP1 = [
     "name": "Probabilités et processus",
     "slug": "proba-p1",
     "icon": "🎯"
-  },
-  {
-    "name": "Circuits et systèmes",
-    "slug": "circuits-p1",
-    "icon": "🔋"
   },
   {
     "name": "Hyperfréquences",

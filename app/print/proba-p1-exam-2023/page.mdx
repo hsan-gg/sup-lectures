@@ -1,0 +1,111 @@
+export const metadata = {
+  title: "DS 2023-2024 de probabilités (INDP1) — corrigé",
+};
+
+# DS de probabilités 2023-2024 — corrigé
+
+<p className="sub">INDP1, 1 h 30, sans documents (M. S. El Asmi et F. Abdelkefi). Corrigé rédigé à partir de l'énoncé ; résultats vérifiés par simulation et par intégration numérique.</p>
+
+<Exercice page="proba-p1/examens-2023" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Deux variables exponentielles</h3>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $\displaystyle f_X(x)=\int_0^{+\infty}\lambda\mu e^{-\lambda x-\mu y}dy=\lambda e^{-\lambda x}$ pour $x\ge0$ : $X\sim\mathcal E(\lambda)$.
+
+<b>2.</b> De même $f_Y(y)=\mu e^{-\mu y}$ pour $y\ge0$ : $Y\sim\mathcal E(\mu)$.
+
+<b>3.</b> $f_{XY}(x,y)=f_X(x)f_Y(y)$ sur $\mathbb R_+^2$ (support rectangulaire) : $X$ et $Y$ sont <b>indépendantes</b>.
+
+<b>4.</b> Pour $u\ge0$, par indépendance,
+
+$$
+P(U>u)=P(X>u)\,P(Y>u)=e^{-\lambda u}e^{-\mu u}=e^{-(\lambda+\mu)u},
+$$
+
+donc $F_U(u)=1-e^{-(\lambda+\mu)u}$ et
+
+$$
+f_U(u)=(\lambda+\mu)\,e^{-(\lambda+\mu)u},\qquad u\ge0 :
+$$
+
+$U=\inf(X,Y)$ suit la loi exponentielle de paramètre $\lambda+\mu$.
+
+<Reponse>$X\sim\mathcal E(\lambda)$ ; $Y\sim\mathcal E(\mu)$ ; indépendantes ; $U\sim\mathcal E(\lambda+\mu)$.</Reponse>
+
+<Methode>Pour un minimum de variables indépendantes, passer par la queue : $P(\min>u)=\prod P(X_i>u)$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba-p1/examens-2023" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Loi de Poisson de paramètre aléatoire</h3>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Par la formule des probabilités totales, pour $x\in\mathbb N$,
+
+$$
+P(X=x)=\int_0^{+\infty}\frac{y^x}{x!}e^{-y}\,\frac1\theta e^{-y/\theta}\,dy=\frac1{\theta\,x!}\int_0^{+\infty}y^xe^{-by}dy,\qquad b=1+\frac1\theta=\frac{\theta+1}\theta .
+$$
+
+Avec $\displaystyle\int_0^{+\infty}y^xe^{-by}dy=\frac{\Gamma(x+1)}{b^{x+1}}=\frac{x!}{b^{x+1}}$ :
+
+$$
+P(X=x)=\frac1\theta\Big(\frac{\theta}{\theta+1}\Big)^{x+1}=\frac1{\theta+1}\Big(\frac\theta{\theta+1}\Big)^{x},\qquad x\in\mathbb N :
+$$
+
+$X$ suit une loi <b>géométrique</b> sur $\mathbb N$, de paramètre $\frac1{\theta+1}$.
+
+<b>2.</b> $X$ et $Y$ ne sont <b>pas indépendantes</b> : la loi de $X$ sachant $Y=y$ est une loi de Poisson de moyenne $y$, elle dépend de $y$ ; si $X$ et $Y$ étaient indépendantes, elle serait la même pour tout $y$.
+
+<b>3.</b> Pour $y>0$,
+
+$$
+f_{Y\mid X=x}(y)=\frac{P(X=x\mid Y=y)\,f_Y(y)}{P(X=x)}=\frac{b^{x+1}}{x!}\,y^{x}e^{-by},\qquad b=\frac{\theta+1}\theta :
+$$
+
+c'est une loi <b>gamma</b> (Erlang) de forme $x+1$ et de taux $\dfrac{\theta+1}\theta$ ; sa moyenne vaut $E[Y\mid X=x]=\dfrac{(x+1)\theta}{\theta+1}$.
+
+<Reponse>$P(X=x)=\dfrac1{\theta+1}\Big(\dfrac\theta{\theta+1}\Big)^x$ ; $X$ et $Y$ dépendantes ; $Y\mid X=x\sim\Gamma\big(x+1,\ \text{taux }\tfrac{\theta+1}\theta\big)$.</Reponse>
+
+<Methode>Un mélange de Poisson dont le paramètre est exponentiel donne une loi géométrique ; la loi a posteriori du paramètre est alors une loi gamma (famille conjuguée).</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba-p1/examens-2023" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Quotient de deux gaussiennes</h3>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $f_{XY}(x,y)=\dfrac1{\sqrt{2\pi}}e^{-x^2/2}\cdot\dfrac1{\sqrt{2\pi}}e^{-y^2/2}$ : la densité se factorise, donc $X$ et $Y$ sont <b>indépendantes</b>, toutes deux de loi $\mathcal N(0,1)$.
+
+<b>2.</b> Changement de variables $(x,y)\mapsto(z,y)=(x/y,\,y)$, d'inverse $x=zy$, $y=y$, de jacobien $\left|\dfrac{\partial(x,y)}{\partial(z,y)}\right|=|y|$ ($Y\neq0$ presque sûrement) :
+
+$$
+f_{ZY}(z,y)=|y|\,f_{XY}(zy,y)=\frac{|y|}{2\pi}\,e^{-\frac{y^2(1+z^2)}2},\qquad(z,y)\in\mathbb R^2 .
+$$
+
+<b>3.</b> On intègre en $y$ (fonction paire) :
+
+$$
+f_Z(z)=\frac1\pi\int_0^{+\infty}ye^{-\frac{y^2(1+z^2)}2}dy=\frac1\pi\cdot\frac1{1+z^2}:
+$$
+
+$Z$ suit la loi de <b>Cauchy</b> standard.
+
+<b>4.</b> $X$ et $Y$ étant indépendantes, la loi de $Y$ sachant $X=x$ est celle de $Y$ : $\mathcal N(0,1)$, quel que soit $x$.
+
+<Reponse>$X,Y$ indépendantes ; $f_{ZY}(z,y)=\dfrac{|y|}{2\pi}e^{-y^2(1+z^2)/2}$ ; $f_Z(z)=\dfrac1{\pi(1+z^2)}$ (Cauchy) ; $Y\mid X=x\sim\mathcal N(0,1)$.</Reponse>
+
+<Methode>Pour la loi d'un quotient $Z=X/Y$, compléter par $Y$, appliquer la formule de changement de variables (jacobien $|y|$) puis intégrer pour obtenir la marginale.</Methode>
+
+</Corrige>
+
+</Exercice>

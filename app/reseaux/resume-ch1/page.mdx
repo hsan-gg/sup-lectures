@@ -1,14 +1,23 @@
 export const metadata = {
   title: "Résumé du chapitre 1 — Exploration des réseaux",
-  description: "Méthodes, pièges et quiz : exploration des réseaux.",
+  description: "L'essentiel, méthodes et pièges : composants, types, topologies, accès, sécurité, tendances.",
 };
 
 # Résumé du chapitre 1 — Exploration des réseaux
 
+<h2 id="essentiel">L'essentiel</h2>
+
+- <b>Composants</b> : périphériques finaux (hôtes ; client demande, serveur fournit, pair à pair fait les deux), intermédiaires (accès, interréseau, sécurité), supports (cuivre, fibre, sans-fil), services.
+- <b>Types</b> : LAN/WLAN (une entité, débit élevé), WAN (fournisseurs, étendue large) ; aussi MAN, PAN, SAN. Internet n'appartient à personne ; intranet = privé, extranet = ouvert à des partenaires.
+- <b>Topologies LAN</b> : bus (collisions, coupure du câble), anneau (un seul sens, une panne arrête tout), étoile (la panne du centre arrête tout). <b>WAN</b> : point à point, hub and spoke, maillée, hybride.
+- <b>Accès</b> : DSL, câble, cellulaire, satellite, ligne commutée, ligne louée ; réseau convergent = données, voix et vidéo ensemble.
+- <b>Réseau fiable</b> : tolérance aux pannes, évolutivité, qualité de service, sécurité (confidentialité, intégrité, disponibilité). Parades : pare-feu, ACL, IPS, VPN.
+- <b>Tendances</b> : cloud, IoT/IoE, virtualisation (NFV), courant porteur en ligne.
+
 <h2 id="methodes">Méthodes</h2>
 
 1. Choisir une topologie : comparer coût en câble, point de panne unique et facilité d'extension.
-2. Maillage complet de $N$ nœuds : $N(N-1)/2$ liaisons.
+2. Maillage complet de $N$ nœuds : $N(N-1)/2$ liaisons (8 nœuds : $28$ ; 6 nœuds : $15$).
 3. Classer un équipement : final, intermédiaire, support ou service.
 4. Associer chaque menace à une propriété : confidentialité, intégrité, disponibilité.
 
@@ -19,7 +28,4 @@ export const metadata = {
 - Confondre topologie physique et logique.
 - Dire qu'Internet a un propriétaire.
 - Confondre intranet (interne) et extranet (ouvert à des partenaires).
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="ar1" />
+- Oublier qu'en bus la panne d'un nœud est sans effet, mais que la coupure du câble sépare le réseau en deux.

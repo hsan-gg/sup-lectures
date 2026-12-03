@@ -68,9 +68,9 @@ export const ch3: QuizData = {
       explain: r`$x(nT_e)=\sin(\pi n)=0$ pour tout $n$. Pour une raie pure, il faut $f_e>2f_0$ strictement.`,
       diagnostics: [
         r`L'égalité est le cas limite : une raie en $f_0=f_e/2$ tombe pile sur la frontière de Nyquist, où le sinus est annulé.`,
-        "",
         r`Rien n'apparaît en $f_0/2$ : calcule directement $\sin(\pi n)$.`,
         r`Échantillonner ne crée pas de fréquence plus haute dans la bande de Nyquist.`,
+        "",
       ],
     },
     {

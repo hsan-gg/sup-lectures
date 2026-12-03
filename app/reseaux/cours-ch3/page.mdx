@@ -9,47 +9,227 @@ export const metadata = {
 
 <h2 id="regles">1. Les règles d'une communication</h2>
 
-Source, destination et canal ; un <b>protocole</b> fixe les règles : <b>codage</b> (bits vers signaux du support), <b>format et encapsulation</b> (adresses ajoutées autour des données), <b>taille</b> (unités trop courtes ou trop longues rejetées), <b>synchronisation</b> (contrôle de flux, délai de réponse, méthode d'accès). Remise : monodiffusion (un à un), multidiffusion (un à un groupe), diffusion (un à tous).
+La taille et la complexité des réseaux varient (composants, technologies, acteurs). Il ne suffit pas de relier les appareils : il faut convenir de <i>comment</i> ils communiquent. Toute communication comporte trois éléments : une <b>source</b> (expéditeur), une <b>destination</b> (récepteur) et un <b>canal</b> (support) par lequel passe la communication.
 
-<h2 id="acces">2. Méthodes d'accès</h2>
+<Def titre="Protocole">
 
-- <b>Aléatoires</b> : ALOHA (on émet ; en cas de collision on réessaie après un délai aléatoire), ALOHA en tranches, CSMA (écouter avant d'émettre : moins de collisions, pas zéro). <b>CSMA/CD</b> (Ethernet) écoute pendant l'émission, abandonne et brouille en cas de collision ; <b>CSMA/CA</b> (Wi-Fi) cherche à l'éviter.
-- <b>Déterministe</b> : le <b>jeton</b> circule ; seul celui qui le prend libre émet ; le destinataire copie le message et acquitte ; l'émetteur libère le jeton. Aucune collision.
+L'envoi d'un message est régi par des règles appelées <b>protocoles</b>. Elles varient selon le protocole : les règles d'un appel téléphonique ne sont pas celles de l'envoi d'une lettre. Un protocole détermine notamment : l'expéditeur et le destinataire identifiés, le mode de communication convenu (face à face, téléphone, lettre, vidéo), la même langue et la même syntaxe, la vitesse et le rythme d'élocution, la demande de confirmation ou d'accusé de réception.
 
-<h2 id="couches">3. Pourquoi des couches ?</h2>
+</Def>
 
-Un modèle en couches aide la conception des protocoles, l'interopérabilité entre constructeurs, les évolutions et donne un vocabulaire commun. Fonctions des protocoles : adressage, fiabilité, contrôle de flux, séquencement, détection d'erreurs, interface applicative. Normalisation : IETF, IEEE, ISO.
-
-La couche $N$ offre un <b>service</b> à la couche $N+1$ (à l'interface, le point d'accès au service) et dialogue avec la couche $N$ distante par un <b>protocole</b>.
-
-<h2 id="osi">4. Modèle OSI</h2>
+Les protocoles informatiques doivent en plus traiter cinq exigences : codage, format et encapsulation, taille, synchronisation, options de remise.
 
 <TableWrap>
 <table>
 <thead>
-<tr><th>N°</th><th>Couche</th><th>Rôle principal</th><th>Exemples</th></tr>
+<tr><th>Règle</th><th>Contenu (d'après les diapositives)</th></tr>
 </thead>
 <tbody>
-<tr><td>7</td><td>Application</td><td>services aux applications</td><td>HTTP, SMTP, FTP</td></tr>
-<tr><td>6</td><td>Présentation</td><td>format, compression, chiffrement</td><td></td></tr>
-<tr><td>5</td><td>Session</td><td>dialogue, points de reprise</td><td></td></tr>
-<tr><td>4</td><td>Transport</td><td>bout en bout : segmentation, multiplexage, erreurs, flux, ordre</td><td>TCP, UDP</td></tr>
-<tr><td>3</td><td>Réseau</td><td>adressage, routage, interconnexion</td><td>IP, X.25</td></tr>
-<tr><td>2</td><td>Liaison</td><td>trames, acquittements, CRC, flux</td><td>HDLC, LLC, MAC</td></tr>
-<tr><td>1</td><td>Physique</td><td>bits, signaux, codage de ligne, connecteurs</td><td>Manchester, NRZ, 4B/5B</td></tr>
+<tr><td>Codage</td><td>Conversion des informations (bits) vers un format adapté au support ; le décodage inverse le processus. Les messages sont convertis en bits, codés en impulsions lumineuses, sonores ou électriques ; l'hôte de destination décode les signaux pour interpréter le message.</td></tr>
+<tr><td>Format et encapsulation</td><td>Un message suit un format ou une structure spécifique, qui dépend du type de message et du type de canal. L'encapsulation enveloppe les données d'informations utiles à la transmission (adresse source, adresse destination, etc.).</td></tr>
+<tr><td>Taille</td><td>Un long message est décomposé en petites unités de données. Les règles sur la taille sont très strictes et diffèrent selon le canal : les unités (trames) trop longues ou trop courtes ne sont pas livrées ; il faut respecter les tailles minimale et maximale propres à chaque type de réseau.</td></tr>
+<tr><td>Synchronisation</td><td><b>Contrôle du flux</b> (taux de transmission, quantité d'informations envoyables et vitesse de livraison) ; <b>délai de réponse</b> (durée d'attente d'un équipement qui n'entend pas de réponse) ; <b>méthode d'accès</b> (quand un équipement peut envoyer).</td></tr>
+<tr><td>Options de remise</td><td>Monodiffusion (un à un), multidiffusion (un à plusieurs, généralement un ensemble et non tous), diffusion (un à tous).</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
-<h2 id="pdu">5. Encapsulation</h2>
+Une <b>collision</b> survient quand plusieurs équipements émettent en même temps et que les messages sont corrompus. Certains protocoles sont <b>proactifs</b> (ils tentent de prévenir les collisions), d'autres <b>réactifs</b> (ils définissent une méthode de reprise après collision).
 
-Données → <b>segment</b> (transport) → <b>paquet</b> (réseau) → <b>trame</b> (liaison) → <b>bits</b> (physique). La segmentation permet le multiplexage et ne retransmet que les morceaux perdus, au prix d'en-têtes et de complexité.
+<h2 id="acces">2. Méthodes d'accès</h2>
+
+<h3 id="acces-aleatoire">Accès aléatoire</h3>
+
+- <b>ALOHA</b> : né pour relier les îles de Hawaï. Un coupleur qui a de l'information la transmet ; en cas de collision, l'information est perdue.
+- <b>ALOHA en tranches (slotted)</b> : le temps est divisé en tranches et l'émission n'a lieu qu'en début de tranche. Si collision (complète), retransmission après un temps aléatoire.
+- <b>CSMA</b> (<i>Carrier Sense Multiple Access</i>), principale méthode des architectures en bus : le coupleur écoute le canal avant d'émettre ; s'il détecte un signal, il diffère son émission. Cela <b>réduit</b> les collisions mais <b>ne les évite pas</b>.
+- <b>CSMA/CD</b> (<i>Collision Detection</i>), utilisée avec Ethernet : les nœuds écoutent aussi pendant la transmission pour détecter la collision. En cas de collision, le coupleur avorte sa transmission et continue d'envoyer des bits de bourrage pour que tous les nœuds s'en aperçoivent ; reprise après un délai variable (algorithme de <i>backoff</i>).
+- <b>CSMA/CA</b> (<i>Collision Avoidance</i>), utilisée avec le Wi-Fi : si le support est libre, l'équipement envoie une notification sur le support pour indiquer son intention de l'utiliser ; dès qu'il reçoit une autorisation de transmettre, il envoie les données.
+
+<h3 id="acces-deterministe">Accès déterministe : le jeton</h3>
+
+Méthode privilégiée des réseaux en anneau, employable aussi en topologie en bus (anneau logique). Le <b>jeton</b> circule de nœud en nœud, libre ou occupé.
+
+1. Pour émettre, un nœud attend que le jeton soit libre.
+2. Le message est chargé dans la trame et le jeton passe à l'état occupé.
+3. Le nœud destinataire retire (copie) le message de la trame et met à sa place un acquittement.
+4. Le jeton ne redevient libre qu'après réception de l'acquittement par l'émetteur.
+
+Avantage : <b>pas de collision</b>.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Méthode</th><th>Type</th><th>Collisions</th><th>Cas d'usage cité</th></tr>
+</thead>
+<tbody>
+<tr><td>ALOHA / ALOHA en tranches</td><td>aléatoire</td><td>possibles, retransmission aléatoire</td><td>origine : Hawaï</td></tr>
+<tr><td>CSMA</td><td>aléatoire</td><td>réduites, non évitées</td><td>bus</td></tr>
+<tr><td>CSMA/CD</td><td>aléatoire</td><td>détectées puis backoff</td><td>Ethernet</td></tr>
+<tr><td>CSMA/CA</td><td>aléatoire</td><td>évitées (annonce d'intention)</td><td>Wi-Fi</td></tr>
+<tr><td>Jeton</td><td>déterministe</td><td>aucune</td><td>anneau, bus (anneau logique)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="protocoles">3. Protocoles réseau et suites de protocoles</h2>
+
+Les protocoles réseau définissent un ensemble de règles communes ; ils sont implémentés par les équipements terminaux et intermédiaires, en logiciel, en matériel ou les deux. Chacun a ses fonctions, ses formats et ses règles.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Type de protocole</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Communications réseau</td><td>permettre à deux équipements ou plus de communiquer sur un ou plusieurs réseaux</td></tr>
+<tr><td>Sécurité des réseaux</td><td>sécuriser les données : authentification, intégrité, chiffrement</td></tr>
+<tr><td>Routage</td><td>permettre aux routeurs d'échanger des informations sur les itinéraires, de comparer les chemins et de choisir le meilleur</td></tr>
+<tr><td>Détection des services</td><td>détection automatique d'équipements ou de services</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Fonction</th><th>Description</th></tr>
+</thead>
+<tbody>
+<tr><td>Adressage</td><td>identifie l'expéditeur et le destinataire</td></tr>
+<tr><td>Fiabilité</td><td>offre une garantie de livraison</td></tr>
+<tr><td>Contrôle de flux</td><td>garantit des flux de données à un rythme efficace</td></tr>
+<tr><td>Séquençage</td><td>étiquette de manière unique chaque segment de données transmis</td></tr>
+<tr><td>Détection des erreurs</td><td>détermine si les données ont été endommagées pendant la transmission</td></tr>
+<tr><td>Interface d'application</td><td>communications processus à processus entre applications réseau (client web et serveur web)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Un réseau a besoin de plusieurs protocoles (une <b>suite de protocoles</b>) qui interagissent, chacun avec sa fonction et son format. Une suite peut être structurée en couches, définie par un organisme de normalisation ou développée par un constructeur. Les normes garantissent que les produits de fabricants différents fonctionnent ensemble. Au fil de l'évolution des réseaux et d'Internet, plusieurs suites se sont concurrencées. Organismes cités : IETF (<i>Internet Engineering Task Force</i>), IEEE (<i>Institute of Electrical and Electronics Engineers</i>), ISO (<i>International Organization for Standards</i>).
+
+<h2 id="couches">4. Pourquoi des couches ?</h2>
+
+Un <b>modèle réseau</b> est une représentation du fonctionnement d'un réseau ; le modèle n'est pas le réseau réel. Un modèle en couches :
+
+- aide à la conception d'un protocole ;
+- permet à des produits de fournisseurs différents de fonctionner ensemble ;
+- facilite les changements ;
+- fournit un langage commun pour décrire les fonctionnalités.
+
+Deux modèles sont présentés : le modèle de protocoles TCP/IP et le modèle de référence pour l'interconnexion des systèmes ouverts (OSI), qui indique les opérations à effectuer à chaque couche sans dire comment les mettre en œuvre.
+
+<h2 id="osi">5. Modèle OSI</h2>
+
+<Def titre="Modèle OSI">
+
+Modèle de référence de l'interconnexion des systèmes ouverts (<i>Open Systems Interconnection</i>) de l'ISO : architecture en <b>7 couches</b> (1977). L'objet de chaque couche est d'offrir des services aux couches plus hautes ; chaque couche repose sur la couche inférieure. Chaque couche met en œuvre un <b>protocole</b> : les règles de dialogue entre deux entités homologues.
+
+</Def>
+
+La couche $N$ du système $K$ interagit avec les couches $N-1$ et $N+1$ du <i>même</i> système (par des <b>services</b>) et avec la couche $N$ des systèmes $K-1$ et $K+1$ (par le <b>protocole</b>). Chaque paire de couches voisines est séparée par une <b>interface</b> (interface 6/7, 5/6, ..., 1/2) ; la couche 1 s'appuie sur le médium physique.
+
+<Note titre="Vocabulaire OSI">
+
+- <b>Entité</b> : élément actif d'une couche dans un système, appelé à assurer un fragment de service.
+- <b>Entités homologues (paires)</b> : entités de même couche, de natures identiques, situées dans des systèmes distants, qui communiquent et assurent le même fragment de service.
+- <b>Service</b> de la couche $N$ : ensemble des fonctionnalités de la couche $N$ fournies aux entités de la couche $N+1$ à l'interface de service $N/N+1$.
+
+</Note>
+
+Dans la figure du cours, entre deux équipements terminaux, les couches 4 à 7 dialoguent de bout en bout ; les <b>systèmes intermédiaires</b> ne mettent en jeu que les couches 1 à 3 (réseau, liaison, physique).
+
+<h3 id="osi-couches">Les sept couches</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>N°</th><th>Couche</th><th>Fonctions (diapositives)</th><th>Exemples</th></tr>
+</thead>
+<tbody>
+<tr><td>7</td><td>Application</td><td>donne au processus d'application accès à l'environnement OSI et fournit les services directement utilisables : transfert d'informations, allocation de ressources, intégrité et cohérence des données accédées, synchronisation des applications coopérantes</td><td>FTP (fichiers), SMTP (courrier), HTTP (web)</td></tr>
+<tr><td>6</td><td>Présentation</td><td>format des données : syntaxe et sémantique de l'information, encodage, compression, chiffrement</td><td>liste vide sur la diapositive</td></tr>
+<tr><td>5</td><td>Session</td><td>organisation et synchronisation du dialogue entre utilisateurs (bi ou unidirectionnel) et des échanges de données : points de reprise, retour arrière ; établissement, maintien et libération des connexions</td><td></td></tr>
+<tr><td>4</td><td>Transport</td><td>transfert de données transparent de bout en bout entre entités de session : établissement, maintien et libération de la connexion (mode connecté), multiplexage et démultiplexage, segmentation et réassemblage, contrôle d'erreur, de flux et d'ordre de bout en bout, dépendance du service réseau (QoS)</td><td>TCP, UDP</td></tr>
+<tr><td>3</td><td>Réseau</td><td>relais et amélioration de services entre entités de réseau : établissement, maintien et libération de la liaison entre systèmes ouverts (mode connecté), adressage, routage (statique, dynamique), contrôle de flux, interconnexion de réseaux physiques hétérogènes</td><td>X.25 (mode connecté), IP (mode non connecté)</td></tr>
+<tr><td>2</td><td>Liaison de données</td><td>moyens fonctionnels et procéduraux pour établir, maintenir et libérer les connexions de liaison : mise en trame, transmission des trames en séquence et gestion des acquittements, reconnaissance des frontières de trames envoyées par la couche physique, détection et correction d'erreurs (CRC), contrôle de flux (régulation de trafic)</td><td>HDLC, LLC, MAC</td></tr>
+<tr><td>1</td><td>Physique</td><td>moyens mécaniques, électriques, fonctionnels et procéduraux pour activer, maintenir et désactiver les connexions physiques qui transmettent les bits entre deux entités de liaison : adaptation des signaux au support, génération des signaux électriques et des signaux d'horloge de synchronisation, codage et décodage, détection et indication des coupures du circuit</td><td>X.21 (accès aux réseaux publics) ; jonction, modem, multiplexeurs</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+La couche physique définit principalement les <b>composants physiques</b> (équipements électroniques, supports, connecteurs qui transmettent les signaux représentant les bits) et le <b>codage de ligne</b> : méthode de conversion d'un flux de bits en un code prédéfini, c'est-à-dire un groupement de bits reconnaissable par l'émetteur et le récepteur. Dans un réseau, coder revient à faire varier une tension ou un courant pour représenter les bits 0 et 1 (Manchester, NRZ, 4B/5B, etc.). Elle précise aussi la transmission en bande de base ou en large bande (modulation).
+
+Découpage de la figure « Modèle OSI » : les couches 7, 6, 5 et 4 sont les <b>couches hôte</b>, les couches 3, 2 et 1 sont les <b>couches support</b>. Sur cette figure, la couche réseau est associée à la « détermination du chemin et adressage logique (IP) », la liaison à l'« adressage physique (MAC et LLC) », et le transport aux « connexions de bout en bout et fiabilité ».
+
+<h2 id="pdu">6. Encapsulation et unités de données</h2>
+
+Unités de données de protocole (PDU) selon la couche : <b>données</b> (couches 7, 6, 5), <b>segment</b> (4), <b>paquet</b> (3), <b>trame</b> (2), <b>bits</b> (1).
+
+Dans la figure détaillée du cours, chaque couche ajoute son en-tête à l'unité reçue de la couche supérieure : l'unité de service (SDU) de la couche $N$ est encapsulée dans l'unité de protocole (PDU) de la couche $N$. Noms utilisés : APDU/ASDU (application), PPDU/PSDU (présentation), SPDU/SSDU (session), TPDU/TSDU (transport), NPDU/NSDU (réseau, appelée aussi paquet), LPDU/LSDU (liaison, appelée aussi trame). Au niveau transport, la TSDU est <b>fragmentée</b> en plusieurs TPDU, puis <b>réassemblée</b> à l'arrivée.
+
+<h3 id="segmentation">Segmentation</h3>
+
+Les données de chaque flux sont divisées en unités plus petites et plus faciles à gérer : c'est la <b>segmentation</b>.
+
+- Bénéfices : possibilité d'entrelacer différentes conversations (<b>multiplexage</b>) ; communications plus fiables, grâce à des chemins différents et à la retransmission des seuls morceaux manquants en cas de perte.
+- Inconvénient : complexité accrue (en-têtes, adressage, etc.).
+
+<Methode>
+
+Chiffrer le coût de la segmentation. Pour un message de $n$ octets, une charge utile maximale de $p$ octets par segment et $h$ octets d'en-têtes ajoutés par l'ensemble des couches : nombre de segments $k=\lceil n/p\rceil$, octets émis $n+k\,h$, surcoût relatif $k\,h/n$. En cas de perte d'un segment, seuls $p+h$ octets sont retransmis au lieu de tout le message.
+
+</Methode>
+
+<Note titre="Exemple chiffré (valeurs hypothétiques, hors cours)">
+
+Les diapositives ne donnent aucune taille d'en-tête. Hypothèses posées ici seulement pour illustrer : $n=4000$ octets, $p=1000$ octets, en-têtes de $20+20+18=58$ octets par segment (transport, réseau, liaison).
+
+$$k=\left\lceil \frac{4000}{1000}\right\rceil=4$$
+
+$$\text{octets émis}=4000+4\times 58=4232,\qquad \text{surcoût}=\frac{4\times 58}{4000}=5{,}8\,\%$$
+
+Si un segment est perdu : $1000+58=1058$ octets retransmis, contre $4000+58=4058$ si le message partait d'un seul bloc. Le prix de la segmentation est donc ici $4\times 58-58=174$ octets de plus en émission normale, rattrapés dès qu'une perte survient.
+
+</Note>
 
 <EncapsulationDemo />
 
-<h2 id="tcpip">6. TCP/IP face à OSI</h2>
+<h2 id="tcpip">7. Modèle TCP/IP et comparaison avec OSI</h2>
 
-TCP/IP est un modèle <b>de protocoles</b> à quatre couches : Application (OSI 5 à 7), Transport (4), Internet (3), Accès réseau (1 et 2). OSI est un modèle <b>de référence</b> : il dit quoi faire à chaque couche, pas comment.
+TCP/IP est un modèle <b>de protocoles</b> à quatre couches. OSI est un modèle <b>de référence</b> : il dit quoi faire à chaque couche, pas comment.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Couche TCP/IP</th><th>Rôle (diapositive 36)</th><th>Couches OSI</th></tr>
+</thead>
+<tbody>
+<tr><td>Application</td><td>représente des données pour l'utilisateur, ainsi que du codage et un contrôle du dialogue</td><td>7, 6, 5</td></tr>
+<tr><td>Transport</td><td>prend en charge la communication entre différents équipements à travers divers réseaux</td><td>4</td></tr>
+<tr><td>Internet</td><td>détermine le meilleur chemin à travers le réseau</td><td>3</td></tr>
+<tr><td>Accès réseau</td><td>contrôle les équipements matériels et les supports qui constituent le réseau</td><td>2, 1</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Piege>
+
+Les couches OSI 5, 6 et 7 sont regroupées en une seule couche Application dans TCP/IP, et les couches 1 et 2 en une seule couche Accès réseau. Ne pas confondre « modèle de référence » (OSI : rôles) et « modèle de protocoles » (TCP/IP : protocoles réels). Autre confusion fréquente : la couche $N$ dialogue avec sa paire par un <i>protocole</i> (horizontal), et avec les couches voisines du même système par des <i>services</i> (vertical).
+
+</Piege>
+
+<Piege>
+
+Remarques sur les diapositives. (1) La diapositive 23 note l'interface de service $N/N+1$ « NSAP » ; en normalisation OSI, NSAP désigne le point d'accès au service de la couche réseau, la notation générale étant $(N)$-SAP. (2) La diapositive 8 parle de « trames » trop longues ou trop courtes pour la règle de taille : le terme vaut pour la couche liaison, les autres couches ont leurs propres unités. (3) Sur la diapositive 29, la liste d'exemples de la couche présentation est vide.
+
+</Piege>
+
+<Lacune>
+
+Les diapositives ne détaillent pas : l'algorithme de backoff (loi du délai aléatoire), les performances d'ALOHA ou de CSMA, la liste des protocoles de chaque couche TCP/IP, ni les tailles d'en-têtes et de trames. Aucune formule ni donnée numérique n'y figure ; l'exemple chiffré ci-dessus est donc illustratif.
+
+</Lacune>
 
 <h2 id="quiz">Quiz interactif</h2>
 

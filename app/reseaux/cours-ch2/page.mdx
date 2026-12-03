@@ -31,6 +31,25 @@ Un commutateur reçoit et stocke l'information, contrôle les erreurs (acquittem
 
 Découper en paquets améliore l'usage des liens, la fiabilité, la mémoire nécessaire dans les nœuds, le temps de réponse et l'équité.
 
+Les cellules ATM offrent plusieurs <b>classes de service</b> :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Classe</th><th>Description</th><th>Exemple</th></tr>
+</thead>
+<tbody>
+<tr><td>CBR</td><td><i>Constant Bit Rate</i></td><td>canal T1 ou E1</td></tr>
+<tr><td>RT-VBR</td><td><i>Variable Bit Rate</i>, temps réel</td><td>visioconférence</td></tr>
+<tr><td>NRT-VBR</td><td><i>Variable Bit Rate</i>, hors temps réel</td><td>multimédia</td></tr>
+<tr><td>ABR</td><td><i>Available Bit Rate</i></td><td>transfert de fichiers</td></tr>
+<tr><td>UBR</td><td><i>Unspecified Bit Rate</i></td><td>transfert de fichiers, tâche de fond</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Sur un lien, le CBR occupe une part fixe de la bande, le VBR la part variable au-dessus, et l'ABR ou l'UBR ce qui reste.
+
 <h2 id="delai">3. Pourquoi découper : un calcul</h2>
 
 <Note>
@@ -58,6 +77,54 @@ Le support parle de « temps de propagation » : le calcul porte en réalité su
 <b>Connecté</b> (circuit virtuel, X.25) : établissement (chemin, ressources), transfert sur ce chemin avec acquittements, libération. Chaque nœud connaît son prédécesseur et son successeur. Avantages : routage simple, ordre et arrivée garantis, contrôle de flux. Inconvénients : temps d'établissement, peu souple face aux pannes et à la charge.
 
 <b>Non connecté</b> : aucun circuit ; les paquets sont traités séparément et peuvent suivre des chemins différents. Avantages : souplesse, pas de surcharge d'établissement. Inconvénients : aucune garantie d'arrivée ni d'ordre.
+
+<h2 id="delais">5. Débit et délais</h2>
+
+Le <b>débit</b> binaire $D$ est le nombre de bits émis par seconde sur le support : $D=1/T$ si $T$ est la durée d'un bit (bit/s, kbit/s, Mbit/s, Gbit/s). La transmission n'est pas instantanée : la <b>latence</b> est le temps, retards compris, que mettent les données pour aller d'un point à un autre. Elle se décompose en quatre délais, qui varient avec la taille de l'information, le débit et l'occupation du réseau.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Délai</th><th>Ce que c'est</th><th>Calcul</th></tr>
+</thead>
+<tbody>
+<tr><td>Injection (transmission, émission)</td><td>temps pour mettre tous les bits du message sur le support</td><td>$t_i=\dfrac{\text{taille}}{\text{débit}}=\dfrac{L}{D}$</td></tr>
+<tr><td>Propagation</td><td>temps pour que le signal traverse le support, à une vitesse proche de celle de la lumière</td><td>$t_p=\dfrac{\text{distance}}{\text{vitesse}}$</td></tr>
+<tr><td>Traitement</td><td>exécution des opérations du commutateur : encapsulation, contrôle d'erreurs et de séquence, routage, consultation de tables</td><td>donné par l'énoncé</td></tr>
+<tr><td>Attente</td><td>séjour dans les files d'attente quand le commutateur ou le lien est occupé</td><td>dépend de la charge</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Sur un lien, le <b>délai d'acheminement</b> est la somme du temps de transmission et du temps de propagation. Le premier croît avec la taille du message et décroît avec le débit ; le second ne dépend que de la distance et de la vitesse.
+
+<Note titre="Exercice du cours : trois liens en série">
+
+Un paquet de $12\,000$ bits traverse, de l'hôte au serveur, deux routeurs et trois liens : lien 1 à $1000$ Mbit/s sur $3$ km, lien 2 à $10$ Mbit/s sur $5000$ km, lien 3 à $100$ Mbit/s sur $1$ km. La vitesse de propagation est $3\times10^{8}$ m/s ; on néglige traitement et attente. Chaque routeur recevant le paquet en entier avant de le réémettre (<i>store and forward</i>), les délais de chaque lien s'ajoutent.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Lien</th><th>$t_i=L/D$</th><th>$t_p=d/v$</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>$12\ \mu\text{s}$</td><td>$10\ \mu\text{s}$</td></tr>
+<tr><td>2</td><td>$1200\ \mu\text{s}$</td><td>$16\,666{,}7\ \mu\text{s}$</td></tr>
+<tr><td>3</td><td>$120\ \mu\text{s}$</td><td>$3{,}3\ \mu\text{s}$</td></tr>
+<tr><td><b>Somme</b></td><td>$1{,}332$ ms</td><td>$16{,}680$ ms</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Délai total : $1{,}332+16{,}680=\mathbf{18{,}012}$ ms. Le lien 2, lent et très long, domine, et la propagation seule en représente environ $93\ \%$. Découper le message n'y changerait presque rien : en $12$ paquets de $1000$ bits, le total ne tombe qu'à $17{,}891$ ms, car seul le temps de transmission est réparti sur plusieurs liens (calcul numérique, le lien 2 étant le goulot).
+
+</Note>
+
+<Methode>
+
+Pour chaque lien traversé, calculer $t_i=L/D$ et $t_p=d/v$ ; additionner sur tous les liens (stockage et retransmission) ; ajouter traitement et attente s'ils sont donnés.
+
+</Methode>
 
 <h2 id="quiz">Quiz interactif</h2>
 

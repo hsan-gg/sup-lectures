@@ -25,6 +25,10 @@ export const reseauxCards: Record<string, CardDeck> = {
       { front: r`Mode connecté`, back: r`établir, transférer, libérer` },
       { front: r`Datagramme`, back: r`indépendant, sans garantie` },
       { front: r`ETTD / ETCD`, back: r`terminal / adaptation au support` },
+      { front: r`Délai d'injection (transmission)`, back: r`$t_i=L/D$ : taille du message sur débit du lien` },
+      { front: r`Délai de propagation`, back: r`$t_p=d/v$ : distance sur vitesse du signal, indépendant de la taille` },
+      { front: r`Latence`, back: r`temps total d'un point à un autre : injection, propagation, traitement et attente` },
+      { front: r`Classes de service ATM`, back: r`CBR (E1, T1), RT-VBR (visioconférence), NRT-VBR (multimédia), ABR et UBR (fichiers)` },
     ],
   },
   ar3: {
@@ -76,6 +80,7 @@ export const reseauxCards: Record<string, CardDeck> = {
       { front: r`Trame E1`, back: r`$125$ µs, 32 IT, $2{,}048$ Mbit/s` },
       { front: r`PDH Europe`, back: r`$2, 8, 34, 140$ Mbit/s` },
       { front: r`SDH`, back: r`modules STM-N` },
+      { front: r`STM-1`, back: r`$155{,}52$ Mbit/s : $1$ AUG et son SOH, soit $3\times7\times3=63$ trains à $2$ Mbit/s ; STM-$N$ : $N$ AUG` },
     ],
   },
 };

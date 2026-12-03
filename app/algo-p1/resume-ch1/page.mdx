@@ -1,27 +1,52 @@
 export const metadata = {
   title: "Résumé du chapitre 1 — Notions de base",
-  description: "Choix de la boucle, priorités, conditionnelles. Méthodes, pièges et quiz.",
+  description: "Choix de la boucle, priorités, conditionnelles. Formules, méthodes et pièges.",
 };
 
 # Résumé du chapitre 1 — Notions de base
 
 <p className="sub">Choix de la boucle, priorités, conditionnelles.</p>
 
+<h2 id="formules">À retenir</h2>
+
+- Démarche en sept étapes : comprendre, reformuler, exemples (simple, complexe, limite), concevoir en pseudo-code, choisir la structure de données, implémenter, tester ; bonus : optimiser et documenter.
+- Algorithme : suite finie d'instructions produisant un résultat à partir de données. Variable : nom, type, valeur ; déclarée avant usage. Constante : `Constante pi = 3,14`.
+- Types : entier, réel (un entier est un réel, pas l'inverse), booléen, caractère (code ASCII).
+- Opérateurs : `/` division réelle, `div` quotient entier, `mod` reste ; comparaisons (résultat booléen) ; `et`, `ou`, `non`, `xou` (vrai si exactement un opérande est vrai). Priorité de `*`, `/`, `div`, `mod` sur `+`, `-` : avec $b=12$, $c=8$, $d=4$, `c + b / d` vaut $11$ et `(c + b) / d` vaut $5$.
+- Conditionnelles : réduite, complète, en cascade `Sinon si`. `Selon` : valeurs, listes, intervalles `v4..v7`, `sinon`.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Boucle</th><th>Quand</th></tr>
+</thead>
+<tbody>
+<tr><td>`Pour`</td><td>nombre de tours connu</td></tr>
+<tr><td>`Répéter … Jusqu'à (arrêt)`</td><td>inconnu, au moins un tour</td></tr>
+<tr><td>`Tant que (continuation)`</td><td>inconnu, zéro tour possible</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
 <h2 id="methodes">Méthodes</h2>
 
 1. Nombre de tours connu : `pour` ; inconnu avec au moins un tour : `répéter` ; inconnu avec zéro tour possible : `tant que`.
 2. Initialiser toute variable avant de la lire ou de l'afficher.
 3. `div` et `mod` pour la division entière ; parenthèses pour forcer l'ordre.
-4. `selon` : sélecteur entier, caractère, énumération ou booléen.
+4. `selon` : sélecteur entier, caractère, énumération ou booléen (jamais réel ni chaîne).
+5. Cas du cours : factoriel (`pour`), division avec `répéter … jusqu'à b ≠ 0`, somme d'une liste terminée par $-1$ (`tant que`).
 
 <BoucleDemo />
 
 <h2 id="pieges">Pièges à éviter</h2>
 
-- Écrire une variable non initialisée.
+- Écrire une variable non initialisée (`écrire(y) ; y ← x + 4` est faux).
 - Oublier de traiter la division par zéro.
 - Confondre `répéter … jusqu'à` (condition d'arrêt) et `tant que` (condition de continuation).
+- Affecter `'a'` ou `65.14` à un entier, `"Bonjour"` à un caractère.
 
-<h2 id="quiz">Quiz interactif</h2>
+<Piege>
 
-<Quiz id="al1" />
+Le cours écrit `val ← 5 < 3` comme vrai : `5 < 3` est faux, donc `val` vaut `faux`. Le factoriel déborde aussi le type entier : même en 64 bits non signés, on s'arrête à $20!$.
+
+</Piege>

@@ -11,6 +11,14 @@ export const metadata = {
 
 Pour gérer des élèves (numéro d'ordre, code alphanumérique, nom, date de naissance, moyenne), cinq tableaux parallèles (`NumOrd`, `CodeE`, `NP`, `DateNais`, `Moy`) fonctionnent mais : l'élève est éparpillé sans lien explicite (le programmeur maintient la cohérence des indices), passer un élève à une fonction demande six paramètres, trier impose de trier cinq tableaux en parallèle, ajouter une information oblige à créer un nouveau tableau. Un tableau ne contient que des éléments de même type : il faut un <b>enregistrement</b> (`struct` en C, `record` en Pascal).
 
+Le cours résume la solution « éclatée » par trois critiques : manque de <b>cohésion logique</b> (rien ne lie `NumOrd[3]`, `NP[3]` et `Moy[3]` sauf l'indice $3$), <b>complexité de manipulation</b> (six paramètres pour passer un élève, cinq tableaux à trier en parallèle) et manque de <b>maintenabilité</b> (une nouvelle information, comme l'adresse, impose un sixième tableau et la modification de toutes les fonctions). L'analogie du cours est la fiche d'inscription ou la carte d'identité : un seul document, plusieurs informations de types différents.
+
+<Def titre="Enregistrement">
+
+Structure de données composite qui regroupe un <b>nombre fixe</b> de variables, de types éventuellement différents, appelées <b>champs</b> (ou attributs). C'est un type défini par l'utilisateur.
+
+</Def>
+
 <h2 id="declaration">2. Déclaration et affectation</h2>
 
 ```text
@@ -21,9 +29,74 @@ Type Nom_type = Enregistrement
      Fin Nom_type
 ```
 
-Un champ peut être lui-même un enregistrement défini <b>avant</b> : `Date = Enregistrement jj, mm, aa : entier Fin Date`, puis `DateNais : Date`. Accès : `E.NumOrd ← 1`, `E.DateNais.jj ← 10`. L'affectation `E1 ← E` recopie tous les champs (types identiques) ; une comparaison se fait champ par champ. <b>Lecture et affichage se font champ par champ</b> : `Lire(E)` et `Écrire(E)` sont interdits.
+Un champ peut être lui-même un enregistrement défini <b>avant</b> : `Date = Enregistrement jj, mm, aa : entier Fin Date`, puis `DateNais : Date`. Pour l'élève du cours, la déclaration complète est :
 
-<h2 id="memoire">3. Mémoire et tableaux d'enregistrements</h2>
+```text
+Type
+   Date = Enregistrement
+      jj, mm, aa : entier
+   Fin Date
+   Eleve = Enregistrement
+      NumOrd : entier
+      CodeE : chaîne
+      NP : chaîne
+      DateNais : Date
+      Moy : réel
+   Fin Eleve
+Variable
+   E : Eleve
+```
+
+On accède à un champ par une <b>référence complète</b> : la variable, un point, puis le champ. Accès : `E.NumOrd ← 1`, `E.DateNais.jj ← 10`. L'affectation `E1 ← E` recopie tous les champs (types identiques) ; une comparaison se fait champ par champ. <b>Lecture et affichage se font champ par champ</b> : `Lire(E)` et `Écrire(E)` sont interdits.
+
+Voici l'affectation de la fiche du cours (numéro $1$, code `A10120`, date $10/12/1991$, moyenne $14{,}50$) :
+
+```text
+E.NumOrd ← 1
+E.CodeE ← "A10120"
+E.NP ← "Gabsi Sami"
+E.DateNais.jj ← 10
+E.DateNais.mm ← 12
+E.DateNais.aa ← 1991
+E.Moy ← 14.5
+```
+
+<h2 id="lecture">3. Lecture et affichage</h2>
+
+La lecture et l'affichage d'un enregistrement se font <b>obligatoirement champ par champ</b> : `Lire(Variable.Champ)`, `Écrire(Variable.Champ)`. Pour un champ lui-même enregistrement, on descend jusqu'aux champs simples.
+
+```text
+Procédure SaisirEleve (var E : Eleve)
+Début
+   écrire("Numéro élève :")
+   lire(E.NumOrd)
+   écrire("Code élève :")
+   lire(E.CodeE)
+   écrire("Nom et prénom :")
+   lire(E.NP)
+   écrire("Jour :")
+   lire(E.DateNais.jj)
+   écrire("Mois :")
+   lire(E.DateNais.mm)
+   écrire("Année :")
+   lire(E.DateNais.aa)
+   écrire("Moyenne annuelle :")
+   lire(E.Moy)
+Fin
+
+Procédure AfficherEleve (E : Eleve)
+Début
+   écrire("Numéro élève :", E.NumOrd)
+   écrire("Code élève :", E.CodeE)
+   écrire("Nom et prénom :", E.NP)
+   écrire("Date de naissance :", E.DateNais.jj, "/", E.DateNais.mm, "/", E.DateNais.aa)
+   écrire("Moyenne annuelle :", E.Moy)
+Fin
+```
+
+`SaisirEleve` reçoit `E` par référence (`var`) : sans cela, les champs lus seraient perdus au retour (voir le chapitre 3). `AfficherEleve` reçoit une copie, car il ne fait que lire.
+
+<h2 id="memoire">4. Mémoire et tableaux d'enregistrements</h2>
 
 Les champs occupent des places successives : `@(d.mois) = @d + taille(d.jour)`, `@(d.annee) = @d + taille(d.jour) + taille(d.mois)`. Un <b>tableau d'enregistrements</b> (`Tab = Tableau[1..50] de Eleve`) stocke $N$ fiches ; on y parcourt les éléments comme un tableau simple.
 
@@ -34,7 +107,13 @@ Dans la seconde méthode de déclaration de l'exemple <i>Élève</i>, une diapos
 </Piege>
 
 
-<h2 id="pseudo">4. Algorithmes en pseudo-code</h2>
+<Lacune>
+
+Le cours donne la représentation d'un enregistrement `date` (jour de $1$ à $31$, mois de $1$ à $12$, année de $0$ à $3000$) mais ne chiffre aucune taille en octets. Il ne dit pas non plus si l'on peut comparer deux enregistrements avec `=` (il dit seulement qu'il faut comparer champ par champ), ni comment trier un tableau d'enregistrements.
+
+</Lacune>
+
+<h2 id="pseudo">5. Algorithmes en pseudo-code</h2>
 
 ```text
 Type Eleve = Enregistrement
@@ -54,6 +133,44 @@ Début
    retourner s / N
 Fin
 ```
+
+<h2 id="exemple">6. Exemple entièrement déroulé</h2>
+
+Soit $N = 3$ élèves dans `T`, avec les moyennes $T[1].moyenne = 12$, $T[2].moyenne = 15{,}5$ et $T[3].moyenne = 9{,}5$ (valeurs choisies pour l'illustration). On appelle `MoyenneGenerale(T, 3)`.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>i</th>
+<th>T[i].moyenne</th>
+<th>s</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>s ← 0</td><td></td><td></td><td>0</td></tr>
+<tr><td>Tour 1 : s ← s + T[1].moyenne</td><td>1</td><td>12</td><td>12</td></tr>
+<tr><td>Tour 2 : s ← s + T[2].moyenne</td><td>2</td><td>15,5</td><td>27,5</td></tr>
+<tr><td>Tour 3 : s ← s + T[3].moyenne</td><td>3</td><td>9,5</td><td>37</td></tr>
+<tr><td>retourner s / N</td><td></td><td></td><td>37 / 3 ≈ 12,33</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+On remarque que l'on écrit `T[i].moyenne` : d'abord l'<b>élément</b> du tableau (`T[i]`), qui est un enregistrement, puis son <b>champ</b>. Écrire `T.moyenne[i]` serait faux, car `T` est un tableau et non un enregistrement. Pour une date de naissance, la référence se prolonge : `T[i].DateNais.aa`.
+
+<Methode>
+
+Face à un énoncé qui décrit des entités (élève, livre, produit...) : (1) lister les informations et leur type ; (2) s'il y a des types différents ou des informations qui vont ensemble, les regrouper dans un enregistrement ; (3) définir d'abord les enregistrements imbriqués (`Date` avant `Eleve`) ; (4) s'il y a $N$ entités, déclarer un tableau d'enregistrements ; (5) traiter chaque élément par une boucle et atteindre un champ par `T[i].champ`, jamais par `Lire(T[i])` ou `Écrire(T[i])`.
+
+</Methode>
+
+<Piege>
+
+Les erreurs fréquentes : lire ou afficher un enregistrement en bloc (`Lire(E)` est interdit) ; oublier de définir `Date` avant `Eleve` ; affecter deux enregistrements de structures différentes (`E1 ← E` exige le même type ou la même structure). Dans la fonction `MoyenneGenerale`, si $N = 0$ la division `s / N` est indéfinie : on suppose donc $N \ge 1$ (le cours prend $4 \le N \le 40$). Les diapositives mélangent aussi `Tounsi Sami` (diapo 4) et `Gabsi Sami` (diapo 13) pour la même fiche, `Moy` et `Moyenne` pour le champ de la moyenne, et `Tableau de [1..50]` pour `Tableau[1..50]` : ce sont des variations d'écriture, pas des notions différentes.
+
+</Piege>
 
 <EnregistrementDemo />
 

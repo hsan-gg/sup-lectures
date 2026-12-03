@@ -60,6 +60,28 @@ end process;
 - <b>Agrégation et concaténation :</b> `z <= x & y;`, `(others => '0')` pour tout mettre à $0$.
 - <b>Traitement groupé :</b> `S <= A and B;` opère bit à bit sur tout le vecteur (mêmes tailles).
 
+Quatre écritures équivalentes d'un OU exclusif $C=A\oplus B$ sur $4$ bits (diapositives 36 à 39) :
+
+```vhdl
+-- 1) bit par bit (scalaire)
+C(0) <= A(0) xor B(0);  C(1) <= A(1) xor B(1);
+C(2) <= A(2) xor B(2);  C(3) <= A(3) xor B(3);
+
+-- 2) deux demi-vecteurs
+C(1 downto 0) <= A(1 downto 0) xor B(1 downto 0);
+C(3 downto 2) <= A(3 downto 2) xor B(3 downto 2);
+
+-- 3) groupé
+C <= A xor B;
+
+-- 4) agrégation : signaux intermédiaires D3..D0 (std_logic) puis concaténation
+D3 <= A(3) xor B(3);  D2 <= A(2) xor B(2);
+D1 <= A(1) xor B(1);  D0 <= A(0) xor B(0);
+C  <= D3 & D2 & D1 & D0;
+```
+
+(Non compilé : GHDL indisponible ; le premier code est l'architecture `arch` de `xor_4b_4b_4b`.)
+
 <h2 id="additionneurs">4. Additionneurs 8 bits</h2>
 
 Avec le paquetage `IEEE.NUMERIC_STD`, on convertit les vecteurs en nombres (`unsigned` pour un entier positif, `signed` pour un entier relatif) :
@@ -82,6 +104,8 @@ end A;
 ```
 
 Si l'on additionne `unsigned(A) + unsigned(B)` sans étendre, le résultat reste sur $8$ bits : `x"FF" + x"01"` donne `x"00"`. Pour récupérer le bit de retenue, il faut <b>étendre manuellement les opérandes</b> (concaténer `'0'` à gauche, ou `resize(…, 9)`) : `x"FF" + x"01"` donne alors `"100000000"` (vérifié en simulation).
+
+Variantes de la diapositive 41 à 46 (toujours avec `numeric_std`) : on peut passer par des <b>variables</b> `unsigned` dans un processus `process (A, B)` : `D := UNSIGNED(A); E := UNSIGNED(B); C <= STD_LOGIC_VECTOR(D + E);` (somme sans retenue sur $8$ bits). Avec retenue : `C <= STD_LOGIC_VECTOR(RESIZE(D, 9) + RESIZE(E, 9));` avec `C` sur $9$ bits ; même écriture avec `signed` et `SIGNED(A)`, car `RESIZE` étend le signe. Pour la <b>multiplication</b> : un produit d'opérandes de $P$ et $Q$ bits donne $P+Q$ bits (`C : out std_logic_vector(15 downto 0)` pour $8\times8$) ; pour garder $8$ bits, il faut <b>tronquer à la main</b> : `D : unsigned(15 downto 0); D := UNSIGNED(A) * UNSIGNED(B); C <= STD_LOGIC_VECTOR(D(7 downto 0));`. Le maximum $255\times255=65025$ tient bien sur $16$ bits ($8+8$), pas sur $8$ (non compilé).
 
 <Note>
 
@@ -136,6 +160,10 @@ end A;
 -- instanciation d'une version 6 bits
 X6 : entity work.xor_n generic map (N => 6) port map (xa, xb, xs);
 ```
+
+Autres formes du cours : un <b>`constant`</b> (valeur non modifiable) sert à dimensionner les signaux, par exemple `constant N : integer := 8; signal B : std_logic_vector(N-1 downto 0);`. Un `for … generate` répète une affectation : `GEN_LABEL : for I in 3 downto 0 generate C(2*I+1) <= A(I) nor X; C(2*I) <= B(I) nor X; end generate GEN_LABEL;` (diapositive 50 : $8$ portes NOR à deux entrées avec une entrée commune $X$).
+
+Composant (diapositives 47 et 48) : syntaxe `component nom port (nom : mode type; …); end component;` puis `instance : nom port map (…);`. Exemple du cours : `full_adder` = deux `half_adder` ($H1$ : `a=>in1, b=>in2, sum=>s1, cout=>s3` ; $H2$ : `a=>s1, b=>cin, sum=>result, cout=>s2`) et un `or_2` (`a=>s2, b=>s3, c=>carry`) ; les signaux `s1, s2, s3` sont déclarés avant `begin`.
 
 <h2 id="testbench">7. Test bench</h2>
 

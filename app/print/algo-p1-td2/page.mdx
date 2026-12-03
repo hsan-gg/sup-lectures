@@ -1,0 +1,178 @@
+export const metadata = {
+  title: "TD 2 — Tableaux, matrices, sous-programmes — corrigé",
+  description: "TD 2 d'algorithmique : recherche séquentielle et dichotomique, tris, fusion, matrices, colimaçon, carré magique, avec solutions en pseudo-code.",
+};
+
+
+# TD 2 — Tableaux, matrices, sous-programmes — corrigé
+
+<p className="sub">Neuf exercices sur les tableaux et les matrices (recherches, trois tris, tableau trié, sous-suite, fusion, matrice de Hilbert, colimaçon, carré magique). Le Drive ne contient que l'énoncé : solutions complètes en pseudo-code ci-dessous.</p>
+
+<SolTools />
+
+<h2 id="idees">Idées des solutions</h2>
+
+- <b>Recherche séquentielle :</b> parcourir tant que `i < N` et `T[i] ≠ x` ; au pire $N$ comparaisons.
+- <b>Tri par sélection :</b> à chaque étape, chercher le minimum du reste et l'échanger avec la position courante ; $N-1$ passes.
+- <b>Tri à bulles :</b> comparer et permuter les voisins ; après chaque passage le plus grand est à sa place ; arrêt anticipé si un passage ne permute rien.
+- <b>Tri par insertion :</b> insérer `T[i]` dans la partie triée en décalant les éléments plus grands (tri du joueur de cartes).
+- <b>Est_Trié :</b> `Faux` dès qu'un `T[i] > T[i+1]`. <b>Dichotomie :</b> tableau trié, comparer au milieu et garder la bonne moitié ; au plus $\lfloor\log_2N\rfloor+1$ comparaisons.
+- <b>Sous-suite (ex. 5) :</b> un seul parcours de `T2` en avançant dans `T1` à chaque égalité ; vrai si tout `T1` est consommé. `5 4 9 1 67 0` dans `0 2 5 3 4 10 9 1 6 67 0` : vrai ; `2 3 1 5` : faux.
+- <b>Fusion :</b> deux indices avancent sur `T1` et `T2` ; on recopie le plus petit, puis le reste. <b>Hilbert :</b> $H[i,j]=1/(i+j-1)$ avec des indices de $1$ à $N$ ; matrice MaxMin : maximum et minimum de chaque ligne de $B=[A\ H]$ ($2N$ colonnes).
+- <b>Colimaçon :</b> quatre bornes (haut, bas, gauche, droite) qui se resserrent ; tester `haut ≤ bas` et `gauche ≤ droite` avant les deux derniers côtés (sinon la dernière ligne ou colonne est parcourue deux fois quand la matrice n'a qu'une ligne ou colonne au centre). <b>Carré magique :</b> comparer toutes les sommes de lignes, colonnes, diagonale et antidiagonale à la somme de la première ligne.
+
+<h2 id="pseudo">Solutions en pseudo-code</h2>
+
+```text
+// Ex. 1 : recherche séquentielle
+Fonction Recherche (T : Tab ; N, x : entier) : booléen
+Variable i : entier
+Début
+   i ← 1
+   Tant que (i ≤ N) et alors (T[i] ≠ x) faire i ← i + 1 Fin tant que
+   retourner i ≤ N
+Fin
+
+// Ex. 2 : trois tris
+Procédure TriSelection (var T : Tab ; N : entier)
+Variables i, j, m : entier
+Début
+   Pour i de 1 à N - 1 faire
+      m ← i
+      Pour j de i + 1 à N faire
+         Si T[j] < T[m] Alors m ← j Finsi
+      Fin pour
+      Si m ≠ i Alors échanger(T[i], T[m]) Finsi
+   Fin pour
+Fin
+
+Procédure TriBulles (var T : Tab ; N : entier)
+Variables fin, j : entier ; permute : booléen
+Début
+   fin ← N
+   Répéter
+      permute ← Faux
+      Pour j de 1 à fin - 1 faire
+         Si T[j] > T[j+1] Alors échanger(T[j], T[j+1]) ; permute ← Vrai Finsi
+      Fin pour
+      fin ← fin - 1
+   Jusqu'à (non permute) ou (fin ≤ 1)
+Fin
+
+Procédure TriInsertion (var T : Tab ; N : entier)
+Variables i, j, x : entier
+Début
+   Pour i de 2 à N faire
+      x ← T[i] ; j ← i - 1
+      Tant que (j ≥ 1) et alors (T[j] > x) faire
+         T[j+1] ← T[j] ; j ← j - 1          // décalage
+      Fin tant que
+      T[j+1] ← x
+   Fin pour
+Fin
+
+// Ex. 3
+Fonction Est_Trie (T : Tab ; N : entier) : booléen
+Variable i : entier
+Début
+   Pour i de 1 à N - 1 faire
+      Si T[i] > T[i+1] Alors retourner Faux Finsi
+   Fin pour
+   retourner Vrai
+Fin
+
+// Ex. 4 : T trié
+Fonction Dichotomie (T : Tab ; N, x : entier) : booléen
+Variables g, d, m : entier
+Début
+   g ← 1 ; d ← N
+   Tant que g ≤ d faire
+      m ← (g + d) div 2
+      Si T[m] = x Alors retourner Vrai
+      Sinon Si x < T[m] Alors d ← m - 1
+      Sinon g ← m + 1 Finsi Finsi
+   Fin tant que
+   retourner Faux
+Fin
+
+// Ex. 5 : T1 est-il une sous-suite de T2 ?
+Fonction SousSuite (T1 : Tab ; N1 : entier ; T2 : Tab ; N2 : entier) : booléen
+Variables i, j : entier
+Début
+   i ← 1 ; j ← 1
+   Tant que (i ≤ N1) et (j ≤ N2) faire
+      Si T1[i] = T2[j] Alors i ← i + 1 Finsi
+      j ← j + 1
+   Fin tant que
+   retourner i > N1
+Fin
+
+// Ex. 6 : fusion de deux tableaux triés dans T3
+Procédure Fusion (T1 : Tab ; N1 : entier ; T2 : Tab ; N2 : entier ; var T3 : Tab)
+Variables i, j, k : entier
+Début
+   i ← 1 ; j ← 1
+   Pour k de 1 à N1 + N2 faire
+      Si (j > N2) ou alors ((i ≤ N1) et alors (T1[i] ≤ T2[j])) Alors
+         T3[k] ← T1[i] ; i ← i + 1
+      Sinon
+         T3[k] ← T2[j] ; j ← j + 1
+      Finsi
+   Fin pour
+Fin
+
+// Ex. 7 : B = [A H], puis maximum et minimum de chaque ligne
+Procédure HilbertMaxMin (A : Mat ; N : entier ; var MaxMin : tableau[1..N, 1..2] de réel)
+Variables B : tableau[1..N, 1..2*N] de réel ; i, j : entier
+Début
+   Pour i de 1 à N faire
+      Pour j de 1 à N faire
+         B[i,j] ← A[i,j]
+         B[i,N+j] ← 1 / (i + j - 1)
+      Fin pour
+      MaxMin[i,1] ← B[i,1] ; MaxMin[i,2] ← B[i,1]
+      Pour j de 2 à 2*N faire
+         Si B[i,j] > MaxMin[i,1] Alors MaxMin[i,1] ← B[i,j] Finsi
+         Si B[i,j] < MaxMin[i,2] Alors MaxMin[i,2] ← B[i,j] Finsi
+      Fin pour
+   Fin pour
+Fin
+
+// Ex. 8 : colimaçon d'une matrice m x n
+Procédure Colimacon (m, n : entier ; var T : Mat)
+Variables haut, bas, gauche, droite, k, i, j : entier
+Début
+   haut ← 1 ; bas ← m ; gauche ← 1 ; droite ← n ; k ← 1
+   Tant que (haut ≤ bas) et (gauche ≤ droite) faire
+      Pour j de gauche à droite faire T[haut,j] ← k ; k ← k + 1 Fin pour
+      haut ← haut + 1
+      Pour i de haut à bas faire T[i,droite] ← k ; k ← k + 1 Fin pour
+      droite ← droite - 1
+      Si haut ≤ bas Alors
+         Pour j de droite à gauche pas -1 faire T[bas,j] ← k ; k ← k + 1 Fin pour
+         bas ← bas - 1
+      Finsi
+      Si gauche ≤ droite Alors
+         Pour i de bas à haut pas -1 faire T[i,gauche] ← k ; k ← k + 1 Fin pour
+         gauche ← gauche + 1
+      Finsi
+   Fin tant que
+Fin
+
+// Ex. 9 : carré magique
+Fonction Est_Magique (T : Mat ; N : entier) : booléen
+Variables i, j, ref, l, c, d, ad : entier
+Début
+   ref ← 0 ; d ← 0 ; ad ← 0
+   Pour j de 1 à N faire ref ← ref + T[1,j] Fin pour
+   Pour i de 1 à N faire
+      l ← 0 ; c ← 0
+      Pour j de 1 à N faire l ← l + T[i,j] ; c ← c + T[j,i] Fin pour
+      Si (l ≠ ref) ou (c ≠ ref) Alors retourner Faux Finsi
+      d ← d + T[i,i] ; ad ← ad + T[i, N+1-i]
+   Fin pour
+   retourner (d = ref) et (ad = ref)
+Fin
+```
+
+Résultats sur les exemples : les trois tris donnent `1 2 5 5 10` (tableau de l'énoncé `5 2 1 10 5`) ; `seq(10)=1 seq(7)=0 trie=1 0 dicho(10)=1 dicho(3)=0` ; sous-suite `vrai faux` ; fusion `1 2 3 4 9 10 11` ; `MaxMin : (2, 0.5) (4, 0.333333)` pour $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ ; le colimaçon $4\times7$ reproduit exactement la figure de l'énoncé ; `magique : 1 0` (le carré $\begin{pmatrix}8&1&6\\3&5&7\\4&9&2\end{pmatrix}$ est magique, la grille $1$ à $9$ ne l'est pas).

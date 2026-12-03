@@ -35,6 +35,9 @@ export const metadata = {
 - Un FPGA : blocs logiques, blocs d'E/S, interconnexions programmables, blocs DSP et mémoires.
 - Flot : HDL, synthèse, netlist, mapping, placement, routage, bitstream.
 - Configuration : master (le FPGA charge depuis une mémoire, production) ou slave (chargé de l'extérieur, développement).
+- Coût : l'ASIC a un coût fixe élevé et une pente faible ; le FPGA l'inverse ; le point de croisement monte avec les générations.
+- LUT6 = deux LUT5 plus un multiplexeur ; ALM Altera à plusieurs configurations de LUT ; DSP48 : multiplieur $25\times18$, accumulateur $48$ bits.
+- Flot : simulation fonctionnelle, synthèse, placement, routage, simulation temporelle, configuration ; HardCopy pour passer à l'ASIC.
 
 <h2 id="methodes">Méthodes</h2>
 
@@ -65,8 +68,4 @@ export const metadata = {
 <Ressource type="cours" href="https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/" titre="MIT 6.111 Digital Systems Laboratory">Cours et labos sur FPGA.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="cc6" />
 

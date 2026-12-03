@@ -1,0 +1,316 @@
+export const metadata = {
+  title: "Ch. 2 — Propagation sur une ligne de transmission",
+  description: "Équations des télégraphistes, constante de propagation et impédance caractéristique, câble coaxial et microruban, impédance ramenée, coefficient de réflexion, ROS, puissance, ligne sans pertes (quart d'onde, demi-onde) et mesures.",
+};
+
+# Chapitre 2 — Propagation sur une ligne de transmission
+
+<p className="sub">Hyperfréquences, INDP1, période 1 · d'après la partie 2 du cours de R. Barrak (2025-2026) et les parties I et II du cours de F. Choubani (2023). Tous les exemples numériques ont été recalculés en Python.</p>
+
+<h2 id="quand">1. Quand faut-il parler de propagation ?</h2>
+
+Si la longueur $L$ de l'interconnexion est très inférieure à $\lambda$, le courant est supposé constant le long de la ligne : régime <b>stationnaire</b>, lois de Kirchhoff. Quand $L$ devient comparable à $\lambda$, le courant et la tension <b>varient le long de la ligne</b> : il y a <b>propagation</b>. Critère pratique : si $L<\lambda/20$ à la fréquence la plus élevée, on peut ignorer la propagation ; sinon on doit la modéliser (à $1$ GHz, $\lambda=30$ cm, la limite est $1{,}5$ cm).
+
+Une <b>ligne de transmission</b> est une paire de conducteurs dans un milieu isolant, de section transversale <b>uniforme</b> sur toute la longueur. Sur deux conducteurs, un mode <b>TEM</b> (transverse électrique et magnétique) peut se propager : le champ $E$ se traduit par une tension $V$ entre les deux conducteurs et le champ $H$ par un courant $I$. Exemples : câble coaxial, ligne bifilaire, ligne triplaque (<i>stripline</i>), microruban. Plutôt que les équations de Maxwell, on utilise une <b>approche circuit</b> qui découpe la ligne en tronçons très petits.
+
+<h2 id="modele">2. Modèle et équations des télégraphistes</h2>
+
+Un tronçon de longueur $dx$ est représenté par quatre éléments proportionnels à $dx$ :
+
+- $R\,dx$ : résistance série, pertes ohmiques des conducteurs ;
+- $L\,dx$ : inductance série, flux magnétique créé par les courants ;
+- $C\,dx$ : capacité parallèle entre les deux conducteurs face à face ;
+- $G\,dx$ : conductance parallèle, courant de fuite dans le diélectrique imparfait.
+
+$R$ (en $\Omega$/m), $L$ (H/m), $C$ (F/m) et $G$ (S/m) sont les <b>paramètres primaires</b>. La loi des mailles et la loi des nœuds sur un tronçon donnent les <b>équations des télégraphistes</b> :
+
+$$
+\frac{\partial v}{\partial x}=-R\,i-L\frac{\partial i}{\partial t},\qquad
+\frac{\partial i}{\partial x}=-G\,v-C\frac{\partial v}{\partial t}.
+$$
+
+$R$ et $L$ agissent sur la tension, $G$ et $C$ sur le courant. En éliminant $i$, la tension (comme le courant) obéit à
+
+$$
+\frac{\partial^2 v}{\partial x^2}=LC\frac{\partial^2 v}{\partial t^2}+(RC+GL)\frac{\partial v}{\partial t}+RG\,v .
+$$
+
+Cas particulier de la <b>ligne sans pertes</b> ($R=G=0$) : $\dfrac{\partial^2 v}{\partial x^2}=LC\dfrac{\partial^2 v}{\partial t^2}$, l'équation d'onde classique, de vitesse $1/\sqrt{LC}$.
+
+<h2 id="harmonique">3. Régime harmonique</h2>
+
+Avec $v(x,t)=\operatorname{Re}\big[V(x)e^{j\omega t}\big]$ et de même pour $i$, les équations deviennent $\dfrac{dV}{dx}=-(R+jL\omega)I$ et $\dfrac{dI}{dx}=-(G+jC\omega)V$, d'où
+
+$$
+\frac{d^2V}{dx^2}=\gamma^2V,\qquad \gamma=\sqrt{(R+jL\omega)(G+jC\omega)}=\alpha+j\beta .
+$$
+
+On oriente $x$ du générateur vers la charge, la <b>charge en $x=0$</b>. La solution générale est la somme de deux ondes :
+
+$$
+V(x)=A\,e^{-\gamma x}+B\,e^{\gamma x},\qquad I(x)=\frac{1}{Z_c}\big(A\,e^{-\gamma x}-B\,e^{\gamma x}\big),\qquad Z_c=\sqrt{\frac{R+jL\omega}{G+jC\omega}} .
+$$
+
+- $A\,e^{-\gamma x}$ <b>décroît quand $x$ augmente</b> (du générateur vers la charge) : c'est l'<b>onde incidente</b>, qui se propage dans le sens des $x$ croissants et s'atténue.
+- $B\,e^{\gamma x}$ décroît quand $x$ diminue (de la charge vers le générateur) : c'est l'<b>onde réfléchie</b>, ou rétrograde.
+
+Tension et courant résultent donc de la <b>superposition de deux ondes qui se propagent en sens inverse</b>. Pour exprimer les résultats, on note $d=-x\ge0$ la <b>distance à la charge</b> (le cours écrit $x=-d$) : $V(d)=A\,e^{\gamma d}+B\,e^{-\gamma d}$.
+
+<h2 id="secondaires">4. Paramètres secondaires</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Grandeur</th><th>Définition</th><th>Rôle</th></tr>
+</thead>
+<tbody>
+<tr><td>constante de propagation</td><td>$\gamma=\alpha+j\beta$</td><td>$\alpha=\operatorname{Re}\gamma$ atténuation, $\beta=\operatorname{Im}\gamma$ phase</td></tr>
+<tr><td>constante d'affaiblissement</td><td>$\alpha$ (Np/m ou dB/m)</td><td>l'amplitude décroît en $e^{-\alpha d}$ ; $1$ Np $=8{,}686$ dB</td></tr>
+<tr><td>constante de phase</td><td>$\beta=2\pi/\lambda$ (rad/m)</td><td>sur une longueur d'onde, la phase tourne de $2\pi$</td></tr>
+<tr><td>vitesse de phase</td><td>$v_\varphi=\omega/\beta$</td><td>vitesse d'un point de phase constante</td></tr>
+<tr><td>impédance caractéristique</td><td>$Z_c=|Z_c|e^{j\varphi}$</td><td>rapport tension/courant de l'onde incidente</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Ligne sans pertes</b> ($R=G=0$) : $\alpha=0$, $\beta=\omega\sqrt{LC}$, $v_\varphi=1/\sqrt{LC}$ et $Z_c=\sqrt{L/C}$ est <b>réelle</b>. <b>Faibles pertes</b> ($R\ll L\omega$, $G\ll C\omega$) : $Z_c\approx\sqrt{L/C}$, $\beta\approx\omega\sqrt{LC}$ et
+
+$$
+\alpha\approx\frac12\left(\frac{R}{Z_c}+G\,Z_c\right).
+$$
+
+<Note titre="Exemple vérifié : ligne à faibles pertes">
+
+Une ligne de paramètres $R=0{,}4\ \Omega$/m, $L=250$ nH/m, $G=10^{-4}$ S/m, $C=100$ pF/m à $1$ GHz. Calcul exact : $\gamma=0{,}0065+j\,31{,}416\ \text{m}^{-1}$, $Z_c=50-j\,0{,}002\ \Omega$. Donc $\alpha=0{,}0065$ Np/m $=0{,}0565$ dB/m, $\beta=31{,}42$ rad/m, $\lambda=2\pi/\beta=20$ cm, $v_\varphi=2\times10^{8}$ m/s. Les formules approchées donnent $\alpha=\tfrac12(0{,}4/50+10^{-4}\times50)=0{,}0065$ Np/m et $Z_c=\sqrt{L/C}=50\ \Omega$ : elles suffisent.
+
+</Note>
+
+<h2 id="supports">5. Câble coaxial et ligne microruban</h2>
+
+<b>Câble coaxial</b> : conducteur intérieur de diamètre $d_1$, conducteur extérieur de diamètre $d_2$, diélectrique de permittivité relative $\varepsilon_r$ et de tangente de pertes $\tan\delta$, conducteurs de conductivité $\sigma$. Avec $\mu_0=4\pi\times10^{-7}$ H/m et $\varepsilon_0=10^{-9}/(36\pi)$ F/m :
+
+$$
+L=\frac{\mu_0}{2\pi}\ln\frac{d_2}{d_1},\qquad C=\frac{2\pi\varepsilon_0\varepsilon_r}{\ln(d_2/d_1)},\qquad
+R=\frac{R_s}{\pi}\left(\frac1{d_1}+\frac1{d_2}\right),\qquad G=\omega C\tan\delta,
+$$
+
+avec la résistance de surface $R_s=\sqrt{\pi f\mu_0/\sigma}$ (effet de peau). Sous l'hypothèse des faibles pertes :
+
+$$
+Z_c\approx\frac{60}{\sqrt{\varepsilon_r}}\ln\frac{d_2}{d_1}\ (\Omega),\qquad v=\frac{c}{\sqrt{\varepsilon_r}} .
+$$
+
+<Note titre="Exemples vérifiés">
+
+<b>Dimensionnement.</b> Quel rapport $d_2/d_1$ pour $Z_c=75\ \Omega$ avec du téflon ($\varepsilon_r=2{,}1$) ? $\ln(d_2/d_1)=75\sqrt{2{,}1}/60=1{,}811$, donc $d_2/d_1=6{,}12$ (le cours donne $6{,}1$).
+
+<b>Câble de type RG-58</b> ($d_1=0{,}9$ mm, $d_2=2{,}95$ mm, $\varepsilon_r=2{,}3$) : $L=237$ nH/m, $C=108$ pF/m, $Z_c=47\ \Omega$ (la valeur nominale est $50\ \Omega$), $v=0{,}66\,c$. À $1$ GHz avec du cuivre ($\sigma=5{,}8\times10^{7}$ S/m, $\tan\delta=2\times10^{-4}$) : profondeur de peau $2{,}1\ \mu$m, $R_s=8{,}25$ m$\Omega$, $R=3{,}81\ \Omega$/m, $G=1{,}35\times10^{-4}$ S/m. Atténuation : $\alpha_c=R/(2Z_c)=0{,}35$ dB/m dans les conducteurs et $\alpha_d=GZ_c/2=0{,}028$ dB/m dans le diélectrique, soit $0{,}38$ dB/m. Ce cuivre plein idéal atténue moins qu'un câble réel (brins étamés).
+
+</Note>
+
+<b>Ligne microruban</b> (<i>microstrip</i>) : une bande métallique de largeur $W$ sur un substrat de hauteur $h$, de permittivité $\varepsilon_r$, tangente de pertes $\tan\delta$ et épaisseur de métal $t$. Son atout : on règle $Z_c$ en jouant sur la largeur $W$. La permittivité effective $\varepsilon_{e}$ (entre $1$ et $\varepsilon_r$, car le champ est en partie dans l'air) dépend de $\varepsilon_r$, de $W$ et de $h$. Formules d'analyse (Hammerstad) :
+
+$$
+\frac Wh\le1:\quad Z_c=\frac{60}{\sqrt{\varepsilon_e}}\ln\!\left(\frac{8h}{W}+\frac{W}{4h}\right),\qquad
+\frac Wh\ge1:\quad Z_c=\frac{120\pi}{\sqrt{\varepsilon_e}\left[\frac Wh+1{,}393+0{,}667\ln\!\left(\frac Wh+1{,}444\right)\right]},
+$$
+
+avec $\varepsilon_e=\dfrac{\varepsilon_r+1}{2}+\dfrac{\varepsilon_r-1}{2}\left(1+\dfrac{12h}{W}\right)^{-1/2}$ pour $W/h\ge1$ (pour $W/h\le1$, on ajoute $0{,}04\,(1-W/h)^2$ dans la parenthèse). Exemple vérifié : substrat FR4 ($\varepsilon_r=4{,}4$, $h=1{,}6$ mm). Pour $W=3{,}06$ mm, $\varepsilon_e=3{,}33$ et $Z_c=50{,}2\ \Omega$ ; l'impédance de $50\ \Omega$ est atteinte pour $W=3{,}08$ mm. Une bande plus étroite augmente $Z_c$ ($W=1$ mm : $87\ \Omega$), une bande plus large le diminue ($W=5$ mm : $37\ \Omega$). Les pertes se partagent entre le conducteur (conductivité, épaisseur $t$) et le substrat ($\tan\delta$).
+
+<h2 id="impedance">6. Impédance ramenée et coefficient de réflexion</h2>
+
+Une ligne de longueur $L$, d'impédance caractéristique $Z_c$, est fermée sur une charge $Z_L$ et alimentée par un générateur d'impédance interne $Z_G$. À la charge ($x=0$), $Z_L=Z_c\dfrac{A+B}{A-B}$. L'<b>impédance ramenée</b> à la distance $d$ de la charge vaut
+
+$$
+Z(d)=Z_c\,\frac{Z_L+Z_c\tanh(\gamma d)}{Z_c+Z_L\tanh(\gamma d)}\qquad\text{(retenir cette chaîne : charge}\to\text{ligne}\to\text{impédance d'entrée)}.
+$$
+
+<b>Coefficient de réflexion</b> : rapport de la tension réfléchie à la tension incidente. À la charge et à la distance $d$ :
+
+$$
+\Gamma_L=\frac BA=\frac{Z_L-Z_c}{Z_L+Z_c}=|\Gamma_L|e^{j\theta},\qquad
+\Gamma(d)=\Gamma_L\,e^{-2\gamma d},\qquad Z(d)=Z_c\,\frac{1+\Gamma(d)}{1-\Gamma(d)} .
+$$
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Charge</th><th>$\Gamma_L$</th><th>Impédance d'entrée</th><th>Régime</th></tr>
+</thead>
+<tbody>
+<tr><td>$Z_L=Z_c$ (adaptée)</td><td>$0$</td><td>$Z_c$, quel que soit $d$</td><td>ondes progressives, pas d'onde réfléchie</td></tr>
+<tr><td>court-circuit, $Z_L=0$</td><td>$-1$</td><td>$Z_c\tanh\gamma d$</td><td>réflexion totale, onde réfléchie en opposition de phase</td></tr>
+<tr><td>circuit ouvert, $Z_L=\infty$</td><td>$+1$</td><td>$Z_c\coth\gamma d$</td><td>réflexion totale, onde réfléchie en phase</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Piege>
+
+$\Gamma$ est un nombre <b>complexe</b> : son module est $\le1$ pour une charge passive, sa phase dépend de la nature de la charge. Ne confonds pas $\Gamma_L$ (à la charge) et $\Gamma(d)$ (à la distance $d$) : se déplacer vers le générateur multiplie $\Gamma$ par $e^{-2\gamma d}$, c'est-à-dire <b>retranche</b> $2\beta d$ à sa phase.
+
+</Piege>
+
+<h2 id="sans-pertes">7. Ligne sans pertes</h2>
+
+Pour $R=G=0$, $Z_c$ est réelle, $\gamma=j\beta$ et $\tanh(j\beta d)=j\tan\beta d$ :
+
+$$
+Z(d)=Z_c\,\frac{Z_L+jZ_c\tan\beta d}{Z_c+jZ_L\tan\beta d},\qquad |\Gamma(d)|=|\Gamma_L|\ \text{constant},\qquad Z_{cc}=jZ_c\tan\beta d,\quad Z_{co}=-jZ_c\cot\beta d .
+$$
+
+<b>Ligne quart d'onde</b> ($d=\lambda/4$, $\beta d=\pi/2$) : $Z_{in}=Z_c^{2}/Z_L$. C'est un <b>inverseur d'impédance</b> : une charge réactive donne une entrée réactive de signe contraire, une charge résistive une entrée résistive ; un court-circuit devient un circuit ouvert et inversement. <b>Ligne demi-onde</b> ($d=\lambda/2$) : $Z_{in}=Z_L$ ; elle ramène en un point l'impédance de la charge. Exemples vérifiés avec $Z_c=50\ \Omega$ : $Z_L=100\ \Omega$ donne $Z_{in}=25\ \Omega$ au quart d'onde ; $Z_L=25+j25\ \Omega$ donne $Z_{in}=50-j50\ \Omega$ ; $Z_L=30+j40\ \Omega$ est reproduite à $\lambda/2$.
+
+<h3 id="troncons">Lignes courtes, ouvertes ou court-circuitées</h3>
+
+Une ligne sans pertes fermée sur un court-circuit ou un circuit ouvert se comporte comme une <b>réactance</b> dont la nature dépend de sa longueur $d$ (le comportement se répète tous les $\lambda/2$) :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Longueur</th><th>Court-circuit : $Z_{cc}=jZ_c\tan\beta d$</th><th>Circuit ouvert : $Z_{co}=-jZ_c\cot\beta d$</th></tr>
+</thead>
+<tbody>
+<tr><td>$0<d<\lambda/4$</td><td>inductance, $L_{eq}=\dfrac{Z_c\tan\beta d}{\omega}$</td><td>capacité, $C_{eq}=\dfrac{\tan\beta d}{\omega Z_c}$</td></tr>
+<tr><td>$d=\lambda/4$</td><td>circuit ouvert</td><td>court-circuit</td></tr>
+<tr><td>$\lambda/4<d<\lambda/2$</td><td>capacité</td><td>inductance, $L_{eq}=\dfrac{-Z_c\cot\beta d}{\omega}$</td></tr>
+<tr><td>$d=\lambda/2$</td><td>court-circuit</td><td>circuit ouvert</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Exemples avec $Z_c=50\ \Omega$ : une ligne ouverte de $\lambda/8$ donne $-j50\ \Omega$ (un condensateur) ; une ligne court-circuitée de $15$ cm à $1{,}5$ GHz dans l'air mesure $0{,}75\lambda$ ($\beta d=270^{\circ}$), donc $\tan\beta d$ est infinie : l'entrée est un circuit ouvert.
+
+Pour un <b>tronçon très court</b> ($d\ll\lambda$) chargé par $Z_L$, un développement au premier ordre donne $Z_{in}\simeq Z_L+j\beta d\left(Z_c-\dfrac{Z_L^{2}}{Z_c}\right)$ : l'impédance est presque celle de la charge. Pour $Z_c=50\ \Omega$, $Z_L=20\ \Omega$ et $d=\lambda/25$, le calcul exact donne $Z_{in}=21{,}1+j10{,}7\ \Omega$ à cette limite, et on se rapproche de $20\ \Omega$ quand $d$ diminue : c'est la réponse « environ $20\ \Omega$ » du QCM de rattrapage 2024, la plus proche des quatre propositions. Si $|Z_L|\ll Z_c\beta d$, la ligne se comporte comme une <b>inductance</b> série $Z_c\beta d/\omega$ (l'inductance linéique fois $d$) ; si $|Z_L|\gg Z_c/(\beta d)$, comme une <b>capacité</b> en parallèle (la capacité linéique fois $d$).
+
+<h3 id="onde-stationnaire">Onde stationnaire et ROS</h3>
+
+Le module de la tension, normalisé par $|A|$, est $|V(d)|/|A|=\big|1+\Gamma_Le^{-2j\beta d}\big|=\sqrt{1+|\Gamma_L|^2+2|\Gamma_L|\cos(\theta-2\beta d)}$.
+
+- Les <b>maxima</b> de tension (minima de courant) sont aux $d$ tels que $\theta-2\beta d=2k\pi$ ; les <b>minima</b> (maxima de courant), pour $\theta-2\beta d=(2k+1)\pi$.
+- Deux extrema de même nature sont espacés de $\lambda/2$ ; un maximum et un minimum voisins, de $\lambda/4$.
+- Premier maximum : $d_{max}=\theta\lambda/(4\pi)$ (ajouter $\lambda/2$ si $\theta<0$) ; premier minimum : $d_{min}=d_{max}\pm\lambda/4$.
+
+Le <b>rapport d'onde stationnaire</b> mesure la désadaptation :
+
+$$
+\text{ROS}=s=\frac{V_{max}}{V_{min}}=\frac{1+|\Gamma_L|}{1-|\Gamma_L|},\qquad |\Gamma_L|=\frac{s-1}{s+1},\qquad 1\le s\le\infty .
+$$
+
+Quand $s$ est voisin de $1$, le régime est proche des ondes progressives ; pour $s>1$ il y a désadaptation et régime d'<b>ondes stationnaires</b>. À un maximum de tension, l'impédance ramenée est <b>réelle</b> et vaut $s\,Z_c$ ; à un minimum, elle vaut $Z_c/s$.
+
+<h2 id="puissance">8. Puissance sur la ligne</h2>
+
+Pour une ligne sans pertes, la puissance moyenne transportée est la même en tout point : $P=\dfrac{|A|^2}{2Z_c}\big(1-|\Gamma_L|^2\big)$ (amplitudes crêtes). On distingue la puissance <b>incidente</b> $P_i=|A|^2/(2Z_c)$, la puissance <b>réfléchie</b> $P_r=|\Gamma_L|^2P_i$ et la puissance <b>délivrée à la charge</b> $P_L=P_i-P_r=(1-|\Gamma_L|^2)P_i$. Si $\Gamma_L=0$, toute la puissance est délivrée à la charge ; si $|\Gamma_L|=1$, aucune.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Mesure</th><th>Définition</th><th>Remarque</th></tr>
+</thead>
+<tbody>
+<tr><td>perte de retour (<i>return loss</i>)</td><td>$RL=-20\log|\Gamma_L|$ (dB)</td><td>positive ; le cours l'appelle « pertes par réflexion », écrite $-10\log|\Gamma|^2$</td></tr>
+<tr><td>perte de désadaptation</td><td>$ML=-10\log(1-|\Gamma_L|^2)$ (dB)</td><td>puissance perdue pour la charge, par rapport à une charge adaptée</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Note titre="Exemple vérifié : Zc = 50 Ω, ZL = 100 + j50 Ω">
+
+$\Gamma_L=\dfrac{50+j50}{150+j50}=0{,}447\,e^{j26{,}6^{\circ}}$, donc $s=\dfrac{1+0{,}447}{1-0{,}447}=2{,}62$, $RL=6{,}99$ dB, $|\Gamma_L|^2=0{,}2$ et $ML=0{,}97$ dB. Avec une onde incidente de $10$ V crête, $P_i=100/(2\times50)=1$ W, $P_r=0{,}2$ W et $P_L=0{,}8$ W. Premier maximum à $d=\dfrac{26{,}57^{\circ}}{720^{\circ}}\lambda=0{,}0369\lambda$ où $Z=s\,Z_c=130{,}9\ \Omega$ ; premier minimum à $0{,}2869\lambda$ où $Z=Z_c/s=19{,}1\ \Omega$. À $d=0{,}3\lambda$, $Z_{in}=19{,}2+j\,3{,}5\ \Omega$.
+
+</Note>
+
+<h3 id="pertes-charge">Ligne à pertes fermée sur une charge désadaptée</h3>
+
+Pour une ligne à faibles pertes de longueur $\ell$, l'atténuation dans un sens est $A=\alpha\ell$ en dB (avec $\alpha$ en Np/m : $A=8{,}686\,\alpha\ell$, et la puissance est multipliée par $e^{-2\alpha\ell}$). Exemples : $0{,}2$ Np/m sur $5$ m font $1$ Np, donc il reste $e^{-2}=13{,}5\ \%$ de la puissance ; $0{,}23$ Np/m sur $1$ m font $2{,}0$ dB.
+
+<Methode>
+
+Les niveaux se suivent en dBm, du générateur vers la charge : (1) puissance incidente en bout de ligne $P_{inc}=P_{in}-A$ ; (2) puissance réfléchie par la charge $P_{ref}=P_{inc}+20\log|\Gamma_L|$ ; (3) puissance délivrée à la charge $P_L=P_{inc}+10\log\left(1-|\Gamma_L|^{2}\right)$ ; (4) la puissance réfléchie revient à l'entrée atténuée de $A$ : la perte de retour vue de l'entrée vaut $RL+2A$, si bien que la ligne <b>masque</b> la désadaptation.
+
+</Methode>
+
+<Note titre="Exemples d'examen vérifiés">
+
+<b>DS 2020, question 6</b> ($Z_0=50\ \Omega$, $\ell=10$ m, $\alpha=0{,}09$ dB/m, $Z_L=70+j60\ \Omega$, générateur de $20$ dBm) : $A=0{,}9$ dB, $P_{inc}=19{,}1$ dBm ; $|\Gamma_L|=0{,}471$, donc $1-|\Gamma_L|^{2}=0{,}778$ et $P_L=19{,}1-1{,}09=18{,}0$ dBm. <b>Examen 2022, question 5</b> ($\alpha=0{,}9$ dB/m, $\ell=5$ m, $Z_L=40+j30\ \Omega$, $0$ dBm injecté) : $A=4{,}5$ dB, $P_{inc}=-4{,}5$ dBm, $|\Gamma_L|=1/3$, d'où $P_{ref}=-4{,}5-9{,}54=-14{,}0$ dBm à la charge (et $-18{,}5$ dBm à l'entrée de la ligne). <b>Examen 2025, question 6</b> ($\alpha=0{,}1$ Np/m, $\ell=10$ m, charge adaptée) : $A=8{,}686\times0{,}1\times10=8{,}7$ dB, donc $0$ dBm devient $-8{,}7$ dBm.
+
+</Note>
+
+<Piege titre="Examen 2022, question 5 : coquille du corrigé">
+
+Le corrigé écrit « $10\log\left(1-|\Gamma_L|^{2}\right)=-9{,}5$ dB » : c'est $10\log|\Gamma_L|^{2}=-9{,}54$ dB qui vaut $-9{,}5$ dB. Le terme $10\log\left(1-|\Gamma_L|^{2}\right)=-0{,}51$ dB sert à la puissance délivrée à la charge ($-5{,}0$ dBm). La réponse officielle, $-14$ dBm, est juste.
+
+</Piege>
+
+<Piege>
+
+Le ROS est un rapport de tensions $\ge1$, pas un nombre en dB, et il vaut $1$ pour une ligne adaptée (pas $0$). Dans le cours, le <b>taux d'onde stationnaire</b> (TOS) vaut $1/s\le1$ ; certains textes appellent TOS ce que nous appelons ROS : lis la définition de l'énoncé.
+
+</Piege>
+
+<h2 id="mesures">9. Mesures sur les lignes</h2>
+
+<b>Ligne fendue</b> (<i>slotted line</i>). On déplace le long de la ligne un voltmètre muni d'un détecteur, à travers une fente longitudinale du coaxial, et on relève la valeur efficace de la tension.
+
+1. La distance entre deux minima consécutifs vaut $\lambda/2$ : elle donne $\beta=2\pi/\lambda$.
+2. Le rapport $V_{max}/V_{min}$ donne le ROS, donc $|\Gamma_L|$ ; la position $d_{min}$ du premier minimum près de la charge donne la phase : $\theta=2\beta d_{min}-\pi$. On en déduit $Z_L$.
+3. L'amplitude de plusieurs maxima consécutifs donne l'atténuation $\alpha$ (avec une charge étalon, on obtient aussi $Z_c$).
+
+<Note titre="Exemple vérifié">
+
+Ligne $50\ \Omega$ : $s=2$ et premier minimum à $\lambda/8$ de la charge. Alors $|\Gamma_L|=\tfrac13$, $\theta=2\cdot\tfrac{2\pi}{\lambda}\cdot\tfrac{\lambda}{8}-\pi=-\tfrac{\pi}{2}$, $\Gamma_L=-j/3$ et $Z_L=50\,\dfrac{1-j/3}{1+j/3}=40-j30\ \Omega$ : par exemple une résistance de $40\ \Omega$ en série avec un condensateur de $5{,}3$ pF à $1$ GHz.
+
+</Note>
+
+<b>Pont d'impédance</b>. On mesure l'impédance ramenée par une portion de ligne chargée successivement par un court-circuit ($Z_{cc}=Z_c\tanh\gamma l$) puis par un circuit ouvert ($Z_{co}=Z_c\coth\gamma l$). Alors
+
+$$
+Z_c=\sqrt{Z_{cc}Z_{co}},\qquad \tanh\gamma l=\sqrt{\frac{Z_{cc}}{Z_{co}}},\qquad \gamma=\frac{1}{l}\operatorname{arctanh}\sqrt{\frac{Z_{cc}}{Z_{co}}} .
+$$
+
+Exemple : une ligne de $50\ \Omega$ longue de $\lambda/8$ donne $Z_{cc}=j50\ \Omega$ et $Z_{co}=-j50\ \Omega$ ; on retrouve $Z_c=50\ \Omega$ et $\tanh\gamma l=j$, soit $\beta l=45^{\circ}$. L'argument de l'$\operatorname{arctanh}$ n'est connu qu'à $j\pi$ près : la longueur n'est déterminée qu'à $\lambda/2$ près.
+
+<Note titre="Deux exemples d'examen vérifiés">
+
+<b>Examen 2024, questions 11 et 12</b> : ligne de $6{,}5$ cm à $1$ GHz, $Z_{cc}=-j100\ \Omega$ et $Z_{co}=j20\ \Omega$. Alors $Z_c=\sqrt{Z_{cc}Z_{co}}=\sqrt{2000}=44{,}7\ \Omega$ et $\tan\beta l=Z_{cc}/(jZ_c)=-2{,}236$, donc $\beta l=114{,}1^{\circ}$ (on suppose $l<\lambda/2$). On en tire $\lambda=6{,}5\times360/114{,}1=20{,}5$ cm, puis $\varepsilon_r=(c/f\lambda)^{2}=2{,}14$. <b>Examen principal 2020, question 3</b> : ligne téléphonique de $7$ km à $3$ kHz, $Z_{cc}=j294\ \Omega$ et $Z_{co}=-j1224\ \Omega$ : $Z_c=600\ \Omega$, $\beta l=26{,}1^{\circ}$, $\lambda=96{,}5$ km, et avec $\lambda_0=c/f=100$ km, $\varepsilon_r=(100/96{,}5)^{2}=1{,}07$.
+
+</Note>
+
+<Methode>
+
+Pour un problème « ligne sur charge » : (1) calculer $\lambda=v/f$ et $\beta d=2\pi d/\lambda$ en radians ; (2) $\Gamma_L=(Z_L-Z_c)/(Z_L+Z_c)$, puis $s$ et $RL$ ; (3) $Z_{in}$ par la formule de l'impédance ramenée, ou $\Gamma(d)=\Gamma_Le^{-2j\beta d}$ puis $Z=Z_c(1+\Gamma)/(1-\Gamma)$ ; (4) positions de $V_{max}$ et $V_{min}$ avec $\theta$ ; (5) puissances $P_i$, $P_r$, $P_L$ ; (6) vérifier : $|\Gamma|$ constant le long de la ligne, $Z_{max}=sZ_c$, $Z_{min}=Z_c/s$.
+
+</Methode>
+
+<Piege>
+
+Erreurs fréquentes : calculer $\tan\beta d$ avec $\beta d$ en degrés dans une calculatrice réglée en radians ; utiliser $\lambda$ du vide au lieu de $\lambda=v/f$ dans la ligne ; oublier que $d$ se compte <b>de la charge vers le générateur</b> ; confondre le ROS avec $|\Gamma|$.
+
+</Piege>
+
+<Ressources>
+
+<Ressource type="livre" titre="D. M. Pozar, Microwave Engineering, 3e édition, Wiley India, 2009 (chapitre 2)">Référence citée par le cours pour les lignes de transmission.</Ressource>
+
+<Ressource type="simulation" href="https://sbizet.alwaysdata.net/sn/ros/swr_anim.html" titre="Animation sur les ondes stationnaires">Visualiser l'onde stationnaire selon la charge (lien du cours, testé).</Ressource>
+
+</Ressources>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="hf2" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="hf2" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/hf/cours-chap-2.pdf" titre="Cours de R. Barrak, partie 2 (23 pages)" />
+
+<PdfDoc src="/pdf/p1/hf/cours-choubani-2023-p2.pdf" titre="Cours de F. Choubani 2023, partie 2 : propagation sur les lignes (14 pages)" />

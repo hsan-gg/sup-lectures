@@ -5,11 +5,11 @@ export const metadata = {
 
 # Chapitre 7 — Les pointeurs
 
-<p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1), période 2, chapitre 7. Texte rédigé d'après la version 2024-2025 (diapositives lues par OCR) ; le PDF joint en bas de page est la version 2025-2026 du Drive, plus récente : le texte n'a pas encore été confronté à elle, le PDF fait foi.</p>
+<p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1), période 2, chapitre 7. Texte confronté à la version 2025-2026 du cours (joint en bas de page) : les tableaux sont indexés à partir de $1$, donc $T[i]$ est `(T+i-1)^`. Les algorithmes sont en pseudo-code, non exécutés.</p>
 
 <h2 id="adresse">1. Adresse et pointeur</h2>
 
-La mémoire centrale est découpée en octets repérés par une <b>adresse</b> (notée en hexadécimal, `0x3fffd10`). Déclarer une variable, c'est donner un nom à une zone définie par sa <b>position</b> (adresse de son premier octet) et sa <b>taille</b>. Un <b>pointeur</b> est une variable qui contient l'adresse d'une autre variable ; il permet d'accéder directement à la mémoire, sans nommer l'entité visée.
+La mémoire centrale est découpée en octets repérés par une <b>adresse</b> (notée en hexadécimal, `0x3fffd10`). Déclarer une variable, c'est donner un nom à une zone définie par sa <b>position</b> (adresse de son premier octet) et sa <b>taille</b>. Un <b>pointeur</b> est une variable qui contient l'adresse d'une autre variable ; il permet d'accéder directement à la mémoire, sans nommer l'entité visée. Un pointeur et un nom de variable donnent tous deux accès à un emplacement mémoire, mais le nom d'une variable reste **toujours lié à la même adresse**, alors qu'un pointeur peut **pointer sur différentes adresses**.
 
 Intérêts : manipuler des adresses, passer des paramètres par référence (sans copier de grandes quantités de données), allouer et libérer dynamiquement, bâtir des structures comme les listes, les arbres et les graphes, créer des tableaux dynamiques.
 
@@ -50,11 +50,109 @@ Les variables déclarées (pile ou data) ont un nom, une portée, et sont créé
 
 <h2 id="allocation">4. Allocation dynamique</h2>
 
-`Allouer(px)` réserve dans le tas un objet du type pointé et place son adresse dans `px` (`Nil` s'il n'y a plus de mémoire) ; elle <b>n'initialise pas</b> la valeur : `px^ ← 123` l'affecte. `Libérer(px)` rend la zone ; ne pas libérer sature la mémoire et peut faire planter le programme ; accéder à une zone libérée est une erreur.
+`Allouer(px)` réserve dans le tas un objet du type pointé et place son adresse dans `px` (`Nil` s'il n'y a plus de mémoire) ; elle <b>n'initialise pas</b> la valeur : `px^ ← 123` l'affecte. `Libérer(px)` rend la zone ; ne pas libérer sature la mémoire et peut faire planter le programme. Le cours interdit de :
+
+- libérer un pointeur de valeur `Nil` ;
+- libérer une zone déjà libérée ;
+- accéder à une zone libérée ;
+- libérer de la mémoire allouée automatiquement par le compilateur (une variable nommée, déclarée).
 
 <h2 id="arithmetique">5. Arithmétique, tableaux, enregistrements</h2>
 
-Ajouter $k$ à un pointeur le fait avancer de $k$ éléments (de $k\times$ la taille du type), pas de $k$ octets. Un nom de tableau correspond à l'adresse de son premier élément, d'où `T[i]` $\equiv$ `*(T + i)`. Un pointeur peut aussi désigner un enregistrement (`p^.champ`), ce qui prépare les listes chaînées.
+Les seules opérations arithmétiques valides sur des pointeurs sont : ajouter un entier à un pointeur, lui en soustraire un (le résultat est un pointeur de même type) et soustraire deux pointeurs de même type (le résultat est un entier). Si `p` pointe sur un objet de type `X` et `i` est entier, `p + i` désigne l'adresse de `p` incrémentée de $i\times$ la taille de `X` : avec des entiers de $2$ octets, `p + 3` avance de $6$ octets, pas de $3$.
+
+En algorithmique, un tableau `T : tableau [1..9] d'entier` est un <b>pointeur constant</b> dont la valeur est l'adresse de son premier élément. Les indices commençant à $1$ :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Écriture</th><th>Désigne</th></tr>
+</thead>
+<tbody>
+<tr><td>`T`</td><td>l'adresse de `T[1]`</td></tr>
+<tr><td>`T^` (ou `*T`)</td><td>la valeur de `T[1]`</td></tr>
+<tr><td>`(T+1)^`</td><td>la valeur de `T[2]`</td></tr>
+<tr><td>`(T+i-1)^`</td><td>la valeur de `T[i]`</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Piege>
+
+En C, les indices commencent à $0$ et `T[i]` vaut `*(T + i)` ; dans le cours d'algorithmique (indices à partir de $1$), c'est `(T + i - 1)^`. Écrire `(T + i)^` pour `T[i]` est un décalage d'une case.
+
+</Piege>
+
+Un pointeur peut aussi parcourir le tableau : `Pour p de T à T+n-1`, `p^` est l'élément courant et `p - T + 1` son indice. On écrit `Allouer(T, n)` pour un tableau dynamique de $n$ éléments (la syntaxe dépend du langage).
+
+<h3 id="positifs">Exercice du cours : copier les éléments positifs d'un tableau</h3>
+
+Copier les éléments positifs (ou nuls) d'un tableau `t` de $n$ entiers dans un tableau `pos`, sans puis avec pointeurs.
+
+```text
+Algorithme positifs_sans_pointeurs
+Variables
+   t, pos : tableau [1..10] d'entier
+   n, n2, i : entier
+Début
+   Répéter
+      écrire("donner la taille") ; lire(n)
+   Jusqu'à 1 <= n <= 10
+   Pour i de 1 à n faire
+      écrire("donner t[", i, "]") ; lire(t[i])
+   Fin pour
+   n2 ← 0
+   Pour i de 1 à n faire
+      si t[i] >= 0 alors
+         n2 ← n2 + 1
+         pos[n2] ← t[i]
+      Fin si
+   Fin pour
+   Pour i de 1 à n2 faire
+      écrire("pos[", i, "]=", pos[i])
+   Fin pour
+Fin
+```
+
+```text
+Algorithme positifs_avec_pointeurs
+Variables
+   t, pos : ^entier                 // tableaux dynamiques
+   p1, p2, p3 : ^entier
+   n : entier
+Début
+   Répéter
+      écrire("donner la taille") ; lire(n)
+   Jusqu'à 1 <= n <= 10
+   Allouer(t, n) ; Allouer(pos, n)
+   Pour p1 de t à t+n-1 faire
+      écrire("donner t[", p1 - t + 1, "]") ; lire(p1^)
+   Fin pour
+   p2 ← pos                         // prochaine case libre de pos
+   Pour p1 de t à t+n-1 faire
+      si p1^ >= 0 alors
+         p2^ ← p1^
+         p2 ← p2 + 1
+      Fin si
+   Fin pour
+   Pour p3 de pos à p2-1 faire
+      écrire("pos[", p3 - pos + 1, "]=", p3^)
+   Fin pour
+   Libérer(t) ; Libérer(pos)
+Fin
+```
+
+Pour $t=(3,-1,0,5,-2)$, les deux versions affichent $pos=(3,0,5)$ ; la différence `p2 - pos` donne le nombre d'éléments copiés ($3$).
+
+<Piege>
+
+La solution des diapositives écrit `Allouer(T, N)` et `Libérer(T)` alors que `T` y est déclaré comme tableau statique (on ne libère pas une variable nommée) et que la taille s'appelle `n` ; `pos` n'y est jamais alloué. La version ci-dessus déclare des tableaux dynamiques et les alloue tous les deux.
+
+</Piege>
+
+<h3 id="pointeur-enreg">Pointeur sur enregistrement</h3>
+
+Avec `Type Personne = enregistrement nom : chaine ; num : entier fin Personne`, `pers : personne` et `pointpers : ^personne`, on écrit `pointpers ← @pers` ; on accède aux champs par `pointpers^.nom` ou, de façon équivalente, `pointpers→nom` : `pointpers→num ← 12345` modifie `pers.num`. Les deux notations `^.` et `→` sont interchangeables.
 
 <h2 id="exemple">6. Exemple complet</h2>
 
@@ -96,24 +194,22 @@ Résultats : `écrire(p^)` affiche `3` ; après `Echanger(x, y)`, `x` vaut `8` e
 
 </Piege>
 
+<Piege>
+
+L'exemple des diapositives (`x ← 124` ; `Allouer(p)` ; `p ← @x` ; `p^ ← p^ + 1` ; `Libérer(p)`) affiche bien $125$, mais il cumule deux erreurs : après `p ← @x`, la zone allouée dans le tas n'est plus désignée par aucun pointeur (<b>fuite mémoire</b>), et `Libérer(p)` libère alors l'adresse d'une variable nommée, ce que le cours interdit. Un programme correct libère la zone du tas <b>avant</b> de réaffecter `p`, ou n'alloue pas.
+
+</Piege>
+
 
 <h2 id="quiz">Quiz interactif</h2>
 
-<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+<p className="sub">Dix questions : rappel, compréhension, application, une question charnière. Réponds avant de lire l'explication.</p>
 
 <Quiz id="al7" />
 
 <h2 id="flashcards">Flashcards</h2>
 
 <Flashcards id="al7" />
-
-<h2 id="drive">Documents du Drive</h2>
-
-<Ressources>
-
-<Ressource type="cours" href="/pdf/algo/p2/chap7-pointeurs.pdf" titre="Cours : chapitre 7, les pointeurs (32 pages)" />
-
-</Ressources>
 
 {/* support:debut */}
 

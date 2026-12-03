@@ -1,0 +1,80 @@
+export const metadata = {
+  title: "Résumé du chapitre 1 — Introduction aux hyperfréquences",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens et quiz du chapitre 1 : bandes, longueur d'onde, décibels et dBm.",
+};
+
+# Résumé du chapitre 1 — Introduction aux hyperfréquences
+
+<p className="sub">Ce chapitre donne les outils de calcul de tout le module : longueur d'onde, décibels, dBm et néper. Les questions de décibels reviennent presque à chaque examen, souvent glissées dans un exercice de lignes.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Notion</th>
+<th>À retenir</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Domaine des hyperfréquences</td><td>$300$ MHz à $300$ GHz, soit $\lambda=1$ m à $1$ mm dans le vide</td></tr>
+<tr><td>Bandes IEEE (GHz)</td><td>L $1$–$2$ ; S $2$–$4$ ; C $4$–$8$ ; X $8$–$12$ ; Ku $12$–$18$ ; K $18$–$26{,}5$ ; Ka $26{,}5$–$40$</td></tr>
+<tr><td>Longueur d'onde</td><td>$\lambda=c/f$ dans le vide ; $\lambda=\dfrac{c}{f\sqrt{\varepsilon_r}}$ dans un diélectrique</td></tr>
+<tr><td>Discret ou réparti ?</td><td>on ignore la propagation si la longueur est inférieure à $\lambda/20$ ; sinon, ligne de transmission</td></tr>
+<tr><td>Décibel</td><td>$G_{dB}=10\log_{10}(P_2/P_1)$ en puissance, $20\log_{10}(U_2/U_1)$ en tension</td></tr>
+<tr><td>dBm, dBW</td><td>$P_{dBm}=10\log_{10}(P/1\ \text{mW})$ ; $0$ dBm $=1$ mW ; $30$ dBm $=1$ W ; $P_{dBW}=P_{dBm}-30$</td></tr>
+<tr><td>Repères</td><td>$\times2\leftrightarrow+3$ dB ; $\times10\leftrightarrow+10$ dB ; $\times100\leftrightarrow+20$ dB</td></tr>
+<tr><td>Tension en dB$\mu$V</td><td>$U_{dB\mu V}=P_{dBm}+90+10\log_{10}R$, soit $P_{dBm}+107$ sur $50\ \Omega$</td></tr>
+<tr><td>Néper</td><td>$1$ Np $=8{,}686$ dB ; la puissance est multipliée par $e^{-2\alpha d}$</td></tr>
+<tr><td>Capacité d'un canal</td><td>$C=B\log_2(1+\text{SNR})$</td></tr>
+<tr><td>Gammes</td><td>UHF $300$ MHz–$3$ GHz ; SHF $3$–$30$ GHz ; EHF $30$–$300$ GHz ; bandes U $40$–$60$, V $50$–$75$, W $75$–$110$ GHz</td></tr>
+<tr><td>Supports guidés</td><td>coaxial (large bande, blindé) ; microruban (planaire, atténuation la plus forte) ; guide d'ondes (atténuation très faible, dimension $\propto\lambda$) ; fibre (dizaines de km sans amplification)</td></tr>
+<tr><td>Guide rectangulaire</td><td>propage au-dessus de $f_c=c/(2a)$ : $a=50$ cm à $300$ MHz ; $22{,}86$ mm coupe à $6{,}56$ GHz (bande X)</td></tr>
+<tr><td>Radar</td><td>$f_D=2vf_0/c$ ; $10$ GHz, $100$ km/h : $1{,}85$ kHz</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Longueur d'onde :</b> diviser la vitesse dans le milieu par la fréquence ($v=c/\sqrt{\varepsilon_r}$ dans un câble ou sur une ligne microruban) ; un quart d'onde mesure $\lambda/4$.
+2. <b>Niveau en dBm :</b> convertir la puissance en mW, puis $10\log_{10}$ ; dans l'autre sens, $P=10^{P_{dBm}/10}$ mW.
+3. <b>Bilan de puissance :</b> partir du niveau d'entrée en dBm, <b>ajouter les gains</b> et <b>soustraire les pertes</b> en dB, étage par étage ; ne reconvertir en watts qu'à la fin.
+4. <b>Atténuation d'un câble :</b> $A_{dB}=\alpha_{dB/m}\times\ell$ ; si $\alpha$ est en Np/m, $A_{dB}=8{,}686\,\alpha\ell$ et la fraction de puissance restante est $e^{-2\alpha\ell}$.
+5. <b>Discret ou réparti :</b> comparer la plus grande dimension du circuit à $\lambda/20$ à la fréquence la plus élevée du signal ; câble de $1$ m : discret à $1$ MHz ($\lambda=300$ m), réparti à $1$ GHz ($\lambda=30$ cm, seuil $1{,}5$ cm).
+6. <b>Chaîne en cascade :</b> exemples du cours : $-20$ dBm moins $19$ dB/$100$ m sur $10$ m donne $-21{,}9$ dBm ; $1$ W $=30$ dBm dans un amplificateur de $19$ dB ressort à $49$ dBm (et non $49$ dBW $=79$ dBm).
+
+<h2 id="astuces">Astuces</h2>
+
+- Décomposer en facteurs $2$ et $10$ : $200$ mW $=2\times100$ mW $\to3+20=23$ dBm.
+- Une tension doublée fait $+6$ dB, une puissance doublée $+3$ dB.
+- $0{,}23$ Np/m sur $1$ m valent presque exactement $2$ dB : $0{,}23\times8{,}686=2{,}0$.
+- $\lambda=30$ cm à $1$ GHz dans l'air : à retenir pour estimer toutes les longueurs.
+- Hautes fréquences : avantages (miniaturisation, bandes larges, antennes petites, résolution radar, débits) ; difficultés (pertes de propagation, tolérances de fabrication). Les ondes longues voyagent plus loin et contournent mieux les obstacles ; les ondes courtes portent plus de données.
+- Sur $75\ \Omega$ : $U_{dB\mu V}=P_{dBm}+108{,}75$.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- On ne somme pas des dBm : deux sources de $0$ dBm donnent $3$ dBm, pas $0$.
+- Facteur $10$ pour une puissance, facteur $20$ pour une tension : un gain de $20$ dB multiplie la puissance par $100$ mais la tension par $10$ seulement.
+- dBm et dBW diffèrent de $30$ dB : $1$ W vaut $30$ dBm, mais $0$ dBW.
+- Pour un amplificateur de $30$ dB, $|S_{21}|=31{,}6$ en amplitude, et $1000$ en puissance.
+- La longueur d'onde du vide n'est pas celle d'une ligne : diviser par $\sqrt{\varepsilon_r}$.
+- Le cours donne $60$ kHz pour un canal de radio FM ; la règle de Carson donne $2(75+15)=180$ kHz : c'est un ordre de grandeur, pas une valeur de calcul.
+- Les diapositives donnent deux définitions voisines : hyperfréquences ($300$ MHz–$300$ GHz) et micro-ondes ($1$–$300$ GHz) ; les bandes U et V se chevauchent de $10$ GHz dans le tableau IEEE. Retenir $300$ MHz–$300$ GHz.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="hf" themes={["db"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/D%C3%A9cibel" titre="Wikipédia, Décibel">Définitions, décibel de puissance et de tension, dBm, dBW.</Ressource>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Micro-onde" titre="Wikipédia, Micro-onde">Spectre, bandes de fréquences et applications.</Ressource>
+
+</Ressources>
+

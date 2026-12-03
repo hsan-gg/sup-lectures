@@ -12,6 +12,8 @@ export const metadata = {
 - Graphe $G=(S,A)$ : orienté (arcs) ou non (arêtes) ; étiqueté (sommets), valué (arcs) ; ordre : nombre de sommets.
 - Orienté : degré $=d^++d^-$ ; isolé : degré $0$ ; pendant : degré $1$.
 - Matrice d'adjacence (symétrique si non orienté, coûteuse en mémoire) ou listes d'adjacence (flexibles).
+- Orienté : matrice d'adjacence (ligne $i$ : $d^+$, colonne $i$ : $d^-$) ; matrice d'incidence : $+1$ au départ de l'arc, $-1$ à son arrivée ; listes d'incidence (successeurs).
+- Chemin ou chaîne ; circuit (orienté) ou cycle (non orienté) ; connexe, complet, simple.
 - Couleurs : blanc, gris, noir. <b>File</b> : parcours en largeur ; <b>pile</b> ou récursivité : profondeur.
 - <b>Dijkstra</b> (coûts positifs) : fixer le gris de distance minimale, relâcher : si $d[v]>d[u]+c(u,v)$ alors $d[v]\leftarrow d[u]+c(u,v)$.
 
@@ -19,8 +21,10 @@ export const metadata = {
 
 1. Non orienté : matrice symétrique ; degré $=$ somme de la ligne ; arêtes $=$ entrées à $1$ divisées par $2$.
 2. BFS (file) : distances en arêtes ; DFS (pile ou récursif) : numérotation.
-3. Couleurs : blanc, gris, noir.
-4. Dijkstra : gris de $d$ minimal, relâcher, noircir ; coûts positifs.
+3. Plus court chemin en arêtes : BFS depuis $s_0$ avec distances $\delta$ et tableau des pères $\pi$, puis remonter $\pi$ depuis la cible (`π[s] = null` et $s\ne s_0$ : inaccessible).
+4. DFS : un successeur **gris** rencontré prouve un circuit (orienté) ; la numérotation se fait au passage au noir, en relançant depuis chaque sommet blanc.
+5. Opérations sur les listes d'adjacence : ajouter une arête = insérer chaque extrémité dans les voisins de l'autre ; supprimer un sommet = le retirer de la liste des sommets et des voisins de ses voisins.
+6. Dijkstra (section issue du cours 2024-2025) : gris de $d$ minimal, relâcher, noircir ; coûts positifs.
 
 {/* anim:debut */}
 
@@ -33,6 +37,8 @@ export const metadata = {
 - Dijkstra avec un coût négatif.
 - Parcours sans marquage : boucle infinie dans un circuit.
 - Matrice pour un grand graphe creux.
+- Pseudo-code itératif du DFS de la diapositive 103 : il ne remet pas le sommet dans la pile et oublie des voisins (voir le cours).
+- Conclure à un circuit sur un successeur **noir** : seul un successeur gris en prouve un.
 
 <h2 id="ressources">Pour aller plus loin</h2>
 
@@ -47,8 +53,4 @@ export const metadata = {
 <Ressource type="cours" href="https://algs4.cs.princeton.edu/44sp/" titre="Princeton Algorithms 4.4, Shortest Paths">Plus courts chemins (anglais).</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="al11" />
 

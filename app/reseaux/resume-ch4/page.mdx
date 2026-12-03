@@ -1,16 +1,26 @@
 export const metadata = {
   title: "Résumé du chapitre 4 — Contrôle d'erreur et de flux",
-  description: "Méthodes, pièges et quiz : contrôle d'erreur et de flux.",
+  description: "L'essentiel, méthodes et pièges : types d'erreurs, parité, CRC, flux, fenêtre d'anticipation, HDLC.",
 };
 
 # Résumé du chapitre 4 — Contrôle d'erreur et de flux
 
+<h2 id="essentiel">L'essentiel</h2>
+
+- <b>Quatre erreurs</b> : transmission (code détecteur, correction ou retransmission), perte (absence d'ACK, rupture de séquence), duplication (numéro déjà vu : détruire), mauvaise insertion (erreur de routage : détruire et réémettre).
+- <b>Redondance</b> : rendement $m/(m+k)$ ; répétition double $0{,}5$ (détecte, ne corrige pas), triple $1/3$ (vote majoritaire).
+- <b>Parité</b> : VRC détecte un nombre impair d'erreurs ; VRC + LRC localise une erreur unique ; quatre erreurs en rectangle passent.
+- <b>CRC</b> : $G$ de degré $k$ ; HDLC $x^{16}+x^{12}+x^5+1$, Ethernet degré $32$.
+- <b>Flux</b> : envoyer et attendre ($\eta=1/(1+2a)$) ou fenêtre d'anticipation ($\eta=\min(1,W/(1+2a))$) ; numéros modulo $2^n$ ; rejet total (pas de tampon, lien mal utilisé) ou sélectif (tampons, moins de réémissions).
+- <b>HDLC</b> : fanion $01111110$, adresse, commande (I, S, U), données, FCS sur 16 bits ; insertion d'un 0 après cinq 1. S : RR 00, RNR 10, REJ 01, SREJ 11 ; U : SABM, DISC, UA, DM, FRMR.
+
 <h2 id="methodes">Méthodes</h2>
 
-1. CRC : ajouter autant de zéros que le degré de G, diviser par OU exclusif, coller le reste.
-2. VRC + LRC : repérer la ligne et la colonne fautives.
-3. Efficacité : calculer $a=t_p/t_t$ puis $W/(1+2a)$.
-4. Rejet total ou sélectif : comparer retransmissions et tampons.
+1. CRC : ajouter autant de zéros que le degré de $G$, diviser par OU exclusif, coller le reste. Exemples : $110111$ avec $111$ : reste $11$, émis $11011111$ ; $1101011011$ avec $10011$ : reste $1110$, émis $11010110111110$ (reste de réception $0000$).
+2. VRC + LRC : repérer la ligne et la colonne fautives, inverser leur intersection.
+3. Efficacité : calculer $a=t_p/t_t$ puis $W/(1+2a)$. Exemple : $a=5$ : $9{,}1\ \%$ avec $W=1$, $36{,}4\ \%$ avec $W=4$ ; $W\ge11$ pour saturer.
+4. Rejet total ou sélectif : trame 2 erronée sur $0$ à $5$ : $4$ trames réémises contre $1$.
+5. Bit stuffing HDLC : $011111110$ devient $0111110110$.
 
 <CrcDemo />
 
@@ -19,10 +29,8 @@ export const metadata = {
 <h2 id="pieges">Pièges à éviter</h2>
 
 - Soustraire avec retenue dans la division CRC : c'est un OU exclusif.
-- Ajouter k+1 zéros au lieu de k.
+- Ajouter $k+1$ zéros au lieu de $k$.
 - Croire qu'un reste nul garantit l'absence d'erreur.
 - Croire que la parité détecte deux erreurs sur le même caractère.
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="ar4" />
+- Confondre RNR (suspend, la connexion reste ouverte) et DISC (ferme), ou REJ (à partir de $N(R)$) et SREJ (la seule trame $N(R)$).
+- Oublier que $N(R)$ désigne la trame attendue : toutes celles de numéro inférieur sont acquittées.

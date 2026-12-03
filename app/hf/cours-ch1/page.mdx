@@ -1,0 +1,219 @@
+export const metadata = {
+  title: "Ch. 1 — Introduction aux hyperfréquences",
+  description: "Ondes et spectre, domaine des hyperfréquences et bandes IEEE, systèmes discrets ou répartis, bande passante, décibels et dBm, supports de transmission.",
+};
+
+# Chapitre 1 — Introduction aux hyperfréquences
+
+<p className="sub">Hyperfréquences, INDP1, période 1 · d'après la partie 1 du cours de R. Barrak (2025-2026) et le cours de F. Choubani (2023). Les longueurs d'onde, les décibels et les ordres de grandeur ont été recalculés.</p>
+
+<h2 id="pourquoi">1. Pourquoi les hyperfréquences ?</h2>
+
+Les hyperfréquences sont au cœur de nombreux systèmes modernes : téléphonie mobile, Wi-Fi, liaisons satellites, radars, imagerie, four à micro-ondes, électronique de la voiture. Une chaîne de communication radio s'organise ainsi :
+
+1. <b>traitement du signal</b> : l'information (voix, données, image, vidéo) est codée puis convertie en numérique, puis <b>modulée</b> ;
+2. <b>dispositifs RF</b> : ils portent le signal modulé jusqu'à l'antenne et le reçoivent à l'autre bout ;
+3. <b>canal radio</b> ;
+4. à la réception, la <b>démodulation</b>, la conversion numérique-analogique et le décodage restituent l'information.
+
+Les dispositifs RF, objet de ce cours, comprennent des <b>supports de transmission</b> (câbles coaxiaux, guides d'ondes, lignes microruban), des <b>circuits passifs</b> (filtres, déphaseurs, coupleurs) et des <b>circuits actifs</b> (amplificateurs, mélangeurs, oscillateurs).
+
+<Note titre="Objectifs du module">
+
+À la fin du cours, on sait caractériser la propagation sur une ligne (chapitre 2), lire l'abaque de Smith (chapitre 3), concevoir une adaptation d'impédance pour transférer un maximum de puissance (chapitre 4) et décrire un composant par ses paramètres $S$, mesurés à l'analyseur de réseaux (chapitre 5). Le module compte 21 h (15 h de cours, 6 h de TD) ; la note combine 30 % de contrôle continu et 70 % d'examen.
+
+</Note>
+
+<h2 id="ondes">2. Ondes et spectre électromagnétique</h2>
+
+Une <b>onde</b> transporte de l'énergie <b>sans déplacement de matière</b>. Les ondes <b>mécaniques</b> (vagues, son, ondes sismiques) ont besoin d'un milieu matériel ; les ondes <b>électromagnétiques</b> (radio, lumière, rayons X) se propagent aussi dans le vide et transportent de l'information. Une onde sinusoïdale est décrite par son amplitude, sa fréquence $f=1/T$ et sa <b>longueur d'onde</b> :
+
+$$
+\lambda=\frac{v}{f}\qquad(v=c\approx3\times10^{8}\ \text{m/s dans le vide}).
+$$
+
+Dans un milieu de permittivité relative $\varepsilon_r$, la vitesse devient $v=c/\sqrt{\varepsilon_r}$ et la longueur d'onde diminue d'autant (câble coaxial, circuit imprimé).
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Rayonnement</th><th>Longueur d'onde</th><th>Fréquence</th><th>Exemple d'usage</th></tr>
+</thead>
+<tbody>
+<tr><td>Rayons gamma</td><td>$<10$ pm</td><td>$>30$ EHz</td><td>transitions nucléaires</td></tr>
+<tr><td>Rayons X</td><td>10 pm à 10 nm</td><td>30 PHz à 30 EHz</td><td>radiographie</td></tr>
+<tr><td>Ultraviolets</td><td>10 nm à 390 nm</td><td>770 THz à 30 PHz</td><td>soleil</td></tr>
+<tr><td>Visible</td><td>390 nm à 780 nm</td><td>380 à 770 THz</td><td>couleurs de l'arc-en-ciel</td></tr>
+<tr><td>Infrarouges</td><td>780 nm à 1 mm</td><td>300 GHz à 380 THz</td><td>chaleur des objets</td></tr>
+<tr><td>Micro-ondes</td><td>1 mm à 30 cm</td><td>1 GHz à 300 GHz</td><td>communication sans fil</td></tr>
+<tr><td>Ondes radio</td><td>$>30$ cm</td><td>$<1$ GHz</td><td>radio, télévision</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Préfixes : kilo $10^{3}$, méga $10^{6}$, giga $10^{9}$, téra $10^{12}$, péta $10^{15}$, exa $10^{18}$ ; milli $10^{-3}$, micro $10^{-6}$, nano $10^{-9}$, pico $10^{-12}$, femto $10^{-15}$.
+
+<h2 id="domaine">3. Le domaine des hyperfréquences</h2>
+
+Le terme <b>hyperfréquences</b> désigne la bande de <b>300 MHz à 300 GHz</b>, soit des longueurs d'onde dans le vide de <b>1 m à 1 mm</b>. On la découpe par décades :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Gamme</th><th>Fréquences</th><th>Longueurs d'onde</th></tr>
+</thead>
+<tbody>
+<tr><td>UHF (<i>Ultra High Frequency</i>)</td><td>300 MHz à 3 GHz</td><td>1 m à 10 cm</td></tr>
+<tr><td>SHF (<i>Super High Frequency</i>)</td><td>3 à 30 GHz</td><td>10 cm à 1 cm</td></tr>
+<tr><td>EHF (<i>Extremely High Frequency</i>)</td><td>30 à 300 GHz</td><td>1 cm à 1 mm</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le découpage plus fin de l'IEEE en <b>bandes</b> lettrées est à connaître :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Bande</th><th>L</th><th>S</th><th>C</th><th>X</th><th>Ku</th><th>K</th><th>Ka</th><th>U</th><th>V</th><th>W</th></tr>
+</thead>
+<tbody>
+<tr><td>GHz</td><td>1–2</td><td>2–4</td><td>4–8</td><td>8–12</td><td>12–18</td><td>18–26,5</td><td>26,5–40</td><td>40–60</td><td>50–75</td><td>75–110</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Piege>
+
+Les diapositives donnent deux définitions voisines : « hyperfréquences » = 300 MHz à 300 GHz (page « Hyperfréquences ») et « micro-ondes » = 1 GHz à 300 GHz (tableau du spectre). Elles se recouvrent sans se contredire vraiment : pour ce cours, les hyperfréquences vont de 300 MHz à 300 GHz. De même, les bandes U (40–60 GHz) et V (50–75 GHz) du tableau IEEE se chevauchent de 10 GHz ; le cours les donne telles quelles.
+
+</Piege>
+
+<h2 id="repartis">4. Systèmes discrets ou répartis ?</h2>
+
+Tout dépend de la <b>longueur d'onde</b> : « ni petit ni grand », notre repère est $\lambda$.
+
+- Aux basses fréquences, $\lambda\gg$ dimensions du circuit : le courant parcourt les fils sans délai, la tension et le courant <b>ne dépendent pas de la position</b> ; les lois de Kirchhoff s'appliquent à des composants <b>discrets</b> ($R$, $L$, $C$).
+- En RF et micro-ondes, $\lambda$ est de l'ordre des dimensions ou plus petite : la tension <b>dépend de la position</b>, on parle de composants <b>répartis</b> ; il faut des lignes de transmission, adaptées à leur impédance caractéristique $Z_c$ pour limiter les réflexions.
+
+Exemple vérifié (câble de $1$ m) : à $1$ MHz, $\lambda=300$ m, le câble est un composant discret ; à $1$ GHz, $\lambda=30$ cm, il est réparti. Un critère pratique, utilisé au chapitre 2 : on peut ignorer la propagation si la longueur de l'interconnexion est inférieure à $\lambda/20$ à la fréquence la plus élevée du signal, soit $1{,}5$ cm à $1$ GHz.
+
+<h2 id="bande-passante">5. Bande passante et canaux</h2>
+
+La <b>bande passante</b> mesure l'étendue de fréquences occupée par un signal ou utilisée par un système. La <b>fréquence porteuse</b> est autre chose : c'est la fréquence centrale sur laquelle l'information est modulée.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Système</th><th>Plage de fréquences</th><th>Bande d'un canal (cours)</th></tr>
+</thead>
+<tbody>
+<tr><td>Radio AM</td><td>540 à 1610 kHz</td><td>environ 10 kHz</td></tr>
+<tr><td>Radio FM</td><td>87,5 à 108 MHz</td><td>environ 60 kHz</td></tr>
+<tr><td>Télévision UHF</td><td>470 à 830 MHz</td><td>environ 10 MHz</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Une plus grande bande passante permet des débits plus élevés (la capacité d'un canal est $C=B\log_2(1+\text{SNR})$), mais <b>le spectre est limité</b> et partagé : d'où les canaux et l'attribution de bandes.
+
+<Piege>
+
+Pour la radio FM, la règle de Carson donne $B\approx2(\Delta f+f_m)=2(75+15)=180$ kHz (excursion $75$ kHz, audio jusqu'à $15$ kHz), et non $60$ kHz : le chiffre du cours est un ordre de grandeur à ne pas utiliser comme valeur de calcul.
+
+</Piege>
+
+<h2 id="puissance">6. Puissance et décibels</h2>
+
+En hyperfréquences, on exprime les puissances en <b>décibels</b>, qui couvrent de très grandes et de très petites valeurs.
+
+<Def titre="Décibel, dBm, dBW">
+
+Le <b>dB</b> est un rapport sans dimension : $G_{dB}=10\log_{10}\dfrac{P_2}{P_1}$. Le <b>dBm</b> est un niveau absolu par rapport à $1$ mW : $P_{dBm}=10\log_{10}\dfrac{P}{1\ \text{mW}}$ ; le <b>dBW</b> est référencé à $1$ W. Pour une tension : $U_{dBV}=20\log_{10}\dfrac{U}{1\ \text{V}}$.
+
+</Def>
+
+À retenir : $0$ dBm $=1$ mW ; puissance $\times2$ $\Rightarrow$ $+3$ dB ; $\div2$ $\Rightarrow$ $-3$ dB ; $\times10$ $\Rightarrow$ $+10$ dB ; $\div10$ $\Rightarrow$ $-10$ dB. $30$ dBm $=1$ W et $P_{dBW}=P_{dBm}-30$.
+
+Exemples vérifiés : $100$ W $=100\,000$ mW $\to10\log_{10}(10^{5})=50$ dBm ; $20$ dBm $=100$ mW ; $-30$ dBm $=1\ \mu$W.
+
+Les gains en dB d'étages en cascade <b>s'ajoutent</b> : quatre étages qui doublent chacun la puissance donnent $4\times3\simeq12$ dB (facteur $16$). Une atténuation linéique se multiplie par la longueur : $19$ dB/$100$ m sur $10$ m font $1{,}9$ dB, donc $-20$ dBm devient $-21{,}9$ dBm ; $1$ W $=30$ dBm dans un amplificateur de $19$ dB ressort à $49$ dBm (et non $49$ dBW, qui vaudrait $79$ dBm). Pour une tension efficace $U$ sur une résistance $R$, $U_{dB\mu V}=P_{dBm}+90+10\log_{10}R$ : cela fait $P_{dBm}+107$ dB sur $50\ \Omega$ ($+108{,}75$ dB sur $75\ \Omega$).
+
+<Piege>
+
+On ne <b>somme pas</b> des niveaux en dBm : deux sources de $0$ dBm ($1$ mW chacune) donnent $2$ mW, soit $10\log_{10}2=3$ dBm, pas $0$ dBm ni $0+0$. On additionne les puissances en watts, ou on ajoute des <b>gains</b> en dB à un niveau en dBm.
+
+</Piege>
+
+<Piege>
+
+Le facteur est $10$ pour une puissance et $20$ pour une tension (ou un courant, sur une impédance fixe). Un gain de $20$ dB multiplie la puissance par $100$ mais la tension par $10$ seulement.
+
+</Piege>
+
+<h2 id="frequences-elevees">7. Pourquoi utiliser des fréquences élevées ?</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Avantages</th><th>Difficultés</th></tr>
+</thead>
+<tbody>
+<tr><td>longueurs d'onde courtes : miniaturisation, ciblage précis</td><td>pertes de propagation : atténuation atmosphérique et pertes diélectriques plus fortes</td></tr>
+<tr><td>bandes passantes plus larges : plus de capacité</td><td>composants limités, géométrie critique : fabrication de haute précision, tolérances très faibles</td></tr>
+<tr><td>antennes plus petites : intégration compacte</td><td></td></tr>
+<tr><td>détection haute résolution (radar, imagerie)</td><td></td></tr>
+<tr><td>débits élevés (5G, satellites)</td><td></td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Trois propriétés à retenir : les ondes <b>longues</b> voyagent plus loin (les pertes de parcours augmentent avec la fréquence) ; les ondes longues <b>contournent</b> mieux les obstacles ; les ondes <b>courtes</b> peuvent transporter plus de données (la bande de $1$ GHz à $1$ THz est $999$ fois plus large que celle de $0$ à $1$ GHz).
+
+<h2 id="supports">8. Supports de transmission</h2>
+
+On distingue la propagation dans l'<b>espace libre</b> (support immatériel : aucun guide solide, on rayonne avec des antennes) et la propagation <b>guidée</b> (supports matériels).
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Support</th><th>Structure</th><th>À retenir</th></tr>
+</thead>
+<tbody>
+<tr><td>Câble coaxial</td><td>âme centrale et tresse extérieure, concentriques (même axe)</td><td>très répandu, large bande, bien blindé</td></tr>
+<tr><td>Ligne microruban</td><td>bande métallique sur un substrat diélectrique plan (circuit imprimé)</td><td>technologie planaire, facile à intégrer ; atténuation la plus forte (pertes dans le diélectrique et le métal)</td></tr>
+<tr><td>Guide d'ondes</td><td>tube métallique creux</td><td>dimension proportionnelle à $\lambda$ ; atténuation très faible ; impraticable aux basses fréquences</td></tr>
+<tr><td>Fibre optique</td><td>guide diélectrique</td><td>atténuation extrêmement faible : plusieurs dizaines de kilomètres sans amplification</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Exemple vérifié : un guide rectangulaire de grand côté $a$ ne propage qu'au-dessus de $f_c=c/(2a)$, soit $a=\lambda/2$ à la coupure. À $300$ MHz, $\lambda=1$ m : il faudrait $a=50$ cm, d'où des guides impraticables ; un guide normalisé de $22{,}86$ mm de large coupe à $6{,}56$ GHz et sert en bande X ($8$ à $12$ GHz).
+
+<b>Applications.</b> Pour porter de l'information, on module l'<b>amplitude</b> (AM), la <b>fréquence</b> (FM) ou la <b>phase</b> d'une porteuse. Les bandes <b>ISM</b> (industrielles, scientifiques et médicales), définies par l'UIT, servent aux usages domestiques comme le Wi-Fi ou le four à micro-ondes ($2{,}4$ GHz) ; le <b>GSM</b> des mobiles occupe des bandes à $900$ et $1800$ MHz. Un <b>radar</b> émet un signal qui rebondit sur la cible : le <b>décalage de fréquence</b> entre l'onde émise et l'onde reçue est proportionnel à la vitesse de la cible ($f_D=2vf_0/c$ ; à $10$ GHz, une cible à $100$ km/h donne $1{,}85$ kHz).
+
+<h2 id="demo">9. Démonstration pratique du cours</h2>
+
+Un émetteur radio simple : un générateur RF chargé par une antenne patch émet à $1{,}8$ GHz un signal de $1$ kHz modulé en amplitude ; un récepteur, antenne patch reliée à un analyseur de spectre, démodule en amplitude. La manipulation met en jeu la fréquence porteuse, la puissance, la bande passante occupée, les supports de transmission et les applications.
+
+<Lacune>
+
+La classe inversée (5 groupes, 5 missions de 5 minutes) n'a pas de support de réponse sur le Drive : les thèmes sont la fréquence, le câble qui n'est plus un simple fil (chapitre 2), la bande passante, le choix du support (section 8) et la puissance RF (section 6).
+
+</Lacune>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="hf1" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Définitions et repères du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="hf1" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/hf/cours-chap-1.pdf" titre="Cours de R. Barrak, partie 1 (21 pages)" />

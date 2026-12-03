@@ -1,0 +1,154 @@
+export const metadata = {
+  title: "Atelier 5 — Détecteur de séquence 101 (Moore et Mealy) — corrigé",
+  description: "Les cinq ateliers de VHDL (Vivado, carte Basys 3) avec leurs solutions complètes en code VHDL coloré : demi-additionneur, additionneur 4 bits et multiplieur, bascule D, registres et compteur, décodeurs, détecteur de séquence. Toutes les solutions ont été simulées avec GHDL.",
+};
+
+
+# Atelier 5 — Détecteur de séquence 101 (Moore et Mealy) — corrigé
+
+<p className="sub">Cinq ateliers sur l'environnement Vivado de Xilinx et la carte de test Basys 3 (FPGA `xc7a35tcpg236-1`). Les sujets sont ceux du Drive ; <b>les solutions ci-dessous sont les miennes</b> : chaque fichier est donné en entier, a été compilé et simulé avec GHDL (VHDL-2008) avec un banc de test qui vérifie les sorties par `assert`. Ce ne sont pas des corrigés officiels. La synthèse, le brochage et la programmation de la carte ne sont pas testables ici.</p>
+
+<SolTools />
+
+<Note>
+
+Dans Vivado, créez un fichier « design source » par entité et un fichier « simulation source » par banc de test, avec le même nom que l'entité. VHDL ne distingue pas les majuscules des minuscules : `Half_ADD` et `half_add` sont la même entité. Les fichiers lus par les bancs de test (`input_file.txt`) se placent dans le dossier de simulation du projet (`….sim/sim_1/behav/xsim`).
+
+</Note>
+
+Les entrées du sujet : `din` (flux), `reset`, `CLK` ; sortie `dout` à $1$ si la séquence $101$ est détectée. Mealy : 3 états, sortie fonction de l'état et de l'entrée ; Moore : 4 états, sortie fonction de l'état. Le banc de test crée l'horloge, la remise à zéro et le flux dans trois processus, comme le demande le sujet, et vérifie que les deux machines détectent <b>4</b> occurrences dans le flux du cours (`001101100101010100`).
+
+<b>Fichier</b> `det_mealy.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- détecteur de la séquence 101 : machine de Mealy (3 états)
+entity det_mealy is
+  port (CLK, RESET, din : in  std_logic;
+        dout            : out std_logic);
+end det_mealy;
+
+architecture Behavioral of det_mealy is
+  type etat is (A, B, C);               -- A : rien, B : « 1 », C : « 10 »
+  signal e : etat := A;
+begin
+  process (CLK)
+  begin
+    if rising_edge(CLK) then
+      if RESET = '1' then
+        e <= A;
+      else
+        case e is
+          when A => if din = '1' then e <= B; else e <= A; end if;
+          when B => if din = '1' then e <= B; else e <= C; end if;
+          when C => if din = '1' then e <= B; else e <= A; end if;
+        end case;
+      end if;
+    end if;
+  end process;
+  -- Mealy : la sortie dépend de l'état ET de l'entrée
+  dout <= '1' when (e = C and din = '1') else '0';
+end Behavioral;
+```
+
+<b>Fichier</b> `det_moore.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- détecteur de la séquence 101 : machine de Moore (4 états)
+entity det_moore is
+  port (CLK, RESET, din : in  std_logic;
+        dout            : out std_logic);
+end det_moore;
+
+architecture Behavioral of det_moore is
+  type etat is (A, B, C, D);            -- D : séquence 101 détectée
+  signal e : etat := A;
+begin
+  process (CLK)
+  begin
+    if rising_edge(CLK) then
+      if RESET = '1' then
+        e <= A;
+      else
+        case e is
+          when A => if din = '1' then e <= B; else e <= A; end if;
+          when B => if din = '1' then e <= B; else e <= C; end if;
+          when C => if din = '1' then e <= D; else e <= A; end if;
+          when D => if din = '1' then e <= B; else e <= C; end if;
+        end case;
+      end if;
+    end if;
+  end process;
+  -- Moore : la sortie ne dépend que de l'état
+  dout <= '1' when e = D else '0';
+end Behavioral;
+```
+
+<b>Fichier</b> `det_tb.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- Banc de test commun aux deux détecteurs (flux du cours : 001101100101010100)
+entity det_tb is end det_tb;
+
+architecture sim of det_tb is
+  signal CLK_TB : std_logic := '0';
+  signal reset_TB, din_TB : std_logic := '0';
+  signal z_mealy, z_moore : std_logic;
+  constant FLUX : std_logic_vector(0 to 17) := "001101100101010100";
+begin
+  DUT1 : entity work.det_mealy port map (CLK => CLK_TB, RESET => reset_TB, din => din_TB, dout => z_mealy);
+  DUT2 : entity work.det_moore port map (CLK => CLK_TB, RESET => reset_TB, din => din_TB, dout => z_moore);
+
+  -- process pour la création du signal CLK (période 10 ns)
+  clk_proc : process
+  begin
+    CLK_TB <= '0'; wait for 5 ns;
+    CLK_TB <= '1'; wait for 5 ns;
+  end process;
+
+  -- process pour la création du signal reset
+  reset_proc : process
+  begin
+    reset_TB <= '1'; wait for 12 ns;
+    reset_TB <= '0'; wait;
+  end process;
+
+  -- process pour la création du signal din, et comptage des détections
+  din_proc : process
+    variable n_mealy, n_moore : integer := 0;
+  begin
+    wait until falling_edge(reset_TB);
+    for i in FLUX'range loop
+      wait until falling_edge(CLK_TB);
+      din_TB <= FLUX(i);
+      wait for 1 ns;
+      if z_mealy = '1' then n_mealy := n_mealy + 1; end if;   -- Mealy : réagit à l'entrée courante
+      wait until rising_edge(CLK_TB); wait for 1 ns;
+      if z_moore = '1' then n_moore := n_moore + 1; end if;   -- Moore : un cycle plus tard
+    end loop;
+    wait until rising_edge(CLK_TB); wait for 1 ns;
+    if z_moore = '1' then n_moore := n_moore + 1; end if;
+    assert n_mealy = 4 and n_moore = 4 report "nombre de détections faux" severity error;
+    report "détecteurs : Mealy " & integer'image(n_mealy) & ", Moore " & integer'image(n_moore) & " : OK";
+    wait;
+  end process;
+end sim;
+```
+
+<Piege>
+
+Sur la Basys 3 l'horloge est à $100$ MHz : à cette fréquence la sortie est invisible à l'œil. Pour observer la détection, utiliser un bouton comme horloge (ou un diviseur de fréquence) ; on brochera alors `CLK` sur ce bouton, `reset` sur un autre, `din` sur un commutateur et `dout` sur une LED. Appliquer le `reset` au début : sinon l'état initial est inconnu.
+
+</Piege>
+
+<h2 id="sources">Rejouer les simulations</h2>
+
+Avec GHDL (dans Docker ou installé), pour chaque banc : `ghdl -a --std=08 fichiers.vhd`, `ghdl -e --std=08 banc`, `ghdl -r --std=08 banc`. Exemple pour l'atelier 2 : `ghdl -a --std=08 half_add.vhd full_add.vhd rca_4bit.vhd rca_4bit_tb.vhd` puis `ghdl -e --std=08 rca_4bit_tb` et `ghdl -r --std=08 rca_4bit_tb` (avec `input_file.txt` dans le dossier courant). Les fichiers sont aussi dans le dossier `public/vhdl/at` du dépôt.

@@ -7,63 +7,10 @@ export const metadata = {
 
 <p className="sub">Devoir surveillé, INDP1, 1 h 30. Exercice 1 (6 points) : fonction `A_deviner` ; exercice 2 (6 points) : comparaison alphabétique récursive `ff` ; exercice 3 (8 points) : scinder un fichier en deux selon un mot. Corrigé officiel présent dans le PDF.</p>
 
-<h2 id="enonce">Énoncé et corrigé</h2>
+## Énoncé
 
 <PdfDoc src="/pdf/algo/exam/ds-2021-enonce-corrige.pdf" titre="DS 2021 : énoncé et corrigé (4 pages)" />
 
+## Corrigé
 
-<h2 id="verif">Vérification du corrigé</h2>
-
-- <b>Exercice 1 :</b> la fonction teste si $n$ est <b>premier</b> ; un diviseur de $n$ (autre que $n$) ne dépasse pas $n\ \mathrm{div}\ 2$. Exemple $n_1=23$ (vrai), $n_2=21$ (faux).
-- <b>Exercice 3 :</b> la lecture mot par mot et l'écriture dans `fich1.dat` (mots $<$ `mdat`) ou `fich2.dat` (mots $\ge$ `mdat`) est correcte dans son principe. Sur `ALI BECHIR RAOUF AHMED AMEUR` avec `mdat = "BECHIR"` on obtient `fich1 : ALI AHMED AMEUR` et `fich2 : BECHIR RAOUF`.
-
-<Piege>
-
-<b>Exercice 2 (a), erreur du corrigé.</b> Le corrigé écrit, pour deux mots non vides : `Si m1[ind_inf1] < m2[ind_inf2] alors retourner ff(…, ind_inf1+1, …) sinon retourner FAUX`. Or si le premier caractère de `m1` est <b>strictement inférieur</b> à celui de `m2`, `m1 < m2` est <b>vrai immédiatement</b> (par exemple `BECHIR` &lt; `RAOUF` parce que `B` &lt; `R`), et on ne poursuit qu'en cas d'<b>égalité</b>. Selon le texte extrait du PDF, la version du corrigé donne `faux` pour `BECHIR` &lt; `RAOUF`, `AHMED` &lt; `AMEUR` et `ALI` &lt; `ALIA`, soit les trois exemples de l'énoncé ; la version corrigée ci-dessous donne `vrai`. À vérifier sur la page 3 du PDF si le texte vous paraît différent.
-
-</Piege>
-
-
-Version correcte (cas d'arrêt : `m1` vide, `m2` vide ; puis trois cas selon la comparaison des premiers caractères) et comparaison avec la version du corrigé, pour cinq couples :
-
-```text
-// Exercice 1 : test de primalité (n > 1)
-Fonction A_deviner (n : entier) : booléen
-Variable i : entier
-Début
-   Pour i de 2 à n div 2 faire
-      Si n mod i = 0 Alors retourner Faux Finsi
-   Fin pour
-   retourner Vrai
-Fin
-
-// Exercice 2, version correcte : m1[i1..s1] < m2[i2..s2] ?
-Fonction ff (m1, m2 : chaîne ; i1, s1, i2, s2 : entier) : booléen
-Début
-   Si i1 > s1 Alors retourner i2 ≤ s2              // m1 vide
-   Sinon Si i2 > s2 Alors retourner Faux           // m2 vide, m1 non vide
-   Sinon Si m1[i1] < m2[i2] Alors retourner Vrai
-   Sinon Si m1[i1] > m2[i2] Alors retourner Faux
-   Sinon retourner ff(m1, m2, i1 + 1, s1, i2 + 1, s2)
-   Finsi Finsi Finsi Finsi
-Fin
-
-// Exercice 3 : scinder le fichier selon le mot mdat (lire_mot fournit le mot suivant)
-Procédure Scinder (var f, f1, f2 : Fichier texte ; mdat : chaîne)
-Variable mx : chaîne
-Début
-   Tant que lire_mot(f, mx) faire                  // Faux quand il n'y a plus de mot
-      Si mx < mdat Alors écrire(f1, mx, " ")
-      Sinon écrire(f2, mx, " ") Finsi
-   Fin tant que
-Fin
-```
-
-Résultats sur les exemples : `BECHIR < RAOUF : correct = 1, corrige du Drive = 0`, `AHMED < AMEUR : correct = 1, corrige du Drive = 0`, `ALI < ALIA : correct = 1, corrige du Drive = 0`, `ALI < ALI : correct = 0, corrige du Drive = 0`, `RAOUF < BECHIR : correct = 0, corrige du Drive = 0`. <b>Réponse à la question (b) :</b> on peut remplacer `ind_inf1` et `ind_inf2` par un seul paramètre `ind_inf`, car ils augmentent de $1$ ensemble à chaque appel (les deux mots sont parcourus avec le même indice).
-
-<Piege>
-
-Dans la scission du fichier (exercice 3), la lecture du corrigé s'arrête sur `NON findefichier` avant de stocker le dernier caractère lu : si le fichier ne se termine pas par un espace, le <b>dernier caractère du dernier mot</b> peut ne pas être recopié dans `mx`. La solution ci-dessus lit les mots entiers avec `lire_mot` et n'a pas ce défaut. Vérifier la sémantique de `fin de fichier` de votre cours (vraie dès que la tête est à la fin).
-
-</Piege>
-
+<PdfDoc src="/pdf/algo-p1/corrige/exam-2021.pdf" titre="DS du 27 octobre 2021 : corrigé rédigé (2 pages)" />

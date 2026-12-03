@@ -17,6 +17,8 @@ L'<b>ordonnanceur</b> (<i>scheduler</i>) choisit le prochain processus prêt sel
 
 </Def>
 
+Rappel des transitions d'un processus (cours précédent) : $1$ nouveau $\to$ prêt ; $2$ prêt $\to$ en exécution (élection par l'ordonnanceur) ; $3$ en exécution $\to$ prêt (réquisition : fin de quantum, arrivée d'un processus plus prioritaire ou plus court) ; $4$ en exécution $\to$ attente (besoin d'une ressource, E/S) ; $5$ attente $\to$ prêt (ressource disponible, fin d'E/S) ; $6$ en exécution $\to$ terminé. Un seul processus s'exécute par processeur ; les commutations de contexte passent par les BCP (CO, registres, PSW sauvegardés puis restaurés, mode noyau vers mode utilisateur).
+
 <TableWrap>
 <table>
 <thead>
@@ -47,7 +49,7 @@ $$
 T_{\text{attente}}=T_{\text{séjour}}-(\text{durée CPU}+\text{durée d'E/S}).
 $$
 
-Le temps d'attente est le temps cumulé dans la file des prêts ; les moyennes sont notées TSM et TAM. Objectifs : maximiser l'utilisation du CPU, réduire séjour et attente, rester équitable à priorité égale. Conventions du cours : commutation négligée sauf indication, et la <b>plus petite valeur</b> de priorité est la plus prioritaire.
+Le temps d'attente est le temps cumulé dans la file des prêts ; les moyennes sont notées TSM et TAM. Objectifs : maximiser l'utilisation du CPU, réduire séjour et attente, rester équitable à priorité égale. Conventions du cours : commutation négligée sauf indication, pas d'E/S dans les exemples simples, et la <b>plus petite valeur</b> de priorité est la plus prioritaire. Lecture d'un exemple : si $P2$ arrive à $0$, démarre à $3$ et finit à $5$ (durée $2$), alors séjour $=5-0=5$ et attente $=5-2=3$.
 
 <h2 id="algorithmes">2. Algorithmes</h2>
 
@@ -82,9 +84,9 @@ Avec $10$ processus prêts et une commutation de $5$ ms : pour $Q=20$ ms le dixi
 
 <h3 id="exemples-cours">Exemples du cours</h3>
 
-<b>FCFS, effet de convoi</b> ($P1=24$, $P2=3$, $P3=3$ ms) : attentes $0,24,27$, moyenne $17$ ms. <b>SJF</b> sur les mêmes processus : $0,3,6$, moyenne $3$ ms.
+<b>FCFS, effet de convoi</b> ($P1=24$, $P2=3$, $P3=3$ ms, tous lancés à $0$) : Gantt $P1\,[0,24]$, $P2\,[24,27]$, $P3\,[27,30]$ ; rendement du CPU $100\ \%$ ; séjours $24,27,30$ ; attentes $0,24,27$, moyenne $17$ ms. <b>SJF</b> sur les mêmes processus (Gantt $P2,P3,P1$) : attentes $0,3,6$, moyenne $3$ ms ; l'inconvénient est qu'il faut connaître à l'avance (estimer) la durée de chaque processus.
 
-<b>Arrivées échelonnées</b> (arrivées $10$ ; $10{,}1$ ; $10{,}25$ et durées $2$ ; $1$ ; $0{,}25$) : TAM $=1{,}55$ en FCFS et $1{,}30$ en SJF.
+<b>Arrivées échelonnées</b> (arrivées $10$ ; $10{,}1$ ; $10{,}25$ et durées $2$ ; $1$ ; $0{,}25$) : TAM $=1{,}55$ en FCFS (attentes $0$ ; $1{,}9$ ; $2{,}75$) et $1{,}30$ en SJF : $P1$ $[10,12]$ puis $P3$ $[12 ; 12{,}25]$ puis $P2$ $[12{,}25 ; 13{,}25]$, séjours $2$ ; $3{,}15$ ; $2$, attentes $0$ ; $2{,}15$ ; $1{,}75$.
 
 <b>SRTF</b> : A$(0,5)$, B$(1,2)$, C$(2,5)$, D$(3,3)$ (arrivée, durée). Gantt : A $[0,1]$, B $[1,3]$, D $[3,6]$, A $[6,10]$, C $[10,15]$ ; attentes $5,0,8,0$, TAM $=3{,}25$.
 
@@ -102,7 +104,7 @@ Avec $10$ processus prêts et une commutation de $5$ ms : pour $Q=20$ ms le dixi
 </table>
 </TableWrap>
 
-<b>Priorité statique</b> : (arrivée, durée, priorité) A$(0,10,3)$, B$(0,1,1)$, C$(10,2,2)$, D$(0,1,4)$, E$(0,5,2)$.
+<b>Priorité statique</b> (le nombre mesure l'importance du processus ; en cas d'égalité, FCFS ; les priorités peuvent être statiques ou dynamiques) : (arrivée, durée, priorité) A$(0,10,3)$, B$(0,1,1)$, C$(10,2,2)$, D$(0,1,4)$, E$(0,5,2)$.
 
 <TableWrap>
 <table>
@@ -116,6 +118,53 @@ Avec $10$ processus prêts et une commutation de $5$ ms : pour $Q=20$ ms le dixi
 </tbody>
 </table>
 </TableWrap>
+
+<b>Comparaison des quanta ($q=1$ et $q=10$, exemple du tourniquet)</b> : séjours moyens $18{,}10$ et $22{,}77$, attentes moyennes $5{,}77$ et $10{,}43$ : un petit quantum favorise les processus courts.
+
+<h3 id="reflexion">Réquisition à l'arrivée d'un processus et synthèse</h3>
+
+La réquisition est une propriété de l'algorithme, et l'arrivée d'un nouveau processus ne la provoque pas toujours.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Algorithme</th><th>Réquisition</th><th>Critère de choix</th><th>L'arrivée d'un processus peut-elle réquisitionner ?</th></tr>
+</thead>
+<tbody>
+<tr><td>FCFS</td><td>non</td><td>ordre d'arrivée</td><td>non</td></tr>
+<tr><td>SJF</td><td>non</td><td>durée la plus courte</td><td>non</td></tr>
+<tr><td>Priorité sans réquisition</td><td>non</td><td>priorité</td><td>non</td></tr>
+<tr><td>Tourniquet (RR)</td><td>oui</td><td>quantum, tour de rôle</td><td>non, pas à elle seule : c'est l'expiration du quantum</td></tr>
+<tr><td>SRTF (SJF préemptif)</td><td>oui</td><td>temps restant le plus court</td><td>oui, si son temps restant est inférieur à celui du processus courant</td></tr>
+<tr><td>Priorité avec réquisition</td><td>oui</td><td>priorité</td><td>oui, si sa priorité est supérieure à celle du processus courant</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Ce sont les formes classiques : on peut les combiner (priorité + tourniquet entre processus de même priorité, SJF + quantum). Pour la priorité préemptive, le quantum n'est pas obligatoire.
+
+<Note titre="Comparaison sur un même jeu de processus (calcul hors support)">
+
+Soit $A(0,5)$, $B(1,2)$, $C(2,5)$, $D(3,3)$ (arrivée, durée). Les résultats ci-dessous viennent d'un simulateur Python (arrivée placée avant le processus préempté dans la file du tourniquet) ; le SRTF reprend l'exemple du cours.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Algorithme</th><th>Fins (A, B, C, D)</th><th>TSM</th><th>TAM</th></tr>
+</thead>
+<tbody>
+<tr><td>FCFS</td><td>$5$ ; $7$ ; $12$ ; $15$</td><td>$8{,}25$</td><td>$4{,}5$</td></tr>
+<tr><td>SJF</td><td>$5$ ; $7$ ; $15$ ; $10$</td><td>$7{,}75$</td><td>$4$</td></tr>
+<tr><td>SRTF</td><td>$10$ ; $3$ ; $15$ ; $6$</td><td>$7$</td><td>$3{,}25$</td></tr>
+<tr><td>Tourniquet $q=2$</td><td>$13$ ; $4$ ; $15$ ; $14$</td><td>$10$</td><td>$6{,}25$</td></tr>
+<tr><td>Tourniquet $q=4$</td><td>$14$ ; $6$ ; $15$ ; $13$</td><td>$10{,}5$</td><td>$6{,}75$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le SRTF donne ici la plus petite attente moyenne ; le tourniquet est le moins bon en moyenne mais aucun processus ne monopolise le CPU.
+
+</Note>
 
 <h3 id="questions-cours">Questions de fin de cours</h3>
 
@@ -204,10 +253,6 @@ Temps de séjour : $A=8$, $B=12-2=10$, $C=9-3{,}5=5{,}5$ ; $\text{TSM}=7{,}83$. 
 <Ressources>
 
 <Ressource type="cours" href="/pdf/so/cours/ch3-ordonnancement.pdf" titre="Chapitre 3 officiel : gestion et ordonnancement des processus (44 diapositives)" />
-
-<Ressource type="cours" href="/pdf/so/td/td3-enonce.pdf" titre="TD 3 : processus et ordonnancement (énoncé, 5 pages)" />
-
-<Ressource type="cours" href="/pdf/so/td/complement-ordonnancement-corrige.pdf" titre="Exercices complémentaires corrigés sur l'ordonnancement (7 pages)">issus d'un autre établissement, avec corrigés.</Ressource>
 
 </Ressources>
 

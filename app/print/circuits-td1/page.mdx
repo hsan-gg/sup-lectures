@@ -1,0 +1,64 @@
+export const metadata = {
+  title: "TD 1 — Logique combinatoire — corrigé",
+  description: "Énoncé du TD 1 de circuits et systèmes numériques, corrigé du Drive et résultats vérifiés : majoritaire, multiplexeurs, additionneur/soustracteur, multiplieur, contrôle de qualité.",
+};
+
+
+# TD 1 — Logique combinatoire — corrigé
+
+<p className="sub">Six exercices (INDP1, M. Cherif, 2024-2025) : circuit majoritaire, réalisation avec des multiplexeurs, additionneur/soustracteur, multiplieur $2\times2$, additionneur complet à multiplexeurs, contrôle de qualité. Chaque résultat ci-dessous a été vérifié sur toute sa table de vérité.</p>
+
+<SolTools />
+
+## Méthodes et résultats
+
+<b>Exercice 1 : majoritaire.</b> À $3$ variables : $Y=AB+AC+BC$ ; à $4$ variables ($Y=1$ si au moins trois entrées valent $1$) : $Y=AB(C+D)+CD(A+B)$, soit $ABC+ABD+ACD+BCD$ (cases $0111,1011,1101,1110,1111$).
+
+<b>Exercice 2 : $f=\overline{a}+\overline{b}\,\overline{c}$ avec multiplexeurs.</b> Multiplexeur $8\to1$ sélectionné par $abc$ : entrées $(1,1,1,1,1,0,0,0)$. Multiplexeur $4\to1$ sélectionné par $ab$ : $E_{00}=1$, $E_{01}=1$, $E_{10}=\overline{c}$, $E_{11}=0$.
+
+<b>Exercice 3 : additionneur/soustracteur.</b> Demi-soustracteur : $D=A\oplus B$, $R=\overline{A}B$. Avec la commande $C$ ($0$ : addition, $1$ : soustraction) : $S=A\oplus B$, $R=B\,(A\oplus C)$ (la porte OU exclusif commandée donne $A$ ou $\overline{A}$ devant le ET). Version complète : $S=R_e\oplus A\oplus B$ et $R_s=B\,(A\oplus C)+R_e\,(A\oplus B\oplus C)$. Pour $4$ bits : quatre cellules en cascade, $R_s$ de l'étage $i$ relié à $R_e$ de l'étage $i+1$, même $C$ pour tous.
+
+<b>Exercice 4 : multiplieur $2\times2$.</b> $P_0=a_0b_0$ ; $P_1=a_1b_0\oplus a_0b_1$ ; $P_2=a_1b_1\oplus(a_1b_0\,a_0b_1)$ ; $P_3=a_1b_1\,a_1b_0\,a_0b_1=a_1a_0b_1b_0$. La forme directe du corrigé donne $P_2=b_1a_1\,\overline{a_0b_0}$, équivalente. Sur la table : $3\times3=1001_2=9$.
+
+<b>Exercice 5 : circuit à multiplexeurs.</b> Les deux multiplexeurs $2\to1$ donnent $S_0=A$ et $S_1=\overline{B}$ ; les deux multiplexeurs $4\to1$ sont sélectionnés par $S_1S_0$. Les entrées de données du premier sont $(\overline{C},C,C,\overline{C})$ : $S_2=A\oplus B\oplus C$. Celles du second sont $(C,1,0,C)$ : $S_3=AB+C(A\oplus B)$. C'est un <b>additionneur complet</b> : $S_2$ est la somme, $S_3$ la retenue. Avec deux multiplexeurs $8\to1$ sélectionnés par $ABC$ : somme $E=(0,1,1,0,1,0,0,1)$, retenue $E=(0,0,0,1,0,1,1,1)$.
+
+<b>Exercice 6 : contrôle de qualité.</b> Table (entrée $PDH$, sorties $ABC$) :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>$P$</th>
+<th>$D$</th>
+<th>$H$</th>
+<th>$A$</th>
+<th>$B$</th>
+<th>$C$</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+$A=P(D+H)$, $B=P\,\overline{D}\,\overline{H}+\overline{P}\,(D+H)$, $C=\overline{P}\,\overline{D}\,\overline{H}$. Les figures et les tables de ces deux derniers exercices sont des images dans le PDF du Drive ; cette table est celle du corrigé de l'examen d'octobre 2024.
+
+<Piege>
+
+Exercice 5, question 3 : le corrigé du Drive écrit d'abord $S_3=\overline{S_1}\,\overline{S_0}\,\overline{C}+\ldots$ puis $\overline{A}BC+AB+A\overline{B}C$ ; le premier terme est $\overline{S_1}\,\overline{S_0}\,C$ (donnée du multiplexeur : $C$, pas $\overline{C}$). Le corrigé de l'examen 2025/26 le note correctement.
+
+</Piege>
+
+<Note>
+
+Les exercices 5 et 6 sont tombés tels quels aux examens (exercice 5 : examen 2025/26, exercice 1 ; exercice 6 : examen d'octobre 2024, exercice 1).
+
+</Note>

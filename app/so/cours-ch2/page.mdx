@@ -84,7 +84,7 @@ Le <b>contexte</b> d'un processus (CO, PSW, registres) est sauvegardé dans son 
 </table>
 </TableWrap>
 
-Transitions : nouveau $\to$ prêt ; prêt $\to$ en exécution (élu) ; en exécution $\to$ prêt (fin de quantum ou préemption) ; en exécution $\to$ en attente (demande d'E/S) ; en attente $\to$ <b>prêt</b> (fin d'E/S : jamais directement en exécution) ; en exécution $\to$ terminé.
+Transitions : nouveau $\to$ prêt ; prêt $\to$ en exécution (élu) ; en exécution $\to$ prêt (fin de quantum ou préemption) ; en exécution $\to$ en attente (demande d'E/S) ; en attente $\to$ <b>prêt</b> (fin d'E/S : jamais directement en exécution) ; en exécution $\to$ terminé. Le passage « en exécution » vers « en attente » est provoqué par le processus lui-même (demande d'E/S) ; le BCP contient une copie du contexte du processeur au moment de la dernière interruption du processus ; un processus n'est pas un programme stocké sur le disque mais un programme en cours d'exécution.
 
 {/* anim:debut */}
 
@@ -94,7 +94,7 @@ Transitions : nouveau $\to$ prêt ; prêt $\to$ en exécution (élu) ; en exécu
 
 <h2 id="demarrage">5. Démarrage</h2>
 
-À la mise sous tension le processeur démarre à une adresse fixe où se trouve le <b>firmware</b> (BIOS ou UEFI) qui teste le matériel de base (POST) et cherche un périphérique d'amorçage ; le code d'amorçage du MBR (premier secteur) lance le <b>chargeur d'amorçage</b> qui copie le noyau du disque en mémoire. Le noyau (mode noyau) initialise mémoire, ordonnanceur et tables, détecte le matériel et charge les pilotes, monte le système de fichiers racine ; puis (mode utilisateur) lance le premier processus (`init` ou `systemd` sous Linux, `smss` sous Windows), les services et l'ouverture de session.
+À la mise sous tension le processeur démarre à une adresse fixe où se trouve le <b>firmware</b> (BIOS ou UEFI) qui teste le matériel de base (POST) et cherche un périphérique d'amorçage ; le code d'amorçage du MBR (premier secteur) lance le <b>chargeur d'amorçage</b> qui copie le noyau du disque en mémoire. Le noyau (mode noyau) initialise mémoire, ordonnanceur et tables, détecte le matériel et charge les pilotes, monte le système de fichiers racine ; puis (mode utilisateur) lance le premier processus (`init` ou `systemd` sous Linux, `smss` sous Windows), les services et l'ouverture de session. Sans SE, la machine démarre quand même : le firmware s'exécute puis signale l'absence de système.
 
 <h2 id="historique">6. Historique</h2>
 
@@ -110,8 +110,8 @@ Transitions : nouveau $\to$ prêt ; prêt $\to$ en exécution (élu) ; en exécu
 </tr>
 </thead>
 <tbody>
-<tr><td>Sans SE, puis traitement par lots (années 1950)</td><td>un moniteur enchaîne les jobs d'un lot</td><td>un seul programme en mémoire, CPU inactif pendant chaque E/S</td></tr>
-<tr><td>Multiprogrammation (1960)</td><td>plusieurs programmes en mémoire ; à chaque E/S le CPU passe à un autre (fin d'E/S par interruption)</td><td>pas d'interaction ; un programme peu sensible aux E/S monopolise le CPU</td></tr>
+<tr><td>Sans SE, puis traitement par lots (années 1950)</td><td>un moniteur, toujours en mémoire, enchaîne automatiquement les jobs d'un lot (cartes, bande, exécution, bande de sortie, impression)</td><td>un seul programme en mémoire, CPU inactif pendant chaque E/S</td></tr>
+<tr><td>Multiprogrammation (1960)</td><td>plusieurs programmes en mémoire ; à chaque E/S le CPU passe à un autre (fin d'E/S signalée par interruption) : pendant l'E/S de $A$, le CPU exécute $B$</td><td>pas d'interaction ; un programme peu sensible aux E/S monopolise le CPU</td></tr>
 <tr><td>Temps partagé (TSS, 1960-70)</td><td>CPU alloué à tour de rôle pendant un quantum, interruption d'horloge</td><td>protéger les utilisateurs les uns des autres (naissance d'Unix)</td></tr>
 <tr><td>PC (années 1980)</td><td>interface graphique, convivialité</td><td>—</td></tr>
 <tr><td>SE réseau / réparti</td><td>réseau : chaque machine a son SE et l'utilisateur sait où sont les ressources ; réparti : un seul SE sur plusieurs machines, ressources transparentes</td><td>—</td></tr>
@@ -125,6 +125,17 @@ Transitions : nouveau $\to$ prêt ; prêt $\to$ en exécution (élu) ; en exécu
 Quiz du cours : une instruction privilégiée en mode utilisateur déclenche une exception (vrai) ; le mode noyau n'est pas réservé aux administrateurs (faux) ; après un `trap`, c'est le code du <b>noyau</b> qui s'exécute en mode noyau (le code de l'application, non) ; pendant que le contrôleur affiche, le CPU peut exécuter un autre processus (vrai) ; interruption matérielle et appel système font tous deux passer en mode noyau (vrai). À la fin de son quantum, un processus passe à « prêt », pas à « en attente ».
 
 </Note>
+
+<h3 id="questions-cours">Questions de fin de cours</h3>
+
+Réponses d'après le chapitre :
+
+1. Machine virtuelle et gestionnaire de ressources.
+2. Interruption matérielle (fin d'E/S, horloge) et exception (instruction privilégiée en mode utilisateur, division par zéro).
+3. Seul le noyau a accès au matériel : l'application passe par un appel système (`write`), le noyau vérifie les paramètres puis le pilote agit.
+4. `trap` fait passer en mode noyau : CO et PSW sont sauvegardés et la routine du noyau s'exécute.
+5. Par une interruption matérielle envoyée par le contrôleur (sans scrutation).
+6. Multiprogrammation : le CPU passe à un autre programme pendant les E/S ; temps partagé : le CPU est alloué à tour de rôle pendant un quantum, sur interruption d'horloge, pour un usage interactif.
 
 <h2 id="quiz">Quiz interactif</h2>
 

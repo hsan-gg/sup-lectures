@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Ch. 5 — Coûts et décision",
-  description: "Coûts, seuil de rentabilité, choix multicritère, univers aléatoire, arbre de décision, critères en univers incertain.",
+  description: "Coûts, seuil de rentabilité, types de décisions, choix multicritère, univers aléatoire, arbre de décision, critères en univers incertain.",
 };
 
 # Chapitre 5 — Coûts et décision
@@ -9,7 +9,11 @@ export const metadata = {
 
 <h2 id="couts">1. Les coûts</h2>
 
-Coût de revient $=$ achat $+$ fabrication $+$ distribution, ou charges <b>directes</b> $+$ <b>indirectes</b> (réparties par des clés). Coûts <b>fixes</b> (loyers, administration) et <b>variables</b> $CV=v\,Q$.
+Le <b>prix de revient</b> d'un produit est le total de ses coûts au stade de la livraison : coût d'achat (prix d'achat $+$ frais : transport, approvisionnement, stockage), coût de fabrication (main-d'œuvre, énergie, amortissements), coût de distribution. Coût de production $=$ achat $+$ fabrication ; $PR=$ achat $+$ fabrication $+$ distribution ; résultat $=CA-$ coût de revient.
+
+Le coût de revient se lit aussi comme charges <b>directes</b> (propres à un produit) $+$ <b>indirectes</b> (réparties par des clés de répartition) ; on peut raisonner sur la marge sur coûts directs $PV-$ coûts directs. On distingue le coût par produit et le coût par fonction (approvisionnement, production, etc.).
+
+Coûts <b>fixes</b> (de structure : loyers, administration ; indépendants de l'activité, ils peuvent monter par paliers) et <b>variables</b> $CV=v\,Q$ (proportionnels aux quantités, sauf par exemple heures supplémentaires plus chères). Plus le rapport CF/CV est élevé, plus l'entreprise est sensible à une baisse de la demande, car les charges fixes ne baissent pas avec les recettes.
 
 $$CT=v\,Q+CF\qquad CM=\frac{CT}{Q}=v+\frac{CF}{Q}\qquad C_{marg}=\frac{\Delta CT}{\Delta Q}$$
 
@@ -19,17 +23,55 @@ Le support écrit $CT=Cvu+CF$ : il manque la quantité, $CT=Cvu\times Q+CF$.
 
 </Piege>
 
+Le coût moyen décroît avec $Q$ (le coût fixe unitaire $CF/Q$ se dilue) ; le coût marginal est le supplément de coût d'une unité de plus, ici constant et égal à $v$.
+
+<Note titre="Exemple (hors support, vérifié) : $v=30$, $CF=60\,000$">
+
+$CT(3000)=150\,000$ et $CM(3000)=30+60\,000/3000=50$ ; à $Q=1000$, $CM=90$ ; à $Q=5000$, $CM=42$. Passer de $3000$ à $3001$ unités ajoute $30$ : $C_{marg}=v$.
+
+</Note>
+
 <h2 id="seuil">2. Seuil de rentabilité</h2>
 
 Marge sur coût variable unitaire $m=p-v$. Au point mort, la marge totale couvre les coûts fixes :
 
 $$Q^*=\frac{CF}{p-v}\qquad CA^*=p\,Q^*$$
 
+Le seuil indique le volume sans perte ni profit ; la différence avec l'activité réelle donne la <b>marge de sécurité</b> (formule hors support : $Q-Q^*$, ou $(Q-Q^*)/Q$).
+
+<Note titre="Exemple (hors support, vérifié)">
+
+$p=50$, $v=30$, $CF=60\,000$ : $m=20$, $Q^*=60\,000/20=3000$ unités, $CA^*=150\,000$. Pour $Q=4000$ : résultat $=4000\times20-60\,000=20\,000$ ; marge de sécurité $1000$ unités, soit $25\ \%$ (le CA peut baisser de $50\,000$ avant la perte).
+
+</Note>
+
 <SeuilDemo />
 
-<h2 id="multicritere">3. Univers certain : choix d'un fournisseur</h2>
+<h2 id="decisions">3. Les décisions</h2>
 
-Trois univers : <b>certain</b> (un résultat par décision), <b>aléatoire</b> (probabilités connues), <b>incertain</b> (aucune probabilité). Prix pondéré $P=p/T$ avec $T=1+\sum n_ic_i/100$ ; on retient le plus faible. Coefficients : qualité $1$, délai $0{,}75$, aléas $1{,}5$.
+La décision est le choix entre plusieurs lignes d'action pour atteindre un objectif. Selon l'importance :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th></th><th>Stratégique</th><th>Tactique</th><th>Opérationnelle</th></tr>
+</thead>
+<tbody>
+<tr><td>Domaine</td><td>relations avec l'environnement</td><td>gestion des ressources</td><td>utilisation des ressources dans la transformation</td></tr>
+<tr><td>Horizon</td><td>long terme</td><td>moyen terme</td><td>court terme</td></tr>
+<tr><td>Réversibilité</td><td>nulle</td><td>faible</td><td>forte</td></tr>
+<tr><td>Procédure</td><td>non programmable</td><td>semi-programmable</td><td>programmable</td></tr>
+<tr><td>Niveau</td><td>direction générale</td><td>directions fonctionnelles</td><td>chefs de services et d'atelier</td></tr>
+<tr><td>Informations</td><td>incertaines, exogènes</td><td>presque complètes, endogènes</td><td>complètes, endogènes</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Trois étapes enchaînées en « si et seulement si » : <b>définir le problème</b> (déterminer et limiter les vraies causes : une définition partielle donne un choix inadapté et le vrai problème demeure), <b>analyser la situation</b> (objectifs, variables à optimiser, par exemple un profit satisfaisant), <b>choisir la solution</b> (liste large de solutions, filtre par les ressources de l'entreprise, critères retenus).
+
+<h2 id="multicritere">4. Univers certain : choix d'un fournisseur</h2>
+
+Trois univers : <b>certain</b> (information parfaite, un résultat par décision, objectif clair et mesurable), <b>aléatoire</b> (états de la nature connus, probabilités connues), <b>incertain</b> (états connus, aucune probabilité : décision fortement subjective). Pour un contrat peu important, recherche libre de fournisseurs ; pour un contrat important, appel d'offres (cahier des charges, devis, choix justifié). L'évaluation suit cinq étapes : critères, poids, échelle de notation, notes pondérées, choix du plus faible prix pondéré. Prix pondéré $P=p/T$ avec $T=1+\sum n_ic_i/100$ ; on retient le plus faible. Coefficients : qualité $1$, délai $0{,}75$, aléas $1{,}5$.
 
 <TableWrap>
 <table>
@@ -44,13 +86,15 @@ Trois univers : <b>certain</b> (un résultat par décision), <b>aléatoire</b> (
 </table>
 </TableWrap>
 
-On choisit <b>c</b> (le support arrondit $T$ à $1{,}53$ et obtient $137{,}25$).
+Détail des notes (qualité $n_1$, délai $n_2$, aléas $n_3$ avec coefficients $1$, $0{,}75$, $1{,}5$) : a $(4;14;6)$, b $(16;12;8)$, c $(18;15;16)$, d $(10;16;0)$, e $(14;12;10)$, f $(8;14;12)$. Pour c : $n_1c_1=18$, $n_2c_2=11{,}25$, $n_3c_3=24$, donc $T=1+53{,}25/100=1{,}5325$.
 
-<h2 id="aleatoire">4. Univers aléatoire</h2>
+On choisit <b>c</b> (le support arrondit $T$ à $1{,}53$ et obtient $137{,}25$ ; valeur exacte $137{,}03$, même classement ; de même a vaut $153{,}85$ et f $161{,}54$, le support tronquant à $153{,}84$ et $161{,}53$).
 
-États $(0{,}25 ; 0{,}75)$, gains D1 $(65 ; 40)$, D2 $(90 ; 20)$ : $E_1=46{,}25$, $E_2=37{,}5$ ; variances $117{,}2$ et $918{,}75$. D1 a la meilleure espérance et le moindre risque.
+<h2 id="aleatoire">5. Univers aléatoire</h2>
 
-<h2 id="arbre">5. Arbre de décision</h2>
+États $(0{,}25 ; 0{,}75)$, gains D1 $(65 ; 40)$, D2 $(90 ; 20)$ : $E_1=46{,}25$, $E_2=37{,}5$ ; variances $117{,}2$ et $918{,}75$. D1 a la meilleure espérance et le moindre risque (écarts types $\approx10{,}8$ et $30{,}3$, hors support). Critère : maximum de l'espérance ; $V=\sum p_i(x_i-E)^2$ mesure la dispersion.
+
+<h2 id="arbre">6. Arbre de décision</h2>
 
 Carré : décision ; cercle : hasard ; on résout <b>de droite à gauche</b> (maximum aux carrés, espérance aux cercles).
 
@@ -58,11 +102,13 @@ Carré : décision ; cercle : hasard ; on résout <b>de droite à gauche</b> (ma
 
 <b>Exercice du support</b> (solution rédigée ici ; les chiffres d'affaires de B sont pris comme recettes sans autre coût que ceux cités). Produit A (coût fixe $100\,000$, concurrents avec probabilité $0{,}7$) : $10\,000$ unités → $0{,}7\times50\,000+0{,}3\times100\,000=65\,000$ ; $20\,000$ → $-1\,000$ ; $50\,000$ → $62\,500$. Produit B (lancement $200\,000$) : si refus ($0{,}7$), remodeler vaut $0{,}9\times200\,000+0{,}1\times(-300\,000)=150\,000$, mieux que se retirer ($-200\,000$) ; $E_B=0{,}3\times500\,000+0{,}7\times150\,000=255\,000$. <b>Choix : B, et remodeler en cas de refus.</b>
 
+Détail pour A : résultat sans concurrent $=Q\times m-100\,000$ ; avec concurrent, la quantité vendue est réduite de $25\ \%$ ($50\ \%$ pour $50\,000$ unités). Pour $10\,000$ unités : $100\,000$ sans concurrent, $50\,000$ avec, d'où $0{,}3\times100\,000+0{,}7\times50\,000=65\,000$. Pour $20\,000$ unités : $20\,000$ et $-10\,000$ ; pour $50\,000$ : $150\,000$ et $25\,000$. Pour B, chaque résultat de bout de branche tient compte des $200\,000$ de lancement : accepté d'emblée $700\,000-200\,000=500\,000$ ; après remodelage, accepté $500\,000-100\,000-200\,000=200\,000$ et refusé $-100\,000-200\,000=-300\,000$ ; retrait $-200\,000$. Le meilleur de A ($65\,000$) reste loin derrière B ($255\,000$).
+
 </Note>
 
-<h2 id="incertain">6. Univers incertain</h2>
+<h2 id="incertain">7. Univers incertain</h2>
 
-Gains E1 $(65 ; 40)$, E2 $(90 ; 20)$ :
+Absence de probabilités objectives (théorie des jeux). Gains E1 $(65 ; 40)$, E2 $(90 ; 20)$ :
 
 <TableWrap>
 <table>
@@ -79,11 +125,42 @@ Gains E1 $(65 ; 40)$, E2 $(90 ; 20)$ :
 </table>
 </TableWrap>
 
+Laplace repose sur le principe de la raison insuffisante (états équiprobables) ; Wald est conservateur (on suppose le pire) ; maximax est optimiste (« joueur pur ») ; Savage travaille sur la matrice des regrets (gain maximal de la colonne moins le gain obtenu) : ici E1 $(25;0)$, E2 $(0;20)$ ; Hurwicz pondère pire résultat $m$ et meilleur $M$ par le coefficient d'optimisme $\alpha$. Pour $\alpha=0$ on retrouve Wald, pour $\alpha=1$ le maximax.
+
+<Note titre="Seuil de Hurwicz (vérifié)">
+
+$H_1=40+25\alpha$ et $H_2=20+70\alpha$ : $H_1=H_2\iff45\alpha=20\iff\alpha=4/9$ ; à ce seuil, $H=51{,}1$. Pour $\alpha=0{,}5$ : $52{,}5$ contre $55$, donc E2.
+
+</Note>
+
 <Piege>
 
 Dans le critère de Laplace, le support écrit $(90+20)/5=55$ : il faut diviser par $2$.
 
 </Piege>
+
+<Note titre="Exemple à trois décisions (hors support, vérifié)">
+
+Gains selon trois états : E1 $(60;50;10)$, E2 $(40;40;30)$, E3 $(80;20;0)$.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Critère</th><th>E1</th><th>E2</th><th>E3</th><th>Choix</th></tr>
+</thead>
+<tbody>
+<tr><td>Laplace (moyenne)</td><td>40</td><td>36,7</td><td>33,3</td><td>E1</td></tr>
+<tr><td>Wald (pire gain)</td><td>10</td><td>30</td><td>0</td><td>E2</td></tr>
+<tr><td>Maximax</td><td>60</td><td>40</td><td>80</td><td>E3</td></tr>
+<tr><td>Savage (regret maximal)</td><td>20</td><td>40</td><td>30</td><td>E1</td></tr>
+<tr><td>Hurwicz, $\alpha=0{,}5$</td><td>35</td><td>35</td><td>40</td><td>E3</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Les critères ne s'accordent pas : le choix dépend de l'attitude du décideur face au risque.
+
+</Note>
 
 <CritereDemo />
 

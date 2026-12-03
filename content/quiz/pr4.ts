@@ -67,7 +67,7 @@ export const pr4: QuizData = {
       choices: [r`Le nombre d'événements dans $[0,t]$ suit $\mathcal E(\lambda)$ et le temps entre deux événements suit $\mathcal P(\lambda t)$`, r`Les deux suivent une loi de Poisson`, r`Les deux suivent une loi exponentielle`, r`Le nombre d'événements dans $[0,t]$ suit $\mathcal P(\lambda t)$ et le temps entre deux événements suit $\mathcal E(\lambda)$`],
       answer: 3,
       explain: r`Un comptage (entier) suit une loi de Poisson ; une durée (réelle positive) suit une loi exponentielle. Elles sont liées par $P(T>t)=P(N(t)=0)$.`,
-      diagnostics: ["", r`Une durée prend des valeurs réelles : une loi de Poisson (entière) ne peut pas la décrire.`, r`Un nombre d'événements prend des valeurs entières : une loi exponentielle (continue) ne peut pas le décrire.`, r`Tu inverses les rôles. Une loi de Poisson est à valeurs entières : elle compte, elle ne mesure pas une durée.`],
+      diagnostics: [r`Tu inverses les rôles. Une loi de Poisson est à valeurs entières : elle compte, elle ne mesure pas une durée.`, r`Une durée prend des valeurs réelles : une loi de Poisson (entière) ne peut pas la décrire.`, r`Un nombre d'événements prend des valeurs entières : une loi exponentielle (continue) ne peut pas le décrire.`, ""],
     },
     {
       kind: "charnière",
@@ -75,7 +75,7 @@ export const pr4: QuizData = {
       choices: [r`$e^{-12}\frac{12^4}{4!}$ : on additionne les durées et on compte $4$ clients`, r`$\big(e^{-6}\frac{6^2}{2!}\big)^2$ : produit, car les intervalles sont disjoints`, r`$e^{-6}\frac{6^2}{2!}$ : le second intervalle est identique au premier`, r`$2\,e^{-6}\frac{6^2}{2!}$`],
       answer: 1,
       explain: r`Les accroissements sur des intervalles disjoints sont indépendants : $P=P(N(2)=2)\cdot P(N(2)=2)=\big(18e^{-6}\big)^2\approx0{,}00199$. Le calcul « Poisson sur $4$ unités avec $4$ clients » donne $0{,}0053$ : c'est la probabilité d'avoir $4$ clients au total, répartis comme on veut entre les deux intervalles.`,
-      diagnostics: ["", r`$e^{-12}\frac{12^4}{4!}$ est la probabilité d'avoir $4$ clients au total sur $4$ unités de temps, sans condition sur leur répartition entre les deux intervalles.`, r`Les deux événements concernent des intervalles différents : indépendants, mais pas « identiques ». Il faut multiplier leurs probabilités.`, r`Une probabilité de l'intersection d'événements indépendants se multiplie ; elle ne s'additionne pas.`],
+      diagnostics: [r`$e^{-12}\frac{12^4}{4!}$ est la probabilité d'avoir $4$ clients au total sur $4$ unités de temps, sans condition sur leur répartition entre les deux intervalles.`, "", r`Les deux événements concernent des intervalles différents : indépendants, mais pas « identiques ». Il faut multiplier leurs probabilités.`, r`Une probabilité de l'intersection d'événements indépendants se multiplie ; elle ne s'additionne pas.`],
     },
   ],
 };

@@ -13,7 +13,9 @@ export const metadata = {
 - Chaîne : tableau de `char` terminé par `'\0'` ; `strlen` ne le compte pas, `sizeof` d'un tableau si.
 - `strcpy`, `strcat`, `strcmp` (négatif, nul ou positif), `strchr`, `strstr` dans `<string.h>` ; `strtol`, `strtod` dans `<stdlib.h>`.
 - Lire : `scanf("%10s", c)` (sans `&`) ou `fgets(s, n, stdin)` ; jamais `gets`.
-- Fonction : prototype avant l'appel, définition avec le corps. Passage <b>par valeur</b> (copie) ; un tableau est transmis par adresse.
+- Fonction : prototype avant l'appel, définition avec le corps. Passage <b>par valeur</b> (copie) ; un tableau est transmis par adresse. Une fonction rend <b>au plus une valeur</b> ; ses variables sont locales.
+- `strtol(s, &fin, 10)` rend la valeur et `fin` pointe sur le reste ; erreur si `fin == s` ou `errno == ERANGE`.
+- Plusieurs fichiers : `mymath.h` (déclarations, garde `#ifndef`), `mymath.c` (définitions), `gcc main.c mymath.c`.
 
 <h2 id="methodes">Méthodes</h2>
 
@@ -34,6 +36,7 @@ export const metadata = {
 - `strcpy` vers un tampon trop petit.
 - Comparer deux chaînes avec `==` au lieu de `strcmp`.
 - Oublier le prototype avant l'appel.
+- Définir deux fois une fonction ou oublier un `.c` à la compilation (erreur d'édition de liens).
 
 <h2 id="ressources">Pour aller plus loin</h2>
 
@@ -48,8 +51,4 @@ export const metadata = {
 <Ressource type="video" href="https://www.youtube.com/watch?v=D4r-xz7k_PM" titre="Langage C-7 : Les fonctions (Hassan El Bahi)">Définition, appel, portée des variables.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="c2" />
 

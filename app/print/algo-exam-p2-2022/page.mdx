@@ -1,0 +1,65 @@
+export const metadata = {
+  title: "Examen du 7 janvier 2022 — corrigé",
+  description: "Examen d'algorithmique de janvier 2022 : remplissage photomaton, complexité, recherche itérative dans un ABR, plus court chemin dans un graphe orienté ; corrigé du Drive vérifié.",
+};
+
+
+# Examen du 7 janvier 2022 — corrigé
+
+<p className="sub">Période 2, INDP1, 2 h (B. Zouari, F. Labbene Ayachi). Exercice 1 (4 points) : matrice photomaton ; exercice 2 (3 points) : complexité ; exercice 3 (3 points) : ABR itératif ; exercice 4 (10 points) : fonction `f` sur un graphe orienté pondéré. Corrigé du Drive.</p>
+
+<SolTools />
+
+<h2 id="verif">Vérification du corrigé</h2>
+
+- <b>Exercice 1 :</b> avec $m=b/2$, la ligne $i$ remplit les deux moitiés `T[i, j] = k` et `T[i, j+m] = k+1` avec $k$ qui avance de $2$, puis la ligne $i+m$ de même. Pour $b=8$ l'algorithme reproduit exactement la matrice de l'énoncé (`1 3 5 7 2 4 6 8` / `17 19 21 23 18 20 22 24` / … / `57 59 61 63 58 60 62 64`).
+- <b>Exercice 2 :</b> recherche non triée $O(n)$, triée $O(\log_2n)$ (dichotomie), insertion non triée $O(n)$ (ou $O(1)$ en fin), insertion triée $O(\log_2n+n)=O(n)$ (recherche + décalage), maximum non trié $O(n)$, maximum trié $O(1)$ (dernier élément).
+- <b>Exercice 3 :</b> la recherche itérative dans un ABR est correcte (un sous-arbre éliminé à chaque étape).
+- <b>Exercice 4 :</b> `f(g, e, d)` retourne la longueur du <b>premier chemin trouvé</b> de $e$ à $d$ (parcours en profondeur dans l'ordre des indices), `MAXINT` s'il n'y en a pas ; elle ne termine pas en présence d'un circuit qui évite $d$ ; la version rectifiée marque les sommets visités. Les quatre appels de l'énoncé : `f(G,1,5) = 8`, `f(G,9,10) = 22`, `f(G,6,1) = MAXINT`, `f(G,10,6) = 7`, comme dans le corrigé.
+
+<Note>
+
+La matrice d'adjacence de l'énoncé est imprimée sans ses colonnes dans le texte extrait : les arcs ont été reconstitués d'après les appels détaillés dans le corrigé. Les quatre valeurs sont retrouvées ; la trace complète n'est pas rejouée sur la matrice entière.
+
+</Note>
+
+```text
+// Exercice 1 : remplissage « photomaton » d'une matrice b x b (b pair)
+Procédure Photomaton (Résultat T : tableau[1..b, 1..b] de entier, Donnée b : entier)
+Variables m, k, i, j : entier
+Début
+   m ← b div 2 ; k ← 1
+   Pour i de 1 à m faire
+      Pour j de 1 à m faire                 // ligne i : deux moitiés
+         T[i, j] ← k
+         T[i, j + m] ← k + 1
+         k ← k + 2
+      Fin pour
+      Pour j de 1 à m faire                 // ligne i + m : deux moitiés
+         T[i + m, j] ← k
+         T[i + m, j + m] ← k + 1
+         k ← k + 2
+      Fin pour
+   Fin pour
+Fin
+
+// Exercice 4, question 2 : version rectifiée de f (on marque les sommets déjà explorés)
+Fonction f (Donnée g : TG, Donnée/Résultat visite : tableau[1..N] de booléen, Donnée e, d : 1..N) : entier
+Variables Res, j : entier
+Début
+   Si e = d Alors Retourner 0 Finsi
+   Si g[e, d] > 0 Alors Retourner g[e, d] Finsi
+   visite[e] ← vrai
+   Pour j de 1 à N faire
+      Si non visite[j] et (g[e, j] > 0) Alors
+         Res ← f(g, visite, j, d)
+         Si Res ≠ MAXINT Alors
+            Retourner g[e, j] + Res
+         Finsi
+      Finsi
+   Fin pour
+   Retourner MAXINT
+Fin
+```
+
+Remarque sur le corrigé : la version rectifiée ne fait <b>pas</b> un plus court chemin (le premier chemin trouvé n'est pas forcément le plus court) ; pour cela il faut Dijkstra (cours, chapitre 11).

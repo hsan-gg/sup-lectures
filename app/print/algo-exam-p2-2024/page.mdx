@@ -1,0 +1,126 @@
+export const metadata = {
+  title: "Examen du 5 janvier 2024 — corrigé",
+  description: "Examen d'algorithmique de janvier 2024 : inversion d'une liste, insertion dans une liste doublement chaînée, nœuds d'un niveau, matrice d'adjacence ; corrigé du Drive vérifié.",
+};
+
+
+# Examen du 5 janvier 2024 — corrigé
+
+<p className="sub">Période 2, INDP1, 1 h 30 (H. Abbes Ghorbel, F. Labbene Ayachi). Exercice 1 (5 points) : inverser une liste simple ; exercice 2 (6 points) : liste doublement chaînée ; exercice 3 (5 points) : nombre de nœuds au niveau $N$ ; exercice 4 (4 points) : matrice d'adjacence (QCM). Corrigé du Drive.</p>
+
+<SolTools />
+
+<h2 id="verif">Vérification du corrigé</h2>
+
+- <b>Exercice 1 :</b> l'inversion en place avec trois pointeurs (`prec`, `courant`, `suivant`) est correcte : sauvegarder le suivant, retourner le lien, avancer. Elle donne `4 3 2 1` pour `1 2 3 4`.
+- <b>Exercice 2 :</b> `InsererDansLDCvide`, `InsererEnTeteLDC`, `PtV` (recherche) et `InsererLDCaprèsVal` : insérer après la valeur trouvée en reliant `precedent` et `suivant` des deux voisins et en mettant à jour la queue si l'on insère après le dernier ; valeur absente : insertion en tête. Test : `5 10 15 20 | 20 15 10 5` (parcours direct puis inverse).
+- <b>Exercice 3 :</b> nombre de nœuds au niveau $N$ : $0$ si l'arbre est vide, $1$ si $N=0$, sinon somme des deux appels avec $N-1$. Arbre d'essai (niveaux $0$ à $3$) : `1 2 3 0`.
+- <b>Exercice 4 :</b> une matrice d'adjacence d'un graphe non orienté simple est <b>symétrique avec diagonale nulle</b> ; le nombre de sommets est la taille de la matrice, le nombre d'arêtes la moitié du nombre d'entrées à $1$, le degré d'un sommet la somme de sa ligne.
+
+<Piege>
+
+Dans le corrigé de la question 4 de l'exercice 2, la procédure est déclarée `InsererLDCaprèsVal(…, Donnée val : chaine, …)` (`val` devrait être un entier, comme `Info`) et appelle `PtV(Tête, val)` à deux paramètres alors que la fonction est définie avec trois (`Tete, queue, val`), puis `InsererEnTeteLDC(tête,queue,val,nouveau)` à quatre arguments alors que la procédure en prend trois. Ce sont des incohérences de signature, pas d'algorithme : la logique est juste.
+
+</Piege>
+
+```text
+// Exercice 1 : inverser les nœuds d'une liste simple, en place
+Procédure InverserListe (Donnée/Résultat tete : Liste)
+Variables Prec, Courant, Suiv : Liste
+Début
+   Prec ← Nil
+   Courant ← tete
+   Tant que Courant ≠ Nil faire
+      Suiv ← Courant^.Suivant        // sauvegarde avant de rompre le lien
+      Courant^.Suivant ← Prec
+      Prec ← Courant
+      Courant ← Suiv
+   Fin tant que
+   tete ← Prec
+Fin
+
+// Exercice 2 : liste doublement chaînée avec tête et queue
+Procédure InsererDansLDCvide (Donnée/Résultat Tete, Queue : ListeDC, Donnée nouveau : entier)
+Variable p : ListeDC
+Début
+   Allouer(p)
+   p^.info ← nouveau ; p^.precedent ← Nil ; p^.suivant ← Nil
+   Tete ← p ; Queue ← p
+Fin
+
+Procédure InsererEnTeteLDC (Donnée/Résultat Tete, Queue : ListeDC, Donnée nouveau : entier)
+Variable p : ListeDC
+Début
+   Allouer(p)
+   p^.info ← nouveau ; p^.precedent ← Nil ; p^.suivant ← Tete
+   Tete^.precedent ← p
+   Tete ← p
+Fin
+
+Fonction PTV (Donnée Tete : ListeDC, Donnée val : entier) : ListeDC
+Variable p : ListeDC
+Début
+   p ← Tete
+   Tant que (p ≠ Nil) et (p^.info ≠ val) faire
+      p ← p^.suivant
+   Fin tant que
+   Retourner p                          // Nil si val n'existe pas
+Fin
+
+Procédure InsererLDCapresVal (Donnée/Résultat Tete, Queue : ListeDC, Donnée val, nouveau : entier)
+Variables p, ptVal : ListeDC
+Début
+   Si Tete = Nil Alors
+      InsererDansLDCvide(Tete, Queue, nouveau)
+   Sinon
+      ptVal ← PTV(Tete, val)
+      Si ptVal = Nil Alors
+         InsererEnTeteLDC(Tete, Queue, nouveau)      // val n'existe pas : en tête
+      Sinon
+         Allouer(p)
+         p^.info ← nouveau
+         p^.precedent ← ptVal
+         p^.suivant ← ptVal^.suivant
+         Si ptVal = Queue Alors
+            Queue ← p
+         Sinon
+            ptVal^.suivant^.precedent ← p
+         Finsi
+         ptVal^.suivant ← p
+      Finsi
+   Finsi
+Fin
+
+// Exercice 3 : nombre de nœuds au niveau n d'un arbre binaire
+Fonction NbNoeudsNiveau (Donnée racine : Pointeur, Donnée niveau : entier) : entier
+Début
+   Si racine = Nil Alors
+      Retourner 0
+   Sinon Si niveau = 0 Alors
+      Retourner 1
+   Sinon
+      Retourner NbNoeudsNiveau(racine^.FG, niveau - 1) + NbNoeudsNiveau(racine^.FD, niveau - 1)
+   Finsi
+Fin
+
+// Exercice 4 : graphe non orienté simple <=> matrice symétrique à diagonale nulle
+Fonction EstNonOrientee (Donnée M : tableau[1..N, 1..N] de entier) : booléen
+Variables i, j : entier
+Début
+   Pour i de 1 à N faire
+      Si M[i, i] ≠ 0 Alors Retourner faux Finsi
+      Pour j de i + 1 à N faire
+         Si M[i, j] ≠ M[j, i] Alors Retourner faux Finsi
+      Fin pour
+   Fin pour
+   Retourner vrai
+Fin
+```
+
+Résultats vérifiés : liste inversée `4 3 2 1` ; liste doublement chaînée `5 10 15 20` (lue dans les deux sens) après les insertions ; nombres de nœuds par niveau `1 2 3 0` ; la matrice d'essai est celle d'un graphe non orienté de $4$ sommets et $4$ arêtes, le premier sommet a pour degré $2$ et les sommets $2$ et $4$ sont adjacents.
+
+<Lacune>
+
+Les matrices et le graphe de la question 4 sont des figures : le QCM n'est pas résolu sur les données du sujet, seules les règles de lecture sont données et testées sur une matrice d'essai.
+
+</Lacune>

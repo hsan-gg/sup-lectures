@@ -7,18 +7,10 @@ export const metadata = {
 
 <p className="sub">Réseaux LAN et IP, 1 h 30, sans documents : CSMA/CD (6 points), table de commutation (7 points), adressage $120.0.0.0/14$ (7 points). Énoncé et corrigé dans le même fichier du Drive.</p>
 
-## Énoncé et corrigé
+## Énoncé
 
 <PdfDoc src="/pdf/ip/exam/exam-2022-enonce-corrige.pdf" titre="Examen du 4 janvier 2022 : énoncé et corrigé (4 pages)" />
 
-## Ce qu'il faut savoir faire
+## Corrigé
 
-- <b>Exercice 1 :</b> principe de CSMA/CD ; portée maximale : $D\le\frac12\cdot\frac{V\,L}{C}=\frac12\cdot\frac{10^8\cdot512}{10^8}=256$ m ; diagramme de temps à trois stations (mêmes résultats qu'une simulation : B1 de $8$ à $12$, C1 de $16$ à $20$, C2 de $21$ à $25$, A2 de $25$ à $29$) ; utilisation $20/29$ ; CSMA/CD n'est pas équitable (A2, demandée à $t=5$, part en dernier).
-- <b>Exercice 2 :</b> sept trames, table finale à six entrées ; le port P3 voit trois adresses (`…11`, `…33`, `…55`) : un hub ou un autre switch est derrière.
-- <b>Exercice 3 :</b> $120.0.0.0/14$ n'est pas un réseau par classe (préfixe $\neq/8$) ; masque $255.252.0.0$ ; $2^{18}-2$ machines ; diffusion $120.3.255.255$ ; pour $5$ sous-réseaux, $3$ bits : masque $255.255.128.0$ ($/17$), $2^{15}-2$ machines par sous-réseau.
-
-<Note>
-
-Ces trois exercices se retrouvent dans les séries corrigées : exercice 1 = série Ethernet (exercice 4), exercice 2 = série Ethernet (exercice 7), exercice 3 = série IPv4 (exercice 3).
-
-</Note>
+<PdfDoc src="/pdf/ip/corrige/exam-2022.pdf" titre="Examen du 4 janvier 2022 : corrigé rédigé (1 page)" />

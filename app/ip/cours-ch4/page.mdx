@@ -112,6 +112,8 @@ Exemple décodé du TD 3 (trace de `ping lena` depuis `zoe`) : la requête conti
 
 <IcmpHeader />
 
+Un message ICMP commence par trois champs : <b>Type</b>, <b>Code</b> (précise le type) et <b>Somme de contrôle</b>, suivis de données complémentaires dont le contenu varie avec le type et le code. Dans un message d'erreur, ces données sont l'<b>en-tête IP du datagramme fautif suivi de ses $64$ premiers bits</b> : l'émetteur peut ainsi retrouver quelle communication est en cause.
+
 <TableWrap>
 <table>
 <thead>
@@ -136,11 +138,12 @@ Exemple décodé du TD 3 (trace de `ping lena` depuis `zoe`) : la requête conti
 
 - <b>Destination inaccessible</b> (type $3$) : le champ Code précise : $0$ réseau inaccessible, $1$ machine inaccessible, $2$ protocole inaccessible, $3$ port inaccessible, $4$ fragmentation nécessaire mais indicateur DF positionné, $6$ et $7$ réseau ou machine destination inconnus, $9$ et $10$ communication administrativement interdite…
 - <b>Temps dépassé</b> (type $11$) : code $0$ : TTL expiré en transit (un routeur détruit les datagrammes dont la durée de vie atteint $0$) ; code $1$ : temps de réassemblage des fragments dépassé. L'outil `traceroute` en fait usage : il envoie des paquets de TTL $1,2,3,\dots$ et chaque routeur qui détruit le paquet révèle son adresse par un message « temps dépassé » : on obtient ainsi la route.
-- <b>Problème de paramètre</b> (type $12$) : en-tête incorrect non couvert par les autres messages ; code $0$ donnée erronée, code $1$ option manquante ; un pointeur désigne l'octet fautif.
+- <b>Redirection</b> (type $5$) : « Redirect (change a route) » dans le cours, qui ne la détaille pas ; elle sert à faire changer de route l'émetteur.
+- <b>Problème de paramètre</b> (type $12$) : en-tête incorrect non couvert par les autres messages ; code $0$ donnée erronée, code $1$ option manquante ; un pointeur (codé sur les $8$ premiers bits du champ spécifique, les $24$ autres étant à $0$) désigne l'octet fautif dans le datagramme ; il n'a pas de sens quand le code vaut $1$.
 
 <h3 id="commandes">Messages de commande : écho</h3>
 
-<b>Demande d'écho</b> (type $8$, code $0$) et <b>réponse d'écho</b> (type $0$, code $0$) permettent de savoir si un chemin est valide (problèmes d'accessibilité). C'est l'outil `ping` ; `ping -R` enregistre les adresses des routeurs intermédiaires.
+<b>Demande d'écho</b> (type $8$, code $0$) et <b>réponse d'écho</b> (type $0$, code $0$) permettent de savoir si un chemin est valide (problèmes d'accessibilité). Le champ de données optionnel de la requête doit être renvoyé tel quel par le destinataire. C'est l'outil `ping` ; `ping -R` enregistre les adresses des routeurs intermédiaires.
 
 <h2 id="ping">4. Que se passe-t-il quand on fait un ping ?</h2>
 

@@ -13,15 +13,18 @@ export const metadata = {
 - Chaîne de production : édition (`.c`), compilation (objet), édition de liens (exécutable), exécution. `gcc -Wall -Wextra -o prog prog.c`.
 - Déclaration `type nom = valeur;` ; noms sensibles à la casse, commençant par une lettre.
 - `y = x++` utilise puis incrémente ; `y = ++x` incrémente puis utilise.
+- Types (machine de test) : `char` $1$ octet, `short` $2$, `int` $4$, `long` $8$ (le support dit $4$), `float` $4$, `double` $8$ ; `sizeof` et `<limits.h>` donnent les valeurs réelles. Formats : `%d`, `%u`, `%ld`, `%x`, `%f`, `%lf`, `%c`, `%s`.
+- Priorités : signe, puis `* / %`, puis `+ -`, puis affectations (de droite à gauche : `x = y = z = 7`).
 - Opérateurs : `+ - * / %` ; `== != < <= > >=` ; `&& || !` ; bit à bit `& | ^ ~ << >>`.
-- `while` teste avant le bloc, `do { } while (c);` après ; `for (init; test; maj)` ; ternaire `c ? a : b`.
+- `while` teste avant le bloc, `do { } while (c);` après ; `for (init; test; maj)` ; ternaire `c ? a : b` ; `switch` avec `break` (sans `break`, on tombe dans le cas suivant).
 
 <h2 id="methodes">Méthodes</h2>
 
 1. `scanf` prend l'<b>adresse</b> (`&x`) ; `printf` prend la valeur.
 2. `7/2` vaut `3` ; convertir avant de diviser : `(double)7/2`.
 3. `while` teste avant, `do…while` après : au moins un tour.
-4. `goto` : sortir de plusieurs boucles imbriquées.
+4. `if … else if … else` : conditions testées dans l'ordre, la première vraie gagne.
+5. `goto` : sortir de plusieurs boucles imbriquées.
 
 {/* anim:debut */}
 
@@ -49,8 +52,4 @@ export const metadata = {
 <Ressource type="simulation" href="https://pythontutor.com/c.html" titre="Python Tutor, visualiseur C">Exécution pas à pas avec pile et tas visibles.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="c1" />
 

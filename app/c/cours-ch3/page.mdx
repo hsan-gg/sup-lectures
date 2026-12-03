@@ -11,7 +11,20 @@ export const metadata = {
 
 La mémoire centrale est une suite d'octets repérés par une <b>adresse</b>. Une variable occupe un ou plusieurs octets contigus ; son adresse est celle de son premier octet. Un <b>pointeur</b> est une variable dont la valeur est une adresse ; son type indique le type de l'objet pointé : `int *p;` (pointeur sur `int`), `float *q;`.
 
-- `&x` : adresse de `x` ; `*p` : valeur pointée par `p` (déréférencement) ; `p = &x;` puis `*p = 5;` modifie `x`.
+Le nombre d'octets d'un type dépend de l'implémentation : sur la machine de test, `sizeof(int)` vaut $4$ et `sizeof(int *)` vaut $8$ (le support schématise un pointeur sur $4$ octets). Un pointeur est lui-même une variable : il a sa propre adresse.
+
+<h3 id="declaration">Déclaration, initialisation, accès</h3>
+
+```c
+type *ptr_name;   /* declaration : ptr_name contient l'adresse d'un objet de ce type */
+int x = 2;
+int *p;           /* declaration d'un pointeur p */
+p = &x;           /* initialisation : p contient l'adresse de x */
+*p = 3;           /* acces : *p et x designent le meme emplacement memoire */
+```
+
+- `int *ptr;` : pointeur sur entier ; `char *cptr;` : pointeur sur caractère ; `double *dptr;` : pointeur sur réel double précision (les deux pointillés du support).
+- `&x` : adresse de `x` (premier octet de la variable) ; `*p` : valeur pointée par `p` (déréférencement). Si `p` contient l'adresse de `x`, toute modification de `*p` modifie `x`, et toute modification de `x` est visible à travers `*p`.
 - `NULL` : pointeur qui ne désigne rien ; ne jamais le déréférencer.
 - <b>Passage par adresse :</b> pour qu'une fonction modifie une variable de l'appelant, ou rende plusieurs résultats, on lui transmet l'adresse (`echanger(&x, &y)`). Pour modifier un <b>pointeur</b> de l'appelant, il faut l'adresse du pointeur : un pointeur sur pointeur (`char **`, `int **`).
 
@@ -21,11 +34,177 @@ La mémoire centrale est une suite d'octets repérés par une <b>adresse</b>. Un
 
 {/* anim:fin */}
 
+<h3 id="swap">Le problème du swap</h3>
+
+En passage <b>par valeur</b>, la fonction reçoit des copies : `Swap(A, B)` échange ses copies locales et `A`, `B` restent inchangés. En passage <b>par adresse</b>, la fonction reçoit `&A` et `&B` et écrit dans les variables de l'appelant.
+
+```c
+#include <stdio.h>
+
+/* passage par valeur : les copies sont echangees, pas A et B */
+void swap_valeur(int a, int b) {
+    int temp = a;
+    a = b;
+    b = temp;
+}
+
+/* passage par adresse : on modifie les variables de l'appelant */
+void swap_adresse(int *a, int *b) {
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+}
+
+int main(void) {
+    int A = 1, B = 2;
+    printf("Au depart : A = %d, B = %d\n", A, B);
+    swap_valeur(A, B);
+    printf("Apres swap_valeur : A = %d, B = %d\n", A, B);
+    swap_adresse(&A, &B);
+    printf("Apres swap_adresse : A = %d, B = %d\n", A, B);
+
+    /* double pointeur : les trois niveaux d'indirection */
+    int x = 10;
+    int *p = &x;
+    int **pp = &p;
+    printf("&x == p     : %d\n", (void *)&x == (void *)p);
+    printf("&p == pp    : %d\n", (void *)&p == (void *)pp);
+    printf("*pp == p    : %d\n", (void *)*pp == (void *)p);
+    printf("**pp        : %d\n", **pp);
+    **pp = 20;
+    printf("x apres **pp = 20 : %d\n", x);
+
+    /* taille d'un pointeur et d'un int sur cette machine */
+    printf("sizeof(int) = %zu, sizeof(int *) = %zu, sizeof(char *) = %zu\n",
+           sizeof(int), sizeof(int *), sizeof(char *));
+    return 0;
+}
+```
+
+Sortie (compilé avec `gcc -std=c11 -Wall -Wextra -fsanitize=address,undefined`, aucune erreur) :
+
+```text
+Au depart : A = 1, B = 2
+Apres swap_valeur : A = 1, B = 2
+Apres swap_adresse : A = 2, B = 1
+&x == p     : 1
+&p == pp    : 1
+*pp == p    : 1
+**pp        : 10
+x apres **pp = 20 : 20
+sizeof(int) = 4, sizeof(int *) = 8, sizeof(char *) = 8
+```
+
+<h3 id="double">Double pointeurs</h3>
+
+Un pointeur sur pointeur (`int **pp`) contient l'adresse d'un pointeur. Avec `x = 10`, `p = &x`, `pp = &p` (adresses schématisées dans le support : `x` en `x1234`, `p` en `x5678`, `pp` en `xABCD`) :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>`&pp`</td><td>`xABCD` (adresse de `pp`)</td></tr>
+<tr><td>`pp`</td><td>`x5678` (adresse de `p`)</td></tr>
+<tr><td>`*pp`</td><td>`x1234` (valeur de `p`, adresse de `x`)</td></tr>
+<tr><td>`**pp`</td><td>`10` (valeur de `x`)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="erreurs">Erreurs courantes sur les pointeurs</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Problème</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>`int val = 5; char *ptr; ptr = &val;`</td><td>type non compatible (`int *` affecté à un `char *`)</td></tr>
+<tr><td>`int *ptr; *ptr = 4;`</td><td>déréférencement avant initialisation : `ptr` contient une valeur indéterminée</td></tr>
+<tr><td>`int *ptr; ptr = 4;`</td><td>`ptr` pointe sur l'adresse $4$ (entier converti en adresse sans cast)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Avec `gcc -std=c11 -Wall -Wextra`, les cas 1 et 3 sont refusés (`assignment to 'char *' from incompatible pointer type 'int *'` ; `assignment to 'int *' from 'int' makes pointer from integer without a cast`) et le cas 2 donne `'ptr' is used uninitialized`.
+
 <h2 id="tableaux">2. Pointeurs et tableaux</h2>
 
 Le nom d'un tableau est l'adresse de sa première case : `t[i]` équivaut à `*(t + i)`. L'arithmétique de pointeurs est exprimée en <b>éléments</b> : `q + 2` avance de `2 * sizeof(*q)` octets. Les chaînes sont des `char *` terminés par `'\0'` (voir le [chapitre 2](/c/cours-ch2#chaines)).
 
+<h3 id="tableau-parametre">Tableau passé à une fonction</h3>
+
+Quand un tableau est transmis à une fonction, son nom fournit l'adresse de son premier élément : le paramètre s'écrit indifféremment `int t[]` ou `int *t`, et `foo(y)` équivaut à `foo(&y[0])`. La fonction accède à la même zone mémoire que l'appelant : elle peut donc modifier les éléments. De même, `char word[10]; char *cptr; cptr = word;` est une affectation valide.
+
+Application du support : saisir $N$ entiers, les transmettre dans un tableau à une fonction qui calcule leur moyenne.
+
+```c
+#include <stdio.h>
+
+/* int t[] et int *t sont le meme type de parametre */
+double moyenne(const int t[], int n) {
+    double somme = 0.0;
+    for (int i = 0; i < n; i++)
+        somme += t[i];
+    return somme / n;
+}
+
+/* la fonction modifie le tableau de l'appelant */
+void mettre_a_dix(int *x, int i) {
+    x[i] = 10;
+}
+
+int main(void) {
+    int n;
+    printf("N = ");
+    if (scanf("%d", &n) != 1 || n < 1 || n > 100) {
+        printf("N invalide\n");
+        return 1;
+    }
+    int t[100];
+    for (int i = 0; i < n; i++) {
+        printf("t[%d] = ", i);
+        if (scanf("%d", &t[i]) != 1) {
+            printf("saisie invalide\n");
+            return 1;
+        }
+    }
+    printf("moyenne = %.2f\n", moyenne(t, n));
+
+    int y[5] = {1, 2, 3, 4, 5};
+    mettre_a_dix(y, 3);
+    printf("y[3] = %d\n", y[3]);
+
+    char word[10] = "abc";
+    char *cptr = word; /* word designe &word[0] */
+    printf("cptr = %s, *(cptr+1) = %c\n", cptr, *(cptr + 1));
+    return 0;
+}
+```
+
+Exécution avec la saisie `4 10 12 15 7` ($\frac{10+12+15+7}{4}=11$) :
+
+```text
+N = t[0] = t[1] = t[2] = t[3] = moyenne = 11.00
+y[3] = 10
+cptr = abc, *(cptr+1) = b
+```
+
 <h2 id="dynamique">3. Allocation dynamique</h2>
+
+Un gestionnaire d'allocation (« memory allocation manager », fourni avec le système d'exploitation) gère une zone de mémoire appelée <b>tas</b> (<i>heap</i>). Pendant l'exécution, le programme demande au gestionnaire un bloc contigu d'une taille donnée ; le gestionnaire le réserve et renvoie un pointeur dessus. On dialogue avec lui par `malloc` et `free` (déclarés dans `<stdlib.h>`).
+
+- Prototype : `void *malloc(size_t size);`. La taille se calcule avec `sizeof`, car la taille d'un type dépend de la plateforme et du compilateur : `n * sizeof(type)` réserve exactement la place de $n$ éléments, qu'il s'agisse de `int`, de `double` ou d'une structure (`Point`).
+- `free(p)` reçoit l'adresse obtenue à l'allocation ; toute mémoire dynamique devenue inutile doit être rendue.
+- `realloc(ptr, nouvelle_taille)` modifie la taille d'un bloc obtenu par `malloc` ou `calloc` et renvoie un pointeur vers la nouvelle zone.
 
 <TableWrap>
 <table>
@@ -92,6 +271,78 @@ int main(void) {
 ```
 
 Sortie : `*p = 3`, `x = 8, y = 5`, `t[2] = 30 = *(q+2) = 30`, `0 1 4 9 16`.
+
+<h3 id="calloc-realloc">Exemples du cours : chaîne dynamique, `calloc` puis `realloc`</h3>
+
+Le support demande ce que fait le bloc `calloc` de $10$ entiers, ce qui se passe quand on le redimensionne à $20$ entiers par `realloc`, et quelle quantité de mémoire libère `free(pt3)`. Programme complet :
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main(void) {
+    /* malloc : chaine dynamique */
+    char name[20];
+    strcpy(name, "Harry Lee");
+    char *address = malloc(50 * sizeof(char));
+    if (address == NULL)
+        return 1;
+    strcpy(address, "Lee Fort, 11-B Sans Street");
+    printf("Name = %s\n", name);
+    printf("Address: %s\n", address);
+    free(address);
+
+    /* calloc : 10 entiers mis a zero */
+    int *pt2 = calloc(10, sizeof(int));
+    if (pt2 == NULL) {
+        printf("Error - calloc failure!\n");
+        return 1;
+    }
+    for (int i = 0; i < 10; i++)
+        printf("%d ", pt2[i]);
+    printf("\n");
+    for (int i = 0; i < 10; i++)
+        pt2[i] = i + 1;
+
+    /* realloc : 20 entiers ; les 10 premiers sont conserves,
+       les 10 nouveaux sont indetermines : on les initialise avant lecture */
+    int *pt3 = realloc(pt2, 20 * sizeof(int));
+    if (pt3 == NULL) {
+        printf("Error - realloc failure!\n");
+        free(pt2); /* l'ancien bloc est encore valide */
+        return 1;
+    }
+    /* pt2 ne doit plus etre utilise ni libere : seul pt3 est valide */
+    for (int i = 10; i < 20; i++)
+        pt3[i] = 0;
+    for (int i = 0; i < 20; i++)
+        printf("%d ", pt3[i]);
+    printf("\n");
+    printf("Memoire liberee par free(pt3) : %zu octets (20 * sizeof(int))\n",
+           20 * sizeof(int));
+    free(pt3);
+    return 0;
+}
+```
+
+Sortie (ASan et UBSan silencieux) :
+
+```text
+Name = Harry Lee
+Address: Lee Fort, 11-B Sans Street
+0 0 0 0 0 0 0 0 0 0 
+1 2 3 4 5 6 7 8 9 10 0 0 0 0 0 0 0 0 0 0 
+Memoire liberee par free(pt3) : 80 octets (20 * sizeof(int))
+```
+
+<Note titre="Réponses aux questions du support">
+
+- Le premier bloc réserve $10$ entiers et les met tous à $0$ (`calloc`), puis les affiche.
+- `realloc(pt2, 20*sizeof(int))` donne un bloc de $20$ entiers ; les $10$ premières valeurs sont conservées, les $10$ nouvelles ne sont <b>pas initialisées</b> (le support les affiche telles quelles : leur valeur est indéterminée, d'où l'initialisation dans le programme ci-dessus, hors support). Si le bloc est déplacé, `pt2` devient invalide.
+- `free(pt3)` libère <b>tout</b> le bloc de $20$ entiers, soit $80$ octets avec `sizeof(int) = 4`. On ne libère pas `pt2` en plus : le bloc a été rendu ou déplacé par `realloc`.
+
+</Note>
 
 <Piege>
 

@@ -1,0 +1,19 @@
+export const metadata = {
+  title: "Examen du 6 janvier 2017 — corrigé",
+  description: "Tourniquet sur deux processeurs avec entrées/sorties ; pagination, fragmentation interne et traduction d'adresses ; énoncé, corrigé du Drive et erreurs signalées.",
+};
+
+
+# Examen du 6 janvier 2017 — corrigé
+
+<p className="sub">Architecture et systèmes d'exploitation, INDP1, 1 h 30, sans documents (B. Zouari, S. Ben Fredj). Exercice 1 (10 points) : tourniquet à deux processeurs avec une unité d'E/S ; exercice 2 (10 points) : mémoire paginée virtuelle.</p>
+
+<SolTools />
+
+## Vérification du corrigé
+
+- <b>Exercice 1 :</b> le simulateur redonne exactement les occupations du corrigé : CPU1 $(0,A,4)$ $(4,C,9)$ $(10,B,12)$ (le corrigé note $(4,C,7)$ $(7,C,9)$), CPU2 $(2,B,5)$ $(6,A,8)$, E/S $(4,A,6)$ $(6,B,10)$ ; temps de séjour $A=8$, $B=10$, $C=5{,}5$, moyenne $7{,}8$.
+- <b>Taux d'occupation du CPU1 :</b> $11/12=91{,}7\ \%$, pas $100\ \%$ : le CPU1 est inactif entre $9$ et $10$. CPU2 : $5/12=41{,}7\ \%$ (juste).
+- <b>Exercice 2 :</b> $2^{24}=16$ Mo ; déplacement $9$ bits ; page virtuelle $15$ bits ; adresse réelle $20$ bits ; cadre $11$ bits ; $2^{15}$ entrées. Fragmentation interne : oui ($24$ octets dans la dernière page). Adresse $1073$ : page $2$, cadre $6$ $\to3121$. Adresse $2581$ : page $5$ (et non $6$ comme écrit), bit de présence $0$ : défaut de page.
+
+Méthode complète : [chapitre 3](https://sup-lectures.vercel.app/so/cours-ch3#es) (ordonnancement) et [chapitre 4](https://sup-lectures.vercel.app/so/cours-ch4#exemples-pagination) (pagination).

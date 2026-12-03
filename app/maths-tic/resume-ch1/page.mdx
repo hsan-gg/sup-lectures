@@ -1,13 +1,28 @@
 export const metadata = {
   title: "Résumé du chapitre 1 — Mesure et fonctions mesurables",
-  description: "Méthodes, pièges et quiz : mesure et fonctions mesurables.",
+  description: "Formules, méthodes et pièges : mesure et fonctions mesurables.",
 };
 
 # Résumé du chapitre 1 — Mesure et fonctions mesurables
 
+<h2 id="formules">À retenir</h2>
+
+- Riemann : $\sum f(\xi_i)(x_i-x_{i-1})$ ; intégrable si les intégrales inférieure et supérieure (fonctions en escalier) coïncident. La fonction de Dirichlet $D=\chi_{\mathbb Q\cap[0,1]}$ ne l'est pas ($\le0$ contre $\ge1$). Lebesgue : on découpe l'ensemble d'arrivée, d'où le besoin de mesurer $E_i=\{y_{i-1}\le f<y_i\}$.
+- Dénombrables : $\mathbb N$, $\mathbb Z$, $\mathbb Q$, $\mathbb N^2$ ; non dénombrables : $\mathcal P(\mathbb N)$, $\mathbb R$. Réunion dénombrable et produit fini d'ensembles dénombrables : dénombrables.
+- Tribu $\tau$ : $\emptyset\in\tau$, stable par complémentaire et réunion dénombrable (donc par intersection dénombrable). Tribu engendrée $\sigma(F)$ : la plus petite. Borel $\mathcal B(\mathbb R^p)$ : engendrée par les ouverts, par les $]a,+\infty[$ ($a\in\mathbb R$ ou $\mathbb Q$).
+- Mesure : $\mu(\emptyset)=0$ et σ-additivité sur des $A_n$ deux à deux disjoints. Dirac $\delta_a$, comptage.
+- Lebesgue : $\lambda(]a,b[)=b-a$ ; $\lambda(\{x\})=0$ ; tout ensemble dénombrable est négligeable ($\lambda(\mathbb Q)=0$).
+- Mesurable : $\{f>a\}$ mesurable pour tout $a$ ; continue $\Rightarrow$ mesurable ; stable par $\lambda f$, $f+g$, $fg$, $|f|$, $\sup$, $\inf$, $f^\pm$, limite simple. Étagée : $s=\sum a_i\chi_{E_i}$.
+
+$$A\subset B\Rightarrow\mu(A)\le\mu(B)\qquad \mu\Big(\bigcup_n A_n\Big)\le\sum_n\mu(A_n)$$
+
+$$A_n\nearrow:\ \mu\Big(\bigcup_n A_n\Big)=\lim\mu(A_n)\qquad A_n\searrow,\ \mu(A_0)<\infty:\ \mu\Big(\bigcap_n A_n\Big)=\lim\mu(A_n)$$
+
+Toute fonction mesurable positive est limite d'une suite croissante de fonctions étagées positives.
+
 <h2 id="methodes">Méthodes</h2>
 
-1. Montrer qu'un ensemble est négligeable : l'écrire comme réunion dénombrable de points ou d'ensembles négligeables.
+1. Montrer qu'un ensemble est négligeable : l'écrire comme réunion dénombrable de points ou d'ensembles négligeables ; $\{x\}=\bigcap_n]x-\tfrac1n,x+\tfrac1n[$ donne $\lambda(\{x\})=\lim 2/n=0$.
 2. Montrer qu'une famille est une tribu : vide, complémentaire, réunion dénombrable.
 3. Montrer que $f$ est mesurable : continuité, opérations, limite simple, ou $\{f>a\}$.
 4. Limite d'une mesure : suite croissante toujours, décroissante si $\mu(A_0)<\infty$.
@@ -17,9 +32,6 @@ export const metadata = {
 <h2 id="pieges">Pièges à éviter</h2>
 
 - Confondre « réunion dénombrable » et « réunion quelconque ».
-- Croire qu'un ensemble négligeable est dénombrable (la réciproque est fausse).
-- Oublier $\mu(A_0)<\infty$.
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="mt1" />
+- Croire qu'un ensemble négligeable est dénombrable : un dénombrable est négligeable, la réciproque est fausse.
+- Oublier $\mu(A_0)<\infty$ : avec la mesure de comptage et $A_n=\{n,n+1,\dots\}$, $\bigcap_n A_n=\emptyset$ de mesure $0$ alors que $\mu(A_n)=+\infty$.
+- Croire que mesurable implique continue (la réciproque est vraie, pas celle-ci : $D$).

@@ -19,6 +19,22 @@ Un <b>signal</b> est la variation d'une grandeur physique (le plus souvent élec
 
 </Def>
 
+<Def>
+
+Le <b>bruit</b> est tout phénomène perturbateur qui gêne la perception ou l'interprétation d'un signal (R. Abdelfattah).
+
+</Def>
+
+La <b>théorie du signal</b> est l'outil d'analyse et de synthèse des systèmes de traitement : un ensemble de concepts et de modèles mathématiques issus de l'analyse fonctionnelle, de l'algèbre linéaire et du calcul des probabilités. Le <b>traitement du signal</b> rassemble les techniques qui s'appuient sur elle pour :
+
+- <b>extraire l'information</b> : filtrage, détection, estimation, analyse spectrale ;
+- <b>mettre en forme</b> le signal pour le stocker ou le transmettre : modulation, échantillonnage, mise en forme adaptée ;
+- <b>reconnaître des formes</b>.
+
+La plupart des signaux étudiés sont électriques, ou le deviennent grâce à un capteur (transducteur). Par exemple, un microphone délivre un courant qui véhicule la parole ou la musique (onde acoustique), et un spectromètre un courant qui renseigne sur la source lumineuse (onde lumineuse).
+
+Une chaîne de transmission (d'une image, par exemple) enchaîne : source → codage de source → codage canal et modulation (émetteur) → <b>canal</b> → démodulation et décodage canal → décodage de source (récepteur) → signal reconstruit.
+
 <h3 id="domaines-et-exemples-d-applications">Domaines et exemples d'applications</h3>
 
 <TableWrap>
@@ -65,28 +81,134 @@ Un <b>signal</b> est la variation d'une grandeur physique (le plus souvent élec
 </table>
 </TableWrap>
 
+<h3 id="liste-domaines">Liste des domaines cités</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Domaine</th>
+<th>Rôle du traitement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Audio et parole</td>
+<td>signaux électriques représentant le son ; analyse, interprétation, compression, reconnaissance de la parole</td>
+</tr>
+<tr>
+<td>Image et vidéo</td>
+<td>appareils photo, imagerie ; interprétation d'images animées, compression, suivi (<i>tracking</i>), vidéosurveillance, réalité augmentée</td>
+</tr>
+<tr>
+<td>Communications sans fil</td>
+<td>génération d'ondes, démodulation, filtrage, égalisation</td>
+</tr>
+<tr>
+<td>Réseaux de capteurs</td>
+<td>traitement des signaux collectés sur le réseau</td>
+</tr>
+<tr>
+<td>Contrôle</td>
+<td>systèmes de contrôle, contrôle de processus, mécanique, robotique</td>
+</tr>
+<tr>
+<td>Sismologie</td>
+<td>étude des ondes à l'intérieur de la Terre</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>analyse de données financières, prédiction</td>
+</tr>
+<tr>
+<td>Extraction de caractéristiques</td>
+<td>compréhension d'image, reconnaissance vocale</td>
+</tr>
+<tr>
+<td>Amélioration de la qualité</td>
+<td>réduction du bruit, amélioration d'image, annulation d'écho</td>
+</tr>
+<tr>
+<td>Codage source</td>
+<td>compression audio, image et vidéo</td>
+</tr>
+<tr>
+<td>Génomique</td>
+<td>traitement du signal génomique</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="applications-detaillees">Les exemples du cours en détail</h3>
+
+- <b>Contrôle actif de bruit</b> (<i>Active Noise Control</i>, ANC, ou <i>Active Noise Reduction</i>, ANR) : on réduit un bruit indésirable en ajoutant un second son conçu pour l'annuler. Dans un casque antibruit, de petits micros extérieurs captent l'ambiance et les écouteurs produisent l'onde opposée. Dans une voiture, le même principe réduit le bruit basse fréquence de la cabine et contrôle le son du moteur.
+- <b>Prospection sismique</b> (terrestre ou en mer) : elle abaisse le coût de recherche des réserves de pétrole et de gaz, et s'applique dans presque tous les environnements. Trois phases : acquisition des données, traitement, interprétation.
+- <b>Ultrasons à réseaux déphasés</b> (<i>Phased Array Ultrasonics</i>) : imagerie médicale et contrôle industriel non destructif. Le réseau linéaire <b>déphasé</b> forme et focalise le faisceau ; le réseau linéaire <b>séquentiel</b> assure le balayage latéral.
+- <b>MP3</b> : une chanson de qualité CD est compressée d'un facteur 10 à 14 sans effet notable. L'algorithme exploite l'oreille : certains sons sont inaudibles, certains sont bien mieux entendus que d'autres, et de deux sons simultanés on n'entend que le plus fort (<b>masquage</b>). On supprime ces parties, puis on compresse le reste avec des techniques classiques. Le résultat n'est donc pas identique à l'original.
+- <b>MPEG</b> (<i>Moving Picture Experts Group</i>) : MPEG-2 vise la télévision numérique (DVB, DVD) ; MPEG-4 couvre le multimédia (téléchargement, streaming, mobile, radio numérique, jeux vidéo, télévision haute définition). Le schéma du cours montre des images I et des images prédites P et B.
+- <b>Résonance magnétique nucléaire</b> : une excitation radiofréquence fait réagir les protons, et la transformée de Fourier du signal de relaxation donne leur fréquence. Un gradient de champ fait dépendre cette fréquence de la position ; la reconstruction s'appuie sur la <b>transformée de Radon</b>.
+- <b>Radar</b> : la chaîne du cours va de la génération de forme d'onde, l'amplificateur de puissance et l'antenne (commutateur émission/réception) au récepteur, convertisseur A/N, compression d'impulsion, réjection du fouillis (filtrage Doppler), détection, seuillage, estimation de paramètres et poursuite.
+- <b>Interférométrie ALMA</b> (<i>Atacama Large Millimeter/submillimeter Array</i>) : les antennes forment l'équivalent d'un radiotélescope unique, de la taille du réseau complet. La résolution dépend non du diamètre de chaque antenne mais de la <b>distance maximale entre antennes</b>, et s'améliore quand elle augmente. Un super-calculateur, le corrélateur, combine les signaux.
+
 <h2 id="origine">2. Classification selon l'origine</h2>
 
-- <b>Signaux de télécommunications</b> : modulation d'une porteuse à l'émetteur, démodulation au récepteur.
-- <b>Signaux géophysiques</b> : température, pression, ondes sismiques… Cas particulier important : l'<b>image</b> (luminosité, couleur).
-- <b>Signaux biologiques</b> : ECG, EEG, électro-oculogramme, électromyogramme (souvent pollués par le 50 Hz du secteur).
-- <b>Signaux de communication interpersonnelle</b> : parole, écriture.
+On classe souvent les signaux les plus étudiés selon le type de système qui les produit.
+
+- <b>Signaux de télécommunications</b> : modulation d'une porteuse à l'émetteur, démodulation au récepteur. Schéma-bloc type : émetteur → canal → ajout de bruit → récepteur.
+- <b>Signaux géophysiques</b> : température, pression, vitesse d'écoulement de fluides, signaux acoustiques, ondes sismiques… Exemple : le niveau d'un réservoir, mesuré par la résistance que modifie la position d'un flotteur. Cas particulier important : l'<b>image</b> (luminosité et couleur perçues par l'œil ou la caméra).
+- <b>Signaux biologiques</b>, mesurés sur le corps, qui renseignent sur son fonctionnement : électrocardiogramme (ECG), électro-encéphalogramme (EEG), électro-oculogramme, électromyogramme. Le battement d'ECG montré en cours est pollué par le secteur à 50 Hz.
+- <b>Signaux de communication interpersonnelle</b> : parole, écriture. Pour la parole, le micro mesure une image de la pression (la ligne de base est la pression atmosphérique) ; le signal se découpe en unités plus ou moins distinctes, perçues comme des sons articulés porteurs d'information.
 
 <h2 id="carac">3. Classification selon les caractéristiques</h2>
 
 <h3 id="3-1-temps-continu-temps-discret">3.1 Temps continu / temps discret</h3>
 
-- <b>Temps continu (analogique)</b> : variable réelle $t, \sigma, \theta, \tau$. Exemple : une tension aux bornes d'un circuit.
-- <b>Temps discret</b> : variable entière $k, l, m, n$. Exemple : prix, taux de change.
+Un signal à temps continu est défini à tout instant ; un signal à temps discret n'est spécifié qu'à certains instants.
+
+- <b>Temps continu (analogique)</b> : variable réelle $t, \sigma, \theta, \tau$. Exemple : la température ambiante, une tension aux bornes d'un circuit.
+- <b>Temps discret</b> : variable entière $k, l, m, n, i$. Exemple : prix, inflation, taux de change.
 
 Un signal <b>numérique</b> s'obtient en deux étapes :
 
-1. <b>Échantillonnage</b> (discrétisation de l'axe des abscisses) : réversible si le théorème de Shannon est respecté, $f_e \geq 2 f_{\max}$.
+1. <b>Échantillonnage</b> (discrétisation de l'axe des abscisses) : réversible si le théorème de Shannon est respecté, $f_e=1/T_e > 2 f_{\max}$.
 2. <b>Quantification</b> (discrétisation de l'axe des ordonnées) : <b>irréversible</b>, elle introduit une erreur.
+
+La quantification fait passer d'une infinité de valeurs possibles à un nombre fini. La <b>classification morphologique</b> (R. Abdelfattah) croise les deux axes :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Amplitude continue</th>
+<th>Amplitude discrète</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temps continu</td>
+<td>signal analogique</td>
+<td>signal quantifié</td>
+</tr>
+<tr>
+<td>Temps discret</td>
+<td>signal échantillonné</td>
+<td>signal numérique</td>
+</tr>
+</tbody>
+</table>
+</TableWrap>
 
 <h3 id="3-2-deterministes-aleatoires">3.2 Déterministes / aléatoires</h3>
 
-Un signal <b>déterministe</b> est complètement spécifié à tout instant (forme régulière, décrite par une formule). Un signal <b>aléatoire</b> (stochastique) a un comportement probabiliste : actigraphie, sismologie, anomalies de température, irradiance solaire (cycle de Schwabe de 11 ans), cours boursiers, taux de change EUR/TND.
+Un signal <b>déterministe</b> est complètement spécifié à tout instant (forme régulière, décrite par une formule). Les signaux déterministes comprennent les signaux périodiques, transitoires et pseudo-aléatoires. Un signal <b>aléatoire</b> (stochastique, non déterministe) a une forme irrégulière, une évolution imprévisible et un comportement probabiliste : on le décrit par ses propriétés statistiques. Si celles-ci sont invariantes dans le temps, il est <b>stationnaire</b>. Exemples du cours :
+
+- l'<b>actigraphie</b>, suivi non invasif des cycles repos/activité par un capteur porté au moins une semaine ;
+- les signaux <b>sismiques</b> ;
+- les anomalies de la température moyenne de surface par rapport à la période 1961-1990 ;
+- l'<b>irradiance solaire</b> (puissance reçue du soleil par unité de surface), avec le cycle de Schwabe de 11 ans ;
+- les cours boursiers et le taux de change EUR/TND.
 
 <h4 id="signaux-deterministes-usuels">Signaux déterministes usuels</h4>
 
@@ -137,6 +259,14 @@ Un signal <b>déterministe</b> est complètement spécifié à tout instant (for
 
 Pour une sinusoïde discrète, $\nu_0=f_0T_e=f_0/f_e$ est la <b>fréquence réduite</b> (ou normalisée).
 
+La porte de largeur $T$ centrée en $\tau$ s'écrit $\operatorname{rect}\big(\frac{t-\tau}{T}\big)$ et vaut 1 sur $]\tau-\frac T2,\tau+\frac T2[$. Le triangle $\operatorname{tri}\big(\frac{t-\tau}{T}\big)$ a pour support $[\tau-T,\tau+T]$, culmine à 1 en $\tau$ et a pour aire $T$.
+
+Écritures équivalentes du support de R. Abdelfattah :
+
+$$
+\varepsilon(t)=\tfrac12\big(1+\operatorname{sgn}(t)\big),\qquad \operatorname{tri}(t)=\operatorname{rect}(t)*\operatorname{rect}(t),\qquad A\,\operatorname{rect}\Big(\frac{t-t_0-T/2}{T}\Big)=\frac A2\big[\operatorname{sgn}(t-t_0)-\operatorname{sgn}(t-t_0-T)\big].
+$$
+
 <Piege>
 
 Une sinusoïde discrète $\cos(2\pi\nu_0 k)$ n'est <b>périodique que si $\nu_0$ est rationnel</b> : $\nu_0=p/N$ donne une période qui divise $N$. Par exemple, $\cos(k)$ n'est pas périodique.
@@ -147,7 +277,7 @@ Une sinusoïde discrète $\cos(2\pi\nu_0 k)$ n'est <b>périodique que si $\nu_0$
 
 <h3 id="3-3-causaux-anti-causaux-non-causaux">3.3 Causaux, anti-causaux, non causaux</h3>
 
-<b>Causal</b> : nul pour $t<0$ (il résulte d'une action déclenchée en $t=0$). <b>Anti-causal</b> : nul pour $t>0$. Sinon, il est <b>non causal</b>.
+<b>Causal</b> : identiquement nul pour $t<0$ (il résulte d'une action déclenchée en $t=0$). <b>Anti-causal</b> : nul pour $t>0$. Sinon, il est <b>non causal</b>.
 
 <h3 id="3-4-periodiques-aperiodiques">3.4 Périodiques / apériodiques</h3>
 
@@ -163,7 +293,13 @@ $$
 x(t)=\sum_{k=-\infty}^{+\infty}X(t-kT),\qquad X(t)=\begin{cases}x(t) & t_1\le t< t_1+T\\0&\text{ailleurs}\end{cases}
 $$
 
-On a la même chose en discret, $x(n)=\sum_k X(n-kN)$. Exemple du cours : $X(n)=|n|$ pour $-2\le n\le 2$, avec $N=4$ et $T_e=0{,}2$.
+On a la même chose en discret, $x(n)=\sum_k X(n-kN)$. Exemple du cours : $N=4$, $T_e=0{,}2$ et un motif valant $X(n)=|n|$ pour $-2\le n<2$ (nul ailleurs). L'intervalle est ouvert à droite pour ne pas compter deux fois le même échantillon.
+
+Certains signaux périodiques tiennent en une seule formule, par exemple, en continu puis en discret :
+
+$$
+x(t)=A\sin\Big(\frac{2\pi t}{T}-\varphi\Big),\qquad x(n)=A\sin\Big(\frac{2\pi n}{N}-\varphi\Big).
+$$
 
 <Thm>
 
@@ -173,11 +309,13 @@ La somme de deux signaux périodiques <b>à temps continu</b> n'est périodique 
 
 <h3 id="3-5-pairs-impairs">3.5 Pairs / impairs</h3>
 
-Pair : $x(-t)=x(t)$ (par exemple $\cos$). Impair : $x(-t)=-x(t)$ (par exemple $\sin$). Tout signal se décompose de façon unique :
+Pair : $x(-t)=x(t)$, et $x(-n)=x(n)$ en discret (par exemple $\cos$). Impair : $x(-t)=-x(t)$, et $x(-n)=-x(n)$ (par exemple $\sin$). Tout signal se décompose de façon unique :
 
 $$
 x(t)=x_p(t)+x_i(t),\qquad x_p(t)=\tfrac12\big(x(t)+x(-t)\big),\qquad x_i(t)=\tfrac12\big(x(t)-x(-t)\big).
 $$
+
+Exemple avec l'échelon : $\varepsilon_p(t)=\frac12$ et $\varepsilon_i(t)=\frac12\operatorname{sgn}(t)$.
 
 <h3 id="3-6-duree-finie-infinie">3.6 Durée finie / infinie</h3>
 
@@ -185,7 +323,7 @@ $x(t)$ est à <b>support borné</b> s'il existe $t_1\le t_2$ finis tels que $x(t
 
 <h2 id="energie">4. Énergie et puissance</h2>
 
-Pourquoi le carré ? Dans une résistance, $p(t)=v(t)i(t)=v^2(t)/R=Ri^2(t)\propto v^2(t)$. Pour une onde plane, le flux du vecteur de Poynting vaut $|\vec{\Pi}|=E^2/(\mu_0 c)\propto E^2$. Une puissance est donc toujours homogène au <b>carré</b> du signal. On pose $p_x(t)=|x(t)|^2$.
+Pourquoi le carré ? Dans une résistance, $p(t)=v(t)i(t)=v^2(t)/R=Ri^2(t)\propto v^2(t)$. En électromagnétisme, la densité d'énergie dans le vide est $w=\frac12\varepsilon_0E^2+\frac{1}{2\mu_0}B^2$ (ici $\varepsilon_0$ est la permittivité du vide) et elle se propage avec le vecteur de Poynting $\vec\Pi=\vec E\times\vec B/\mu_0$. Pour une onde plane, $B=E/c$, donc $|\vec{\Pi}|=E^2/(\mu_0 c)\propto E^2$. Une puissance est donc toujours homogène au <b>carré</b> du signal. On pose $p_x(t)=|x(t)|^2$.
 
 <Def>
 
@@ -215,6 +353,9 @@ $$
 - Un signal <b>borné en amplitude</b> est toujours à puissance moyenne finie.
 - Pour un signal <b>périodique</b>, la puissance se calcule sur une seule période : $P_x=\frac1T\int_T|x(t)|^2dt$.
 
+- Un signal à énergie finie correspond typiquement à un signal <b>transitoire</b> (par exemple de durée limitée et d'amplitude bornée).
+- Un signal à puissance finie non nulle est un signal <b>permanent</b> (périodique, par exemple), physiquement irréalisable puisque son énergie est infinie.
+
 <h3 id="grandeurs-derivees-signaux-a-puissance">Grandeurs dérivées (signaux à puissance)</h3>
 
 $$
@@ -229,6 +370,8 @@ $$
 
 <h2 id="singulieres">5. Fonctions singulières</h2>
 
+Les fonctions singulières sont une classe importante de signaux apériodiques, utiles pour représenter des signaux plus compliqués. La fonction de base est le Dirac : les autres (échelon, rampe) s'en déduisent par intégrations ou dérivations successives. On y ajoute le peigne de Dirac.
+
 <h3 id="5-1-distribution-de-dirac">5.1 Distribution de Dirac</h3>
 
 <Def>
@@ -242,6 +385,12 @@ $$
 </Def>
 
 On la représente par une flèche de hauteur 1, qui figure son <b>aire</b> et non sa valeur.
+
+La porte $g_T(t)=\frac1T\operatorname{rect}(t/T)$ a une largeur $T$, une hauteur $1/T$ et une aire toujours égale à 1. Quand $T\to0$, la largeur tend vers 0 et la hauteur vers l'infini : $\delta(t)=\lim_{T\to0}g_T(t)$, au sens des distributions. Rigoureusement, le Dirac est défini par son action sur un signal $x$ continu en 0 :
+
+$$
+\langle x,\delta\rangle=\int_{-\infty}^{+\infty}x(t)\,\delta(t)\,dt=x(0).
+$$
 
 <Piege>
 
@@ -273,6 +422,10 @@ Il ne faut pas confondre $\delta(t)$ avec la fonction qui vaut 1 en 0 et 0 aille
 <td>$x(t)*\delta(t)=x(t)$ et $x(t)*\delta(t-t_0)=x(t-t_0)$</td>
 </tr>
 <tr>
+<td>Produit nul</td>
+<td>$(t-t_0)\,\delta(t-t_0)=0$</td>
+</tr>
+<tr>
 <td>Changement d'échelle</td>
 <td>$\delta(at)=\dfrac{1}{|a|}\,\delta(t)$, en particulier $\delta(-t)=\delta(t)$ (parité)</td>
 </tr>
@@ -288,7 +441,13 @@ Il ne faut pas confondre $\delta(t)$ avec la fonction qui vaut 1 en 0 et 0 aille
 </table>
 </TableWrap>
 
-Justification de $d\varepsilon/dt=\delta$ : la rampe lissée $G_T(t)$ (qui passe de 0 à 1 avec une pente $1/T$ sur $[-T/2,T/2]$) tend vers $\varepsilon(t)$. Sa dérivée est la porte $g_T(t)=\frac1T\operatorname{rect}(t/T)$, qui tend vers $\delta(t)$.
+<b>Preuve du changement d'échelle</b> ($a\neq0$) : $\delta(at)$ est nul partout sauf en 0, donc $\delta(at)=K\,\delta(t)$, où $K$ est son intégrale. Avec $u=at$ (les bornes s'inversent si $a<0$, d'où la valeur absolue) :
+
+$$
+K=\int_{-\infty}^{+\infty}\delta(at)\,dt=\frac1{|a|}\int_{-\infty}^{+\infty}\delta(u)\,du=\frac1{|a|}.
+$$
+
+Justification de $d\varepsilon/dt=\delta$ : la rampe lissée $G_T(t)$ (qui passe de 0 à 1 avec une pente $1/T$ sur $[-T/2,T/2]$) tend vers $\varepsilon(t)$ quand $T\to0$. Sa dérivée est la porte $g_T(t)=\frac1T\operatorname{rect}(t/T)$, qui tend vers $\delta(t)$.
 
 <h3 id="5-2-echelon-et-rampe">5.2 Échelon et rampe</h3>
 
@@ -426,5 +585,7 @@ Le <a href="/signal/resume-ch1">résumé du chapitre 1</a> reprend l'essentiel a
 <PdfDoc src="/pdf/signal/chapitres/ch1-siala-cours-complet-p3-89.pdf" titre="Cours de M. Siala, pages 3 à 89 (87 pages)" />
 
 <PdfDoc src="/pdf/signal/cours/riadh-chapitre-1.pdf" titre="Cours de Riadh, chapitre 1 (17 pages)" />
+
+<PdfDoc src="/pdf/signal/documents/seance-1.pdf" titre="Séance 1 de Hatem (diaporama) (8 pages)" />
 
 {/* support:fin */}

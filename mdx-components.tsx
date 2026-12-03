@@ -38,7 +38,7 @@ import { BitsDemo, TableauDemo, PointeurDemo, StructDemo, ListeDemo, PileFileDem
 import { CycleDemo, EtatsDemo, OrdonnancementDemo, PaginationDemo, SousReseauDemo } from "@/components/demos/systemes";
 import { DiagrammeDemo, ReseauDemo, LiaisonDemo } from "@/components/demos/ondes";
 import { BoucleDemo, TriDemo, ParametreDemo, PileAppelsDemo, FiboDemo, EnregistrementDemo, FichierDemo } from "@/components/demos/algobase";
-import { NormesDemo, ContratDemo, FondsDemo, ProcedureDemo, SocieteDemo, RetractationDemo } from "@/components/demos/droit";
+import { NormesDemo, ContratDemo, FondsDemo, SocieteDemo, InfractionDemo } from "@/components/demos/droit";
 import { SwotDemo, DecisionDemo, EcolesDemo, StructureDemo, SeuilDemo, CritereDemo } from "@/components/demos/management";
 import { FriseDemo, EchantillonDemo, ModulationDemo, TrameDemo, ErlangDemo } from "@/components/demos/telecom";
 import { CircuitDemo, PibDemo, IndiceDemo, TravailDemo } from "@/components/demos/macro";
@@ -66,7 +66,7 @@ const components: MDXComponents = {
   CircuitDemo, PibDemo, IndiceDemo, TravailDemo,
   FriseDemo, EchantillonDemo, ModulationDemo, TrameDemo, ErlangDemo,
   SwotDemo, DecisionDemo, EcolesDemo, StructureDemo, SeuilDemo, CritereDemo,
-  NormesDemo, ContratDemo, FondsDemo, ProcedureDemo, SocieteDemo, RetractationDemo,
+  NormesDemo, ContratDemo, FondsDemo, SocieteDemo, InfractionDemo,
   BoucleDemo, TriDemo, ParametreDemo, PileAppelsDemo, FiboDemo, EnregistrementDemo, FichierDemo,
   DiagrammeDemo,
   ReseauDemo,

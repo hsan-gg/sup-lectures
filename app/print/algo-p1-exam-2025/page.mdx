@@ -1,0 +1,78 @@
+export const metadata = {
+  title: "DS du 22 octobre 2025 — corrigé",
+  description: "DS 2025 d'algorithmique avec corrigé : compression RLE, rotation d'un tableau, effacement récursif des chiffres, fichiers de films ; vérifications sur exemples.",
+};
+
+
+# DS du 22 octobre 2025 — corrigé
+
+<p className="sub">Devoir surveillé, INDP1, 1 h 30 (H. Abbes Ghorbel), 3 pages. Exercice 1 : compression RLE avec séquences uniques ; exercice 2 : rotation à droite ; exercice 3 : `effacer_chiffre` récursif ; exercice 4 : fichiers de films. Énoncé (scan) et corrigé typé dans le Drive.</p>
+
+<SolTools />
+
+<h2 id="verif">Vérification du corrigé</h2>
+
+- <b>Exercice 1 (RLE) :</b> une plage de $3$ caractères identiques ou plus devient `nombre + caractère` ; $1$ ou $2$ caractères restent tels quels. Exemples de l'énoncé : `AAABBCDDDD` → `3ABBC4D`, `ABCDEF` → `ABCDEF`, `AABBCC` → `AABBCC`, `AAACCCBB` → `3A3CBB` : l'algorithme ci-dessous les reproduit.
+- <b>Exercice 2 :</b> rotation à droite de $K=2$ de `1 2 3 4 5` : chaque élément va à la position $((i-1+K)\bmod N)+1$, d'où `4 5 1 2 3`, comme le corrigé.
+- <b>Exercice 3 :</b> récursion sur le premier caractère : chaîne vide, chiffre (ignoré), autre caractère (conservé). `a1b22c3` → `abc`.
+- <b>Exercice 4 :</b> comptage par titre avec un seul fichier ouvert, accès direct : un titre déjà rencontré plus haut n'est pas traité deux fois ; résultat `Serial Lovers : 3`, `Le saint : 2`, `Poursuite : 2`, les autres $1$ (vérifié sur une liste de titres de même profil).
+
+```text
+// Exercice 1 : compression RLE
+Procédure RLE (ch1 : chaîne ; var ch2 : chaîne)
+Variables i, k, nb : entier
+Début
+   ch2 ← "" ; i ← 1
+   Tant que i ≤ longueur(ch1) faire
+      nb ← 1
+      Tant que (i + nb ≤ longueur(ch1)) et alors (ch1[i+nb] = ch1[i]) faire nb ← nb + 1 Fin tant que
+      Si nb ≥ 3 Alors ch2 ← ch2 + convch(nb) + ch1[i]
+      Sinon Pour k de 1 à nb faire ch2 ← ch2 + ch1[i] Fin pour Finsi
+      i ← i + nb                       // on saute toute la plage
+   Fin tant que
+Fin
+
+// Exercice 2 : rotation à droite de K positions
+Procédure Rotation (var T : Tab ; N, K : entier)
+Variables Temp : Tab ; i : entier
+Début
+   Pour i de 1 à N faire Temp[((i - 1 + K) mod N) + 1] ← T[i] Fin pour
+   T ← Temp
+Fin
+
+// Exercice 3
+Fonction EffacerChiffre (ch : chaîne) : chaîne
+Variable reste : chaîne
+Début
+   Si ch = "" Alors retourner "" Finsi
+   reste ← EffacerChiffre(sous_chaine(ch, 2, longueur(ch) - 1))
+   Si ch[1] dans ['0'..'9'] Alors retourner reste
+   Sinon retourner ch[1] + reste Finsi
+Fin
+
+// Exercice 4 : copies par titre (un titre déjà vu plus haut n'est pas retraité)
+Procédure CompterTitres (var F : Fichier de Film)
+Variables courant, autre : Film ; i, j, nb : entier ; dejaVu : booléen
+Début
+   Pour i de 0 à taille(F) - 1 faire
+      positionner(F, i) ; lire(F, courant)
+      dejaVu ← Faux ; nb ← 0
+      positionner(F, 0)
+      Pour j de 0 à taille(F) - 1 faire
+         lire(F, autre)
+         Si autre.titre = courant.titre Alors
+            Si j < i Alors dejaVu ← Vrai Sinon nb ← nb + 1 Finsi
+         Finsi
+      Fin pour
+      Si non dejaVu Alors écrire(courant.titre, " : ", nb) Finsi
+   Fin pour
+Fin
+```
+
+Résultats sur les exemples : `3ABBC4D`, `ABCDEF`, `AABBCC`, `3A3CBB`, `4 5 1 2 3`, `abc`, `Serial Lovers : 3`, `Le saint : 2`, `Poursuite : 2`, `Autre : 1`.
+
+<Lacune>
+
+L'énoncé de 2025 est un scan : seule la première page (exercice 1) a été relue. Les titres de films du test sont ceux du corrigé, reconstitués d'après les comptes qu'il donne ; le fichier d'origine n'est pas dans le Drive.
+
+</Lacune>

@@ -7,95 +7,12 @@ export const metadata = {
 
 <p className="sub">Huit sous-programmes récursifs. Le Drive contient l'énoncé et un corrigé (pseudo-code). Une traduction exécutée de chaque sous-programme a confirmé le corrigé.</p>
 
-<h2 id="enonce">Énoncé et corrigé</h2>
+## Énoncé
 
 <PdfDoc src="/pdf/algo/td/td3-enonce.pdf" titre="TD 3 : énoncé (1 page)" />
 
+## Corrigé
+
+<PdfDoc src="/pdf/algo-p1/corrige/td3.pdf" titre="TD 3 — Récursivité : corrigé rédigé (3 pages)" />
+
 <PdfDoc src="/pdf/algo/td/td3-corrige.pdf" titre="TD 3 : corrigé (3 pages)" />
-
-
-<h2 id="methode">Méthode du corrigé</h2>
-
-1. <b>Cas d'arrêt :</b> quand n'y a-t-il plus rien à faire ? ($n=0$, $i\ge j$, $g>d$) ; 2. <b>appel récursif</b> sur un problème plus petit ($n-1$, $i+1$ et $j-1$, moitié du tableau) ; 3. <b>combinaison :</b> que fait-on du résultat, avant ou après l'appel ? L'ordre « appel puis lecture » saisit du premier au dernier ; « lecture puis appel » du dernier au premier (de même pour l'affichage).
-
-<h2 id="verif">Vérification</h2>
-
-Résultats sur des exemples : saisie et affichage `3 1 4 1 5` ; après inversion `5 1 4 1 3` ; `nbocc(1) = 2` (versions fonction et procédure) ; `palindrome("radar") = 1`, `palindrome("radio") = 0` ; dichotomie `1 0` ; `chiffres("52Ab6") = 526` ; `somcar(4) = 30` ($16+9+4+1$, comme la trace du corrigé).
-
-```text
-// 1) saisie : l'appel précède la lecture (du premier au dernier)
-Procédure Saisie (var T : Tab ; N : entier)
-Début
-   Si N ≥ 1 Alors Saisie(T, N - 1) ; lire(T[N]) Finsi
-Fin
-
-// 2) affichage (écrire avant l'appel pour afficher à l'envers)
-Procédure Affiche (T : Tab ; N : entier)
-Début
-   Si N ≥ 1 Alors Affiche(T, N - 1) ; écrire(T[N]) Finsi
-Fin
-
-// 3) inversion
-Procédure Inverser (var T : Tab ; i, j : entier)
-Début
-   Si i < j Alors échanger(T[i], T[j]) ; Inverser(T, i + 1, j - 1) Finsi
-Fin
-
-// 4) nombre d'occurrences : fonction puis procédure
-Fonction NbOcc (T : Tab ; N, x : entier) : entier
-Début
-   Si N = 0 Alors retourner 0
-   Sinon Si T[N] = x Alors retourner 1 + NbOcc(T, N - 1, x)
-   Sinon retourner NbOcc(T, N - 1, x) Finsi Finsi
-Fin
-
-Procédure NbOccP (T : Tab ; N, x : entier ; var c : entier)
-Début
-   Si N = 0 Alors c ← 0
-   Sinon
-      NbOccP(T, N - 1, x, c)
-      Si T[N] = x Alors c ← c + 1 Finsi
-   Finsi
-Fin
-
-// 5) palindrome
-Fonction Palindrome (ch : chaîne ; i, j : entier) : booléen
-Début
-   Si i ≥ j Alors retourner Vrai
-   Sinon Si ch[i] ≠ ch[j] Alors retourner Faux
-   Sinon retourner Palindrome(ch, i + 1, j - 1) Finsi Finsi
-Fin
-
-// 6) dichotomie récursive, T trié
-Fonction Dicho (T : Tab ; g, d, x : entier) : booléen
-Variable m : entier
-Début
-   Si g > d Alors retourner Faux Finsi
-   m ← (g + d) div 2
-   Si T[m] = x Alors retourner Vrai
-   Sinon Si x < T[m] Alors retourner Dicho(T, g, m - 1, x)
-   Sinon retourner Dicho(T, m + 1, d, x) Finsi Finsi
-Fin
-
-// 7) chiffres d'une chaîne : "52Ab6" → 526
-Fonction Chiffres (ch : chaîne ; N : entier) : entier
-Début
-   Si N = 0 Alors retourner 0
-   Sinon Si ch[N] dans ['0'..'9'] Alors retourner Chiffres(ch, N - 1) * 10 + ord(ch[N]) - ord('0')
-   Sinon retourner Chiffres(ch, N - 1) Finsi Finsi
-Fin
-
-// 8) somme des n premiers carrés, n > 0
-Fonction SomCar (n : entier) : entier
-Début
-   Si n = 1 Alors retourner 1
-   Sinon retourner n * n + SomCar(n - 1) Finsi
-Fin
-```
-
-<Note>
-
-Dans le corrigé, la version « procédure » de `nbocc` fait l'appel récursif <b>avant</b> d'incrémenter `c` : c'est nécessaire, car `c` est remis à $0$ par le cas d'arrêt, tout en bas de la pile.
-
-</Note>
-

@@ -217,9 +217,7 @@
  },
  "P1/Circuits et Systèmes Numériques/TD/Exercices Logique combinatoire.pdf": {
   "md5": "040b57a090a98b00775850134d6fa53d",
-  "site": [
-   "p1/circuits-p1/td-exercices-logique-combinatoire.pdf"
-  ]
+  "site": []
  },
  "P1/Circuits et Systèmes Numériques/TD/TD 1": {
   "md5": "e98c53285b17f79db67e348bf84b09f5",
@@ -239,9 +237,7 @@
  },
  "P1/Circuits et Systèmes Numériques/TD/TD_CN.pdf": {
   "md5": "3b3c9590934e4fce1650ce02a5ff4fc7",
-  "site": [
-   "p1/circuits-p1/td-td-cn.pdf"
-  ]
+  "site": []
  },
  "P1/Circuits et Systèmes Numériques/cours partie 1": {
   "md5": "8989bf8c38b8031f698cb8738dfe7b17",
@@ -1005,6 +1001,12 @@
    "c/problemes/probleme-2-enonce.pdf"
   ]
  },
+ "P2/C/problemes/TP3_Les listes, les piles et les files_VF.pdf": {
+  "md5": "7dd9cc592a488deb36c792259e671922",
+  "site": [
+   "c/problemes/tp3-enonce.pdf"
+  ]
+ },
  "P2/C/problemes/probleme_1.c": {
   "md5": "e469906884f154b9f22945a6df24984e",
   "site": []
@@ -1211,6 +1213,48 @@
    "ip/cours/reseaux-locaux-et-ip-hamza-2024-2025.pdf"
   ]
  },
+ "P2/algo/CHAPITRE_8_SD_Dyn_Rec_listes_chainées_part_1.pdf": {
+  "md5": "70f5e7e8c8c55a8b427410d629a5dd3c",
+  "site": [
+   "algo/p2/chap8-listes-chainees.pdf"
+  ]
+ },
+ "P2/algo/CHAPITRE_8_SD_Dyn_Rec_listes_chainées_part_2.pdf": {
+  "md5": "309b78df68a751e80fc49391c84a9531",
+  "site": [
+   "algo/p2/chap8-listes-chainees.pdf"
+  ]
+ },
+ "P2/algo/CHAPITRE_8_SD_Dyn_Rec_listes_chainées_part_3.pdf": {
+  "md5": "23cb33be5273a96479b279e62923ad75",
+  "site": [
+   "algo/p2/chap8-listes-chainees.pdf"
+  ]
+ },
+ "P2/algo/Chapitre 7 Les pointeurs.pdf": {
+  "md5": "a8637f1e57ce76014f285e565d950ff9",
+  "site": [
+   "algo/p2/chap7-pointeurs.pdf"
+  ]
+ },
+ "P2/algo/Les graphes.pdf": {
+  "md5": "d63ee7f29e7897dfe635e8c550a9e1d8",
+  "site": [
+   "algo/p2/chap11-graphes.pdf"
+  ]
+ },
+ "P2/algo/Les piles et les files v2.pdf": {
+  "md5": "4eea7f0a67e18e0670ca7cd913df88c9",
+  "site": [
+   "algo/p2/chap9-piles-files.pdf"
+  ]
+ },
+ "P2/algo/Les_arbres_VF.pdf": {
+  "md5": "426e43f0b3a8eefe2f917aeab30a98b8",
+  "site": [
+   "algo/p2/chap10-arbres.pdf"
+  ]
+ },
  "P2/algo/SD Dyn Rec_listes chainées_séance_1.pdf": {
   "md5": "0180acb973231bbea3a6c001fa558064",
   "site": [
@@ -1287,48 +1331,6 @@
   "md5": "639f0cc357012c8a105d6d405341a993",
   "site": [
    "algo/p2/td6-corrige-manuscrit.pdf"
-  ]
- },
- "P2/algo/cours/CHAPITRE_8_SD_Dyn_Rec_listes_chainées_part_1.pdf": {
-  "md5": "70f5e7e8c8c55a8b427410d629a5dd3c",
-  "site": [
-   "algo/p2/chap8-listes-chainees.pdf"
-  ]
- },
- "P2/algo/cours/CHAPITRE_8_SD_Dyn_Rec_listes_chainées_part_2.pdf": {
-  "md5": "309b78df68a751e80fc49391c84a9531",
-  "site": [
-   "algo/p2/chap8-listes-chainees.pdf"
-  ]
- },
- "P2/algo/cours/CHAPITRE_8_SD_Dyn_Rec_listes_chainées_part_3.pdf": {
-  "md5": "23cb33be5273a96479b279e62923ad75",
-  "site": [
-   "algo/p2/chap8-listes-chainees.pdf"
-  ]
- },
- "P2/algo/cours/Chapitre 7 Les pointeurs.pdf": {
-  "md5": "a8637f1e57ce76014f285e565d950ff9",
-  "site": [
-   "algo/p2/chap7-pointeurs.pdf"
-  ]
- },
- "P2/algo/cours/Les graphes.pdf": {
-  "md5": "d63ee7f29e7897dfe635e8c550a9e1d8",
-  "site": [
-   "algo/p2/chap11-graphes.pdf"
-  ]
- },
- "P2/algo/cours/Les piles et les files v2.pdf": {
-  "md5": "4eea7f0a67e18e0670ca7cd913df88c9",
-  "site": [
-   "algo/p2/chap9-piles-files.pdf"
-  ]
- },
- "P2/algo/cours/Les_arbres_VF.pdf": {
-  "md5": "426e43f0b3a8eefe2f917aeab30a98b8",
-  "site": [
-   "algo/p2/chap10-arbres.pdf"
   ]
  },
  "P2/antennes/Astuces_Antennes_Amir Abbes.pdf": {
@@ -1510,8 +1512,7 @@
  "P2/circuits/Cours_circuits numériques (2).pdf": {
   "md5": "3f2135838290ba04d3cc382d1f2ccd73",
   "site": [
-   "circuits/cours/cours-vhdl-fsm-fpga.pdf",
-   "p1/circuits-p1/cours-cours-partie-2.pdf"
+   "circuits/cours/cours-vhdl-fsm-fpga.pdf"
   ]
  },
  "P2/circuits/Exams/examens/Correction_Circuits_Systèmes_Numériques_2024_2025.docx": {
@@ -1521,8 +1522,7 @@
  "P2/circuits/Exams/examens/Correction_Circuits_Systèmes_Numériques_2024_2025.pdf": {
   "md5": "36832714a871592e591d763591f7d163",
   "site": [
-   "circuits/exam/exam-2024-10-corrige-officiel.pdf",
-   "p1/circuits-p1/examens-ex-2024-corr.pdf"
+   "circuits/exam/exam-2024-10-corrige-officiel.pdf"
   ]
  },
  "P2/circuits/Exams/examens/Corrigé Partie OCN.jpg": {
@@ -1564,8 +1564,7 @@
  "P2/circuits/Exams/examens/proposition_Circuits_Systèmes_Numériques_2024_2025_version5.pdf": {
   "md5": "54625bd36dd319b64fa499315c2e6a3b",
   "site": [
-   "circuits/exam/exam-2024-10-enonce.pdf",
-   "p1/circuits-p1/examens-ex-2024.pdf"
+   "circuits/exam/exam-2024-10-enonce.pdf"
   ]
  },
  "P2/circuits/Exams/examens/proposition_Circuits_Systèmes_Numériques_2025_2026_version1.docx": {
@@ -1575,22 +1574,19 @@
  "P2/circuits/Projets/Projet_application1_Sept2026.pdf": {
   "md5": "ce65c731a4395a9593fa866cdc128e6e",
   "site": [
-   "circuits/atelier/atelier1.pdf",
-   "p1/circuits-p1/td-projet-1.pdf"
+   "circuits/atelier/atelier1.pdf"
   ]
  },
  "P2/circuits/Projets/Projet_application2_2026.pdf": {
   "md5": "7dc613b0293b2203d8e74f1c5769154b",
   "site": [
-   "circuits/atelier/atelier2.pdf",
-   "p1/circuits-p1/td-projet-2.pdf"
+   "circuits/atelier/atelier2.pdf"
   ]
  },
  "P2/circuits/Projets/Projet_application3_2026.pdf": {
   "md5": "7d9688f4af572920ae8cec4273650111",
   "site": [
-   "circuits/atelier/atelier3.pdf",
-   "p1/circuits-p1/td-projet-3.pdf"
+   "circuits/atelier/atelier3.pdf"
   ]
  },
  "P2/circuits/Projets/Projet_application4_2026.pdf": {
@@ -1608,29 +1604,61 @@
  "P2/circuits/TD/TD1_2025.pdf": {
   "md5": "e98c53285b17f79db67e348bf84b09f5",
   "site": [
-   "circuits/td/td1-enonce.pdf",
-   "p1/circuits-p1/td-td-1.pdf"
+   "circuits/td/td1-enonce.pdf"
   ]
  },
  "P2/circuits/TD/TD1_corrigé.pdf": {
   "md5": "3f90b892e276148b1bce669c0c9c49ed",
   "site": [
-   "circuits/td/td1-corrige-officiel.pdf",
-   "p1/circuits-p1/td-td-1-corr.pdf"
+   "circuits/td/td1-corrige-officiel.pdf"
   ]
  },
  "P2/circuits/TD/TD2_2025.pdf": {
   "md5": "7469d62bb2192c9de92445a006d282f1",
   "site": [
-   "circuits/td/td2-enonce.pdf",
-   "p1/circuits-p1/td-td-2.pdf"
+   "circuits/td/td2-enonce.pdf"
   ]
  },
  "P2/circuits/TD/TD2_corrigé.pdf": {
   "md5": "d71e05b5f0022d046ae6eea81600108c",
   "site": [
-   "circuits/td/td2-corrige-officiel.pdf",
-   "p1/circuits-p1/td-td-2-corr.pdf"
+   "circuits/td/td2-corrige-officiel.pdf"
+  ]
+ },
+ "P2/droit/Cours du Droit des affaires 2026_2027.pdf": {
+  "md5": "397ce194818adf0f41d980f8b055c53f",
+  "site": [
+   "droit/cours/cours-messaoudi-2026-2027.pdf"
+  ]
+ },
+ "P2/droit/Decret-loi-2020_33du-10juin2020autoentrepreneur.pdf": {
+  "md5": "7e209aa95bdfdc693415d05652bc26f1",
+  "site": [
+   "droit/cours/decret-loi-2020-33-auto-entrepreneur.pdf"
+  ]
+ },
+ "P2/droit/Loi-n°-2018-52-du-29-octobre-2018 relative au registre national des entreprises.pdf": {
+  "md5": "9e83e0b943295055aeef9692cbd7ab51",
+  "site": [
+   "droit/cours/loi-2018-52-rne.pdf"
+  ]
+ },
+ "P2/droit/Loi2020_30ess.pdf": {
+  "md5": "9ce93c851ef1cba75994bbc3ef035fb4",
+  "site": [
+   "droit/cours/loi-2020-30-ess.pdf"
+  ]
+ },
+ "P2/droit/dec2022-765_crowdfunding.pdf": {
+  "md5": "a060691ced4b9f9e17cb992704445c26",
+  "site": [
+   "droit/cours/decret-2022-765-crowdfunding.pdf"
+  ]
+ },
+ "P2/droit/مجلة الشركات التجارية.pdf": {
+  "md5": "246ef746269d34c2a989d1251945cf15",
+  "site": [
+   "droit/cours/code-societes-commerciales-ar.pdf"
   ]
  },
  "P2/proba/Exams/Corr EX 2013.pdf": {

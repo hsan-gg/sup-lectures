@@ -26,12 +26,34 @@ La mémoire principale (MP) loge les programmes à exécuter ; la <b>mémoire ca
 </table>
 </TableWrap>
 
-Les adresses d'un exécutable sont calculées à partir de $0$. Au chargement, la <b>translation</b> ajoute l'adresse d'implantation (relocation à l'aide de la table d'implantation de l'exécutable). À l'exécution, la <b>MMU</b>, composant matériel, traduit les adresses logiques en adresses physiques.
+Les adresses d'un exécutable sont calculées à partir de $0$. Au chargement, la <b>translation</b> ajoute l'adresse d'implantation (relocation à l'aide de la table d'implantation de l'exécutable). À l'exécution, la <b>MMU</b>, composant matériel, traduit les adresses logiques en adresses physiques. La table d'implantation n'est utilisée que temporairement : avant l'exécution elle reste dans le fichier exécutable sur le disque ; au chargement, le chargeur l'applique pour ajuster les adresses, puis elle n'est plus nécessaire. Ne pas confondre la MMU (traduction des adresses logiques en adresses physiques) et le <i>Memory Controller</i> (accès physique à la RAM, signaux de commande, lecture et écriture correctes), qui reçoit des commandes matérielles du type `Read/@146/RegA` ou `Write/Reg5/@1306`. Le compteur ordinal contient lui-même une adresse logique.
+
+<h3 id="chaine">De la source à la RAM : la chaîne de production d'un programme</h3>
+
+D'où viennent ces adresses « à partir de $0$ » ? De la chaîne de production (diapositives 13 à 17) :
+
+1. <b>Compilation</b> : chaque fichier source (`.c`) devient un fichier objet (`.o`) ; dans chaque module objet, les adresses commencent à $0$.
+2. <b>Édition de liens</b> (<i>linker</i>) : elle assemble les modules objets et les bibliothèques (une bibliothèque est une collection de fichiers objets), guidée par un script d'édition de liens. Elle construit la <b>carte d'implantation</b> : les modules sont placés les uns derrière les autres ; les adresses du premier ne changent pas, celles des suivants sont augmentées de la taille des modules qui les précèdent. Le résultat est un exécutable <b>relogeable</b> : toutes ses adresses sont calculées à partir de $0$. L'ensemble des adresses qu'il génère à l'exécution est l'<b>espace d'adresses logiques</b> (ou virtuelles).
+3. <b>Chargement</b> : le chargeur copie l'exécutable en mémoire principale à partir d'une <b>adresse d'implantation mémoire</b> $A_0$ et la translation ajoute $A_0$ à chaque adresse. L'ensemble des adresses réellement occupées en RAM est l'<b>espace d'adresses physiques</b>.
+
+<Note>
+
+Exemple. Trois modules $A$, $B$, $C$ de $1200$, $800$ et $500$ octets : la carte d'implantation donne les adresses $0$, $1200$ et $1200+800=2000$ (taille totale $2500$). Une instruction située à l'adresse $100$ de $C$ a pour adresse logique $2000+100=2100$. Si l'exécutable est chargé à partir de $A_0=40\,000$, son adresse physique est $40\,000+2100=42\,100$.
+
+</Note>
+
+Avec la pagination (section 3), l'espace d'adressage virtuel d'un processus est décrit par ses tables de pages, remplies par le chargeur au lancement. Il commence théoriquement à $0$, mais les adresses basses restent volontairement non mappées, ce qui explique qu'un accès par un pointeur nul provoque une erreur.
+
+<h3 id="generations">Évolution des techniques</h3>
+
+En <b>monoprogrammation</b>, la mémoire est partagée entre le système d'exploitation (le moniteur) et un seul programme utilisateur : le gestionnaire se contente de protéger le système. La <b>multiprogrammation</b> loge plusieurs programmes en mémoire principale, dans des <b>partitions</b> de tailles fixes ou variables : partitions contiguës fixes (MFT) ou variables (MVT), puis segmentation et pagination. Tout ce chapitre suit cet ordre.
 
 <h3 id="fragmentation">Fragmentation</h3>
 
+Les performances d'un allocateur mémoire se mesurent à l'espace non utilisé, ou « gaspillé », sur une période de temps : c'est la fragmentation.
+
 - <b>Interne</b> : espace alloué à un travail mais inutilisé.
-- <b>Externe</b> : espace non alloué mais inutilisable, car morcelé en trous non contigus.
+- <b>Externe</b> : espace non alloué mais inutilisable, car morcelé en trous non contigus (il y a assez d'espace libre au total, mais pas en un seul bloc).
 
 <h2 id="partitions">2. Partitions contiguës, compactage, va-et-vient</h2>
 
@@ -180,7 +202,7 @@ Chaque compte a été recalculé par programme et correspond au corrigé du Driv
 
 <h2 id="quiz">Quiz interactif</h2>
 
-<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
 
 <Quiz id="so4" />
 
@@ -193,8 +215,6 @@ Chaque compte a été recalculé par programme et correspond au corrigé du Driv
 <Ressources>
 
 <Ressource type="cours" href="/pdf/so/cours/ch4-memoire-partie1.pdf" titre="Chapitre 4 officiel, partie 1 : gestion de la mémoire (50 diapositives)" />
-
-<Ressource type="cours" href="/pdf/so/td/td4-corrige.pdf" titre="TD 4 corrigé : gestion de la mémoire (6 pages)" />
 
 </Ressources>
 

@@ -5,40 +5,12 @@ export const metadata = {
 
 # TD 1 — Instructions algorithmiques
 
-<p className="sub">Cinq exercices : lecture d'expressions, boucles de contrôle et transformations entre `pour`, `tant que` et `répéter`, tableau de placement sur $20$ ans, langages, boucle adéquate. Le Drive ne contient que l'énoncé : les réponses ci-dessous ont été rédigées pour ce site.</p>
+<p className="sub">Cinq exercices : lecture d'expressions, boucles de contrôle et transformations entre `pour`, `tant que` et `répéter`, tableau de placement sur $20$ ans, langages, boucle adéquate. Le Drive ne contient que l'énoncé : les réponses dans le corrigé rédigé (PDF) ont été rédigées pour ce site.</p>
 
-<h2 id="enonce">Énoncé</h2>
+## Énoncé
 
 <PdfDoc src="/pdf/algo/td/td1-enonce.pdf" titre="TD 1 : énoncé (2 pages)" />
 
+## Corrigé
 
-<h2 id="solutions">Solutions</h2>
-
-<b>Exercice 1.</b> 1) `X / Y * SQRT(2.5 + 7) - A` est évalué `((X / Y) * SQRT(2.5 + 7)) - A` (`/` et `*` de gauche à droite) ; `A / B + C + D mod E div 2` est évalué `((A / B) + C) + ((D mod E) div 2)` (`mod` et `div` ont la priorité de `*`, de gauche à droite). 2) $\dfrac{\sqrt{B}-D}{2A}$ s'écrit `(SQRT(B) - D) / (2 * A)` : les parenthèses sont indispensables au numérateur et au dénominateur. 3) `A et B ou non C` est `(A et B) ou (non C)` (`non` puis `et` puis `ou`). 4) Prédicats : `x = y` ; `(x = y) et (x <> z)` ; au moins deux identiques : `(x = y) ou (x = z) ou (y = z)` ; exactement deux : `((x = y) et (x <> z)) ou ((x = z) et (x <> y)) ou ((y = z) et (y <> x))` ; deux au plus (c'est-à-dire pas les trois égaux) : `non ((x = y) et (y = z))`.
-
-<b>Exercice 2.</b> a) `Répéter lire(x) Jusqu'à (x > 0)`. b) `REPETER corps JUSQU'A cond` équivaut à : `corps` suivi de `TANTQUE non cond FAIRE corps`. c) `TANTQUE cond FAIRE corps` équivaut à : `SI cond ALORS REPETER corps JUSQU'A non cond FINSI`. d) `SELON v` est une cascade de `SI v = v1 ALORS … SINON SI v = v2 ALORS … SINON …`.
-
-<b>Exercice 3 (placement).</b> Dépôt de $1000$ en début d'année, intérêt de $10\ \%$ sur le solde (dépôt compris) : $\text{intérêt}_k=0{,}1\times(\text{solde}_{k-1}+1000)$ et $\text{solde}_k=1{,}1\times(\text{solde}_{k-1}+1000)$. Lignes obtenues : $(1;1000;100;1100)$, $(2;2000;210;2310)$, $(3;3000;331;3641)$ comme dans l'énoncé ; année $20$ : total $20000$, intérêt $5727{,}500$, solde $63002{,}499$ (formule fermée : $1000\times1{,}1\times\frac{1{,}1^{20}-1}{0{,}1}=63002{,}5$).
-
-<b>Exercice 4.</b> Compilés : C, C++ ; interprétés (ou compilés en code intermédiaire puis exécutés par une machine virtuelle) : Java, Python. Priorités en C, de la plus forte à la plus faible : `++ --` (postfixes), `!` et `-` unaire, `* / %`, `+ -`, comparaisons `< <= > >=`, égalité `== !=`, `&&`, `||`, affectations `= += -= *= /= %=`.
-
-<b>Exercice 5.</b> Nombre de répétitions connu : `pour i de 1 à 5 faire écrire(i)`. Avec `répéter` : `i ← 1 ; répéter écrire(i) ; i ← i + 1 jusqu'à (i > 5)`. Avec `tant que` : `i ← 1 ; tant que (i ≤ 5) faire écrire(i) ; i ← i + 1`.
-
-<h2 id="pseudo">Solutions en pseudo-code</h2>
-
-```text
-Algorithme Placement          // exercice 3
-Variables annee : entier ; solde, depots, interet : réel
-Début
-   solde ← 0 ; depots ← 0
-   Pour annee de 1 à 20 faire
-      solde ← solde + 1000            // dépôt en début d'année
-      depots ← depots + 1000
-      interet ← solde * 0.10
-      solde ← solde + interet
-      écrire(annee, depots, interet, solde)
-   Fin pour
-Fin
-```
-
-Les $20$ lignes de la table du placement sont reproduites par cet algorithme ; les trois premières coïncident avec l'énoncé.
+<PdfDoc src="/pdf/algo-p1/corrige/td1.pdf" titre="TD 1 — Instructions algorithmiques : corrigé rédigé (2 pages)" />

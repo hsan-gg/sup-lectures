@@ -5,7 +5,9 @@ export const metadata = {
 
 # Chapitre 3 — Réseaux d'antennes
 
-<p className="sub">Un <b>réseau</b> est un ensemble d'éléments rayonnants arrangés géométriquement (forme) et électriquement (alimentation : amplitudes et phases). Chapitre reconstitué d'après le TD 3 et les examens, puis complété avec des diapositives de 2020. Le texte n'a pas encore été confronté au support 2025-2026 joint en fin de page (partie 4) ; les résultats numériques ont été recalculés.</p>
+<p className="sub">Un <b>réseau</b> est un ensemble d'éléments rayonnants arrangés géométriquement (forme) et électriquement (alimentation : amplitudes et phases). Chapitre reconstitué d'après le TD 3 et les examens, confronté au cours 2025-2026 (partie 4, joint en fin de page) et complété avec des diapositives de 2020 ; les résultats numériques ont été recalculés. Selon le diagramme, un rayonnement est <b>unidirectionnel</b> (antenne Yagi), <b>bidirectionnel</b> (dipôle, dans le plan vertical) ou <b>omnidirectionnel</b> (dipôle, dans le plan horizontal).</p>
+
+<b>Trois familles de regroupements</b> (cours 2025-2026). (1) Par <b>miroir</b> : le plan conducteur crée des images des antennes individuelles (un doublet demi-onde placé à $\lambda/2$ du sol voit son diagramme vertical déformé selon la qualité du sol : excellent, moyen ou mauvais). (2) Par <b>alignement</b> d'un grand nombre d'antennes : alimentées en phase, elles améliorent la directivité dans la direction perpendiculaire à l'alignement ; avec un déphasage variable, l'orientation du diagramme change dynamiquement (antenne à balayage de radar) ; exemple : l'antenne FM à $6$ dipôles colinéaires. (3) Avec des <b>éléments parasites</b> placés près d'un élément excité : le gain augmente au prix d'une résistance de rayonnement réduite (antenne Yagi, par exemple à un réflecteur et six directeurs).
 
 <h2 id="deux-sources">1. Deux sources isotropes</h2>
 
@@ -48,7 +50,7 @@ Convention des diapositives : $\theta$ est mesuré à partir de la <b>normale</b
 Pour un réseau d'éléments <b>identiques</b> et identiquement orientés, le champ total est le produit du champ d'un élément par le <b>facteur de réseau</b> $F$ (qui ne dépend que de la géométrie et de l'alimentation) :
 
 $$
-E_{total}(\theta)=E_{élément}(\theta)\times F(\theta).
+E_{total}(\theta)=E_{\text{élément}}(\theta)\times F(\theta).
 $$
 
 Exemples : deux doublets de Hertz verticaux espacés de $d$ le long de $y$ : $\sin\theta\times$ facteur à deux sources ; deux doublets horizontaux alimentés avec un déphasage $\phi$ (examen 2021) : $E\propto\cos\theta\ \cos\left[\tfrac12\,(kd\cos\theta+\phi)\right]$.
@@ -91,6 +93,16 @@ Cahier des charges : $f=10$ GHz ($\lambda=3$ cm), ouverture $10^{\circ}$, source
 4. Direction $\theta=20^{\circ}$ avec $\psi=\pi\sin\theta+\varphi=0$ : $\varphi=-\pi\sin20^{\circ}=-61{,}6^{\circ}$.
 5. Pour contrôler la direction : des déphaseurs (balayage de phase) ; pour réduire les lobes secondaires : une loi d'amplitude décroissante vers les extrémités.
 
+<h3 id="lobes-reseau">Éviter les lobes de réseau</h3>
+
+Avec la phase progressive $\varphi=-kd\cos\theta_0$, on a $\psi=kd\,(\cos\theta-\cos\theta_0)$. Des maximums supplémentaires (<b>lobes de réseau</b>) apparaissent dès que $\psi=\pm2\pi$ est atteignable, c'est-à-dire quand $kd\,(1+|\cos\theta_0|)\ge2\pi$. Pour les éviter :
+
+$$
+d<\frac{\lambda}{1+|\cos\theta_0|},
+$$
+
+soit $d<\lambda$ en rayonnement transversal ($\theta_0=90^{\circ}$) et $d<\lambda/2$ en rayonnement longitudinal ($\theta_0=0$). À $d=\lambda/2$ exactement, avec $\varphi=\pi$ (sources en opposition de phase), le second maximum apparaît dans la direction opposée : le rayonnement devient bidirectionnel. Exemple (examen 2025, question 1) : $N=6$ et un maximum à $\theta_0=50^{\circ}$ de l'axe donnent $d_{max}=\dfrac{\lambda}{1+\cos50^{\circ}}=0{,}609\,\lambda$ ; avec $d=0{,}6\lambda$ il n'y a pas de lobe de réseau, avec $d=0{,}62\lambda$ il en apparaît un vers $166^{\circ}$ (vérifié numériquement).
+
 <h2 id="colineaires">4. Dipôles colinéaires et réseau vertical</h2>
 
 Quatre dipôles demi-onde colinéaires (sur l'axe $z$) espacés de $S=0{,}82\lambda$, alimentés en phase et en amplitude (examen 2023, exercice 2) :
@@ -116,6 +128,8 @@ Ordres de grandeur donnés par le cours pour des dipôles demi-onde :
 </TableWrap>
 
 (le support ne précise ni la référence de ces gains ni l'espacement).
+
+Pour l'alignement vertical de $2$ et de $4$ dipôles demi-onde alimentés en phase (diapositive 16 du cours 2025-2026), les diagrammes sont $f_2(\theta)=\dfrac{\cos\left(\frac\pi2\cos\theta\right)}{\sin\theta}\ 2\cos\left(\dfrac{kH\cos\theta}{2}\right)$ et $f_4(\theta)=\dfrac{\cos\left(\frac\pi2\cos\theta\right)}{\sin\theta}\ 2\cos\left(\dfrac{kH\cos\theta}{2}\right)\cos(kH\cos\theta)$, et le cours indique un gain de $5$ dBi pour une ouverture de $30^{\circ}$ (deux dipôles), puis de $8$ dBi pour $17^{\circ}$ (quatre dipôles), sans préciser l'espacement $H$. Recalcul numérique : ces ordres de grandeur correspondent à $H$ entre $0{,}75\lambda$ et $0{,}9\lambda$ (hors support) ; pour $H=\lambda/2$, valeur de l'exercice 5 du TD 3, on obtient $3{,}82$ dBi et $47{,}8^{\circ}$ pour deux dipôles, $6{,}42$ dBi et $25{,}0^{\circ}$ pour quatre.
 
 <h2 id="plan-masse">5. Dipôle devant un plan de masse</h2>
 
@@ -146,9 +160,28 @@ Ne pas confondre l'angle par rapport à <b>l'axe du réseau</b> ($\cos\theta$) e
 
 </Piege>
 
+<h2 id="intelligentes">7. Antennes intelligentes</h2>
+
+Une <b>antenne intelligente</b> est un réseau d'antennes associé à des algorithmes qui estiment la direction d'arrivée du signal utile et calculent les poids du réseau (amplitude et phase) pour maximiser le gain dans cette direction et le minimiser vers les brouilleurs : c'est le <b>beamforming</b>. Deux familles :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th></th><th>Réseau commuté</th><th>Réseau adaptatif</th></tr>
+</thead>
+<tbody>
+<tr><td>Mise en œuvre</td><td>facile, faible coût</td><td>complexe, coût élevé</td></tr>
+<tr><td>Couverture radio</td><td>plus grande que celle d'un système omnidirectionnel</td><td>plus grande encore que celle du système à faisceaux commutés</td></tr>
+<tr><td>Rejet des brouilleurs</td><td>difficulté à distinguer le signal utile du brouilleur</td><td>capable d'annuler les signaux brouilleurs</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le cours cite comme exemples la matrice de Butler (faisceaux fixes commutés) et le beamformer MVDR (<i>Minimum Variance Distortionless Response</i>, adaptatif). Les calculs de réseau de ce chapitre supposent que chaque source rayonne comme si elle était isolée (impédance propre $Z_{ii}$) ; en réalité l'impédance vue par la source $i$ s'augmente des impédances mutuelles $Z_{ij}$ des sources voisines (couplage), ce qui modifie courants et phases.
+
 <h2 id="quiz">Quiz interactif</h2>
 
-<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+<p className="sub">Dix questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
 
 <Quiz id="an3" />
 
@@ -156,20 +189,10 @@ Ne pas confondre l'angle par rapport à <b>l'axe du réseau</b> ($\cos\theta$) e
 
 <Flashcards id="an3" />
 
-<h2 id="drive">Documents du Drive</h2>
-
-<Ressources>
-
-<Ressource type="cours" href="/pdf/antennes/td/td3-corrige.pdf" titre="TD 3 corrigé (22 pages)">deux sources, dipôles colinéaires, alignement uniforme à 10 GHz.</Ressource>
-
-</Ressources>
-
 {/* support:debut */}
 
 <h2 id="support">Les PDF de ce chapitre</h2>
 
 <PdfDoc src="/pdf/antennes/cours/2025-ch4-reseaux.pdf" titre="Cours 2025-2026, chapitre 4 : alignements et réseaux (32 pages)" />
-
-<PdfDoc src="/pdf/antennes/td/td3-corrige.pdf" titre="TD 3 corrigé (22 pages)" />
 
 {/* support:fin */}

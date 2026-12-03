@@ -4,11 +4,12 @@ import { frequencesSo, exercicesSo, nbSujetsSo, type ThemeSo } from "@/content/e
 import { frequencesAntennes, exercicesAntennes, nbSujetsAntennes, type ThemeAntennes } from "@/content/examens-antennes";
 import { frequencesCircuits, exercicesCircuits, nbSujetsCircuits, type ThemeCircuits } from "@/content/examens-circuits";
 import { frequencesIp, exercicesIp, nbSujetsIp, type ThemeIp } from "@/content/examens-ip";
+import { frequencesHf, exercicesHf, nbSujetsHf, type ThemeHf } from "@/content/examens-hf";
 
 type Rows = { theme: string; label: string; exercices: unknown[]; annees: (string | number)[] }[];
 
 /** Fréquence des thèmes dans les exercices d'examen (données : content/examens*.ts). */
-export function Frequence({ themes, source = "signal" }: { themes?: (Theme | ThemeProba | ThemeIp | ThemeCircuits | ThemeAntennes | ThemeSo)[]; source?: "signal" | "proba" | "ip" | "circuits" | "antennes" | "so" }) {
+export function Frequence({ themes, source = "signal" }: { themes?: (Theme | ThemeProba | ThemeIp | ThemeCircuits | ThemeAntennes | ThemeSo | ThemeHf)[]; source?: "signal" | "proba" | "ip" | "circuits" | "antennes" | "so" | "hf" }) {
   const data = {
     signal: { all: frequences(), rows: frequences(themes as Theme[] | undefined), nbEx: exercices.length, nbSu: nbSujets, periode: "2012 à 2025, certains partiels" },
     proba: { all: frequencesProba(), rows: frequencesProba(themes as ThemeProba[] | undefined), nbEx: exercicesProba.length, nbSu: nbSujetsProba, periode: "2013 à 2025" },
@@ -16,6 +17,7 @@ export function Frequence({ themes, source = "signal" }: { themes?: (Theme | The
     antennes: { all: frequencesAntennes(), rows: frequencesAntennes(themes as ThemeAntennes[] | undefined), nbEx: exercicesAntennes.length, nbSu: nbSujetsAntennes, periode: "2017 à 2025" },
     circuits: { all: frequencesCircuits(), rows: frequencesCircuits(themes as ThemeCircuits[] | undefined), nbEx: exercicesCircuits.length, nbSu: nbSujetsCircuits, periode: "2023 à 2026, parties numériques" },
     ip: { all: frequencesIp(), rows: frequencesIp(themes as ThemeIp[] | undefined), nbEx: exercicesIp.length, nbSu: nbSujetsIp, periode: "2021 à 2025" },
+    hf: { all: frequencesHf(), rows: frequencesHf(themes as ThemeHf[] | undefined), nbEx: exercicesHf.length, nbSu: nbSujetsHf, periode: "2014 à 2025, rattrapages compris" },
   }[source];
   const all: Rows = data.all;
   const rows: Rows = data.rows;

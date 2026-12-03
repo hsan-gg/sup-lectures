@@ -11,6 +11,8 @@ export const metadata = {
 
 - <b>Liste double</b> : `Precedent`, `Info`, `Suivant` ; parcours dans les deux sens ; suppression immédiate d'un maillon d'adresse connue.
 - <b>Liste circulaire</b> : le dernier pointe sur le premier ; arrêt quand on revient au départ (`Répéter … Jusqu'à`) ; avec un pointeur sur le dernier, insertion en tête et en queue en $O(1)$.
+- Liste bidirectionnelle du cours : pointeurs `Tete` et `Queue` (tous deux `Nil` si vide) ; affichage dans le sens direct (par `Suivant`) ou inverse (par `Precedent`) ; `PtV(Tete, val)` renvoie l'adresse du premier élément portant `val`, ou `Nil`.
+- <b>Anneau</b> : ni premier ni dernier ; l'adresse d'un élément quelconque suffit pour tout parcourir (liste non vide).
 - <b>Récursivité</b> : cas de base `T = Nil`, cas général sur `T^.Suivant`.
 
 ```text
@@ -29,6 +31,9 @@ Fin
 1. Double : deux liens à tenir à jour ; suppression directe d'un maillon connu.
 2. Circulaire : arrêt au retour au point de départ ; garder le dernier maillon.
 3. Récursif : cas de base `T = Nil`, puis traiter `T` et rappeler sur `T^.Suivant`.
+4. Insertion avant une valeur (liste double) : trois cas, liste vide (nouveau = `Tete` et `Queue`), valeur absente (en tête), sinon avant `PtVal` (en tête si `PtVal = Tete`).
+5. Suppression d'une valeur (liste double) : quatre cas, premier, dernier, unique (`Tete` et `Queue` à `Nil`), quelconque.
+6. Création récursive de $n$ éléments : valeurs lues à l'empilement, donc dans l'ordre de saisie ; parcours : écrire **avant** l'appel récursif affiche dans l'ordre, **après** dans l'ordre inverse.
 4. Dessiner la liste avant et après chaque modification.
 
 {/* anim:debut */}
@@ -41,6 +46,8 @@ Fin
 
 - Parcourir une liste circulaire avec `Tant que P ≠ Nil`.
 - Oublier `Prec` du successeur (ou `Suivant` du prédécesseur) dans une liste double.
+- Insérer avant une valeur sur une liste double vide : la procédure finale des diapositives déréférence `Nil` (voir le cours).
+- Libérer une liste circulaire avec `Tant que P ≠ Nil` : il faut couper le cycle d'abord.
 - Récursivité trop profonde (pile) sur de longues listes.
 
 <h2 id="ressources">Pour aller plus loin</h2>
@@ -54,8 +61,4 @@ Fin
 <Ressource type="cours" href="https://pro.univ-lille.fr/fileadmin/user_upload/pages_pros/francois_boulier/GIS3-SD/support.pdf" titre="Polytech Lille, Structures de données (F. Boulier)">Types abstraits et listes.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="al8b" />
 

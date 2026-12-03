@@ -62,8 +62,8 @@ export const ch1: QuizData = {
       explain: r`$P_x=\lim\frac{1}{2T}\int_{-T}^{T}|x|^2\le\lim\frac{E_x}{2T}=0$. Énergie finie implique puissance nulle.`,
       diagnostics: [
         r`Tu confonds énergie (intégrale totale) et puissance (moyenne temporelle de l'énergie).`,
-        "",
         r`C'est l'inverse : une puissance finie non nulle implique une énergie infinie.`,
+        "",
         r`La division par $2T\to\infty$ suffit à conclure, quelle que soit la forme de $x$.`,
       ],
     },
@@ -74,8 +74,8 @@ export const ch1: QuizData = {
       answer: 0,
       explain: r`$P_x=A^2$ donc $x_{\text{RMS}}=A$ et $\text{CF}=\max|x|/x_{\text{RMS}}=1$ (PAPR $=1$, soit 0 dB).`,
       diagnostics: [
-        r`$\sqrt2$ est le facteur de crête d'une sinusoïde, pas d'un carré : recalcule $P_x$.`,
         "",
+        r`$\sqrt2$ est le facteur de crête d'une sinusoïde, pas d'un carré : recalcule $P_x$.`,
         r`$2$ serait le PAPR d'une sinusoïde. Ici le signal reste toujours à son maximum en module.`,
         r`Le facteur de crête est sans dimension : $A$ se simplifie.`,
       ],

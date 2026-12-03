@@ -67,7 +67,7 @@ export const pr5: QuizData = {
       choices: [r`Rien d'anormal : ce sont les lignes qui doivent sommer à $1$ (ici $1$ et $1$)`, r`$\pi$ n'est pas une matrice de transition`, r`Il faut normaliser les colonnes`, r`La chaîne n'est pas homogène`],
       answer: 0,
       explain: r`Avec la convention $p_{ij}=P(i\to j)$, les **lignes** somment à $1$. Les colonnes n'ont pas de contrainte (leur somme $\frac34$ ici est sans importance).`,
-      diagnostics: [r`Ce test sur les colonnes ne s'applique pas à cette convention.`, "", r`Normaliser les colonnes changerait la chaîne : ce n'est pas nécessaire.`, r`L'homogénéité concerne l'indépendance des probabilités de transition par rapport à $n$, pas la somme des colonnes.`],
+      diagnostics: ["", r`Ce test sur les colonnes ne s'applique pas à cette convention.`, r`Normaliser les colonnes changerait la chaîne : ce n'est pas nécessaire.`, r`L'homogénéité concerne l'indépendance des probabilités de transition par rapport à $n$, pas la somme des colonnes.`],
     },
     {
       kind: "charnière",
@@ -75,7 +75,7 @@ export const pr5: QuizData = {
       choices: [r`$\pi^n$ converge vers $(\frac12,\frac12)$ sur chaque ligne`, r`Il n'existe aucune loi stationnaire`, r`$(\frac12,\frac12)$ est stationnaire, mais $\pi^n$ ne converge pas (elle alterne $\pi$ et $I$)`, r`$\pi$ est régulière`],
       answer: 2,
       explain: r`$\frac12(0,1;1,0)$ donne bien $(\frac12,\frac12)\pi=(\frac12,\frac12)$. Mais $\pi^n$ vaut $\pi$ pour $n$ impair et $I$ pour $n$ pair : pas de limite. $\pi$ n'est pas régulière (aucune puissance n'a que des termes positifs). La régularité est une hypothèse nécessaire au théorème de convergence.`,
-      diagnostics: ["", r`Une loi stationnaire existe toujours pour une chaîne finie ; ici $(\frac12,\frac12)$ convient.`, r`Tu supposes la convergence, mais la matrice n'est pas régulière : les puissances alternent.`, r`Toutes les puissances de $\pi$ contiennent des zéros ($\pi$ ou $I$) : elle n'est pas régulière.`],
+      diagnostics: [r`Tu supposes la convergence, mais la matrice n'est pas régulière : les puissances alternent.`, r`Une loi stationnaire existe toujours pour une chaîne finie ; ici $(\frac12,\frac12)$ convient.`, "", r`Toutes les puissances de $\pi$ contiennent des zéros ($\pi$ ou $I$) : elle n'est pas régulière.`],
     },
   ],
 };

@@ -7,71 +7,10 @@ export const metadata = {
 
 <p className="sub">Devoir surveillé, INDP1, 1 h 30 (A. Bouhoula, B. Zouari). Exercice 1 (13 points) : paires opposées ou inverses, moyenne récursive ; exercice 2 (7 points) : statistiques d'un texte en un seul parcours. Pas de corrigé sur le Drive.</p>
 
-<h2 id="enonce">Énoncé</h2>
+## Énoncé
 
 <PdfDoc src="/pdf/algo/exam/ds-2017-enonce.pdf" titre="DS 2017 : énoncé (1 page, scan)" />
 
+## Corrigé
 
-<h2 id="solution">Solution</h2>
-
-Deux nombres sont <b>opposés</b> si $a+b=0$, <b>inverses</b> si $ab=1$. Question 1 : `a + b = 0 ou a * b = 1`. Questions 2 à 4 : un parcours des couples consécutifs, puis un double parcours $i<j$ (la version avec comptage additionne le résultat du prédicat). Question 5 : moyenne récursive $=\dfrac{\text{somme}(T,n)}{n}$ avec `somme(T, 0) = 0` et `somme(T, n) = T[n] + somme(T, n-1)` (ne pas diviser à chaque appel : la moyenne d'une moyenne est fausse). Exercice 2 : un seul parcours avec un indicateur « dans un mot » ; un mot commence sur une lettre précédée d'une non-lettre ; une ligne se termine à `NewLine`.
-
-```text
-// Ex. 1, question 1
-Fonction InvOuOpp (a, b : réel) : booléen
-Début
-   retourner (a + b = 0) ou (a * b = 1)
-Fin
-
-// Question 2 : deux éléments consécutifs
-Fonction Consecutifs (T : Tab ; N : entier) : booléen
-Variable i : entier
-Début
-   Pour i de 1 à N - 1 faire
-      Si InvOuOpp(T[i], T[i+1]) Alors retourner Vrai Finsi
-   Fin pour
-   retourner Faux
-Fin
-
-// Questions 3 et 4 : nombre de paires i < j (il en existe une si le résultat est > 0)
-Fonction NbPaires (T : Tab ; N : entier) : entier
-Variables i, j, nb : entier
-Début
-   nb ← 0
-   Pour i de 1 à N - 1 faire
-      Pour j de i + 1 à N faire
-         Si InvOuOpp(T[i], T[j]) Alors nb ← nb + 1 Finsi
-      Fin pour
-   Fin pour
-   retourner nb
-Fin
-
-// Question 5 : somme récursive puis une seule division
-Fonction Somme (T : Tab ; n : entier) : réel
-Début
-   Si n = 0 Alors retourner 0
-   Sinon retourner T[n] + Somme(T, n - 1) Finsi
-Fin
-Fonction Moyenne (T : Tab ; N : entier) : réel
-Début
-   retourner Somme(T, N) / N
-Fin
-
-// Exercice 2 : un seul parcours
-Procédure StatsTexte (var f : Fichier texte ; var minus, majus, mots, lignes : entier)
-Variables c : caractère ; dansMot, estLettre : booléen
-Début
-   minus ← 0 ; majus ← 0 ; mots ← 0 ; lignes ← 0 ; dansMot ← Faux
-   Tant que non fin_de_fichier(f) faire
-      lire(f, c)
-      Si c dans ['a'..'z'] Alors minus ← minus + 1 Finsi
-      Si c dans ['A'..'Z'] Alors majus ← majus + 1 Finsi
-      estLettre ← c dans ['a'..'z', 'A'..'Z']
-      Si estLettre et (non dansMot) Alors mots ← mots + 1 Finsi
-      dansMot ← estLettre
-      Si c = NewLine Alors lignes ← lignes + 1 Finsi
-   Fin tant que
-Fin
-```
-
-Résultats sur les exemples : `1 1 0 1`, `paires : 1`, `moyenne = 5` (tableau `4 7 -4 5 1`, $4$ et $-4$ sont opposés, aucun couple consécutif ne convient) et, pour le texte `Bonjour Le Monde.` / `voici, un test`, `min=22 maj=3 mots=6 lignes=2`.
+<PdfDoc src="/pdf/algo-p1/corrige/exam-2017.pdf" titre="DS du 25 octobre 2017 : corrigé rédigé (2 pages)" />

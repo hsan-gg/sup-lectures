@@ -5,7 +5,7 @@ export const metadata = {
 
 # Chapitre 2 — Antennes élémentaires et adaptation
 
-<p className="sub">Chapitre reconstitué d'après les TD 2 et 3 et les examens, puis complété avec des diapositives de 2020. Le texte n'a pas encore été confronté au support 2025-2026 joint en fin de page (partie 3). Les directivités, résistances de rayonnement et ouvertures du doublet et du dipôle demi-onde ont été recalculées numériquement. L'antenne patch vient des TD et des examens.</p>
+<p className="sub">Chapitre reconstitué d'après les TD 2 et 3 et les examens, confronté au cours 2025-2026 (partie 3 : dipôles, joint en fin de page) et complété avec des diapositives de 2020. Les directivités, résistances de rayonnement et ouvertures des dipôles ont été recalculées numériquement. L'antenne patch vient des TD et des examens.</p>
 
 <h2 id="hertz">1. Doublet de Hertz</h2>
 
@@ -31,13 +31,41 @@ $$
 
 <h2 id="demi-onde">3. Dipôle demi-onde</h2>
 
-Longueur $L=\lambda/2$, courant sinusoïdal, maximal au point d'alimentation. Champ lointain :
+<b>Dipôle de longueur quelconque.</b> Un dipôle de longueur totale $\ell$, alimenté en son milieu, est un fil <b>ouvert</b> à ses extrémités : l'onde est réfléchie avec $\Gamma=1$ (courant nul au bout) et forme avec l'onde incidente une <b>onde stationnaire</b> ; le courant est $I(z)=I_0\sin\big(k(\ell/2-|z|)\big)$, où $I_0$ est le courant au ventre. Chaque élément $dz$ est un doublet de Hertz. En sommant les champs de deux éléments symétriques par rapport au centre (phase $kz\cos\theta$, amplitude $1/r$) puis en intégrant sur le fil, on obtient
+
+$$
+E_\theta=j\,\frac{60\,I_0}{r}\,e^{-jkr}\,\frac{\cos\!\left(\frac{k\ell}{2}\cos\theta\right)-\cos\frac{k\ell}{2}}{\sin\theta}.
+$$
+
+Pour $\ell=\lambda/2$, $\cos\frac{k\ell}{2}=0$ : on retrouve la formule ci-dessous. Directivité maximale, recalculée en intégrant ce champ (le cours donne $1{,}85$ ; $2{,}15$ ; $3{,}8$ ; $4$ ; $4{,}8$ ; $5{,}5$ ; $6{,}1$ dBi) :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Longueur $\ell$</th><th>$D$</th><th>Direction du maximum</th></tr>
+</thead>
+<tbody>
+<tr><td>$\lambda/4$</td><td>$1{,}53$ ($1{,}85$ dBi)</td><td>$\theta=90^{\circ}$</td></tr>
+<tr><td>$\lambda/2$</td><td>$1{,}64$ ($2{,}15$ dBi)</td><td>$90^{\circ}$</td></tr>
+<tr><td>$\lambda$</td><td>$2{,}41$ ($3{,}82$ dBi)</td><td>$90^{\circ}$</td></tr>
+<tr><td>$3\lambda/2$</td><td>$2{,}23$ ($3{,}48$ dBi)</td><td>$42{,}6^{\circ}$ et $137{,}4^{\circ}$</td></tr>
+<tr><td>$2\lambda$</td><td>$2{,}53$ ($4{,}03$ dBi)</td><td>$57{,}4^{\circ}$ et $122{,}6^{\circ}$</td></tr>
+<tr><td>$3\lambda$</td><td>$3{,}03$ ($4{,}81$ dBi)</td><td>$45{,}8^{\circ}$ et $134{,}2^{\circ}$</td></tr>
+<tr><td>$4\lambda$</td><td>$3{,}56$ ($5{,}51$ dBi)</td><td>$39{,}2^{\circ}$ et $140{,}8^{\circ}$</td></tr>
+<tr><td>$5\lambda$</td><td>$4{,}08$ ($6{,}11$ dBi)</td><td>$34{,}9^{\circ}$ et $145{,}1^{\circ}$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le gain maximal d'un dipôle long n'est donc <b>pas</b> dans la direction horizontale : les lobes se rapprochent de l'axe quand $\ell$ augmente. Le cas $3\lambda/2$ ne figure pas dans le cours ; il est donné pour compléter.
+
+<b>Dipôle demi-onde.</b> Longueur $L=\lambda/2$, courant sinusoïdal, maximal au point d'alimentation. Champ lointain :
 
 $$
 E_\theta=j\,\frac{60\,I_0}{r}\,e^{-jkr}\,\frac{\cos\!\left(\frac{\pi}{2}\cos\theta\right)}{\sin\theta}.
 $$
 
-Résultats vérifiés par intégration numérique : directivité $D=1{,}64$ ($2{,}15$ dBi), résistance de rayonnement $R_r=73{,}1\ \Omega$, ouverture à mi-puissance $78^{\circ}$, nul sur l'axe. Son impédance d'entrée est $Z_{in}\approx73{,}2+j42{,}5\ \Omega$ ; on le raccourcit légèrement pour annuler la partie réactive. Le gain est $2{,}15$ dBi s'il est sans pertes.
+Résultats vérifiés par intégration numérique : directivité $D=1{,}64$ ($2{,}15$ dBi), résistance de rayonnement $R_r=73{,}1\ \Omega$, ouverture à mi-puissance $78^{\circ}$, nul sur l'axe. Son impédance d'entrée est $Z_{in}\approx73{,}2+j42{,}5\ \Omega$ ; on le raccourcit légèrement pour annuler la partie réactive. Un brin sans pertes de longueur $\lambda/4$ devrait être résonant (vu comme une ligne ouverte, $Z_{in}=-jZ_0\cot kL$ s'annule pour $kL=\pi/2$), mais en pratique $X\ne0$ : l'épaisseur du brin n'est pas négligeable, la longueur d'onde sur le fil est plus courte que dans l'espace libre, et une antenne n'est jamais isolée (courants induits dans les supports proches). Le gain est $2{,}15$ dBi s'il est sans pertes.
 
 Relation courant–puissance : avec $I_0$ amplitude du courant, $P_{ray}=\tfrac12R_rI_0^2$ et la densité maximale à la distance $r$ est $S_{max}=\dfrac{D\,P_{ray}}{4\pi r^2}=\dfrac{D\,R_r\,I_0^2}{8\pi r^2}$. TD 2, exercice 4 : $S_{max}=50\ \mu\text{W/m}^2$ à $1$ km donne $I_0^2=\dfrac{8\pi r^2S_{max}}{D\,R_r}=10{,}5$, soit $I_0=3{,}24$ A (réponse B ; en valeur efficace on trouverait $2{,}29$ A).
 
@@ -61,6 +89,8 @@ $$
 R_r=320\pi^4\left(\frac{S}{\lambda^2}\right)^2=20\pi^2\left(\frac{C}{\lambda}\right)^4,\qquad P_{ray}=10\pi^2I_0^2\,(ka)^4 .
 $$
 
+Application aux ordres de grandeur du quiz 3 : une boucle de section $S=\lambda^2/100$ a $R_r=320\pi^4\times10^{-4}=3{,}1\ \Omega$ (réponse proche de $3{,}2\ \Omega$) ; pour un petit doublet de longueur $\lambda/10$, $R_r=80\pi^2/100=7{,}9\ \Omega$, soit environ $8\ \Omega$, et pour $\lambda/25$, $1{,}26\ \Omega$, donc plus que $1\ \Omega$. Pour $N$ spires serrées, la résistance de rayonnement se multiplie par $N^2$ : $R_r=20\pi^2(C/\lambda)^4N^2$, et un noyau de fer (ferrite) l'augmente (ces deux derniers points ne sont pas détaillés par les diapositives, qui ne donnent que les propositions du quiz : hors support).
+
 La boucle est <b>inductive</b> : on la fait résonner avec un condensateur série. Exercice du cours (boucle d'un lecteur RFID à $13{,}56$ MHz, $L=780$ nH, $R_r=8$ m$\Omega$, $R_p=48$ m$\Omega$) : $C=\dfrac{1}{(2\pi f)^2L}=177$ pF (le support donne $176$ pF), rendement $\dfrac{8}{56}=14\ \%$, $G=1{,}5\times0{,}14=0{,}21$, soit $-6{,}7$ dBi : on l'exploite surtout en champ proche (couplage inductif).
 
 <h3 id="helice">Antenne hélicoïdale</h3>
@@ -69,7 +99,7 @@ Hélice de diamètre $D$, de circonférence $C=\pi D$, de pas $S$ entre spires e
 
 <h2 id="monopole">4. Monopôle sur plan de masse</h2>
 
-Par la <b>méthode des images</b>, un conducteur parfait se remplace par l'image des sources. Un monopôle vertical de hauteur $\lambda/4$ sur un plan de masse équivaut à un dipôle demi-onde dans le demi-espace supérieur : même diagramme, <b>moitié de la puissance</b> donc moitié de la résistance de rayonnement ($R_r\approx36{,}6\ \Omega$) et directivité doublée ($D=3{,}28$, $5{,}2$ dBi). Un dipôle <b>horizontal</b> à la distance $d$ d'un plan de masse parfait est équivalent à <b>deux dipôles</b> de même nature alimentés en <b>opposition de phase</b> (déphasage de $\pi$), distants de $2d$ : le champ est le produit du diagramme du dipôle par un facteur de réseau (TD 3, exercice 2 ; voir le [chapitre 3](/antennes/cours-ch3)).
+Par la <b>méthode des images</b>, un conducteur parfait se remplace par l'image des sources. Un monopôle vertical de hauteur $\lambda/4$ sur un plan de masse (antenne de Marconi) équivaut à un dipôle demi-onde dans le demi-espace supérieur : même diagramme, <b>moitié de la puissance</b> donc moitié de la résistance de rayonnement ($R_r\approx36{,}6\ \Omega$) et directivité doublée ($D=3{,}28$, $5{,}2$ dBi). Le rayonnement, concentré au-dessus du sol avec un maximum proche de l'horizontale, convient aux liaisons lointaines. Un dipôle <b>horizontal</b> à la distance $d$ d'un plan de masse parfait est équivalent à <b>deux dipôles</b> de même nature alimentés en <b>opposition de phase</b> (déphasage de $\pi$), distants de $2d$ : le champ est le produit du diagramme du dipôle par un facteur de réseau (TD 3, exercice 2 ; voir le [chapitre 3](/antennes/cours-ch3)).
 
 Le sol conducteur renvoie l'onde comme un miroir : pour un doublet <b>vertical</b>, la source et son image sont <b>en phase</b> ; pour un doublet <b>horizontal</b>, elles sont <b>en opposition</b>. Quand le sol conduit mal, on crée un plan de masse artificiel (brins horizontaux d'au moins $\lambda/4$, carrosserie métallique).
 
@@ -115,7 +145,7 @@ L'extraction de texte des PDF casse l'exposant $\dfrac32$ de $\sin^{3/2}\varphi$
 
 <h2 id="quiz">Quiz interactif</h2>
 
-<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+<p className="sub">Dix questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
 
 <Quiz id="an2" />
 
@@ -123,20 +153,10 @@ L'extraction de texte des PDF casse l'exposant $\dfrac32$ de $\sin^{3/2}\varphi$
 
 <Flashcards id="an2" />
 
-<h2 id="drive">Documents du Drive</h2>
-
-<Ressources>
-
-<Ressource type="cours" href="/pdf/antennes/td/td2-corrige.pdf" titre="TD 2 corrigé (18 pages)">résistance de rayonnement, antenne patch, dipôles.</Ressource>
-
-</Ressources>
-
 {/* support:debut */}
 
 <h2 id="support">Les PDF de ce chapitre</h2>
 
 <PdfDoc src="/pdf/antennes/cours/2025-ch3-dipoles.pdf" titre="Cours 2025-2026, chapitre 3 : les dipôles (29 pages)" />
-
-<PdfDoc src="/pdf/antennes/td/td2-corrige.pdf" titre="TD 2 corrigé (18 pages)" />
 
 {/* support:fin */}

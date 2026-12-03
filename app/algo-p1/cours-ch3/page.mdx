@@ -7,6 +7,10 @@ export const metadata = {
 
 <p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1, 2026-2027), chapitre 3. On découpe un algorithme long en <b>sous-algorithmes</b> écrits séparément et appelés quand c'est nécessaire.</p>
 
+<h2 id="pourquoi">Pourquoi découper ?</h2>
+
+Un algorithme écrit d'un seul tenant devient difficile à comprendre et à gérer dès qu'il est long, et les mêmes séquences d'instructions se répètent à plusieurs endroits. Le cours découpe donc l'algorithme en parties plus petites, les <b>sous-algorithmes</b> : chacun est écrit une fois, séparément du corps de l'algorithme principal, puis appelé là où on en a besoin. Il en existe deux sortes : les <b>procédures</b> et les <b>fonctions</b>.
+
 <h2 id="procedures">1. Procédures</h2>
 
 Une <b>procédure</b> regroupe des instructions sous un nom et renvoie zéro ou plusieurs valeurs :
@@ -21,6 +25,27 @@ Fin
 ```
 
 Appel : `nom_proc(paramètres effectifs)` ; les paramètres effectifs doivent coïncider avec les formels en <b>nombre, type et ordre</b>. À l'appel, le programme suspend son déroulement, exécute la procédure, puis reprend à l'instruction suivante. L'exécution d'un algorithme commence toujours par la partie principale. Exemple : `nb_paire()` affiche les $15$ premiers entiers pairs strictement positifs.
+
+Deux aspects apparaissent toujours à la conception : la <b>définition</b> (déclaration) du sous-algorithme, et son <b>appel</b> dans l'algorithme principal. Pour exécuter un algorithme qui contient des procédures et des fonctions, on <b>commence par la partie principale</b>, jamais par la première procédure écrite.
+
+```text
+Procédure nb_paire()
+Variables
+   ctr, i : entier
+Début
+   ctr ← 0
+   i ← 1
+   Répéter
+      si i mod 2 = 0 alors
+         écrire(i)
+         ctr ← ctr + 1
+      finsi
+      i ← i + 1
+   jusqu'à (ctr = 15)
+Fin
+```
+
+Cette procédure n'a aucun paramètre : l'appel s'écrit `nb_paire()`, avec les parenthèses vides. Elle ne renvoie rien à l'appelant, elle <b>agit</b> (elle écrit à l'écran).
 
 <h2 id="passage">2. Passage de paramètres</h2>
 
@@ -43,6 +68,35 @@ Appel : `nom_proc(paramètres effectifs)` ; les paramètres effectifs doivent co
 </TableWrap>
 
 
+Même procédure, deux comportements. Avec `N ← 5` dans le programme principal et l'instruction `A ← A * 2` dans la procédure, voici ce que contiennent les variables ligne par ligne :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Étape</th>
+<th>Par valeur : A, N</th>
+<th>Par référence : A, N</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Après <i>N ← 5</i></td><td>N = 5</td><td>N = 5</td></tr>
+<tr><td>Appel <i>P(N)</i></td><td>A = 5 (copie), N = 5</td><td>A désigne N lui-même</td></tr>
+<tr><td>Après <i>A ← A * 2</i></td><td>A = 10, N = 5</td><td>A = N = 10</td></tr>
+<tr><td>Dans la procédure, <i>écrire(A)</i></td><td>affiche 10</td><td>affiche 10</td></tr>
+<tr><td>Retour, <i>écrire(N)</i></td><td>affiche 5</td><td>affiche 10</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Dans le premier cas, A disparaît au retour et la copie est perdue ; dans le second, il n'y a qu'<b>une seule case mémoire</b>, vue sous deux noms.
+
+<Thm titre="Choisir le mode de passage">
+
+Une donnée que la procédure doit seulement <b>lire</b> se passe par valeur. Un paramètre qui doit <b>revenir modifié</b> vers l'appelant (c'est ainsi qu'une procédure « renvoie » des valeurs) se passe par référence.
+
+</Thm>
+
 <h2 id="fonctions">3. Fonctions</h2>
 
 Une <b>fonction</b> renvoie <b>un seul</b> résultat de type simple, utilisable dans une expression ou à droite d'une affectation :
@@ -58,9 +112,59 @@ Fin
 
 Les parenthèses sont obligatoires même sans paramètre. Exemple : `Max(X, Y)` retourne `X` si `X > Y`, sinon `Y` ; appel `M ← Max(A, B)`.
 
+Contrairement à une procédure, l'appel d'une fonction <b>vaut</b> une valeur : on peut l'utiliser dans un affichage, une affectation ou une comparaison. L'instruction `Retourner` renvoie au programme appelant le résultat de l'expression qui la suit.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Procédure</th>
+<th>Fonction</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Valeurs renvoyées</td><td>zéro ou plusieurs</td><td>exactement une, de type simple</td></tr>
+<tr><td>Type déclaré après la liste</td><td>non</td><td>oui (type du résultat)</td></tr>
+<tr><td>Instruction finale</td><td>aucune</td><td>`Retourner` expression</td></tr>
+<tr><td>Appel</td><td>instruction à part entière</td><td>dans une expression</td></tr>
+<tr><td>Parenthèses sans paramètre</td><td>présentes (<i>nb_paire()</i>)</td><td>obligatoires</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+```text
+Fonction Max (X : réel, Y : réel) : réel
+Début
+   Si X > Y Alors
+      Retourner X
+   Sinon
+      Retourner Y
+   FinSi
+Fin
+
+Algorithme Appel_fonction_Max
+Variables A, B, M : réel
+// ... définition de Max ci-dessus ...
+Début
+   écrire("Donnez la valeur de A :")
+   lire(A)
+   écrire("Donnez la valeur de B :")
+   lire(B)
+   M ← Max(A, B)
+   écrire("Le plus grand de ces deux nombres est : ", M)
+Fin
+```
+
 <h2 id="portee">4. Portée des variables</h2>
 
 Une variable <b>globale</b> (déclarée dans le programme principal) est visible partout et vit tout le programme ; une variable <b>locale</b> (déclarée dans un module) n'est visible que dans ce module et n'existe que pendant son exécution.
+
+<Lacune>
+
+Les diapositives ne disent pas ce qui se passe quand une variable locale porte le même nom qu'une variable globale, ni comment passer un tableau en paramètre, ni si une fonction peut s'appeler elle-même. Ces points ne sont donc pas traités ici.
+
+</Lacune>
 
 <h2 id="pseudo">5. Algorithmes en pseudo-code</h2>
 
@@ -83,6 +187,70 @@ Début
    P2(x) ; écrire(x)               // 10
 Fin
 ```
+
+<h2 id="exemple">6. Exemple entièrement déroulé</h2>
+
+On exécute à la main l'algorithme principal ci-dessus (`x ← 5`, puis `P1(x)`, `écrire(x)`, `P2(x)`, `écrire(x)`). L'exécution démarre à `Début` de l'algorithme `Essai`, pas dans `P1`.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Instruction exécutée</th>
+<th>x</th>
+<th>a (formel)</th>
+<th>Affichage</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>x ← 5</td><td>5</td><td>n'existe pas encore</td><td></td></tr>
+<tr><td>P1(x) : a reçoit une copie de 5</td><td>5</td><td>5</td><td></td></tr>
+<tr><td>a ← 2 * a (dans P1)</td><td>5</td><td>10</td><td></td></tr>
+<tr><td>fin de P1 : a disparaît</td><td>5</td><td>supprimé</td><td></td></tr>
+<tr><td>écrire(x)</td><td>5</td><td></td><td>5</td></tr>
+<tr><td>P2(x) : a est un autre nom de x</td><td>5</td><td>= x</td><td></td></tr>
+<tr><td>a ← 2 * a (dans P2)</td><td>10</td><td>= x</td><td></td></tr>
+<tr><td>écrire(x)</td><td>10</td><td></td><td>10</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Autre trace : `nb_paire()`. Le compteur `ctr` ne passe à $k$ que lorsque `i` atteint la $k$-ième valeur paire, c'est-à-dire $2k$ : la procédure écrit donc $2, 4, \dots, 30$. À la sortie, `i` vaut $31$ (il est incrémenté avant le test d'arrêt) et `ctr` vaut $15$.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>i avant le test</th>
+<th>i mod 2</th>
+<th>écrit</th>
+<th>ctr après</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>1</td><td></td><td>0</td></tr>
+<tr><td>2</td><td>0</td><td>2</td><td>1</td></tr>
+<tr><td>3</td><td>1</td><td></td><td>1</td></tr>
+<tr><td>4</td><td>0</td><td>4</td><td>2</td></tr>
+<tr><td>...</td><td>...</td><td>...</td><td>...</td></tr>
+<tr><td>30</td><td>0</td><td>30</td><td>15</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Enfin, pour `M ← Max(A, B)` : avec $A = 7$ et $B = 3$, la fonction teste `7 > 3`, retourne `7`, et `M` vaut $7$ ; avec $A = 3$ et $B = 7$, le test est faux et `Max` retourne `Y`, soit $7$ aussi. Si $A = B$ (l'énoncé du cours suppose deux nombres différents), le test est faux et la fonction retourne `Y`, qui est égal à `X` : le résultat reste juste.
+
+<Methode>
+
+Pour écrire un sous-algorithme : (1) lister ce qu'il reçoit (paramètres formels, avec leur type) ; (2) décider s'il doit renvoyer <b>une</b> valeur (fonction) ou agir / renvoyer plusieurs valeurs (procédure) ; (3) pour chaque paramètre, choisir valeur (lecture seule) ou référence (résultat modifié) ; (4) ne déclarer comme variables locales que ce qui sert au module ; (5) vérifier à l'appel que les paramètres effectifs coïncident en <b>nombre, type et ordre</b>. Pour tracer un appel, dessiner une colonne par variable de l'appelant et du module, et noter si le formel est une copie ou le même emplacement.
+
+</Methode>
+
+<Piege>
+
+L'erreur classique est de croire qu'une procédure à paramètre passé par valeur modifie l'effectif : `P1(x)` affiche $5$ après l'appel, pas $10$. Autres écueils : oublier les parenthèses d'une fonction sans paramètre ; permuter l'ordre des paramètres effectifs (la vérification de type ne le détecte pas si les deux sont de même type) ; commencer la lecture par la première procédure alors que l'exécution commence par le programme principal. Les diapositives contiennent aussi une faute de frappe (« Retouner X » dans l'exemple de `Max`) et deux écritures pour la fin d'une fonction (`Retourner variable_resultat` ou `nom_fonction variable_resultat`) ; ce cours utilise `Retourner` uniquement.
+
+</Piege>
 
 <ParametreDemo />
 

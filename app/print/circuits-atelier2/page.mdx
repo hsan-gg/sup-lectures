@@ -1,0 +1,199 @@
+export const metadata = {
+  title: "Atelier 2 — Logique combinatoire : additionneur 4 bits et multiplieur — corrigé",
+  description: "Les cinq ateliers de VHDL (Vivado, carte Basys 3) avec leurs solutions complètes en code VHDL coloré : demi-additionneur, additionneur 4 bits et multiplieur, bascule D, registres et compteur, décodeurs, détecteur de séquence. Toutes les solutions ont été simulées avec GHDL.",
+};
+
+
+# Atelier 2 — Logique combinatoire : additionneur 4 bits et multiplieur — corrigé
+
+<p className="sub">Cinq ateliers sur l'environnement Vivado de Xilinx et la carte de test Basys 3 (FPGA `xc7a35tcpg236-1`). Les sujets sont ceux du Drive ; <b>les solutions ci-dessous sont les miennes</b> : chaque fichier est donné en entier, a été compilé et simulé avec GHDL (VHDL-2008) avec un banc de test qui vérifie les sorties par `assert`. Ce ne sont pas des corrigés officiels. La synthèse, le brochage et la programmation de la carte ne sont pas testables ici.</p>
+
+<SolTools />
+
+<Note>
+
+Dans Vivado, créez un fichier « design source » par entité et un fichier « simulation source » par banc de test, avec le même nom que l'entité. VHDL ne distingue pas les majuscules des minuscules : `Half_ADD` et `half_add` sont la même entité. Les fichiers lus par les bancs de test (`input_file.txt`) se placent dans le dossier de simulation du projet (`….sim/sim_1/behav/xsim`).
+
+</Note>
+
+Quatre parties : demi-additionneur avec banc de test, additionneur complet, additionneur 4 bits à propagation de retenue (`rca_4bit`, quatre `full_add`), puis versions avec `numeric_std`. Rappel du sujet : si un étage met $2T$, un additionneur à $N$ étages met $2NT$. Les bancs de test lisent un fichier d'entrée et écrivent un fichier de sortie : le format du fichier du sujet n'est pas lisible dans le PDF, j'ai donc choisi une ligne « A B » (deux entiers de 0 à 15) par fichier.
+
+<b>Fichier</b> `rca_4bit.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity rca_4bit is
+  port (A, B : in  std_logic_vector(3 downto 0);
+        Cin  : in  std_logic;
+        S    : out std_logic_vector(3 downto 0);
+        Cout : out std_logic);
+end rca_4bit;
+
+architecture Structural of rca_4bit is
+  component full_add
+    port (A, B, Cin : in std_logic; S, Cout : out std_logic);
+  end component;
+  signal c : std_logic_vector(4 downto 0);   -- c(0) = Cin, c(4) = Cout
+begin
+  c(0) <= Cin;
+  gen : for i in 0 to 3 generate
+    FA : full_add port map (A => A(i), B => B(i), Cin => c(i), S => S(i), Cout => c(i + 1));
+  end generate;
+  Cout <= c(4);
+end Structural;
+```
+
+<b>Fichier</b> `input_file.txt`
+
+```text
+0 0
+1 1
+7 8
+15 1
+9 9
+15 15
+3 12
+```
+
+<b>Fichier</b> `rca_4bit_tb.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+use STD.TEXTIO.ALL;
+
+-- Lit « A B » (deux entiers de 0 à 15 par ligne) dans input_file.txt
+-- et écrit « A B A+B » dans output_file.txt
+entity rca_4bit_tb is end rca_4bit_tb;
+
+architecture sim of rca_4bit_tb is
+  signal A, B : std_logic_vector(3 downto 0) := (others => '0');
+  signal S    : std_logic_vector(3 downto 0);
+  signal Cin  : std_logic := '0';
+  signal Cout : std_logic;
+begin
+  DUT : entity work.rca_4bit port map (A => A, B => B, Cin => Cin, S => S, Cout => Cout);
+
+  stimulus : process
+    file fin  : text open read_mode  is "input_file.txt";
+    file fout : text open write_mode is "output_file.txt";
+    variable l_in, l_out : line;
+    variable x, y : integer;
+  begin
+    while not endfile(fin) loop
+      readline(fin, l_in);
+      read(l_in, x);
+      read(l_in, y);
+      A <= std_logic_vector(to_unsigned(x, 4));
+      B <= std_logic_vector(to_unsigned(y, 4));
+      wait for 10 ns;
+      assert to_integer(unsigned(Cout & S)) = x + y report "addition fausse" severity error;
+      write(l_out, x); write(l_out, string'(" "));
+      write(l_out, y); write(l_out, string'(" "));
+      write(l_out, to_integer(unsigned(Cout & S)));
+      writeline(fout, l_out);
+    end loop;
+    report "rca_4bit : OK";
+    wait;
+  end process;
+end sim;
+```
+
+<b>Fichier</b> `output_file.txt (produit par la simulation : A, B, A+B)`
+
+```text
+0 0 0
+1 1 2
+7 8 15
+15 1 16
+9 9 18
+15 15 30
+3 12 15
+```
+
+Partie 4 : mêmes circuits avec la bibliothèque `numeric_std` (somme sur 5 bits pour garder la retenue ; multiplieur $2\times2$ sur 4 bits).
+
+<b>Fichier</b> `add_4bit.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity add_4bit is
+  port (A, B : in  std_logic_vector(3 downto 0);
+        S    : out std_logic_vector(4 downto 0));   -- 5 bits : la retenue est conservée
+end add_4bit;
+
+architecture Behavioral of add_4bit is
+begin
+  S <= std_logic_vector(resize(unsigned(A), 5) + resize(unsigned(B), 5));
+end Behavioral;
+```
+
+<b>Fichier</b> `mult_2x2.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity mult_2x2 is
+  port (A, B : in  std_logic_vector(1 downto 0);
+        P    : out std_logic_vector(3 downto 0));
+end mult_2x2;
+
+architecture Behavioral of mult_2x2 is
+begin
+  P <= std_logic_vector(unsigned(A) * unsigned(B));   -- 2 bits x 2 bits = 4 bits
+end Behavioral;
+```
+
+<b>Fichier</b> `mult_tb.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity mult_tb is end mult_tb;
+
+architecture sim of mult_tb is
+  signal A, B : std_logic_vector(1 downto 0) := "00";
+  signal P    : std_logic_vector(3 downto 0);
+  signal A4, B4 : std_logic_vector(3 downto 0) := (others => '0');
+  signal S5   : std_logic_vector(4 downto 0);
+begin
+  M : entity work.mult_2x2 port map (A => A, B => B, P => P);
+  N : entity work.add_4bit port map (A => A4, B => B4, S => S5);
+
+  stim : process
+  begin
+    for x in 0 to 3 loop
+      for y in 0 to 3 loop
+        A <= std_logic_vector(to_unsigned(x, 2));
+        B <= std_logic_vector(to_unsigned(y, 2));
+        wait for 10 ns;
+        assert to_integer(unsigned(P)) = x * y report "produit faux" severity error;
+      end loop;
+    end loop;
+    for x in 0 to 15 loop
+      for y in 0 to 15 loop
+        A4 <= std_logic_vector(to_unsigned(x, 4));
+        B4 <= std_logic_vector(to_unsigned(y, 4));
+        wait for 10 ns;
+        assert to_integer(unsigned(S5)) = x + y report "somme fausse" severity error;
+      end loop;
+    end loop;
+    report "add_4bit et mult_2x2 : OK";
+    wait;
+  end process;
+end sim;
+```
+
+<h2 id="sources">Rejouer les simulations</h2>
+
+Avec GHDL (dans Docker ou installé), pour chaque banc : `ghdl -a --std=08 fichiers.vhd`, `ghdl -e --std=08 banc`, `ghdl -r --std=08 banc`. Exemple pour l'atelier 2 : `ghdl -a --std=08 half_add.vhd full_add.vhd rca_4bit.vhd rca_4bit_tb.vhd` puis `ghdl -e --std=08 rca_4bit_tb` et `ghdl -r --std=08 rca_4bit_tb` (avec `input_file.txt` dans le dossier courant). Les fichiers sont aussi dans le dossier `public/vhdl/at` du dépôt.

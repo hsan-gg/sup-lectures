@@ -1,0 +1,99 @@
+export const metadata = {
+  title: "Résumé du chapitre 5 — Paramètres S et composants hyperfréquences",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens et quiz du chapitre 5 : ondes normalisées, paramètres S, propriétés, matrices des composants courants.",
+};
+
+# Résumé du chapitre 5 — Paramètres S et composants hyperfréquences
+
+<p className="sub">Les paramètres S terminent presque chaque sujet : une matrice à écrire pour un composant décrit en mots (filtre de $2$ dB, amplificateur de $30$ dB), le $\Gamma_{in}$ d'un quadripôle chargé, ou un montage de coupleurs et d'amplificateurs.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Notion</th>
+<th>À retenir</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Ondes normalisées</td><td>$a_i=\dfrac{U_i+Z_{ci}I_i}{2\sqrt{Z_{ci}}}$, $b_i=\dfrac{U_i-Z_{ci}I_i}{2\sqrt{Z_{ci}}}$ ; $P_i=|a_i|^{2}-|b_i|^{2}$</td></tr>
+<tr><td>Définition</td><td>$b=Sa$ ; $S_{ij}=\dfrac{b_i}{a_j}\Big|_{a_k=0,\ k\ne j}$ (accès adaptés) ; indice de sortie en premier</td></tr>
+<tr><td>Quadripôle</td><td>$S_{11}$, $S_{22}$ : réflexions ; $S_{21}$, $S_{12}$ : transmissions ; $RL=-20\log|S_{11}|$ ; gain $20\log|S_{21}|$</td></tr>
+<tr><td>Quadripôle chargé</td><td>$\Gamma_{in}=S_{11}+\dfrac{S_{12}S_{21}\Gamma_L}{1-S_{22}\Gamma_L}$ ; circuit ouvert : $\Gamma_L=1$ ; court-circuit : $\Gamma_L=-1$</td></tr>
+<tr><td>Réciproque</td><td>$S=S^{T}$</td></tr>
+<tr><td>Adapté</td><td>$S_{ii}=0$</td></tr>
+<tr><td>Sans pertes</td><td>$S^{T}S^{*}=I$ ; quadripôle : $|S_{11}|^{2}+|S_{21}|^{2}=1$</td></tr>
+<tr><td>Plans de référence</td><td>$S_{ij}^{d}=S_{ij}e^{-j(\theta_i+\theta_j)}$ : modules inchangés</td></tr>
+<tr><td>Atténuateur de $A$ dB</td><td>$\begin{pmatrix}0&s\\s&0\end{pmatrix}$, $s=10^{-A/20}$ : adapté, réciproque, dissipatif</td></tr>
+<tr><td>Amplificateur de $G$ dB</td><td>$\begin{pmatrix}0&0\\10^{G/20}e^{j\theta}&0\end{pmatrix}$ : adapté, unilatéral</td></tr>
+<tr><td>Circuits simples (réf. $Z_0$)</td><td>$Z$ série : $S_{11}=\dfrac{Z}{Z+2Z_0}$, $S_{21}=\dfrac{2Z_0}{Z+2Z_0}$ ; $Y$ parallèle : $S_{11}=\dfrac{-Y}{Y+2Y_0}$, $S_{21}=\dfrac{2Y_0}{Y+2Y_0}$ ; ligne adaptée : $S_{11}=0$, $S_{21}=e^{-j\beta\ell}$</td></tr>
+<tr><td>Circulateur</td><td>$\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$ : $1\to2\to3\to1$</td></tr>
+<tr><td>Wilkinson</td><td>$\dfrac{-j}{\sqrt2}\begin{pmatrix}0&1&1\\1&0&0\\1&0&0\end{pmatrix}$ ; $-3$ dB par voie ; combineur $b_1=\dfrac{-j}{\sqrt2}(a_2+a_3)$</td></tr>
+<tr><td>Hybrides</td><td>$90^{\circ}$ : $\dfrac{-j}{\sqrt2}\begin{pmatrix}0&j&1&0\\j&0&0&1\\1&0&0&j\\0&1&j&0\end{pmatrix}$, $3$ dB, retard de $90^{\circ}$ en $3$ ; $180^{\circ}$ (anneau) : $\dfrac{-j}{\sqrt2}\begin{pmatrix}0&1&1&0\\1&0&0&-1\\1&0&0&1\\0&-1&1&0\end{pmatrix}$ : somme en $1$ ($b_1=\tfrac{-j}{\sqrt2}(a_2+a_3)$), différence en $4$</td></tr>
+<tr><td>Coupleur directif</td><td>$S_{14}=S_{23}=0$, $\alpha^{2}+\beta^{2}=1$ ; couplage $-20\log\beta$ ; $10$ dB : $90\ \%$ en voie directe, $10\ \%$ en voie couplée</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>De la description à la matrice :</b> adapté $\Rightarrow$ diagonale nulle ; réciproque $\Rightarrow$ symétrique ; pertes d'insertion $A$ dB $\Rightarrow|S_{21}|=10^{-A/20}$ ; déphasage $\varphi\Rightarrow\arg S_{21}=\varphi$ ; gain $G$ dB $\Rightarrow|S_{21}|=10^{G/20}$.
+2. <b>Diagnostic d'un composant :</b> $S_{ij}=S_{ji}$ ? (réciproque) ; $S_{ii}=0$ ? (adapté) ; $S_{11}=S_{22}$ ? (symétrique) ; $S^{T}S^{*}=I$ ? (sans pertes) ; sinon, $1-\sum_i|S_{ij}|^{2}$ est la fraction de puissance dissipée.
+3. <b>Réflexion à l'entrée :</b> remplacer $\Gamma_L$ dans la formule de $\Gamma_{in}$ ; ne jamais lire $S_{11}$ seul si la sortie est désadaptée.
+4. <b>Puissances dans un montage :</b> suivre les ondes $a$ et $b$ de bout en bout ; pour deux amplificateurs entre deux Wilkinson, chacun reçoit la moitié de la puissance d'entrée et le combineur additionne les <b>amplitudes</b> (même phase) : le gain total reste celui d'un amplificateur.
+5. <b>Plans de référence :</b> multiplier par $e^{-j(\theta_i+\theta_j)}$ ; ne rien changer aux modules.
+
+6. <b>Coupleurs :</b> orientation des ports : $1$ entrée, $2$ directe, $3$ couplée, $4$ isolée ; couplage $-20\log\beta$, affaiblissement direct $-20\log\alpha$ : $3$ dB ($0{,}707$ ; $3{,}01$ dB), $10$ dB ($\beta=0{,}316$, $\alpha=0{,}949$ ; $0{,}46$ dB), $20$ dB ($0{,}1$ ; $0{,}044$ dB), $40$ dB ($0{,}01$).
+7. <b>Mesure :</b> réflectomètre à un coupleur : $S_{ii}=-\dfrac{b_3}{b_{3c}}(1-\varepsilon)-\varepsilon$ avec $\varepsilon=\dfrac{S_{31}}{S_{21}S_{32}}$ (coupleur parfait : $S_{ii}=-b_3/b_{3c}$, module seul). VNA : $S_{11}=b_0/a_0$, $S_{21}=b_3/a_0$ (générateur direct), $S_{22}=b_3/a_3$, $S_{12}=b_0/a_3$ (inverse) ; la calibration fixe les plans de référence.
+8. <b>Exemples du cours :</b> résistance série $100\ \Omega$ sur $50\ \Omega$ : $S_{11}=S_{21}=0{,}5$, $|S_{11}|^{2}+|S_{21}|^{2}=0{,}5$ (dissipatif) ; ligne $75\ \Omega$ de $\lambda/4$ : $S_{11}=0{,}385$, $S_{21}=-j\,0{,}923$ (sans pertes). Atténuateur de $6$ dB devant ROS $3$ : $|\Gamma_{in}|=0{,}501^{2}\times0{,}5=0{,}126$, ROS $1{,}29$, perte de retour $18{,}0$ dB ($+12$ dB). Examens : filtre $2$ dB, $180^{\circ}$ : $S_{21}=-0{,}8$ ; $1$ dB, $90^{\circ}$ : $S_{21}=0{,}9j$ ; sans pertes avec $|S_{11}|=0{,}6$ : $|S_{21}|=0{,}8$ ; court-circuit : $\Gamma_{in}=S_{11}-\dfrac{S_{12}S_{21}}{1+S_{22}}$ ; deux amplificateurs de $20$ dB entre Wilkinson, $10$ mW : $1$ W ($30$ dBm), gain total $20$ dB, recul de $3$ dB par amplificateur.
+
+<h2 id="astuces">Astuces</h2>
+
+- Gain de $20$ dB : $|S_{21}|=10$. Perte de $2$ dB : $0{,}794\simeq0{,}8$. Perte de $3$ dB : $0{,}708$ ($|S_{21}|^{2}\simeq0{,}5$). Perte de $20$ dB : $0{,}1$.
+- Un filtre « adapté, déphasant de $180^{\circ}$ » a $S_{21}=-|S_{21}|$ ; de $90^{\circ}$, $S_{21}=j|S_{21}|$.
+- Un coupleur de $10$ dB : $10$ mW en entrée font $9$ mW ($9{,}5$ dBm) en voie directe, $1$ mW ($0$ dBm) en voie couplée, $0$ sur le port isolé.
+- Un quadripôle unilatéral ($S_{12}=0$) a $\Gamma_{in}=S_{11}$ quelle que soit la charge.
+- Dans l'hybride à $180^{\circ}$, un signal sur un port d'entrée se partage en deux sorties <b>en phase</b> ou en <b>opposition de phase</b> selon le port alimenté.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- $S_{11}$ n'est le coefficient de réflexion d'entrée que si la sortie est <b>adaptée</b>.
+- $S_{ij}=b_i/a_j$ : l'indice de <b>sortie</b> est le premier.
+- <b>Adapté</b> ne veut pas dire <b>sans pertes</b> : un atténuateur est adapté et dissipatif.
+- Amplitude ou puissance : $|S_{21}|=31{,}6$ pour $30$ dB, et $1000$ est le gain en puissance.
+- Un dipôle sans pertes n'est jamais adapté ; un triporte réciproque sans pertes ne peut pas être adapté à ses trois accès.
+- Deux ouvrages donnent des matrices différentes pour le même composant (Wilkinson en $-j/\sqrt2$ ou en $-1/\sqrt2$) : seuls les modules sont intrinsèques.
+- Le corrigé de l'examen 2022 (question 4) annonce un gain de $7$ dB en cas de panne d'un amplificateur : le calcul donne $3{,}98$ dB, soit environ $4$ dB.
+
+<Piege>
+
+La diapo 170 écrit $\dfrac{b_3}{b_{3c}}=-S_{ii}-\dfrac{S_{31}}{S_{21}S_{32}}$ : c'est l'approximation au premier ordre en $\varepsilon$ de la relation exacte, bonne pour un coupleur très directif seulement. Examen 2022 question 4 : le but du montage à deux amplificateurs est d'éviter la saturation (réponse d du corrigé), pas la redondance ni un gain plus grand ; en cas de panne, $10$ mW donnent $25$ mW, soit $3{,}98$ dB et non $7$ dB.
+
+</Piege>
+
+<Lacune>
+
+Les figures des coupleurs et des mesures ne sont pas reprises ; les formules de passage entre $S$, $Z$, $Y$ et $ABCD$, la matrice $S$ du circuit en $\Pi$ et la théorie de la calibration du VNA ne figurent pas dans le cours.
+
+</Lacune>
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="hf" themes={["s"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Param%C3%A8tres_S" titre="Wikipédia, Paramètres S">Définition et propriétés de la matrice de répartition.</Ressource>
+
+<Ressource type="article" href="https://en.wikipedia.org/wiki/Scattering_parameters" titre="Wikipedia, Scattering parameters">Article détaillé en anglais : réciprocité, pertes, plans de référence.</Ressource>
+
+<Ressource type="article" href="https://en.wikipedia.org/wiki/Power_dividers_and_directional_couplers" titre="Wikipedia, Power dividers and directional couplers">Wilkinson, coupleurs directifs et hybrides, avec leurs matrices.</Ressource>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Circulateur" titre="Wikipédia, Circulateur">Principe et usages du circulateur.</Ressource>
+
+</Ressources>
+

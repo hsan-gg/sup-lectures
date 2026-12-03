@@ -263,3 +263,10 @@ export function priceIndices(base: number[][], now: number[][]) {
 export function erlangB(traffic: number, circuits: number): number {
   return Array.from({ length: circuits }, (_, i) => i + 1).reduce((b, n) => (traffic * b) / (n + traffic * b), 1);
 }
+
+/** Code de procédure pénale, art. 122 : la peine d'emprisonnement encourue (en jours) classe l'infraction. */
+export function classerInfraction(jours: number): "contravention" | "délit" | "crime" {
+  if (jours > 5 * 365) return "crime";
+  if (jours >= 16) return "délit";
+  return "contravention";
+}

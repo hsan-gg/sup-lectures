@@ -1,24 +1,38 @@
 export const metadata = {
   title: "Résumé du chapitre 1 — Des télécommunications au monde digital",
-  description: "Méthodes, pièges et quiz : des télécommunications au monde digital.",
+  description: "Formules, méthodes et pièges : des télécommunications au monde digital.",
 };
 
 # Résumé du chapitre 1 — Des télécommunications au monde digital
 
+<h2 id="formules">À retenir</h2>
+
+- Trois couches : réseaux et infrastructures (XVIIIe-XXe), informatique et cloud (fin XXe), traitement des données, big data et IA (début XXIe) où se déplace la valeur.
+- Repères : Chappe (fin XVIIIe), télégraphe électrique 1837, Bell 1876, Hertz 1887, Marconi 1896, transistor 1947, Shannon 1948, ARPANET 1969, microprocesseur 1971, réseau cellulaire 1973, Web 1995, 5G 2020. Terme « télécommunications » : Estaunié, 1904 ; UIT : 17 mai 1865 (trois secteurs).
+- Loi de Moore (formulation du cours) : densité de transistors doublée tous les 18 mois. Câbles sous-marins : environ $98\ \%$ du trafic Internet.
+- Chaîne de Shannon : codage source, codage canal, chiffrement, modulation, canal, puis opérations inverses. Analogique : AM, phase, FM ; numérique : un mot binaire choisit un symbole parmi $M$ (QPSK, QAM).
+- Distance de Hamming : nombre de positions différentes. Le code de Hamming (16 mots de 7 bits) a $d_{\min}=3$ : détecte $2$ erreurs ou en corrige $1$.
+
+$$\text{Détecter } n \text{ erreurs : } d_{\min}\ge n+1\qquad \text{Corriger } n \text{ erreurs : } d_{\min}\ge 2n+1$$
+
+- Signalisation hors bande (canal sémaphore) : débit plus élevé, disponible pendant tout l'appel, échanges entre équipements.
+- Tout-IP (NGN, IMS), puis automatisation et IA. Algorithme déterministe : mêmes sorties pour mêmes entrées ; apprenant : le programme est produit à partir des données. Numérique : $3{,}7\ \%$ des émissions de CO₂ en 2020 (estimation du cours).
+
 <h2 id="methodes">Méthodes</h2>
 
-1. Rattacher chaque date à un problème résolu.
-2. Distance de Hamming : comparer bit à bit, puis prendre le minimum sur le code.
-3. Détection : $d\ge n+1$ ; correction : $d\ge 2n+1$.
+1. Rattacher chaque date à un problème résolu (vitesse, câbles, sans fil, miniaturisation, débits, partage, mobilité).
+2. Distance de Hamming : comparer bit à bit, puis prendre le minimum sur toutes les paires de mots du code.
+3. Détection : $d\ge n+1$ ; correction : $d\ge 2n+1$. Pour $d=3$ : $n=2$ détectées ou $n=1$ corrigée.
 
 <FriseDemo />
 
 <h2 id="pieges">Pièges à éviter</h2>
 
-- Confondre détecter et corriger.
+- Confondre détecter et corriger : il faut $2n+1$ pour corriger, $n+1$ seulement pour détecter.
 - Confondre numérisation (changer de format) et digitalisation (changer le modèle économique).
-- Dater le CCITT de 1865.
 
-<h2 id="quiz">Quiz interactif</h2>
+<Piege>
 
-<Quiz id="dg1" />
+La diapositive écrit « 17/5/1865 : CCITT ». C'est la date de fondation de l'union ancêtre de l'UIT ; le CCITT, son comité de normalisation, date de 1956 (complément hors support).
+
+</Piege>

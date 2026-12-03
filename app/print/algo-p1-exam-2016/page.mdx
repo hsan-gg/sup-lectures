@@ -1,0 +1,65 @@
+export const metadata = {
+  title: "DS du 18 octobre 2016 — corrigé",
+  description: "DS 2016 d'algorithmique : liste chaînée de mots avec occurrences, suppression des espaces superflus, recherche récursive, insertion triée ; énoncé et solution.",
+};
+
+
+# DS du 18 octobre 2016 — corrigé
+
+<p className="sub">Devoir surveillé, INDP1, 1 h 30 (A. Bouhoula, B. Zouari). Une liste chaînée de mots avec leur nombre d'occurrences, construite en lisant un fichier ; quatre questions (4, 6, 4 et 6 points). Pas de corrigé sur le Drive : solution rédigée pour ce site.</p>
+
+<SolTools />
+
+<h2 id="solution">Solution</h2>
+
+<b>Question 1.</b> Sur le fichier `bonjour tout le monde cet exemple est le meilleur exemple du monde`, avec l'hypothèse d'insertion <b>triée par ordre lexicographique</b>, la liste contient (mot, occurrences) : `(bonjour,1) (cet,1) (du,1) (est,1) (exemple,2) (le,2) (meilleur,1) (monde,2) (tout,1)` ($9$ cellules pour $13$ mots lus). Avec une insertion en tête, l'ordre serait inversé par rapport à la première apparition de chaque mot ; les compteurs resteraient les mêmes.
+
+<b>Question 2.</b> Copier `f` dans `g` en mémorisant si le caractère précédent était un espace : un espace n'est écrit que si le précédent n'en était pas un. <b>Question 3.</b> `cherche_mot(L, m)` : `faux` si `L` est vide, sinon `vrai` si le mot de la tête est `m`, sinon rappel sur la queue (liste non triée : il faut tout parcourir). <b>Question 4.</b> Insertion triée : avancer tant que le mot courant est strictement inférieur à `m` ; si on tombe sur un mot égal, incrémenter `occ` ; sinon créer une cellule (`occ ← 1`) devant le premier mot supérieur. La version récursive ci-dessous évite le cas particulier de la tête.
+
+```text
+Type Liste = ^Cellule
+     Cellule = Enregistrement m : chaîne[30] ; occ : entier ; next : Liste Fin
+
+// Question 2 : copier f dans g sans deux espaces consécutifs
+Procédure SupprimerEspaces (var f, g : Fichier texte)
+Variables c : caractère ; precedent : booléen
+Début
+   precedent ← Faux
+   Tant que non fin_de_fichier(f) faire
+      lire(f, c)
+      Si (c ≠ ' ') ou (non precedent) Alors écrire(g, c) Finsi
+      precedent ← (c = ' ')
+   Fin tant que
+Fin
+
+// Question 3 : recherche récursive
+Fonction ChercheMot (L : Liste ; m : chaîne) : booléen
+Début
+   Si L = Nil Alors retourner Faux
+   Sinon Si L^.m = m Alors retourner Vrai
+   Sinon retourner ChercheMot(L^.next, m) Finsi Finsi
+Fin
+
+// Question 4 : insertion triée (version récursive : pas de cas particulier pour la tête)
+Procédure InsereMot (var L : Liste ; m : chaîne)
+Variable n : Liste
+Début
+   Si (L = Nil) ou alors (L^.m > m) Alors
+      allouer(n)
+      n^.m ← m ; n^.occ ← 1 ; n^.next ← L
+      L ← n
+   Sinon Si L^.m = m Alors
+      L^.occ ← L^.occ + 1
+   Sinon
+      InsereMot(L^.next, m)
+   Finsi Finsi
+Fin
+```
+
+Résultats sur les exemples : `(bonjour, 1) (cet, 1) (du, 1) (est, 1) (exemple, 2) (le, 2) (meilleur, 1) (monde, 2) (tout, 1)`, `cherche(monde) = 1, cherche(zebre) = 0`, `[a b c d]` pour `a  b   c d`.
+
+<Lacune>
+
+Le texte extrait de l'énoncé est partiellement dégradé (scan) : les questions ont été relues d'après le texte reconnu ; les spécifications de `lire_mot`, `insere_mot` et des prédicats lexicographiques sont celles que l'énoncé annonce.
+
+</Lacune>

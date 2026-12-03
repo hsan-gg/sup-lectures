@@ -13,53 +13,8 @@ export const metadata = {
 
 ## Corrigé
 
+<PdfDoc src="/pdf/ip/corrige/td2.pdf" titre="TD 2 — Adressage IPv4 et sous-réseaux : corrigé rédigé (2 pages)" />
+
 <PdfDoc src="/pdf/ip/td/td2-corrige-officiel.pdf" titre="Corrigé officiel du Drive (13 pages)" />
 
 <PdfDoc src="/pdf/ip/td/serie-ipv4-corrige.pdf" titre="Série d'exercices corrigés — IPv4 (6 pages)" />
-
-## Méthodes à retenir, résultats vérifiés
-
-<b>Exercice 1.</b> Classe d'après le 1er octet, masque par défaut, réseau (partie hôte à $0$), diffusion (partie hôte à $1$), machines de réseau $+1$ à diffusion $-1$. Réponses pour les adresses de l'énoncé (le corrigé du Drive traite d'autres adresses) :
-
-<TableWrap>
-<table>
-<thead>
-<tr>
-<th>Adresse</th>
-<th>Classe</th>
-<th>Masque</th>
-<th>Réseau</th>
-<th>Diffusion</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>$216.14.55.137$</td><td>C</td><td>$255.255.255.0$</td><td>$216.14.55.0$</td><td>$216.14.55.255$</td></tr>
-<tr><td>$123.1.1.15$</td><td>A</td><td>$255.0.0.0$</td><td>$123.0.0.0$</td><td>$123.255.255.255$</td></tr>
-<tr><td>$150.127.221.244$</td><td>B</td><td>$255.255.0.0$</td><td>$150.127.0.0$</td><td>$150.127.255.255$</td></tr>
-<tr><td>$194.125.35.199$</td><td>C</td><td>$255.255.255.0$</td><td>$194.125.35.0$</td><td>$194.125.35.255$</td></tr>
-<tr><td>$175.12.239.244$</td><td>B</td><td>$255.255.0.0$</td><td>$175.12.0.0$</td><td>$175.12.255.255$</td></tr>
-</tbody>
-</table>
-</TableWrap>
-
-<b>Exercice 2.</b> Éliminer successivement : octet $>255$, diffusion, bouclage ($127.x$), classe D. Valides : $175.100.255.18$, $195.234.253.18$, $100.0.0.23$.
-
-<b>Exercice 3.</b> Plages : voir la méthode du bloc au chapitre 3. Résultats : $148.56.64.0/22$ jusqu'à $148.56.67.255$ ; $52.36.0.0/16$ jusqu'à $52.36.255.255$ ; $198.53.24.64/26$ jusqu'à $198.53.24.127$ ; $132.56.16.0/21$ jusqu'à $132.56.23.255$ ; $152.56.144.0/23$ jusqu'à $152.56.145.255$.
-
-<b>Exercice 4 : trame en hexadécimal.</b> Destination `08:00:20:01:b4:32`, source `08:00:20:00:61:f3`, type `0800` (IPv4) ; en-tête IP `45` : $20$ octets, sans option ; TTL $=\texttt{1e}=30$ ; protocole $6$ (TCP) ; source $192.9.200.11$, destination $192.9.200.1$ (classe C). Décodage recalculé par programme ; la somme de contrôle de l'en-tête ($\texttt{8077}$) est bien valide.
-
-<b>Exercice 5 : $172.16.0.0$ et $100$ sous-réseaux.</b> Classe B, $/16$, $2^{16}-2$ machines. $2^7=128\ge100$ : $7$ bits, masque $/23=255.255.254.0$, $2^9-2=510$ machines par sous-réseau ; $172.16.97.130$ est dans $172.16.96.0/23$ (sous-réseau numéro $48$), diffusion $172.16.97.255$.
-
-<b>Exercice 6 : VLSM sur $134.56.68.0/22$.</b> Plan complet au chapitre 3 (section VLSM). Service 1 $134.56.68.0/24$, service 2 $134.56.69.0/25$, site 2 $134.56.69.128/25$, site 3 $134.56.70.0/26$, site 4 $134.56.70.64/27$, WAN $134.56.70.96/30$, $.100/30$, $.104/30$.
-
-<Piege>
-
-Erreurs à signaler dans les documents du Drive. (1) <b>TD 2, exercice 1</b> : le corrigé traite d'autres adresses que l'énoncé (énoncé : $216.14.55.137$, $123.1.1.15$… ; corrigé : $216.14.55.134$, $123.1.2.174$…) : version différente de la feuille. La méthode reste valable, les réponses ci-dessus sont celles de l'énoncé. (2) <b>TD 2, exercice 6, solution 2</b> : l'interface du routeur du site 4 est notée $134.56.70.1$ ; c'est $134.56.70.65$ (comme dans la solution 1). (3) <b>Série IPv4, exercice 5</b> : le bloc de l'énoncé est $10.10.100.0/22$ mais le corrigé écrit les adresses « $10.100.100.0$ », « $10.100.103.0$ »… : il faut lire $10.10.100.0$, $10.10.103.0$… (les masques, les diffusions relatives et les plages sont justes). La même faute est dans le corrigé de l'examen 2024.
-
-</Piege>
-
-<Note>
-
-Les exercices de la série IPv4 sont aussi des exercices d'examens : exercice 2 = examen 2021 (exercice 2), exercice 3 = examen 2022 (exercice 3), exercice 4 = examen 2023 (exercice 2), exercice 5 = examen 2024 (exercice 3), exercice 6 = examen 2024 (exercice 1).
-
-</Note>

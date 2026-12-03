@@ -38,7 +38,7 @@ Principe (1945) : <b>une mémoire unique</b> conserve à la fois les instruction
 </table>
 </TableWrap>
 
-Exemple du cours : $5+(-5)=0$ met $Z=1$ ; une instruction « saut si zéro » peut alors changer le déroulement du programme.
+Exemple 1 du cours : $5+(-5)=0$ met $Z=1$ ; une instruction « saut si zéro » peut alors changer le déroulement du programme. Exemple 2 : avec $I=1$, pendant une boucle l'appui sur une touche interrompt le programme pour exécuter une routine d'interruption, puis la boucle reprend. L'indicateur $C$ concerne l'arithmétique non signée (retenue sortant du bit de poids fort), $O$ l'arithmétique signée (résultat hors de la plage représentable). Le RA et le RD sont le « où » et le « quoi » : le RA reçoit une copie du CO à la recherche, puis l'adresse de l'opérande après décodage ; le RD contient la donnée ou l'instruction en transit (lecture : la mémoire y dépose le contenu de la case ; écriture : il contient la valeur à ranger). Exécution de `ADD [5000]` : $RA\leftarrow CO$ (recherche), $RA\leftarrow5000$, $RD\leftarrow M[5000]$, $ACC\leftarrow ACC+RD$.
 
 <h3 id="bus">Les bus</h3>
 
@@ -86,6 +86,8 @@ Le SE charge le programme en mémoire, lance son exécution, l'isole des autres 
 
 À chaque appel de fonction, un <b>cadre</b> est empilé (adresse de retour, paramètres, variables locales) ; au retour il est dépilé et l'adresse de retour est rechargée dans le CO. La pile sert aussi à évaluer une expression en notation postfixée : nombre lu $\to$ on empile ; opérateur lu $\to$ on dépile deux valeurs, on calcule, on empile. Exemple vérifié : $5\times(6+2)$ s'écrit `5 6 2 + ×` : piles $[5]$, $[5,6]$, $[5,6,2]$, puis $+$ donne $[5,8]$, puis $\times$ donne $[40]$.
 
+Exemple d'appels de fonctions (le cours le donne en Python) : `calcul()` pose $x=5$, $y=10$ puis appelle `addition(x, y)`. La pile contient d'abord le cadre de `calcul` (adresse de retour, $x=5$, $y=10$) ; l'appel empile le cadre de `addition` (adresse de retour, $a=5$, $b=10$, $result=15$) ; au retour ce cadre est dépilé, l'adresse de retour est rechargée dans le CO et `calcul` retrouve ses variables avec `somme` $=15$. Du fichier exécutable à la mémoire : le SE lit l'exécutable sur le disque, le copie en mémoire principale, crée le tas et la pile, place dans le CO l'adresse de la première instruction, et le cycle d'exécution commence.
+
 <h3 id="cycle">Cycle d'exécution</h3>
 
 1. <b>Recherche :</b> $RA\leftarrow CO$, lecture, $RI\leftarrow RD$, $CO\leftarrow CO+1$.
@@ -93,13 +95,44 @@ Le SE charge le programme en mémoire, lance son exécution, l'isole des autres 
 3. <b>Exécution</b> par l'UAL, résultat dans ACC ou en mémoire, mise à jour du PSW.
 4. Retour à la phase 1 ; pour un branchement, $CO\leftarrow$ adresse de destination (sans incrément).
 
-Exemple du cours : programme `IN L ; LOAD L ; ADD P ; STORE S ; OUT S` avec $P=10000001$ en `0100` et $L$ en `0101`. Si l'utilisateur saisit $L=4$ : après `LOAD L`, $ACC=4$ ; après `ADD P`, $ACC=4+10000001=10000005$ ; `STORE S` écrit $10000005$ en `0102` ; `OUT S` l'envoie à l'écran. Adressage indirect (`LOAD [[2000]]`) : une instruction, <b>trois accès mémoire</b> (instruction, pointeur, opérande).
+Exemple du cours : programme `IN L ; LOAD L ; ADD P ; STORE S ; OUT S` (calcul de $S=L+P$) rangé en `0001` à `0005`, avec $P=10000001$ en `0100`, $L$ en `0101` et $S$ en `0102`. Si l'utilisateur saisit $L=4$, le déroulement complet (reproduit par un petit simulateur Python) est :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Instruction</th><th>Recherche : $RA\leftarrow CO$, $RI\leftarrow RD$</th><th>Opérande</th><th>Exécution</th></tr>
+</thead>
+<tbody>
+<tr><td>`IN L`</td><td>$RA=0001$, $RI=$ `IN L`, $CO=0002$</td><td>valeur saisie : $RD=4$, $RA=0101$</td><td>$M[0101]\leftarrow4$</td></tr>
+<tr><td>`LOAD L`</td><td>$RA=0002$, $RI=$ `LOAD L`, $CO=0003$</td><td>$RA=0101$, $RD=4$</td><td>$ACC\leftarrow4$</td></tr>
+<tr><td>`ADD P`</td><td>$RA=0003$, $RI=$ `ADD P`, $CO=0004$</td><td>$RA=0100$, $RD=10000001$</td><td>$ACC\leftarrow4+10000001=10000005$, PSW mis à jour</td></tr>
+<tr><td>`STORE S`</td><td>$RA=0004$, $RI=$ `STORE S`, $CO=0005$</td><td>$RA=0102$, $RD\leftarrow ACC$</td><td>$M[0102]\leftarrow10000005$</td></tr>
+<tr><td>`OUT S`</td><td>$RA=0005$, $RI=$ `OUT S`, $CO=0006$</td><td>$RA=0102$, $RD=10000005$</td><td>valeur envoyée au contrôleur de l'écran</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Adressage indirect : l'instruction `LOAD [[2000]]` rangée en $100$, avec $M[2000]=5000$ et $M[5000]=42$, fait trois accès mémoire (le RA vaut successivement $100$, $2000$, $5000$) et termine avec $ACC=42$ : instruction, pointeur, opérande.
 
 {/* anim:debut */}
 
 <CycleDemo />
 
 {/* anim:fin */}
+
+<h3 id="performance">Performance du processeur (hors support)</h3>
+
+<Note titre="Formules usuelles de performance, hors support">
+
+Ces formules ne figurent pas dans les diapositives de W. Zemzem ; elles prolongent l'idée « un top d'horloge = une action élémentaire ». Pour $N$ instructions, un nombre moyen de cycles par instruction $\text{CPI}$ et une fréquence $f$ :
+
+$$
+\text{CPI}=\sum_i p_i\,\text{CPI}_i,\qquad T_{\text{exé}}=\frac{N\times\text{CPI}}{f},\qquad \text{MIPS}=\frac{N}{T_{\text{exé}}\times10^{6}}=\frac{f}{\text{CPI}\times10^{6}}.
+$$
+
+Exemple (calculé en Python) : $N=3\times10^{9}$ instructions, $f=2$ GHz, mélange $50\ \%$ à $1$ cycle, $30\ \%$ à $2$ cycles, $20\ \%$ à $4$ cycles. Alors $\text{CPI}=0{,}5+0{,}6+0{,}8=1{,}9$, $T_{\text{exé}}=3\times10^9\times1{,}9/(2\times10^9)=2{,}85$ s et $\text{MIPS}\approx1052{,}6$.
+
+</Note>
 
 <h2 id="es">6. Entrées/sorties</h2>
 
@@ -111,10 +144,10 @@ Le processeur dialogue avec un <b>contrôleur d'E/S</b> (registres de données, 
 
 <h2 id="au-dela">7. Au-delà de von Neumann et histoire</h2>
 
-- <b>Multicœur :</b> plusieurs cœurs (UAL, UC, registres, caches L1/L2) sur une puce, cache L3 partagé ; le SE répartit les tâches.
-- <b>CPU et GPU :</b> CPU généraliste séquentiel (4 à 16 cœurs complexes), GPU massivement parallèle (1000 à 20 000 cœurs simples) pour graphisme, IA, calcul scientifique ; le CPU pilote, les données transitent par le bus PCIe.
-- <b>Histoire :</b> ENIAC (1945, environ $17\,500$ tubes à vide), transistor (1947), circuits intégrés (1958-1960), Intel 4004 (1971, $2\,300$ transistors), IBM PC (1981), Internet et cloud, mobile. <b>Loi de Moore</b> (1965) : le nombre de transistors double environ tous les deux ans (limites physiques aujourd'hui).
-- <b>Quantique :</b> qubit en superposition ; accélération pour certains problèmes seulement ; à la mesure, un seul résultat.
+- <b>Multicœur :</b> plusieurs cœurs (UAL, UC, registres, caches L1/L2) sur une puce, cache L3 partagé ; chaque cœur exécute son propre flux d'instructions, des tâches s'exécutent en parallèle et le SE les répartit.
+- <b>CPU et GPU :</b> CPU généraliste séquentiel (4 à 16 cœurs complexes), GPU massivement parallèle (1000 à 20 000 cœurs simples) pour graphisme, IA, calcul scientifique ; le CPU pilote, les données transitent par le bus PCIe (<i>Peripheral Component Interconnect Express</i>, bus à haut débit). Exemple du flou d'image : le CPU charge l'image et envoie les données au GPU, qui applique le filtre à chaque pixel en parallèle, puis le résultat revient au CPU. Chaque passage par le PCIe coûte (latence, bande passante limitée) : on minimise les transferts et on laisse le GPU travailler longtemps sans interruption.
+- <b>Histoire :</b> ENIAC (1945, environ $17\,500$ tubes à vide), transistor (1947), circuits intégrés (1958-1960), Intel 4004 (1971, $2\,300$ transistors), Intel 80486 (1989, plus d'un million de transistors), IBM PC (1981), Macintosh (1984) et Windows (1985), Internet et cloud (années 1990), mobile (2007). Avant les transistors : machines mécaniques (engrenages, leviers) et cartes perforées (information codée par la présence ou l'absence de trous, utilisées jusqu'aux années 1970) ; le transistor remplace les tubes dans les années 1950-1960 (mainframes comme l'IBM 7000). <b>Loi de Moore</b> (1965) : le nombre de transistors double environ tous les deux ans (limites physiques aujourd'hui).
+- <b>Quantique :</b> qubit en superposition ; accélération pour certains problèmes seulement ; à la mesure, un seul résultat, donc il ne suffit pas de « tout calculer en parallèle » (image du labyrinthe : explorer plusieurs chemins grâce à la superposition, puis des algorithmes dédiés font ressortir la bonne sortie) ; technologie encore expérimentale (erreurs, fragilité des qubits) ; accélération pour la factorisation ou la simulation de molécules.
 
 <h2 id="quiz">Quiz interactif</h2>
 

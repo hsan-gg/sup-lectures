@@ -1,0 +1,1125 @@
+export const metadata = {
+  title: "TP3 — Listes, piles et files — corrigé",
+  description: "TP3 d'atelier de programmation C (T. Omri, INDP1C) : le guichet du service de scolarité ; listes simplement et doublement chaînées, piles, files circulaires et chaînées ; réponses de la partie A et solutions en C testées avec AddressSanitizer.",
+};
+
+
+# TP3 — Listes, piles et files — corrigé
+
+<p className="sub">Atelier de programmation C, INDP1C (enseignante : T. Omri) : « le guichet du service de scolarité ». Partie A : questions de cours (réponses vérifiées par un programme). Partie B : sept groupes de fonctions, chacune dans un fichier complet compilé sans avertissement (`-Wall -Wextra -pedantic`) et exécuté avec `-fsanitize=address,undefined` : tous les exemples de l'énoncé passent, aucune erreur ni fuite, y compris quand un `malloc` échoue (échecs simulés).</p>
+
+<SolTools />
+
+Les fonctions « fournies » sont celles des cours [Ch. 5 — Listes](https://sup-lectures.vercel.app/c/cours-ch5) et [Ch. 6 — Piles et files](https://sup-lectures.vercel.app/c/cours-ch6), recopiées telles quelles avec `TypeDonnee` = `int` (numéros de tickets). Comme le cours donne le même nom `Pile` (ou `File`) à deux représentations, chaque partie est un fichier séparé.
+
+<h2 id="partie-a">Partie A — Réponses</h2>
+
+<h3 id="a1">1. Tableau ou liste</h3>
+
+a) **Vrai** : `t[i]` se calcule par l'adresse de `t` plus $i$ cases, en $O(1)$. b) **Faux** : il faut suivre $i$ liens depuis la tête, en $O(i)$. c) **Vrai** : on alloue une cellule par élément, à la demande. d) **Vrai** : tous les éléments après la position d'insertion sont décalés d'une case, en $O(n)$.
+
+<h3 id="a2">2. insererEnQueue en O(1) ?</h3>
+
+**Faux** : sans pointeur de queue, `insererEnQueue` parcourt la liste jusqu'à la dernière cellule (boucle `for (p = L; p->suivant != NULL; ...)`), soit $n-1$ pas : $O(n)$. Seule l'allocation et le chaînage final sont en $O(1)$.
+
+<h3 id="a3">3. Construire une liste de n éléments en queue</h3>
+
+Le $k$-ième appel parcourt les $k-1$ cellules déjà présentes :
+
+$$
+\sum_{k=1}^{n} (k-1) = \frac{n(n-1)}{2} \in O(n^2).
+$$
+
+En conservant l'adresse de la dernière cellule, chaque insertion se fait sans parcours, en $O(1)$, et la construction totale est en $O(n)$ (tableau « Complexité des insertions » du cours).
+
+<h3 id="a4">4. Quatre insertions en tête</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Après</th><th>Liste</th></tr>
+</thead>
+<tbody>
+<tr><td>`insererTete(L, 4)`</td><td>4 → NULL</td></tr>
+<tr><td>`insererTete(L, 9)`</td><td>9 → 4 → NULL</td></tr>
+<tr><td>`insererTete(L, 2)`</td><td>2 → 9 → 4 → NULL</td></tr>
+<tr><td>`insererTete(L, 6)`</td><td>6 → 2 → 9 → 4 → NULL</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+`afficher(L)` écrit `6 2 9 4` : l'ordre est l'inverse de l'ordre d'insertion.
+
+<h3 id="a5">5. Repérer l'erreur</h3>
+
+a) Pour `L = 3 → 5 → 8` et `x = 3`, la boucle `while` s'arrête tout de suite : `p == L` et `prec == NULL`. La ligne `prec->suivant = p->suivant;` déréférence alors `NULL` : comportement indéfini, en pratique un plantage (*segmentation fault*). Le cas « suppression en tête » est oublié.
+
+b) Remplacer la ligne fautive par les deux cas du cours :
+
+```c
+if (prec == NULL) L = p->suivant;   /* suppression en tete : la tete change */
+else prec->suivant = p->suivant;
+```
+
+<h3 id="a6">6. Prédire la sortie de afficherAllerRetour</h3>
+
+a) `1 2 3 3 2 1` ; b) `7 7` ; c) rien (retour immédiat). d) Le dernier élément est affiché **deux fois** : une fois par le `printf` placé après la première boucle (qui s'arrête *sur* la dernière cellule sans l'afficher), puis une fois par le premier tour de la boucle de retour, qui part de cette même cellule. Pour ne l'afficher qu'une fois, la boucle de retour devrait partir de `p->precedent`.
+
+<h3 id="a7">7. Vrai ou faux</h3>
+
+a) **Vrai** : il faut modifier le champ `suivant` de la cellule précédente, et une liste simple ne permet pas de remonter ; on doit la retrouver par un parcours depuis la tête, en $O(n)$. (L'astuce qui recopie la cellule suivante dans la cellule à supprimer ne marche pas pour la dernière cellule.) b) **Faux** : chaque cellule d'une liste double contient un pointeur de plus (`precedent`), donc elle utilise **plus** de mémoire pour les mêmes données.
+
+<h3 id="a8">8. LIFO / FIFO</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Structure</th><th>Éléments retirés (dans l'ordre)</th><th>Contenu restant</th></tr>
+</thead>
+<tbody>
+<tr><td>a) Pile</td><td>C, D, B</td><td>A</td></tr>
+<tr><td>b) File</td><td>A, B, C</td><td>D</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Pile : après A, B, C on retire C (sommet) ; on empile D puis on retire D, puis B. File : on retire A (tête), on enfile D derrière C, puis on retire B et C.
+
+<h3 id="a9">9. Pile par tableau</h3>
+
+a) `Initialiser(2)` donne une capacité de 2 : `Empiler(&P,10)` renvoie `0`, `Empiler(&P,20)` renvoie `0`, `Empiler(&P,30)` renvoie `1` (pile pleine, 30 n'est pas empilé). P contient **2** éléments (10 et 20). Sur une pile vide, `Depiler` renvoie `1` et **ne modifie pas** `x` (le `return 1` a lieu avant l'affectation `*x = ...`).
+
+b) Avantage : `Empiler`/`Depiler` sans `malloc` à chaque opération, mémoire contiguë (bonne localité). Inconvénient : capacité fixée à l'initialisation (pile pleine possible, ou mémoire réservée inutilement).
+
+<h3 id="a10">10. File circulaire</h3>
+
+Convention (une case toujours libre) : file vide si `(indice_queue + 1) % nb_elem_max == indice_tete`, pleine si `(indice_queue + 2) % nb_elem_max == indice_tete`. Avec `nb_elem_max = 5` (« · » : case jamais écrite ; une case défilée garde son ancienne valeur) :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Opération</th><th>Renvoie</th><th>indice_tete</th><th>indice_queue</th><th>Cases 0 à 4</th></tr>
+</thead>
+<tbody>
+<tr><td>départ</td><td>—</td><td>0</td><td>4</td><td>· · · · ·</td></tr>
+<tr><td>Enfiler A</td><td>0</td><td>0</td><td>0</td><td>A · · · ·</td></tr>
+<tr><td>Enfiler B</td><td>0</td><td>0</td><td>1</td><td>A B · · ·</td></tr>
+<tr><td>Enfiler C</td><td>0</td><td>0</td><td>2</td><td>A B C · ·</td></tr>
+<tr><td>Defiler</td><td>0 (x = A)</td><td>1</td><td>2</td><td>A B C · · (A n'est plus dans la file)</td></tr>
+<tr><td>Enfiler D</td><td>0</td><td>1</td><td>3</td><td>A B C D ·</td></tr>
+<tr><td>Enfiler E</td><td>0</td><td>1</td><td>4</td><td>A B C D E</td></tr>
+<tr><td>Enfiler F</td><td><b>1</b></td><td>1</td><td>4</td><td>A B C D E</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+`Enfiler F` **échoue** : $(4+2) \bmod 5 = 1 =$ `indice_tete`, la file est pleine avec 4 éléments (B, C, D, E) pour 5 cases.
+
+b) Si l'on remplissait les 5 cases, la queue serait juste avant la tête : `(indice_queue + 1) % 5 == indice_tete`, exactement la condition de la file **vide**. On ne pourrait plus distinguer vide et pleine à partir des seuls indices ; en sacrifiant une case, « pleine » devient `queue + 2 == tete`.
+
+c) Le `% nb_elem_max` ramène l'indice à 0 après la dernière case (4 + 1 → 0) : le tableau est parcouru comme un anneau, et les cases libérées au début par `Defiler` sont réutilisées.
+
+<h3 id="a11">11. Choix de structure</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Besoin</th><th>Structure</th><th>Représentation</th></tr>
+</thead>
+<tbody>
+<tr><td>a) « annuler » d'un éditeur</td><td>pile (on annule la dernière action)</td><td>liste chaînée : nombre d'actions inconnu (ou tableau si l'historique est limité)</td></tr>
+<tr><td>b) clients d'un guichet, nombre inconnu</td><td>file (premier arrivé, premier servi)</td><td>liste chaînée : taille dynamique</td></tr>
+<tr><td>c) parcours en largeur</td><td>file (sommets traités par ordre de découverte)</td><td>tableau circulaire : chaque sommet est enfilé au plus une fois, capacité $\le$ nombre de sommets</td></tr>
+<tr><td>d) vérification de parenthèses</td><td>pile (le dernier ouvrant doit être fermé en premier)</td><td>tableau : au plus `strlen(s)` ouvrants</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h3 id="a-verif">Programme de vérification de la partie A</h3>
+
+```c
+/* TP3, partie A : verification des questions 4, 6, 8, 9 et 10 */
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef int TypeDonnee;
+
+/* Q4 : liste simplement chainee du cours */
+typedef struct Cell {
+    TypeDonnee donnee;
+    struct Cell *suivant;
+} TypeCellule;
+
+TypeCellule *insererTete(TypeCellule *L, TypeDonnee x) {
+    TypeCellule *nouveau = malloc(sizeof(TypeCellule));
+    if (nouveau == NULL) return L;
+    nouveau->donnee = x;
+    nouveau->suivant = L;
+    return nouveau;
+}
+
+void afficher(TypeCellule *L) {
+    for (TypeCellule *p = L; p != NULL; p = p->suivant)
+        printf("%d ", p->donnee);
+    printf("\n");
+}
+
+void liberer(TypeCellule **pL) {
+    while (*pL != NULL) {
+        TypeCellule *p = *pL;
+        *pL = (*pL)->suivant;
+        free(p);
+    }
+}
+
+/* Q6 : liste doublement chainee et afficherAllerRetour de l'enonce */
+typedef struct CellD {
+    TypeDonnee donnee;
+    struct CellD *precedent;
+    struct CellD *suivant;
+} CelluleD;
+
+void afficherAllerRetour(CelluleD *L) {
+    CelluleD *p = L;
+    if (p == NULL) return;
+    while (p->suivant != NULL) {
+        printf("%d ", p->donnee);
+        p = p->suivant;
+    }
+    printf("%d ", p->donnee);
+    while (p != NULL) {
+        printf("%d ", p->donnee);
+        p = p->precedent;
+    }
+}
+
+/* Q9 : pile par tableau du cours */
+typedef struct {
+    int nb_elem;
+    int nb_elem_max;
+    TypeDonnee *tab;
+} Pile;
+
+Pile PileInitialiser(int capacite) {
+    Pile P;
+    P.nb_elem = 0;
+    P.nb_elem_max = capacite;
+    P.tab = malloc(capacite * sizeof(TypeDonnee));
+    return P;
+}
+int PileEstVide(Pile P) { return P.nb_elem == 0; }
+int PileEstPleine(Pile P) { return P.nb_elem >= P.nb_elem_max; }
+int Empiler(Pile *pP, TypeDonnee x) {
+    if (PileEstPleine(*pP)) return 1;
+    pP->tab[pP->nb_elem] = x;
+    pP->nb_elem++;
+    return 0;
+}
+int Depiler(Pile *pP, TypeDonnee *x) {
+    if (PileEstVide(*pP)) return 1;
+    *x = pP->tab[pP->nb_elem - 1];
+    pP->nb_elem--;
+    return 0;
+}
+
+/* Q10 : file circulaire du cours (une case toujours libre) */
+typedef struct {
+    int nb_elem_max;
+    int indice_tete;
+    int indice_queue;
+    char *tab;
+} File;
+
+int EstVide(File F) { return (F.indice_queue + 1) % F.nb_elem_max == F.indice_tete; }
+int EstPleine(File F) { return (F.indice_queue + 2) % F.nb_elem_max == F.indice_tete; }
+int Enfiler(File *pF, char x) {
+    if (EstPleine(*pF)) return 1;
+    pF->indice_queue = (pF->indice_queue + 1) % pF->nb_elem_max;
+    pF->tab[pF->indice_queue] = x;
+    return 0;
+}
+int Defiler(File *pF, char *x) {
+    if (EstVide(*pF)) return 1;
+    *x = pF->tab[pF->indice_tete];
+    pF->indice_tete = (pF->indice_tete + 1) % pF->nb_elem_max;
+    return 0;
+}
+void etat(const char *op, int r, File F) {
+    printf("%-10s -> %d  tete=%d queue=%d  [", op, r, F.indice_tete, F.indice_queue);
+    for (int i = 0; i < F.nb_elem_max; i++)
+        printf(" %c", F.tab[i]);
+    printf(" ]\n");
+}
+
+int main(void) {
+    printf("Q4 : ");
+    TypeCellule *L = NULL;
+    L = insererTete(L, 4);
+    L = insererTete(L, 9);
+    L = insererTete(L, 2);
+    L = insererTete(L, 6);
+    afficher(L);
+    liberer(&L);
+
+    CelluleD c[3] = {{1, NULL, &c[1]}, {2, &c[0], &c[2]}, {3, &c[1], NULL}};
+    CelluleD seul = {7, NULL, NULL};
+    printf("Q6 a) ");
+    afficherAllerRetour(c);
+    printf("\nQ6 b) ");
+    afficherAllerRetour(&seul);
+    printf("\nQ6 c) ");
+    afficherAllerRetour(NULL);
+    printf("(rien)\n");
+
+    Pile P = PileInitialiser(2);
+    if (P.tab == NULL) return 1;
+    int r1 = Empiler(&P, 10), r2 = Empiler(&P, 20), r3 = Empiler(&P, 30);
+    printf("Q9 a) Empiler : %d %d %d, nb_elem = %d\n", r1, r2, r3, P.nb_elem);
+    TypeDonnee x;
+    Depiler(&P, &x);
+    Depiler(&P, &x); /* x = 10, la pile est vide */
+    int r4 = Depiler(&P, &x);
+    printf("      Depiler sur pile vide : %d, x = %d (inchange)\n", r4, x);
+    free(P.tab);
+
+    char cases[5] = {'.', '.', '.', '.', '.'};
+    File F = {5, 0, 4, cases};
+    char y;
+    printf("Q10 :\n");
+    etat("Enfiler A", Enfiler(&F, 'A'), F);
+    etat("Enfiler B", Enfiler(&F, 'B'), F);
+    etat("Enfiler C", Enfiler(&F, 'C'), F);
+    int r = Defiler(&F, &y);
+    printf("(defile %c) ", y);
+    etat("Defiler", r, F);
+    etat("Enfiler D", Enfiler(&F, 'D'), F);
+    etat("Enfiler E", Enfiler(&F, 'E'), F);
+    etat("Enfiler F", Enfiler(&F, 'F'), F);
+    return 0;
+}
+```
+
+```text
+Q4 : 6 2 9 4 
+Q6 a) 1 2 3 3 2 1 
+Q6 b) 7 7 
+Q6 c) (rien)
+Q9 a) Empiler : 0 0 1, nb_elem = 2
+      Depiler sur pile vide : 1, x = 10 (inchange)
+Q10 :
+Enfiler A  -> 0  tete=0 queue=0  [ A . . . . ]
+Enfiler B  -> 0  tete=0 queue=1  [ A B . . . ]
+Enfiler C  -> 0  tete=0 queue=2  [ A B C . . ]
+(defile A) Defiler    -> 0  tete=1 queue=2  [ A B C . . ]
+Enfiler D  -> 0  tete=1 queue=3  [ A B C D . ]
+Enfiler E  -> 0  tete=1 queue=4  [ A B C D E ]
+Enfiler F  -> 1  tete=1 queue=4  [ A B C D E ]
+```
+
+<h2 id="tickets">Partie B — La file des tickets en attente</h2>
+
+- `longueur` et `somme` : un parcours qui ne modifie rien (paramètre `const`).
+- `copier` : un seul parcours en gardant l'adresse de la **dernière** cellule copiée (pas de `insererEnQueue` dans la boucle, qui donnerait $O(n^2)$, question A3) ; si un `malloc` échoue, `liberer` détruit la copie partielle et on renvoie `NULL`.
+- `supprimerToutes` : on retire d'abord les occurrences **en tête** (la tête change), puis on avance avec `prec` en regardant `prec->suivant` : on n'avance pas après une suppression, pour traiter deux occurrences consécutives.
+- `insererTrie` : si `x` va en tête (liste vide ou `x <= L->donnee`), c'est `insererTete` ; sinon on s'arrête sur la dernière cellule de valeur `< x` et on insère après elle. Si `malloc` échoue, `L` est renvoyée inchangée.
+
+```c
+/* TP3, partie B : la file des tickets en attente (liste simplement chainee) */
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef int TypeDonnee;
+
+typedef struct Cell {
+    TypeDonnee donnee;
+    struct Cell *suivant;
+} TypeCellule;
+
+/* ---- Fournies (cours Listes) ---- */
+TypeCellule *insererTete(TypeCellule *L, TypeDonnee x) {
+    TypeCellule *nouveau = malloc(sizeof(TypeCellule));
+    if (nouveau == NULL) return L;
+    nouveau->donnee = x;
+    nouveau->suivant = L;
+    return nouveau;
+}
+
+TypeCellule *insererEnQueue(TypeCellule *L, TypeDonnee x) {
+    TypeCellule *p, *nouveau = malloc(sizeof(TypeCellule));
+    if (nouveau == NULL) return L;
+    nouveau->donnee = x;
+    nouveau->suivant = NULL;
+    if (L == NULL) return nouveau;
+    for (p = L; p->suivant != NULL; p = p->suivant) { }
+    p->suivant = nouveau;
+    return L;
+}
+
+void afficher(const TypeCellule *L) {
+    for (const TypeCellule *p = L; p != NULL; p = p->suivant)
+        printf("%d ", p->donnee);
+    printf("\n");
+}
+
+void liberer(TypeCellule **pL) {
+    TypeCellule *p;
+    while (*pL != NULL) {
+        p = *pL;
+        *pL = (*pL)->suivant;
+        free(p);
+    }
+}
+
+/* ---- 1. Compter les tickets et controler le lot ---- */
+int longueur(const TypeCellule *L) {
+    int n = 0;
+    for (; L != NULL; L = L->suivant)
+        n++;
+    return n;
+}
+
+long somme(const TypeCellule *L) {
+    long s = 0;
+    for (; L != NULL; L = L->suivant)
+        s += L->donnee;
+    return s;
+}
+
+/* ---- 2. Sauvegarder la file : un seul parcours, on garde l'adresse de la derniere copie ---- */
+TypeCellule *copier(const TypeCellule *L) {
+    TypeCellule *tete = NULL, *dernier = NULL;
+    for (; L != NULL; L = L->suivant) {
+        TypeCellule *nouveau = malloc(sizeof(TypeCellule));
+        if (nouveau == NULL) {
+            liberer(&tete);
+            return NULL;
+        }
+        nouveau->donnee = L->donnee;
+        nouveau->suivant = NULL;
+        if (dernier == NULL)
+            tete = nouveau;
+        else
+            dernier->suivant = nouveau;
+        dernier = nouveau;
+    }
+    return tete;
+}
+
+/* ---- 3. Retirer toutes les occurrences de x ---- */
+TypeCellule *supprimerToutes(TypeCellule *L, TypeDonnee x) {
+    TypeCellule *p;
+    while (L != NULL && L->donnee == x) { /* occurrences en tete : la tete change */
+        p = L;
+        L = L->suivant;
+        free(p);
+    }
+    if (L == NULL) return NULL;
+    TypeCellule *prec = L; /* prec->donnee != x */
+    while (prec->suivant != NULL) {
+        if (prec->suivant->donnee == x) {
+            p = prec->suivant;
+            prec->suivant = p->suivant;
+            free(p);
+        } else {
+            prec = prec->suivant;
+        }
+    }
+    return L;
+}
+
+/* ---- 4. Inserer x dans une liste triee par ordre croissant ---- */
+TypeCellule *insererTrie(TypeCellule *L, TypeDonnee x) {
+    if (L == NULL || x <= L->donnee)
+        return insererTete(L, x); /* L inchangee si malloc echoue */
+    TypeCellule *prec = L;
+    while (prec->suivant != NULL && prec->suivant->donnee < x)
+        prec = prec->suivant;
+    TypeCellule *nouveau = malloc(sizeof(TypeCellule));
+    if (nouveau == NULL) return L;
+    nouveau->donnee = x;
+    nouveau->suivant = prec->suivant;
+    prec->suivant = nouveau;
+    return L;
+}
+
+/* ---- Tests (exemples de l'enonce) ---- */
+static TypeCellule *construire(const TypeDonnee *t, int n) {
+    TypeCellule *L = NULL;
+    for (int i = n - 1; i >= 0; i--)
+        L = insererTete(L, t[i]);
+    return L;
+}
+
+static int egale(const TypeCellule *L, const TypeDonnee *t, int n) {
+    for (int i = 0; i < n; i++, L = L->suivant)
+        if (L == NULL || L->donnee != t[i]) return 0;
+    return L == NULL;
+}
+
+int main(void) {
+    TypeCellule *L = construire((TypeDonnee[]){4, 8, 15}, 3);
+    printf("4->8->15 : longueur = %d, somme = %ld\n", longueur(L), somme(L));
+    assert(longueur(L) == 3 && somme(L) == 27);
+    assert(longueur(NULL) == 0 && somme(NULL) == 0);
+
+    TypeCellule *C = copier(L);
+    C->donnee = 99; /* la copie est independante */
+    printf("copie modifiee : ");
+    afficher(C);
+    printf("originale      : ");
+    afficher(L);
+    assert(egale(L, (TypeDonnee[]){4, 8, 15}, 3) && C != L && copier(NULL) == NULL);
+    liberer(&C);
+    liberer(&L);
+
+    L = construire((TypeDonnee[]){2, 2, 1, 2, 3, 2}, 6);
+    L = supprimerToutes(L, 2);
+    printf("supprimerToutes(2->2->1->2->3->2, 2) : ");
+    afficher(L);
+    assert(egale(L, (TypeDonnee[]){1, 3}, 2));
+    liberer(&L);
+    L = construire((TypeDonnee[]){5, 5, 5}, 3);
+    L = supprimerToutes(L, 5);
+    assert(L == NULL);
+    printf("supprimerToutes(5->5->5, 5) : liste vide\n");
+
+    L = construire((TypeDonnee[]){1, 3, 5, 8}, 4);
+    L = insererTrie(L, 4);
+    L = insererTrie(L, 0);
+    L = insererTrie(L, 9);
+    printf("insererTrie 4, 0, 9 dans 1->3->5->8 : ");
+    afficher(L);
+    assert(egale(L, (TypeDonnee[]){0, 1, 3, 4, 5, 8, 9}, 7));
+    liberer(&L);
+    L = insererTrie(NULL, 7);
+    assert(egale(L, (TypeDonnee[]){7}, 1));
+    liberer(&L);
+    printf("Tous les tests passent.\n");
+    return 0;
+}
+```
+
+```text
+4->8->15 : longueur = 3, somme = 27
+copie modifiee : 99 8 15 
+originale      : 4 8 15 
+supprimerToutes(2->2->1->2->3->2, 2) : 1 3 
+supprimerToutes(5->5->5, 5) : liste vide
+insererTrie 4, 0, 9 dans 1->3->5->8 : 0 1 3 4 5 8 9 
+Tous les tests passent.
+```
+
+<h2 id="historique">Partie B — L'historique des tickets traités</h2>
+
+- `insererApres` : les quatre affectations du cours p. 24, avec `precedent = p` et `suivant = p->suivant` ; la troisième (`suivant->precedent = nouveau`) n'est faite que si `p` n'est pas la dernière cellule. On relie `p->suivant` **en dernier**, après avoir lu l'ancien suivant.
+- `supprimerDerniere` : on va jusqu'à la dernière cellule, puis on remonte par `precedent` jusqu'à la première valeur égale à `x` rencontrée, qui est la dernière occurrence. On recoud les deux voisins (la tête change si la cellule n'a pas de précédent).
+- Les tests vérifient chaque liste dans **les deux sens**.
+
+```c
+/* TP3, partie B : l'historique des tickets traites (liste doublement chainee) */
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef int TypeDonnee;
+
+typedef struct Cell {
+    TypeDonnee donnee;
+    struct Cell *precedent;
+    struct Cell *suivant;
+} TypeCellule;
+
+/* ---- Fournies (adaptation du cours Listes p. 20-21) ---- */
+TypeCellule *insererQueueDouble(TypeCellule *L, TypeDonnee x) {
+    TypeCellule *p, *nouveau = malloc(sizeof(TypeCellule));
+    if (nouveau == NULL) return L;
+    nouveau->donnee = x;
+    nouveau->suivant = NULL;
+    nouveau->precedent = NULL;
+    if (L == NULL) return nouveau;
+    for (p = L; p->suivant != NULL; p = p->suivant) { }
+    p->suivant = nouveau;
+    nouveau->precedent = p;
+    return L;
+}
+
+void libererDouble(TypeCellule **pL) {
+    TypeCellule *p;
+    while (*pL != NULL) {
+        p = *pL;
+        *pL = (*pL)->suivant;
+        free(p);
+    }
+}
+
+/* ---- 1. Rajouter un ticket oublie juste apres p ---- */
+int insererApres(TypeCellule *p, TypeDonnee x) {
+    if (p == NULL) return 1;
+    TypeCellule *nouveau = malloc(sizeof(TypeCellule));
+    if (nouveau == NULL) return 1;
+    nouveau->donnee = x;
+    nouveau->precedent = p;              /* les quatre affectations du cours p. 24 */
+    nouveau->suivant = p->suivant;
+    if (p->suivant != NULL)              /* p est la derniere cellule : pas de suivant a relier */
+        p->suivant->precedent = nouveau;
+    p->suivant = nouveau;
+    return 0;
+}
+
+/* ---- 2. Supprimer la derniere occurrence de x (aller a la fin puis remonter) ---- */
+TypeCellule *supprimerDerniere(TypeCellule *L, TypeDonnee x) {
+    if (L == NULL) return NULL;
+    TypeCellule *p = L;
+    while (p->suivant != NULL)
+        p = p->suivant;
+    while (p != NULL && p->donnee != x)
+        p = p->precedent;
+    if (p == NULL) return L; /* x absent */
+    if (p->precedent != NULL)
+        p->precedent->suivant = p->suivant;
+    else
+        L = p->suivant;
+    if (p->suivant != NULL)
+        p->suivant->precedent = p->precedent;
+    free(p);
+    return L;
+}
+
+/* ---- Tests : la liste est verifiee dans les deux sens ---- */
+static TypeCellule *construire(const TypeDonnee *t, int n) {
+    TypeCellule *L = NULL;
+    for (int i = 0; i < n; i++)
+        L = insererQueueDouble(L, t[i]);
+    return L;
+}
+
+static int egale(const TypeCellule *L, const TypeDonnee *t, int n) {
+    const TypeCellule *dernier = NULL;
+    if (L != NULL && L->precedent != NULL) return 0;
+    for (int i = 0; i < n; i++, L = L->suivant) {
+        if (L == NULL || L->donnee != t[i]) return 0;
+        dernier = L;
+    }
+    if (L != NULL) return 0;
+    for (int i = n - 1; i >= 0; i--, dernier = dernier->precedent)
+        if (dernier == NULL || dernier->donnee != t[i]) return 0;
+    return dernier == NULL;
+}
+
+static void afficher2(const TypeCellule *L) {
+    for (; L != NULL; L = L->suivant)
+        printf("%d%s", L->donnee, L->suivant ? " <-> " : "");
+    printf("\n");
+}
+
+int main(void) {
+    TypeCellule *L = construire((TypeDonnee[]){1, 2, 4}, 3);
+    assert(insererApres(L->suivant, 3) == 0);         /* au milieu */
+    assert(insererApres(L->suivant->suivant->suivant, 5) == 0); /* apres la derniere */
+    assert(insererApres(NULL, 9) == 1);
+    printf("insererApres : ");
+    afficher2(L);
+    assert(egale(L, (TypeDonnee[]){1, 2, 3, 4, 5}, 5));
+    libererDouble(&L);
+
+    L = construire((TypeDonnee[]){1, 2, 3, 2, 4}, 5);
+    L = supprimerDerniere(L, 2);
+    printf("supprimerDerniere(1<->2<->3<->2<->4, 2) : ");
+    afficher2(L);
+    assert(egale(L, (TypeDonnee[]){1, 2, 3, 4}, 4));
+    L = supprimerDerniere(L, 1);                      /* en tete */
+    L = supprimerDerniere(L, 4);                      /* en queue */
+    L = supprimerDerniere(L, 8);                      /* absent */
+    assert(egale(L, (TypeDonnee[]){2, 3}, 2));
+    libererDouble(&L);
+
+    L = construire((TypeDonnee[]){7}, 1);
+    L = supprimerDerniere(L, 7);
+    assert(L == NULL);
+    printf("supprimerDerniere(7, 7) : liste vide\n");
+    printf("Tous les tests passent.\n");
+    return 0;
+}
+```
+
+```text
+insererApres : 1 <-> 2 <-> 3 <-> 4 <-> 5
+supprimerDerniere(1<->2<->3<->2<->4, 2) : 1 <-> 2 <-> 3 <-> 4
+supprimerDerniere(7, 7) : liste vide
+Tous les tests passent.
+```
+
+<h2 id="bac">Partie B — Le bac des tickets mis de côté (pile chaînée)</h2>
+
+La pile est un pointeur sur la cellule du sommet : `Initialiser` renvoie `NULL`, `EstVide` teste `P == NULL`, `AccederSommet` lit `P->donnee` sans rien libérer, `Vider` libère toutes les cellules en passant par `*pP` (la pile de l'appelant redevient `NULL`).
+
+```c
+/* TP3, partie B : le bac des tickets mis de cote (pile par liste chainee) */
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef int TypeDonnee;
+
+typedef struct Cell {
+    TypeDonnee donnee;
+    struct Cell *suivant;
+} TypeCellule;
+
+typedef TypeCellule *Pile;
+
+/* ---- A ecrire ---- */
+Pile Initialiser(void) { return NULL; }
+
+int EstVide(Pile P) { return P == NULL; } /* ecrite en premier : Depiler l'utilise */
+
+int AccederSommet(Pile P, TypeDonnee *x) {
+    if (EstVide(P)) return 1;
+    *x = P->donnee;
+    return 0;
+}
+
+void Vider(Pile *pP) {
+    TypeCellule *q;
+    while (*pP != NULL) {
+        q = *pP;
+        *pP = (*pP)->suivant;
+        free(q);
+    }
+}
+
+/* ---- Fournies (cours Piles/Files) ---- */
+int Empiler(Pile *pP, TypeDonnee x) {
+    TypeCellule *q = malloc(sizeof(TypeCellule));
+    if (q == NULL) return 1;
+    q->donnee = x;
+    q->suivant = *pP;
+    *pP = q;
+    return 0;
+}
+
+int Depiler(Pile *pP, TypeDonnee *x) {
+    TypeCellule *q;
+    if (EstVide(*pP)) return 1;
+    *x = (*pP)->donnee;
+    q = *pP;
+    *pP = (*pP)->suivant;
+    free(q);
+    return 0;
+}
+
+int main(void) {
+    Pile bac = Initialiser();
+    TypeDonnee x = -1;
+    assert(EstVide(bac) && AccederSommet(bac, &x) == 1 && x == -1);
+    assert(Empiler(&bac, 12) == 0 && Empiler(&bac, 17) == 0 && Empiler(&bac, 21) == 0);
+    assert(AccederSommet(bac, &x) == 0 && x == 21);
+    assert(Depiler(&bac, &x) == 0 && x == 21);   /* on reprend le dernier mis de cote */
+    assert(AccederSommet(bac, &x) == 0 && x == 17);
+    printf("sommet apres un Depiler : %d\n", x);
+    Vider(&bac);
+    assert(EstVide(bac) && Depiler(&bac, &x) == 1);
+    printf("Vider : bac vide\nTous les tests passent.\n");
+    return 0;
+}
+```
+
+```text
+sommet apres un Depiler : 17
+Vider : bac vide
+Tous les tests passent.
+```
+
+<h2 id="envers">Partie B — Relire à l'envers et contrôler les remarques (pile par tableau)</h2>
+
+- `inverserAvecPile` : pile de capacité `n`, on empile `t[0..n-1]` puis on dépile dans `t[0], t[1], ...` ; le premier dépilé est le dernier empilé. Aucun `Empiler` ne peut échouer (capacité `n`). Si la pile n'a pas pu être créée, `t` n'a pas été touché.
+- `verifierParentheses` : on empile chaque ouvrant ; un fermant doit dépiler l'ouvrant **correspondant** ; à la fin la pile doit être vide (cas `(()`). Un fermant sur pile vide (cas `())` et `)(`) est une erreur. La capacité `strlen(s) + 1` suffit (et évite `malloc(0)` pour la chaîne vide). On n'oublie pas `Detruire`.
+
+```c
+/* TP3, partie B : inverser les tickets et controler les remarques (pile par tableau) */
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+typedef int TypeDonnee;
+
+/* ---- Fournie (cours Piles/Files p. 8-12) ---- */
+typedef struct {
+    int nb_elem;
+    int nb_elem_max;
+    TypeDonnee *tab;
+} Pile;
+
+Pile Initialiser(int capacite) {
+    Pile P;
+    P.nb_elem = 0;
+    P.nb_elem_max = capacite;
+    P.tab = malloc(capacite * sizeof(TypeDonnee));
+    return P;
+}
+int EstVide(Pile P) { return P.nb_elem == 0; }
+int EstPleine(Pile P) { return P.nb_elem >= P.nb_elem_max; }
+int Empiler(Pile *pP, TypeDonnee x) {
+    if (EstPleine(*pP)) return 1;
+    pP->tab[pP->nb_elem] = x;
+    pP->nb_elem++;
+    return 0;
+}
+int Depiler(Pile *pP, TypeDonnee *x) {
+    if (EstVide(*pP)) return 1;
+    *x = pP->tab[pP->nb_elem - 1];
+    pP->nb_elem--;
+    return 0;
+}
+void Detruire(Pile *pP) {
+    free(pP->tab);
+    pP->tab = NULL;
+    pP->nb_elem = 0;
+    pP->nb_elem_max = 0;
+}
+
+/* ---- 2. Relire les tickets a l'envers ---- */
+int inverserAvecPile(TypeDonnee *t, int n) {
+    if (n <= 0) return 0; /* rien a inverser (et evite malloc(0)) */
+    Pile P = Initialiser(n);
+    if (P.tab == NULL) return 1; /* t reste inchange */
+    for (int i = 0; i < n; i++)
+        Empiler(&P, t[i]); /* capacite n : ne peut pas echouer */
+    for (int i = 0; i < n; i++)
+        Depiler(&P, &t[i]);
+    Detruire(&P);
+    return 0;
+}
+
+/* ---- 3. Controler une remarque : (, [ et { bien refermes ---- */
+int verifierParentheses(const char *s) {
+    Pile P = Initialiser((int)strlen(s) + 1); /* au plus strlen(s) ouvrants empiles */
+    if (P.tab == NULL) return -1;
+    int ok = 1;
+    for (; *s != '\0' && ok; s++) {
+        TypeDonnee o;
+        switch (*s) {
+        case '(': case '[': case '{':
+            Empiler(&P, *s);
+            break;
+        case ')': ok = Depiler(&P, &o) == 0 && o == '('; break;
+        case ']': ok = Depiler(&P, &o) == 0 && o == '['; break;
+        case '}': ok = Depiler(&P, &o) == 0 && o == '{'; break;
+        default: break; /* autres caracteres ignores */
+        }
+    }
+    ok = ok && EstVide(P); /* un ouvrant non referme est une erreur */
+    Detruire(&P);
+    return ok;
+}
+
+int main(void) {
+    TypeDonnee t[] = {1, 2, 3, 4};
+    assert(inverserAvecPile(t, 4) == 0);
+    printf("inverserAvecPile : {%d,%d,%d,%d}\n", t[0], t[1], t[2], t[3]);
+    assert(t[0] == 4 && t[1] == 3 && t[2] == 2 && t[3] == 1);
+    assert(inverserAvecPile(t, 0) == 0);
+
+    const char *s[] = {"(a+b)*[c-{d}]", "([)]", "(()", "())", ")(", "",
+                       "retard (justifie [certificat])"};
+    const int attendu[] = {1, 0, 0, 0, 0, 1, 1};
+    for (int i = 0; i < 7; i++) {
+        int r = verifierParentheses(s[i]);
+        printf("%-32s %d\n", s[i][0] ? s[i] : "(chaine vide)", r);
+        assert(r == attendu[i]);
+    }
+    printf("Tous les tests passent.\n");
+    return 0;
+}
+```
+
+```text
+inverserAvecPile : {4,3,2,1}
+(a+b)*[c-{d}]                    1
+([)]                             0
+(()                              0
+())                              0
+)(                               0
+(chaine vide)                    1
+retard (justifie [certificat])   1
+Tous les tests passent.
+```
+
+<h2 id="salle">Partie B — La salle d'attente à places limitées (file circulaire)</h2>
+
+- `Initialiser(capacite)` alloue `capacite + 1` cases avec `indice_tete = 0` et `indice_queue = nb_elem_max - 1` (comme à la question A10) ; si `capacite <= 0` ou si `malloc` échoue, on renvoie l'état « sans tableau » `{0, 0, -1, NULL}`.
+- `EstVide` et `EstPleine` testent d'abord `nb_elem_max == 0` : sans tableau la file est à la fois vide et pleine, et on évite un **modulo par zéro**. `Enfiler` et `Defiler` renvoient donc `1` sans rien toucher.
+- `TailleFile` : $(\text{queue} - \text{tete} + 1 + \text{nb\_elem\_max}) \bmod \text{nb\_elem\_max}$ ; le `+ nb_elem_max` évite un reste négatif quand la queue est repassée devant la tête (en C, `%` d'un négatif est négatif).
+
+```c
+/* TP3, partie B : la salle d'attente a places limitees (file circulaire) */
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef int TypeDonnee;
+
+typedef struct {
+    int nb_elem_max;
+    int indice_tete;
+    int indice_queue;
+    TypeDonnee *tab;
+} File;
+
+/* Convention de la section 3 : une case reste libre, nb_elem_max = capacite + 1.
+   File vide  : indice_queue + 1 == indice_tete (modulo nb_elem_max)
+   File pleine: indice_queue + 2 == indice_tete (modulo nb_elem_max) */
+
+static File sansTableau(void) {
+    File F = {0, 0, -1, NULL};
+    return F;
+}
+
+/* ---- A ecrire ---- */
+File Initialiser(int capacite) {
+    if (capacite <= 0) return sansTableau();
+    File F;
+    F.nb_elem_max = capacite + 1;
+    F.indice_tete = 0;
+    F.indice_queue = F.nb_elem_max - 1; /* queue juste avant la tete : file vide */
+    F.tab = malloc((size_t)F.nb_elem_max * sizeof(TypeDonnee));
+    if (F.tab == NULL) return sansTableau();
+    return F;
+}
+
+int EstVide(File F) {
+    if (F.nb_elem_max == 0) return 1; /* sans tableau : evite le modulo par 0 */
+    return (F.indice_queue + 1) % F.nb_elem_max == F.indice_tete;
+}
+
+int EstPleine(File F) {
+    if (F.nb_elem_max == 0) return 1;
+    return (F.indice_queue + 2) % F.nb_elem_max == F.indice_tete;
+}
+
+int AccederTete(File F, TypeDonnee *x) {
+    if (EstVide(F)) return 1;
+    *x = F.tab[F.indice_tete];
+    return 0;
+}
+
+int TailleFile(File F) {
+    if (F.nb_elem_max == 0) return 0;
+    /* + nb_elem_max : la queue peut etre "derriere" la tete apres un tour */
+    return (F.indice_queue - F.indice_tete + 1 + F.nb_elem_max) % F.nb_elem_max;
+}
+
+void Detruire(File *pF) {
+    free(pF->tab);
+    *pF = sansTableau();
+}
+
+/* ---- Fournies (cours p. 22) ---- */
+int Enfiler(File *pF, TypeDonnee x) {
+    if (EstPleine(*pF)) return 1;
+    pF->indice_queue = (pF->indice_queue + 1) % pF->nb_elem_max;
+    pF->tab[pF->indice_queue] = x;
+    return 0;
+}
+
+int Defiler(File *pF, TypeDonnee *x) {
+    if (EstVide(*pF)) return 1;
+    *x = pF->tab[pF->indice_tete];
+    pF->indice_tete = (pF->indice_tete + 1) % pF->nb_elem_max;
+    return 0;
+}
+
+int main(void) {
+    File F = Initialiser(3);
+    TypeDonnee x;
+    assert(F.tab != NULL && F.nb_elem_max == 4);
+    assert(EstVide(F) && TailleFile(F) == 0 && AccederTete(F, &x) == 1);
+    for (int i = 1; i <= 3; i++)
+        assert(Enfiler(&F, i) == 0);
+    assert(EstPleine(F) && Enfiler(&F, 4) == 1 && TailleFile(F) == 3);
+    printf("Initialiser(3) + Enfiler 1, 2, 3 : pleine, 4e Enfiler -> 1, TailleFile = %d\n",
+           TailleFile(F));
+    assert(Defiler(&F, &x) == 0 && x == 1);
+    assert(Enfiler(&F, 4) == 0);                 /* la place liberee est reutilisee */
+    assert(AccederTete(F, &x) == 0 && x == 2);
+    for (int tour = 0; tour < 10; tour++) {       /* plusieurs tours de l'anneau */
+        assert(Defiler(&F, &x) == 0 && Enfiler(&F, x) == 0 && TailleFile(F) == 3);
+    }
+    AccederTete(F, &x);
+    printf("Apres Defiler + Enfiler 4 et 10 tours : tete = %d, taille = %d\n", x, TailleFile(F));
+    Detruire(&F);
+    assert(F.tab == NULL && EstVide(F) && EstPleine(F));
+
+    File G = Initialiser(0);                      /* salle sans tableau */
+    assert(G.tab == NULL && EstVide(G) && EstPleine(G));
+    assert(Enfiler(&G, 1) == 1 && Defiler(&G, &x) == 1 && TailleFile(G) == 0);
+    printf("Initialiser(0) : vide et pleine, Enfiler/Defiler -> 1\nTous les tests passent.\n");
+    return 0;
+}
+```
+
+```text
+Initialiser(3) + Enfiler 1, 2, 3 : pleine, 4e Enfiler -> 1, TailleFile = 3
+Apres Defiler + Enfiler 4 et 10 tours : tete = 3, taille = 3
+Initialiser(0) : vide et pleine, Enfiler/Defiler -> 1
+Tous les tests passent.
+```
+
+<h2 id="guichet">Partie B — Ouverture, service et bilan du guichet (file chaînée)</h2>
+
+- `Vider` libère toutes les cellules et remet **aussi** `queue` à `NULL` : sinon `queue` resterait un pointeur vers une cellule libérée (« pensez à queue » dans l'énoncé).
+- `enfilerTous` enfile `t[0..n-1]` ; au premier échec, `Vider` puis `return 1`.
+- `simulerGuichet` défile tous les clients ; `fin_prec` (date de libération du guichet, 0 au départ) donne `debut = max(date_arrivee, fin_prec)`. `attente_totale` est un `long` (somme de nombreux `int`).
+
+```c
+/* TP3, partie B : ouverture, service et bilan du guichet (file chainee de clients) */
+#include <assert.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct {
+    int numero;
+    int date_arrivee;
+    int duree;
+} Client;
+
+typedef Client TypeDonnee;
+
+typedef struct Cell {
+    TypeDonnee donnee;
+    struct Cell *suivant;
+} TypeCellule;
+
+typedef struct {
+    TypeCellule *tete;
+    TypeCellule *queue;
+} File;
+
+typedef struct {
+    int nb_clients;
+    int date_fin;
+    long attente_totale;
+    int attente_max;
+} Bilan;
+
+/* ---- Fournies (cours Piles/Files) ---- */
+File Initialiser(void) {
+    File F;
+    F.tete = NULL;
+    F.queue = NULL;
+    return F;
+}
+int EstVide(File F) { return F.tete == NULL; }
+int AccederTete(File F, TypeDonnee *x) {
+    if (EstVide(F)) return 1;
+    *x = F.tete->donnee;
+    return 0;
+}
+int Enfiler(File *pF, TypeDonnee x) {
+    TypeCellule *q = malloc(sizeof(TypeCellule));
+    if (q == NULL) return 1;
+    q->donnee = x;
+    q->suivant = NULL;
+    if (pF->tete == NULL)
+        pF->tete = pF->queue = q;
+    else {
+        pF->queue->suivant = q;
+        pF->queue = q;
+    }
+    return 0;
+}
+int Defiler(File *pF, TypeDonnee *x) {
+    TypeCellule *p;
+    if (EstVide(*pF)) return 1;
+    *x = pF->tete->donnee;
+    p = pF->tete;
+    pF->tete = pF->tete->suivant;
+    free(p);
+    if (pF->tete == NULL) pF->queue = NULL;
+    return 0;
+}
+
+/* ---- 1. Fermer le guichet ---- */
+void Vider(File *pF) {
+    TypeCellule *p;
+    while (pF->tete != NULL) {
+        p = pF->tete;
+        pF->tete = p->suivant;
+        free(p);
+    }
+    pF->queue = NULL; /* sinon queue pointe sur une cellule liberee */
+}
+
+/* ---- 2. Ouvrir le guichet ---- */
+int enfilerTous(File *pF, const Client *t, int n) {
+    for (int i = 0; i < n; i++) {
+        if (Enfiler(pF, t[i]) != 0) {
+            Vider(pF);
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/* ---- 3. Servir les clients et faire le bilan ---- */
+Bilan simulerGuichet(File *pF, int afficher) {
+    Bilan b = {0, 0, 0, 0};
+    Client c;
+    int fin_prec = 0; /* le guichet est libre a la date 0 */
+    while (Defiler(pF, &c) == 0) {
+        int debut = c.date_arrivee > fin_prec ? c.date_arrivee : fin_prec;
+        int fin = debut + c.duree;
+        int attente = debut - c.date_arrivee;
+        if (afficher)
+            printf("Client %d : arrivee=%d debut=%d fin=%d attente=%d\n",
+                   c.numero, c.date_arrivee, debut, fin, attente);
+        b.nb_clients++;
+        b.attente_totale += attente;
+        if (attente > b.attente_max) b.attente_max = attente;
+        b.date_fin = fin;
+        fin_prec = fin;
+    }
+    return b;
+}
+
+int main(void) {
+    const Client jour[] = {{1, 0, 5}, {2, 2, 3}, {3, 4, 2}, {4, 15, 4}};
+    File F = Initialiser();
+    assert(enfilerTous(&F, jour, 4) == 0);
+    Bilan b = simulerGuichet(&F, 1);
+    printf("Bilan : %d clients, date_fin = %d, attente_totale = %ld "
+           "(soit une attente moyenne de %.2f), attente_max = %d\n",
+           b.nb_clients, b.date_fin, b.attente_totale,
+           (double)b.attente_totale / b.nb_clients, b.attente_max);
+    assert(b.nb_clients == 4 && b.date_fin == 19 && b.attente_totale == 7 && b.attente_max == 4);
+    assert(EstVide(F));
+
+    Bilan vide = simulerGuichet(&F, 1);           /* aucun client */
+    assert(vide.nb_clients == 0 && vide.date_fin == 0);
+
+    assert(enfilerTous(&F, jour, 4) == 0);        /* fermeture avec clients en attente */
+    Vider(&F);
+    assert(F.tete == NULL && F.queue == NULL);
+    assert(Enfiler(&F, jour[0]) == 0);            /* file reutilisable le lendemain */
+    Vider(&F);
+    printf("Tous les tests passent.\n");
+    return 0;
+}
+```
+
+```text
+Client 1 : arrivee=0 debut=0 fin=5 attente=0
+Client 2 : arrivee=2 debut=5 fin=8 attente=3
+Client 3 : arrivee=4 debut=8 fin=10 attente=4
+Client 4 : arrivee=15 debut=15 fin=19 attente=0
+Bilan : 4 clients, date_fin = 19, attente_totale = 7 (soit une attente moyenne de 1.75), attente_max = 4
+Tous les tests passent.
+```
+
+Le jeu d'essai de l'énoncé donne exactement la sortie attendue : 4 clients, `date_fin = 19`, `attente_totale = 7` (moyenne $7/4 = 1{,}75$), `attente_max = 4` ; le client 4 arrive à 15 alors que le guichet est libre depuis 10 : il n'attend pas (le guichet est inactif de 10 à 15).
+
+<Lacune>
+La convention « section 3 » de la file circulaire (tests de file vide et pleine) n'est pas écrite dans le cours : seuls `Enfiler` et `Defiler` y figurent. Les tests utilisés ici en sont déduits (une case libre, `nb_elem_max = capacite + 1`, départ `indice_tete = 0`, `indice_queue = 4` pour 5 cases, comme à la question A10). Le type `Bilan` n'est pas défini dans l'énoncé : ses champs sont des `int`, sauf `attente_totale` (`long`).
+</Lacune>

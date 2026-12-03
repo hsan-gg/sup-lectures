@@ -1,0 +1,181 @@
+export const metadata = {
+  title: "Ch. 7 — Les fichiers",
+  description: "Fichiers texte et binaires en C : fopen, fclose, fprintf, fscanf, fgets, fgetc, fputc, feof, fwrite, fread ; programmes compilés et exécutés.",
+};
+
+# Chapitre 7 — Les fichiers
+
+<p className="sub">Chapitre « Gestion des fichiers » du support d'Atelier C (dossier de S. Gharbi ; l'année du support n'est pas indiquée). Les trois programmes ci-dessous sont compilés avec `-Wall -Wextra -pedantic` et exécutés avec `-fsanitize=address,undefined`. Mise en pratique : <a href="/c/tp2">TP2 sur les fichiers</a>.</p>
+
+<h2 id="principe">1. Principe</h2>
+
+Un programme lit ses données et sauvegarde ses résultats dans des <b>fichiers</b>. On y accède par un pointeur de type `FILE *` (un <b>flot</b>), obtenu par `fopen` et rendu par `fclose`. Deux familles :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Type</th><th>Contenu</th><th>Ouverture</th><th>Lecture et écriture</th></tr>
+</thead>
+<tbody>
+<tr><td>Texte</td><td>suite de caractères (ASCII)</td><td>`"r"`, `"w"`, `"a"`</td><td>`fgetc`, `fgets`, `fscanf`, `fputc`, `fputs`, `fprintf`</td></tr>
+<tr><td>Binaire</td><td>suite d'octets, copie directe de la mémoire (plus compact)</td><td>`"rb"`, `"wb"`, `"ab"`</td><td>`fread`, `fwrite`</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Def titre="Modes d'ouverture">
+
+`"r"` : lecture, le fichier doit exister. `"w"` : écriture, le fichier est <b>créé ou écrasé</b>. `"a"` : écriture à la fin d'un fichier existant (créé s'il n'existe pas). `fopen` renvoie `NULL` en cas d'échec : il faut toujours le tester, puis toujours appeler `fclose` pour libérer le flot et vider les tampons.
+
+</Def>
+
+Le nom du fichier est cherché dans le répertoire de travail (celui d'où l'exécutable est lancé) ; un chemin absolu peut être donné, avec des `/` même sous Windows.
+
+<h2 id="texte">2. Fichiers texte</h2>
+
+Les fonctions ressemblent à celles de l'entrée-sortie standard, avec le flot en plus : `fprintf(f, format, ...)` comme `printf`, `fscanf(f, format, ...)` comme `scanf`. `fscanf` s'arrête à un espace, une tabulation ou un retour à la ligne : pour lire une ligne entière avec ses espaces, on utilise `fgets(s, taille, f)`.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    FILE *f = fopen("notes.txt", "w");          /* "w" : crée ou écrase */
+    if (f == NULL) { perror("notes.txt"); return 1; }
+    fprintf(f, "%s %d\n", "alice", 15);
+    fputs("bob 12\n", f);
+    fputc('c', f); fputs("lara 17\n", f);
+    fclose(f);
+
+    f = fopen("notes.txt", "a");                /* "a" : ajoute à la fin */
+    if (f == NULL) { perror("notes.txt"); return 1; }
+    fprintf(f, "denis %d\n", 9);
+    fclose(f);
+
+    f = fopen("notes.txt", "r");
+    if (f == NULL) { perror("notes.txt"); return 1; }
+    char nom[32];
+    int note, n = 0, somme = 0;
+    while (fscanf(f, "%31s %d", nom, &note) == 2) {   /* teste le nombre de champs lus */
+        printf("%s : %d\n", nom, note);
+        somme += note; n++;
+    }
+    fclose(f);
+    printf("moyenne = %.2f\n", (double)somme / n);
+    return 0;
+}
+```
+
+Sortie :
+
+```text
+alice : 15
+bob : 12
+clara : 17
+denis : 9
+moyenne = 13.25
+```
+
+`fscanf` renvoie le <b>nombre de champs lus</b> : la boucle s'arrête proprement à la fin du fichier ou à une ligne mal formée.
+
+<h2 id="feof">3. Fin de fichier</h2>
+
+<Piege>
+
+`feof(f)` ne devient vraie qu'<b>après</b> une lecture qui a échoué. La boucle `while (!feof(f)) { fscanf(...); }` du support traite donc une fois de trop : sur un fichier contenant `10 20 30`, elle fait quatre tours et répète la dernière valeur. Il faut tester la valeur de retour de la lecture (`fscanf` égal au nombre de champs attendus, `fgets` différent de `NULL`, `fgetc` différent de `EOF`).
+
+</Piege>
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    FILE *f = fopen("nombres.txt", "w");
+    if (f == NULL) { perror("nombres.txt"); return 1; }
+    fprintf(f, "10 20 30\n");
+    fclose(f);
+
+    int x, lus = 0;
+    f = fopen("nombres.txt", "r");
+    if (f == NULL) { perror("nombres.txt"); return 1; }
+    while (!feof(f)) {              /* piège : feof n'est vrai qu'après une lecture ratée */
+        fscanf(f, "%d", &x);
+        printf("while(!feof) : x = %d\n", x);
+        lus++;
+    }
+    fclose(f);
+    printf("%d tours pour 3 nombres\n", lus);
+
+    f = fopen("nombres.txt", "r");
+    if (f == NULL) { perror("nombres.txt"); return 1; }
+    lus = 0;
+    while (fscanf(f, "%d", &x) == 1) lus++;   /* bonne forme : tester la valeur de retour */
+    fclose(f);
+    printf("%d tours avec le test de fscanf\n", lus);
+    return 0;
+}
+```
+
+Sortie :
+
+```text
+while(!feof) : x = 10
+while(!feof) : x = 20
+while(!feof) : x = 30
+while(!feof) : x = 30
+4 tours pour 3 nombres
+3 tours avec le test de fscanf
+```
+
+<h2 id="binaire">4. Fichiers binaires</h2>
+
+`fwrite(adresse, taille_element, nombre, f)` écrit un bloc en un seul appel ; `fread` le relit et renvoie le <b>nombre d'éléments lus</b>. Ici cinq `float` occupent $5\times 4 = 20$ octets, contre une trentaine de caractères en texte. `fseek` et `ftell` permettent de se déplacer dans le fichier et de connaître sa taille.
+
+```c
+#include <stdio.h>
+
+#define DIM 5
+
+int main(void)
+{
+    float t[DIM] = {1.5f, 2.5f, 3.5f, 4.5f, 5.5f}, u[DIM];
+
+    FILE *f = fopen("mesures.bin", "wb");
+    if (f == NULL) { perror("mesures.bin"); return 1; }
+    if (fwrite(t, sizeof(float), DIM, f) != DIM) { fclose(f); return 1; }
+    fclose(f);
+
+    f = fopen("mesures.bin", "rb");
+    if (f == NULL) { perror("mesures.bin"); return 1; }
+    size_t lus = fread(u, sizeof(float), DIM, f);   /* nombre d'éléments lus */
+    fseek(f, 0, SEEK_END);
+    printf("%zu éléments lus, fichier de %ld octets\n", lus, ftell(f));
+    fclose(f);
+
+    for (size_t i = 0; i < lus; i++) printf("%.1f ", u[i]);
+    printf("\n");
+    return 0;
+}
+```
+
+Sortie :
+
+```text
+5 éléments lus, fichier de 20 octets
+1.5 2.5 3.5 4.5 5.5
+```
+
+<Lacune>
+
+Le support ne donne ni `fseek` ni `ftell` : ils sont ajoutés ici d'après la bibliothèque standard. Un fichier binaire n'est portable d'une machine à l'autre que si la taille et l'ordre des octets des types sont identiques.
+
+</Lacune>
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/c/cours/7-fichiers.pdf" titre="Support : gestion des fichiers (18 pages)" />
+
+{/* support:fin */}

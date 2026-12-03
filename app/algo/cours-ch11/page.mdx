@@ -5,7 +5,7 @@ export const metadata = {
 
 # Chapitre 11 — Les graphes
 
-<p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1), période 2, chapitre 11. Texte rédigé d'après la version 2024-2025 (diapositives lues par OCR) ; le PDF joint en bas de page est la version 2025-2026 du Drive, plus récente : le texte n'a pas encore été confronté à elle, le PDF fait foi.</p>
+<p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1), période 2, chapitre 11. Texte confronté à la version 2025-2026 du cours (PDF joint en bas de page) : définitions, représentations des graphes non orientés et orientés, parcours BFS et DFS, plus courts chemins par BFS, circuits et numérotation par DFS. La section sur Dijkstra vient de la version 2024-2025 et du TD 10 : le chapitre 2025-2026 n'en parle pas.</p>
 
 <h2 id="arbres-graphes">1. Arbres et graphes</h2>
 
@@ -13,7 +13,7 @@ Un arbre est hiérarchique, acyclique, connecté et orienté, avec un seul chemi
 
 <h2 id="definitions">2. Définitions</h2>
 
-Un graphe $G=(S,A)$ est formé de l'ensemble $S$ des <b>sommets</b> et de l'ensemble $A$ des relations. <b>Orienté :</b> relations = <b>arcs</b> (couples ordonnés) ; <b>non orienté :</b> relations = <b>arêtes</b> (paires), boucles interdites. Si les sommets portent une information, le graphe est <b>étiqueté</b> ; si les arcs (arêtes) portent une valeur, il est <b>valué</b> (pondéré). Si $G$ a $n$ sommets, il est d'<b>ordre</b> $n$.
+Un graphe $G=(S,A)$ est formé de l'ensemble $S$ des <b>sommets</b> et de l'ensemble $A$ des relations. <b>Orienté :</b> relations = <b>arcs</b> (couples ordonnés) ; <b>non orienté :</b> relations = <b>arêtes</b> (paires), boucles interdites. Si les sommets portent une information, le graphe est <b>étiqueté</b> ; si les arcs (arêtes) portent une valeur, il est <b>valué</b> (pondéré). Si $G$ a $n$ sommets, il est d'<b>ordre</b> $n$ ; s'il a $m$ arêtes (ou arcs), il est de <b>taille</b> $m$. Un arc $u=(x,y)$ part de $x$ (extrémité initiale) et arrive en $y$ (extrémité terminale) ; il est <b>incident</b> à $x$ et à $y$ ; l'arc $(x,x)$ est une <b>boucle</b>, possible seulement dans un graphe orienté.
 
 <TableWrap>
 <table>
@@ -29,8 +29,9 @@ Un graphe $G=(S,A)$ est formé de l'ensemble $S$ des <b>sommets</b> et de l'ense
 <tr><td>sommet isolé, pendant</td><td>degré $0$ ; degré $1$</td></tr>
 <tr><td>graphe régulier</td><td>tous les sommets ont le même degré ($k$-régulier)</td></tr>
 <tr><td>graphe partiel, sous-graphe</td><td>on enlève des arêtes ; on enlève des sommets avec leurs arêtes incidentes</td></tr>
-<tr><td>circuit (orienté), cycle (non orienté)</td><td>chemin fermé ; élémentaire si les sommets intermédiaires sont distincts ; sans cycle : acyclique</td></tr>
-<tr><td>graphe simple, connexe, complet, planaire</td><td>au plus une arête entre deux sommets et pas de boucle ; tous les sommets sont joignables ; tous reliés entre eux ; dessinable sans croisement</td></tr>
+<tr><td>chemin, chaîne</td><td>chemin de longueur $k$ de $u$ à $v$ : suite $(u_0,\dots,u_k)$ avec $u_0=u$, $u_k=v$ et $(u_{i-1},u_i)\in A$ ; <b>élémentaire</b> si ses sommets sont distincts ; <b>chaîne</b> : le même objet dans un graphe non orienté</td></tr>
+<tr><td>circuit (orienté), cycle (non orienté)</td><td>circuit : chemin $(u_0,\dots,u_k)$ avec $u_0=u_k$ et au moins un arc (une boucle est un circuit de longueur $1$) ; cycle : chaîne fermée avec $k\ge 3$ ; élémentaire si $u_1,\dots,u_{k-1}$ sont distincts ; sans cycle : acyclique</td></tr>
+<tr><td>graphe simple, multigraphe, connexe, complet, planaire</td><td>au plus une arête entre deux sommets et pas de boucle ; boucle ou arêtes multiples ; tous les sommets sont joignables (sinon : composantes connexes) ; tous reliés entre eux ; dessinable sans croisement</td></tr>
 </tbody>
 </table>
 </TableWrap>
@@ -41,13 +42,38 @@ Un graphe $G=(S,A)$ est formé de l'ensemble $S$ des <b>sommets</b> et de l'ense
 - <b>Matrice d'adjacence</b> (statique) : pour un graphe non orienté non valué, `M[si][sj] = 1` si $\{s_i,s_j\}\in A$, $0$ sinon ; elle est <b>symétrique</b>. Le degré d'un sommet est la somme de sa ligne. Pour un graphe valué, `M[si][sj]` contient la valeur de l'arête et une valeur spéciale ($-1$, $0$ ou $+\infty$) signale l'absence d'arête. Déclaration : `Graphe = enregistrement sommets : tableau[1..max] de TSommet ; voisins : tableau[1..max, 1..max] d'entier`.
 - <b>Listes d'adjacence</b> (dynamique) : liste ordonnée des sommets, et pour chaque sommet la liste de ses voisins (avec la valeur de l'arête pour un graphe valué) ; pour un graphe orienté, la liste des successeurs (listes d'incidence).
 
+<b>Graphes orientés.</b> <b>Matrice d'adjacence</b> : `M[si][sj] = 1` si l'arc $(s_i,s_j)\in A$, $0$ sinon ; elle n'est plus symétrique, une boucle met $1$ sur la diagonale. La somme de la <b>ligne</b> $i$ donne le demi-degré extérieur $d^+(s_i)$ (arcs sortants), la somme de la <b>colonne</b> $i$ le demi-degré intérieur $d^-(s_i)$. <b>Matrice d'incidence</b> (sommets en lignes, arcs en colonnes) : `M[i][j] = +1` si $x_i$ est l'extrémité initiale de $u_j$, $-1$ si $x_i$ est son extrémité terminale, $0$ sinon ; sur la ligne d'un sommet, le nombre de $+1$ donne ses arcs sortants (successeurs) et le nombre de $-1$ ses arcs entrants (prédécesseurs) ; un sommet isolé a une ligne de zéros ; avec des boucles, le cours introduit une valeur de plus ($+2$). Les diapositives appellent l'extrémité initiale « point d'entrée » et l'extrémité terminale « point de sortie », ce qui est le contraire du sens de l'arc : retenir $+1$ au départ de l'arc, $-1$ à son arrivée. <b>Listes d'incidence</b> : liste ordonnée des sommets, chacun pointant sur la liste de ses successeurs (vide si le sommet n'a pas de successeur).
+
+```text
+// graphe non orienté non valué par listes d'adjacence (diapositives 24-25)
+Type Liste = ^Voisin
+     Voisin = Enregistrement
+        id : TSommet
+        suiv : Liste
+     Fin Voisin
+     Graphe = ^Sommet
+     Sommet = Enregistrement
+        id : TSommet
+        suiv : Graphe       // liste des sommets triée par identifiant
+        tete : Liste        // liste des voisins (Nil : sommet isolé)
+     Fin Sommet
+```
+
+Pour un graphe étiqueté et valué, le sommet contient en plus son étiquette et chaque cellule de voisin la `valeur` de l'arête. Opérations, avec les primitives des listes du chapitre 8 (recherche d'une valeur, insertion en tête, en queue ou dans la liste, suppression d'un élément) : <b>ajouter un sommet</b> (vérifier qu'il n'existe pas dans la liste des sommets, l'insérer, créer sa liste de voisins) ; <b>ajouter une arête</b> (chercher ses deux extrémités, puis insérer chacune dans la liste de voisins de l'autre) ; <b>sommet isolé</b> si sa tête de voisins vaut `Nil` ; <b>supprimer une arête</b> (retirer chaque extrémité de la liste de voisins de l'autre) ; <b>supprimer un sommet</b> (le retirer de la liste des sommets et de la liste de voisins de chacun de ses voisins).
+
 Bilan : la représentation statique (matrice) demande beaucoup de mémoire, du temps de test et manque de flexibilité (pas d'augmentation de la dimension) ; les listes offrent flexibilité (insertion, suppression) et mémoire raisonnable.
 
 <h2 id="parcours">4. Parcours</h2>
 
-Visiter tous les sommets accessibles depuis un sommet de départ, en <b>colorant</b> les sommets pour traiter les cycles : <b>blanc</b> (pas encore visité), <b>gris</b> (découvert, en cours d'exploitation), <b>noir</b> (tous ses successeurs ont été visités). Les sommets gris sont stockés dans une structure : une <b>file</b> donne le parcours en <b>largeur</b> (BFS, pas de version récursive) ; une <b>pile</b> donne le parcours en <b>profondeur</b> (DFS), qui s'écrit aussi récursivement. L'arborescence associée garde, pour chaque sommet, son père (le sommet qui l'a colorié en gris). Utilisations : BFS calcule les <b>distances</b> en nombre d'arêtes (plus court chemin dans un graphe non pondéré) ; DFS permet la <b>numérotation</b> des sommets à la fermeture (passage au noir).
+Visiter tous les sommets accessibles depuis un sommet de départ, en <b>colorant</b> les sommets pour traiter les cycles : <b>blanc</b> (pas encore visité), <b>gris</b> (découvert, en cours d'exploitation), <b>noir</b> (tous ses successeurs ont été visités). Les sommets gris sont stockés dans une structure : une <b>file</b> donne le parcours en <b>largeur</b> (BFS, pas de version récursive) ; une <b>pile</b> donne le parcours en <b>profondeur</b> (DFS), qui s'écrit aussi récursivement. L'arborescence associée garde, pour chaque sommet, son père (le sommet qui l'a colorié en gris) dans un tableau $\pi$ : $\pi[s]=\text{null}$ si $s$ est une racine (le sommet de départ, ou un sommet sans chemin depuis lui). Utilisations : BFS calcule les <b>distances</b> en nombre d'arêtes (plus court chemin dans un graphe non pondéré) ; DFS détecte les <b>circuits</b> et permet la <b>numérotation</b> des sommets à la fermeture (passage au noir).
+
+<b>Exemple du cours (BFS).</b> Graphe non orienté sur $a,\dots,i$ d'arêtes $ab, ag, bc, be, bg, cd, cf, ef, eh, fi, gh, hi$, voisins pris dans l'ordre alphabétique. Le BFS depuis $a$ visite `a b g c e h d f i` ; le tableau des pères vaut $\pi=(-,a,b,c,b,c,a,g,h)$ et les distances $\delta(a,\cdot)=0,1,2,3,2,3,1,2,3$. Pour afficher un plus court chemin de $a$ à $i$, on remonte les pères : $i\leftarrow h\leftarrow g\leftarrow a$, soit `a g h i` (longueur $3$). Si $\pi[s_j]=\text{null}$ et $s_j\ne s_0$, $s_j$ n'est pas accessible depuis $s_0$.
+
+<b>Circuits (DFS).</b> Dans un graphe <b>orienté</b>, si l'exploration d'un successeur de $u$ rencontre un sommet <b>gris</b> (encore sur la pile, donc un ancêtre de $u$), il existe un circuit ; un successeur <b>noir</b> ne prouve rien (arc vers un sommet déjà terminé). <b>Numérotation :</b> on numérote les sommets dans l'ordre où ils passent au noir (compteur `cpt`, `num[s0] ← cpt` à la fermeture) ; on relance le parcours depuis chaque sommet encore blanc. Exemple du cours : graphe orienté sur $a,\dots,h$ d'arcs $a\to g,\ b\to a,\ c\to b,\ d\to c,\ d\to e,\ e\to f,\ f\to b,\ f\to c,\ f\to d,\ g\to b,\ g\to h,\ h\to a$, sommets de départ pris dans l'ordre alphabétique : $b=1$, $h=2$, $g=3$, $a=4$, $c=5$, $f=6$, $e=7$, $d=8$.
 
 <h2 id="dijkstra">5. Plus court chemin : Dijkstra</h2>
+
+Cette section vient de la version 2024-2025 du cours et du TD 10 ; le chapitre 11 de 2025-2026 ne la contient pas : il s'arrête aux plus courts chemins en nombre d'arêtes par BFS.
 
 Pour un graphe muni d'un coût $A\to\mathbb{R}$, le coût d'un chemin est la somme des coûts de ses arcs et $\delta(s_i,s_j)$ le minimum sur les chemins (un circuit absorbant est un circuit de longueur négative). Principe : $d[s_0]=0$, $d[s]=+\infty$ ailleurs ; on <b>relâche</b> les arcs : si $d[s_j]>d[s_i]+\text{coût}(s_i,s_j)$ alors $d[s_j]\leftarrow d[s_i]+\text{coût}(s_i,s_j)$. <b>Dijkstra</b> (stratégie gloutonne) : tant qu'il existe un sommet gris, prendre le gris de $d$ minimal, relâcher ses arcs sortants, le colorier en noir ; <b>il exige des coûts positifs</b> ; à chaque instant, pour un sommet gris $d[s]$ est la longueur du plus court chemin ne passant que par des sommets noirs.
 
@@ -64,8 +90,8 @@ Constante N = 7
 Type Couleur = (BLANC, GRIS, NOIR)
 Variable adj : tableau[1..N, 1..N] de entier       // matrice d'adjacence, graphe non orienté
 
-// parcours en largeur : file, couleurs, distances en nombre d'arêtes
-Procédure BFS (Donnée s0 : entier, Résultat dist : tableau[1..N] de entier)
+// parcours en largeur : file, couleurs, distances en nombre d'arêtes et père de chaque sommet
+Procédure BFS (Donnée s0 : entier, Résultat dist, pere : tableau[1..N] de entier)
 Variables couleur : tableau[1..N] de Couleur
           F : FILE
           u, v : entier
@@ -73,6 +99,7 @@ Début
    Pour v de 1 à N faire
       couleur[v] ← BLANC
       dist[v] ← -1
+      pere[v] ← 0                     // 0 : pas de père (racine ou sommet non atteint)
    Fin pour
    couleur[s0] ← GRIS ; dist[s0] ← 0
    InitFile(F) ; Enfiler(F, s0)
@@ -83,11 +110,25 @@ Début
          Si (adj[u, v] = 1) et (couleur[v] = BLANC) Alors
             couleur[v] ← GRIS
             dist[v] ← dist[u] + 1
+            pere[v] ← u
             Enfiler(F, v)
          Finsi
       Fin pour
       couleur[u] ← NOIR
    Fin tant que
+Fin
+
+// affiche un plus court chemin de s0 à sj, d'après le tableau des pères calculé par BFS(s0, ...)
+Procédure PlusCourtChemin (Donnée s0, sj : entier, Donnée pere : tableau[1..N] de entier)
+Début
+   Si sj = s0 Alors
+      écrire(s0)
+   Sinon Si pere[sj] = 0 Alors
+      écrire("pas de chemin de ", s0, " à ", sj)
+   Sinon
+      PlusCourtChemin(s0, pere[sj], pere)
+      écrire(" puis ", sj)
+   Finsi
 Fin
 
 // parcours en profondeur récursif, avec numérotation à la fermeture (passage au noir)
@@ -105,6 +146,23 @@ Début
    couleur[u] ← NOIR
    num[u] ← cpt
    cpt ← cpt + 1
+Fin
+
+// détection de circuit, graphe orienté (adj[u, v] = 1 si l'arc (u, v) existe)
+Procédure DFSCircuit (Donnée u : entier, Donnée/Résultat couleur : tableau[1..N] de Couleur)
+Variable v : entier
+Début
+   couleur[u] ← GRIS
+   Pour v de 1 à N faire
+      Si adj[u, v] = 1 Alors
+         Si couleur[v] = GRIS Alors
+            écrire("circuit")        // v est un ancêtre de u encore sur la pile
+         Sinon Si couleur[v] = BLANC Alors
+            DFSCircuit(v, couleur)
+         Finsi
+      Finsi
+   Fin pour
+   couleur[u] ← NOIR
 Fin
 
 // parcours en profondeur itératif : pile des sommets gris
@@ -138,25 +196,184 @@ Début
 Fin
 ```
 
-Résultats vérifiés (graphe non orienté d'arêtes $AB,AC,BD,CD,DE,EF$ ; $G$ isolé) : BFS dans l'ordre `A B C D E F`, distances $0,1,1,2,3,4$ et $-1$ pour $G$ (non atteignable) ; DFS récursif dans l'ordre `A B D C E F` avec la numérotation à la fermeture `A=6 B=5 C=1 D=4 E=3 F=2 G=0` ; la version itérative à pile donne le même ordre ; degré de $D$ : $3$ ; nombre d'arêtes : $6$ ; degré de $G$ : $0$ (sommet isolé). L'algorithme de Dijkstra est donné et vérifié dans le [TD 10](/algo/td10) (distances $0, 7, 9, 20, 20, 11$ sur le graphe d'essai).
+Opérations sur les structures de données de la section 3 (graphe non orienté non valué) : la diapositive 31 les décrit en prose, les voici en pseudo-code. D'abord avec la matrice d'adjacence.
+
+```text
+Constante max = 50
+Type TSommet = caractère
+     Graphe = Enregistrement
+        nb : entier
+        sommets : tableau[1..max] de TSommet
+        voisins : tableau[1..max, 1..max] d'entier
+     Fin Graphe
+
+Procédure InitGraphe (Résultat g : Graphe)
+Début
+   g.nb ← 0
+Fin
+
+Fonction Indice (Donnée g : Graphe, Donnée s : TSommet) : entier      // 0 si absent
+Variable i : entier
+Début
+   Pour i de 1 à g.nb faire
+      Si g.sommets[i] = s Alors
+         Retourner i
+      Finsi
+   Fin pour
+   Retourner 0
+Fin
+
+Procédure AjouterSommet (Donnée/Résultat g : Graphe, Donnée s : TSommet)
+Variable j : entier
+Début
+   Si (g.nb < max) et (Indice(g, s) = 0) Alors
+      g.nb ← g.nb + 1
+      g.sommets[g.nb] ← s
+      Pour j de 1 à g.nb faire      // nouvelle ligne et nouvelle colonne à 0
+         g.voisins[g.nb, j] ← 0
+         g.voisins[j, g.nb] ← 0
+      Fin pour
+   Finsi
+Fin
+
+Procédure AjouterArete (Donnée/Résultat g : Graphe, Donnée a, b : TSommet)
+Variables i, j : entier
+Début
+   i ← Indice(g, a) ; j ← Indice(g, b)
+   Si (i ≠ 0) et (j ≠ 0) Alors
+      g.voisins[i, j] ← 1
+      g.voisins[j, i] ← 1           // matrice symétrique
+   Finsi
+Fin
+
+Procédure SupprimerArete (Donnée/Résultat g : Graphe, Donnée a, b : TSommet)
+Variables i, j : entier
+Début
+   i ← Indice(g, a) ; j ← Indice(g, b)
+   Si (i ≠ 0) et (j ≠ 0) Alors
+      g.voisins[i, j] ← 0
+      g.voisins[j, i] ← 0
+   Finsi
+Fin
+
+Fonction Degre (Donnée g : Graphe, Donnée i : entier) : entier      // somme de la ligne i
+Variables j, d : entier
+Début
+   d ← 0
+   Pour j de 1 à g.nb faire
+      d ← d + g.voisins[i, j]
+   Fin pour
+   Retourner d
+Fin                                 // sommet isolé : Degre(g, i) = 0
+```
+
+Puis avec les listes d'adjacence (types `Graphe`, `Sommet`, `Liste`, `Voisin` de la section 3) : chercher un sommet est une recherche dans la liste des sommets, ajouter une arête insère chaque extrémité dans la liste de voisins de l'autre.
+
+```text
+Fonction RechercherSommet (Donnée G : Graphe, Donnée s : TSommet) : Graphe
+Variable P : Graphe
+Début
+   P ← G
+   Tant que (P ≠ Nil) et (P^.id ≠ s) faire
+      P ← P^.suiv
+   Fin tant que
+   Retourner P                      // Nil si le sommet n'existe pas
+Fin
+
+Procédure AjouterSommetL (Donnée/Résultat G : Graphe, Donnée s : TSommet)
+Variable N : Graphe
+Début
+   Si RechercherSommet(G, s) = Nil Alors
+      Allouer(N)
+      N^.id ← s
+      N^.tete ← Nil                 // pas encore de voisin
+      N^.suiv ← G                   // insertion en tête de la liste des sommets
+      G ← N
+   Finsi
+Fin
+
+Procédure InsererVoisin (Donnée/Résultat P : Graphe, Donnée v : TSommet)
+Variable C : Liste
+Début
+   Allouer(C)
+   C^.id ← v
+   C^.suiv ← P^.tete
+   P^.tete ← C
+Fin
+
+Procédure AjouterAreteL (Donnée/Résultat G : Graphe, Donnée a, b : TSommet)
+Variables PA, PB : Graphe
+Début
+   PA ← RechercherSommet(G, a) ; PB ← RechercherSommet(G, b)
+   Si (PA ≠ Nil) et (PB ≠ Nil) Alors
+      InsererVoisin(PA, b)
+      InsererVoisin(PB, a)
+   Finsi
+Fin
+
+Procédure RetirerVoisin (Donnée/Résultat P : Graphe, Donnée v : TSommet)
+Variables C, Prec : Liste
+Début
+   Prec ← Nil ; C ← P^.tete
+   Tant que (C ≠ Nil) et (C^.id ≠ v) faire
+      Prec ← C ; C ← C^.suiv
+   Fin tant que
+   Si C ≠ Nil Alors
+      Si Prec = Nil Alors
+         P^.tete ← C^.suiv
+      Sinon
+         Prec^.suiv ← C^.suiv
+      Finsi
+      Libérer(C)
+   Finsi
+Fin
+
+Procédure SupprimerAreteL (Donnée/Résultat G : Graphe, Donnée a, b : TSommet)
+Variables PA, PB : Graphe
+Début
+   PA ← RechercherSommet(G, a) ; PB ← RechercherSommet(G, b)
+   Si (PA ≠ Nil) et (PB ≠ Nil) Alors
+      RetirerVoisin(PA, b)
+      RetirerVoisin(PB, a)
+   Finsi
+Fin                                 // sommet isolé : P^.tete = Nil
+```
+
+Le cours donne aussi la procédure de numérotation complète : on relance le parcours depuis chaque sommet encore blanc.
+
+```text
+Procédure DFSNum (Donnée g : graphe)
+Variables si : sommet ; cpt : entier
+Début
+   cpt ← 1
+   Colorier tous les sommets en BLANC
+   Pour chaque sommet si de g faire
+      Si si est BLANC Alors
+         DFSRec(g, si)              // DFSRec numérote à la fermeture : num[s0] ← cpt ; cpt ← cpt + 1
+      Finsi
+   Fin pour
+Fin
+```
+
+Contrôle sur un graphe de $4$ sommets $A,B,C,D$ avec les arêtes $AB, AC, BC$ : degrés $2,2,2,0$ ($D$ isolé) ; après `SupprimerArete(A, B)`, degrés de $A$ et $B$ égaux à $1$ et la matrice reste symétrique. Avec les listes, après `AjouterAreteL(A, B)` puis `AjouterAreteL(A, C)`, les voisins de $A$ sont `C, B` (insertion en tête), ceux de $B$ et $C$ sont `A` ; après `SupprimerAreteL(A, B)`, $A$ n'a plus que `C` et $B$ plus aucun voisin.
+
+Résultats vérifiés (graphe non orienté d'arêtes $AB,AC,BD,CD,DE,EF$ ; $G$ isolé) : BFS dans l'ordre `A B C D E F`, distances $0,1,1,2,3,4$ et $-1$ pour $G$ (non atteignable) ; DFS récursif dans l'ordre `A B D C E F` avec la numérotation à la fermeture `A=6 B=5 C=1 D=4 E=3 F=2 G=0` ; la version itérative à pile donne le même ordre ; degré de $D$ : $3$ ; nombre d'arêtes : $6$ ; degré de $G$ : $0$ (sommet isolé). Sur l'exemple du cours ($a,\dots,i$), les valeurs de $\pi$ et des distances ci-dessus sont celles des diapositives 75 et 106 ; la numérotation du graphe orienté sur $a,\dots,h$ redonne exactement celle de la diapositive 158. Détection de circuit : le losange $a\to b,\ a\to c,\ b\to d,\ c\to d$ (où $d$ est déjà noir quand $c$ l'examine) n'affiche rien ; le triangle $a\to b\to c\to a$ et la boucle $a\to a$ affichent « circuit » ; le résultat concorde avec un test par tri topologique sur $3000$ graphes orientés aléatoires. L'algorithme de Dijkstra est donné et vérifié dans le [TD 10](/algo/td10) (distances $0, 7, 9, 20, 20, 11$ sur le graphe d'essai).
+
+<Piege>
+
+Le pseudo-code « itératif » du DFS de la diapositive 103 dépile `w`, cherche un voisin non visité `v`, empile `v`… mais ne remet jamais `w` dans la pile. On ne revient donc plus à `w` pour ses autres voisins : sur le graphe $a\!-\!b$, $a\!-\!c$ depuis $a$, il visite `a b` et oublie `c` ; sur le graphe du cours ($a,\dots,i$), il s'arrête après `a b c d` alors que les neuf sommets sont accessibles. La version de la diapositive 78 (et celle de cette page) <b>consulte</b> le sommet de pile sans le retirer, et ne dépile qu'un sommet noir.
+
+</Piege>
 
 <h2 id="quiz">Quiz interactif</h2>
 
-<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+<p className="sub">Dix questions : rappel, compréhension, application, deux questions charnières. Réponds avant de lire l'explication.</p>
 
 <Quiz id="al11" />
 
 <h2 id="flashcards">Flashcards</h2>
 
 <Flashcards id="al11" />
-
-<h2 id="drive">Documents du Drive</h2>
-
-<Ressources>
-
-<Ressource type="cours" href="/pdf/algo/p2/chap11-graphes.pdf" titre="Cours : chapitre 11, les graphes (159 pages)" />
-
-</Ressources>
 
 {/* support:debut */}
 

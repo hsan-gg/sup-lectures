@@ -52,7 +52,8 @@ export const metadata = {
 1. <b>Plan VLSM.</b> Besoin, bits d'hôte, préfixe $32-h$, tri décroissant, adresses à la suite ; vérifier que tout tient dans le bloc.
 2. <b>Plage d'un sous-réseau.</b> Adresse réseau (multiple du bloc), diffusion (dernière), machines au milieu.
 3. <b>Nombre de bits pour $N$ sous-réseaux.</b> $2^b\ge N$, puis nouveau préfixe $=$ ancien $+\,b$.
-4. <b>Numéro du sous-réseau d'une machine.</b> Lire les bits empruntés de son adresse ($172.16.97.130$ avec $/23$ : $0110000_2=48$).
+4. <b>Décision de routage.</b> Appliquer le masque à la destination : même réseau que la source $\Rightarrow$ envoi direct ; sinon passerelle par défaut (hôte) ou route la plus précise de la table (routeur).
+5. <b>Numéro du sous-réseau d'une machine.</b> Lire les bits empruntés de son adresse ($172.16.97.130$ avec $/23$ : $0110000_2=48$).
 
 {/* anim:debut */}
 
@@ -90,8 +91,4 @@ export const metadata = {
 <Ressource type="simulation" href="https://subnetipv4.com/" titre="SubnetIPv4">Exercices de sous-réseaux générés.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="ip3" />
 

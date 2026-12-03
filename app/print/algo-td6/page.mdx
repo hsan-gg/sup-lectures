@@ -1,0 +1,97 @@
+export const metadata = {
+  title: "TD 6 — Pointeurs — corrigé",
+  description: "TD 6 d'algorithmique : permutation de pointeurs et de valeurs pointées, trace de pointeurs, longueur d'une chaîne par pointeur, occurrences de lettres, élimination dans un tableau.",
+};
+
+
+# TD 6 — Pointeurs — corrigé
+
+<p className="sub">Cinq exercices sur les pointeurs. Solutions en algorithmique ci-dessous, vérifiées par programme ; les corrigés du Drive sont joints après l'énoncé.</p>
+
+<SolTools />
+
+<Note>
+
+Ces corrigés ajoutés au Drive n'ont pas été relus ligne à ligne : en cas d'écart, les solutions de cette page ont été testées par programme.
+
+</Note>
+
+<h2 id="idees">Idées</h2>
+
+- <b>Exercice 1 :</b> `permutPointeurs(var p1, p2)` échange les <b>adresses</b> (les valeurs pointées ne bougent pas) : `p1` et `p2` sont passés par adresse (`var`). `permutVarDynamique(p1, p2)` échange les <b>valeurs pointées</b> (les pointeurs restent les mêmes).
+- <b>Exercice 2 (trace) :</b> avec `A←1, B←2, C←3`, `P1←@A`, `P2←@B` : `P1^ = 1`, `P2^ = 2` ; `P2←@C` puis `P1^←P2^` donne `A = 3` ; `P2^←P2^+1` donne `C = 4` ; `P1←P2` (les deux pointent sur `C`) ; `P2←@B` ; `P2^←P1^ - 2 * P2^` donne `B = 4 - 2×2 = 0` ; `P2^←P2^ - 1` donne `B = -1`. État final : $A=3$, $B=-1$, $C=4$.
+- <b>Exercice 3 :</b> la longueur de `CH` sans variable numérique s'obtient par <b>différence de pointeurs</b> : on avance `P` jusqu'au caractère nul puis `P - CH`.
+- <b>Exercice 4 :</b> `PCH` parcourt la chaîne, `PABC` le tableau `ABC` de $26$ cases ; on incrémente `*(ABC + (lettre - 'A'))` ; on n'affiche que les cases non nulles. Pour `Jeanne` : `A` $1$, `E` $2$, `J` $1$, `N` $2$, comme l'énoncé.
+- <b>Exercice 5 :</b> pour éliminer toutes les occurrences de `X` en tassant, deux pointeurs : lecture et écriture ; on recopie les éléments différents de `X` ; le nouveau nombre d'éléments est `écriture - A`.
+
+```text
+// Exercice 1
+Procédure PermutPointeurs (var p1, p2 : PointEnt)      // échange les adresses
+Variable tmp : PointEnt
+Début
+   tmp ← p1
+   p1 ← p2
+   p2 ← tmp
+Fin
+
+Procédure PermutVarDynamique (p1, p2 : PointEnt)       // échange les valeurs pointées
+Variable tmp : entier
+Début
+   tmp ← p1^
+   p1^ ← p2^
+   p2^ ← tmp
+Fin
+
+// Exercice 3 : longueur d'une chaîne sans variable numérique (différence de pointeurs)
+Algorithme Longueur
+Variables CH : chaîne ; P : ^caractère
+Début
+   lire(CH)
+   P ← @CH[1]
+   Tant que P^ ≠ fin de chaîne faire
+      P ← P + 1
+   Fin tant que
+   écrire(P - @CH[1])
+Fin
+
+// Exercice 4 : occurrences des lettres (PCH parcourt CH, PABC parcourt ABC)
+Algorithme Occurrences
+Variables CH : chaîne ; ABC : tableau[1..26] de entier ; PCH : ^caractère ; PABC : ^entier ; i : entier
+Début
+   Pour i de 1 à 26 faire
+      ABC[i] ← 0
+   Fin pour
+   lire(CH)
+   PCH ← @CH[1]
+   Tant que PCH^ ≠ fin de chaîne faire
+      Si lettre(PCH^) Alors
+         (@ABC[1] + (majuscule(PCH^) - 'A'))^ ← (@ABC[1] + (majuscule(PCH^) - 'A'))^ + 1
+      Finsi
+      PCH ← PCH + 1
+   Fin tant que
+   PABC ← @ABC[1]
+   Pour i de 1 à 26 faire
+      Si PABC^ > 0 Alors
+         écrire(PABC^, " fois la lettre ", chr(ord('A') + i - 1))
+      Finsi
+      PABC ← PABC + 1
+   Fin pour
+Fin
+
+// Exercice 5 : éliminer toutes les occurrences de X en tassant (un pointeur de lecture, un d'écriture)
+Algorithme Eliminer
+Variables A : tableau[1..N] de entier ; X, n : entier ; P1, Ecr : ^entier
+Début
+   lire(X)
+   Ecr ← @A[1]
+   Pour P1 de @A[1] à @A[N] faire          // P1 parcourt le tableau
+      Si P1^ ≠ X Alors
+         Ecr^ ← P1^
+         Ecr ← Ecr + 1
+      Finsi
+   Fin pour
+   n ← Ecr - @A[1]                           // nouveau nombre d'éléments
+Fin
+```
+
+Résultats vérifiés : trace de l'exercice 2 : $A=3$, $B=-1$, $C=4$ ; après `PermutPointeurs`, `p1^` vaut $2$ et `p2^` vaut $1$ sans que `x` et `y` aient changé ; après `PermutVarDynamique`, `x` et `y` sont échangés ; la longueur de `pointeur` est $8$ ; pour `Jeanne` : `A` $1$, `E` $2$, `J` $1$, `N` $2$ ; le tableau `3 1 3 4 3 5` privé de $3$ donne `1 4 5`.

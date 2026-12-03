@@ -31,6 +31,12 @@ On ne travaille plus au niveau de la porte mais du <b>système</b> : le concept 
 
 Pour gagner du temps, on réutilise des <b>composants virtuels (IP)</b>, développés en interne ou achetés : compression vidéo (MPEG, H.264), contrôleurs de périphériques (USB, TCP/IP, SATA, PCI), fonctions mathématiques (FFT, Viterbi, FIR), processeurs (MicroBlaze, ARM).
 
+<h3 id="cout">Coût FPGA ou ASIC</h3>
+
+Le cours trace le coût de fabrication en fonction du nombre de circuits fabriqués : l'ASIC a un coût de départ élevé mais croît lentement ; le FPGA démarre bas mais croît vite. Les droites se croisent à un volume qui <b>augmente</b> d'une génération technologique à l'autre (courbes FPGA de $0{,}18\ \mu$m en 1999 à $40$ nm en 2009) : le FPGA reste rentable jusqu'à des volumes de plus en plus grands, de l'ordre du million de pièces sur le graphique. (Lecture du graphique : pas de valeur chiffrée dans le cours.)
+
+Marché (diapositive 112, données Gartner, ventes en millions de dollars) : en 2018, Xilinx $2904$ ($51{,}1\ \%$), Intel $2033$ ($35{,}8\ \%$), Microchip $376$, Lattice $285$, sur un total de $5683$. Domaines d'emploi (2019) : télécommunications en tête, puis industrie, automobile, électronique grand public, défense et aéronautique, traitement de données.
+
 <h2 id="reconfigurables">2. Circuits reconfigurables</h2>
 
 <TableWrap>
@@ -83,6 +89,8 @@ Une <b>LUT</b> (<i>Look-Up Table</i>, table de correspondance) à $n$ entrées e
 
 {/* anim:fin */}
 
+<b>Évolution LUT4 vers LUT6 :</b> les LUT6 (Virtex-5, 6, 7) sont réalisées en factorisant deux LUT de taille inférieure (deux LUT5 et un multiplexeur). Pour une même fonction à nombreuses entrées (bus de $17$ à $18$ bits sur la figure), le cours compare $13$ LUT4 sur $3$ niveaux (Virtex-4) et $7$ LUT6 sur $2$ niveaux (Virtex-5) : moins d'étages de logique, donc un chemin critique plus court. Risque d'inefficacité : une LUT6 qui ne sert qu'à une fonction simple comme $B=\overline{A}$ gaspille du silicium, d'où le mode à deux sorties.
+
 <h3 id="interconnexion">Interconnexion</h3>
 
 Chaque CLB est relié au réseau par des <b>matrices de commutation</b> (<i>switch matrix</i>, plusieurs transistors de commutation par point). Les lignes sont de plusieurs longueurs : lignes simples, <b>lignes doubles</b> (couvrent deux CLB) et <b>lignes longues</b> (traversent tous les CLB) pour les signaux globaux (horloge, remise à zéro). Les outils réalisent le <b>placement</b> (où mettre chaque fonction) puis le <b>routage</b> (quelles connexions utiliser).
@@ -91,9 +99,13 @@ Chaque CLB est relié au réseau par des <b>matrices de commutation</b> (<i>swit
 
 L'élément logique d'Altera est l'<b>ALM</b> (<i>Adaptive Logic Module</i>) ; un <b>LAB</b> (<i>Logic Array Block</i>) regroupe $8$ ALM (famille Stratix). C'est l'équivalent du CLB de Xilinx.
 
+Configurations de l'ALM Stratix II (diapositive 130) : deux LUT à $4$ entrées indépendantes ; une LUT5 et une LUT3 ; une LUT5 et une LUT4 partageant une entrée ; deux LUT5 partageant deux entrées ; une LUT6 (toute fonction à $6$ entrées) ; en mode étendu, un sous-ensemble des fonctions à $7$ entrées. Évolution : Stratix V passe de $2$ à $4$ registres par ALM.
+
 <h2 id="dsp">4. Blocs DSP</h2>
 
 Les applications de calcul intensif (traitement du signal, vidéo, communications numériques) sont gourmandes en multiplications et accumulations (MAC). Les réaliser avec des LUT est inefficace : beaucoup de LUT et des délais de routage qui allongent le chemin critique. Les FPGA intègrent donc des <b>blocs DSP</b> dédiés (<b>DSP48</b> chez Xilinx, blocs DSP chez Altera) : multiplieur et accumulateur câblés.
+
+<b>DSP48 (Xilinx, Virtex)</b> : multiplieur $25\times18$ et accumulateur $48$ bits, jusqu'à $600$ MHz ; performances optimales si le calcul reste dans la tranche DSP (pipeline possible), sinon elles chutent à cause du routage. <b>Altera</b> : blocs bâtis sur des multiplieurs $18\times18$, $4$ multiplieurs par bloc (donc $2$ par demi-bloc) ; un bloc implante efficacement un filtre FIR à $4$ coefficients si le format de données convient. Un bloc DSP peut être scindé en $N$ multiplieurs de taille inférieure selon le format.
 
 <h2 id="sopc">5. Systèmes sur puce programmable</h2>
 
@@ -165,6 +177,10 @@ L'horloge arrive de l'extérieur sur des entrées spécialisées puis est distri
 FPGA SRAM : à la mise sous tension, le circuit est <b>vide</b> tant que le bitstream n'est pas chargé. Un FPGA basé sur anti-fusibles, lui, n'est programmable qu'une fois.
 
 </Piege>
+
+<h3 id="flot-detail">Détail du flot</h3>
+
+Deux représentations dans le cours : entrée (schéma ou VHDL), simulation fonctionnelle, synthèse logique, nouvelle simulation fonctionnelle, placement, routage, <b>simulation temporelle</b> (avec les délais réels), configuration et tests opérationnels, avec retour possible en arrière à chaque étape. Exemple du flot de synthèse : un décodeur d'afficheur en VHDL (`s <= "1110111" when d = "0000" else "0010010" when d = "0001" else …`) est synthétisé en netlist de portes, puis placé et routé sur les blocs logiques (LUT) du FPGA, enfin converti en bitstream. <b>De FPGA vers ASIC</b> (Altera HardCopy) : le même code RTL est prototypé sur FPGA (Stratix), vérifié formellement, puis « figé » dans un circuit HardCopy pour la production en volume.
 
 <h2 id="quiz">Quiz interactif</h2>
 

@@ -5,7 +5,7 @@ export const metadata = {
 
 # Résumé du chapitre 2 — Introduction aux systèmes d'exploitation
 
-<p className="sub">Rôles du SE, modes noyau et utilisateur, interruptions et commutation, états d'un processus.</p>
+<p className="sub">Rôles du SE, modes noyau et utilisateur, appels système, interruptions et commutation, états d'un processus, démarrage et historique.</p>
 
 <h2 id="coup-doeil">En un coup d'œil</h2>
 
@@ -18,20 +18,26 @@ export const metadata = {
 </tr>
 </thead>
 <tbody>
-<tr><td>Rôles du SE</td><td>machine virtuelle et gestionnaire de ressources</td></tr>
-<tr><td>Modes</td><td>noyau (tout) et utilisateur (restreint) ; mémorisé dans le PSW</td></tr>
-<tr><td>Passage en mode noyau</td><td>interruption, exception, appel système (`trap`)</td></tr>
-<tr><td>BCP</td><td>identificateur, état, priorité, tables, contexte (CO, PSW, registres)</td></tr>
-<tr><td>États</td><td>nouveau, prêt, en exécution, en attente, terminé</td></tr>
-<tr><td>Commutation</td><td>sauver le contexte, choisir, charger le nouveau</td></tr>
+<tr><td>Rôles du SE</td><td>machine virtuelle (machine réelle + SE = machine abstraite) et gestionnaire de ressources (processeur, mémoire, E/S, fichiers, protection)</td></tr>
+<tr><td>Noyau</td><td>partie fondamentale, résidente en mémoire centrale ; les applications n'y accèdent que par les appels système</td></tr>
+<tr><td>Modes</td><td>noyau (tout, instructions privilégiées) et utilisateur (restreint) ; mémorisé dans le PSW</td></tr>
+<tr><td>Passage en mode noyau</td><td>interruption matérielle, exception, appel système (`trap` ou `syscall`) : CO et PSW sauvegardés</td></tr>
+<tr><td>Appels système</td><td>fichiers et E/S (`open`, `read`, `write`), processus (`fork`, `exec`), mémoire (`brk`), réseau ; `printf` $\to$ `write`</td></tr>
+<tr><td>BCP</td><td>identificateur, état, priorité, droits, tables des pages et des fichiers, contexte (CO, PSW, registres), pointeur suivant</td></tr>
+<tr><td>États</td><td>nouveau, prêt, en exécution, en attente, terminé (six transitions)</td></tr>
+<tr><td>Commutation</td><td>sauver le contexte du sortant, choisir, charger le contexte du nouveau</td></tr>
+<tr><td>Démarrage</td><td>firmware (POST) $\to$ chargeur d'amorçage $\to$ noyau $\to$ premier processus (`init`, `systemd`, `smss`)</td></tr>
+<tr><td>Historique</td><td>lots $\to$ multiprogrammation $\to$ temps partagé $\to$ PC $\to$ réseau et réparti $\to$ cloud, mobile, embarqué</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
 <h2 id="methodes">Méthodes</h2>
 
-1. <b>Tracer un appel système :</b> mode utilisateur, bibliothèque, `trap`, noyau, pilote, contrôleur, interruption, ordonnanceur, retour.
-2. <b>Transitions :</b> E/S terminée $\to$ prêt ; fin de quantum $\to$ prêt ; demande d'E/S $\to$ en attente.
+1. <b>Tracer un appel système :</b> mode utilisateur, bibliothèque, `trap`, noyau (vérifie les paramètres), pilote, contrôleur, interruption de fin d'E/S, ordonnanceur, restauration de CO et PSW, retour en mode utilisateur.
+2. <b>Transitions :</b> nouveau $\to$ prêt ; prêt $\to$ exécution (élu) ; fin de quantum ou préemption $\to$ prêt ; demande d'E/S $\to$ en attente ; E/S terminée $\to$ <b>prêt</b> ; fin $\to$ terminé.
+3. <b>Distinguer deux situations :</b> multiprogrammation (le CPU change de programme pendant les E/S) et temps partagé (quantum et interruption d'horloge, usage interactif).
+4. <b>Droits :</b> `-rw-r----- alice rapport.pdf` : propriétaire `rw`, groupe `r`, autres aucun.
 
 {/* anim:debut */}
 
@@ -41,9 +47,11 @@ export const metadata = {
 
 <h2 id="pieges">Pièges à éviter</h2>
 
-- Mode noyau $\ne$ administrateur.
+- Mode noyau $\ne$ administrateur : les programmes de root restent en mode utilisateur.
 - Après une fin d'E/S, le processus devient <b>prêt</b>, pas en exécution.
-- Fin de quantum : en attente $\to$ faux, c'est « prêt ».
+- Fin de quantum : le processus passe à « prêt », pas à « en attente ».
+- Après un `trap`, c'est le code du <b>noyau</b> qui s'exécute en mode noyau.
+- Un processus est un programme en cours d'exécution, pas un programme stocké sur disque.
 
 <h2 id="frequence">Fréquence aux examens</h2>
 
@@ -62,10 +70,6 @@ export const metadata = {
 <Ressource type="article" href="https://man7.org/linux/man-pages/man2/fork.2.html" titre="Page de manuel fork(2)">Documentation de l'appel système de création de processus.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="so2" />
 
 {/* support:debut */}
 

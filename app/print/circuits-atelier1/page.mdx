@@ -1,0 +1,128 @@
+export const metadata = {
+  title: "Atelier 1 — Initiation à Vivado : demi-additionneur et additionneur complet — corrigé",
+  description: "Les cinq ateliers de VHDL (Vivado, carte Basys 3) avec leurs solutions complètes en code VHDL coloré : demi-additionneur, additionneur 4 bits et multiplieur, bascule D, registres et compteur, décodeurs, détecteur de séquence. Toutes les solutions ont été simulées avec GHDL.",
+};
+
+
+# Atelier 1 — Initiation à Vivado : demi-additionneur et additionneur complet — corrigé
+
+<p className="sub">Cinq ateliers sur l'environnement Vivado de Xilinx et la carte de test Basys 3 (FPGA `xc7a35tcpg236-1`). Les sujets sont ceux du Drive ; <b>les solutions ci-dessous sont les miennes</b> : chaque fichier est donné en entier, a été compilé et simulé avec GHDL (VHDL-2008) avec un banc de test qui vérifie les sorties par `assert`. Ce ne sont pas des corrigés officiels. La synthèse, le brochage et la programmation de la carte ne sont pas testables ici.</p>
+
+<SolTools />
+
+<Note>
+
+Dans Vivado, créez un fichier « design source » par entité et un fichier « simulation source » par banc de test, avec le même nom que l'entité. VHDL ne distingue pas les majuscules des minuscules : `Half_ADD` et `half_add` sont la même entité. Les fichiers lus par les bancs de test (`input_file.txt`) se placent dans le dossier de simulation du projet (`….sim/sim_1/behav/xsim`).
+
+</Note>
+
+Étapes du sujet : projet RTL pour la cible `xc7a35tcpg236-1` en VHDL, entité `Half_ADD`, simulation avec forçage des entrées (« Force constant », intervalle de 1000 ns), vue « RTL Analysis » (« Open Elaborated Design »), puis `Full_ADD`. Le demi-additionneur est la brique de base : somme par OU exclusif, retenue par ET ; l'additionneur complet en utilise deux et un OU.
+
+<b>Fichier</b> `half_add.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity half_add is
+  port (A, B : in  std_logic;
+        S, C : out std_logic);
+end half_add;
+
+architecture Behavioral of half_add is
+begin
+  S <= A xor B;   -- somme
+  C <= A and B;   -- retenue
+end Behavioral;
+```
+
+<b>Fichier</b> `half_add_tb.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity half_add_tb is
+  -- pas de ports : banc de test
+end half_add_tb;
+
+architecture sim of half_add_tb is
+  signal A, B : std_logic := '0';
+  signal S, C : std_logic;
+begin
+  uut : entity work.half_add port map (A => A, B => B, S => S, C => C);
+
+  stim : process
+  begin
+    A <= '0'; B <= '0'; wait for 10 ns;
+    assert S = '0' and C = '0' report "cas 00 faux" severity error;
+    A <= '0'; B <= '1'; wait for 10 ns;
+    assert S = '1' and C = '0' report "cas 01 faux" severity error;
+    A <= '1'; B <= '0'; wait for 10 ns;
+    assert S = '1' and C = '0' report "cas 10 faux" severity error;
+    A <= '1'; B <= '1'; wait for 10 ns;
+    assert S = '0' and C = '1' report "cas 11 faux" severity error;
+    report "half_add : OK";
+    wait;
+  end process;
+end sim;
+```
+
+<b>Fichier</b> `full_add.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity full_add is
+  port (A, B, Cin : in  std_logic;
+        S, Cout   : out std_logic);
+end full_add;
+
+architecture Structural of full_add is
+  component half_add
+    port (A, B : in std_logic; S, C : out std_logic);
+  end component;
+  signal s1, c1, c2 : std_logic;
+begin
+  HA1 : half_add port map (A => A,  B => B,   S => s1, C => c1);
+  HA2 : half_add port map (A => s1, B => Cin, S => S,  C => c2);
+  Cout <= c1 or c2;
+end Structural;
+```
+
+<b>Fichier</b> `full_add_tb.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity full_add_tb is end full_add_tb;
+
+architecture sim of full_add_tb is
+  signal A, B, Cin, S, Cout : std_logic := '0';
+begin
+  uut : entity work.full_add port map (A => A, B => B, Cin => Cin, S => S, Cout => Cout);
+
+  stim : process
+    variable v : unsigned(2 downto 0);
+    variable total : integer;
+  begin
+    for i in 0 to 7 loop                       -- table de vérité complète
+      v := to_unsigned(i, 3);
+      A <= v(2); B <= v(1); Cin <= v(0);
+      wait for 10 ns;
+      total := to_integer(v(2 downto 2)) + to_integer(v(1 downto 1)) + to_integer(v(0 downto 0));
+      assert to_integer(unsigned'("" & S)) = total mod 2 report "somme fausse" severity error;
+      assert to_integer(unsigned'("" & Cout)) = total / 2 report "retenue fausse" severity error;
+    end loop;
+    report "full_add : OK";
+    wait;
+  end process;
+end sim;
+```
+
+<h2 id="sources">Rejouer les simulations</h2>
+
+Avec GHDL (dans Docker ou installé), pour chaque banc : `ghdl -a --std=08 fichiers.vhd`, `ghdl -e --std=08 banc`, `ghdl -r --std=08 banc`. Exemple pour l'atelier 2 : `ghdl -a --std=08 half_add.vhd full_add.vhd rca_4bit.vhd rca_4bit_tb.vhd` puis `ghdl -e --std=08 rca_4bit_tb` et `ghdl -r --std=08 rca_4bit_tb` (avec `input_file.txt` dans le dossier courant). Les fichiers sont aussi dans le dossier `public/vhdl/at` du dépôt.

@@ -1,16 +1,30 @@
 export const metadata = {
   title: "Résumé du chapitre 4 — Télétrafic et dimensionnement",
-  description: "Méthodes, pièges et quiz : télétrafic et dimensionnement.",
+  description: "Formules, méthodes et pièges : télétrafic et dimensionnement.",
 };
 
 # Résumé du chapitre 4 — Télétrafic et dimensionnement
 
+<h2 id="formules">À retenir</h2>
+
+- Un faisceau de $N$ circuits relie deux sites ; on le dimensionne sur le trafic de l'heure de pointe. Trop de lignes : gâchis ; trop peu : refus nombreux.
+- Un erlang : un circuit occupé en permanence ; avec $I$ erlangs, $I$ circuits occupés en moyenne ($I<N$).
+- Erlang B : appels perdus. Erlang C : appels mis en attente, valable seulement si $A<N$. Un grand faisceau a un meilleur rendement par circuit, mais réagit plus fort à une surcharge relative.
+
+$$V=\int_0^T N(t)\,dt\qquad I=\frac VT\qquad E=\frac{N\,T}{3600}$$
+
+$$B(A,N)=\frac{A^N/N!}{\sum_{i=0}^{N}A^i/i!}\qquad B_0=1,\ B_n=\frac{A\,B_{n-1}}{n+A\,B_{n-1}}$$
+
+$$P_D=\frac{A^N}{N!}\left[\frac{A^N}{N!}+\Big(1-\frac AN\Big)\sum_{i=0}^{N-1}\frac{A^i}{i!}\right]^{-1}\qquad \text{écoulé}=\text{demandé}\,(1-p)\qquad N=I+k\sqrt I$$
+
 <h2 id="methodes">Méthodes</h2>
 
-1. Calculer l'intensité : durée totale d'occupation divisée par la période.
-2. Dimensionner : augmenter N jusqu'à ce que B passe sous le seuil.
-3. Utiliser la récurrence d'Erlang B.
-4. Choisir B (perte) ou C (attente) selon le système.
+1. Calculer l'intensité : durée totale d'occupation divisée par la période. Exemple : $165/60=2{,}75$ erlangs ; $1{,}5\times360/3600=0{,}15$ erlang.
+2. Dimensionner : ramener le trafic à l'heure de pointe en erlangs ($A=n\times a$ ou $NT/3600$), fixer la perte maximale $p$, augmenter $N$ jusqu'à $B(A,N)\le p$, vérifier que $N-1$ dépasse $p$.
+3. Utiliser la récurrence d'Erlang B (complément) plutôt que les factorielles : $A=4$ donne $N=10$ pour $1\ \%$ et $N=7$ pour $10\ \%$ ; $A=100$ à $1\ \%$ donne $N=117$ (réponse proche : $120$).
+4. Choisir B (perte) ou C (attente) selon le système ; $P_D\approx0{,}554$ pour $A=4$, $N=5$, contre $B\approx19{,}9\ \%$.
+5. Trafic écoulé : $A(1-p)$ ; $A=4$ sur $10$ circuits : $\approx3{,}979$ erlangs écoulés.
+6. Estimation à fort trafic par Rigault avec $k=-\log_{10}p$.
 
 <ErlangDemo />
 
@@ -18,9 +32,23 @@ export const metadata = {
 
 - Additionner des minutes sans diviser par la période.
 - Confondre trafic offert et trafic écoulé.
-- Appliquer Erlang C avec A supérieur ou égal à N.
-- Utiliser k = −10 log P dans Rigault.
+- Appliquer Erlang C avec $A\ge N$ : $P_D$ tend vers $1$.
+- Mal convertir les unités : $mE=10^{-3}$ erlang, $T$ en secondes dans $NT/3600$.
 
-<h2 id="quiz">Quiz interactif</h2>
+<Piege>
 
-<Quiz id="dg4" />
+Rigault : le support écrit $k=-10\log P_b$ (soit $k=20$ à $1\ \%$, $N=44$ pour $4$ erlangs). La forme cohérente est $k=-\log_{10}P_b$ ; elle est grossière à faible trafic ($N=8$ contre $10$) et bonne à fort trafic ($120$ contre $117$).
+
+</Piege>
+
+<Piege>
+
+Le support annonce « près de $5\ \%$ » de perte pour $14{,}3$ erlangs sur $20$ circuits : Erlang B donne environ $3{,}4\ \%$. Pour $6{,}5$ erlangs sur $10$ circuits, environ $6\ \%$ (annoncé $5\ \%$). Il écrit aussi $0{,}41$ erlang pour le circuit occupé $25$ min ($0{,}42$), et le corrigé du TD donne $0{,}20$ pour $d/D=0{,}2083$ (arrondi correct $0{,}21$).
+
+</Piege>
+
+<Lacune>
+
+Les abaques et le chronogramme du faisceau de $5$ circuits ne sont pas reproduits ; le support ne démontre pas Erlang B ni ses hypothèses. Le corrigé manuscrit de l'examen 2011 (questions 5 et 6) est illisible : valeurs recalculées.
+
+</Lacune>

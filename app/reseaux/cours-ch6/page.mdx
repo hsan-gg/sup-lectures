@@ -45,19 +45,84 @@ Numéro sur 16 bits (jusqu'à 65535) qui distingue les applications d'une machin
 
 <h2 id="mic">5. Voix numérique et multiplexage E1</h2>
 
-La voix, limitée à 4 kHz, est échantillonnée à 8 kHz, quantifiée et codée sur 8 bits : $64$ kbit/s. La trame E1 dure $125$ µs et multiplexe 32 intervalles de temps : $32\times8\times8000=2{,}048$ Mbit/s.
+Chaque voie suit la même chaîne : filtrage à $4$ kHz, échantillonnage à $8$ kHz avec quantification, codage sur $8$ bits, soit $64$ kbit/s ; les voies codées sont ensuite multiplexées. La trame E1 dure $125$ µs et multiplexe $32$ intervalles de temps (IT) : $32\times8\times8000=2{,}048$ Mbit/s, dont $30$ voies utiles (les deux autres IT servent au verrouillage de trame et à la signalisation). La trame américaine regroupe $24$ voies : $24\times64+8=1544$ kbit/s.
 
 <h2 id="pdh">6. PDH puis SDH</h2>
 
-Des débits sont <b>plésiochrones</b> quand leurs horloges restent dans une plage autour d'une fréquence nominale. La PDH européenne multiplexe par 4 : $2{,}048\to8{,}448\to34{,}368\to139{,}264$ Mbit/s, avec des bits de <b>justification</b> pour synchroniser les affluents. Défaut : extraire un train à 2 Mbit/s d'un train à 140 impose tous les démultiplexages successifs, et les hiérarchies européenne, américaine et japonaise diffèrent.
+Des trains numériques sont <b>plésiochrones</b> s'ils sont élaborés à partir d'horloges situées dans une plage $\Delta F$ autour d'une fréquence nominale $F$. Débits normalisés (recommandations G.702 et G.703 de l'UIT) et tolérances données par le support :
 
-La <b>SDH</b> organise un multiplexage synchrone : conteneurs (C), conteneurs virtuels (VC), unités d'affluents (TU, TUG, AU, AUG) jusqu'au module de transport <b>STM-N</b>.
+<TableWrap>
+<table>
+<thead>
+<tr><th>Débit nominal</th><th>Tolérance du support</th><th>En ppm</th></tr>
+</thead>
+<tbody>
+<tr><td>$2048$ kbit/s</td><td>$\pm102$ bit/s</td><td>$49{,}8$</td></tr>
+<tr><td>$8448$ kbit/s</td><td>$\pm253$ bit/s</td><td>$29{,}95$</td></tr>
+<tr><td>$34\,368$ kbit/s</td><td>$\pm687$ bit/s</td><td>$19{,}99$</td></tr>
+<tr><td>$139\,264$ kbit/s</td><td>$\pm2083$ bit/s</td><td>$14{,}96$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Piege>
+
+Pour $139\,264$ kbit/s, la recommandation G.703 donne $\pm15$ ppm, soit $\pm2089$ bit/s, et non $\pm2083$ comme le support. Les trois premières lignes correspondent à $50$, $30$ et $20$ ppm.
+
+</Piege>
+
+Pour multiplexer ces trains, il faut d'abord les synchroniser en les portant à un <b>débit commun</b> : c'est la <b>justification positive nulle</b>. Le passage du débit nominal d'un affluent au débit commun se fait par insertion de bits, retirés au démultiplexage. La PDH européenne rassemble $4$ trains à $2$ Mbit/s en un train à $8$, puis $4$ trains à $8$ en un à $34$, puis $4$ trains à $34$ en un à $140$ Mbit/s. Le débit obtenu dépasse la somme des affluents : $8448-4\times2048=256$ kbit/s, $34\,368-4\times8448=576$ kbit/s, $139\,264-4\times34\,368=1792$ kbit/s.
+
+<Note titre="Défaut de la PDH">
+
+Un train à $2$ Mbit/s n'est pas accessible directement dans les trains à $34$ et $140$ Mbit/s. Pour l'extraire, il faut démultiplexer successivement $140/34$, $34/8$ puis $8/2$.
+
+</Note>
+
+Les trois hiérarchies diffèrent, et leurs plus hauts débits (marqués $*$) ne sont pas normalisés par l'UIT : pour les interconnecter, il faut des équipements intermédiaires. Entre parenthèses, le facteur de multiplexage depuis le niveau inférieur d'après la figure du support.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Niveau</th><th>Europe (kbit/s)</th><th>États-Unis (kbit/s)</th><th>Japon (kbit/s)</th></tr>
+</thead>
+<tbody>
+<tr><td>1 canal</td><td>$64$</td><td>$64$</td><td>$64$</td></tr>
+<tr><td>1er ordre</td><td>$2048$ ($\times30$)</td><td>$1544$ ($\times24$)</td><td>$1544$ ($\times24$)</td></tr>
+<tr><td>2</td><td>$8448$ ($\times4$)</td><td>$6312$ ($\times4$)</td><td>$6312$ ($\times4$)</td></tr>
+<tr><td>3</td><td>$34\,368$ ($\times4$)</td><td>$44\,736$ ($\times7$)</td><td>$32\,064$ ($\times5$)</td></tr>
+<tr><td>4</td><td>$139\,264$ ($\times4$)</td><td>$274\,176^*$</td><td>$97\,728$ ($\times3$)</td></tr>
+<tr><td>5</td><td>$564\,992^*$ ($\times4$)</td><td></td><td>$397\,200^*$ ($\times4$)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+La figure relie aussi les hiérarchies : $3\times2048\to6312$ et $3\times44\,736\to139\,264$ kbit/s.
+
+La <b>SDH</b> organise un multiplexage synchrone. La structure de multiplexage de l'ETSI range chaque affluent dans un conteneur (C), puis dans un conteneur virtuel (VC), qui rejoint des unités d'affluents (TU, TUG) et des unités administratives (AU, AUG) jusqu'au module de transport <b>STM-N</b>.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Affluent</th><th>Chaîne jusqu'au STM-N</th></tr>
+</thead>
+<tbody>
+<tr><td>$139\,264$ kbit/s (ou cellules ATM)</td><td>C4 $\to$ VC4 $\to$ AU4 $\to$ AUG $\to$ STM-N</td></tr>
+<tr><td>$44\,736$ ou $34\,368$ kbit/s</td><td>C3 $\to$ VC3 $\to$ TU3 $\to$ TUG3 ; $3$ TUG3 forment un VC4</td></tr>
+<tr><td>$6312$ kbit/s</td><td>C2 $\to$ VC2 $\to$ TU2 $\to$ TUG2 ; $7$ TUG2 forment un TUG3</td></tr>
+<tr><td>$2048$ kbit/s</td><td>C12 $\to$ VC12 $\to$ TU12 ; $3$ TU12 forment un TUG2</td></tr>
+<tr><td>$1544$ kbit/s (existe en Grande-Bretagne)</td><td>C11 $\to$ VC11</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Un STM-N s'obtient en multiplexant $N$ AUG (et non $N$ STM-1) et en ajoutant un <b>surdébit de section</b> (SOH). Le STM-1 ($155{,}520$ Mbit/s), ou trame de base, contient $1$ AUG et son SOH : capacité équivalente à un train à $140$ Mbit/s ou à $3\times7\times3=63$ trains à $2$ Mbit/s. Le STM-4 ($622{,}080$ Mbit/s) contient $4$ AUG et son SOH.
 
 <DebitsDemo />
 
 <Lacune>
 
-La structure détaillée des trames SDH et ATM n'est donnée que par des figures non reprises : voir le PDF.
+Le support ne détaille ni le format de la trame STM-1, ni les champs du surdébit de section, ni la structure d'une cellule ATM au-delà des $53$ octets (voir le PDF).
 
 </Lacune>
 

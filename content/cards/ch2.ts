@@ -18,5 +18,7 @@ export const ch2: CardDeck = {
     { front: r`TF du peigne`, back: r`$\Sha_T(t)\leftrightarrow\dfrac1T\Sha_{1/T}(f)$` },
     { front: r`TF de l'échelon et du signe`, back: r`$\varepsilon(t)\leftrightarrow\frac12\delta(f)+\frac1{j2\pi f}$ ; $\operatorname{sgn}(t)\leftrightarrow\frac1{j\pi f}$` },
     { front: r`Série de Fourier et Parseval`, back: r`$X_n=\frac1T\int_Tx(t)e^{-j2\pi nt/T}dt$ ; $P_x=\sum_n|X_n|^2$` },
+    { front: r`Transformée de Hilbert`, back: r`$\tilde X(f)=-j\operatorname{sgn}(f)X(f)$ : déphasage de $-90^\circ$ des fréquences positives ; $\cos\to\sin$, $\sin\to-\cos$` },
+    { front: r`Signal analytique`, back: r`$z=x+j\tilde x$ ; $Z(f)=2X(f)$ pour $f>0$, $0$ pour $f<0$ ; enveloppe $|z|$, fréquence instantanée $\frac1{2\pi}\frac{d\varphi}{dt}$` },
   ],
 };

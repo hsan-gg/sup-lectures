@@ -92,7 +92,7 @@ Le champ Protocole de l'en-tête IP est différent du champ Type de la trame Eth
 
 <h3 id="fragmentation">Complément : fragmentation</h3>
 
-Si un paquet dépasse la taille maximale (MTU) du lien suivant, il est découpé en fragments. Le cours ne détaille que les champs ; voici le mécanisme standard. Chaque fragment recopie l'en-tête (même identification), le décalage est exprimé en <b>unités de 8 octets</b> et l'indicateur MF (<i>more fragments</i>) vaut $1$ sauf pour le dernier. Les fragments sont <b>réassemblés uniquement par la destination</b>. Exemple (vérifié par calcul) : un paquet de $4000$ octets ($20$ d'en-tête, $3980$ de données) sur un lien de MTU $1500$ donne trois fragments de données $1480$, $1480$ et $1020$ octets, de décalages $0$, $185$ et $370$.
+Si un paquet dépasse la taille maximale (MTU) du lien suivant, il est découpé en fragments. Le cours ne détaille que les champs ; voici le mécanisme standard. Les 3 bits d'indicateurs sont : un bit réservé (toujours $0$), <b>DF</b> (<i>don't fragment</i>) et <b>MF</b> (<i>more fragments</i>) (hors support). Chaque fragment recopie l'en-tête (même identification), le décalage est exprimé en <b>unités de 8 octets</b> et l'indicateur MF (<i>more fragments</i>) vaut $1$ sauf pour le dernier. Les fragments sont <b>réassemblés uniquement par la destination</b>. Exemple (vérifié par calcul) : un paquet de $4000$ octets ($20$ d'en-tête, $3980$ de données) sur un lien de MTU $1500$ donne trois fragments de données $1480$, $1480$ et $1020$ octets, de décalages $0$, $185$ et $370$.
 
 <h2 id="adresse">3. Adresse IPv4 et masque</h2>
 
@@ -231,7 +231,7 @@ La classe se lit sur le <b>premier octet</b>. Un réseau dont le préfixe n'est 
 </tr>
 <tr>
 <td>$224.0.0.0$ à $239.255.255.255$</td>
-<td>multidiffusion (classe D) ; $224.0.0.0$ à $224.0.0.255$ sur le lien local (protocoles de routage) ; $224.0.1.1$ réservée à NTP</td>
+<td>multidiffusion (classe D) ; $224.0.0.0$ à $224.0.0.255$ sur le lien local (protocoles de routage) ; $224.0.1.0$ à $238.255.255.255$ d'étendue globale ($224.0.1.1$ réservée à NTP)</td>
 </tr>
 </tbody>
 </table>
@@ -272,6 +272,10 @@ Autre exemple, avec la coupure dans le 3e octet : $148.56.64.0/22$ : $64=0100000
 <h3 id="checksum">La somme de contrôle de l'en-tête</h3>
 
 On additionne tous les mots de $16$ bits de l'en-tête (le champ somme valant $0$ au calcul), on replie les retenues au-dessus de $16$ bits, puis on prend le complément à $1$ ; le résultat est placé dans le champ. À la réception, la somme de tous les mots <b>y compris le champ somme</b> doit donner $\texttt{FFFF}$. Vérification sur l'en-tête du TD 2 (exercice 4) : $\texttt{4500}+\texttt{0028}+\texttt{0C39}+\texttt{0000}+\texttt{1E06}+\texttt{8077}+\texttt{C009}+\texttt{C80B}+\texttt{C009}+\texttt{C801}=\texttt{3FFFC}$, et $\texttt{3}+\texttt{FFFC}=\texttt{FFFF}$ : en-tête valide. Comme le TTL change à chaque routeur, chaque routeur recalcule ce champ.
+
+<h3 id="exemple-masque">Exemple : analyser une adresse avec son masque</h3>
+
+Machine $10.200.3.9$ avec le masque $255.255.255.248$ (vérifié avec le module `ipaddress` de Python). Classe A (premier octet $10<128$), mais le masque n'est pas celui de la classe : on a un <b>sous-réseau</b>. Le masque $248=11111000_2$ compte $5$ bits à $1$ dans le dernier octet : préfixe $8+8+8+5=/29$, il reste $3$ bits d'hôte. Dernier octet : $9=00001001_2$, ET avec $11111000_2$ donne $00001000_2=8$ : réseau $10.200.3.8/29$. Diffusion : bits d'hôte à $1$, soit $00001111_2=15$ : $10.200.3.15$. Machines utilisables : $10.200.3.9$ à $10.200.3.14$, soit $2^3-2=6$. L'adresse est privée ($10.0.0.0/8$).
 
 <h3 id="frag-detail">Fragmentation : exemple chiffré</h3>
 

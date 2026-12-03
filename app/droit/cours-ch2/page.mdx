@@ -1,70 +1,205 @@
 export const metadata = {
-  title: "Ch. 2 — Contrats et responsabilité",
-  description: "Conditions de validité, vices du consentement, nullité, force obligatoire, inexécution et responsabilité délictuelle.",
+  title: "Ch. 2 — Le droit de l'entreprise",
+  description: "Cours de H. Messaoudi : formes d'entreprise (entreprise individuelle, SNC, SCS, société en participation, SA, SCA, SARL, SUARL), auto-entrepreneur et ESS, contrat de société, apports, formalités de création, organes de direction.",
 };
 
-# Chapitre 2 — Contrats et responsabilité
+# Chapitre 2 — Le droit de l'entreprise
 
-<p className="sub">Droit des affaires, INDP1, semestre 1, période 2. Rédigé à partir des textes officiels, et non du cours de l'enseignant.</p>
+<p className="sub">Droit des affaires, INDP1, période 2. Cours de Mme Houyem Messaoudi, diapositives 20 à 63 (le cours le numérote « chapitre II »), complété par le Code des sociétés commerciales (CSC) et les textes du Drive : décret-loi 2020-33 (auto-entrepreneur), loi 2020-30 (économie sociale et solidaire), décret 2022-765 (crowdfunding).</p>
 
-<h2 id="validite">1. Les quatre conditions (COC, art. 2)</h2>
+<h2 id="choix">1. Choisir la forme de l'entreprise</h2>
 
-1. La <b>capacité</b> de s'obliger ; 2. une <b>déclaration valable de volonté</b> sur les éléments essentiels ; 3. un <b>objet certain</b> ; 4. une <b>cause licite</b>.
+**Entreprise ou société ?** L'entreprise est l'activité économique organisée ; la société est l'une des formes juridiques qu'elle peut prendre. Une entreprise individuelle n'est pas une société : elle n'a pas de personnalité morale distincte de son exploitant.
 
-La convention n'est parfaite que par l'<b>accord</b> sur les éléments essentiels et sur les clauses que les parties jugent essentielles (art. 23).
+**Une startup est-elle une forme d'entreprise ?** Non. « Startup » est un **label** (hors support : loi 2018-20 sur les startups) accordé à une société qui remplit des conditions d'âge, de taille et d'innovation : la startup garde sa forme juridique (SARL, SA…).
 
-<ContratDemo />
+<h2 id="formes">2. Les trois familles d'entreprises</h2>
 
-<h2 id="capacite">2. Capacité</h2>
+Le droit tunisien regroupe les entreprises en trois familles.
 
-Toute personne est capable sauf si la loi la déclare incapable (art. 3). Incapacité absolue : mineur jusqu'à $13$ ans révolus, aliénation mentale totale, personnes morales assimilées aux mineurs (art. 5). Capacité limitée : mineur au-delà de $13$ ans non assisté, certains interdits (art. 6). Majorité : <b>18 ans</b> depuis la loi 2010-39.
+<h3 id="personnes">Les entreprises de personnes</h3>
 
-<Piege>
+- **L'entreprise individuelle** : la forme la plus simple pour entreprendre. Limitée à une seule personne physique, elle porte son nom et n'exige aucun capital. Elle équivaut au statut d'indépendant.
+- **La société en nom collectif (SNC)** : des associés peu nombreux, qui se connaissent et se font confiance. Elle agit sous une **raison sociale**. Les créanciers peuvent poursuivre l'actif de la société **et** le patrimoine de chacun des associés pour **la totalité** de la dette sociale. En principe, les associés ne peuvent pas céder leurs parts, et la mort d'un associé met fin à la société, sauf clause contraire.
+- **La société en commandite simple (SCS)** : au moins deux associés **commandités**, personnellement et solidairement responsables du passif, et au moins deux **commanditaires**, tenus seulement à concurrence de leurs apports. La raison sociale contient les noms de tous les commandités suivis de « SCS ». Le commanditaire ne peut pas s'immiscer dans la gestion.
+- **La société en participation** : elle n'est pas destinée à être connue des tiers, donc pas soumise à publicité. Chaque associé s'engage à titre personnel et sous sa responsabilité pour le compte de tous.
 
-L'édition du COC consultée affiche encore <b>20 ans</b> aux articles 6 et 7. La loi n° 2010-39 a remplacé ce seuil par 18 ans.
+<h3 id="capitaux">Les sociétés de capitaux</h3>
 
-</Piege>
+- **La société anonyme (SA)** : le prototype des sociétés par actions. Elle repose sur l'apport de capital sans considération de l'apporteur, qui reste anonyme et peut même être mineur. Au moins **sept actionnaires**, tenus seulement à concurrence de leurs apports ; la mort d'un actionnaire n'affecte pas la société. Capital minimum : **5 000 DT** sans appel public à l'épargne (APE), **50 000 DT** avec. Elle est **commerciale par la forme**, quel que soit son objet.
+- **La société en commandite par actions (SCA)** : capital divisé en actions, avec deux commandités ou plus et des commanditaires. Seuls les commanditaires sont actionnaires et ne supportent les pertes qu'à concurrence de leurs apports ; les commandités sont commerçants et répondent indéfiniment et solidairement des dettes sociales. Capital d'au moins 5 000 DT.
 
-<h2 id="vices">3. Vices du consentement</h2>
+<h3 id="hybrides">Les sociétés hybrides</h3>
 
-Le consentement est annulable s'il est donné par <b>erreur</b>, surpris par <b>dol</b> ou extorqué par <b>violence</b> (art. 43).
+- **La SARL** : elle tient de la société de personnes le caractère **intuitu personae** à sa constitution, et de la SA la responsabilité limitée aux apports et le caractère commercial par la forme. **Pas de capital minimum** ; au plus **50 associés**.
+- **La SUARL** : une SARL à **associé unique**, qui sépare son patrimoine personnel du patrimoine affecté à son activité professionnelle.
+
+<SocieteDemo />
 
 <TableWrap>
 <table>
 <thead>
-<tr><th>Vice</th><th>Condition</th></tr>
+<tr><th>Forme</th><th>Associés</th><th>Responsabilité</th><th>Capital minimum</th></tr>
 </thead>
 <tbody>
-<tr><td>erreur de droit</td><td>cause unique ou principale, et excusable (art. 44)</td></tr>
-<tr><td>erreur de fait</td><td>sur l'identité, l'espèce ou une qualité déterminante (art. 45) ; une erreur de calcul se rectifie (art. 47)</td></tr>
-<tr><td>violence</td><td>contrainte illégale, déterminante, causant souffrance, trouble ou crainte d'un préjudice notable (art. 50-51), même venant d'un tiers (art. 53)</td></tr>
-<tr><td>dol</td><td>manœuvres ou réticences sans lesquelles on n'aurait pas contracté ; d'un tiers s'il était connu du bénéficiaire (art. 56). Un dol accessoire ne donne que des dommages-intérêts (art. 57)</td></tr>
+<tr><td>Entreprise individuelle</td><td>1 personne physique</td><td>tout son patrimoine</td><td>aucun</td></tr>
+<tr><td>SNC</td><td>2 ou plus</td><td>illimitée et solidaire</td><td>aucun</td></tr>
+<tr><td>SCS</td><td>2 commandités et 2 commanditaires au moins</td><td>commandités : illimitée ; commanditaires : apports</td><td>aucun</td></tr>
+<tr><td>SA</td><td>7 au moins</td><td>limitée aux apports</td><td>5 000 DT ; 50 000 DT avec APE</td></tr>
+<tr><td>SCA</td><td>commandités et commanditaires</td><td>commandités : illimitée ; commanditaires : apports</td><td>5 000 DT</td></tr>
+<tr><td>SARL</td><td>2 à 50</td><td>limitée aux apports</td><td>aucun</td></tr>
+<tr><td>SUARL</td><td>1</td><td>limitée aux apports</td><td>aucun</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
-La <b>lésion</b> seule n'annule pas, sauf si elle résulte d'un dol ou frappe un mineur ou un incapable (au-delà du tiers de la valeur, art. 60-61).
+<h3 id="statuts-particuliers">Trois régimes particuliers (textes du Drive)</h3>
 
-<h2 id="objet">4. Objet, cause, nullité</h2>
+**L'auto-entrepreneur** (décret-loi 2020-33 du 10 juin 2020). Personne physique **de nationalité tunisienne** qui exerce **individuellement** une activité dans l'industrie, l'agriculture, le commerce, les services, l'artisanat ou les métiers, avec un chiffre d'affaires annuel d'au plus **75 000 DT** (art. 2). Il s'inscrit au **Registre national de l'auto-entrepreneur** sur une plateforme en ligne et reçoit une carte renouvelable tous les trois ans, sous 15 jours (art. 4 et 5). Il tient un registre des recettes et des dépenses (art. 6). Il paie une **contribution unique** qui remplace l'impôt sur le revenu, la TVA et les cotisations sociales : $0{,}5\ \%$ du chiffre d'affaires annuel au titre de l'impôt, et $7{,}5\ \%$ des deux tiers du salaire minimum (agricole ou industriel) au titre de la sécurité sociale (art. 7).
 
-L'objet doit être dans le commerce (art. 62), déterminé au moins quant à son espèce (art. 63) et possible. Une obligation sans cause ou à cause illicite (contraire à la loi, à l'ordre public, aux bonnes mœurs) est <b>non avenue</b> (art. 67) ; la cause est présumée licite (art. 68).
+**L'entreprise de l'économie sociale et solidaire** (loi 2020-30 du 30 juin 2020). L'ESS est un modèle économique d'activités **à finalité sociale** dont le but principal n'est pas de partager les bénéfices (art. 2). Le label « entreprise de l'ESS » est accordé dans un délai d'un mois, faute de quoi la demande est réputée acceptée (art. 3). Principes cumulatifs (art. 4) : primauté de l'humain sur le capital, adhésion et retrait libres, gestion démocratique (**un membre, une voix**), coopération, **lucrativité limitée** (15 % des excédents en réserves jusqu'à 50 % du capital, au plus 5 % pour des activités sociales, culturelles ou environnementales, au plus 25 % répartis), propriété collective indivisible, indépendance vis-à-vis des autorités publiques et des partis.
 
-- <b>Nullité de plein droit</b> : condition de formation manquante ou texte (art. 325) ; aucun effet, restitution de l'indu ; la confirmation est sans effet (art. 329).
-- <b>Rescision</b> (annulabilité) : vices, incapacité… ; l'action se prescrit en principe par <b>un an</b> (art. 330), à compter de la découverte de l'erreur ou du dol, ou de la fin de la violence (art. 331).
+**La société citoyenne** (décret-loi 15 du 20 mars 2022, texte arabe du Drive, JORT du 21 mars 2022). Régime spécial de société à **finalité sociale** : une personne morale créée par un groupe d'habitants d'une région pour mener collectivement une activité économique à partir de leur territoire, par souci de justice sociale et de partage équitable des richesses (art. 2). Elle a la personnalité juridique (art. 4). Repères :
 
-<h2 id="effets">5. Effets</h2>
+- **Locale** (activité dans une délégation ou des délégations voisines) ou **régionale** (art. 7).
+- Au moins **50 personnes physiques** ayant la qualité d'électeur aux élections municipales (art. 13) ; capital d'au moins **10 000 DT** (locale) ou **20 000 DT** (régionale) (art. 14), **entièrement libéré** avant le dépôt au RNE (art. 20).
+- **Un membre, une voix**, quel que soit son apport ; un participant ne peut détenir plus d'une part (art. 6 et 36). Responsabilité limitée au capital et aux parts (art. 11).
+- Activité politique et œuvres de bienfaisance ou collecte de dons **interdites** (art. 9).
+- Constitution : publication préalable au JORT et dans deux quotidiens dont un en arabe (art. 16) ; personnalité morale à compter de la publication au RNE (art. 21).
+- Direction : conseil d'administration de **6 à 12 membres**, en nombre divisible par trois, élus pour **3 ans** (art. 26) ; assemblées constitutive, ordinaire (au moins une fois par an, dans les six mois de la clôture, art. 33) et extraordinaire (art. 37).
 
-<Thm titre="Force obligatoire">
+Les statuts types sont dans le PDF du Drive ; non relus ligne à ligne ici.
 
-Les obligations valablement formées <b>tiennent lieu de loi</b> aux parties ; elles ne se révoquent que d'un commun accord ou dans les cas prévus par la loi (art. 242). Elles s'exécutent <b>de bonne foi</b> (art. 243).
+<h2 id="creation">3. Les étapes de la création</h2>
 
-</Thm>
+Une entreprise part d'un projet porté par un ou plusieurs **fondateurs**. Ils établissent le **contrat de société**, puis accomplissent les formalités de publicité, d'immatriculation et, si besoin, les autorisations administratives.
 
-On ne peut s'exonérer d'avance de sa faute lourde ou de son dol (art. 244). Les dommages-intérêts couvrent la <b>perte subie</b> et le <b>gain manqué</b> directement causés par l'inexécution (art. 278).
+<Def titre="Contrat de société (CSC, art. 2)">
 
-<h2 id="delit">6. Responsabilité délictuelle</h2>
+Contrat par lequel deux ou plusieurs personnes conviennent d'affecter en commun leurs apports, en vue de partager le bénéfice ou de profiter de l'économie qui pourrait en résulter. Exception : la SUARL, à associé unique.
 
-Réparation du dommage causé volontairement (art. 82) ou par <b>faute</b> (art. 83) lorsque le fait en est la cause directe : il faut une faute, un dommage (matériel ou moral) et un lien de causalité. Les clauses contraires sont sans effet. L'action se prescrit par $3$ ans à compter de la connaissance du dommage et de son auteur, et au plus par $15$ ans après le dommage.
+</Def>
+
+<h3 id="conditions-communes">Conditions communes à tout contrat</h3>
+
+1. **Le consentement** : la volonté de collaborer à une œuvre commune (l'**affectio societatis**). Il doit être libre et éclairé, exempt d'**erreur**, de **dol**, de **lésion** et de **violence**.
+2. **La capacité** : la capacité commerciale n'est exigée que des associés de SNC et des commandités, tenus indéfiniment et solidairement du passif. Elle n'est pas nécessaire pour les associés de SARL et les actionnaires de SA, qui ne sont ni commerçants ni responsables sur leurs biens.
+3. **L'objet** : une activité **licite**. L'objet social détermine en principe la nature civile ou commerciale : une société qui fait, à titre professionnel, des actes de production, de circulation, d'entremise ou de spéculation est commerciale, donc régie par le CSC. Tout ce qui n'est pas interdit étant permis, les fondateurs choisissent librement un objet licite.
+4. **La cause** : la raison concrète pour laquelle les associés se sont mis en société (faire tel commerce, assurer tel service), elle aussi licite.
+
+<ContratDemo />
+
+<h3 id="conditions-specifiques">Conditions propres au contrat de société</h3>
+
+**1. Les apports**, condition indispensable :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Apport</th><th>Nature</th><th>Règle à retenir</th></tr>
+</thead>
+<tbody>
+<tr><td><b>En numéraire</b></td><td>une somme d'argent contre des droits sociaux</td><td>On parle de souscription et de libération. SA : la <b>moitié</b> du capital est libérée à la constitution, le reste dans <b>5 ans</b> au plus. SARL : libération en même temps que la souscription.</td></tr>
+<tr><td><b>En nature</b></td><td>des biens transmis en propriété ou en jouissance (par exemple un fonds de commerce)</td><td>Ils doivent être <b>évalués</b>, dans l'intérêt des associés et des créanciers ; dans la SA, par le commissaire aux comptes.</td></tr>
+<tr><td><b>En industrie</b></td><td>le travail, les connaissances, le talent ou la notoriété de l'associé</td><td>Il ne figure <b>pas dans le capital</b>, mais donne les mêmes droits que les autres pour le partage des bénéfices et des pertes.</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+**2. Le partage des bénéfices et la contribution aux pertes.** La société vise un bénéfice ou une économie (par exemple réduire une dépense). La contribution aux pertes est le corollaire du partage des gains : les associés l'aménagent librement, dans certaines limites.
+
+**3. L'affectio societatis.** Pas de société sans volonté de s'associer ; l'**égalité dans la collaboration** montre sa présence.
+
+<h3 id="sanctions">Sanction</h3>
+
+Si les conditions de constitution ne sont pas respectées, la société encourt la **nullité**. Mais le législateur permet de **régulariser** pour sauver la société.
+
+<h3 id="formalites">Publicité et immatriculation</h3>
+
+Les fondateurs élaborent les statuts, apportent les capitaux et accomplissent les formalités. Ils restent responsables si la société est annulée ou, plus généralement, si une irrégularité est commise pendant la constitution. Leurs missions :
+
+1. réunir les fonds du capital social et les déposer ;
+2. signer un bail commercial si nécessaire ;
+3. enregistrer les statuts ;
+4. immatriculer la société au **Registre national des entreprises (RNE)** en y déposant les actes enregistrés, pour obtenir un **identifiant unique** ;
+5. déclarer son existence au bureau de contrôle des impôts ;
+6. publier la constitution au **JORT** et dans **deux quotidiens**, l'un en arabe, l'autre en français ;
+7. s'affilier à la sécurité sociale.
+
+Une fois la **personnalité morale** acquise, la société a des droits et des obligations, un patrimoine propre, une identité, un nom et une nationalité. Par ses représentants, elle est capable dans la limite de la loi et de son objet social : elle peut agir en justice et passer des contrats.
+
+<Note>
+
+Le **financement participatif** (crowdfunding) en valeurs mobilières est une autre façon de réunir des capitaux. Selon le décret 2022-765 du 19 octobre 2022, les plateformes qui l'organisent doivent obtenir un **agrément du Conseil du marché financier** (CMF), qui répond dans un délai de trois mois (art. 2 à 4), et avoir un capital d'au moins **100 000 DT**, entièrement libéré à la constitution (art. 5).
+
+</Note>
+
+<h2 id="fonctionnement">4. Le fonctionnement de l'entreprise</h2>
+
+Dans l'entreprise individuelle, le dirigeant a tous les pouvoirs. Dans une société, ils sont répartis entre les **dirigeants** et les **assemblées générales** d'associés.
+
+<h3 id="direction-personnes">Dans les sociétés de personnes</h3>
+
+- **SNC** : la gestion est un droit pour tous les associés. Le ou les gérants sont nommés par les statuts ou par une décision ultérieure prise à l'**unanimité**. Un gérant peut ne pas être associé ; les associés qui le nomment doivent alors détenir au moins les **trois quarts** du capital.
+- **SCS** : seuls les **commandités** gèrent ; les commanditaires, qui ne répondent pas personnellement des dettes, n'y sont pas autorisés.
+- **Société en participation** : société occulte, gérée par un ou plusieurs gérants choisis parmi les associés, qui agissent en leur nom et dans l'intérêt de la société.
+
+<h3 id="direction-sa">Dans la société anonyme</h3>
+
+La personne s'efface devant le capital : la SA fonctionne avec des organes de direction, des actionnaires non dirigeants qui les contrôlent et des **commissaires aux comptes**. Deux modes de direction :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th></th><th>Mode classique</th><th>Mode moderne</th></tr>
+</thead>
+<tbody>
+<tr><td>Organes</td><td><b>conseil d'administration</b> et <b>PDG</b></td><td><b>directoire</b> et <b>conseil de surveillance</b></td></tr>
+<tr><td>Composition</td><td>3 à 12 membres, personnes physiques ou morales, nommés par l'AG constitutive ou ordinaire ; le conseil élit un PDG parmi ses membres</td><td>directoire nommé par le conseil de surveillance pour <b>6 ans</b> au plus, renouvelables ; conseil de surveillance de 3 à 12 membres, tous actionnaires</td></tr>
+<tr><td>Pouvoirs</td><td>le conseil a les pouvoirs les plus étendus pour agir au nom de la société, dans la limite de l'objet social</td><td>le directoire a les pouvoirs les plus étendus, sous réserve de ceux du conseil de surveillance et des AG ; le conseil de surveillance contrôle en permanence la gestion</td></tr>
+<tr><td>Contrôle</td><td></td><td>rapport du directoire chaque <b>trimestre</b> et à la clôture de l'exercice (sous <b>3 mois</b>) ; le conseil de surveillance présente ses observations à l'AG</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Quel que soit le mode, les actionnaires ont les mêmes droits : prendre connaissance des documents comptables, obtenir à tout moment une copie des documents sociaux s'ils détiennent au moins **10 %** du capital, participer aux assemblées générales ordinaires et extraordinaires.
+
+<h3 id="direction-sarl">Dans la SARL et la SUARL</h3>
+
+La SARL est dirigée par un ou plusieurs **gérants, personnes physiques**, associés ou non, désignés par les statuts ou par un acte séparé ; ils ont tout pouvoir pour agir en toute circonstance au nom de la société. Le CSC précise : sans durée fixée, le mandat dure **3 ans**, renouvelable (art. 112), et envers les tiers la société est engagée par les actes du gérant qui relèvent de l'objet social (art. 114). La SUARL fonctionne comme une SARL, sans les règles sur les assemblées d'associés.
+
+<Lacune>
+
+La diapositive d'introduction du fonctionnement annonce une seconde section sur l'« environnement juridique très varié » des dirigeants, mais le support s'arrête à la diapositive 63 sans la traiter.
+
+</Lacune>
+
+<Piege>
+
+Le cours numérote ce chapitre « chapitre II » et le suivant aussi « chapitre II » (après un « chapitre introductif ») : sur ce site, les chapitres sont numérotés de 1 à 4 dans l'ordre du cours.
+
+</Piege>
+
+<h2 id="examens-forme">5. Ce que les corrigés d'examen ajoutent</h2>
+
+Les corrigés officiels de janvier 2020 et janvier 2023 (voir les [examens corrigés](/droit/examens)) appliquent le chapitre à des cas. Règles à retenir :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Question type</th><th>Réponse du corrigé</th></tr>
+</thead>
+<tbody>
+<tr><td>Six associés : quelles formes sont possibles ?</td><td>SNC, SCS, société en participation, SCA, SARL : oui. <b>SA</b> : non, il faut sept actionnaires (et le capital serait sans appel public à l'épargne). <b>SUARL</b> : non, elle n'a qu'un associé.</td></tr>
+<tr><td>Un fonctionnaire peut-il être associé ?</td><td>Pas de cumul de la qualité de commerçant avec celle de fonctionnaire : il peut être <b>commanditaire</b> dans une SCS, pas commandité ni associé de SNC.</td></tr>
+<tr><td>Responsabilité selon la forme</td><td>SNC : illimitée et solidaire. SCS et SCA : commandités indéfiniment et solidairement ; commanditaires limités à leurs apports, sans gestion. Société en participation : chacun agit en son nom sans révéler la qualité d'associé aux tiers. SARL : limitée aux apports.</td></tr>
+<tr><td>Libération différée des apports ?</td><td>Non, sauf dans la <b>SA</b>, et pour <b>50 %</b> du capital seulement (le reste dans les 5 ans). En SARL, libération à la souscription.</td></tr>
+<tr><td>Apport d'un ordinateur avec sa facture ?</td><td>C'est un apport <b>en nature</b>, accepté sous condition d'<b>évaluation par le commissaire aux apports</b> (la facture ne suffit pas). L'apporteur a des droits sociaux proportionnels à son apport total (numéraire + valeur du bien).</td></tr>
+<tr><td>Un mineur peut-il être associé ?</td><td>Cela dépend de la responsabilité et de la qualité de commerçant : <b>oui</b> dans une SA, une SARL, ou comme commanditaire (SCS, SCA) ; <b>non</b> dans une SNC, comme commandité (SCS, SCA) ou dans une SUARL.</td></tr>
+<tr><td>Entreprise individuelle et SUARL ?</td><td>Dans l'entreprise individuelle, le patrimoine personnel et le patrimoine professionnel se confondent (risque de tout perdre en cas de faillite). Dans la SUARL, ils sont séparés.</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
 <h2 id="quiz">Quiz interactif</h2>
 
@@ -74,12 +209,22 @@ Réparation du dommage causé volontairement (art. 82) ou par <b>faute</b> (art.
 
 <Flashcards id="dr2" />
 
-<h2 id="sources">Textes de référence</h2>
+{/* support:debut */}
 
-<Ressources>
+<h2 id="support">Les PDF de ce chapitre</h2>
 
-<Ressource type="cours" href="http://www.bna.tn/documents/Code_des_obligations_et_des_contrats.pdf" titre="Code des obligations et des contrats (édition consolidée après la loi de 2005)" />
+<PdfDoc src="/pdf/droit/chapitres/ch2-cours-messaoudi-2026-2027-p20-63.pdf" titre="Cours de H. Messaoudi, pages 20 à 63 (44 pages)" />
 
-<Ressource type="cours" href="https://legislation-securite.tn/wp-content/uploads/sites/5/2023/11/Loi-n%C2%B0-2010-39-du-26-Juillet-2010-Fr.pdf" titre="Loi 2010-39, majorité à 18 ans" />
+<PdfDoc src="/pdf/droit/cours/code-societes-commerciales-ar.pdf" titre="Code des sociétés commerciales, version arabe (220 pages)" />
 
-</Ressources>
+<PdfDoc src="/pdf/droit/cours/decret-loi-2020-33-auto-entrepreneur.pdf" titre="Décret-loi 2020-33 : l'auto-entrepreneur (5 pages)" />
+
+<PdfDoc src="/pdf/droit/cours/loi-2020-30-ess.pdf" titre="Loi 2020-30 : l'économie sociale et solidaire (5 pages)" />
+
+<PdfDoc src="/pdf/droit/cours/decret-2022-765-crowdfunding.pdf" titre="Décret 2022-765 : le crowdfunding en valeurs mobilières (6 pages)" />
+
+<PdfDoc src="/pdf/droit/cours/decret-15-2022-societes-citoyennes.pdf" titre="Décret-loi 15 de 2022 : les sociétés citoyennes (arabe) (11 pages)" />
+
+<PdfDoc src="/pdf/droit/cours/statuts-types-societes-citoyennes.pdf" titre="Statuts types des sociétés citoyennes (arabe) (44 pages)" />
+
+{/* support:fin */}

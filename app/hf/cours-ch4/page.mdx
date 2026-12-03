@@ -1,0 +1,360 @@
+export const metadata = {
+  title: "Ch. 4 — Adaptation d'impédance",
+  description: "Transfert maximal de puissance et adaptation conjuguée, effet des éléments L et C sur l'abaque, réseaux en L (formules et conditions d'existence), transformateur quart d'onde, stub simple et double stub, choix de la technique, exemples vérifiés et exercices d'examen.",
+};
+
+# Chapitre 4 — Adaptation d'impédance
+
+<p className="sub">Hyperfréquences, INDP1, période 1 · d'après la partie 4 du cours de R. Barrak (2025-2026) et la partie III du cours de F. Choubani (2023). Tous les exemples ont été recalculés en Python : après adaptation, le module du coefficient de réflexion tombe à $10^{-15}$, et la lecture « sur l'abaque » est confirmée à deux chiffres près.</p>
+
+<h2 id="pourquoi">1. Pourquoi adapter ?</h2>
+
+L'objectif est de faire passer le <b>maximum de puissance</b> du générateur à la charge, à travers la ligne. Il faut pour cela deux choses :
+
+1. <b>adapter la charge à la ligne</b> : la ligne transfère alors toute sa puissance à la charge, ce qui revient à $Z_L=Z_c$ ($\Gamma_L=0$, ROS $=1$, pas d'onde réfléchie) ;
+2. <b>adapter le générateur à la ligne</b> : le générateur doit transmettre le maximum de puissance à la ligne.
+
+Pour la seconde condition, on prend un générateur de Thévenin (tension crête $V_g$, impédance $Z_g=R_g+jX_g$) fermé sur $Z_L=R_L+jX_L$. La puissance reçue par la charge est
+
+$$
+P=\tfrac12\operatorname{Re}\left(V_1I_1^{*}\right)=\tfrac12\,|V_g|^{2}\,\frac{R_L}{(R_L+R_g)^{2}+(X_L+X_g)^{2}} .
+$$
+
+Le dénominateur est minimal pour $X_L=-X_g$ (résonance) ; ensuite $\partial P/\partial R_L=0$ donne $R_L=R_g$.
+
+<Thm titre="Adaptation conjuguée">
+
+Le transfert de puissance est maximal pour $Z_L=Z_g^{*}$, soit $R_L=R_g$ et $X_L=-X_g$. La puissance maximale (puissance disponible du générateur) vaut $P_{\max}=\dfrac{|V_g|^{2}}{8R_g}$. Pour une impédance de référence réelle, la condition s'écrit aussi $\Gamma_L=\Gamma_S^{*}$.
+
+</Thm>
+
+Pour des impédances réelles, le rapport à la puissance maximale est $P/P_{\max}=\dfrac{4R_LR_g}{(R_L+R_g)^{2}}$.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>$R_L/R_g$</th><th>$0{,}1$</th><th>$0{,}5$</th><th>$1$</th><th>$2$</th><th>$10$</th></tr>
+</thead>
+<tbody>
+<tr><td>$P/P_{\max}$</td><td>$0{,}331$</td><td>$0{,}889$</td><td>$1$</td><td>$0{,}889$</td><td>$0{,}331$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+La courbe est symétrique en $R_L/R_g\leftrightarrow R_g/R_L$. Un désaccord de 2 pour 1 (ROS $=2$, $|\Gamma|=1/3$) coûte déjà $|\Gamma|^{2}=1/9$, soit $11\ \%$ de la puissance.
+
+Ajouter des résistances ne peut pas améliorer le transfert : elles dissipent de l'énergie. <b>On n'adapte pas avec des résistances.</b> Pour une charge complexe, on ajoute des éléments <b>réactifs</b> ($L$, $C$) ou des tronçons de <b>ligne</b> (stubs court-circuités ou ouverts). Trois familles de techniques :
+
+- <b>éléments discrets</b> : $L$ et $C$ en série ou en parallèle (réseaux en L, en Gamma, en Gamma inversé, en T, en Pi) ;
+- <b>éléments répartis</b> : lignes et stubs (transformateur quart d'onde, stub simple, double stub) ;
+- <b>solutions mixtes</b> : par exemple un tronçon de ligne suivi d'un élément réactif.
+
+<h2 id="deplacements">2. Effet d'un élément sur l'abaque</h2>
+
+Un élément en <b>série</b> ajoute son impédance : on travaille sur l'abaque des <b>impédances</b>. Un élément en <b>parallèle</b> ajoute son admittance : on travaille sur celui des <b>admittances</b>, c'est-à-dire au point symétrique du point d'impédance par rapport au centre (chapitre 3). Un élément réactif ne modifie que la partie imaginaire : la partie réelle reste constante, et le point se déplace sur un <b>cercle de résistance constante</b> (série) ou de <b>conductance constante</b> (parallèle).
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Élément ajouté</th><th>Grandeur normalisée</th><th>Cercle suivi</th><th>Sens</th></tr>
+</thead>
+<tbody>
+<tr><td>inductance série $L_s$</td><td>$x\to x+\dfrac{\omega L_s}{Z_0}$</td><td>$r=$ cste</td><td>horaire</td></tr>
+<tr><td>condensateur série $C_s$</td><td>$x\to x-\dfrac{1}{\omega C_sZ_0}$</td><td>$r=$ cste</td><td>antihoraire</td></tr>
+<tr><td>condensateur parallèle $C_p$</td><td>$b\to b+\omega C_pZ_0$</td><td>$g=$ cste</td><td>horaire</td></tr>
+<tr><td>inductance parallèle $L_p$</td><td>$b\to b-\dfrac{Z_0}{\omega L_p}$</td><td>$g=$ cste</td><td>antihoraire</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+À retenir : $x_L>0$, $x_C<0$, $b_C>0$, $b_L<0$. Tout ce qui fait <b>monter</b> $x$ (inductance série) ou $b$ (condensateur parallèle) tourne dans le sens <b>horaire</b>. Une résistance série augmente $r$ (arc $x=$ cste, vers le circuit ouvert) ; une résistance parallèle augmente $g$ (arc $b=$ cste, vers le court-circuit) : ces déplacements dissipent de la puissance.
+
+Un chemin d'adaptation est une suite de déplacements qui amène $z_L$ au centre ($z=1$). Les deux seuls cercles qui passent par le centre sont $r=1$ et $g=1$ : le <b>dernier</b> élément ajouté doit donc partir de l'un d'eux.
+
+<h2 id="localises">3. Adaptation par éléments localisés : réseaux en L</h2>
+
+Deux éléments réactifs, l'un en série et l'autre en parallèle, suffisent : le premier amène le point sur le cercle $r=1$ ou $g=1$, le second le ramène au centre. Il y a deux montages :
+
+- <b>(a)</b> l'élément en <b>parallèle</b> (susceptance $jB$) côté charge, puis l'élément en <b>série</b> (réactance $jX$) côté générateur ;
+- <b>(b)</b> l'élément en <b>série</b> (réactance $jX$) côté charge, puis l'élément en <b>parallèle</b> (susceptance $jB$) côté générateur.
+
+Solutions analytiques (diapo 119), pour $Z_L=R_L+jX_L$ et une impédance de référence $Z_0$. Les deux signes de $\pm$ donnent les deux solutions.
+
+Montage (a) :
+
+$$
+B=\frac{X_L\pm\sqrt{R_L/Z_0}\,\sqrt{R_L^{2}+X_L^{2}-Z_0R_L}}{R_L^{2}+X_L^{2}},\qquad X=\frac1B+\frac{X_LZ_0}{R_L}-\frac{Z_0}{BR_L} .
+$$
+
+Montage (b) :
+
+$$
+B=\pm\frac{\sqrt{(Z_0-R_L)/R_L}}{Z_0},\qquad X=BZ_0R_L-X_L .
+$$
+
+Le signe donne la nature de l'élément : $X>0$ pour une inductance $L=X/\omega$, $X<0$ pour un condensateur $C=-1/(\omega X)$ ; $B>0$ pour un condensateur $C=B/\omega$, $B<0$ pour une inductance $L=-1/(\omega B)$.
+
+<b>Existence.</b> Dans (a), la racine est réelle si et seulement si $R_L^{2}+X_L^{2}\ge Z_0R_L$, c'est-à-dire $G_L=\operatorname{Re}(1/Z_L)\le1/Z_0$ : la charge est <b>hors</b> du cercle $g=1$. Dans (b), il faut $R_L\le Z_0$ : la charge est <b>hors</b> du cercle $r=1$. Les zones interdites (« forbidden area » des diapos 120 et 121) sont les intérieurs de ces cercles. Comme aucun point n'a à la fois $r>1$ et $g>1$ ($g>1$ équivaut à $r^{2}+x^{2}<r$, impossible si $r>1$), <b>toute charge</b> peut être adaptée par l'un des deux montages. Chacune des huit combinaisons de types (par exemple $L$ série et $C$ parallèle) n'en couvre toutefois qu'une partie.
+
+<Methode>
+
+Réseau en L : (1) normaliser $z_L$ et placer $y_L$ ; (2) choisir le montage d'après $r_L\le1$ (série d'abord) ou $g_L\le1$ (parallèle d'abord) ; (3) suivre le cercle de l'élément ajouté jusqu'au cercle $r=1$ ou $g=1$ ; (4) lire la variation de $x$ ou de $b$ ; (5) convertir en $L$ ou $C$ avec $\omega$ ; (6) suivre le second cercle jusqu'au centre ; (7) vérifier que $z_{in}=1$.
+
+</Methode>
+
+<Note titre="Exemple de R. Barrak : ZL = 120 + j125 Ω, ligne 50 Ω, 2 GHz">
+
+On normalise : $z_L=2{,}4+j2{,}5$ et $y_L=1/z_L=0{,}1998-j0{,}2082$ (la diapo lit $0{,}2-j0{,}22$ sur l'abaque). Comme $r_L=2{,}4>1$, c'est le montage (a). Sur le cercle $g=0{,}1998$, l'intersection avec le cercle $r=1$ est en $b'=\pm\sqrt{g-g^{2}}=\pm0{,}3999$, donc $y_{int}=0{,}1998\pm j0{,}3999$ (la diapo : $0{,}2+j0{,}4$) et $z_{int}=1\mp j2{,}001$ (la diapo : $1-j2$).
+
+<b>Solution 1</b> (condensateur parallèle puis inductance série) : $b_p=b'-b_L=0{,}3999+0{,}2082=0{,}608$, donc $C_p=\dfrac{b_p}{\omega Z_0}=0{,}968$ pF ; puis $x_s=+2{,}001$, donc $L_s=\dfrac{x_sZ_0}{\omega}=7{,}96$ nH. La diapo donne $0{,}98$ pF et $7{,}95$ nH : l'écart sur $C_p$ vient de la lecture graphique de $y_L$.
+
+<b>Solution 2</b> (inductance parallèle puis condensateur série) : $b_p=-0{,}3999+0{,}2082=-0{,}1917$, donc $L_p=\dfrac{Z_0}{\omega|b_p|}=20{,}75$ nH ; puis $x_s=-2{,}001$, donc $C_s=\dfrac{1}{\omega|x_s|Z_0}=0{,}795$ pF.
+
+Contrôle par les formules (a) : $B=12{,}16$ mS ou $-3{,}83$ mS et $X=\pm100{,}05\ \Omega$, ce qui redonne $b_p=BZ_0=0{,}608$ ou $-0{,}192$. Dans les deux cas $|\Gamma_{in}|<10^{-15}$.
+
+</Note>
+
+<Note titre="Exemple de F. Choubani : ZL = 10 − j10 Ω vers 50 Ω, L série puis C parallèle">
+
+$R_L=10\ \Omega\le Z_0$ : le montage (b) convient. $B=\pm\dfrac{\sqrt{(50-10)/10}}{50}=\pm0{,}04$ S et $X=BZ_0R_L-X_L=0{,}04\cdot50\cdot10+10=30\ \Omega$. Donc $\omega L=30\ \Omega$ et $\omega C=0{,}04$ S ; à $1$ GHz, $L=4{,}77$ nH et $C=6{,}37$ pF (le cours laisse $L$ et $C$ en fonction de $\omega$). L'autre solution ($B=-0{,}04$ S, $X=-10\ \Omega$) est un condensateur série ($1/\omega C=10\ \Omega$, soit $15{,}9$ pF à $1$ GHz) puis une inductance parallèle ($1/\omega L=0{,}04$ S, soit $3{,}98$ nH). Question du cours : peut-on adapter toutes les impédances avec ce circuit ? <b>Non</b> : la racine n'est réelle que si $R_L\le Z_0$.
+
+</Note>
+
+<Note titre="Charge réelle : la règle du facteur Q">
+
+Pour une charge réelle ($X_L=0$) entre une résistance haute $R_h$ et une résistance basse $R_l$, les formules se réduisent à $Q=\sqrt{R_h/R_l-1}$ : élément <b>parallèle</b> du côté de $R_h$ avec $B=Q/R_h$, élément <b>série</b> du côté de $R_l$ avec $X=QR_l$. Exemple de l'examen de 2021 (question 9) : $100\ \Omega$ vers $50\ \Omega$ à $2$ GHz avec une inductance série et un condensateur parallèle. $Q=1$, donc $B=0{,}01$ S et $X=50\ \Omega$ : $C=B/\omega=0{,}796$ pF (aux bornes de la charge de $100\ \Omega$) et $L=X/\omega=3{,}98$ nH (côté $50\ \Omega$). L'autre solution (inductance parallèle de $7{,}96$ nH, condensateur série de $1{,}59$ pF) demanderait de changer les types d'éléments.
+
+</Note>
+
+Un cas simple du cours de F. Choubani : $Z_L=50+j25\ \Omega$ sur une ligne de $50\ \Omega$. La partie réelle est déjà bonne ; la réactance $+25\ \Omega$ s'annule avec un condensateur série tel que $1/(\omega C)=25\ \Omega$, soit $C=6{,}37$ pF à $1$ GHz. Cette valeur dépend de la fréquence : l'adaptation n'est parfaite qu'à une seule fréquence.
+
+Limites des éléments localisés : les composants sont supposés réactifs parfaits, ce qui est faux en pratique. Chaque composant réel a un schéma équivalent qui dépend de la fréquence et de la technologie, et peut se comporter en inductance ou en condensateur selon la fréquence.
+
+<h2 id="quart">4. Adaptation par ligne quart d'onde</h2>
+
+Une ligne quart d'onde d'impédance caractéristique $Z_c'$ transforme une charge <b>réelle</b> $Z_L$ en $Z_{in}=Z_c'^{2}/Z_L$. Pour adapter $Z_L$ à une ligne $Z_0$ il suffit donc de prendre
+
+$$
+Z_c'=\sqrt{Z_0Z_L},\qquad \ell=\frac{\lambda}{4} .
+$$
+
+Exemple du cours : $100\ \Omega$ vers $50\ \Omega$ à $1$ GHz. $Z_c'=\sqrt{50\cdot100}=70{,}71\ \Omega$ et $\ell=\lambda/4=7{,}5$ cm dans l'air. Avec un diélectrique, $\lambda$ est la longueur d'onde <b>dans la ligne</b> ($\lambda_0/\sqrt{\varepsilon_{eff}}$).
+
+Si la charge est complexe, on place la section quart d'onde en un point de la ligne $Z_0$ où l'impédance ramenée est <b>réelle</b> :
+
+- au <b>maximum de tension</b> : $Z_{in}=s\,Z_0$, donc $Z_c'=Z_0\sqrt{s}$ ;
+- au <b>minimum de tension</b> : $Z_{in}=Z_0/s$, donc $Z_c'=Z_0/\sqrt{s}$.
+
+<Note titre="Exemple vérifié : ZL = 100 + j50 Ω sur 50 Ω">
+
+$|\Gamma_L|=0{,}447$ et $s=2{,}618$. Le premier maximum est à $d=0{,}0369\lambda$ de la charge, où $Z=130{,}9\ \Omega=sZ_0$ : la section quart d'onde doit avoir $Z_c'=\sqrt{50\cdot130{,}9}=80{,}90\ \Omega$. Le premier minimum est à $0{,}2869\lambda$, où $Z=19{,}10\ \Omega=Z_0/s$ : $Z_c'=\sqrt{50\cdot19{,}10}=30{,}90\ \Omega$. Dans les deux cas, l'impédance vue après la section est exactement $50\ \Omega$. Il faut seulement que $Z_c'$ soit réalisable (en microruban, $30{,}9\ \Omega$ demande une ligne large, $80{,}9\ \Omega$ une ligne étroite).
+
+</Note>
+
+<b>Bande étroite.</b> L'adaptation n'est parfaite qu'à $f_0$, où la section vaut exactement $\lambda/4$. Pour $100\ \Omega\to50\ \Omega$ (sans adaptation $|\Gamma|=1/3$, ROS $=2$), à $0{,}9f_0$ et $1{,}1f_0$ on a $|\Gamma|=0{,}055$ (ROS $1{,}12$, perte de retour $25$ dB). La bande où $|\Gamma|\le0{,}1$ se rétrécit quand le rapport d'impédances augmente : $37\ \%$ de $f_0$ pour $100\ \Omega$ (rapport 2), $17\ \%$ pour $200\ \Omega$ (rapport 4) et $10\ \%$ pour $400\ \Omega$ (rapport 8).
+
+<h2 id="stub">5. Adaptation par stub simple</h2>
+
+On place en <b>parallèle</b> sur la ligne un tronçon court-circuité ou ouvert, de même impédance caractéristique $Z_c$, pour que l'impédance vue en amont de ce dispositif soit $Z_c$. Les inconnues sont la distance $d$ entre la charge et le stub (le $L_d$ du cours) et la longueur $\ell$ du stub (le $L_s$ du cours).
+
+Un stub est une réactance pure ; en admittance normalisée, sa susceptance $b_s$ vaut :
+
+- stub <b>court-circuité</b> : $Z_{stub}=jZ_c\tan\beta\ell$, soit $b_s=-\cot\beta\ell$ ;
+- stub <b>ouvert</b> : $Z_{stub}=-jZ_c\cot\beta\ell$, soit $b_s=+\tan\beta\ell$.
+
+<Methode>
+
+Stub simple (diapo 132 et Choubani) : (1) travailler en admittances, car le stub est en parallèle ; (2) placer $z_L$ puis $y_L$ ; (3) tourner vers le générateur (sens horaire) sur le cercle de $|\Gamma|$ constant jusqu'à couper le cercle $g=1$ : il y a <b>deux</b> points, donc deux solutions ; la distance parcourue donne $d/\lambda$ ; (4) lire la susceptance $b$ de l'admittance $y=1+jb$ en ce point ; (5) le stub doit apporter $b_s=-b$ : partir du point court-circuit (ou circuit ouvert) du bord de l'abaque et tourner vers le générateur jusqu'à la susceptance $-b$, ce qui donne $\ell/\lambda$ ; (6) l'admittance totale vaut $1+jb-jb=1$.
+
+</Methode>
+
+Longueur du stub pour une susceptance $b_s$ voulue ($\operatorname{arccot}$ pris dans $]0,\pi[$, longueurs dans $]0,\lambda/2[$) :
+
+$$
+\ell_{cc}=\frac{\lambda}{2\pi}\operatorname{arccot}\left(-b_s\right),\qquad \ell_{co}=\frac{\lambda}{2\pi}\arctan b_s\ \ (+\lambda/2\text{ si le résultat est négatif}).
+$$
+
+Pour compenser $y=1+jb$ on prend $b_s=-b$ ; un stub ouvert est plus long ou plus court que le stub court-circuité de $\lambda/4$ : $\ell_{co}=\ell_{cc}\pm\lambda/4$.
+
+<Note titre="Exemple vérifié : ZL = 60 − j80 Ω sur 50 Ω">
+
+$z_L=1{,}2-j1{,}6$, $y_L=0{,}3+j0{,}4$, $|\Gamma_L|=0{,}593$ et ROS $=3{,}91$ (même ROS que l'exercice 1 du chapitre 3 : ici $z_L$ est l'inverse de la charge de cet exercice). Deux solutions, toutes deux vérifiées ($|\Gamma|<10^{-15}$) :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Solution</th><th>$d/\lambda$</th><th>$b$ en $d$</th><th>$\ell_{cc}/\lambda$</th><th>$\ell_{co}/\lambda$</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>$0{,}1104$</td><td>$+1{,}472$</td><td>$0{,}0950$</td><td>$0{,}3450$</td></tr>
+<tr><td>2</td><td>$0{,}2594$</td><td>$-1{,}472$</td><td>$0{,}4050$</td><td>$0{,}1550$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Laquelle choisir ? Ici la solution 1 cumule la distance et le stub les plus courts, et sa bande où $|\Gamma|\le0{,}1$ est environ trois fois plus large ($10{,}2\ \%$ de $f_0$ contre $3{,}2\ \%$ pour la solution 2, avec un stub court-circuité). Le choix entre stub court-circuité et stub ouvert dépend de la technologie (en microruban, un stub ouvert évite le trou métallisé du court-circuit) ; le cours ne tranche pas.
+
+</Note>
+
+<Note titre="Formules exactes pour vérifier la lecture graphique">
+
+Avec $t=\tan\beta d$ et une charge $Z_L=R_L+jX_L$ sur une ligne $Z_0$ (formules de D. M. Pozar, <i>Microwave Engineering</i>, §5.2, non données dans le cours ; vérifiées ici sur tous les exemples) :
+
+$$
+t=\frac{X_L\pm\sqrt{R_L\left[(Z_0-R_L)^{2}+X_L^{2}\right]/Z_0}}{R_L-Z_0}\quad(R_L\ne Z_0),\qquad t=-\frac{X_L}{2Z_0}\quad(R_L=Z_0),
+$$
+
+$$
+b=\frac{R_L^{2}t-(Z_0-X_Lt)(X_L+Z_0t)}{R_L^{2}+(X_L+Z_0t)^{2}},\qquad d=\frac{\lambda}{2\pi}\arctan t\ \ (+\lambda/2\text{ si négatif}).
+$$
+
+Ici $b$ est la susceptance normalisée de la ligne au point $d$ ; le stub apporte $-b$.
+
+</Note>
+
+<Note titre="Examen 2021, question 7 : stub court-circuité de susceptance b = 0,4">
+
+Pour un stub court-circuité, $b_s=-\cot\beta\ell=0{,}4$, donc $\cot\beta\ell=-0{,}4$ et $\beta\ell=\pi-\operatorname{arccot}0{,}4=111{,}8^{\circ}$, soit $\ell=0{,}3106\lambda$. Il est supérieur à $\lambda/4$ : un stub court-circuité plus long que $\lambda/4$ est capacitif ($b_s>0$). Pour $b_s=-0{,}4$ (inductif), on trouverait $\ell=0{,}1894\lambda$.
+
+</Note>
+
+<Note titre="Examens 2024 et 2025 : questions d'adaptation vérifiées">
+
+<b>2024, question 18</b> ($\Gamma_L=0{,}35\,e^{-j56^{\circ}}$ sur $50\ \Omega$, stub court-circuité à $3$ GHz). La charge normalisée est $z_L=1{,}200-j0{,}794$. Deux solutions : $d=0{,}0757\lambda$ avec un stub court-circuité de $0{,}1479\lambda$, ou $d=0{,}2688\lambda$ avec $0{,}3521\lambda$. La lecture sur l'abaque donne $d\simeq0{,}078\lambda$ et $\ell\simeq0{,}145\lambda$, la réponse officielle d ; la proposition a échange les deux nombres.
+
+<b>2024, questions 19 et 20</b> ($Z_L=30-j60\ \Omega$ sur $75\ \Omega$ à $2{,}4$ GHz). Ici $z_L=0{,}4-j0{,}8$ : $r_L=0{,}4\le1$ et $g_L=0{,}5\le1$, donc les <b>deux</b> montages en L existent, chacun avec deux solutions : $4$ topologies (réponse c). Avec la bobine en série côté charge puis le condensateur en parallèle : $L_s=6{,}41$ nH et $C_p=1{,}08$ pF (réponse d). L'autre solution du même montage est une bobine de $1{,}54$ nH suivie d'une bobine de $4{,}06$ nH en parallèle ; la proposition c reprend les chiffres de cette solution en les affectant à un condensateur.
+
+<b>2025, questions 7, 8 et 10</b>. Question 7 ($200\ \Omega$ vers $50\ \Omega$ à $3$ GHz dans le vide) : $Z_c'=\sqrt{50\times200}=100\ \Omega$ et $\lambda/4=2{,}5$ cm (réponse c). Question 8 : pour annuler la susceptance $b=+1$ de l'admittance $1+j$, un stub ouvert doit apporter $b_s=\tan\beta\ell=-1$, donc $\beta\ell=135^{\circ}$ et $\ell=3\lambda/8$. Question 10 ($25+j25\ \Omega$ sur $50\ \Omega$) : $y_L=1-j$ est déjà sur le cercle $g=1$, ce qui donne une première solution avec le stub à la charge ; la seconde est à $d=0{,}324\lambda$, où $y=1+j$ et où il faut un stub court-circuité de $\lambda/8$ : la réponse attendue est $0{,}33\lambda$.
+
+</Note>
+
+<h2 id="double">6. Adaptation par double stub</h2>
+
+Deux stubs de longueurs <b>variables</b> sont placés à des positions <b>fixes</b> : le premier à la distance $d_1$ de la charge, le second à $d_2$ du premier (souvent $\lambda/8$, $3\lambda/8$ ou $\lambda/4$). Seules les longueurs $s_1$ et $s_2$ sont à régler, ce qui évite de déplacer un stub le long de la ligne.
+
+<Methode>
+
+Double stub (Choubani) : (1) placer $z_L$ et $y_L$ ; (2) tourner de $d_1$ vers le générateur : on arrive en $y_3=g_3+jb_3$, au plan du premier stub ; (3) le stub 1 ajoute une susceptance : on suit le cercle $g=g_3$ ; (4) après le déplacement de $d_2$ vers le générateur, il faut arriver sur $g=1$ : le point $y_4$ à atteindre se trouve donc sur le cercle $g=1$ tourné de $d_2$ <b>vers la charge</b> (cercle auxiliaire) ; (5) les deux intersections de $g=g_3$ avec ce cercle auxiliaire donnent deux solutions $y_4$ et $y_{4b}$, d'où $b_1=b_4-b_3$ et la longueur de $s_1$ ; (6) tourner $y_4$ de $d_2$ vers le générateur : on arrive en $y_5=1+jb_5$ ; (7) le stub 2 apporte $b_2=-b_5$, d'où $s_2$ ; l'admittance totale vaut $1$.
+
+</Methode>
+
+Avec $t=\tan\beta d_2$ et $g=g_3$, le calcul exact donne
+
+$$
+b_4=\frac{1\pm\sqrt{g\,(1+t^{2})-g^{2}t^{2}}}{t},\qquad b_5=\frac{(b_4+t)(1-tb_4)-tg^{2}}{g\,(1+t^{2})} .
+$$
+
+<b>Zone interdite.</b> Une solution n'existe que si $g\,(1+t^{2}-gt^{2})\ge0$, c'est-à-dire
+
+$$
+g_3\le\frac{1}{\sin^{2}\beta d_2} .
+$$
+
+Pour $d_2=\lambda/8$ ou $3\lambda/8$ : $g_3\le2$ ; pour $d_2=\lambda/4$ : $g_3\le1$. Si la charge tombe dans la zone interdite, on déplace le premier stub : au maximum de tension $g_3=1/s\le1$, valeur toujours admise.
+
+<Note titre="Exemple vérifié : y3 = 0,5 − j0,3, stubs court-circuités espacés de λ/8">
+
+Ici $t=1$ et $g_{\max}=2$ ; $g_3=0{,}5$ est donc permis. $b_4=1\pm\sqrt{0{,}5\cdot2-0{,}25}=1\pm0{,}866$.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Solution</th><th>$b_4$</th><th>$b_1=b_4-b_3$</th><th>$y_5$</th><th>$b_2=-b_5$</th><th>$\ell_1/\lambda$</th><th>$\ell_2/\lambda$</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>$1{,}866$</td><td>$+2{,}166$</td><td>$1-j2{,}732$</td><td>$+2{,}732$</td><td>$0{,}4312$</td><td>$0{,}4442$</td></tr>
+<tr><td>2</td><td>$0{,}134$</td><td>$+0{,}434$</td><td>$1+j0{,}732$</td><td>$-0{,}732$</td><td>$0{,}3152$</td><td>$0{,}1494$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Pour une charge $y_3=3$ ($g_3=3>2$), il n'y a aucune solution avec $d_2=\lambda/8$.
+
+</Note>
+
+<h2 id="synthese">7. Trois techniques pour une même charge</h2>
+
+Examen 2022, exercice 2 : $Z_L=20+j20\ \Omega$ sur une ligne $Z_c=100\ \Omega$, $f=2{,}4$ GHz, $\varepsilon_r=2$ (donc $\lambda=88{,}4$ mm dans la ligne). Les calculs ci-dessous retrouvent les valeurs du corrigé officiel.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Technique</th><th>Éléments</th><th>Valeurs</th><th>Bande à $|\Gamma|\le0{,}1$</th></tr>
+</thead>
+<tbody>
+<tr><td>1. $L$ série puis $C$ parallèle</td><td>montage (b) : $B=0{,}02$ S, $X=20\ \Omega$</td><td>$L=1{,}33$ nH, $C=1{,}33$ pF</td><td>$14{,}8\ \%$</td></tr>
+<tr><td>2. stub simple court-circuité, le plus près de la charge</td><td>solution 2 : $b=-1{,}844$</td><td>$d=0{,}033\lambda=2{,}9$ mm, $\ell=0{,}421\lambda=37{,}2$ mm</td><td>$3{,}3\ \%$</td></tr>
+<tr><td>3. ligne puis condensateur série</td><td>on s'arrête sur $r=1$, $x=+1{,}844$</td><td>$d=0{,}152\lambda=13{,}4$ mm, $C=0{,}36$ pF</td><td>$6{,}5\ \%$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Commentaire chiffré : le réseau $LC$ est le plus large ($14{,}8\ \%$) mais suppose des composants idéaux à $2{,}4$ GHz ; le stub placé tout près de la charge est long ($0{,}42\lambda$) et donc le plus sélectif ($3{,}3\ \%$) ; la solution mixte est intermédiaire. L'autre croisement de $r=1$ ($x=-1{,}844$) donne une ligne de $25{,}0$ mm suivie d'une inductance de $12{,}2$ nH, avec une bande de $3{,}9\ \%$.
+
+<Piege titre="Ambiguïté de l'énoncé 2022">
+
+La troisième technique parle d'un « élément réactif <b>positif</b> » connecté en série. Le corrigé retient un <b>condensateur</b> de $0{,}36$ pF (réactance $-184\ \Omega$) après $13{,}4$ mm de ligne. Si « positif » signifie réactance positive (une inductance), la bonne solution est $25{,}0$ mm de ligne puis $L=12{,}2$ nH. Les deux adaptent exactement. Autre détail : le corrigé écrit $C=1{,}32$ pF pour la technique 1, alors que $1{,}3263$ pF s'arrondit à $1{,}33$ pF.
+
+</Piege>
+
+<h2 id="choisir">8. Quelle technique choisir ?</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Technique</th><th>Charge</th><th>Inconnues</th><th>Condition</th><th>Limite</th></tr>
+</thead>
+<tbody>
+<tr><td>réseau en L</td><td>quelconque</td><td>$L$, $C$</td><td>$r_L\le1$ (série d'abord) ou $g_L\le1$ (parallèle d'abord)</td><td>valeurs liées à $f$ ; composants réels non idéaux</td></tr>
+<tr><td>quart d'onde</td><td>réelle, ou ramenée réelle au maximum ou au minimum</td><td>$Z_c'$</td><td>$Z_c'$ réalisable</td><td>bande étroite, d'autant plus que le rapport d'impédances est grand</td></tr>
+<tr><td>stub simple</td><td>quelconque</td><td>$d$, $\ell$</td><td>toujours deux solutions</td><td>un stub à placer et à régler</td></tr>
+<tr><td>double stub</td><td>quelconque</td><td>$s_1$, $s_2$ ($d_1$, $d_2$ fixés)</td><td>$g_3\le1/\sin^{2}\beta d_2$</td><td>zone interdite</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le stub simple a toujours deux solutions : le cercle de $|\Gamma|$ constant ($0<|\Gamma|<1$) couvre des conductances de $1/s$ à $s$, donc il coupe le cercle $g=1$ en deux points.
+
+<Piege>
+
+Les confusions classiques : (1) le générateur se règle sur $Z_g^{*}$, pas sur $Z_g$ ; (2) un élément en série se lit en <b>impédance</b>, un élément en parallèle en <b>admittance</b> ; (3) le stub doit apporter $-b$, l'opposé de la susceptance de la ligne ; (4) court-circuit : $b_s=-\cot\beta\ell$ (inductif si $\ell<\lambda/4$) ; circuit ouvert : $b_s=\tan\beta\ell$ (capacitif si $\ell<\lambda/4$) ; (5) le quart d'onde ne s'emploie que sur une impédance <b>réelle</b> ; (6) les longueurs se mesurent avec $\lambda$ <b>dans la ligne</b>, pas dans l'air ; (7) les valeurs de $L$ et $C$ ne valent qu'à la fréquence de calcul.
+
+</Piege>
+
+Aux examens : des questions d'adaptation par composants discrets ou par stub figurent notamment au DS 2020 (charge $15+j45\ \Omega$ avec deux condensateurs, et stub simple pour $20+j50\ \Omega$), à l'examen de 2021 (questions 7, 9 et 10) et à celui de 2022 (exercice 2). Recalculés : pour $15+j45\ \Omega$ sur $50\ \Omega$ à $1$ GHz, avec $C_1$ en série côté charge et $C_2$ en parallèle côté générateur (figure du sujet), $C_1=7{,}21$ pF et $C_2=4{,}86$ pF ; pour $20+j50\ \Omega$ à $1$ GHz (le sujet ne précise pas la terminaison du stub), $d=0{,}3029\lambda$ avec $\ell_{cc}=0{,}0791\lambda$ ou $\ell_{co}=0{,}3291\lambda$, et $d=0{,}4344\lambda$ avec $\ell_{cc}=0{,}4209\lambda$ ou $\ell_{co}=0{,}1709\lambda$.
+
+<Lacune>
+
+L'abaque n'est pas reproduit sur cette page, ni les huit figures de zones interdites (diapos 120 et 121). Le cours de R. Barrak s'arrête au principe du stub parallèle ; le double stub vient du cours de F. Choubani, et les réseaux en Pi et en T y sont cités sans calcul. La rubrique « Exercices » annoncée à la diapo 108 n'est pas dans le PDF (voir les TD). L'exemple d'un amplificateur dans un système $75\ \Omega$ entre $75$ et $170$ MHz (Choubani, diapo 29) n'est donné que sous forme de courbe : il n'est pas repris.
+
+</Lacune>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="hf4" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Formules et règles du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="hf4" />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=GdSV2-6sYqk" titre="Impedance matching : stub match parallel (ECE3300, C. Furse)">Vidéo citée par le cours de R. Barrak (diapo 132) : adaptation par stub parallèle sur l'abaque de Smith (lien testé).</Ressource>
+
+<Ressource type="livre" titre="D. M. Pozar, Microwave Engineering, 3e édition, Wiley India, 2009 (chapitre 5)">Adaptation d'impédance : réseaux en L, stub simple et double, transformateur quart d'onde.</Ressource>
+
+</Ressources>
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/hf/cours-chap-4.pdf" titre="Cours de R. Barrak, partie 4 : adaptation d'impédance (25 pages)" />
+
+<PdfDoc src="/pdf/p1/hf/cours-choubani-2023-p3.pdf" titre="Cours de F. Choubani 2023, partie 3 : adaptation (40 pages)" />
+
+<PdfDoc src="/pdf/p1/hf/cours-smith-chart.pdf" titre="Abaque de Smith (1 page)" />

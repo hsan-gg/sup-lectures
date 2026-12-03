@@ -1,17 +1,44 @@
 export const metadata = {
   title: "Ch. 1 — Paramètres d'une antenne",
-  description: "Diagramme de rayonnement, intensité, directivité, gain, efficacité, ouverture, lobes, bande passante, impédance, résistance de rayonnement, ROS, polarisation, surface effective.",
+  description: "Équations de Maxwell, champs du doublet de Hertz, mécanisme et zones de rayonnement, diagramme, directivité, gain, efficacité, impédance, ROS, mesures, polarisation, surface effective.",
 };
 
 # Chapitre 1 — Paramètres d'une antenne
 
-<p className="sub">Antennes, INDP1. Chapitre reconstitué d'après les TD et les examens, puis complété avec des diapositives de 2020. Le texte n'a pas encore été confronté aux supports 2025-2026 joints en fin de page (parties 1 et 2). Les exemples chiffrés viennent des TD et des examens et ont été recalculés. Les développements issus des équations de Maxwell (potentiels, calcul complet des champs) restent à lire dans les diapositives.</p>
+<p className="sub">Antennes, INDP1. Chapitre confronté au cours 2025-2026 de R. Barrak (parties 1 et 2, joint en fin de page) : équations de Maxwell, champs du doublet de Hertz, mécanisme et zones de rayonnement, puis paramètres d'une antenne. Les formules du doublet ont été retrouvées numériquement à partir des potentiels ; les exemples chiffrés viennent des TD et des examens et ont été recalculés.</p>
 
 <h2 id="rayonnement">1. Rayonner et recevoir</h2>
 
 Une antenne transforme une onde guidée (dans la ligne) en onde se propageant dans l'espace libre (émission), et inversement (réception) ; elle <b>concentre</b> l'énergie dans certaines directions et la supprime dans d'autres. Un rayonnement exige un <b>courant variable dans le temps</b> et une <b>charge accélérée</b> (discontinuité, courbure du fil). Par <b>réciprocité</b>, les caractéristiques d'une antenne sont les mêmes en émission et en réception. Familles : <b>filaires</b> (dipôle, hélice, Yagi, log-périodique), <b>à ouverture</b> (cornet, parabole, Cassegrain), <b>imprimées</b> (microbande ou patch). Une antenne mal adaptée à sa ligne crée une onde réfléchie : l'onde incidente et l'onde réfléchie forment une <b>onde stationnaire</b>.
 
 Bandes de fréquences citées par le cours : VHF ($30$ à $300$ MHz), UHF ($0{,}3$ à $1$ GHz), L ($1$ à $2$ GHz, mobiles), S ($2$ à $3{,}4$ GHz), C ($3{,}7$ à $7{,}2$ GHz), X ($7{,}2$ à $10{,}5$ GHz), Ku ($10{,}5$ à $18$ GHz), Ka ($18$ à $40$ GHz).
+
+<h3 id="types">Types d'antennes</h3>
+
+Les diapositives 10 à 12 classent les antennes en trois familles, chacune illustrée par des photographies :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Famille</th><th>Exemples cités</th></tr>
+</thead>
+<tbody>
+<tr><td>Antennes <b>filaires</b> (dipôle, boucle, ...)</td><td>dipôle, boucle, biconique, hélicoïdale, <b>log-périodique</b>, Yagi, réseau de dipôles pour station de base</td></tr>
+<tr><td>Antennes à <b>ouverture</b> (ouvertures, antennes paraboliques, ...)</td><td>cornet pyramidal, cornet conique, antenne parabolique, réseau d'antennes paraboliques</td></tr>
+<tr><td>Antennes <b>imprimées</b> (patch, PIFA, ...)</td><td>patch rectangulaire, patch circulaire, PIFA (<i>Printed Inverted-F Antenna</i>), antennes RFID, réseau d'antennes imprimées (radar)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+L'antenne <b>log-périodique</b> figure donc, à la diapositive 10, parmi les antennes filaires, à côté de la Yagi et du réseau de dipôles de station de base ; la diapositive n'en donne que le nom et la photographie, sans autre propriété (voir la remarque ci-dessous).
+
+<Lacune>
+
+Le support ne décrit pas la structure ni le fonctionnement de la log-périodique (large bande) : la diapositive 10 se limite à une photographie légendée. La diapositive 12 situe en outre les types d'antennes dans un smartphone (Samsung Galaxy S).
+
+</Lacune>
+
+Les antennes servent sur une large plage de fréquences ($3$ kHz à $300$ GHz) : communications au sol, communications par satellite, radar. Le cours souligne que l'antenne est un composant contraignant d'un système radio, car elle fait appel à la théorie des champs, aux méthodes d'analyse et à la CAO, à la technologie des matériaux, aux techniques de fabrication et à la mesure.
 
 <h3 id="zones">Zones de rayonnement</h3>
 
@@ -30,7 +57,118 @@ Les champs d'une antenne contiennent des termes en $1/r$ (rayonnement), $1/r^2$ 
 </table>
 </TableWrap>
 
-<h2 id="grandeurs">2. Grandeurs de rayonnement</h2>
+<h2 id="maxwell">2. Des équations de Maxwell au doublet de Hertz</h2>
+
+Tout rayonnement se déduit des <b>équations de Maxwell</b>. Dans un milieu isolant sans pertes ($\sigma=0$, $\vec D=\varepsilon\vec E$, $\vec B=\mu\vec H$ ; dans le vide $\varepsilon_0\approx\dfrac{10^{-9}}{36\pi}$ F/m, $\mu_0=4\pi\times10^{-7}$ H/m, $c=\dfrac{1}{\sqrt{\varepsilon_0\mu_0}}$) :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Loi</th><th>Forme locale</th><th>Ce qu'elle dit</th></tr>
+</thead>
+<tbody>
+<tr><td>Maxwell–Gauss</td><td>$\operatorname{div}\vec D=\rho$</td><td>les charges sont des sources de champ électrique</td></tr>
+<tr><td>Flux magnétique (théorème de Thomson du cours)</td><td>$\operatorname{div}\vec B=0$</td><td>il n'existe pas de charge magnétique</td></tr>
+<tr><td>Lenz–Faraday</td><td>$\operatorname{rot}\vec E=-\dfrac{\partial\vec B}{\partial t}$</td><td>un champ magnétique variable crée un champ électrique</td></tr>
+<tr><td>Maxwell–Ampère</td><td>$\operatorname{rot}\vec H=\vec J+\dfrac{\partial\vec D}{\partial t}$</td><td>un courant de conduction $\vec J$ et un courant de déplacement $\partial\vec D/\partial t$ créent un champ magnétique</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Ce sont les deux dernières lois, <b>couplées</b>, qui permettent à une onde de se propager sans support matériel : un $\vec E$ variable crée un $\vec H$, qui varie à son tour et recrée un $\vec E$.
+
+<h3 id="rappels">Rappels d'électrostatique et de magnétostatique</h3>
+
+Les lois de Maxwell se fondent sur des lois plus simples, rappelées dans le cours :
+
+- <b>Coulomb</b> : deux charges ponctuelles $q_1$ et $q_2$, immobiles dans le vide à la distance $r$, subissent la force $\vec F_{1\to2}=\dfrac{q_1q_2}{4\pi\varepsilon_0r^2}\,\vec u_{12}$ ; le champ créé par $q_1$ est $\vec E=\dfrac{\vec F}{q_2}=\dfrac{q_1}{4\pi\varepsilon_0r^2}\,\vec u$ (en V/m) et l'excitation $\vec D=\varepsilon_0\vec E$ (en C/m²). Deux charges de même signe se repoussent, de signes opposés s'attirent.
+- <b>Théorème de Gauss</b> : $\oint\vec E\cdot d\vec S=\dfrac{Q_{int}}{\varepsilon_0}$, soit $\oint\vec D\cdot d\vec S=Q_{int}$ ; sa forme locale est la loi de Maxwell–Gauss, $\operatorname{div}\vec D=\rho$ (par le théorème d'Ostrogradski, le flux à travers une surface fermée égale l'intégrale de la divergence sur le volume).
+- <b>Biot et Savart</b> : pour une densité de courant $\vec J$, $\vec B=\dfrac{\mu_0}{4\pi}\displaystyle\int\dfrac{\vec J\wedge\vec u}{r^2}\,dv$ (en T) ; l'excitation magnétique est $\vec H=\dfrac{\vec B}{\mu_0}$ (en A/m). Deux fils parallèles parcourus par des courants de même sens s'attirent.
+- <b>Théorème d'Ampère</b> : $\oint\vec H\cdot d\vec l=I$, soit $\oint\vec B\cdot d\vec l=\mu_0I$, valable pour des charges statiques ; Maxwell ajoute le courant de déplacement $\partial\vec D/\partial t$ (un champ électrique variable est aussi source de champ magnétique). Par le théorème de Stokes, la circulation sur un contour égale le flux du rotationnel à travers la surface qu'il borde.
+- <b>Lenz–Faraday</b> : $e=-\dfrac{d\Phi}{dt}=\oint\vec E\cdot d\vec l$ avec $\Phi=\iint\vec B\cdot d\vec S$ ; <b>Thomson</b> : $\oint\vec B\cdot d\vec S=0$, soit $\operatorname{div}\vec B=0$.
+- <b>Conservation de la charge</b> : $\operatorname{div}\vec J+\dfrac{\partial\rho}{\partial t}=0$, avec $\vec J=\sigma\vec E$ en milieu conducteur. <b>Force de Lorentz</b> : $\vec F=q\,(\vec E+\vec v\wedge\vec B)$.
+
+L'interprétation du cours : un courant variable dans un fil crée, par Maxwell–Ampère, un champ magnétique variable ; par Lenz–Faraday celui-ci crée un champ électrique variable, qui à son tour crée un champ magnétique, et ainsi de proche en proche.
+
+<h3 id="potentiels">Potentiels retardés</h3>
+
+Comme $\operatorname{div}\vec B=0$, on écrit $\vec B=\operatorname{rot}\vec A$ ; avec Lenz–Faraday, $\vec E=-\dfrac{\partial\vec A}{\partial t}-\operatorname{grad}V$. La condition de Lorenz $\operatorname{div}\vec A=-\mu\varepsilon\,\dfrac{\partial V}{\partial t}$ découple les équations de propagation. En régime sinusoïdal ($e^{j\omega t}$), pour des sources contenues dans un volume $v$ :
+
+$$
+\vec A(M)=\frac{\mu}{4\pi}\int_v\frac{e^{-jkr}}{r}\,\vec J(P)\,dv_P,\qquad
+V(M)=\frac{1}{4\pi\varepsilon}\int_v\frac{e^{-jkr}}{r}\,\rho(P)\,dv_P,\qquad
+k=\frac{\omega}{v}=\frac{2\pi}{\lambda}.
+$$
+
+Le facteur $e^{-jkr}$ traduit le <b>retard</b> $r/v$ : ce que l'on observe en $M$ à l'instant $t$ s'est produit en $P$ à l'instant $t-r/v$.
+
+<Note titre="Rappel : opérateurs différentiels">
+
+En coordonnées cartésiennes : $\operatorname{grad}V=\dfrac{\partial V}{\partial x}\vec u_x+\dfrac{\partial V}{\partial y}\vec u_y+\dfrac{\partial V}{\partial z}\vec u_z$ ; $\operatorname{div}\vec A=\dfrac{\partial A_x}{\partial x}+\dfrac{\partial A_y}{\partial y}+\dfrac{\partial A_z}{\partial z}$ ; $\operatorname{rot}\vec A=\Big(\dfrac{\partial A_z}{\partial y}-\dfrac{\partial A_y}{\partial z}\Big)\vec u_x+\Big(\dfrac{\partial A_x}{\partial z}-\dfrac{\partial A_z}{\partial x}\Big)\vec u_y+\Big(\dfrac{\partial A_y}{\partial x}-\dfrac{\partial A_x}{\partial y}\Big)\vec u_z$. En coordonnées sphériques $(r,\theta,\varphi)$ :
+
+$$
+\operatorname{grad}V=\frac{\partial V}{\partial r}\vec u_r+\frac1r\frac{\partial V}{\partial\theta}\vec u_\theta+\frac1{r\sin\theta}\frac{\partial V}{\partial\varphi}\vec u_\varphi,\qquad
+\operatorname{div}\vec A=\frac1{r^2}\frac{\partial(r^2A_r)}{\partial r}+\frac1{r\sin\theta}\frac{\partial(\sin\theta\,A_\theta)}{\partial\theta}+\frac1{r\sin\theta}\frac{\partial A_\varphi}{\partial\varphi},
+$$
+
+$$
+\operatorname{rot}\vec A=\frac1{r\sin\theta}\Big[\frac{\partial(\sin\theta\,A_\varphi)}{\partial\theta}-\frac{\partial A_\theta}{\partial\varphi}\Big]\vec u_r+\frac1r\Big[\frac1{\sin\theta}\frac{\partial A_r}{\partial\varphi}-\frac{\partial(rA_\varphi)}{\partial r}\Big]\vec u_\theta+\frac1r\Big[\frac{\partial(rA_\theta)}{\partial r}-\frac{\partial A_r}{\partial\theta}\Big]\vec u_\varphi.
+$$
+
+Pour le doublet, $\vec A$ n'a que les composantes $A_r=A_z\cos\theta$ et $A_\theta=-A_z\sin\theta$, indépendantes de $\varphi$ : seule $(\operatorname{rot}\vec A)_\varphi=\dfrac1r\Big[\dfrac{\partial(rA_\theta)}{\partial r}-\dfrac{\partial A_r}{\partial\theta}\Big]$ est non nulle, ce qui redonne $H_\varphi$ ci-dessous (vérifié par différences finies).
+
+</Note>
+
+<h3 id="hertz-champs">Champs du doublet de Hertz</h3>
+
+Un <b>doublet de Hertz</b> est un fil rectiligne de longueur $L\ll\lambda$ (selon $z$) parcouru par un courant uniforme $I=I_0e^{j\omega t}$ ; toute antenne se décompose en éléments de courant de ce type. Son potentiel est $\vec A=\dfrac{\mu I_0L}{4\pi}\dfrac{e^{-jkr}}{r}\,\vec u_z$ avec $\vec u_z=\cos\theta\,\vec u_r-\sin\theta\,\vec u_\theta$, et la condition de Lorenz donne $V=-j\,\dfrac{I_0L\cos\theta}{4\pi\omega\varepsilon}\,e^{-jkr}\left(\dfrac1{r^2}+\dfrac{jk}{r}\right)$. Les champs $\vec H=\dfrac1\mu\operatorname{rot}\vec A$ et $\vec E=-j\omega\vec A-\operatorname{grad}V$ valent, avec $\eta=\sqrt{\mu/\varepsilon}$ et le facteur $e^{j\omega t}$ sous-entendu :
+
+$$
+H_\varphi=\frac{I_0L\sin\theta}{4\pi}\,e^{-jkr}\left(\frac{jk}{r}+\frac1{r^2}\right)
+$$
+
+$$
+E_r=\frac{\eta\,I_0L\cos\theta}{2\pi}\,e^{-jkr}\left(\frac1{r^2}+\frac1{jkr^3}\right),\qquad
+E_\theta=\frac{\eta\,I_0L\sin\theta}{4\pi}\,e^{-jkr}\left(\frac{jk}{r}+\frac1{r^2}+\frac1{jkr^3}\right).
+$$
+
+(Ces expressions ont été retrouvées numériquement à partir des potentiels.) Les termes en $1/r$ forment le champ de <b>rayonnement</b>, ceux en $1/r^2$ le champ d'<b>induction</b>, ceux en $1/r^3$ le champ <b>électrostatique</b>. Pour le doublet, la frontière entre champ proche et champ lointain est $kr=1$, soit $r=\lambda/2\pi$ :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Zone</th><th>Condition</th><th>Champs</th></tr>
+</thead>
+<tbody>
+<tr><td>Rayleigh (champ proche réactif)</td><td>$kr\ll1$</td><td>$E\propto1/r^3$ et $H\propto1/r^2$ dominent ; $E$ et $H$ en quadrature ; impédance d'onde $E_\theta/H_\varphi\approx\dfrac{\eta}{jkr}$, réactive et de module très supérieur à $\eta$ ; énergie stockée, pas de puissance transportée</td></tr>
+<tr><td>Fresnel (champ proche rayonnant)</td><td>$kr>1$</td><td>les termes en $1/r^3$ deviennent négligeables ; $E_\theta$ et $H_\varphi$ sont en phase, $E_r$ reste en quadrature avec $H_\varphi$ : l'antenne commence à rayonner</td></tr>
+<tr><td>Fraunhofer (champ lointain)</td><td>$kr\gg1$</td><td>seuls les termes en $1/r$ subsistent : $E_\theta=j\,\dfrac{\eta kI_0L\sin\theta}{4\pi r}\,e^{-jkr}$ et $H_\varphi=E_\theta/\eta$ ; onde TEM, $E_r$ négligeable ; $\eta=\sqrt{\mu_0/\varepsilon_0}=120\pi\approx377\ \Omega$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+En champ lointain, avec $E_\theta$ en amplitude (donc $S=E_\theta^2/2\eta$), la densité de puissance vaut $S=60\pi\left(\dfrac{I_0L\sin\theta}{2\lambda r}\right)^2$ : $U=r^2S\propto\sin^2\theta$. La puissance rayonnée, la résistance de rayonnement et la directivité s'en déduisent :
+
+$$
+P_{ray}=\int_0^{2\pi}\!\!\int_0^{\pi}S\,r^2\sin\theta\,d\theta\,d\varphi=40\pi^2\left(\frac{I_0L}{\lambda}\right)^2,\qquad
+R_r=\frac{2P_{ray}}{I_0^2}=80\pi^2\left(\frac L\lambda\right)^2,\qquad
+D=\frac{4\pi U_{max}}{P_{ray}}=\frac32 .
+$$
+
+<Piege>
+
+<b>Unités et conventions.</b> Les diapositives donnent $H$ en « H/m » : le champ magnétique s'exprime en <b>A/m</b> (H/m est l'unité de $\mu_0$). Les formules ci-dessus utilisent l'<b>amplitude</b> du courant et des champs ; en valeur efficace, $S=E_{eff}^2/\eta$ (sans le facteur $2$ au dénominateur).
+
+</Piege>
+
+<h3 id="mecanisme">Mécanisme du rayonnement</h3>
+
+- Des charges qui se déplacent à vitesse constante sur un fil rectiligne (courant continu) <b>ne rayonnent pas</b> : avec $I_z=q_\ell v_z$, on a $\dfrac{dI_z}{dt}=q_\ell\,a_z$ ; il faut une <b>accélération</b>.
+- Cette accélération apparaît à une <b>discontinuité</b> (coude, extrémité, ligne ouverte, saut d'impédance), où la vitesse des charges change, ou quand les charges <b>oscillent</b> en permanence : c'est le cas des antennes usuelles, qui créent un flux de rayonnement continu.
+- Ligne de transmission reliée à un dipôle, source sinusoïdale de période $T$ : pendant $[0,T/4]$ les lignes de champ s'éloignent des conducteurs d'une distance $\lambda/4$ ; pendant $[T/4,T/2]$ la densité de charge diminue et fait naître des lignes de sens opposé, qui parcourent à leur tour $\lambda/4$. Les lignes sont alors contraintes de se détacher des conducteurs et de se refermer en boucles, qui se propagent à la vitesse de la lumière.
+- <b>Surface d'onde</b> : ensemble des points de même phase. Près de la source c'est une sphère (onde sphérique) ; très loin, vue localement, c'est un plan (onde plane).
+
+<h2 id="grandeurs">3. Grandeurs de rayonnement</h2>
 
 <TableWrap>
 <table>
@@ -47,11 +185,13 @@ Les champs d'une antenne contiennent des termes en $1/r$ (rayonnement), $1/r^2$ 
 <tr><td>Puissance rayonnée</td><td>$P_{ray}=\displaystyle\oint U\,d\Omega=\int_0^{2\pi}\!\!\int_0^{\pi}U\sin\theta\,d\theta\,d\varphi$</td><td>W</td></tr>
 <tr><td>Source isotrope</td><td>$U_0=\dfrac{P_{ray}}{4\pi}$ ; $S=\dfrac{P_{ray}}{4\pi r^2}$</td><td></td></tr>
 <tr><td>Directivité</td><td>$D(\theta,\varphi)=\dfrac{4\pi\,U(\theta,\varphi)}{P_{ray}}$ ; $D_{max}=\dfrac{4\pi\,U_{max}}{P_{ray}}$</td><td>sans unité, ou dBi</td></tr>
-<tr><td>Efficacité de rayonnement</td><td>$\eta_{ray}=\dfrac{R_r}{R_r+R_p}=\dfrac{P_{ray}}{P_{acceptée}}$</td><td></td></tr>
+<tr><td>Efficacité de rayonnement</td><td>$\eta_{ray}=\dfrac{R_r}{R_r+R_p}=\dfrac{P_{ray}}{P_{\text{acceptée}}}$</td><td></td></tr>
 <tr><td>Gain</td><td>$G=\eta_{ray}\,D$</td><td>sans unité, ou dBi</td></tr>
 </tbody>
 </table>
 </TableWrap>
+
+Une antenne est un élément <b>strictement passif</b> : son gain ne crée aucune puissance, il mesure la concentration de la puissance dans une direction par rapport à une antenne isotrope sans pertes.
 
 Le <b>stéradian</b> mesure l'angle solide : la sphère entière vaut $4\pi$ sr. Le dBi compare à l'antenne isotrope ; le dBd compare au dipôle demi-onde : $G_{dBi}=G_{dBd}+2{,}15$. À un point lointain, le champ efficace vaut
 
@@ -71,10 +211,11 @@ $$
 
 Pour $n=4$ : $D_{max}=10$ ($10$ dBi) ; l'<b>ouverture à mi-puissance</b> vérifie $\cos^n\theta=\tfrac12$ : $\theta_{3dB}=\arccos(2^{-1/n})$, soit $32{,}77^{\circ}$ pour $n=4$, donc une ouverture totale de $65{,}5^{\circ}$. Avec en plus un facteur $\sin^2\varphi$ ($U\propto\cos^4\theta\sin^2\varphi$), $D_{max}=20$ ($13$ dBi) et $\theta_{3dB}$ dans le plan $\varphi=\pi/2$ est toujours $65{,}5^{\circ}$.
 
-<h2 id="diagramme">3. Diagramme de rayonnement</h2>
+<h2 id="diagramme">4. Diagramme de rayonnement</h2>
 
 C'est la représentation de $U$, du champ ou du gain en fonction de la direction (polaire ou cartésien). On le donne dans deux plans orthogonaux : le plan <b>E</b> (qui contient le champ électrique) et le plan <b>H</b>.
 
+- <b>Diagramme normalisé</b> : $r(\theta,\varphi)=U(\theta,\varphi)/U_{max}$ en puissance (compris entre $0$ et $1$) ou $|E|/E_{max}$ en champ, à $r$ fixe et très grand ; en dB, $10\log r_{puiss}=20\log r_{champ}$ et le maximum vaut $0$ dB.
 - <b>Lobe principal</b> (direction de rayonnement maximal), <b>lobes secondaires</b>, lobe arrière.
 - <b>Ouverture à mi-puissance</b> (<i>HPBW</i>, $\theta_{3dB}$) : séparation angulaire entre les deux directions où la puissance vaut la moitié du maximum ($-3$ dB), soit $0{,}707$ du champ.
 - <b>Niveau des lobes secondaires</b> (SLL) : rapport en dB du lobe principal au premier lobe secondaire (réjection) ; <b>protection arrière</b> : rapport du gain avant au gain arrière.
@@ -86,14 +227,14 @@ C'est la représentation de $U$, du champ ou du gain en fonction de la direction
 
 {/* anim:fin */}
 
-<h2 id="impedance">4. Impédance, adaptation, ROS</h2>
+<h2 id="impedance">5. Impédance, adaptation, ROS</h2>
 
-L'impédance d'entrée $Z_{in}=R_{in}+jX_{in}$ ; sa partie réelle comprend la <b>résistance de rayonnement</b> $R_r$ (puissance rayonnée : $P_{ray}=\tfrac12R_rI_0^2$ avec $I_0$ le courant crête, ou $R_rI_{eff}^2$) et la <b>résistance de pertes</b> $R_p$ : $R_{in}=R_r+R_p$. En général $R_r\ne R_{in}$. À la résonance, $X_{in}=0$.
+L'impédance d'entrée $Z_{in}=R_{in}+jX_{in}$ ; sa partie réelle comprend la <b>résistance de rayonnement</b> $R_r$ (puissance rayonnée : $P_{ray}=\tfrac12R_rI_0^2$ avec $I_0$ le courant crête, ou $R_rI_{eff}^2$) et la <b>résistance de pertes</b> $R_p$ : $R_{in}=R_r+R_p$. En général $R_r\ne R_{in}$. À la résonance, $X_{in}=0$ ; en dessous de la longueur de résonance l'antenne est <b>capacitive</b> ($X<0$ : c'est le cas du doublet de Hertz, que l'on fait résonner avec une inductance série), au-dessus elle est <b>inductive</b> ($X>0$ : la petite boucle demande un condensateur série).
 
 Pour une ligne d'impédance caractéristique $Z_0$ :
 
 $$
-\Gamma=S_{11}=\frac{Z_{in}-Z_0}{Z_{in}+Z_0},\qquad \text{ROS}=\frac{1+|\Gamma|}{1-|\Gamma|},\qquad P_{acceptée}=(1-|\Gamma|^2)\,P_{incidente}.
+\Gamma=S_{11}=\frac{Z_{in}-Z_0}{Z_{in}+Z_0},\qquad \text{ROS}=\frac{1+|\Gamma|}{1-|\Gamma|},\qquad P_{\text{acceptée}}=(1-|\Gamma|^2)\,P_{incidente}.
 $$
 
 Un coefficient de réflexion de $-10$ dB signifie $|\Gamma|^2=0{,}1$ : $10\ \%$ de la puissance est réfléchie, $90\ \%$ acceptée. Exemple vérifié : $R_r=25\ \Omega$, $R_p=5\ \Omega$ sur $50\ \Omega$ : $\Gamma=\dfrac{30-50}{30+50}=-0{,}25$.
@@ -118,13 +259,21 @@ Un coefficient de réflexion de $-10$ dB signifie $|\Gamma|^2=0{,}1$ : $10\ \%$ 
 
 La <b>bande passante</b> est la bande de fréquences où les performances sont conformes à la spécification, en pratique là où $S_{11}<-10$ dB (ROS $<2$).
 
+<h3 id="mesures">Mesurer une antenne</h3>
+
+- <b>Impédance, résonance, bande passante</b> : analyseur de réseaux vectoriel (VNA), qui mesure $S_{11}$.
+- <b>Diagramme de rayonnement</b> : VNA à deux ports, positionneur tournant et <b>chambre anéchoïque</b> (parois tapissées d'absorbants pyramidaux, en mousse chargée de carbone).
+- <b>Gain</b> : méthode <b>directe</b> (deux antennes identiques), méthode par <b>comparaison</b> avec une antenne étalon de gain connu ($G_x=G_{ref}+\Delta P_{dB}$), méthode des <b>trois antennes</b> quand aucune n'est connue. Dans cette dernière, on mesure la transmission $P_r/P_t$ de chaque paire à la même distance $r$ (champ lointain, antennes adaptées, polarisations alignées). Friis donne, en posant $s_{ij}=G_i+G_j$ (dB), $s_{ij}=10\log\dfrac{P_r}{P_t}+L_p$ avec $L_p=20\log\dfrac{4\pi r}{\lambda}$, d'où $G_1=\dfrac{s_{12}+s_{13}-s_{23}}{2}$, et de même pour $G_2$ et $G_3$.
+
+Exemple vérifié : à $2{,}4$ GHz ($\lambda=0{,}125$ m) et $r=5$ m, $L_p=54{,}03$ dB. Des transmissions mesurées de $-40$ dB (antennes 1 et 2), $-44$ dB (1 et 3) et $-42$ dB (2 et 3) donnent $s_{12}=14{,}03$, $s_{13}=10{,}03$, $s_{23}=12{,}03$, donc $G_1=6{,}01$ dBi, $G_2=8{,}01$ dBi et $G_3=4{,}01$ dBi.
+
 <Piege>
 
 Ne pas confondre efficacité de <b>rayonnement</b> ($R_r/(R_r+R_p)$, pertes ohmiques) et efficacité d'<b>adaptation</b> ($1-|\Gamma|^2$, désadaptation) : la puissance rayonnée est le produit des deux, par la puissance disponible. Exemple (examens 2022 et 2023) : Yagi $R_r=48\ \Omega$, $R_p=2\ \Omega$ alimentée par $100$ mW ($20$ dBm) via un câble de $75\ \Omega$ : $\Gamma=\dfrac{50-75}{50+75}=-0{,}2$, $1-|\Gamma|^2=0{,}96$, $\eta_{ray}=0{,}96$, donc $P_{ray}=100\times0{,}96\times0{,}96=92{,}2$ mW $=19{,}64$ dBm (et non $19{,}82$ dBm si l'on oublie la désadaptation).
 
 </Piege>
 
-<h2 id="polarisation">5. Polarisation</h2>
+<h2 id="polarisation">6. Polarisation</h2>
 
 La polarisation est la courbe décrite par l'extrémité du vecteur champ électrique en un point fixe, dans le plan perpendiculaire à la propagation.
 
@@ -134,7 +283,7 @@ La polarisation est la courbe décrite par l'extrémité du vecteur champ élect
 
 Le <b>facteur de pertes par polarisation</b> (PLF) mesure la désadaptation entre l'onde incidente (vecteur unitaire $\hat\rho_w$) et l'antenne réceptrice ($\hat\rho_a$) : $\text{PLF}=|\hat\rho_w\cdot\hat\rho_a|^2$. Exemples vérifiés : onde $\vec E=E_0(\hat y+3\hat z)$ captée par un dipôle selon $y$ : $\text{PLF}=\frac{1}{10}$, soit $10$ dB de perte (examen 2025) ; onde $E_0(\hat x+2\hat z)$ captée par un doublet vertical (selon $z$) : $\text{PLF}=\frac45$, soit $0{,}97$ dB de perte (examen 2024).
 
-<h2 id="surface-effective">6. Surface effective et longueur effective</h2>
+<h2 id="surface-effective">7. Surface effective et longueur effective</h2>
 
 Quand l'antenne reçoit, la puissance disponible à ses bornes est $P_r=S\,A_e$ avec $S$ la densité de puissance de l'onde plane incidente :
 
@@ -146,21 +295,13 @@ Exemples : un fil court sans pertes ($D=1{,}5$) de $10$ cm à $100$ MHz ($\lambd
 
 <h2 id="quiz">Quiz interactif</h2>
 
-<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+<p className="sub">Dix questions : rappel, compréhension, application, une question charnière. Réponds avant de lire l'explication.</p>
 
 <Quiz id="an1" />
 
 <h2 id="flashcards">Flashcards</h2>
 
 <Flashcards id="an1" />
-
-<h2 id="drive">Documents du Drive</h2>
-
-<Ressources>
-
-<Ressource type="cours" href="/pdf/antennes/td/td1-corrige.pdf" titre="TD 1 corrigé : quiz 1 et 2, diagramme, densité de puissance, directivité">32 pages, avec les rappels de cours en commentaire.</Ressource>
-
-</Ressources>
 
 {/* support:debut */}
 
@@ -169,7 +310,5 @@ Exemples : un fil court sans pertes ($D=1{,}5$) de $10$ cm à $100$ MHz ($\lambd
 <PdfDoc src="/pdf/antennes/cours/2025-ch1-rayonnement.pdf" titre="Cours 2025-2026, chapitre 1 : introduction (43 pages)" />
 
 <PdfDoc src="/pdf/antennes/cours/2025-ch2-caracteristiques.pdf" titre="Cours 2025-2026, chapitre 2 : caractéristiques et antennes élémentaires (34 pages)" />
-
-<PdfDoc src="/pdf/antennes/td/td1-corrige.pdf" titre="TD 1 corrigé (32 pages)" />
 
 {/* support:fin */}

@@ -11,6 +11,8 @@ export const metadata = {
 
 - <b>Arbre</b> : connexe et acyclique, $N$ nœuds et $N-1$ arêtes. Racine, feuille (sans fils), niveau (distance à la racine), hauteur (niveau maximal dans le cours).
 - <b>Arbre binaire</b> : vide, ou une racine avec un sous-arbre gauche (`FG`) et droit (`FD`).
+- Types d'arbres binaires : strictement binaire (nœuds internes à $2$ fils), complet (en plus toutes les feuilles au même niveau), balancé (écart de hauteur $\le 1$ entre les deux sous-arbres), dégénéré (un seul fils par nœud interne). Le **mot** d'un arbre : ses feuilles de gauche à droite.
+- Primitives : `Créer_arbre_vide`, `Créer_Feuille`, `Créer_arbre(Racine, SAG, SAD, x)`, `est_arbre_vide`, `est_Feuille`, `DétruireArbre` (fils d'abord, puis le nœud).
 - Parcours : préfixe (racine, G, D), infixe (G, racine, D), postfixe (G, D, racine) ; en largeur avec une file.
 - <b>ABR</b> : gauche inférieur (ou égal), droite supérieur ou égal ; l'infixe donne les valeurs triées.
 - Suppression : feuille (retirer) ; un fils (rattacher au père) ; deux fils (remplacer par le successeur ou le prédécesseur).
@@ -21,6 +23,7 @@ export const metadata = {
 2. ABR : recherche et insertion par comparaisons ; suppression en trois cas.
 3. Infixe d'un ABR $=$ valeurs triées.
 4. Taille, hauteur, feuilles : récursivité sur FG et FD.
+5. Successeur d'un nœud à deux fils : `Minimum(A^.FD)` ; prédécesseur : `Maximum(A^.FG)`.
 
 {/* anim:debut */}
 
@@ -33,6 +36,8 @@ export const metadata = {
 - Vérifier l'ordre d'un ABR sur les fils directs seulement.
 - Confondre hauteur (niveau maximal) et nombre de niveaux.
 - Oublier le cas de l'arbre vide.
+- Supprimer un nœud à deux fils sans passer le **lien** (`Supprimer(A^.FD, …)`) : le père garderait un pointeur sur une cellule libérée (défaut des diapositives, voir le cours).
+- Chercher dans un arbre binaire non ordonné comme dans un ABR : sans ordre, il faut explorer les deux sous-arbres.
 
 <h2 id="ressources">Pour aller plus loin</h2>
 
@@ -45,8 +50,4 @@ export const metadata = {
 <Ressource type="cours" href="https://www-verimag.imag.fr/~grenetb/AlgoComplexite/2.Arbres.pdf" titre="B. Grenet, arbres binaires et graphes (L2 Montpellier)">Diapositives en français.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="al10" />
 

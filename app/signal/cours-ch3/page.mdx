@@ -57,7 +57,7 @@ $2f_{\max}$ est le <b>rythme de Nyquist</b>, $f_e/2$ la <b>fréquence de Nyquist
 
 <Piege>
 
-Pour une sinusoïde pure de fréquence $f_0$, échantillonner exactement à $f_e=2f_0$ peut tomber sur les zéros : $\sin(2\pi f_0 nT_e)=\sin(\pi n)=0$. En pratique, on exige $f_e>2f_{\max}$ strictement.
+Pour une sinusoïde pure de fréquence $f_0$, échantillonner exactement à $f_e=2f_0$ peut tomber sur les zéros : $\sin(2\pi f_0 nT_e)=\sin(\pi n)=0$. En pratique, on exige $f_e>2f_{\max}$ strictement. Les diapositives du chapitre 1 écrivent d'ailleurs $f_e>2f_{\max}$, celles du chapitre 3 $f_e\ge2f_{\max}$ (rythme de Nyquist atteint) : les deux se rejoignent sauf pour une raie exactement en $f_{\max}$.
 
 </Piege>
 
@@ -95,8 +95,20 @@ $$
 H(f)=T_e\,\operatorname{sinc}(fT_e)\,e^{-j\pi fT_e}.
 $$
 
-- $|H|$ s'annule en $kf_e$ ($k\ne0$), au centre des répliques, mais il ne les élimine <b>pas complètement</b>.
+- $|H|$ s'annule en $kf_e$ ($k\ne0$), au centre des répliques, mais il ne les élimine <b>pas complètement</b> : ses lobes secondaires ne décroissent qu'en $1/f$, car $|H(f)|\le 1/(\pi|f|)$.
 - Il n'est pas plat dans la bande : en $f_e/2$, l'atténuation vaut $20\log_{10}\operatorname{sinc}(1/2)=20\log_{10}(2/\pi)\approx-3{,}9$ dB.
+
+<Note titre="Bloqueurs d'ordre supérieur (cours 2024-2025)">
+
+Le bloqueur d'ordre $N$ prolonge chaque échantillon par un développement de Taylor <b>causal</b> (seuls les échantillons passés servent), les dérivées étant estimées par différences arrière :
+
+$$
+x(nT_e+\tau)\approx x(nT_e)+\sum_{k=1}^{N}\frac{\tau^k}{k!}\,x^{(k)}[n],\qquad 0\le\tau<T_e,\qquad x^{(k)}[n]=\frac{1}{T_e^{k}}\sum_{i=0}^{k}(-1)^i\binom{k}{i}\,x[n-i].
+$$
+
+L'ordre 0 est l'escalier ci-dessus. À l'ordre 1, $x(nT_e+\tau)\approx x[n]+\dfrac{\tau}{T_e}\big(x[n]-x[n-1]\big)$ : la droite passant par les deux derniers échantillons, exacte pour un signal affine. Pour un sinus d'amplitude 1 à $f=0{,}05\,f_e$, l'erreur maximale de reconstruction vaut 0,31 (ordre 0), 0,10 (ordre 1), 0,054 (ordre 2) et 0,050 (ordre 3) : au-delà de l'ordre 2, le gain est faible (calcul numérique).
+
+</Note>
 
 <h3 id="2-3-postfiltre-anti-images-et-egaliseur">2.3 Postfiltre anti-images et égaliseur</h3>
 
@@ -110,7 +122,12 @@ Chaîne complète : $x(nT_e)\to$ égaliseur $\to$ escalier $\to$ postfiltre, et 
 
 <h2 id="passebande">3. Échantillonnage des signaux passe-bande</h2>
 
-Si le spectre occupe $f_{\min}\le|f|\le f_{\max}$ avec une bande relativement étroite, $(f_{\max}-f_{\min})/f_{\min}\le 1$, on peut échantillonner <b>en dessous de $2f_{\max}$</b>. Il suffit que les translatés de la partie négative du spectre de $kf_e$ et $(k+1)f_e$ encadrent la partie positive.
+Si le spectre occupe $f_{\min}\le|f|\le f_{\max}$, Shannon donne toujours $f_e\ge2f_{\max}$. Mais le spectre est nul ailleurs, donc on peut parfois échantillonner <b>en dessous de $2f_{\max}$</b> sans perdre la réversibilité. Deux cas :
+
+- bande relativement <b>large</b>, $(f_{\max}-f_{\min})/f_{\min}>1$ : on ne peut pas loger une bande de largeur $f_{\max}-f_{\min}$ dans $[0,f_{\min}]$, il faut $f_e\ge2f_{\max}$ ;
+- bande relativement <b>étroite</b>, $(f_{\max}-f_{\min})/f_{\min}\le 1$ : on peut descendre sous $2f_{\max}$.
+
+Il faut choisir $f_e$ pour que le spectre périodisé soit formé de bandes disjointes. Il suffit que les translatés de la partie négative du spectre de $kf_e$ et $(k+1)f_e$ encadrent la partie positive.
 
 $$
 -f_{\min}+kf_e\le f_{\min}\quad\text{et}\quad -f_{\max}+(k+1)f_e\ge f_{\max}\quad\Longrightarrow\quad \frac{2f_{\max}}{k+1}\ \le\ f_e\ \le\ \frac{2f_{\min}}{k}.
@@ -118,7 +135,7 @@ $$
 
 <Thm>
 
-Les valeurs permises de $k$ vont de 0 à $k_{\max}=\Big\lfloor\dfrac{f_{\min}}{f_{\max}-f_{\min}}\Big\rfloor$. La plus petite fréquence permise est $f_e=\dfrac{2f_{\max}}{k_{\max}+1}$. Pour $k=0$, on retrouve Shannon, $f_e\ge 2f_{\max}$.
+Les valeurs permises de $k$ vont de 0 à $k_{\max}=\Big\lfloor\dfrac{f_{\min}}{f_{\max}-f_{\min}}\Big\rfloor$. La plus petite fréquence permise est $f_e=\dfrac{2f_{\max}}{k_{\max}+1}$. Pour $k=0$, on retrouve Shannon, $f_e\ge 2f_{\max}$. Le cours résume les plages permises : pour $k=k_{\max}$, $\frac{2f_{\max}}{k_{\max}+1}\le f_e\le\frac{2f_{\min}}{k_{\max}}$ ; pour $0<k<k_{\max}$, la même formule avec $k$ ; pour $k=0$, $f_e\ge 2f_{\max}$ sans borne supérieure.
 
 </Thm>
 
@@ -142,10 +159,18 @@ On choisit des seuils $s_0<s_1<\dots<s_N$ et des mots de code $c_i\in[s_i,s_{i+1
 
 </Def>
 
+Le cours 2024-2025 numérote autrement : niveaux $y_i$ et intervalles $]s_{i-1},s_i]$ pour $i=1,\dots,N$, avec $s_0=-\infty$ et $s_N=+\infty$. C'est le même quantificateur.
+
 La quantification est <b>irréversible</b>. On voit l'échantillon comme une variable aléatoire $X$ de densité $p_X$, et l'on mesure la <b>distorsion</b> par l'erreur quadratique moyenne :
 
 $$
 D=\mathbb E\big[(X-Q(X))^2\big]=\sum_{i=0}^{N-1}\int_{s_i}^{s_{i+1}}(x-c_i)^2\,p_X(x)\,dx.
+$$
+
+Le cours définit aussi le <b>PSNR</b> (rapport signal sur distorsion crête à crête), où $u_m$ et $u_M$ sont les valeurs minimale et maximale du signal :
+
+$$
+\text{PSNR}=10\log_{10}\frac{(u_M-u_m)^2}{D}\ \text{dB}.
 $$
 
 <h3 id="4-1-quantificateur-uniforme">4.1 Quantificateur uniforme</h3>
@@ -154,6 +179,7 @@ Ses intervalles ont la même largeur $\Delta$, avec les mots de code au milieu (
 
 - <b>Midrise</b> : 0 est un seuil, et les niveaux valent $\pm\Delta/2,\pm3\Delta/2,\dots$ ($N$ pair, pas de niveau 0).
 - <b>Midtread</b> (milieu de pas) : 0 est un niveau, et les niveaux valent $0,\pm\Delta,\pm2\Delta,\dots$
+- Les diapositives dessinent les deux caractéristiques $Q(x)$ en escalier ; avec le midtread, une entrée nulle ressort exactement nulle, avec le midrise elle ressort à $\pm\Delta/2$ (hors support).
 - Le bruit est <b>granulaire</b> ($|e|\le\Delta/2$) dans la plage utile, et de <b>surcharge</b> au-delà.
 
 <Thm>
@@ -167,6 +193,8 @@ $$
 Chaque bit supplémentaire apporte environ 6 dB.
 
 </Thm>
+
+Deux remarques du cours 2024-2025. À pas $\Delta$ fixé et sans surcharge, $D=\Delta^2/12$ ne dépend pas de la variance du signal d'entrée. Les niveaux valent $c_i=c_0+i\Delta$ : il suffit donc de coder l'indice $i$ plutôt que la valeur $c_i$. Avec le PSNR, la même source donne $\text{PSNR}=10\log_{10}(12N^2)\approx 10{,}8+6{,}02\,R$ dB, soit $10\log_{10}12\approx10{,}8$ dB de plus que le SNR (vérifié par simulation : $R=3$ donne 18,06 dB et 28,85 dB).
 
 Pour une source <b>non uniforme</b> avec un quantificateur uniforme, il faut calculer $D(\Delta)$ et chercher le pas optimal en résolvant numériquement $\partial D/\partial\Delta=0$ (compromis entre bruit granulaire et surcharge).
 
@@ -412,5 +440,7 @@ Le <a href="/signal/resume-ch3">résumé du chapitre 3</a> reprend l'essentiel a
 <PdfDoc src="/pdf/signal/cours/riadh-chapitre-3.pdf" titre="Cours de Riadh, chapitre 3 (30 pages)" />
 
 <PdfDoc src="/pdf/signal/chapitres/ch3-hatem-support-de-cours-p31-34.pdf" titre="Support de Hatem, pages 31 à 34 (4 pages)" />
+
+<PdfDoc src="/pdf/signal/documents/seance-3.pdf" titre="Séance 3 de Hatem (diaporama) (17 pages)" />
 
 {/* support:fin */}

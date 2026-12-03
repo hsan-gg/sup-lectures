@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Ch. 4 — Contrôle d'erreur et de flux",
-  description: "Types d'erreurs, parité VRC et LRC, CRC, protocole envoyer et attendre, fenêtre d'anticipation.",
+  description: "Types d'erreurs, parité VRC et LRC, CRC, protocole envoyer et attendre, fenêtre d'anticipation, trame HDLC.",
 };
 
 # Chapitre 4 — Contrôle d'erreur et de flux
@@ -23,6 +23,8 @@ export const metadata = {
 </table>
 </TableWrap>
 
+Philosophie du support : pour chaque sous-processus d'une communication, lister les erreurs possibles, une façon de les détecter, une façon de les corriger et le retour à un état normal ; on fixe un <b>nombre maximal de tentatives</b> au bout duquel la connexion est déclarée hors service.
+
 Détecter ou corriger demande de la <b>redondance</b>. Rendement d'un code : $m/(m+k)$ pour $m$ bits utiles et $k$ bits de contrôle. Répéter le message deux fois (rendement $0{,}5$) détecte et localise sans pouvoir corriger ; trois fois (rendement $1/3$) permet un vote majoritaire.
 
 <h2 id="parite">2. Parité</h2>
@@ -35,7 +37,19 @@ Détecter ou corriger demande de la <b>redondance</b>. Rendement d'un code : $m/
 
 </Note>
 
+<Note titre="Ordre d'émission et position du bit">
+
+Le support émet chaque caractère du poids faible au poids fort : I, U, T et le LRC partent donc sous la forme 1001001 1010101 0010101 0001001. Selon les diapositives, le bit de parité est placé en queue (10010011 pour I en parité paire) ou en tête (11001001) : les deux conventions apparaissent, la valeur du bit est la même.
+
+</Note>
+
 Avec VRC et LRC, une erreur unique est localisée à l'intersection d'une ligne et d'une colonne, donc corrigeable ; quatre erreurs aux sommets d'un rectangle passent inaperçues.
+
+<Note titre="Exemple de correction (hors support, vérifié)">
+
+Bloc « IUT » protégé : 10010011 / 10101010 / 10101001 / 10010000. Le troisième bit de U est inversé à la réception : la ligne de U (nombre de 1 impair) et la colonne 3 (idem) sont les seules à échouer. Leur intersection désigne le bit fautif, qu'on réinverse.
+
+</Note>
 
 <h2 id="crc">3. CRC (codes polynomiaux)</h2>
 
@@ -50,6 +64,12 @@ Les bits sont les coefficients d'un polynôme sur $\mathbb Z/2\mathbb Z$ (additi
 <Note>
 
 $M=110111$, $G=x^2+x+1$ (111) : le reste de $11011100$ par $111$ vaut $11$ ; on émet $11011111$.
+
+</Note>
+
+<Note titre="Second exemple (hors support, vérifié)">
+
+$M=1101011011$, $G=x^4+x+1$ (10011), $k=4$ : le reste de $11010110110000$ par $10011$ vaut $1110$ ; on émet $11010110111110$. À la réception, le reste de cette trame par $10011$ est $0000$ ; si le dernier bit devient 1 (11010110111111), le reste vaut $0001$, non nul : erreur détectée mais non localisée.
 
 </Note>
 
@@ -69,6 +89,12 @@ Avec $a=t_p/t_t$ (propagation sur émission), sans erreur et acquittement négli
 
 </Thm>
 
+<Note titre="Application (hors support, vérifiée)">
+
+Trame de 1000 bits sur un lien à 1 Mb/s : $t_t=1$ ms ; si $t_p=5$ ms, alors $a=5$. Envoyer et attendre : $\eta=1/11\approx9{,}1\ \%$. Avec $W=4$ : $\eta=4/11\approx36{,}4\ \%$. Il faut $W\ge1+2a=11$ trames pour occuper le lien en continu.
+
+</Note>
+
 <h2 id="fenetre">5. Fenêtre d'anticipation</h2>
 
 Plusieurs trames sans attendre ; numéros sur $n$ bits, modulo $2^n$ ; acquittements glissés dans les trames de retour. <b>Fenêtre d'émission</b> : numéros autorisés à l'envoi ; <b>fenêtre de réception</b> : numéros acceptés. Les trames non acquittées restent en tampon. Acquittement individuel ou collectif (dernier reçu ou prochain attendu).
@@ -76,7 +102,40 @@ Plusieurs trames sans attendre ; numéros sur $n$ bits, modulo $2^n$ ; acquittem
 - <b>Rejet total</b> : tout ce qui suit la trame erronée est rejeté puis réémis ; pas de tampon au récepteur, lien mal utilisé.
 - <b>Rejet sélectif</b> : les trames correctes sont gardées, seule l'erronée est réémise ; tampons nécessaires.
 
+<Note titre="Rejet total ou sélectif (exemple hors support)">
+
+L'émetteur envoie les trames 0 à 5 et la trame 2 arrive erronée. Rejet total : le récepteur écarte 3, 4 et 5, qu'il faut réémettre avec 2, soit 4 trames réémises. Rejet sélectif : il garde 3, 4 et 5 en tampon et seule la trame 2 est réémise.
+
+</Note>
+
 <FenetreDemo />
+
+<h2 id="hdlc">6. Le protocole HDLC</h2>
+
+Protocole de la couche liaison en mode connecté (utilisé dans X.25) : il combine le contrôle d'erreur par CRC et le contrôle de flux par fenêtre d'anticipation.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Champ</th><th>Taille</th><th>Rôle</th></tr>
+</thead>
+<tbody>
+<tr><td>Fanion</td><td>8 bits (01111110, 7E)</td><td>délimite la trame (tête et queue)</td></tr>
+<tr><td>Adresse</td><td>8 bits, extensible à 16</td><td>destinataire de la trame</td></tr>
+<tr><td>Commande</td><td>8 bits, extensible à 16</td><td>type de trame (I, S ou U)</td></tr>
+<tr><td>Information</td><td>variable</td><td>données transmises</td></tr>
+<tr><td>FCS</td><td>16 bits</td><td>reste du CRC de l'adresse, de la commande et des données, avec $x^{16}+x^{12}+x^5+1$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Transparence</b> : seul le fanion contient plus de cinq 1 consécutifs ; l'émetteur insère un 0 après cinq 1 consécutifs, le récepteur le retire. Ainsi 01111110 devient 011111010, 01111111 devient 011111011 et 011111110 devient 0111110110 (exemples du support, vérifiés).
+
+Trois familles de trames :
+
+- <b>I (information)</b> : portent des données ; $N(S)$ est le numéro de la trame émise, $N(R)$ le numéro de la trame attendue (toutes celles de numéro $<N(R)$ sont acquittées) ; bit P/F : P=1 demande un acquittement immédiat, F=1 l'accorde.
+- <b>S (supervision)</b> : RR (00) confirme et invite à continuer ; RNR (10) confirme mais suspend l'émission, sans fermer la connexion ; REJ (01) demande la réémission à partir de $N(R)$ (rejet total) ; SREJ (11) demande la seule trame $N(R)$ (rejet sélectif).
+- <b>U (non numérotées)</b> : gèrent la liaison ; SABM (11100) ouvre, DISC (00010) ferme, UA (00110) confirme, DM (10001) signale une liaison coupée, FRMR (11000) rejette définitivement une trame.
 
 <h2 id="quiz">Quiz interactif</h2>
 

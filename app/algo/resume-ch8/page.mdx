@@ -28,7 +28,9 @@ Type Liste = ^Element
 1. Parcours : pointeur auxiliaire `P ← Tête` ; arrêt quand `P = Nil`.
 2. Insertion en tête : `P^.Suivant ← Tête` <b>puis</b> `Tête ← P`.
 3. Suppression : cas liste vide, premier élément, élément quelconque (garder `Prec`).
-4. Une fonction qui peut changer la tête reçoit l'adresse de la tête (`Liste *`).
+4. Une procédure qui peut changer la tête reçoit `Tete` en mode `Donnée/Résultat`.
+5. Création : en tête (ordre inverse de la saisie) ou en fin (garder un pointeur sur le dernier) ; nombre d'éléments connu (`Pour`) ou inconnu (boucle jusqu'à une valeur sentinelle).
+6. Exercices du cours : compter les éléments, compter les occurrences d'une valeur, tester si la liste est triée, insérer en tête, en queue ou à une position donnée, supprimer à une position donnée (traiter à part la position $1$).
 
 {/* anim:debut */}
 
@@ -42,6 +44,8 @@ Type Liste = ^Element
 - Libérer une cellule avant d'avoir sauvegardé son suivant.
 - Déréférencer `Nil` (tester `P ≠ Nil` d'abord).
 - Insertion en tête : ordre inverse de la saisie.
+- `EstTriee` et la recherche du dernier élément lisent `Tete^.Suivant` : tester d'abord que la liste n'est pas vide.
+- Création en fin avec $0$ élément : ne pas créer le premier élément avant de tester le nombre.
 
 <h2 id="ressources">Pour aller plus loin</h2>
 
@@ -54,8 +58,4 @@ Type Liste = ^Element
 <Ressource type="cours" href="https://opendatastructures.org/ods-python/3_1_SLList_Singly_Linked_Li.html" titre="Open Data Structures, SLList">Chapitre libre sur la liste simple (anglais).</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="al8" />
 

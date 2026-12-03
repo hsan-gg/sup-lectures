@@ -1,15 +1,25 @@
 export const metadata = {
   title: "Résumé du chapitre 3 — Modèles et protocoles",
-  description: "Méthodes, pièges et quiz : modèles et protocoles.",
+  description: "L'essentiel, méthodes et pièges : règles de communication, méthodes d'accès, OSI, TCP/IP, encapsulation.",
 };
 
 # Résumé du chapitre 3 — Modèles et protocoles
+
+<h2 id="essentiel">L'essentiel</h2>
+
+- <b>Communication</b> : source, destination, canal ; règles = protocoles. Cinq exigences : codage, format et encapsulation, taille, synchronisation (flux, délai de réponse, méthode d'accès), options de remise (mono-, multi-, diffusion).
+- <b>Accès</b> : ALOHA, ALOHA en tranches, CSMA (réduit les collisions sans les supprimer), CSMA/CD (Ethernet, détection puis backoff), CSMA/CA (Wi-Fi, évitement), jeton (déterministe, aucune collision).
+- <b>Sept couches OSI</b> : 7 application (HTTP, SMTP, FTP), 6 présentation, 5 session, 4 transport (TCP, UDP), 3 réseau (IP, X.25), 2 liaison (HDLC, LLC, MAC ; CRC), 1 physique (codage, signaux). Couches 7 à 4 : hôte ; 3 à 1 : support.
+- <b>PDU</b> : données (7-5), segment, paquet, trame, bits.
+- <b>TCP/IP</b> : application (OSI 7-5), transport (4), Internet (3), accès réseau (2-1).
+- <b>Segmentation</b> : multiplexage et retransmission des seuls morceaux perdus, au prix d'en-têtes supplémentaires.
 
 <h2 id="methodes">Méthodes</h2>
 
 1. Situer un protocole : retenir le tableau des sept couches et un exemple par couche.
 2. Encapsulation : à chaque descente, ajouter un en-tête et changer le nom de l'unité.
-3. Comparer service (vertical) et protocole (horizontal).
+3. Comparer service (vertical, couches voisines d'un même système) et protocole (horizontal, entités homologues).
+4. Surcoût de segmentation : $k=\lceil n/p\rceil$ segments, $n+kh$ octets émis (hypothèse du cours : $n=4000$, $p=1000$, $h=58$ : $4232$ octets, $5{,}8\ \%$).
 
 <EncapsulationDemo />
 
@@ -17,8 +27,5 @@ export const metadata = {
 
 - Inverser segment, paquet et trame.
 - Croire que CSMA supprime les collisions.
-- Dire qu'OSI impose une implémentation.
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="ar3" />
+- Dire qu'OSI impose une implémentation : c'est un modèle de référence, TCP/IP est un modèle de protocoles.
+- Oublier que les systèmes intermédiaires ne mettent en jeu que les couches 1 à 3.

@@ -1,0 +1,347 @@
+export const metadata = {
+  title: "Ch. 5 — Paramètres S et composants hyperfréquences",
+  description: "Limites des matrices Z, Y et ABCD en hautes fréquences, ondes normalisées, définition et signification des paramètres S, propriétés (réciprocité, adaptation, symétrie, conservation de l'énergie), plans de référence, composants à un, deux, trois et quatre accès, mesure au réflectomètre et à l'analyseur de réseau.",
+};
+
+# Chapitre 5 — Paramètres S et composants hyperfréquences
+
+<p className="sub">Hyperfréquences, INDP1, période 1 · d'après la partie 5 du cours de R. Barrak (2025-2026) et la partie IV du cours de F. Choubani (2023). Les matrices et les exemples numériques ont été vérifiés en Python (résolution directe des équations d'ondes, unitarité, réciprocité).</p>
+
+<h2 id="pourquoi">1. Pourquoi les paramètres S ?</h2>
+
+Un quadripôle, et plus généralement un circuit à $N$ accès, se décrit par des matrices liant courants et tensions : impédance $Z$ ($V=ZI$), admittance $Y=Z^{-1}$, hybride $h$, chaîne $ABCD$. Leurs termes se mesurent avec des terminaisons particulières : $z_{11}=V_1/I_1$ avec la sortie en <b>circuit ouvert</b> ($I_2=0$), $y_{11}=I_1/V_1$ avec la sortie en <b>court-circuit</b> ($V_2=0$), etc.
+
+Aux hyperfréquences, ces matrices sont mal adaptées (Choubani) :
+
+1. courants et tensions sont difficiles à définir et à mesurer (guides d'ondes, fibres) ; la <b>puissance</b>, elle, se mesure toujours ;
+2. un court-circuit (trou métallisé, donc inductance parasite) ou un circuit ouvert (effet de bord qui dépend de la fréquence) est difficile à réaliser ; Barrak situe la limite autour de $100$ MHz ;
+3. un court-circuit peut provoquer une surintensité qui abîme le circuit testé ;
+4. un court-circuit ou un circuit ouvert peut mettre un circuit actif en <b>oscillation</b> et fausser la mesure ;
+5. en large bande, il faudrait des courts-circuits et des circuits ouverts variables avec la fréquence ; une charge résistive fixe sur une large bande allège les mesures.
+
+Les paramètres de répartition $S$ (*scattering*) lèvent ces difficultés. Ils se mesurent en terminant les accès par des <b>charges adaptées</b>, jamais par un court-circuit ni un circuit ouvert, et reposent sur des mesures de puissance. Ils ont une signification physique directe : $S_{ii}$ se reporte tel quel sur l'abaque de Smith pour concevoir. Les logiciels de conception et les analyseurs de réseaux vectoriels sont bâtis sur eux.
+
+<h2 id="definition">2. Ondes normalisées et matrice S</h2>
+
+Un composant hyperfréquence est une structure reliée à $n$ lignes d'accès (coaxiales, microruban, etc.). On suppose les lignes d'accès sans pertes et un seul mode dominant. Sur chaque accès $i$, l'axe $z_i$ a son origine au <b>plan de référence</b>, assez loin du composant pour négliger les modes évanescents créés par les discontinuités.
+
+Avec la tension $U_i$, le courant $I_i$ et l'impédance caractéristique $Z_{ci}$ de la ligne $i$, on définit
+
+$$
+a_i=\frac{U_i+Z_{ci}I_i}{2\sqrt{Z_{ci}}},\qquad b_i=\frac{U_i-Z_{ci}I_i}{2\sqrt{Z_{ci}}} .
+$$
+
+Sur une ligne sans pertes, $U_i=U_i^{+}e^{-j\beta z_i}+U_i^{-}e^{+j\beta z_i}$ donne $a_i=\dfrac{U_i^{+}}{\sqrt{Z_{ci}}}e^{-j\beta z_i}$, l'onde <b>entrante</b> (progressive), et $b_i=\dfrac{U_i^{-}}{\sqrt{Z_{ci}}}e^{+j\beta z_i}$, l'onde <b>sortante</b> (réfléchie). Leur dimension est la racine carrée d'une puissance, et la puissance active à l'accès $i$ vaut
+
+$$
+P_i=\operatorname{Re}\left(U_iI_i^{*}\right)=|a_i|^{2}-|b_i|^{2},
+$$
+
+c'est-à-dire la puissance entrante moins la puissance sortante (amplitudes efficaces ; avec des amplitudes crêtes, il faut un facteur $1/2$).
+
+Pour un composant linéaire, les ondes sortantes sont des combinaisons linéaires des ondes entrantes : $b=Sa$.
+
+$$
+\begin{pmatrix}b_1\\\vdots\\b_n\end{pmatrix}=\begin{pmatrix}S_{11}&\cdots&S_{1n}\\\vdots&&\vdots\\S_{n1}&\cdots&S_{nn}\end{pmatrix}\begin{pmatrix}a_1\\\vdots\\a_n\end{pmatrix},\qquad S_{ij}=\left.\frac{b_i}{a_j}\right|_{a_k=0,\ k\ne j} .
+$$
+
+La condition $a_k=0$ signifie que l'accès $k$ est terminé par sa charge adaptée $Z_{ck}$ : rien n'en revient. $S_{ii}$ est la <b>réflexion</b> à l'accès $i$ ; $S_{ij}$ ($i\ne j$) est la <b>fonction de transfert</b> de l'accès $j$ vers l'accès $i$ (l'indice de sortie vient en premier). Les $S_{ij}$ dépendent de la fréquence et se définissent en général par rapport à $50\ \Omega$.
+
+<h2 id="signification">3. Signification physique pour un quadripôle</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Paramètre</th><th>Définition</th><th>Signification</th></tr>
+</thead>
+<tbody>
+<tr><td>$S_{11}$</td><td>$b_1/a_1$ avec $a_2=0$ (sortie adaptée)</td><td>coefficient de réflexion à l'entrée, $\dfrac{Z_{in}-Z_0}{Z_{in}+Z_0}$</td></tr>
+<tr><td>$S_{22}$</td><td>$b_2/a_2$ avec $a_1=0$ (entrée adaptée)</td><td>coefficient de réflexion à la sortie</td></tr>
+<tr><td>$S_{21}$</td><td>$b_2/a_1$ avec $a_2=0$</td><td>transmission directe</td></tr>
+<tr><td>$S_{12}$</td><td>$b_1/a_2$ avec $a_1=0$</td><td>transmission inverse</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Comme $|a|^{2}$ et $|b|^{2}$ sont des puissances, $|S_{11}|^{2}$ est la fraction de puissance réfléchie et $|S_{21}|^{2}$ la fraction transmise (le gain en puissance quand source et charge sont adaptées). En décibels : perte de retour $RL=-20\log|S_{11}|$, perte d'insertion $-20\log|S_{21}|$ ; le gain d'un amplificateur est $20\log|S_{21}|$.
+
+<Thm titre="Coefficient de réflexion à l'entrée d'un quadripôle chargé">
+
+Si la sortie est fermée sur une charge de coefficient de réflexion $\Gamma_L$, alors $a_2=\Gamma_Lb_2$ et
+
+$$
+\Gamma_{in}=\frac{b_1}{a_1}=S_{11}+\frac{S_{12}S_{21}\Gamma_L}{1-S_{22}\Gamma_L} .
+$$
+
+On a $\Gamma_{in}=S_{11}$ seulement si $\Gamma_L=0$ (sortie adaptée) ou si $S_{12}=0$. Pour un circuit ouvert ($\Gamma_L=1$) : $\Gamma_{in}=S_{11}+\dfrac{S_{12}S_{21}}{1-S_{22}}$ ; pour un court-circuit ($\Gamma_L=-1$) : $\Gamma_{in}=S_{11}-\dfrac{S_{12}S_{21}}{1+S_{22}}$.
+
+</Thm>
+
+Démonstration : $b_2=S_{21}a_1+S_{22}a_2$ et $a_2=\Gamma_Lb_2$ donnent $a_2=\dfrac{\Gamma_LS_{21}a_1}{1-\Gamma_LS_{22}}$, puis $b_1=S_{11}a_1+S_{12}a_2$.
+
+<h2 id="proprietes">4. Propriétés d'un composant</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Propriété</th><th>Définition</th><th>Condition sur $S$</th></tr>
+</thead>
+<tbody>
+<tr><td>réciprocité</td><td>la transmission entre deux accès ne dépend pas du sens</td><td>$S_{ij}=S_{ji}$ ; $n(n+1)/2$ termes indépendants au lieu de $n^{2}$</td></tr>
+<tr><td>adaptation à l'accès $i$</td><td>aucun signal réfléchi quand seul l'accès $i$ est alimenté</td><td>$S_{ii}=0$ ; adapté à tous les accès : diagonale nulle</td></tr>
+<tr><td>symétrie</td><td>composant réciproque avec un plan de symétrie et des plans de référence symétriques</td><td>$S_{11}=S_{22}$ et $S_{12}=S_{21}$</td></tr>
+<tr><td>unilatéralité</td><td>aucune transmission de la sortie vers l'entrée</td><td>$S_{12}=0$ (recherchée pour les transistors)</td></tr>
+<tr><td>non dissipation</td><td>circuit passif qui ne consomme ni ne fournit d'énergie</td><td>$S^{T}S^{*}=I$ (matrice unitaire)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Les composants actifs sont en général non réciproques. Pour un circuit non dissipatif, les puissances entrantes égalent les puissances sortantes : $\sum|a_i|^{2}=\sum|b_i|^{2}$ pour toutes les ondes entrantes, ce qui donne
+
+$$
+\sum_{i=1}^{n}S_{ij}^{*}S_{ik}=\delta_{jk}\qquad(\delta_{jk}=1\text{ si }j=k,\ 0\text{ sinon}) :
+$$
+
+chaque colonne de $S$ a une norme $1$ et deux colonnes distinctes sont orthogonales. Pour un circuit passif dissipatif, la norme des colonnes est inférieure à $1$ : $1-\sum_i|S_{ij}|^{2}$ est la fraction de puissance dissipée quand l'accès $j$ est alimenté et les autres sont adaptés.
+
+Pour un quadripôle non dissipatif :
+
+$$
+|S_{11}|^{2}+|S_{21}|^{2}=1,\qquad |S_{12}|^{2}+|S_{22}|^{2}=1,\qquad S_{11}^{*}S_{12}+S_{21}^{*}S_{22}=0 .
+$$
+
+S'il est en plus réciproque, $|S_{11}|=|S_{22}|$ (sans qu'une symétrie physique soit nécessaire) ; la symétrie physique donne $S_{11}=S_{22}$ et impose la réciprocité.
+
+<Thm titre="Limites de l'adaptation sans pertes">
+
+Un <b>dipôle</b> sans pertes ne peut pas être adapté : $|S_{11}|=1$. Un <b>triporte</b> réciproque et sans pertes ne peut pas être adapté à ses trois accès ; un triporte non réciproque sans pertes le peut (le circulateur) ; un triporte réciproque sans pertes adapté à deux accès est <b>découplé</b> (une liaison parfaite entre ces deux accès et une réflexion totale sur le troisième).
+
+</Thm>
+
+Preuve pour le triporte réciproque, sans pertes et adapté aux trois accès : $S$ symétrique, à diagonale nulle. La norme $1$ des trois colonnes donne $|S_{12}|^{2}+|S_{13}|^{2}=|S_{12}|^{2}+|S_{23}|^{2}=|S_{13}|^{2}+|S_{23}|^{2}=1$, donc les trois modules valent $1/\sqrt{2}$. Or l'orthogonalité des colonnes 1 et 2 s'écrit $S_{31}^{*}S_{32}=0$, ce qui est impossible puisque ces deux termes sont non nuls. Le même raisonnement avec seulement deux accès adaptés donne $S_{31}S_{32}=0$ avec $|S_{31}|=|S_{32}|$, donc $S_{31}=S_{32}=0$ : c'est la solution découplée.
+
+<h2 id="plans">5. Déplacement des plans de référence</h2>
+
+On insère souvent des lignes ou des supports entre l'analyseur et le composant : il est miniature, ou ses accès ne sont pas aux normes des câbles. Si l'on recule le plan de référence de l'accès $i$ d'une longueur électrique $\theta_i=\beta_i\,\delta z_i$, les ondes deviennent $a_i^{d}=a_ie^{j\theta_i}$ et $b_i^{d}=b_ie^{-j\theta_i}$, d'où
+
+$$
+S_{ij}^{d}=S_{ij}\,e^{-j(\theta_i+\theta_j)},\qquad S'=DSD\ \text{ avec }\ D=\operatorname{diag}\left(e^{-j\theta_1},\dots,e^{-j\theta_n}\right).
+$$
+
+Les <b>modules</b> ne changent pas ; seules les phases tournent : $S_{ii}$ de $-2\theta_i$ (aller-retour), $S_{ij}$ de $-(\theta_i+\theta_j)$. Exemple vérifié : avec des lignes de $30^{\circ}$ à l'entrée et de $75^{\circ}$ à la sortie, la phase de $S_{11}$ diminue de $60^{\circ}$ et celle de $S_{21}$ de $105^{\circ}$, ce que confirme un calcul direct par matrices chaîne.
+
+<h2 id="circuits">6. Paramètres S de circuits simples</h2>
+
+Dans un système d'impédance de référence $Z_0$ ($Y_0=1/Z_0$) :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Circuit</th><th>$S_{11}=S_{22}$</th><th>$S_{21}=S_{12}$</th></tr>
+</thead>
+<tbody>
+<tr><td>impédance $Z$ en série</td><td>$\dfrac{Z}{Z+2Z_0}$</td><td>$\dfrac{2Z_0}{Z+2Z_0}$</td></tr>
+<tr><td>admittance $Y$ en parallèle</td><td>$\dfrac{-Y}{Y+2Y_0}$</td><td>$\dfrac{2Y_0}{Y+2Y_0}$</td></tr>
+<tr><td>ligne ($Z_c$, longueur $\ell$, constante $\gamma$)</td><td>$\dfrac{(Z_c^{2}-Z_0^{2})\sinh\gamma\ell}{D_S}$</td><td>$\dfrac{2Z_cZ_0}{D_S}$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+avec $D_S=2Z_cZ_0\cosh\gamma\ell+(Z_c^{2}+Z_0^{2})\sinh\gamma\ell$ ; pour une ligne sans pertes, $\gamma\ell=j\beta\ell$. Si $Z_c=Z_0$, alors $S_{11}=0$ et $S_{21}=e^{-j\beta\ell}$ : une ligne adaptée ne fait que retarder le signal.
+
+<Note titre="Deux exemples vérifiés (système 50 Ω)">
+
+<b>Résistance série de $100\ \Omega$</b> : $S_{11}=\dfrac{100}{200}=0{,}5$ et $S_{21}=0{,}5$. Comme $|S_{11}|^{2}+|S_{21}|^{2}=0{,}5<1$, la moitié de la puissance est dissipée : le circuit est dissipatif. <b>Ligne de $75\ \Omega$ de longueur $\lambda/4$</b> : $S_{11}=\dfrac{Z_c^{2}-Z_0^{2}}{Z_c^{2}+Z_0^{2}}=0{,}385$ et $S_{21}=-j\dfrac{2Z_cZ_0}{Z_c^{2}+Z_0^{2}}=-j\,0{,}923$ ; $|S_{11}|^{2}+|S_{21}|^{2}=1$ : sans pertes (la matrice est unitaire).
+
+</Note>
+
+<h2 id="composants">7. Composants à un, deux, trois et quatre accès</h2>
+
+<h3 id="un">Un accès (dipôle)</h3>
+
+La matrice se réduit à $S_{11}=\Gamma=\dfrac{Z-Z_c}{Z+Z_c}$. Charge adaptée : $Z=Z_c$, $S_{11}=0$ (la puissance est absorbée par un matériau chargé de graphite ou de poudre de fer). Réflexion totale, utile en mesure : court-circuit $S_{11}=-1$, circuit ouvert $S_{11}=+1$. Antenne : ses dimensions sont choisies pour que la puissance incidente soit rayonnée à des fréquences données. Oscillateur : $|S_{11}|>1$.
+
+<h3 id="deux">Deux accès (quadripôle)</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Composant</th><th>Matrice $S$</th><th>Propriétés et usage</th></tr>
+</thead>
+<tbody>
+<tr><td>atténuateur</td><td>$\begin{pmatrix}0&S_{12}\\S_{12}&0\end{pmatrix}$, $|S_{12}|<1$</td><td>réciproque, <b>adapté</b>, dissipatif ; $A_{dB}=-20\log|S_{21}|$ ; protège les appareils de mesure, fabrique des charges à ROS donné, masque une désadaptation</td></tr>
+<tr><td>déphaseur</td><td>$\begin{pmatrix}0&e^{j\varphi}\\e^{j\varphi}&0\end{pmatrix}$</td><td>réciproque, adapté, sans pertes ; déphasage $=\arg S_{21}$ ; modulateur QAM, polarisation circulaire, alimentation de réseaux d'antennes</td></tr>
+<tr><td>isolateur</td><td>$\begin{pmatrix}0&0\\1&0\end{pmatrix}$</td><td>non réciproque, adapté ; passe $1\to2$, bloque $2\to1$ ; protège une source, sert à construire les circulateurs</td></tr>
+<tr><td>filtre passif</td><td>$|S_{ij}|<1$, dépend de $f$</td><td>cellules résonantes en série ou en dérivation</td></tr>
+<tr><td>amplificateur</td><td>gain $|S_{21}|>1$</td><td>linéaire à faible niveau d'entrée ; à transistors ; non réciproque</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Un amplificateur adapté et unilatéral de gain $G$ dB a pour matrice $\begin{pmatrix}0&0\\10^{G/20}e^{j\theta}&0\end{pmatrix}$ : pour $30$ dB, $|S_{21}|=10^{30/20}=31{,}6$ (en amplitude), et non $1000$ (qui est le gain en puissance). Un atténuateur adapté de $6$ dB sur $50\ \Omega$ se réalise avec un T de $R_s=16{,}6\ \Omega$ (deux branches série) et $R_p=66{,}9\ \Omega$ (branche parallèle) : $S_{11}=S_{22}=0$, $S_{21}=S_{12}=0{,}501$, et il dissipe $75\ \%$ de la puissance incidente.
+
+<Note titre="Un atténuateur masque la désadaptation (exemple vérifié)">
+
+Une charge de ROS $3$ ($|\Gamma_L|=0{,}5$, perte de retour $6{,}02$ dB) est placée derrière l'atténuateur de $6$ dB. Avec $S_{11}=S_{22}=0$, la formule du théorème donne $\Gamma_{in}=S_{21}S_{12}\Gamma_L=0{,}501^{2}\cdot0{,}5$, donc $|\Gamma_{in}|=0{,}126$, ROS $=1{,}29$ et perte de retour $18{,}0$ dB : le signal traverse l'atténuateur deux fois (aller et retour), d'où un gain de $2\times6=12$ dB sur la perte de retour. C'est la raison pour laquelle on met un atténuateur devant un appareil de mesure fragile, au prix de $6$ dB de signal.
+
+</Note>
+
+<h3 id="trois">Trois accès (hexapôle)</h3>
+
+<b>Circulateur</b> : non dissipatif, adapté, non réciproque. Une onde entrant en $1$ ne sort qu'en $2$, une onde entrant en $2$ ne sort qu'en $3$, et ainsi de suite.
+
+$$
+S=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix} .
+$$
+
+Application : duplexage avec une seule antenne (émetteur sur l'accès $1$, antenne sur l'accès $2$, récepteur sur l'accès $3$ ; les accès $1$ et $3$ sont isolés). Un circulateur peut être construit avec trois isolateurs.
+
+<b>Diviseur de puissance de Wilkinson</b> : réciproque, adapté aux trois accès, avec les sorties $2$ et $3$ isolées. Barrak le donne en
+
+$$
+S=\frac{-j}{\sqrt2}\begin{pmatrix}0&1&1\\1&0&0\\1&0&0\end{pmatrix}.
+$$
+
+Choubani écrit le même diviseur avec $-1/\sqrt2$ au lieu de $-j/\sqrt2$ : c'est un autre choix de plans de référence (des lignes de $\lambda/4$ sur les accès $2$ et $3$ multiplient les termes de transfert par $-j$). Seul le module $1/\sqrt2$ est intrinsèque : l'entrée $1$ se partage en deux moitiés égales (chacune $-3$ dB). La matrice n'est pas unitaire (les colonnes $2$ et $3$ ont une norme au carré de $1/2$), ce qui est conforme au théorème : un triporte réciproque et adapté est forcément dissipatif, et la résistance de $2Z_0$ absorbe la puissance.
+
+Utilisé en <b>combineur</b>, il donne $b_1=\dfrac{-j}{\sqrt2}(a_2+a_3)$ : la somme des deux ondes. La puissance perdue dans la résistance vaut $|a_2-a_3|^{2}/2$ : elle est nulle si les deux signaux sont de même amplitude et de même phase (les tensions aux bornes de la résistance sont identiques, donc aucun courant ne la traverse). Sinon, il faut revenir au calcul à partir des ondes. Les combineurs servent en aval d'amplificateurs de puissance : on recueille la puissance de plusieurs amplificateurs linéaires au lieu de pousser un seul amplificateur dans sa zone non linéaire, source d'interférences.
+
+<h3 id="quatre">Quatre accès (octopôle) : coupleurs directifs</h3>
+
+Un coupleur directif est un octopôle réciproque ($S_{ij}=S_{ji}$), adapté ($S_{ii}=0$) et sans pertes. La conservation de l'énergie impose $S_{12}=S_{34}=0$, ou $S_{13}=S_{24}=0$, ou $S_{14}=S_{23}=0$. On prend $S_{14}=S_{23}=0$ et $|S_{12}|=|S_{34}|=\alpha$, $|S_{13}|=|S_{24}|=\beta$, avec $\alpha^{2}+\beta^{2}=1$ :
+
+$$
+S=\begin{pmatrix}0&\alpha&\beta e^{j\theta}&0\\\alpha&0&0&\beta e^{j\varphi}\\\beta e^{j\theta}&0&0&\alpha\\0&\beta e^{j\varphi}&\alpha&0\end{pmatrix},\qquad e^{j\theta}+e^{-j\varphi}=0 .
+$$
+
+La dernière condition exprime l'orthogonalité des colonnes $1$ et $4$ : $S_{21}^{*}S_{24}+S_{31}^{*}S_{34}=\alpha\beta\left(e^{j\varphi}+e^{-j\theta}\right)=0$. Les ports sont : $1$ entrée, $2$ voie directe (transmise, $\alpha\simeq1$), $3$ voie couplée ($\beta\simeq0$), $4$ voie isolée. On insère le coupleur dans une chaîne, par exemple à la sortie d'un amplificateur, pour prélever une petite partie du signal (puissance, fréquence, signaux parasites) sans le perturber. Le <b>couplage</b> vaut $-20\log\beta$ et l'affaiblissement de la voie directe $-20\log\alpha$.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Couplage</th><th>$\beta$</th><th>$\alpha$</th><th>Affaiblissement de la voie directe</th></tr>
+</thead>
+<tbody>
+<tr><td>$3$ dB (hybride)</td><td>$0{,}7071$</td><td>$0{,}7071$</td><td>$3{,}01$ dB</td></tr>
+<tr><td>$10$ dB</td><td>$0{,}3162$</td><td>$0{,}9487$</td><td>$0{,}46$ dB</td></tr>
+<tr><td>$20$ dB</td><td>$0{,}1000$</td><td>$0{,}9950$</td><td>$0{,}044$ dB</td></tr>
+<tr><td>$40$ dB</td><td>$0{,}0100$</td><td>$0{,}99995$</td><td>$0{,}0004$ dB</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+(Pour un coupleur de $10$ dB, $90\ \%$ de la puissance sort en $2$ et $10\ \%$ en $3$.)
+
+<b>Coupleur symétrique, hybride $90^{\circ}$</b> ($\theta=\varphi=-\pi/2$) :
+
+$$
+S=\frac{-j}{\sqrt2}\begin{pmatrix}0&j&1&0\\j&0&0&1\\1&0&0&j\\0&1&j&0\end{pmatrix}.
+$$
+
+En alimentant le port $1$ : $b_2=\dfrac{1}{\sqrt2}$ et $b_3=\dfrac{-j}{\sqrt2}$. Le couplage est de $3$ dB (la puissance se partage en deux moitiés sur $2$ et $3$) et l'onde en $3$ est en retard de $90^{\circ}$ sur celle de $2$.
+
+<b>Coupleur antisymétrique, hybride $180^{\circ}$</b> ($|\theta-\varphi|=\pi$), à anneau :
+
+$$
+S=\frac{-j}{\sqrt2}\begin{pmatrix}0&1&1&0\\1&0&0&-1\\1&0&0&1\\0&-1&1&0\end{pmatrix}.
+$$
+
+Signal sur le port $1$ : il se divise en deux composantes <b>en phase</b> sur $2$ et $3$ ($b_2=b_3=\dfrac{-j}{\sqrt2}$) et le port $4$ est isolé. Signal sur le port $4$ : les sorties $2$ et $3$ sont <b>en opposition de phase</b> ($b_2=\dfrac{j}{\sqrt2}$, $b_3=\dfrac{-j}{\sqrt2}$) et le port $1$ est isolé. Signaux $a_2$ et $a_3$ appliqués aux ports $2$ et $3$ : la <b>somme</b> sort en $1$, $b_1=\dfrac{-j}{\sqrt2}(a_2+a_3)$, et la <b>différence</b> en $4$, $b_4=\dfrac{-j}{\sqrt2}(a_3-a_2)$.
+
+<h2 id="mesures">8. Mesure des paramètres S</h2>
+
+<h3 id="reflectometre">Réflectomètre à un coupleur</h3>
+
+Un coupleur directif a son accès $4$ terminé par une charge adaptée et son accès $2$ relié à l'accès $i$ du composant à mesurer ; les autres accès du composant sont adaptés, et l'appareil de mesure branché en $3$ est adapté. L'onde mesurée est $b_3=a_1\left(S_{21}S_{ii}S_{32}+S_{31}\right)$. En remplaçant le composant par un court-circuit : $b_{3c}=a_1\left(-S_{21}S_{32}+S_{31}\right)$. Avec la notation $\varepsilon=\dfrac{S_{31}}{S_{21}S_{32}}$, qui mesure le défaut de directivité du coupleur, le rapport vaut $\dfrac{b_3}{b_{3c}}=\dfrac{S_{ii}+\varepsilon}{\varepsilon-1}$, soit
+
+$$
+S_{ii}=-\frac{b_3}{b_{3c}}\,(1-\varepsilon)-\varepsilon ,
+$$
+
+et, pour un coupleur parfaitement directif ($S_{31}=0$), $S_{ii}=-\dfrac{b_3}{b_{3c}}$. Ce montage donne seulement le module de $S_{ii}$ ; en pratique on emploie un réflectomètre à <b>deux coupleurs</b>, qui donne le coefficient de réflexion sous forme vectorielle.
+
+<Piege titre="Relation approchée de la diapo 170">
+
+La diapo écrit $\dfrac{b_3}{b_{3c}}=-S_{ii}-\dfrac{S_{31}}{S_{21}S_{32}}$. C'est l'approximation <b>au premier ordre</b> en $\varepsilon$ de la relation exacte ci-dessus : elle est bonne pour un coupleur très directif ($|\varepsilon|\ll1$), mais n'est pas une égalité. Avec $S_{21}=0{,}9$, $S_{32}=0{,}3$, $|S_{31}|=0{,}015$ et $S_{ii}=0{,}3\,e^{0{,}7j}$ ($|\varepsilon|=0{,}056$), les deux expressions du rapport diffèrent de $0{,}02$, alors que la formule exacte redonne $S_{ii}$ sans erreur.
+
+</Piege>
+
+<h3 id="vna">Analyseur de réseau vectoriel (VNA)</h3>
+
+Un VNA mesure les ondes incidentes et réfléchies, calcule les paramètres $S$ et les affiche sous diverses formes. Il comprend un générateur balayé en fréquence (synthétiseur), un système de coupleurs directifs qui prélèvent une partie de l'onde incidente et surveillent l'onde réfléchie, et des détecteurs dont les niveaux sont stockés puis comparés par un processeur. Le générateur est commuté entre le sens direct et le sens inverse pour mesurer quatre grandeurs vectorielles $a_0$, $b_0$ (côté entrée) et $a_3$, $b_3$ (côté sortie) :
+
+$$
+S_{11}=\frac{b_0}{a_0},\quad S_{21}=\frac{b_3}{a_0}\quad(\text{générateur direct}),\qquad S_{22}=\frac{b_3}{a_3},\quad S_{12}=\frac{b_0}{a_3}\quad(\text{générateur inverse}),
+$$
+
+en supposant les coupleurs parfaits. Des <b>kits de calibration</b> (court-circuit, circuit ouvert, charge adaptée, lignes), des câbles et des accessoires accompagnent l'appareil : la calibration est indispensable pour corriger les mesures et fixe aussi les plans de référence aux bornes du composant (section 5).
+
+<h2 id="exercices">9. Exercices d'examen</h2>
+
+<Note titre="Examen 2022, QCM 3 et 4 : deux amplificateurs et deux Wilkinson">
+
+Entrée de $10$ mW ; le diviseur de Wilkinson envoie $5$ mW dans chaque amplificateur ; avec $G=10$ dB ($\times10$ en puissance) chacun fournit $50$ mW ; le combineur additionne les deux ondes de même phase : $|b_1|^{2}=\dfrac{|a_2+a_3|^{2}}{2}=\dfrac{(2\sqrt{50})^{2}}{2}=100$ mW (question 3, réponse c). Le gain total reste $10$ dB, comme avec un seul amplificateur : le montage n'augmente donc pas le gain (b). Chaque amplificateur ne fournit que $50$ mW, soit $3$ dB de moins que les $100$ mW qu'un amplificateur unique devrait délivrer : il travaille avec un <b>recul de $3$ dB</b> (<i>back-off</i>) et reste dans sa zone linéaire. Le corrigé officiel de la question 4 retient la réponse d (« d'autres raisons ») : le but est d'<b>éviter la saturation</b> de l'amplificateur. La réponse c est tentante, mais le corrigé la rejette parce que, à gain égal, la puissance de sortie n'est pas plus grande qu'avec un seul amplificateur supposé linéaire.
+
+</Note>
+
+<Piege titre="Examen 2022, QCM 4 : le corrigé annonce 7 dB en cas de panne">
+
+Le corrigé écrit que si un amplificateur tombe en panne « le gain est de $7$ dB » : c'est faux. Il reste un diviseur ($-3$ dB), un amplificateur ($+10$ dB) et un combineur ($-3$ dB). Avec $10$ mW en entrée, $5$ mW entrent dans l'amplificateur survivant, qui fournit $50$ mW, et le combineur n'en restitue que $25$ mW : le gain vaut $10\log_{10}(25/10)=3{,}98$ dB, soit environ $4$ dB. La conclusion ne change pas : la redondance (a) n'est pas la raison du montage, puisque la panne fait passer la sortie de $100$ mW à $25$ mW.
+
+</Piege>
+
+<Note titre="Examen 2022, QCM 6, 9 et 10 ; DS 2020, QCM 10">
+
+<b>Question 6</b> : filtre adapté en entrée et en sortie, pertes d'insertion de $2$ dB, déphasage de $180^{\circ}$. Adapté : $S_{11}=S_{22}=0$ ; réciproque (passif) : $S_{12}=S_{21}$ ; $|S_{21}|=10^{-2/20}=0{,}794\simeq0{,}8$, de phase $180^{\circ}$, donc $S_{21}=-0{,}8$ : la matrice $\begin{pmatrix}0&-0{,}8\\-0{,}8&0\end{pmatrix}$ (réponse d). <b>Question 9</b> : quadripôle terminé par un circuit ouvert, $\Gamma_L=1$, donc $\Gamma_{in}=S_{11}+\dfrac{S_{12}S_{21}}{1-S_{22}}$ (réponse a). <b>Question 10</b> : avec $S_{12}=S_{21}=0{,}9\angle18^{\circ}$ le circuit est réciproque ; $S_{11}\ne0$ le rend non adapté ; $S_{11}\ne S_{22}$ le rend non symétrique ; $|S_{11}|^{2}+|S_{21}|^{2}=0{,}01+0{,}81=0{,}82<1$ le rend dissipatif : réponse d (non adapté, réciproque et dissipatif). <b>DS 2020, question 10</b> : un amplificateur adapté et unilatéral de $30$ dB a $S_{11}=S_{22}=S_{12}=0$ et $|S_{21}|=10^{30/20}=31{,}6$ : aucune des propositions a, b, c (qui écrivent $30$ ou $1000$) n'est exacte, c'est donc « autre » (d).
+
+</Note>
+
+<Note titre="Examens 2024 et 2025, rattrapage 2024 : composants et paramètres S">
+
+<b>2024, questions 13 à 17.</b> Un circulateur qui transmet dans le sens $1\to2\to3$ a $S_{21}=S_{32}=S_{13}=1$, soit $\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}$ (réponse c) ; un isolateur laisse passer le signal dans un seul sens. Un coupleur de $10$ dB alimenté par $10$ mW donne $9$ mW ($9{,}5$ dBm) sur la voie directe et $1$ mW ($0$ dBm) sur la voie couplée. Terminé par un circuit ouvert, un quadripôle a $\Gamma_{in}=S_{11}+\dfrac{S_{12}S_{21}}{1-S_{22}}$. Un atténuateur adapté de $20$ dB a $|S_{21}|=10^{-20/20}=0{,}1$, donc $\begin{pmatrix}0&0{,}1\\0{,}1&0\end{pmatrix}$ (réponse a).
+
+<b>Rattrapage 2024, questions 8 à 10.</b> Deux amplificateurs de $20$ dB entre deux Wilkinson, avec $10$ mW en entrée : chacun reçoit $5$ mW et fournit $500$ mW, et le combineur restitue $1$ W $=30$ dBm (le gain total reste $20$ dB). Un filtre adapté de $1$ dB qui déphase de $90^{\circ}$ a $|S_{21}|=10^{-1/20}=0{,}89\simeq0{,}9$, donc $S_{21}=0{,}9j$. Terminé par un court-circuit ($\Gamma_L=-1$), un quadripôle a $\Gamma_{in}=S_{11}-\dfrac{S_{12}S_{21}}{1+S_{22}}$.
+
+<b>2025, questions 14 à 20.</b> Sans pertes, $|S_{21}|=\sqrt{1-0{,}6^{2}}=0{,}8$. Le port isolé d'un coupleur directif ne reçoit rien. Dans le coupleur $90^{\circ}$ de l'énoncé, $S_{31}=j/\sqrt2$ : transmission du port $1$ au port $3$ avec un déphasage de $90^{\circ}$ (le signe de ce déphasage dépend de la convention de la matrice, comme pour le Wilkinson). Un quadripôle unilatéral ($S_{12}=0$) a $\Gamma_{in}=S_{11}$ quelle que soit la charge. Un coupleur de $10$ dB alimenté en $1$ envoie $10\ \%$ de la puissance sur le port couplé $3$, $90\ \%$ sur le port direct $2$ et rien sur le port isolé $4$ : la puissance en $3$ n'est égale ni à celle du port $2$ ni à celle du port $4$ (réponse d, « autre »). Dans l'hybride $180^{\circ}$ alimenté par le port $2$, les ports $1$ et $4$ reçoivent des signaux de même amplitude en opposition de phase (colonne $2$ de la matrice : $\tfrac1{\sqrt2}(1,0,0,-1)$). Un filtre de $2$ dB qui déphase de $180^{\circ}$ a $S_{21}=-0{,}8$.
+
+</Note>
+
+<Piege>
+
+Les confusions classiques : (1) $S_{11}$ n'est le coefficient de réflexion d'entrée que si la sortie est <b>adaptée</b> ; sinon, $\Gamma_{in}=S_{11}+\dfrac{S_{12}S_{21}\Gamma_L}{1-S_{22}\Gamma_L}$ ; (2) $S_{ij}=b_i/a_j$ : l'indice de <b>sortie</b> est le premier ; (3) <b>adapté</b> ne veut pas dire <b>sans pertes</b> : un atténuateur est adapté et dissipatif ; (4) un gain de $30$ dB est $31{,}6$ en amplitude et $1000$ en puissance : $|S_{21}|=10^{G/20}$ ; (5) un dipôle sans pertes ne peut pas être adapté, et un triporte réciproque ne peut pas être à la fois adapté et sans pertes ; (6) le déplacement d'un plan de référence change les phases mais pas les modules ; (7) deux ouvrages peuvent donner des matrices différentes pour le même composant (comparer $-j/\sqrt2$ et $-1/\sqrt2$ pour le Wilkinson) : elles ne diffèrent que par le choix des plans de référence.
+
+</Piege>
+
+<Lacune>
+
+Les figures des diapos (schémas des coupleurs et des dispositifs de mesure) ne sont pas reprises. La matrice $S$ du circuit en $\Pi$ (Choubani, diapo 11) n'est pas détaillée, ni les formules de passage entre $S$, $Z$, $Y$ et $ABCD$ : elles ne figurent pas dans le cours. La théorie de la calibration du VNA est seulement annoncée (« consistante et utile pour ceux désireux de faire des mesures précises ») : elle n'est pas donnée. Les valeurs de l'atténuateur en T de $6$ dB ($R_s$, $R_p$) viennent du calcul de contrôle, pas du cours. L'exercice de la diapo 25 de F. Choubani (donner les matrices de coupleurs hybride, $10$ dB et $40$ dB) est traité dans le tableau de la section 7.
+
+</Lacune>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="hf5" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Définitions, propriétés et matrices du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="hf5" />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="livre" titre="D. M. Pozar, Microwave Engineering, 3e édition, Wiley India, 2009 (chapitres 4 et 7)">Matrice de répartition, propriétés, coupleurs directifs et hybrides, diviseurs de Wilkinson.</Ressource>
+
+<Ressource type="article" titre="Hewlett-Packard, S-Parameters Circuit Analysis and Design, note d'application AN95 (1968)">Référence bibliographique du cours de F. Choubani pour les paramètres S.</Ressource>
+
+</Ressources>
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/hf/cours-chap-5.pdf" titre="Cours de R. Barrak, partie 5 : paramètres S (19 pages)" />
+
+<PdfDoc src="/pdf/p1/hf/cours-choubani-2023-p4.pdf" titre="Cours de F. Choubani 2023, partie 4 : paramètres S et mesures RF (28 pages)" />

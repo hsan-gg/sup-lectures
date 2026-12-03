@@ -1,0 +1,48 @@
+export const metadata = {
+  title: "TD 3 — Processus et ordonnancement — corrigé",
+  description: "Énoncé du TD 3 (FCFS, SJF, priorité, tourniquet, deux processeurs, entrées/sorties) et solutions recalculées avec un simulateur.",
+};
+
+
+# TD 3 — Processus et ordonnancement — corrigé
+
+<p className="sub">Six exercices : quatre politiques d'ordonnancement, diagrammes de Gantt, tourniquet sur deux processeurs avec E/S, choix d'une politique pour un lecteur de musique, tourniquet avec E/S parallèles. Le Drive ne contient que l'énoncé ; les solutions ci-dessous sont les miennes, calculées avec un simulateur.</p>
+
+<SolTools />
+
+## Solutions recalculées
+
+<b>Exercice 1</b> ($P1(1,2,2)$, $P2(2,6,4)$, $P3(3,10,3)$, $P4(4,4,5)$, $P5(5,12,1)$ : arrivée, durée, priorité ; priorité fixe sans préemption) :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Politique</th>
+<th>Gantt (début, fin, processus)</th>
+<th>TSM</th>
+<th>TAM</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>FCFS</td><td>$(1,3,P1)$ $(3,9,P2)$ $(9,19,P3)$ $(19,23,P4)$ $(23,35,P5)$</td><td>$14{,}8$</td><td>$8{,}0$</td></tr>
+<tr><td>SJF</td><td>$(1,3,P1)$ $(3,9,P2)$ $(9,13,P4)$ $(13,23,P3)$ $(23,35,P5)$</td><td>$13{,}6$</td><td>$6{,}8$</td></tr>
+<tr><td>Priorité</td><td>$(1,3,P1)$ $(3,13,P3)$ $(13,25,P5)$ $(25,31,P2)$ $(31,35,P4)$</td><td>$18{,}4$</td><td>$11{,}6$</td></tr>
+<tr><td>Tourniquet $q=2$</td><td>fins : $P1=3$, $P4=17$, $P2=21$, $P3=31$, $P5=35$</td><td>$18{,}4$</td><td>$11{,}6$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+(TSM $=$ temps de séjour moyen $=\overline{t_{fin}-t_{arrivée}}$ ; TAM $=$ temps d'attente moyen $=$ TSM $-$ durée moyenne $=$ TSM $-6{,}8$.)
+
+<b>Exercice 2</b> (six processus, un processeur) : temps d'attente moyen FCFS $9{,}67$, SJF $5{,}83$, priorité $10{,}5$ ; Gantt FCFS $P1\,[0,10]$, $P2\,[10,18]$, $P3\,[18,21]$, $P4\,[21,25]$, $P5\,[25,26]$, $P6\,[26,30]$ ; SJF $P1\,[0,10]$, $P3\,[10,13]$, $P5\,[13,14]$, $P4\,[14,18]$, $P6\,[18,22]$, $P2\,[22,30]$ ; priorité $P1$, $P2$, $P6$, $P4$, $P3$, $P5$ finissant à $10,18,22,26,29,30$.
+
+<b>Exercice 5</b> (tourniquet $q=100$ ms, E/S en parallèle, fin de processus prioritaire sur le début d'E/S) : occupation du CPU $P1\,[0,100]$, $P2\,[100,110]$, $P3\,[110,210]$, $P4\,[210,230]$, $P1\,[230,330]$, $P3\,[330,430]$, $P1\,[430,530]$, $P2\,[530,540]$, $P4\,[540,560]$, $P3\,[560,660]$, $P1\,[660,760]$, $P4\,[760,780]$, $P2\,[790,800]$, $P2\,[1050,1060]$. Fins : $P3=660$, $P1=760$, $P4=780$, $P2=1060$ ms.
+
+<b>Exercices 3, 4 et 6 :</b> l'exercice 3 (deux processeurs, tourniquet $q=3$) suit les règles du [chapitre 3](https://sup-lectures.vercel.app/so/cours-ch3#es) (même méthode que l'examen 2017) ; son tableau de processus est une image du PDF. L'exercice 4 s'appuie sur deux diagrammes de Gantt donnés en figure : le lecteur de musique doit privilégier l'<b>Afficheur</b> et le <b>Son</b>, donc une politique à priorités (ou un tourniquet à petit quantum) avec le transfert en priorité faible. L'exercice 6 est l'exercice 5 avec des priorités ($0$ à $3$, $0$ la plus forte) : à chaque élection, on prend le processus prêt de plus forte priorité (tourniquet à l'intérieur d'un niveau).
+
+<Piege>
+
+Les résultats dépendent de conventions : <b>priorité avec ou sans préemption</b>, <b>ordre dans la file</b> quand une arrivée coïncide avec une fin de quantum. Écrire la convention retenue en tête de la réponse.
+
+</Piege>

@@ -20,9 +20,11 @@ import { telecomQuiz } from "@/content/quiz/telecom";
 import { managementQuiz } from "@/content/quiz/management";
 import { droitQuiz } from "@/content/quiz/droit";
 import { cQuiz } from "@/content/quiz/cprog";
+import { hfQuiz } from "@/content/quiz/hf";
+import { probaP1Quiz } from "@/content/quiz/probap1";
 import { ip1 } from "@/content/quiz/ip1";
 import { ip2 } from "@/content/quiz/ip2";
 import { ip3 } from "@/content/quiz/ip3";
 import { ip4 } from "@/content/quiz/ip4";
 
-export const quizzes: Record<string, QuizData> = { ch1, ch2, ch3, ch4, pr1, pr2, pr3, pr4, pr5, ip1, ip2, ip3, ip4, ...cisco, ...ciscoPrep, ...circuitsQuiz, ...antennesQuiz, ...soQuiz, ...cQuiz, ...droitQuiz, ...managementQuiz, ...telecomQuiz, ...macroQuiz, ...reseauxQuiz, ...mathsQuiz };
+export const quizzes: Record<string, QuizData> = { ch1, ch2, ch3, ch4, pr1, pr2, pr3, pr4, pr5, ip1, ip2, ip3, ip4, ...cisco, ...ciscoPrep, ...circuitsQuiz, ...antennesQuiz, ...soQuiz, ...cQuiz, ...droitQuiz, ...managementQuiz, ...telecomQuiz, ...macroQuiz, ...reseauxQuiz, ...mathsQuiz, ...hfQuiz, ...probaP1Quiz };

@@ -1,0 +1,153 @@
+export const metadata = {
+  title: "Ch. 3 — L'abaque de Smith",
+  description: "Intérêt et construction de l'abaque de Smith : cercles de résistance et de réactance, diagramme des admittances, cercles de ROS, déplacement le long d'une ligne, échelles, méthodes de lecture et exemples vérifiés.",
+};
+
+# Chapitre 3 — L'abaque de Smith
+
+<p className="sub">Hyperfréquences, INDP1, période 1 · d'après la partie 3 du cours de R. Barrak (2025-2026) et la partie III du cours de F. Choubani (2023). Les lectures « sur l'abaque » ont été recalculées exactement : la lecture graphique donne deux chiffres, le calcul les confirme.</p>
+
+<h2 id="interet">1. Intérêt</h2>
+
+Les mesures de réflexion servent le plus souvent à <b>adapter</b> : on cherche à réduire l'onde réfléchie au minimum. L'<b>abaque de Smith</b> est un diagramme qui permet de :
+
+- dimensionner un circuit d'adaptation d'impédance (chapitre 4) ;
+- passer de l'impédance au coefficient de réflexion, et inversement ;
+- représenter la variation d'une impédance avec la fréquence ;
+- calculer l'impédance d'un réseau d'éléments réactifs.
+
+C'est une <b>bijection</b> du plan des impédances normalisées $z=Z/Z_0$ (par rapport à une impédance de référence $Z_0$) sur le plan du coefficient de réflexion $\Gamma$ : toute impédance $z=r+jx$ avec $r\ge0$ est un point du disque $|\Gamma|\le1$.
+
+<h2 id="principe">2. Principe</h2>
+
+$$
+z=r+jx=\frac{1+\Gamma}{1-\Gamma},\qquad \Gamma=\frac{z-1}{z+1}=|\Gamma|e^{j\theta}=p+jq .
+$$
+
+En séparant parties réelle et imaginaire :
+
+$$
+r=\frac{1-p^{2}-q^{2}}{(1-p)^{2}+q^{2}},\qquad x=\frac{2q}{(1-p)^{2}+q^{2}} .
+$$
+
+<b>Cercles de résistance constante</b> : $\left(p-\dfrac{r}{1+r}\right)^{2}+q^{2}=\left(\dfrac{1}{1+r}\right)^{2}$ ; centre $\left(\dfrac r{1+r},0\right)$ sur l'axe réel, rayon $\dfrac1{1+r}$, tous tangents au point fixe $(1,0)$. $r=0$ : le grand cercle (rayon $1$) ; $r=1$ : centre $(0{,}5;0)$, rayon $0{,}5$, qui passe par l'origine ; $r=\infty$ : le point $(1,0)$.
+
+<b>Cercles de réactance constante</b> : $(p-1)^{2}+\left(q-\dfrac1x\right)^{2}=\dfrac1{x^{2}}$ ; centre $\left(1,\dfrac1x\right)$ sur la verticale $p=1$, rayon $\dfrac1{|x|}$. $x=0$ : l'axe réel (impédances réelles) ; $x=1$ : centre $(1;1)$, rayon $1$ ; $x=-1$ : centre $(1;-1)$, rayon $1$ ; $x=\pm\infty$ : le point $(1,0)$. Seuls les arcs situés dans le disque sont utiles.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Point</th><th>$z$</th><th>$\Gamma$</th><th>Position</th></tr>
+</thead>
+<tbody>
+<tr><td>charge adaptée</td><td>$1$</td><td>$0$</td><td>centre de l'abaque</td></tr>
+<tr><td>court-circuit</td><td>$0$</td><td>$-1$</td><td>extrémité gauche de l'axe réel</td></tr>
+<tr><td>circuit ouvert</td><td>$\infty$</td><td>$+1$</td><td>extrémité droite de l'axe réel</td></tr>
+<tr><td>charge purement réactive</td><td>$jx$</td><td>$|\Gamma|=1$</td><td>sur le grand cercle</td></tr>
+<tr><td>charge inductive ($x>0$)</td><td>$r+jx$</td><td></td><td>demi-plan <b>supérieur</b></td></tr>
+<tr><td>charge capacitive ($x<0$)</td><td>$r-j|x|$</td><td></td><td>demi-plan <b>inférieur</b></td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+La position dans le demi-plan ne dépend que du signe de la réactance équivalente : une résistance en <b>parallèle</b> avec une inductance, comme une résistance en série avec une inductance, donne un point dans la partie supérieure (la partie imaginaire de l'impédance est positive dans les deux cas).
+
+<h2 id="admittances">3. Diagramme des admittances</h2>
+
+Pour passer de $z=r+jx$ à $y=1/z=g+jb$, il suffit d'ajouter $\pi$ à la phase de $\Gamma$ : $y=\dfrac{1-\Gamma}{1+\Gamma}$. Le point de l'admittance est donc le <b>symétrique du point de l'impédance par rapport au centre</b>. Les cercles $r=$ cste deviennent des cercles de <b>conductance</b> $g=$ cste, et les arcs $x=$ cste des arcs de <b>susceptance</b> $b=$ cste. Retenir : $x>0$ correspond à $b<0$ (inductif), $x<0$ à $b>0$ (capacitif). C'est le diagramme que l'on emploie quand on ajoute des éléments <b>en parallèle</b> (chapitre 4).
+
+<h2 id="deplacement">4. Déplacement le long d'une ligne</h2>
+
+Le coefficient de réflexion à la distance $d$ de la charge est $\Gamma(d)=|\Gamma_L|e^{j(\theta-2\beta d)}$. Pour une ligne sans pertes :
+
+- $|\Gamma|$ est constant : le lieu de $\Gamma(d)$ est un <b>cercle centré sur le centre de l'abaque</b>, de rayon $|\Gamma_L|$. C'est le <b>cercle de ROS constant</b> ($s=\frac{1+|\Gamma|}{1-|\Gamma|}$), généralement non tracé sur l'abaque papier : $s=1$ au centre, $s=\infty$ sur le bord. Pour une ligne avec pertes, le lieu est une <b>spirale logarithmique</b> (le module décroît quand on s'éloigne de la charge).
+- Aller <b>vers le générateur</b>, c'est <b>tourner dans le sens horaire</b> de $2\beta d$ (la phase diminue) ; aller vers la charge, c'est tourner dans le sens trigonométrique.
+- <b>Un tour d'abaque</b> correspond à $2\beta d=2\pi$, soit $d=\lambda/2$. On repère le déplacement par la <b>longueur électrique</b> $\ell=d/\lambda$ : un tour vaut $\ell=0{,}5$, un quart de tour $\lambda/8$, un demi-tour $\lambda/4$. Sur le cercle extérieur, deux échelles en longueurs d'onde (« vers le générateur » et « vers la charge ») et une échelle d'angle de $\Gamma$ de $-180^{\circ}$ à $180^{\circ}$.
+
+Échelles radiales (en bas de l'abaque) : <b>SWR</b> (ROS), module du coefficient de réflexion, <b>return loss</b> $-20\log|\Gamma|$ en dB (rapport entre puissance incidente et réfléchie) et <b>reflected loss</b> $-10\log(1-|\Gamma|^2)$ en dB (rapport entre puissance incidente et transmise).
+
+Sur l'axe réel, à droite du centre, le point $z=s$ ($r>1$) est le <b>maximum de tension</b> ; à gauche, le point $z=1/s$ est le <b>minimum</b>. La rotation entre ces deux points vaut un demi-tour, soit $\lambda/4$.
+
+<Piege>
+
+Les trois confusions classiques : (1) un tour vaut $\lambda/2$ et non $\lambda$ ; (2) vers le générateur = sens <b>horaire</b>, vers la charge = sens trigonométrique ; (3) on lit des admittances en passant par le point symétrique, pas en changeant d'échelle. Enfin, <b>normalise</b> toujours : $z=Z/Z_0$ avec la même $Z_0$ que celle de la ligne.
+
+</Piege>
+
+<h2 id="methodes">5. Méthodes de lecture</h2>
+
+<Methode>
+
+Charge $Z_L$ sur une ligne $Z_c$ : (1) placer $z_L=Z_L/Z_c$ (intersection du cercle $r$ et du cercle $x$) ; (2) lire $|\Gamma|$ et $\theta$ (échelles), le ROS $s$ (rayon, ou point $z=s$ sur l'axe réel) et $RL$ ; (3) tracer le cercle de ROS ; (4) pour $Z_{in}$ à la distance $d$, tourner de $2\beta d$ vers le générateur sur ce cercle, soit $\ell=d/\lambda$ sur l'échelle « générateur » ; (5) lire $z_{in}$ puis $Z_{in}=z_{in}Z_c$ ; (6) pour l'admittance, prendre le point diamétralement opposé ; (7) premier maximum : à l'angle qui amène la charge sur l'axe réel à droite ; premier minimum : sur l'axe réel à gauche.
+
+</Methode>
+
+<Note titre="Exercice 1 du cours : z = 0,3 + j0,4">
+
+Valeurs exactes : $y=1/z=1{,}2-j1{,}6$ ; $\Gamma=\dfrac{-0{,}7+j0{,}4}{1{,}3+j0{,}4}=0{,}593\,e^{j133{,}2^{\circ}}$ ; ROS $=\dfrac{1+0{,}593}{1-0{,}593}=3{,}91$ ; taux d'onde stationnaire $1/s=0{,}256$ ; $RL=4{,}54$ dB. Distances de la charge : le premier <b>maximum</b> de tension est à $d=\dfrac{133{,}2^{\circ}}{720^{\circ}}\lambda=0{,}185\lambda$ et le premier <b>minimum</b> à $0{,}185\lambda+0{,}25\lambda=0{,}435\lambda$. Sur l'abaque, on lit à peu près les mêmes valeurs ($|\Gamma|\approx0{,}6$, $s\approx3{,}9$).
+
+</Note>
+
+<Note titre="Exercice 2 du cours : impédance d'entrée">
+
+Ligne $Z_c=200\ \Omega$, longueur électrique $\beta l=130^{\circ}$, charge $Z_L=400-j300\ \Omega$. On normalise : $z_L=2-j1{,}5$, $\Gamma_L=0{,}5375\,e^{-j29{,}7^{\circ}}$, $s=3{,}32$. On tourne de $2\beta l=260^{\circ}$ vers le générateur : $\Gamma_{in}=0{,}5375\,e^{j70{,}3^{\circ}}$ (soit $-29{,}7^{\circ}-260^{\circ}+360^{\circ}$), ce qui donne $z_{in}=0{,}768+j1{,}093$ et
+
+$$
+Z_{in}=200\,(0{,}768+j1{,}093)=153{,}6+j218{,}6\ \Omega .
+$$
+
+Confirmation par la formule de l'impédance ramenée : $Z_{in}=Z_c\dfrac{Z_L+jZ_c\tan\beta l}{Z_c+jZ_L\tan\beta l}=153{,}6+j218{,}6\ \Omega$. La longueur de ligne est $l=\dfrac{130^{\circ}}{360^{\circ}}\lambda=0{,}361\lambda$ ; sur l'abaque, cela représente une rotation de $2\beta l=260^{\circ}$, soit $0{,}722$ tour (un tour valant $\lambda/2$).
+
+</Note>
+
+<Note titre="Charge RC sur ligne 50 Ω (quiz 4, questions 8 à 10)">
+
+Ligne sans pertes $Z_c=50\ \Omega$, longueur $4$ cm, $f=1$ GHz, $v=2\times10^{8}$ m/s, donc $\lambda=20$ cm et $\beta l=72^{\circ}$. La charge est une résistance de $40\ \Omega$ en série avec un condensateur de $5{,}3$ pF : $X_C=-1/(2\pi f C)=-30{,}0\ \Omega$, donc $Z_L=40-j30\ \Omega$ et $z_L=0{,}8-j0{,}6$. Alors $\Gamma_L=\dfrac{-10-j30}{90-j30}=-\dfrac{j}{3}$, ROS $=2$ (réponse D de la question 8 ; les réponses A et C du cours sont identiques et « ROS $=0{,}5$ » est impossible puisque $s\ge1$). Premier minimum : $\theta=-90^{\circ}$, donc $d_{min}=\dfrac{\theta+180^{\circ}}{720^{\circ}}\lambda=\lambda/8$ (question 9, réponse C). Impédance d'entrée : rotation de $2\beta l=144^{\circ}$ horaire, $z_{in}=0{,}59+j0{,}36$, soit $Z_{in}=29{,}6+j17{,}9\ \Omega$ (question 10 : le point à placer est dans le demi-plan supérieur, réactance positive).
+
+</Note>
+
+<Note titre="Quiz 4 du cours, questions 6 et 7">
+
+<b>Question 6</b> : $Z_c=50\ \Omega$, ROS $=1{,}66$ et premier maximum à $\lambda/8$ de la charge. $|\Gamma_L|=\dfrac{0{,}66}{2{,}66}=0{,}25$ ; au maximum, $\theta-2\beta d=0$ avec $2\beta d=2\cdot2\pi/8=90^{\circ}$, donc $\Gamma_L=0{,}25\,e^{j90^{\circ}}$ (réponse A). <b>Question 7</b> : $\Gamma_L=0{,}5\,e^{-j60^{\circ}}$, $\lambda=24$ cm. En allant vers le générateur, la phase passe de $-60^{\circ}$ à $-180^{\circ}$ (minimum) après $2\beta d=120^{\circ}$, soit $d=\lambda/6=4$ cm ; à $-360^{\circ}$ (maximum) après $300^{\circ}$, soit $d=5\lambda/12=10$ cm (réponse A : $4$ cm et $10$ cm).
+
+</Note>
+
+<Note titre="Examens 2024 et 2025 : points à placer sur l'abaque">
+
+<b>2024, questions 1 à 5</b> (système $50\ \Omega$, $2{,}4$ GHz). Question 1 : une ligne ouverte de $3{,}25\lambda$ fait $2\beta d=13\pi$, soit $6{,}5$ tours d'abaque : on part du circuit ouvert et on finit au court-circuit, $z=0$ (point B). Question 2 : $Z_L=40+j30\ \Omega$ donne $z_L=0{,}8+j0{,}6$, $|\Gamma_L|=1/3$ et ROS $=2$ ; au premier minimum, $z=1/s=0{,}5$, soit $25\ \Omega$ (point F). Question 3 : pour $13$ pF, $X_C=-1/(2\pi fC)=-5{,}1\ \Omega$, soit $z=-j0{,}10$, tout près du court-circuit sur le grand cercle (point C). Question 4 : une ligne quart d'onde inverse $z$ : $0{,}8-j0{,}6$ devient $0{,}8+j0{,}6$, soit $40+j30\ \Omega$ (point I), le symétrique par rapport au centre. Question 5 : avec un ROS de $2$ et un maximum à $\lambda/8$ de la charge, $\Gamma_L=\tfrac13e^{j90^{\circ}}$ et $z_L=0{,}8+j0{,}6$ : le même point I.
+
+<b>2025, questions 11 et 13.</b> Question 11 : $z_L=2$ sur une ligne de $50\ \Omega$, rotation de $0{,}15\lambda$ vers le générateur ($2\beta d=108^{\circ}$) : $z_{in}=0{,}675-j0{,}481$, soit $33{,}7-j24{,}1\ \Omega$. Question 13 : $\Gamma_L=0{,}6\,e^{j60^{\circ}}$ donne $d_{min}=\dfrac{60^{\circ}+180^{\circ}}{720^{\circ}}\lambda=0{,}333\lambda$.
+
+</Note>
+
+<Piege titre="Examen 2024, question 5 : ROS 3 ou ROS 2 ?">
+
+L'énoncé distribué donne « ROS de 3 », alors que le corrigé met « 2 » en évidence. Avec un ROS de $3$ et un maximum à $\lambda/8$, on aurait $\Gamma_L=0{,}5\,e^{j90^{\circ}}$ et $z_L=0{,}6+j0{,}8$ ($30+j40\ \Omega$) ; la réponse officielle (point I, $40+j30\ \Omega$) correspond à un ROS de $2$.
+
+</Piege>
+
+<Lacune>
+
+L'abaque n'est pas reproduit sur cette page : tu travailles sur l'abaque papier ou sur l'outil de ton choix. Les figures des exercices (positionnement des points DP1 à DP4 de la question 10) n'ont pas été reprises ; les calculs ci-dessus permettent de les retrouver.
+
+</Lacune>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="hf3" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Formules et propriétés du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="hf3" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/hf/cours-chap-3.pdf" titre="Cours de R. Barrak, partie 3 (18 pages)" />
+
+<PdfDoc src="/pdf/p1/hf/cours-choubani-2023-p3.pdf" titre="Cours de F. Choubani 2023, partie 3 : adaptation (40 pages)" />
+
+<PdfDoc src="/pdf/p1/hf/cours-smith-chart.pdf" titre="Abaque de Smith (1 page)" />

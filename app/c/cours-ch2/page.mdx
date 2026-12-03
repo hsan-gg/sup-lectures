@@ -140,6 +140,132 @@ Forme générale : `typeRetour nom(type1 p1, type2 p2, …) { … }`. Si `typeRe
 
 <b>Passage par valeur :</b> la fonction travaille sur une <b>copie</b> de l'argument ; modifier la copie ne change pas la variable de l'appelant (`ne_modifie_pas(x)` laisse `x` à $10$). Pour modifier l'original, on passe son adresse (chapitre 3). Les tableaux, eux, sont transmis par adresse : `inverser(t, N)` modifie bien `t`. Un gros programme se découpe en plusieurs fichiers `.c` avec leurs `.h`.
 
+<h3 id="fonctions-details">Déclaration, définition, retour, variables locales</h3>
+
+- <b>Déclaration</b> : le prototype suivi de `;` ; <b>définition</b> : le prototype suivi du corps entre accolades, qui ne doit apparaître <b>qu'une fois</b> dans le programme.
+- Une fonction peut avoir plusieurs paramètres (de type chacun précisé, même s'ils ont le même type), ou aucun (`int zero() { return 0; }`), ou ne rien retourner (`void printA()`).
+- Une fonction retourne <b>au plus une valeur</b> : `double, double sum(...)` avec `return a+b, a-b;` est une erreur. Pour rendre deux résultats, on passe des adresses (chapitre 3) ou une structure (chapitre 4).
+- Les variables déclarées dans une fonction sont <b>locales</b> : une variable de même nom ailleurs est une autre variable.
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <errno.h>
+
+/* une fonction rend une seule valeur : pour deux resultats, on passe des adresses */
+void somme_difference(double a, double b, double *s, double *d) {
+    *s = a + b;
+    *d = a - b;
+}
+
+void ne_modifie_pas(int x) {
+    x = 2; /* le x local est modifie, pas celui du main */
+    printf("dans la fonction : x = %d\n", x);
+}
+
+int main(void) {
+    int x = 1;
+    ne_modifie_pas(x);
+    printf("x = %d\n", x);
+
+    double s, d;
+    somme_difference(5.0, 3.0, &s, &d);
+    printf("somme = %.1f, difference = %.1f\n", s, d);
+
+    /* variable locale : le x du bloc masque celui du main */
+    {
+        int x = 100;
+        printf("x du bloc = %d\n", x);
+    }
+    printf("x du main = %d\n", x);
+
+    /* strtol : valeur convertie et reste de la chaine */
+    const char *str = "1234abc";
+    char *end;
+    long val = strtol(str, &end, 10);
+    printf("Valeur convertie : %ld\n", val);
+    printf("Reste de la chaine : %s\n", end);
+
+    /* detection d'erreur : aucun chiffre converti, ou depassement */
+    const char *mauvais = "abc";
+    errno = 0;
+    val = strtol(mauvais, &end, 10);
+    if (end == mauvais)
+        printf("\"%s\" : aucun chiffre converti\n", mauvais);
+    errno = 0;
+    val = strtol("99999999999999999999", &end, 10);
+    if (errno == ERANGE)
+        printf("depassement de la plage d'un long\n");
+
+    double v = strtod("3.14xyz", &end);
+    printf("strtod : %.2f, reste %s\n", v, end);
+    return 0;
+}
+```
+
+Sortie (compilé avec `gcc -std=c11 -Wall -Wextra -fsanitize=address,undefined`, aucune erreur) :
+
+```text
+dans la fonction : x = 2
+x = 1
+somme = 8.0, difference = 2.0
+x du bloc = 100
+x du main = 1
+Valeur convertie : 1234
+Reste de la chaine : abc
+"abc" : aucun chiffre converti
+depassement de la plage d'un long
+strtod : 3.14, reste xyz
+```
+
+<Piege>
+
+Les prototypes des diapositives sur `<stdlib.h>` contiennent des fautes de copie : `strtoll` est écrit `long long int strtol(...)` (le nom est `strtoll`) et `strtof` est écrit avec un paramètre `int base` qu'il n'a pas (`float strtof(const char *ptr, char **endptr);`). L'exemple du cours (`strtol("1234abc", &end, 10)`) donne $1234$ et le reste `abc` : `end` pointe sur le premier caractère non converti ; pour détecter une erreur, tester `end == str` (rien converti) ou `errno == ERANGE` (dépassement), comme ci-dessus (hors support).
+
+</Piege>
+
+<h3 id="fichiers-separes">Programme en fichiers séparés</h3>
+
+Le cours découpe un programme en `main.c`, `mymath.h` (déclarations) et `mymath.c` (définitions). Le fichier d'en-tête est inclus avec des guillemets (`#include "mymath.h"`), les bibliothèques standard avec des chevrons. La garde `#ifndef MYMATH_H` évite une double inclusion (hors support).
+
+```c
+/* mymath.h */
+#ifndef MYMATH_H
+#define MYMATH_H
+
+int add(int, int);
+int subtract(int, int);
+
+#endif
+```
+
+```c
+/* mymath.c */
+#include "mymath.h"
+
+int add(int a, int b) {
+    return a + b;
+}
+
+int subtract(int a, int b) {
+    return a - b;
+}
+```
+
+```c
+/* main.c */
+#include <stdio.h>
+#include "mymath.h"
+
+int main(void) {
+    printf("%d\n", add(1, 2));
+    printf("%d\n", subtract(1, 2));
+    return 0;
+}
+```
+
+Compilation des deux fichiers sources ensemble, `gcc -std=c11 -Wall -Wextra -fsanitize=address,undefined main.c mymath.c -o mm`, puis `./mm` affiche `3` et `-1`.
+
 <h2 id="quiz">Quiz interactif</h2>
 
 <p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>

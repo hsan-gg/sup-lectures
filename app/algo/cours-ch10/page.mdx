@@ -5,7 +5,7 @@ export const metadata = {
 
 # Chapitre 10 — Les arbres
 
-<p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1), période 2, chapitre 10. Texte rédigé d'après la version 2024-2025 (diapositives lues par OCR) ; le PDF joint en bas de page est la version 2025-2026 du Drive, plus récente : le texte n'a pas encore été confronté à elle, le PDF fait foi.</p>
+<p className="sub">Cours « Algorithmique et structures de données avancées » de H. Abbes Ghorbel (Sup'Com, INDP1), période 2, chapitre 10. Texte confronté à la version 2025-2026 du cours (PDF joint en bas de page) : terminologie, types d'arbres binaires, primitives, quatre parcours, arbres binaires de recherche (recherche, insertion, suppression). Les algorithmes ont été traduits en C et exécutés sous AddressSanitizer.</p>
 
 <h2 id="generalites">1. Généralités</h2>
 
@@ -27,20 +27,24 @@ Les listes sont des structures unidimensionnelles ; les arbres en sont la géné
 <tr><td>degré d'un nœud</td><td>nombre de ses fils ; degré de l'arbre : maximum</td></tr>
 <tr><td>niveau</td><td>distance à la racine ; racine au niveau $0$ ; niveau $=$ niveau du père $+1$</td></tr>
 <tr><td>hauteur (profondeur)</td><td>maximum des niveaux</td></tr>
+<tr><td>sous-arbre</td><td>portion de l'arbre : un nœud avec tous ses descendants</td></tr>
+<tr><td>branche</td><td>suite de nœuds connectés de père en fils, de la racine à une feuille</td></tr>
 <tr><td>descendants, ascendants</td><td>nœuds du sous-arbre ; nœuds de la racine au nœud</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
 
-Un arbre $n$-aire a un degré maximal $n$. <b>Arbre binaire :</b> degré $2$ (fils gauche FG, fils droit FD) ; <b>strictement binaire :</b> chaque nœud interne a exactement $2$ fils ; <b>complet :</b> strictement binaire avec toutes les feuilles au même niveau ; <b>balancé :</b> les hauteurs des deux sous-arbres de chaque nœud diffèrent d'au plus $1$ ; <b>dégénéré :</b> tous les nœuds internes n'ont qu'un fils. Le <b>mot</b> d'un arbre binaire est la chaîne des valeurs de ses feuilles de gauche à droite.
+Un arbre $n$-aire a un degré maximal $n$. <b>Arbre binaire :</b> degré $2$ (fils gauche FG, fils droit FD) ; <b>strictement binaire :</b> chaque nœud interne a exactement $2$ fils ; <b>complet :</b> strictement binaire avec toutes les feuilles au même niveau ; <b>balancé :</b> les hauteurs des deux sous-arbres de chaque nœud diffèrent d'au plus $1$ ; <b>balancé complet :</b> tous les niveaux sauf le dernier sont remplis, les nœuds du dernier niveau sont le plus à gauche possible et l'arbre est balancé ; <b>ordonné :</b> les valeurs respectent une relation d'ordre (c'est le cas d'un ABR) ; <b>dégénéré :</b> tous les nœuds internes n'ont qu'un fils (l'arbre ressemble à une liste) ; <b>singleton :</b> un seul nœud. Le <b>mot</b> d'un arbre binaire est la chaîne des valeurs de ses feuilles de gauche à droite.
 
-Définition récursive : un arbre binaire est vide, ou une racine à laquelle sont chaînés un sous-arbre gauche et un sous-arbre droit. Nœud : `FG : Pointeur ; Info : TypeInfo ; FD : Pointeur`. Primitives : `Créer_arbre_vide` (`A ← Nil`), `Créer_Feuille`, `Créer_arbre(Racine, SAG, SAD, x)`, `est_arbre_vide`, `est_Feuille` (aucun fils), `DétruireArbre` (récursive : détruire FG, FD puis le nœud).
+Définition récursive générale : `Nil` est un arbre vide (0 nœud) ; si $n$ est un nœud et $T_1,\dots,T_k$ des arbres, connecter les $T_i$ comme fils de $n$ donne un nouvel arbre, dont les $T_i$ sont les sous-arbres. Cas binaire : un arbre binaire est vide, ou une racine à laquelle sont chaînés un sous-arbre gauche et un sous-arbre droit. Nœud : `FG : Pointeur ; Info : TypeInfo ; FD : Pointeur`. Primitives : `Créer_arbre_vide` (`A ← Nil`), `Créer_Feuille`, `Créer_arbre(Racine, SAG, SAD, x)`, `est_arbre_vide`, `est_Feuille` (aucun fils), `DétruireArbre` (récursive : détruire FG, FD puis le nœud).
 
 <h2 id="parcours">2. Parcours</h2>
 
 - <b>En profondeur</b> (branche par branche) : <b>préfixe</b> (racine, FG, FD), <b>infixe</b> (FG, racine, FD), <b>postfixe</b> (FG, FD, racine). Les trois diffèrent par le moment où l'on traite la racine. Sur l'arbre du cours : préordre `ABDHIECFG`, inordre `HDIBEAFCG`, postordre `HIDEBFGCA`.
 - <b>En largeur</b> (niveau par niveau, de gauche à droite) : résultat `ABCDEFGHI` ; il n'est pas récursif, on utilise une <b>file</b> : on défile un nœud, on l'écrit, on enfile ses fils.
+
+Application (arbre d'une expression) : dans l'arbre de `Y := (A + ((B - 1) * 5))`, la racine `:=` a pour fils `Y` et `+` ; `+` a pour fils `A` et `*` ; `*` a pour fils `-` et `5` ; `-` a pour fils `B` et `1`. C'est le parcours <b>infixe</b> (avec les parenthèses) qui redonne l'expression ; le parcours postfixe donne la notation polonaise inverse `Y A B 1 - 5 * + :=`.
 
 {/* anim:debut */}
 
@@ -56,7 +60,7 @@ Un ABR est un arbre binaire ordonné : pour tout nœud $n$, les valeurs du sous-
 - <b>Insertion :</b> on cherche la place (comparaisons) et on insère comme fils du dernier nœud visité : $25$ dans l'arbre de racine $20$, puis $59$, puis $27$ (sans fils gauche) devient fils gauche de $27$.
 - <b>Suppression :</b> (1) feuille : on la retire ; (2) un seul fils : on le chaîne au père ; (3) deux fils : on remplace la valeur par celle de son <b>successeur</b> (minimum du sous-arbre droit) ou de son <b>prédécesseur</b> (maximum du sous-arbre gauche), puis on supprime ce nœud (feuille ou un seul fils).
 
-<h2 id="algo">4. Algorithmes (ABR)</h2>
+<h2 id="algo">4. Algorithmes (arbres binaires et ABR)</h2>
 
 ```text
 Type Pointeur = ^Noeud
@@ -65,6 +69,49 @@ Type Pointeur = ^Noeud
         Info : entier
         FD : Pointeur
      Fin Noeud
+
+// --- primitives de base (diapositives 25 à 28) ---
+Procédure Créer_arbre_vide (Résultat A : Pointeur)
+Début
+   A ← Nil
+Fin
+
+Procédure Créer_Feuille (Résultat F : Pointeur, Donnée x : entier)
+Début
+   Allouer(F)
+   F^.Info ← x
+   F^.FG ← Nil
+   F^.FD ← Nil
+Fin
+
+Procédure Créer_arbre (Résultat Racine : Pointeur, Donnée SAG, SAD : Pointeur, Donnée x : entier)
+Début
+   Allouer(Racine)
+   Racine^.Info ← x
+   Racine^.FG ← SAG
+   Racine^.FD ← SAD
+Fin
+
+Fonction est_arbre_vide (Donnée A : Pointeur) : booléen
+Début
+   Retourner (A = Nil)
+Fin
+
+Fonction est_Feuille (Donnée A : Pointeur) : booléen
+Début
+   Retourner (A ≠ Nil) et (A^.FG = Nil) et (A^.FD = Nil)
+Fin
+
+// postordre : les fils sont détruits avant le nœud
+Procédure DétruireArbre (Donnée/Résultat A : Pointeur)
+Début
+   Si A ≠ Nil Alors
+      DétruireArbre(A^.FG)
+      DétruireArbre(A^.FD)
+      Libérer(A)
+      A ← Nil
+   Finsi
+Fin
 
 // convention du cours : gauche < racine <= droite ; un doublon va à droite
 Procédure Inserer (Donnée/Résultat A : Pointeur, Donnée e : entier)
@@ -95,10 +142,34 @@ Début
    Retourner (A ≠ Nil)
 Fin
 
+// version récursive : un seul des deux sous-arbres est exploré
+Fonction RechercheRec (Donnée A : Pointeur, Donnée x : entier) : booléen
+Début
+   Si A = Nil Alors
+      Retourner faux
+   Sinon Si A^.Info = x Alors
+      Retourner vrai
+   Sinon Si A^.Info < x Alors
+      Retourner RechercheRec(A^.FD, x)
+   Sinon
+      Retourner RechercheRec(A^.FG, x)
+   Finsi
+Fin
+
 Fonction Minimum (Donnée A : Pointeur) : Pointeur
 Début
    Si A^.FG ≠ Nil Alors
       Retourner Minimum(A^.FG)
+   Sinon
+      Retourner A
+   Finsi
+Fin
+
+// précondition : A ≠ Nil ; plus proche prédécesseur d'un nœud à deux fils : Maximum(A^.FG)
+Fonction Maximum (Donnée A : Pointeur) : Pointeur
+Début
+   Si A^.FD ≠ Nil Alors
+      Retourner Maximum(A^.FD)
    Sinon
       Retourner A
    Finsi
@@ -139,6 +210,79 @@ Début
    Finsi
 Fin
 
+Procédure Prefixe (Donnée A : Pointeur)
+Début
+   Si A ≠ Nil Alors
+      écrire(A^.Info)
+      Prefixe(A^.FG)
+      Prefixe(A^.FD)
+   Finsi
+Fin
+
+Procédure Postfixe (Donnée A : Pointeur)
+Début
+   Si A ≠ Nil Alors
+      Postfixe(A^.FG)
+      Postfixe(A^.FD)
+      écrire(A^.Info)
+   Finsi
+Fin
+
+// parcours en largeur : File de Pointeur (chapitre 9), on enfile les fils après avoir écrit le nœud
+Procédure ParcoursLargeur (Donnée Racine : Pointeur)
+Variables F : File ; q : Pointeur
+Début
+   Si Racine ≠ Nil Alors            // sinon on enfilerait Nil puis q^.Info planterait
+      InitFile(F)
+      Enfiler(F, Racine)
+      Tant que non FileVide(F) faire
+         Défiler(F, q)
+         écrire(q^.Info)
+         Si q^.FG ≠ Nil Alors Enfiler(F, q^.FG) Finsi
+         Si q^.FD ≠ Nil Alors Enfiler(F, q^.FD) Finsi
+      Fin tant que
+   Finsi
+Fin
+
+// arbre binaire quelconque (non ordonné) : on peut devoir visiter tous les nœuds
+Fonction Recherche (Donnée A : Pointeur, Donnée x : entier) : booléen
+Début
+   Si A = Nil Alors
+      Retourner faux
+   Sinon Si A^.Info = x Alors
+      Retourner vrai
+   Sinon
+      Retourner Recherche(A^.FG, x) ou Recherche(A^.FD, x)
+   Finsi
+Fin
+
+// insertion itérative dans un ABR : Pere est le dernier nœud visité
+Procédure InsererIter (Donnée/Résultat A : Pointeur, Donnée e : entier)
+Variables P, Pere : Pointeur
+Début
+   Pere ← Nil
+   P ← A
+   Tant que P ≠ Nil faire
+      Pere ← P
+      Si P^.Info > e Alors
+         P ← P^.FG
+      Sinon
+         P ← P^.FD
+      Finsi
+   Fin tant que
+   Allouer(P)
+   P^.Info ← e
+   P^.FG ← Nil
+   P^.FD ← Nil
+   Si Pere = Nil Alors              // arbre vide : la feuille devient la racine
+      A ← P
+   Sinon Si Pere^.Info > e Alors
+      Pere^.FG ← P
+   Sinon
+      Pere^.FD ← P
+   Finsi
+Fin
+
 // hauteur = niveau maximal (arbre vide : -1, feuille : 0)
 Fonction Hauteur (Donnée A : Pointeur) : entier
 Variables g, d : entier
@@ -156,7 +300,19 @@ Début
 Fin
 ```
 
-Résultats vérifiés sur l'arbre d'insertions `20 10 59 5 15 27 70 33 55` : parcours infixe `5 10 15 20 27 33 55 59 70` ; hauteur $4$ ; la recherche de $55$ réussit et celle de $25$ échoue ; après insertion de $25$ : `5 10 15 20 25 27 33 55 59 70` ; après suppression de $5$, $27$, $59$ (et de $99$, absent : « 99 est introuvable ») : `10 15 20 25 33 55 70`.
+Résultats vérifiés sur l'arbre d'insertions `20 10 59 5 15 27 70 33 55` : parcours infixe `5 10 15 20 27 33 55 59 70` ; hauteur $4$ ; la recherche de $55$ réussit et celle de $25$ échoue ; après insertion de $25$ : `5 10 15 20 25 27 33 55 59 70` ; après suppression de $5$, $27$, $59$ (et de $99$, absent : « 99 est introuvable ») : `10 15 20 25 33 55 70`. `Créer_arbre` assemble l'arbre `20 (10 (5, 15), 59 (27, 70))` ; `est_Feuille` est vrai pour $5$ et faux pour la racine et pour `Nil` ; `DétruireArbre` libère dans l'ordre $5, 15, 10, 27, 70, 59, 20$ (postordre) ; `RechercheRec` trouve $27$ et pas $25$ ; `Maximum` du sous-arbre gauche vaut $15$ et `Minimum` du sous-arbre droit $27$ (vérifiés par un programme de contrôle). Sur l'arbre du cours (racine A ; B et C ; D, E, F, G ; H, I sous D) les quatre parcours donnent `ABDHIECFG`, `HDIBEAFCG`, `HIDEBFGCA` et `ABCDEFGHI`, avec $9$ nœuds, $5$ feuilles et la hauteur $3$ ; l'insertion itérative de `20 10 59 5 15 27 70 33 55 20` donne en infixe `5 10 15 20 20 27 33 55 59 70` (le doublon est à droite).
+
+<Piege>
+
+Dans les diapositives, `est_Feuille` ne renvoie rien quand l'arbre est vide (le `Retourner` est dans le `Si NON est_arbre_vide`). La version ci-dessus renvoie `faux` pour `Nil`. De même, `DétruireArbre` des diapositives n'affecte pas `A ← Nil` après `Libérer` : l'appelant garde un pointeur sur de la mémoire libérée.
+
+</Piege>
+
+<Piege>
+
+Suppression à deux fils dans les diapositives (`supprimer_rec`) : le cas « deux fils » se termine par `supprimer_rec(P, P^.Info)`, avec `P` la variable locale qui contient le minimum. Elle ne change que cette copie : le lien du père du minimum n'est jamais modifié et continue de pointer sur la cellule libérée. Sur l'ABR de `20 10 59 5 15 27 70 33`, la suppression de $20$ remplace bien $20$ par $27$, mais le parcours infixe lit ensuite la cellule libérée de $27$ (erreur `heap-use-after-free` sous AddressSanitizer). Dans le cas « feuille », le code fait `libérer(A)` sans `A ← Nil` : le lien du père reste sur la cellule libérée, sauf si `Libérer` remet le pointeur à `Nil`, ce que le cours ne précise pas. Il faut passer le lien lui-même, `Supprimer(A^.FD, P^.Info)` comme ci-dessus, et remettre le lien à `Nil` (ou au fils) après `Libérer`. Les diapositives écrivent aussi `A^.val` à un endroit pour `A^.Info`.
+
+</Piege>
 
 <Piege>
 
@@ -167,21 +323,13 @@ Hauteur : le cours définit la hauteur comme le <b>maximum des niveaux</b> (une 
 
 <h2 id="quiz">Quiz interactif</h2>
 
-<p className="sub">Huit questions : rappel, compréhension, application. Réponds avant de lire l'explication.</p>
+<p className="sub">Dix questions : rappel, compréhension, application, deux questions charnières. Réponds avant de lire l'explication.</p>
 
 <Quiz id="al10" />
 
 <h2 id="flashcards">Flashcards</h2>
 
 <Flashcards id="al10" />
-
-<h2 id="drive">Documents du Drive</h2>
-
-<Ressources>
-
-<Ressource type="cours" href="/pdf/algo/p2/chap10-arbres.pdf" titre="Cours : chapitre 10, les arbres (57 pages)" />
-
-</Ressources>
 
 {/* support:debut */}
 

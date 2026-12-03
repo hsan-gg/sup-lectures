@@ -1,24 +1,47 @@
 export const metadata = {
   title: "Résumé du chapitre 1 — L'ingénieur et l'environnement économique",
-  description: "Méthodes, pièges et quiz : l'ingénieur et l'environnement économique.",
+  description: "Formules, méthodes et pièges : l'ingénieur et l'environnement économique.",
 };
 
 # Résumé du chapitre 1 — L'ingénieur et l'environnement économique
 
+<h2 id="formules">À retenir</h2>
+
+- Trois familles d'opérations : biens et services, financières, répartition. Cinq agents : entreprises, ménages, administrations, institutions financières, reste du monde.
+- Résident : agent qui exerce son activité depuis au moins un an sur le territoire.
+- CI : consommée pour produire ; CF : satisfait directement un besoin. L'usage décide, pas la nature du bien.
+- FBCF : biens durables utilisés pour produire (plus d'un an). $\Delta S$ : variation des stocks. Investissement immatériel : R&amp;D, brevets, licences, formation, marketing.
+- Créance : droit à recevoir un paiement futur ; dette : obligation de rembourser. Répartition primaire : salaires, profits, intérêts, loyers, impôts ; répartition secondaire : prestations et transferts.
+
+$$P+M=CI+CF+FBCF+\Delta S+X$$
+
+$$\text{Économie fermée : } Y=C+I+G\qquad\text{Économie ouverte : } Y=C+I+G+(X-M)$$
+
+Solde commercial $=X-M$ ; services informatiques du cours : $422-213=+209$ MD (excédent).
+
 <h2 id="methodes">Méthodes</h2>
 
-1. Classer une dépense : CI si elle sert à produire, CF si elle satisfait un besoin, FBCF si c'est un bien durable de production.
-2. Vérifier l'égalité ressources-emplois.
-3. Pour une opération financière : qui apporte, qui reçoit, qui détient la créance.
+1. Classer une dépense par questions successives : sert-elle à produire autre chose et disparaît-elle ? CI. Satisfait-elle un besoin ? CF. Bien durable de production ? FBCF. Produit conservé non vendu ? $\Delta S$. Passe-t-elle une frontière ? $X$ ou $M$. Pas de bien physique (licence, R&amp;D, formation) : immatériel.
+2. Vérifier l'égalité ressources-emplois : un $\Delta S$ négatif (déstockage) réduit les emplois. Exemple du cours (valeurs illustratives) : $100+20=40+50+15-5+20=120$.
+3. Passer à $Y$ : retirer $CI$ des deux membres, $Y=P-CI$, $C=CF$, $I=FBCF+\Delta S$ ; l'exemple donne $80=50+10+20$.
+4. Pour une opération financière : qui apporte, qui reçoit, qui détient la créance, qui porte la dette (prêt : la banque détient la créance, l'entreprise la dette).
 
 <CircuitDemo />
 
 <h2 id="pieges">Pièges à éviter</h2>
 
-- Prendre une application gratuite pour une production forcément non marchande.
-- Classer un ordinateur durable en consommation intermédiaire.
-- Oublier de soustraire les importations.
+- Prendre une application gratuite pour une production forcément non marchande : est marchande la production destinée à être vendue sur un marché (nearshoring : exportation de services).
+- Classer un ordinateur durable en consommation intermédiaire : c'est une FBCF.
+- Oublier de soustraire les importations en passant de l'offre à $Y$.
 
-<h2 id="quiz">Quiz interactif</h2>
+<Piege>
 
-<Quiz id="ec1" />
+Le résumé du support écrit « investissement immatériel (FBCF et R&amp;D) ». Le cours définit la FBCF comme l'acquisition de biens durables et l'investissement immatériel comme des dépenses sans bien physique : FBCF = biens durables ; immatériel = R&amp;D, brevets, licences, formation, marketing.
+
+</Piege>
+
+<Lacune>
+
+Le support ne corrige pas ses exercices (CI/CF, TechNova, solde) et ne dit pas où se placent les dépenses publiques $G$ ; le rapprochement avec $Y=C+I+G$ est un calcul du rédacteur.
+
+</Lacune>

@@ -25,7 +25,9 @@ export const metadata = {
 <tr><td>Dipôle demi-onde</td><td>$1{,}64$ ($2{,}15$ dBi)</td><td>$73{,}1\ \Omega$</td><td>$78^{\circ}$</td></tr>
 <tr><td>Monopôle $\lambda/4$ sur plan de masse</td><td>$3{,}28$ ($5{,}2$ dBi)</td><td>$36{,}6\ \Omega$</td><td>—</td></tr>
 <tr><td>Petite boucle</td><td>$1{,}5$</td><td>$20\pi^2(C/\lambda)^4$</td><td>$90^{\circ}$</td></tr>
+<tr><td>Dipôle de longueur $\ell$ (courant sinusoïdal)</td><td>$2{,}41$ ($3{,}82$ dBi) pour $\ell=\lambda$</td><td>très élevée à $\ell=\lambda$ (anti-résonance)</td><td>maximum plus proche de l'axe quand $\ell$ croît</td></tr>
 <tr><td>Dipôle replié demi-onde</td><td>$1{,}64$</td><td>$\approx292\ \Omega$ ($4\times73$)</td><td>$78^{\circ}$</td></tr>
+<tr><td>Dipôle de longueur $\ell$ : gain en dBi (cours)</td><td colSpan="3">$\ell/\lambda=0{,}25$ : $1{,}85$ ; $0{,}5$ : $2{,}15$ ; $1$ : $3{,}8$ ; $2$ : $4$ ; $3$ : $4{,}8$ ; $4$ : $5{,}5$ ; $5$ : $6{,}1$ (le gain maximal n'est pas toujours dans la direction horizontale)</td></tr>
 <tr><td>Patch</td><td>$\approx7$ à $8$</td><td>$70$ à $90\ \Omega$ selon le diagramme</td><td>—</td></tr>
 </tbody>
 </table>
@@ -38,6 +40,8 @@ export const metadata = {
 3. <b>Adaptation par ligne quart d'onde :</b> $Z_t=\sqrt{Z_0R}$.
 4. <b>Patch :</b> $R_r=\frac{A_0^2}{\eta}\int\sin^3\theta\,d\theta\int\sin^{2p}\varphi\,d\varphi$ avec $\int_0^\pi\sin^3\theta\,d\theta=\frac43$.
 5. <b>Plan de masse :</b> méthode des images (deux sources en opposition de phase pour un dipôle parallèle).
+6. <b>Petit doublet ou boucle (ordres de grandeur) :</b> doublet $\lambda/10$ : $80\pi^2/100\approx7{,}9\ \Omega$ ; boucle de section $\lambda^2/100$ : $320\pi^4\times10^{-4}\approx3{,}1\ \Omega$.
+7. <b>Dipôle quelconque :</b> $E_\theta\propto\dfrac{\cos(\frac{k\ell}{2}\cos\theta)-\cos\frac{k\ell}{2}}{\sin\theta}$ ; alimentation décentrée : $R'=73/\cos^2(2\pi z/\lambda)$.
 
 {/* anim:debut */}
 
@@ -68,10 +72,6 @@ export const metadata = {
 <Ressource type="simulation" href="https://www.falstad.com/antenna/" titre="Falstad, Antenna Simulation">Champ rayonné par des dipôles, interactif.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="an2" />
 
 {/* support:debut */}
 

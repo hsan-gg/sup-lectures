@@ -1,0 +1,44 @@
+export const metadata = {
+  title: "Résumé du chapitre 3 — Vecteurs aléatoires et espérance",
+  description: "Formules, méthodes et pièges : loi conjointe, indépendance, somme, changement de variables, espérance, variance, fonction caractéristique.",
+};
+
+# Résumé du chapitre 3 — Vecteurs aléatoires et espérance
+
+<h2 id="formules">À retenir</h2>
+
+- Vecteur aléatoire : densité conjointe $f_{XY}$ ; marginale en intégrant l'autre variable ; conditionnelle $f_{XY}/f_X$.
+- Indépendance : $f_{XY}=f_Xf_Y$ partout ; un support qui n'est pas de la forme $A\times B$ la détruit.
+- Somme de variables indépendantes : convolution $f_Z=f_X\otimes f_Y$ (somme discrète $P(Z=k)=\sum_iP(X=i)P(Y=k-i)$).
+- Changement de variables bijectif : $f_Y(y)=|\det J_{X|Y}|\,f_X\big(g^{-1}(y)\big)$ ; sinon sommer sur les antécédents.
+- Espérance linéaire sans hypothèse ; $E[XY]=E[X]E[Y]$ si indépendantes.
+- Fonction caractéristique $\varphi_X(w)=E[e^{iwX}]$ : somme indépendante donne produit ; $\mathcal B(n,p)$ : $(pe^{iw}+1-p)^n$ ; $\mathcal P(\lambda)$ : $\exp(\lambda(e^{iw}-1))$.
+
+$$\operatorname{var}(X)=E[X^2]-E[X]^2\qquad \operatorname{var}(aX+bY)=a^2\operatorname{var}(X)+b^2\operatorname{var}(Y)+2ab\operatorname{cov}(X,Y)$$
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Marginales : intégrer (ou sommer) sur l'autre variable en respectant le support.
+2. Indépendance : tester le support d'abord, puis la factorisation de la densité.
+3. Changement de variables : choisir un couple complété (par exemple $U=X$, $V=X+Y$, jacobien $1$), déterminer le nouveau support, puis marginaliser.
+4. Somme de lois usuelles : passer par les fonctions caractéristiques plutôt que par la convolution.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+<Piege>
+
+La variance n'est additive que pour des variables décorrélées. Avec $Y=X$ et $\operatorname{var}(X)=1$, $\operatorname{var}(X+Y)=\operatorname{var}(2X)=4$ et non $2$ ; avec $Y=-X$, la somme est constante et sa variance vaut $0$. Pour $X,Y$ indépendantes, $\operatorname{var}(X-Y)=\operatorname{var}(X)+\operatorname{var}(Y)$ : les variances s'ajoutent, même pour une différence. Exemple : $\operatorname{var}(X)=4$, $\operatorname{var}(Y)=9$, $\operatorname{var}(2X-Y)=4\cdot4+9=25$.
+
+</Piege>
+
+<Piege>
+
+<b>DS 2025, exercice 3.</b> La fonction $12xy\,\mathbf 1_{\{0\le y\le x\le1\}}$ a pour intégrale $\tfrac32$, pas $1$ : ce n'est pas une densité (comme à la question 4 de l'exercice 2 du même sujet, chapitre 2). Si la forme voulue est $c\,xy\,\mathbf 1_{\{0\le y\le x\le1\}}$, la constante qui normalise est $c=8$. Avec une constante $c$ quelconque : les supports de $X$ et de $Y$ sont $[0,1]$ ; $X$ et $Y$ sont dépendantes (support triangulaire : $\{X<\tfrac12,\,Y>\tfrac12\}$ est impossible alors que chaque probabilité est non nulle) ; pour $U=X$ et $V=X+Y$ (jacobien $1$), le support de $(U,V)$ est $\{0\le u\le1,\ u\le v\le2u\}$ et $f_{UV}(u,v)=c\,u(v-u)$ ; $f_U(u)=\tfrac c2u^3$ sur $[0,1]$ ; $f_V(v)=\tfrac c{12}v^3$ sur $[0,1]$ et $c\big(\tfrac v2-\tfrac13-\tfrac{v^3}{12}\big)$ sur $[1,2]$ ; $U$ et $V$ sont dépendantes (support non rectangulaire). Avec $c=8$, ces deux densités marginales sont bien d'intégrale $1$.
+
+</Piege>
+
+<Piege>
+
+Décorrélées n'implique pas indépendantes : $E[XY]=E[X]E[Y]$ découle de l'indépendance, pas l'inverse. Deux à deux n'est pas mutuellement.
+
+</Piege>

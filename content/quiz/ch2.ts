@@ -55,8 +55,8 @@ export const ch2: QuizData = {
       explain: r`$\int x^*(t-t_0)x(t-t_0+\tau)dt=\Gamma_{xx}(\tau)$ par changement de variable : l'autocorrélation ignore la position. (C'est l'intercorrélation $\Gamma_{xy}$ qui se décale de $t_0$.)`,
       diagnostics: [
         r`Tu as appliqué la règle de l'intercorrélation $\Gamma_{xy}$ : avec deux copies décalées du même retard, il se compense.`,
-        "",
         r`Le facteur de phase apparaît dans le domaine fréquentiel ($X(f)e^{-j2\pi ft_0}$), et il disparaît dans $|X|^2$.`,
+        "",
         r`Le retard ne se double pas : il apparaît dans les deux facteurs et se simplifie.`,
       ],
     },
@@ -74,8 +74,8 @@ export const ch2: QuizData = {
       answer: 0,
       explain: r`$\int x(u)\delta(t-u-t_0)du=x(t-t_0)$ : convoler par un Dirac décalé retarde le signal.`,
       diagnostics: [
-        r`C'est le résultat du **produit** $x(t)\delta(t-t_0)$ (échantillonnage), pas de la convolution.`,
         "",
+        r`C'est le résultat du **produit** $x(t)\delta(t-t_0)$ (échantillonnage), pas de la convolution.`,
         r`C'est l'**intégrale** $\int x(t)\delta(t-t_0)dt$ (propriété de crible), qui donne un nombre et non un signal.`,
         r`Attention au signe : $\delta(t-t_0)$ est centré en $+t_0$, c'est un retard.`,
       ],

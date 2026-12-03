@@ -32,6 +32,8 @@ export const metadata = {
 - Mealy : la sortie peut changer entre deux fronts d'horloge (elle dépend de l'entrée).
 - Synthèse : graphe, table, codage, équations, réalisation.
 - Détecteur 101 : Mealy $D_0=x$, $D_1=Q_0\overline{x}$, $z=Q_1x$ ; Moore $D_0=x$, $D_1=Q_0\overline{x}+Q_1\overline{Q_0}x$, $z=Q_1Q_0$.
+- Séquentiel synchrone = circuit combinatoire plus bascules cadencées ; asynchrone = sortie rebouclée.
+- Description en trois processus : registre d'état (`reset` actif bas), état futur, sorties ; Moore : sortie fonction de l'état ; Mealy : de l'état et de $E$.
 
 <h2 id="methodes">Méthodes</h2>
 
@@ -70,8 +72,4 @@ export const metadata = {
 <Ressource type="simulation" href="https://madebyevan.com/fsm/" titre="Finite State Machine Designer">Dessiner un graphe d'états.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="cc5" />
 

@@ -5,69 +5,178 @@ export const metadata = {
 
 # Chapitre 4 — Télétrafic et dimensionnement
 
-<p className="sub">Introduction au monde digital, INDP1, période 1. D'après la partie « télétrafic » du support de Mohamed Ayadi, reformulée.</p>
+<p className="sub">Introduction au monde digital, INDP1, période 1. D'après la partie « Notions de télétrafic et dimensionnement des réseaux » du support de Mohamed Ayadi, reformulée ; compléments tirés de la série de TD et de l'examen 2011.</p>
 
 <h2 id="probleme">1. Le problème</h2>
 
-Avec autant de circuits que d'abonnés, on gaspille ; avec trop peu, on refuse des appels. On cherche le nombre $N$ de circuits qui garantit un taux de perte acceptable à l'<b>heure de pointe</b>.
+Quand un service est fourni à plusieurs utilisateurs qui ne l'utilisent pas en permanence et qui y accèdent de façon aléatoire (en compétition), il faut dimensionner les moyens d'accès. Exemple type : l'opérateur doit décider combien de lignes mettre en service pour relier ses abonnés.
+
+<ul>
+<li>Autant de lignes $m$ que d'abonnés $n$ : aucun problème d'exploitation, mais un « gâchis » de ressources.</li>
+<li>$m$ petit devant $n$ : taux de refus de mise en relation important.</li>
+</ul>
+
+Le problème consiste donc à trouver le nombre optimal $m$ (noté $N$ dans la suite) pour une qualité de service acceptable, c'est-à-dire un taux de refus faible. Le support situe cet objectif dans une démarche plus large du responsable télécom : meilleur dimensionnement des lignes, meilleur taux de transfert (compression des données) et protocoles efficaces.
+
+<Def titre="Faisceau et heure de pointe">
+
+Deux sites de commutation $A$ et $B$ sont reliés par un <b>faisceau</b> de $N$ circuits. Le concepteur dimensionne ce faisceau d'après le <b>trafic de pointe</b>, celui de la période la plus chargée. Si le trafic à écouler entre $A$ et $B$ est connu, la question est : combien de circuits placer entre $A$ et $B$ ?
+
+</Def>
 
 <h2 id="trafic">2. Mesurer le trafic</h2>
 
-Si $N(t)$ circuits sont occupés à l'instant $t$ :
+On relève, à partir d'observations du faisceau, le nombre $N(t)$ de circuits occupés à l'instant $t$. Le volume de trafic sur une durée $T$ et l'intensité de trafic s'écrivent :
 
-$$V=\int_0^T N(t)\,dt\qquad I=\frac VT\ \text{(erlang)}$$
+$$V=\int_0^T N(t)\,dt\qquad I=\frac VT$$
 
-$I$ est le nombre moyen de circuits occupés.
+<Def titre="Intensité de trafic et erlang">
 
-<Note>
+$I$ s'exprime en <b>erlang</b> (ou en %). Si un faisceau de $N$ circuits écoule un trafic de $I$ erlangs, il y a en moyenne $I$ circuits occupés (avec $I<N$). Un erlang correspond donc à un circuit occupé en permanence.
 
-Cinq circuits occupés $35, 40, 35, 30$ et $25$ minutes sur une heure : $V=165$ min, $I=2{,}75$ erlangs.
+</Def>
+
+Pour une voie, la série de TD donne la forme usuelle, avec $N$ le nombre de communications par heure et $T$ leur durée moyenne en secondes :
+
+$$E=\frac{N\,T}{3600}$$
+
+<Note titre="Exemple du support : faisceau de 5 circuits">
+
+Occupation relevée à l'heure de pointe : circuits 1 à 5 occupés $35, 40, 35, 30$ et $25$ minutes sur $60$, soit $0{,}58$, $0{,}67$, $0{,}58$, $0{,}50$ et $0{,}42$ erlang (le support écrit $0{,}41$ pour le dernier). Volume écoulé $V=165$ min, trafic moyen $I=165/60=2{,}75$ erlangs. Le support en déduit une durée moyenne de communication d'environ $14$ min ; le chronogramme qui la fonde n'est pas reproduit ici.
+
+Avec seulement $3$ circuits, $2$ sessions auraient été perdues : de 10 h 05 à 10 h 15 et de 10 h 30 à 10 h 35. Trafic, capacité du faisceau (nombre de circuits) et probabilité de perte sont donc liés : c'est la relation d'Erlang.
+
+</Note>
+
+<Note titre="Exercice 4 de la série de TD">
+
+$1{,}5$ communication par heure de $360$ s en moyenne : $E=1{,}5\times360/3600=0{,}15$ erlang.
 
 </Note>
 
 <h2 id="erlang">3. Erlang B (appels perdus)</h2>
 
-$$B(A,N)=\frac{A^N/N!}{\sum_{i=0}^{N}A^i/i!}\qquad B_0=1,\quad B_n=\frac{A\,B_{n-1}}{n+A\,B_{n-1}}$$
+Les appels qui trouvent tous les circuits occupés sont refusés (perdus). La probabilité de blocage d'un faisceau de $N$ circuits offert à $A$ erlangs est :
 
-La récurrence (complément) évite les factorielles.
+$$B(A,N)=P_B=\frac{A^N/N!}{\sum_{i=0}^{N}A^i/i!}\qquad B_0=1,\quad B_n=\frac{A\,B_{n-1}}{n+A\,B_{n-1}}$$
 
-<Note>
+La récurrence (complément, absente du support) évite les factorielles ; elle donne les mêmes valeurs que la formule directe. Le support s'appuie sur la formule pour construire des <b>abaques</b> (trafic avec perte) : on y lit $N$ à partir de $A$ et de la perte visée.
 
-$A=4$ erlangs : $10$ circuits pour un taux de perte d'au plus $1\ \%$ ($B\approx0{,}53\ \%$ ; avec $9$, $1{,}33\ \%$) et $7$ circuits pour $10\ \%$ ($B\approx6{,}3\ \%$).
+<Note titre="Lecture d'abaque du support">
+
+$A=4$ erlangs à l'heure de pointe : $10$ circuits pour un taux de perte d'au plus $1\ \%$ ($B\approx0{,}53\ \%$ ; avec $9$, $1{,}33\ \%$) et $7$ circuits pour $10\ \%$ ($B\approx6{,}3\ \%$ ; avec $6$ circuits la perte dépasse $10\ \%$).
 
 </Note>
 
 <ErlangDemo />
 
+<Methode>
+
+Pour dimensionner un faisceau : (1) ramener le trafic à l'heure de pointe en erlangs, $A=n\times a$ pour $n$ abonnés de $a$ erlangs chacun, ou $A=NT/3600$ ; (2) fixer la perte maximale admise ; (3) chercher le plus petit $N$ tel que $B(A,N)\le p$, par abaque ou par la récurrence ; (4) vérifier avec $N-1$ que la perte dépasse bien $p$ ; (5) en déduire le trafic écoulé $A(1-p)$ et le rendement par circuit.
+
+</Methode>
+
+<Note titre="Application : question 5 de l'examen 2011">
+
+$5000$ abonnés à $20$ mE ($0{,}020$ erlang) à l'heure de pointe offrent $A=5000\times0{,}020=100$ erlangs. Pour un blocage de $1\ \%$, Erlang B donne $N=117$ circuits (par la récurrence). Parmi les réponses proposées, $120$ circuits est la plus proche. De même, $2650$ circuits écoulent $2500$ erlangs avec un blocage d'environ $0{,}009\ \%$ (donc moins de $0{,}1\ \%$), et $500$ ou $550$ erlangs avec un blocage nul à cette précision.
+
+</Note>
+
+<Lacune>
+
+Le corrigé de l'examen 2011 est un cochage manuscrit où l'on ne distingue pas avec certitude la ou les cases retenues pour les questions 5 et 6 : les valeurs ci-dessus sont recalculées, pas lues dans le corrigé.
+
+</Lacune>
+
 <h2 id="attente">4. Erlang C (mise en attente)</h2>
 
-Quand les appels attendent au lieu d'être refusés, avec $A<N$ :
+Dans les centraux modernes, l'appel entrant n'est généralement pas refusé mais mis en attente. Ce procédé monopolise une ressource en arrivée et n'écoule aucun trafic. La probabilité pour un appel d'être retardé est, avec $A<N$ :
 
 $$P_D=\frac{A^N}{N!}\left[\frac{A^N}{N!}+\Big(1-\frac AN\Big)\sum_{i=0}^{N-1}\frac{A^i}{i!}\right]^{-1}$$
 
-<h2 id="bilan">5. Trafic écoulé et perdu</h2>
+<Note titre="Exemple numérique (calculé)">
 
-$\text{perdu}=A\,p$ et $\text{écoulé}=A(1-p)$ où $p$ est la probabilité de refus.
+$A=4$ erlangs sur $N=5$ circuits : $P_D\approx0{,}554$, soit $55\ \%$ des appels retardés, alors que le blocage d'Erlang B vaut $B(4,5)\approx19{,}9\ \%$. On retrouve aussi $P_D=\dfrac{N\,B}{N-A(1-B)}$ (relation classique, absente du support). Avec $A$ proche de $N$, $P_D$ tend vers $1$ : la condition $A<N$ est indispensable.
 
-<h2 id="efficacite">6. Effet de taille</h2>
+</Note>
 
-À qualité égale, un grand faisceau est plus efficace : $10$ circuits écoulent environ $5$ erlangs à $2\ \%$ ($0{,}5$ par circuit), $20$ circuits environ $13$ erlangs ($0{,}65$). Il est en revanche plus sensible à la surcharge : $+10\ \%$ de trafic le dégrade nettement, là où il faut $+30\ \%$ sur le petit.
+<h2 id="bilan">5. Trafic demandé, écoulé et perdu</h2>
+
+Par suite des collisions d'appel (lignes occupées), une partie du trafic demandé est perdue. Avec $p$ la probabilité de refus d'appel :
+
+$$\text{perdu}=\text{demandé}\times p\qquad \text{écoulé}=\text{demandé}-\text{perdu}=\text{demandé}\,(1-p)$$
+
+<Note titre="Exemple (calculé)">
+
+$A=4$ erlangs sur $10$ circuits : $p=B(4,10)\approx0{,}53\ \%$, trafic perdu $\approx0{,}021$ erlang, écoulé $\approx3{,}979$ erlangs. Sur $7$ circuits : $p\approx6{,}27\ \%$, perdu $\approx0{,}251$, écoulé $\approx3{,}749$.
+
+</Note>
+
+<h2 id="efficacite">6. Efficacité de trafic et niveau de service</h2>
+
+À niveau de service donné, un système de grande capacité est plus efficace en trafic qu'un système de petite capacité.
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Faisceau</th><th>Trafic écoulé à $2\ \%$ de perte</th><th>Rendement</th></tr>
+</thead>
+<tbody>
+<tr><td>$10$ circuits</td><td>$5$ erlangs</td><td>$0{,}5$ erlang/circuit</td></tr>
+<tr><td>$2\times10$ circuits regroupés en $20$</td><td>$13$ erlangs</td><td>$0{,}65$ erlang/circuit</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Le grand faisceau est en revanche plus sensible à la surcharge, en valeur relative : $+10\ \%$ de trafic ($13\to14{,}3$ erlangs) sur $20$ circuits fait passer la perte de $2\ \%$ à « près de $5\ \%$ » selon le support, là où il faut $+30\ \%$ ($5\to6{,}5$ erlangs) sur $10$ circuits pour passer de $2\ \%$ à $5\ \%$.
+
+<Note titre="Vérification (calculée)">
+
+Trafic maximal à $2\ \%$ : $10$ circuits $\to5{,}08$ erlangs ($0{,}508$ par circuit) ; $20$ circuits $\to13{,}18$ erlangs ($0{,}659$ par circuit). Les chiffres $5$, $13$, $0{,}5$ et $0{,}65$ du support sont donc corrects aux arrondis près.
+
+</Note>
 
 <Piege>
 
-Le document annonce « près de $5\ \%$ » de perte pour $14{,}3$ erlangs sur $20$ circuits : Erlang B donne environ <b>3,4 %</b>. Pour $6{,}5$ erlangs sur $10$ circuits, on trouve environ $6\ \%$ (annoncé : $5\ \%$). La tendance reste exacte.
+Le document annonce « près de $5\ \%$ » de perte pour $14{,}3$ erlangs sur $20$ circuits : Erlang B donne environ <b>3,4 %</b>. Pour $6{,}5$ erlangs sur $10$ circuits, on trouve environ $6\ \%$ (annoncé : $5\ \%$). La tendance reste exacte : le grand faisceau a le meilleur rendement, mais $+10\ \%$ de trafic lui coûte relativement plus (perte multipliée par $1{,}9$ environ) que $+30\ \%$ au petit (multipliée par $3{,}3$ environ).
 
 </Piege>
 
 <h2 id="rigault">7. Loi de Rigault</h2>
 
-Approximation : $N=A+k\sqrt A$.
+Approximation de la loi d'Erlang B donnée par le support :
+
+$$N=I+k\sqrt I\qquad\text{avec }N\text{ le nombre de circuits et }I\text{ l'intensité de trafic en erlangs}$$
 
 <Piege>
 
 Le document écrit $k=-10\log P_b$, ce qui donnerait $k=20$ à $1\ \%$ et $N=44$ pour $4$ erlangs. La forme cohérente est $k=-\log_{10}P_b$ (complément) : $N=4+2\times2=8$, à comparer aux $10$ d'Erlang B ; l'approximation est grossière à faible trafic.
 
 </Piege>
+
+<Note titre="Vérification de la forme cohérente (calculée)">
+
+Pour $4$ erlangs à $10\ \%$ : $k=1$, $N=6$ (Erlang B : $7$). Pour $100$ erlangs à $1\ \%$ : $k=2$, $N=100+2\times10=120$ (Erlang B : $117$) : l'approximation est bien meilleure à fort trafic, et elle redonne la réponse $120$ circuits de la question 5 de l'examen 2011.
+
+</Note>
+
+<Piege>
+
+Exercice 5 de la série de TD : $d=4000\times12000/3600\approx13\,333$ bit/s et $D=64$ kbit/s donnent un taux d'occupation $d/D=0{,}2083$. Le corrigé écrit $0{,}20$ ; l'arrondi correct est $0{,}21$.
+
+</Piege>
+
+<Lacune>
+
+Les abaques d'Erlang (figures) et le chronogramme du faisceau de $5$ circuits ne sont pas reproduits : seuls les résultats lus dans le texte du support sont repris. Le support ne donne ni la démonstration d'Erlang B, ni les hypothèses du modèle (arrivées poissonniennes, durées exponentielles).
+
+</Lacune>
+
+<Methode>
+
+Réflexes pour un exercice de télétrafic : (1) convertir en erlangs ($mE=10^{-3}$ erlang ; $E=NT/3600$ avec $T$ en secondes) ; (2) appels perdus : Erlang B, appels en attente : Erlang C avec $A<N$ ; (3) trafic écoulé $=A(1-p)$ ; (4) contrôler $I<N$ ; (5) estimation rapide à fort trafic : $N=A+\sqrt A\,\big(-\log_{10}p\big)$.
+
+</Methode>
 
 <h2 id="quiz">Quiz interactif</h2>
 

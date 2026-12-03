@@ -73,6 +73,8 @@ $$
 
 C'est un triangle de hauteur $E_x=A^2T$ et de support $[-T,T]$ : le support double.
 
+<b>Le retrouver sans intégrale.</b> Le produit $x^*(t)\,x(t+\tau)$ vaut $A^2$ là où les deux portes se chevauchent et $0$ ailleurs. L'intégrale vaut donc $A^2$ fois la longueur du chevauchement, soit $A^2(T-|\tau|)$ pour $|\tau|\le T$ et $0$ au-delà. Par exemple, $x=\operatorname{rect}(t/2)$ donne $\Gamma_{xx}(\tau)=2\operatorname{tri}(\tau/2)=2-|\tau|$ pour $|\tau|\le2$.
+
 </Note>
 
 <Figure src="/signal/fig-autocorr.png" alt="Autocorrélation d'une porte : un triangle" width={1500} height={480}>L'autocorrélation d'une porte de largeur $T$ est un triangle de base $2T$ et de sommet $E_x$.</Figure>
@@ -141,6 +143,28 @@ $$
 L'inclusion du support peut être stricte. Contre-exemple du cours : avec $x(t)=t\operatorname{rect}(t/2)$ et $y(t)=\operatorname{rect}(t/4)$, la somme des supports vaut $[-3,3]$, mais $(x*y)(t)=0$ sur $[-1,1]$ (la porte recouvre tout $x$, qui est impair d'intégrale nulle).
 
 </Piege>
+
+<h3 id="correlation-et-convolution">Corrélation et convolution : la porte et le triangle</h3>
+
+Avec le changement de variable $u=-t$, la corrélation s'écrit comme une convolution :
+
+$$
+\Gamma_{xy}(\tau)=\int x^*(t)\,y(t+\tau)\,dt=\big(x^*(-t)*y(t)\big)(\tau).
+$$
+
+Pour un signal réel et pair, $x^*(-t)=x(t)$, donc $\Gamma_{xx}=x*x$. C'est le cas de la porte :
+
+$$
+\operatorname{rect}\!\left(\tfrac{t}{T}\right)*\operatorname{rect}\!\left(\tfrac{t}{T}\right)=T\operatorname{tri}\!\left(\tfrac{t}{T}\right)=\Gamma_{\operatorname{rect}}(t).
+$$
+
+Les propriétés du tableau suffisent à trouver ce résultat, sans calculer d'intégrale :
+- <b>Support</b> : $[-T/2,T/2]+[-T/2,T/2]=[-T,T]$, donc la base vaut $2T$.
+- <b>Dérivation</b> : $(\operatorname{rect}*\operatorname{rect})'=\operatorname{rect}'*\operatorname{rect}=\operatorname{rect}\!\left(\tfrac{t+T/2}{T}\right)-\operatorname{rect}\!\left(\tfrac{t-T/2}{T}\right)$. Cette dérivée vaut $+1$ sur $[-T,0]$ et $-1$ sur $[0,T]$ : le résultat monte puis descend linéairement, c'est un triangle.
+- <b>Parité</b> : deux signaux pairs donnent un résultat pair, donc le sommet est en $0$.
+- <b>Intégrale</b> : l'aire vaut $T\times T=T^2$. Un triangle de base $2T$ et d'aire $T^2$ a pour hauteur $T$.
+
+Avec des largeurs différentes $T_1\lt T_2$, le résultat est un trapèze. Son support est $[-(T_1+T_2)/2,(T_1+T_2)/2]$, il a un plateau de hauteur $T_1$ et son aire vaut $T_1T_2$.
 
 <h3 id="convolution-de-signaux-periodiques-et-convolutio">Convolution de signaux périodiques et convolution circulaire</h3>
 
@@ -443,6 +467,38 @@ $$
 
 Pour l'échelon : $\varepsilon=\frac12+\frac12\operatorname{sgn}$ et $\varepsilon'=\delta$, donc $\mathcal F\{\varepsilon\}=\frac12\delta(f)+\frac{1}{j2\pi f}$. Pour le signe : $A=0$ et $\operatorname{sgn}'=2\delta$, donc $\mathcal F\{\operatorname{sgn}\}=\frac{2}{j2\pi f}=\frac{1}{j\pi f}$.
 
+<Figure src="/img/signal/dualite.png" alt="Note manuscrite de H. Boujemaa sur la dualité de la transformée de Fourier">
+
+Note de H. Boujemaa sur la dualité
+
+</Figure>
+
+<h3 id="4-6-hilbert">4.6 Transformée de Hilbert et signal analytique</h3>
+
+Un signal est <b>causal</b> si $x(t)=0$ pour $t<0$. La <b>transformée de Hilbert</b> de $x$ est la convolution avec $1/(\pi t)$ :
+
+$$
+\tilde x(t)=\frac1\pi\,\mathrm{vp}\!\int_{-\infty}^{+\infty}\frac{x(\tau)}{t-\tau}\,d\tau\ \Longrightarrow\ \tilde X(f)=-j\operatorname{sgn}(f)\,X(f).
+$$
+
+C'est un filtre de gain $1$ qui déphase de $-90^\circ$ les fréquences positives et de $+90^\circ$ les fréquences négatives (déphaseur en quadrature) : le Hilbert de $\cos(2\pi f_0t)$ est $\sin(2\pi f_0t)$, celui de $\sin(2\pi f_0t)$ est $-\cos(2\pi f_0t)$.
+
+Le <b>signal analytique</b> d'un signal réel $x$ est $z(t)=x(t)+j\tilde x(t)$. Son spectre est $Z(f)=X(f)+j\,(-j\operatorname{sgn} f)X(f)=(1+\operatorname{sgn}f)\,X(f)$ :
+
+$$
+Z(f)=\begin{cases}2X(f), & f>0\\ 0, & f<0\end{cases}
+$$
+
+Il est <b>nul pour $f<0$</b> : on garde les fréquences positives en doublant leur amplitude. Écrit $z(t)=a(t)\,e^{j\varphi(t)}$, il donne l'<b>amplitude instantanée</b> (enveloppe) $a(t)=|z(t)|$, la <b>phase instantanée</b> $\varphi(t)$ et la <b>fréquence instantanée</b> $\dfrac{1}{2\pi}\dfrac{d\varphi}{dt}$.
+
+<Note>
+
+Pour $x(t)=A\cos(2\pi f_0t+\theta)$, $z(t)=A\,e^{j(2\pi f_0t+\theta)}$ : l'enveloppe vaut $A$ et la fréquence instantanée $f_0$. Pour un signal modulé en amplitude $x(t)=m(t)\cos(2\pi f_pt)$ avec $m>0$ lentement variable devant $f_p$, l'enveloppe $|z(t)|$ redonne $m(t)$.
+
+</Note>
+
+Vérifié numériquement (échantillonnage à $2$ kHz sur $2$ s) : la partie imaginaire du signal analytique de $\cos(2\pi\,50\,t)$ est $\sin(2\pi\,50\,t)$ à $10^{-13}$ près ; celle de $\sin$ est $-\cos$ ; l'enveloppe de $(1+0{,}5\cos 2\pi\,5t)\cos 2\pi\,200t$ redonne $1+0{,}5\cos 2\pi\,5t$ ; la fréquence instantanée de $\cos(2\pi\,137\,t+0{,}7)$ vaut $137$ Hz ; l'énergie du spectre de $z$ est entièrement dans les fréquences positives, avec $|Z(50)/X(50)|=2$.
+
 <h2 id="dse">5. Densités spectrales</h2>
 
 <Def>
@@ -457,6 +513,12 @@ Pour un signal à énergie, $S_{xx}(f)=|X(f)|^2$ (DSE) et $\int S_{xx}=E_x$.<br 
 Pour un signal à puissance, $\int S_{xx}=\Gamma_{xx}(0)=P_x$ (DSP).
 
 </Def>
+
+<Note>
+
+<b>Vérification sur la porte.</b> Pour $x=A\operatorname{rect}(t/T)$, $|X(f)|^2=A^2T^2\operatorname{sinc}^2(fT)$, qui est bien la TF de $A^2T\operatorname{tri}(\tau/T)$ (paire $\operatorname{tri}\leftrightarrow\operatorname{sinc}^2$). On retrouve l'autocorrélation de la section 1.
+
+</Note>
 
 - Densité <b>interspectrale</b> : $S_{xy}(f)=\mathcal F\{\Gamma_{xy}\}=X^*(f)\,Y(f)$, et $S_{yx}=S_{xy}^*$.
 - Si $x$ est réel, $S_{xx}$ est réelle, paire et positive.
@@ -494,7 +556,7 @@ $$
 m_t=\int t\,\frac{|x(t)|^2}{E_x}dt,\qquad \sigma_t^2=\int (t-m_t)^2\frac{|x(t)|^2}{E_x}dt,
 $$
 
-et de même $m_f$ et $\sigma_f$ en fréquence.
+et de même $m_f(x)=\int f\,\frac{|X(f)|^2}{E_x}df$ et $\sigma_f$ en fréquence. Ici $\sigma_t$ est l'<b>étalement temporel</b> (la « durée ») et $\sigma_f$ l'<b>étalement fréquentiel</b> (la « largeur de bande ») : ce sont des écarts-types, pas la largeur $\Delta f=f_{\max}-f_{\min}$ de la classification spectrale. Le signal recentré $y(t)=x(t+m_t(x))\,e^{-j2\pi m_f(x)\,t}$ a la même énergie, $m_t(y)=m_f(y)=0$ et les mêmes étalements $\sigma_t,\sigma_f$.
 
 <Thm>
 
@@ -504,9 +566,11 @@ $$
 \sigma_t(x)\,\sigma_f(x)\ \ge\ \frac{1}{4\pi}.
 $$
 
-Un signal ne peut pas être à la fois très court et à bande très étroite. L'égalité est atteinte pour la <b>gaussienne</b>.
+Un signal ne peut pas être à la fois très court et à bande très étroite.
 
 </Thm>
+
+L'égalité est atteinte pour la <b>gaussienne</b> (hors support : $e^{-\pi t^2}$ donne $\sigma_t\sigma_f=0{,}079577\dots=\frac1{4\pi}$, vérifié numériquement). Le cours 2024-2025 écrit la même inégalité avec les variances, $\sigma_t^2\sigma_f^2\ge\frac1{16\pi^2}$, la fréquence $f$ étant en hertz.
 
 <i>Idée de preuve</i> : on recentre $x$ en $y$ (avec $m_t=m_f=0$). Par Parseval, $\int f^2|Y|^2df=\frac{1}{4\pi^2}\int|y'|^2dt$. Cauchy-Schwarz sur $\int t\,y\,y'^*dt$, puis une intégration par parties ($\int t\,(|y|^2)'dt=-E_y$), donnent $\sigma_t\sigma_f\ge\frac{1}{2\pi E_y}\cdot\frac{E_y}{2}=\frac1{4\pi}$.
 
@@ -615,5 +679,13 @@ Le <a href="/signal/resume-ch2">résumé du chapitre 2</a> reprend l'essentiel a
 <PdfDoc src="/pdf/signal/chapitres/ch2-riadh-cours-2025-p15-32.pdf" titre="Cours de Riadh, pages 15 à 32 (18 pages)" />
 
 <PdfDoc src="/pdf/signal/chapitres/ch2-hatem-support-de-cours-p5-30.pdf" titre="Support de Hatem, pages 5 à 30 (26 pages)" />
+
+<PdfDoc src="/pdf/signal/documents/seance-2.pdf" titre="Séance 2 de Hatem (diaporama) (33 pages)" />
+
+<PdfDoc src="/pdf/signal/documents/autocorrelation-rect.pdf" titre="Note de Hatem : autocorrélation de la porte (2 pages)" />
+
+<PdfDoc src="/pdf/signal/documents/convolution-rect.pdf" titre="Note de Hatem : convolution de deux portes (2 pages)" />
+
+<PdfDoc src="/pdf/signal/documents/note-28-10.pdf" titre="Note de Hatem du 28 octobre : corrélation et densités spectrales (2 pages)" />
 
 {/* support:fin */}

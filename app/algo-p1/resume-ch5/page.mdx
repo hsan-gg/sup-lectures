@@ -1,26 +1,48 @@
 export const metadata = {
   title: "Résumé du chapitre 5 — Enregistrements",
-  description: "Champs, accès, affectation, tableaux. Méthodes, pièges et quiz.",
+  description: "Champs, accès, affectation, tableaux. Formules, méthodes et pièges.",
 };
 
 # Résumé du chapitre 5 — Enregistrements
 
 <p className="sub">Champs, accès, affectation, tableaux.</p>
 
+<h2 id="formules">À retenir</h2>
+
+- Enregistrement : nombre fixe de champs de types éventuellement différents (`struct` en C). Il évite les tableaux parallèles : cohésion logique, passage en un seul paramètre, tri unique, maintenabilité.
+- Déclaration : `Type Nom = Enregistrement … Fin Nom`. Un champ peut être un enregistrement défini avant (`Date` avant `Eleve`).
+- Accès par référence complète : `E.NumOrd`, `E.DateNais.jj`. Tableau d'enregistrements : `T[i].moyenne` (élément puis champ), jamais `T.moyenne[i]`.
+- `E1 ← E` recopie tous les champs (même type) ; comparaison champ par champ. Lecture et écriture champ par champ : `Lire(E)` et `Écrire(E)` interdits.
+- `SaisirEleve(var E)` : par référence, sinon les champs lus sont perdus ; `AfficherEleve(E)` : par valeur.
+- Mémoire : champs successifs, `@(d.mois) = @d + taille(d.jour)`.
+
+$$\text{moyenne générale}=\frac1N\sum_{i=1}^{N}T[i].\text{moyenne}\qquad (12+15{,}5+9{,}5)/3\approx12{,}33$$
+
 <h2 id="methodes">Méthodes</h2>
 
-1. Définir le sous-type (`Date`) avant son usage.
-2. Lire et écrire champ par champ.
-3. Comparer champ par champ ; affecter globalement.
+1. Face à des entités : lister informations et types ; regrouper celles qui vont ensemble ; définir d'abord les enregistrements imbriqués ; pour $N$ entités, un tableau d'enregistrements.
+2. Définir le sous-type (`Date`) avant son usage.
+3. Lire et écrire champ par champ.
+4. Comparer champ par champ ; affecter globalement (même structure).
+5. Traiter chaque élément par une boucle : `T[i].champ`.
 
 <EnregistrementDemo />
 
 <h2 id="pieges">Pièges à éviter</h2>
 
 - `Lire(E)` ou `Écrire(E)` sur un enregistrement entier.
-- Code alphanumérique déclaré `entier`.
-- Champs calculés (ratio) non mis à jour.
+- Code alphanumérique déclaré `entier` (`A10120` exige `chaîne`).
+- Moyenne générale avec $N=0$ : division indéfinie, supposer $N\ge1$.
+- Affecter deux enregistrements de structures différentes.
 
-<h2 id="quiz">Quiz interactif</h2>
+<Piege>
 
-<Quiz id="al5" />
+Une diapositive écrit `CodeE: entier` alors que le code est alphanumérique : le champ doit être `chaîne`. Les diapositives mélangent aussi `Tounsi Sami` et `Gabsi Sami`, `Moy` et `Moyenne` : simples variations d'écriture.
+
+</Piege>
+
+<Lacune>
+
+Le cours ne chiffre aucune taille en octets, ne dit pas si deux enregistrements se comparent avec `=` ni comment trier un tableau d'enregistrements.
+
+</Lacune>

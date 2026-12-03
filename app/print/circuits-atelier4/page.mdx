@@ -1,0 +1,133 @@
+export const metadata = {
+  title: "Atelier 4 — Décodeurs et programmation du FPGA — corrigé",
+  description: "Les cinq ateliers de VHDL (Vivado, carte Basys 3) avec leurs solutions complètes en code VHDL coloré : demi-additionneur, additionneur 4 bits et multiplieur, bascule D, registres et compteur, décodeurs, détecteur de séquence. Toutes les solutions ont été simulées avec GHDL.",
+};
+
+
+# Atelier 4 — Décodeurs et programmation du FPGA — corrigé
+
+<p className="sub">Cinq ateliers sur l'environnement Vivado de Xilinx et la carte de test Basys 3 (FPGA `xc7a35tcpg236-1`). Les sujets sont ceux du Drive ; <b>les solutions ci-dessous sont les miennes</b> : chaque fichier est donné en entier, a été compilé et simulé avec GHDL (VHDL-2008) avec un banc de test qui vérifie les sorties par `assert`. Ce ne sont pas des corrigés officiels. La synthèse, le brochage et la programmation de la carte ne sont pas testables ici.</p>
+
+<SolTools />
+
+<Note>
+
+Dans Vivado, créez un fichier « design source » par entité et un fichier « simulation source » par banc de test, avec le même nom que l'entité. VHDL ne distingue pas les majuscules des minuscules : `Half_ADD` et `half_add` sont la même entité. Les fichiers lus par les bancs de test (`input_file.txt`) se placent dans le dossier de simulation du projet (`….sim/sim_1/behav/xsim`).
+
+</Note>
+
+Le décodeur 2 vers 4 du sujet a une validation `G` : `G = 1` éteint toutes les sorties. Le décodeur 3 vers 8 se fait avec deux décodeurs 2 vers 4, le bit de poids fort `e_in(2)` choisissant lequel est validé. Pour la carte, le sujet demande d'assigner les broches dans Vivado puis d'enregistrer le fichier de contraintes `IO_Constraints.xdc` ; voici un exemple pour `dec_2x4` (commutateurs SW0 à SW2 en entrée, LED LD0 à LD3 en sortie).
+
+<b>Fichier</b> `dec_2x4.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- décodeur 2 vers 4 ; G = 1 : toutes les sorties à 0 (validation active à l'état bas)
+entity dec_2x4 is
+  port (G     : in  std_logic;
+        e_in  : in  std_logic_vector(1 downto 0);
+        s_out : out std_logic_vector(3 downto 0));
+end dec_2x4;
+
+architecture Behavioral of dec_2x4 is
+begin
+  process (G, e_in)
+  begin
+    if G = '1' then
+      s_out <= "0000";
+    else
+      case e_in is
+        when "00"   => s_out <= "0001";
+        when "01"   => s_out <= "0010";
+        when "10"   => s_out <= "0100";
+        when others => s_out <= "1000";
+      end case;
+    end if;
+  end process;
+end Behavioral;
+```
+
+<b>Fichier</b> `dec_3x8.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+-- décodeur 3 vers 8 à partir de deux décodeurs 2 vers 4
+entity dec_3x8 is
+  port (G     : in  std_logic;
+        e_in  : in  std_logic_vector(2 downto 0);
+        s_out : out std_logic_vector(7 downto 0));
+end dec_3x8;
+
+architecture Structural of dec_3x8 is
+  signal g_low, g_high : std_logic;
+begin
+  g_low  <= G or e_in(2);          -- premier décodeur validé si e_in(2) = 0
+  g_high <= G or (not e_in(2));    -- second décodeur validé si e_in(2) = 1
+  D0 : entity work.dec_2x4 port map (G => g_low,  e_in => e_in(1 downto 0), s_out => s_out(3 downto 0));
+  D1 : entity work.dec_2x4 port map (G => g_high, e_in => e_in(1 downto 0), s_out => s_out(7 downto 4));
+end Structural;
+```
+
+<b>Fichier</b> `dec_tb.vhd`
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity dec_tb is end dec_tb;
+
+architecture sim of dec_tb is
+  signal G : std_logic := '0';
+  signal e2 : std_logic_vector(1 downto 0) := "00";
+  signal e3 : std_logic_vector(2 downto 0) := "000";
+  signal s4 : std_logic_vector(3 downto 0);
+  signal s8 : std_logic_vector(7 downto 0);
+begin
+  D24 : entity work.dec_2x4 port map (G, e2, s4);
+  D38 : entity work.dec_3x8 port map (G, e3, s8);
+
+  process
+  begin
+    for i in 0 to 3 loop
+      e2 <= std_logic_vector(to_unsigned(i, 2)); wait for 10 ns;
+      assert s4 = std_logic_vector(shift_left(to_unsigned(1, 4), i)) report "dec_2x4 faux" severity error;
+    end loop;
+    for i in 0 to 7 loop
+      e3 <= std_logic_vector(to_unsigned(i, 3)); wait for 10 ns;
+      assert s8 = std_logic_vector(shift_left(to_unsigned(1, 8), i)) report "dec_3x8 faux" severity error;
+    end loop;
+    G <= '1'; wait for 10 ns;
+    assert s4 = "0000" and s8 = x"00" report "G = 1 doit éteindre toutes les sorties" severity error;
+    report "décodeurs : OK";
+    wait;
+  end process;
+end sim;
+```
+
+<b>Fichier</b> `IO_Constraints.xdc`
+
+```tcl
+## Basys 3 : commutateurs SW0, SW1, SW2 et LED LD0 à LD3
+set_property -dict { PACKAGE_PIN V17 IOSTANDARD LVCMOS33 } [get_ports {e_in[0]}]
+set_property -dict { PACKAGE_PIN V16 IOSTANDARD LVCMOS33 } [get_ports {e_in[1]}]
+set_property -dict { PACKAGE_PIN W16 IOSTANDARD LVCMOS33 } [get_ports {G}]
+set_property -dict { PACKAGE_PIN U16 IOSTANDARD LVCMOS33 } [get_ports {s_out[0]}]
+set_property -dict { PACKAGE_PIN E19 IOSTANDARD LVCMOS33 } [get_ports {s_out[1]}]
+set_property -dict { PACKAGE_PIN U19 IOSTANDARD LVCMOS33 } [get_ports {s_out[2]}]
+set_property -dict { PACKAGE_PIN V19 IOSTANDARD LVCMOS33 } [get_ports {s_out[3]}]
+```
+
+<Piege>
+
+Les numéros de broches ci-dessus sont ceux que je connais de la Basys 3 ; ils ne sont <b>pas vérifiés</b> ici. Le sujet insiste : un mauvais paramétrage peut endommager la carte. Contrôler chaque broche dans le manuel `Basys3_rm.pdf` ou dans le fichier maître de contraintes de Digilent avant de générer le bitstream.
+
+</Piege>
+
+<h2 id="sources">Rejouer les simulations</h2>
+
+Avec GHDL (dans Docker ou installé), pour chaque banc : `ghdl -a --std=08 fichiers.vhd`, `ghdl -e --std=08 banc`, `ghdl -r --std=08 banc`. Exemple pour l'atelier 2 : `ghdl -a --std=08 half_add.vhd full_add.vhd rca_4bit.vhd rca_4bit_tb.vhd` puis `ghdl -e --std=08 rca_4bit_tb` et `ghdl -r --std=08 rca_4bit_tb` (avec `input_file.txt` dans le dossier courant). Les fichiers sont aussi dans le dossier `public/vhdl/at` du dépôt.

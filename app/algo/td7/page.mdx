@@ -5,154 +5,16 @@ export const metadata = {
 
 # TD 7 — Listes chaînées
 
-<p className="sub">Cinq exercices sur les listes simples, circulaires et doublement chaînées. Solutions en algorithmique ci-dessous, vérifiées par programme ; les corrigés du Drive sont joints après l'énoncé.</p>
+<p className="sub">Cinq exercices sur les listes simples, circulaires et doublement chaînées. Solutions en algorithmique dans le corrigé rédigé (PDF), vérifiées par programme ; les corrigés du Drive sont joints après l'énoncé.</p>
 
-<h2 id="enonce">Énoncé</h2>
+## Énoncé
 
 <PdfDoc src="/pdf/algo/p2/td7-enonce.pdf" titre="TD 7 : énoncé (1 page)" />
 
+## Corrigé
+
+<PdfDoc src="/pdf/algo/corrige/td7.pdf" titre="TD 7 — Listes chaînées : corrigé rédigé (4 pages)" />
 
 <PdfDoc src="/pdf/algo/p2/td7-corrige.pdf" titre="TD 7 : corrigé des exercices sur les listes chaînées (7 pages)" />
 
 <PdfDoc src="/pdf/algo/p2/td7-corrige-manuscrit.pdf" titre="TD 7 : corrigé manuscrit (6 pages)" />
-
-<Note>
-
-Ces corrigés ajoutés au Drive n'ont pas été relus ligne à ligne : en cas d'écart, les solutions de cette page ont été testées par programme.
-
-</Note>
-
-<h2 id="idees">Idées</h2>
-
-- <b>Ex. 1 :</b> pour chaque élément `p`, parcourir le reste de la liste avec un pointeur `prec` et supprimer toutes les cellules de même valeur (garder la première occurrence).
-- <b>Ex. 2 :</b> fusion de deux listes triées en rattachant les cellules ; une <b>cellule factice</b> en tête évite de traiter à part la tête de la nouvelle liste.
-- <b>Ex. 3 :</b> suppression récursive de toutes les occurrences de $X$ : traiter d'abord le reste, puis décider du maillon courant (`liste vide` : cas d'arrêt).
-- <b>Ex. 4 (ronde) :</b> liste circulaire ; on avance de $k-1$ maillons en gardant le précédent, on sort le $k$-ième, jusqu'à ce qu'il n'en reste qu'un. Avec $n=7$ et $k=3$ : ordre de sortie `3 6 2 7 5 1 4`.
-- <b>Ex. 5 :</b> insertion triée dans une liste doublement chaînée (quatre liens à mettre à jour) ; supprimer chaque élément qui précède une occurrence de $x$ : avec $L=\{6,2,4,8,6,7,0,4,5,2\}$ et $x=4$, on obtient $\{6,4,8,6,7,4,5,2\}$, comme l'énoncé.
-
-```text
-// Exercice 1 : ne garder que la première occurrence de chaque élément
-Procédure SansDoublons (Donnée L : Liste)
-Variables P, Prec, D : Liste
-Début
-   P ← L
-   Tant que P ≠ Nil faire
-      Prec ← P
-      Tant que Prec^.Suivant ≠ Nil faire
-         Si Prec^.Suivant^.Info = P^.Info Alors
-            D ← Prec^.Suivant
-            Prec^.Suivant ← D^.Suivant
-            Libérer(D)
-         Sinon
-            Prec ← Prec^.Suivant
-         Finsi
-      Fin tant que
-      P ← P^.Suivant
-   Fin tant que
-Fin
-
-// Exercice 2 : fusion de deux listes triées (cellule factice en tête)
-Fonction Fusion (Donnée A, B : Liste) : Liste
-Variables Fictive, Q : Liste
-Début
-   Allouer(Fictive) ; Q ← Fictive
-   Tant que (A ≠ Nil) et (B ≠ Nil) faire
-      Si A^.Info ≤ B^.Info Alors
-         Q^.Suivant ← A ; A ← A^.Suivant
-      Sinon
-         Q^.Suivant ← B ; B ← B^.Suivant
-      Finsi
-      Q ← Q^.Suivant
-   Fin tant que
-   Si A ≠ Nil Alors
-      Q^.Suivant ← A
-   Sinon
-      Q^.Suivant ← B
-   Finsi
-   Q ← Fictive^.Suivant
-   Libérer(Fictive)
-   Retourner Q
-Fin
-
-// Exercice 3 : supprimer récursivement toutes les occurrences de X
-Fonction SupprimerTout (Donnée L : Liste, Donnée X : entier) : Liste
-Variable Reste : Liste
-Début
-   Si L = Nil Alors
-      Retourner Nil
-   Finsi
-   L^.Suivant ← SupprimerTout(L^.Suivant, X)
-   Si L^.Info = X Alors
-      Reste ← L^.Suivant
-      Libérer(L)
-      Retourner Reste
-   Sinon
-      Retourner L
-   Finsi
-Fin
-
-// Exercice 4 : la ronde (liste circulaire, Dernier pointe sur l'enfant qui précède le départ)
-Procédure Ronde (Donnée n, k : entier)
-Variables Dernier, Prec, Sort : Liste ; i : entier
-Début
-   Dernier ← Nil
-   Pour i de n à 1 pas -1 faire              // construction 1 → 2 → … → n → 1
-      CInsererEnTete(Dernier, i)
-   Fin pour
-   Prec ← Dernier
-   Tant que Prec^.Suivant ≠ Prec faire
-      Pour i de 1 à k - 1 faire
-         Prec ← Prec^.Suivant
-      Fin pour
-      Sort ← Prec^.Suivant
-      écrire(Sort^.Info)                      // l'enfant qui quitte la ronde
-      Prec^.Suivant ← Sort^.Suivant
-      Libérer(Sort)
-   Fin tant que
-   écrire(Prec^.Info)                         // le dernier enfant
-Fin
-
-// Exercice 5.1 : insertion dans une liste doublement chaînée triée croissante
-Procédure DInsererTrie (Donnée/Résultat Tete : DListe, Donnée x : entier)
-Variables N, P, Prec : DListe
-Début
-   Allouer(N) ; N^.Info ← x
-   Prec ← Nil ; P ← Tete
-   Tant que (P ≠ Nil) et (P^.Info < x) faire
-      Prec ← P
-      P ← P^.Suivant
-   Fin tant que
-   N^.Precedent ← Prec
-   N^.Suivant ← P
-   Si P ≠ Nil Alors
-      P^.Precedent ← N
-   Finsi
-   Si Prec = Nil Alors
-      Tete ← N
-   Sinon
-      Prec^.Suivant ← N
-   Finsi
-Fin
-
-// Exercice 5.2 : supprimer chaque élément qui précède une occurrence de x
-Procédure SupprimerAvant (Donnée/Résultat Tete : DListe, Donnée x : entier)
-Variables P, Suiv : DListe
-Début
-   P ← Tete
-   Tant que P ≠ Nil faire
-      Suiv ← P^.Suivant
-      Si (Suiv ≠ Nil) et (Suiv^.Info = x) Alors      // P précède une occurrence de x
-         Si P^.Precedent ≠ Nil Alors
-            P^.Precedent^.Suivant ← Suiv
-         Sinon
-            Tete ← Suiv
-         Finsi
-         Suiv^.Precedent ← P^.Precedent
-         Libérer(P)
-      Finsi
-      P ← Suiv
-   Fin tant que
-Fin
-```
-
-Résultats vérifiés : doublons supprimés `3 1 2 4` ; fusion `1 2 3 4 9 10 11` puis, après suppression de $3$, `1 2 4 9 10 11` ; ordre de sortie de la ronde ($n=7$, $k=3$) `3 6 2 7 5 1 4` ; insertion triée `1 2 5 5 8 9` ; suppression avant $x=4$ : `6 4 8 6 7 4 5 2`.

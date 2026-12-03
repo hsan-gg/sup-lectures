@@ -1,16 +1,28 @@
 export const metadata = {
   title: "Résumé du chapitre 3 — L'inflation",
-  description: "Méthodes, pièges et quiz : l'inflation.",
+  description: "Formules, méthodes et pièges : l'inflation.",
 };
 
 # Résumé du chapitre 3 — L'inflation
 
+<h2 id="formules">À retenir</h2>
+
+- Inflation : hausse durable et générale des prix, perte de pouvoir d'achat de la monnaie. Repères : stabilité sous $2\ \%$, rampante $2$ à $5\ \%$, ouverte $5$ à $10\ \%$, hyperinflation au-delà de $20\ \%$.
+- Causes : demande (demande supérieure à l'offre), coûts (salaires, matières premières ; importée si monnaie dépréciée ; boucle salaire-prix), monétaire (monnaie plus rapide que la production), structurelle (monopole).
+- Désinflation : l'inflation ralentit mais reste positive. Déflation : les prix baissent durablement. Stagflation : stagnation et chômage avec inflation.
+
+$$\pi_t=\frac{A_t-A_{t-1}}{A_{t-1}}\qquad L=\frac{\sum p_t\,q_0}{\sum p_0\,q_0}\times100\qquad P=\frac{\sum p_t\,q_t}{\sum p_0\,q_t}\times100\qquad F=\sqrt{L\,P}$$
+
+- IPC = Laspeyres (panier fixe, biens importés inclus) ; déflateur du PIB = Paasche (panier variable, production seulement, importés exclus).
+- Phillips : relation décroissante chômage / salaires puis inflation, valable à court terme ; la stagflation la contredit.
+- Taux réel $\approx$ taux nominal $-$ inflation. Relever le taux directeur réduit le crédit et la demande, donc freine les prix.
+
 <h2 id="methodes">Méthodes</h2>
 
 1. Identifier la cause : demande, coûts, importée, monétaire, structurelle.
-2. Laspeyres : quantités de base ; Paasche : quantités courantes ; Fisher : racine du produit.
+2. Laspeyres : quantités de base ; Paasche : quantités courantes ; Fisher : racine du produit. Cas du cours (base 2020) : en 2021 $L=P=F=120$ ; en 2022 $L\approx149{,}55$, $P\approx149{,}41$, $F\approx149{,}48$.
 3. Taux d'inflation : variation relative de l'indice.
-4. Taux réel : nominal moins inflation (approximation).
+4. Taux réel : nominal moins inflation (approximation) ; à $5\ \%$ avec $8\ \%$ d'inflation, environ $-3\ \%$ ($-2{,}8\ \%$ exactement).
 
 <IndiceDemo />
 
@@ -20,7 +32,22 @@ export const metadata = {
 - Appeler inflation la hausse d'un seul prix.
 - Échanger les quantités entre Laspeyres et Paasche.
 - Calculer l'inflation comme une différence d'indices sans diviser.
+- Limites de l'indice : couverture partielle, ménage moyen, écart avec l'inflation ressentie.
 
-<h2 id="quiz">Quiz interactif</h2>
+<Piege>
 
-<Quiz id="ec3" />
+L'application du support demande de vérifier que Laspeyres et Paasche diffèrent en 2021 et 2022. En 2021 ils sont égaux ($120$), car tous les prix ont augmenté de $20\ \%$ ; ils ne diffèrent qu'en 2022.
+
+</Piege>
+
+<Piege>
+
+Une phrase du support dit deux fois qu'une inflation « basse » va avec un chômage élevé. Lire : inflation basse $\leftrightarrow$ chômage élevé, inflation forte $\leftrightarrow$ chômage faible.
+
+</Piege>
+
+<Lacune>
+
+L'étude de cas du TMM ne donne pas la durée du crédit : les mensualités ($1100$ puis $1308$ DT) ne peuvent pas être recalculées.
+
+</Lacune>

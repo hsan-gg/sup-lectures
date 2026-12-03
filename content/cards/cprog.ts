@@ -109,6 +109,8 @@ export const cCards: Record<string, CardDeck> = {
       { front: r`Insertion en tête`, back: r`$\texttt{P\^{}.Suivant := Tête}$ puis $\texttt{Tête := P}$` },
       { front: r`Suppression du premier`, back: r`$\texttt{P := Tête}$ ; $\texttt{Tête := P\^{}.Suivant}$ ; $\texttt{Libérer(P)}$` },
       { front: r`Suppression d'un élément`, back: r`garder $\texttt{Prec}$ ; cas du premier à part` },
+      { front: r`Insertion à la position $\texttt{pos}$`, back: r`repérer l'élément $\texttt{pos}-1$ ; $\texttt{pos}=1$ : tête ; $\texttt{pos}=nb+1$ : queue ; hors de $[1,nb+1]$ : impossible` },
+      { front: r`Liste triée ?`, back: r`comparer chaque élément au suivant, s'arrêter au premier couple mal ordonné ; liste non vide` },
     ],
   },
   al8b: {
@@ -119,6 +121,9 @@ export const cCards: Record<string, CardDeck> = {
       { front: r`Récursivité sur liste`, back: r`cas de base : liste vide ; sinon traiter la tête puis le reste` },
       { front: r`Inverser en place`, back: r`sauvegarder le suivant avant de rompre le lien` },
       { front: r`Libérer une liste circulaire`, back: r`couper le cycle d'abord` },
+      { front: r`Suppression dans une liste bidirectionnelle`, back: r`premier : $\texttt{Tete}$ avance ; dernier : $\texttt{Queue}$ recule ; unique : les deux passent à $\texttt{Nil}$ ; sinon relier précédent et suivant` },
+      { front: r`Anneau`, back: r`ni premier ni dernier : on s'arrête en retombant sur l'élément de départ ($\texttt{Répéter}$)` },
+      { front: r`Création récursive de $n$ éléments`, back: r`$n\le 0$ : $\texttt{Nil}$ ; sinon allouer, lire, $\texttt{Suivant}\leftarrow$ liste de $n-1$ (lecture à l'empilement)` },
     ],
   },
   al7: {
@@ -140,6 +145,9 @@ export const cCards: Record<string, CardDeck> = {
       { front: r`Pile statique`, back: r`tableau et $\texttt{plafond}$` },
       { front: r`File dynamique`, back: r`pointeurs de tête et de queue` },
       { front: r`Usages`, back: r`appels de procédures, annulation (pile) ; processus en attente, impression (file)` },
+      { front: r`File par liste circulaire`, back: r`un seul pointeur $f$ sur le dernier ; le premier est $\texttt{f\^{}.Suivant}$` },
+      { front: r`Défiler (liste circulaire)`, back: r`si $\texttt{f\^{}.Suivant = f}$ : un seul élément, $f\leftarrow\texttt{Nil}$ ; sinon $\texttt{f\^{}.Suivant}$ saute le premier` },
+      { front: r`Type abstrait`, back: r`nom, ensemble de valeurs et opérations (primitives)` },
     ],
   },
   al10: {
@@ -150,6 +158,8 @@ export const cCards: Record<string, CardDeck> = {
       { front: r`Parcours largeur`, back: r`niveau par niveau, avec une file` },
       { front: r`ABR`, back: r`gauche $\le$ racine $\le$ droite (doublon à droite)` },
       { front: r`Suppression ABR`, back: r`feuille ; un fils ; deux fils : successeur ou prédécesseur` },
+      { front: r`Arbre balancé`, back: r`pour chaque nœud, les hauteurs des sous-arbres gauche et droit diffèrent d'au plus $1$` },
+      { front: r`ABR dégénéré`, back: r`valeurs insérées dans l'ordre : une liste, hauteur $N-1$, recherche en $O(N)$` },
     ],
   },
   al11: {
@@ -159,6 +169,9 @@ export const cCards: Record<string, CardDeck> = {
       { front: r`Matrice d'adjacence`, back: r`symétrique si non orienté ; $n^2$ cases` },
       { front: r`Listes d'adjacence`, back: r`liste des sommets, liste des voisins de chacun` },
       { front: r`BFS / DFS`, back: r`file / pile ; couleurs blanc, gris, noir` },
+      { front: r`Tableau $\pi$ (pères)`, back: r`$\pi[s]$ : le sommet qui a colorié $s$ en gris ; $\text{null}$ pour une racine ; on remonte les pères pour lire un chemin` },
+      { front: r`Matrice d'incidence (orienté)`, back: r`$+1$ départ de l'arc, $-1$ arrivée, $0$ sinon ; ligne de zéros : sommet isolé` },
+      { front: r`Circuit avec DFS`, back: r`un successeur gris (ancêtre sur la pile) ferme un circuit ; un successeur noir ne prouve rien` },
       { front: r`Dijkstra`, back: r`coûts positifs ; sommet gris de $d$ minimal ; relâchement des arcs` },
     ],
   },

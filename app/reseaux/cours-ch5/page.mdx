@@ -11,17 +11,37 @@ export const metadata = {
 
 Dans une cellule, le nombre de mobiles varie et tous partagent le canal : il faut dire qui émet, quand, et quoi faire en cas de <b>collision</b>. Notations : $T$ durée d'une trame, $G$ trafic offert (tentatives par $T$, réémissions comprises), $S$ débit utile, $\tau$ délai de propagation, $a=\tau/T$.
 
+Un <b>ACK</b> est le message de confirmation du récepteur ; sans ACK au bout d'un délai fixe, on suppose une collision. Contraste avec la téléphonie fixe : chaque ligne y a son propre canal, aucun conflit d'accès. Le protocole d'accès relève de la couche MAC.
+
 Familles : accès aléatoire, demande à contrôle centralisé (scrutation), à contrôle distribué (jeton), adaptatif (R-ALOHA, PRMA).
 
 <h2 id="aloha">2. ALOHA et S-ALOHA</h2>
 
-<b>ALOHA pur</b> : émettre immédiatement ; sans acquittement, attendre un délai <b>aléatoire</b> (sinon les mêmes collisions se répètent) et réémettre. Une trame est détruite si une autre débute dans une fenêtre de $2T$.
+<b>ALOHA pur</b> (ALOHAnet, université d'Hawaï, début des années 1970 : relier par radio les îles à un ordinateur central) : émettre immédiatement ; sans acquittement, attendre un délai <b>aléatoire</b> (sinon les mêmes collisions se répètent) et réémettre. Une trame émise à $t_0$ est détruite si une autre débute dans $[t_0-T\,;\,t_0+T]$ : fenêtre de vulnérabilité de $2T$.
 
 $$S=G\,e^{-2G},\qquad S_{\max}=\frac1{2e}\approx18{,}4\ \%\ \text{ pour } G=0{,}5$$
 
 <b>S-ALOHA</b> : émission en début de tranche seulement ; vulnérabilité $T$, mais synchronisation nécessaire et attente moyenne $T/2$.
 
 $$S=G\,e^{-G},\qquad S_{\max}=\frac1e\approx36{,}8\ \%\ \text{ pour } G=1$$
+
+<Note titre="Valeurs numériques (hors support, vérifiées)">
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>$G$</th><th>0,1</th><th>0,5</th><th>1</th><th>2</th></tr>
+</thead>
+<tbody>
+<tr><td>ALOHA pur $Ge^{-2G}$</td><td>8,2 %</td><td>18,4 %</td><td>13,5 %</td><td>3,7 %</td></tr>
+<tr><td>S-ALOHA $Ge^{-G}$</td><td>9,0 %</td><td>30,3 %</td><td>36,8 %</td><td>27,1 %</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Sur un canal de 1 Mb/s, le débit utile maximal vaut donc environ 184 kb/s en ALOHA pur et 368 kb/s en S-ALOHA. Au-delà du maximum, ajouter du trafic fait baisser $S$ : les collisions et les réémissions s'emballent.
+
+</Note>
 
 <AlohaDemo />
 
@@ -37,13 +57,21 @@ $$S=G\,e^{-G},\qquad S_{\max}=\frac1e\approx36{,}8\ \%\ \text{ pour } G=1$$
 <tbody>
 <tr><td>1-persistant</td><td>écouter, émettre dès la libération</td><td>délai court, collisions à forte charge</td></tr>
 <tr><td>non persistant</td><td>réessayer après un délai aléatoire</td><td>peu de collisions, délai plus long</td></tr>
-<tr><td>p-persistant</td><td>à la libération, émettre avec probabilité $p$ à chaque slot</td><td>compromis ; viser $Np\lt1$</td></tr>
+<tr><td>p-persistant</td><td>à la libération, émettre avec probabilité $p$ à chaque slot</td><td>compromis ; viser $Np\lt1$ ; slot = délai de propagation maximal</td></tr>
 <tr><td>CD</td><td>arrêter dès la collision, brouiller, backoff</td><td>trame d'au moins $2\tau$ (64 octets à 10 Mb/s)</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
-Backoff exponentiel binaire : après la $n$-ième collision, attendre $k$ slots avec $k$ tiré entre $0$ et $2^n-1$.
+Backoff exponentiel binaire : après la $n$-ième collision, attendre $k$ slots avec $k$ tiré entre $0$ et $2^n-1$ (après la 3e collision : $k\in[0,7]$).
+
+<Note titre="Pourquoi 64 octets (hors support, vérifié)">
+
+À 10 Mb/s, 64 octets = 512 bits durent $51{,}2$ µs : la trame doit rester émise au moins $2\tau$ pour que l'émetteur voie encore une collision survenue à l'autre bout du réseau.
+
+</Note>
+
+Écouter avant d'émettre a un coût (période d'écoute) et laisse des collisions dues à $\tau$ : CSMA est surtout efficace si $a=\tau/T$ est petit.
 
 <h2 id="ca">4. CSMA/CA</h2>
 
@@ -53,17 +81,25 @@ En radio, l'émetteur est « aveuglé » par son propre signal et un <b>terminal
 
 Valeurs du support (OFDM) : SIFS $16$ µs, slot $9$ µs, DIFS $=$ SIFS $+2$ slots $=34$ µs. Comme SIFS $\lt$ DIFS, l'ACK passe en priorité.
 
+<Note titre="Exemple du support : décompter, geler, reprendre">
+
+A et B attendent la fin de la trame de X. A tire 4, B tire 6. Après 4 slots, A atteint 0 et émet ; B, descendu à 2, gèle son compteur sans le remettre à zéro. Après l'ACK et un nouveau DIFS, B décompte ses 2 slots et émet : pas de collision (attente de B après l'ACK : $34+2\times9=52$ µs, hors support). Une collision exige que deux stations atteignent 0 dans le même slot ; avec $CW=15$ et deux stations, cela arrive avec probabilité $1/16$, puis $1/32$ après un doublement (hors support, hypothèse de tirages uniformes). Le gel rend l'accès à peu près équitable.
+
+</Note>
+
 <Piege>
 
 Le support attribue ces valeurs à 802.11a/g/n : elles correspondent à la bande des 5 GHz ; à 2,4 GHz le SIFS vaut 10 µs (complément hors support).
 
 </Piege>
 
-<b>NAV</b> : chaque en-tête annonce la durée d'occupation ; les autres stations la décomptent. <b>RTS/CTS</b> : le CTS du récepteur est entendu par le terminal caché, qui se tait ; coût de deux trames, utilisé au-delà d'un seuil de taille. Limites : surcoût, charge élevée, terminal exposé, aucun délai garanti.
+<b>NAV</b> (Network Allocation Vector) : chaque en-tête annonce la durée d'occupation $D=$ trame $+$ SIFS $+$ ACK ; les autres stations la décomptent et considèrent le canal occupé tant que le NAV n'est pas nul, même sans signal capté (écoute virtuelle, en plus de l'écoute physique). <b>RTS/CTS</b> : échange RTS (A vers B), CTS (B vers A), DATA, ACK ; le CTS du récepteur est entendu par le terminal caché, qui règle son NAV et se tait. Une collision éventuelle ne touche qu'un petit RTS, pas une longue trame. Coût : deux trames de signalisation, d'où un usage optionnel au-delà d'un seuil de taille (RTS threshold).
+
+Limites du CSMA/CA : surcoût (DIFS, backoff, SIFS, ACK), si bien que le débit utile est souvent de l'ordre de la moitié du débit nominal ; performances dégradées avec beaucoup de stations ; terminal exposé (une station se tait alors qu'elle ne gênerait personne) ; aucun délai garanti, d'où EDCA (802.11e, priorités voix et vidéo) puis l'OFDMA du Wi-Fi 6.
 
 <h2 id="raloha">5. R-ALOHA et synthèse</h2>
 
-Slots groupés en trames de $N$ slots : un slot gagné reste <b>réservé</b> à la station ; efficace pour les flux longs. Usages : ALOHA (liaisons satellite simples), S-ALOHA (canal d'accès RACH du GSM), CSMA/CD (Ethernet historique), CSMA/CA (Wi-Fi), R-ALOHA (satellite).
+Slots groupés en trames de $N$ slots : un slot gagné reste <b>réservé</b> à la station ; efficace pour les flux longs. Trois étapes : observer l'état des $N$ slots de la dernière trame ; tirer un slot $j$ estimé libre et émettre dans le slot $j$ de la trame suivante ; sans collision, le slot $j$ est réservé, sinon recommencer. Récapitulatif : ALOHA pur et S-ALOHA n'écoutent pas le canal (18,4 % et 36,8 %) ; CSMA écoute avant d'émettre, CSMA/CD aussi pendant l'émission ; CSMA/CA ajoute l'attente aléatoire en slots de backoff. Usages : ALOHA (liaisons satellite simples), S-ALOHA (canal d'accès RACH du GSM), CSMA/CD (Ethernet historique), CSMA/CA (Wi-Fi), R-ALOHA (satellite).
 
 <h2 id="quiz">Quiz interactif</h2>
 

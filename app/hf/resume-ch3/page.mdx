@@ -1,0 +1,79 @@
+export const metadata = {
+  title: "Résumé du chapitre 3 — L'abaque de Smith",
+  description: "Formules, méthodes, astuces, pièges, fréquence aux examens et quiz du chapitre 3 : correspondance z et Γ, cercles r et x, admittances, déplacement sur une ligne.",
+};
+
+# Résumé du chapitre 3 — L'abaque de Smith
+
+<p className="sub">L'abaque est autorisé à l'examen : les questions demandent de placer un point, de lire un ROS, de tourner d'une longueur de ligne ou de passer aux admittances. Les mêmes manipulations servent à l'adaptation du chapitre 4.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Élément</th>
+<th>Règle</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Correspondance</td><td>$z=\dfrac{Z}{Z_0}=\dfrac{1+\Gamma}{1-\Gamma}$ ; $\Gamma=\dfrac{z-1}{z+1}$</td></tr>
+<tr><td>Cercles $r=$ cste</td><td>centre $\left(\dfrac{r}{1+r},0\right)$, rayon $\dfrac1{1+r}$ ; $r=0$ : le grand cercle ; $r=1$ : passe par le centre</td></tr>
+<tr><td>Cercles $x=$ cste</td><td>centre $\left(1,\dfrac1x\right)$, rayon $\dfrac1{|x|}$ ; $x=0$ : l'axe réel</td></tr>
+<tr><td>Points remarquables</td><td>centre $z=1$ ; gauche $z=0$ (court-circuit) ; droite $z=\infty$ (circuit ouvert)</td></tr>
+<tr><td>Demi-plans</td><td>haut : $x>0$ (inductif) ; bas : $x<0$ (capacitif)</td></tr>
+<tr><td>Admittance</td><td>point <b>symétrique par rapport au centre</b> : $y=1/z$ ; $x>0\leftrightarrow b<0$</td></tr>
+<tr><td>Cercle de ROS</td><td>centré sur le centre, rayon $|\Gamma|$ ; coupe l'axe réel à droite en $z=s$ (maximum) et à gauche en $z=1/s$ (minimum)</td></tr>
+<tr><td>Déplacement</td><td>vers le générateur : <b>sens horaire</b> de $2\beta d$ ; un tour $=\lambda/2$ ; un demi-tour $=\lambda/4$ ; un quart de tour $=\lambda/8$</td></tr>
+<tr><td>Bijection</td><td>plan des $z=Z/Z_0$ ($r\ge0$) $\leftrightarrow$ disque $|\Gamma|\le1$ ; $r=\dfrac{1-p^{2}-q^{2}}{(1-p)^{2}+q^{2}}$, $x=\dfrac{2q}{(1-p)^{2}+q^{2}}$ avec $\Gamma=p+jq$</td></tr>
+<tr><td>Ligne avec pertes</td><td>le lieu de $\Gamma(d)$ est une spirale logarithmique ; sans pertes, un cercle de ROS</td></tr>
+<tr><td>Échelles radiales</td><td>ROS, $|\Gamma|$, perte de retour $-20\log|\Gamma|$, perte de désadaptation $-10\log(1-|\Gamma|^{2})$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. <b>Placer une charge :</b> normaliser $z_L=Z_L/Z_0$, repérer l'intersection du cercle $r$ et de l'arc $x$.
+2. <b>Lire $\Gamma$, ROS, $RL$ :</b> mesurer le rayon (échelles radiales) et l'angle (échelle des angles sur le grand cercle).
+3. <b>Impédance d'entrée d'une ligne de longueur $d$ :</b> tourner de $2\beta d$ (soit $d/\lambda$ sur l'échelle « vers le générateur ») dans le sens horaire sur le cercle de ROS, puis lire $z_{in}$ et multiplier par $Z_c$.
+4. <b>Admittance :</b> prendre le point diamétralement opposé ; repasser en impédance de la même façon.
+5. <b>Premier maximum, premier minimum :</b> tourner la charge jusqu'à l'axe réel à droite (maximum, $z=s$), puis à gauche (minimum, $z=1/s$) ; la distance se lit sur l'échelle des longueurs d'onde.
+6. <b>Retrouver une charge à partir d'une mesure :</b> placer $z_{in}$, tourner de la longueur de ligne <b>vers la charge</b> (sens trigonométrique).
+
+7. <b>Exemples du cours :</b> $z=0{,}3+j0{,}4$ : $y=1{,}2-j1{,}6$, $|\Gamma|=0{,}593\,e^{j133{,}2^{\circ}}$, $s=3{,}91$, $RL=4{,}54$ dB, premier maximum à $0{,}185\lambda$, premier minimum à $0{,}435\lambda$ (maximum $+\ \lambda/4$). $Z_c=200\ \Omega$, $\beta l=130^{\circ}$, $Z_L=400-j300\ \Omega$ : rotation de $260^{\circ}$, $Z_{in}=153{,}6+j218{,}6\ \Omega$. Charge $40-j30\ \Omega$ sur $50\ \Omega$, $\beta l=72^{\circ}$ : $s=2$, premier minimum à $\lambda/8$, $Z_{in}=29{,}6+j17{,}9\ \Omega$.
+8. <b>Formules de position :</b> maximum de tension quand $\theta-2\beta d=0$ ; premier minimum $d_{min}=\dfrac{\theta+180^{\circ}}{720^{\circ}}\lambda$. Exemple : $\Gamma_L=0{,}6\,e^{j60^{\circ}}$ donne $0{,}333\lambda$.
+
+<h2 id="astuces">Astuces</h2>
+
+- Une ligne quart d'onde fait un demi-tour : l'impédance devient l'inverse ($z\to1/z$), c'est le point symétrique par rapport au centre.
+- Une ligne demi-onde ramène la même impédance ; une ligne de $3{,}25\lambda$ fait $6{,}5$ tours, soit un demi-tour de plus que $6$ tours entiers.
+- Une charge réelle $r>1$ est à droite du centre ; sa tension est un maximum et $s=r$.
+- Un condensateur est dans le demi-plan inférieur, une bobine dans le demi-plan supérieur ; une résistance en parallèle avec une bobine reste dans le demi-plan supérieur.
+- Contrôler la lecture graphique par un calcul de $\Gamma$ : l'abaque donne environ deux chiffres significatifs.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Un tour d'abaque vaut $\lambda/2$, pas $\lambda$.
+- Vers le générateur = sens <b>horaire</b> ; vers la charge = sens trigonométrique.
+- On passe aux admittances par le point symétrique, sans changer d'échelle.
+- Normaliser avec la même $Z_0$ que celle de la ligne.
+- Dans un QCM, les points proposés sont proches : calculer $z_{in}$ pour les départager.
+- Un ROS inférieur à $1$ est impossible ($s\ge1$) ; le taux d'onde stationnaire du cours vaut $1/s$.
+- Sujet 2024, question 5 : l'énoncé distribué dit « ROS de 3 », le corrigé « 2 » ; la réponse officielle (point I, $40+j30\ \Omega$) correspond à ROS $2$ ; avec ROS $3$ on aurait $z_L=0{,}6+j0{,}8$.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="hf" themes={["smith"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="article" href="https://fr.wikipedia.org/wiki/Abaque_de_Smith" titre="Wikipédia, Abaque de Smith">Construction, cercles de résistance et de réactance, usages.</Ressource>
+
+<Ressource type="article" href="https://www.antenna-theory.com/tutorial/smith/chart.php" titre="Antenna-Theory, Smith Charts">Présentation illustrée de l'abaque et de ses échelles (en anglais).</Ressource>
+
+</Ressources>
+

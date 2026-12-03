@@ -1,26 +1,33 @@
 export const metadata = {
   title: "Résumé du chapitre 5 — Protocoles d'accès radio",
-  description: "Méthodes, pièges et quiz : protocoles d'accès radio.",
+  description: "L'essentiel, méthodes et pièges : ALOHA, S-ALOHA, CSMA, CSMA/CA, RTS/CTS, R-ALOHA.",
 };
 
 # Résumé du chapitre 5 — Protocoles d'accès radio
 
+<h2 id="essentiel">L'essentiel</h2>
+
+- <b>Vocabulaire</b> : collision, ACK, durée de trame $T$, trafic offert $G$, débit utile $S$, délai de propagation $\tau$, $a=\tau/T$. Quatre familles : aléatoire, contrôle centralisé, contrôle distribué, adaptatif.
+- <b>ALOHA</b> : $S=Ge^{-2G}$, maximum $1/(2e)\approx18{,}4\ \%$ pour $G=0{,}5$ (vulnérabilité $2T$). <b>S-ALOHA</b> : $S=Ge^{-G}$, maximum $1/e\approx36{,}8\ \%$ pour $G=1$ (vulnérabilité $T$, attente moyenne $T/2$).
+- <b>CSMA</b> : 1-persistant (délai court, collisions), non persistant (peu de collisions, délai long), p-persistant ($Np<1$), CD (trame d'au moins $2\tau$ : $64$ octets à $10$ Mb/s ; backoff $k\in[0,2^n-1]$).
+- <b>CSMA/CA</b> (Wi-Fi) : DIFS, $k\in[0,CW]$ avec $CW_{\min}=15$, gel du compteur, ACK après SIFS, $CW$ doublé en cas d'échec ($15$ à $1023$). Valeurs OFDM : SIFS $16$ µs, slot $9$ µs, DIFS $34$ µs.
+- <b>NAV</b> : durée $D=$ trame $+$ SIFS $+$ ACK annoncée dans l'en-tête ; <b>RTS/CTS</b> contre le terminal caché, au prix de deux trames.
+- <b>R-ALOHA</b> : trames de $N$ slots, slot gagné réservé, efficace pour les flux longs.
+
 <h2 id="methodes">Méthodes</h2>
 
-1. Débit : choisir $Ge^{-2G}$ (pur) ou $Ge^{-G}$ (tranches), puis dériver pour le maximum.
+1. Débit : choisir $Ge^{-2G}$ (pur) ou $Ge^{-G}$ (tranches), puis dériver pour le maximum. Valeurs : $G=0{,}5$ donne $18{,}4\ \%$ et $30{,}3\ \%$ ; $G=2$ donne $3{,}7\ \%$ et $27{,}1\ \%$.
 2. CSMA/CD : exiger durée de trame $\ge2\tau$.
-3. CSMA/CA : dérouler les compteurs de backoff avec gel.
-4. Terminal caché : RTS/CTS.
+3. CSMA/CA : dérouler les compteurs de backoff avec gel (A tire $4$, B tire $6$ : A émet, B gèle à $2$ puis reprend après l'ACK et un DIFS).
+4. Terminal caché : RTS/CTS ; le CTS fixe le NAV de tous les voisins du récepteur.
 
 <AlohaDemo />
 
 <h2 id="pieges">Pièges à éviter</h2>
 
 - Intervertir les deux formules d'ALOHA.
-- Croire qu'augmenter G augmente toujours S.
+- Croire qu'augmenter $G$ augmente toujours $S$.
 - Remettre à zéro un compteur de backoff gelé.
-- Proposer CSMA/CD en radio.
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="ar5" />
+- Proposer CSMA/CD en radio : l'émetteur est aveuglé par son signal, seul l'ACK prouve le succès.
+- Appliquer les valeurs 802.11a/g/n (SIFS $16$ µs) à la bande 2,4 GHz (SIFS $10$ µs, hors support).
+- Oublier que le débit utile du Wi-Fi est souvent de l'ordre de la moitié du débit nominal.

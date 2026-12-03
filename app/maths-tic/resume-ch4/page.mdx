@@ -1,16 +1,34 @@
 export const metadata = {
   title: "Résumé du chapitre 4 — Distributions et dérivation",
-  description: "Méthodes, pièges et quiz : distributions et dérivation.",
+  description: "Formules, méthodes et pièges : distributions et dérivation.",
 };
 
 # Résumé du chapitre 4 — Distributions et dérivation
 
+<h2 id="formules">À retenir</h2>
+
+- $\mathcal D(\mathbb R)$ : fonctions $C^\infty$ à support borné (support $=$ adhérence de $\{\varphi\ne0\}$). Distribution : forme linéaire continue sur $\mathcal D$, notée $\langle T,\varphi\rangle$.
+- Régulière $\langle T_f,\varphi\rangle=\int f\varphi$ ($f$ localement intégrable ; $T_f=T_g\iff f=g$ p.p.) ; Dirac $\langle\delta_a,\varphi\rangle=\varphi(a)$, singulière ; Heaviside $\langle H,\varphi\rangle=\int_0^\infty\varphi$, $\operatorname{sgn}=2H-1$.
+- Symétrisée $\varphi_\sigma(x)=\varphi(-x)$ ($\delta$ paire) ; translatée $\langle\tau_aT,\varphi\rangle=\langle T,\tau_{-a}\varphi\rangle$, $\tau_a\delta_b=\delta_{a+b}$. Support de $T$ : complémentaire du plus grand ouvert où $T=0$ ; $\operatorname{supp}\delta=\{0\}$ ; causale si support dans $[0,+\infty[$.
+- Produit : $\langle gT,\varphi\rangle=\langle T,g\varphi\rangle$, donc $g\delta_a=g(a)\delta_a$ et $x\delta=0$.
+
+$$\langle T^{(n)},\varphi\rangle=(-1)^n\langle T,\varphi^{(n)}\rangle\qquad H'=\delta\qquad \langle\delta_a^{(p)},\varphi\rangle=(-1)^p\varphi^{(p)}(a)\qquad (gT)'=g'T+gT'$$
+
+$$\text{Sauts : }(T_f)'=T_{f'}+\sum_n\Delta f(a_n)\,\delta_{a_n},\quad \Delta f(a)=f(a^+)-f(a^-)$$
+
+$$(T_f)''=T_{f''}+\sum_n\Delta f(a_n)\,\delta'_{a_n}+\sum_n\Delta f'(a_n)\,\delta_{a_n}$$
+
+$$t\,\delta^{(n)}=-n\,\delta^{(n-1)}\qquad t^n\delta^{(n)}=(-1)^n n!\,\delta\qquad t^p\delta^{(q)}=(-1)^p\frac{q!}{(q-p)!}\,\delta^{(q-p)}\ (q\ge p),\ \ 0\ (p>q)$$
+
+- Dérivée d'une distribution paire : impaire ; $T'=0\iff T$ constante ; $f$ absolument continue : dérivée usuelle ($(|x|)'=\operatorname{sgn}$). Dent de scie de période $1$ ($t$ sur $[0,1[$) : $f'=1-\sum\delta_n$, $f''=-\sum\delta'_n$.
+
 <h2 id="methodes">Méthodes</h2>
 
-1. Dériver une fonction par morceaux : dérivée usuelle plus un $\delta$ par saut.
+1. Dériver une fonction par morceaux : dérivée usuelle plus un $\delta$ par saut (saut $=$ droite moins gauche) ; recommencer pour la dérivée seconde.
 2. Calculer avec $\delta$ : toujours revenir à $\langle T,\varphi\rangle$.
-3. $x^p\delta^{(q)}$ : formule de Leibniz.
-4. Montrer que $T$ est une distribution : linéarité, puis continuité par une majoration sur le support.
+3. $t^p\delta^{(q)}$ : $\langle t^p\delta^{(q)},\varphi\rangle=(-1)^q(t^p\varphi)^{(q)}(0)$, Leibniz ; seul survit le terme où $t^p$ est dérivé $p$ fois.
+4. Montrer que $T$ est une distribution : linéarité, puis continuité par une majoration sur le support ($|\langle T_f,\varphi\rangle|\le\|\varphi\|_\infty\int_{\operatorname{supp}\varphi}|f|$).
+5. $\delta$ singulière : avec $\varphi_a$, $a\to0$, le membre $\int f\varphi_a\to0$ alors que $\varphi_a(0)=e^{-1}$.
 
 <SautDemo />
 
@@ -18,8 +36,10 @@ export const metadata = {
 
 - Oublier le signe moins de la dérivée.
 - Oublier les sauts, ou se tromper de sens (droite moins gauche).
-- Écrire $\delta(x)$ comme une fonction valant $+\infty$ en 0 et l'intégrer comme telle.
+- Écrire $\delta(x)$ comme une fonction valant $+\infty$ en $0$ et l'intégrer comme telle.
 
-<h2 id="quiz">Quiz interactif</h2>
+<Piege>
 
-<Quiz id="mt4" />
+Le support de cours définit $\operatorname{supp}\varphi=\{\varphi\ne0\}$ sans l'adhérence : un support ne serait pas fermé. Retenir l'adhérence.
+
+</Piege>

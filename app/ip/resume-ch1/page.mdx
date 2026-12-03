@@ -64,7 +64,9 @@ export const metadata = {
 
 - Hub (couche 1) : un seul domaine de collision. Switch (couche 2) : un domaine de collision par port, un seul domaine de diffusion.
 - 10BaseT : UTP, $100$ m, étoile ; 10Base2 : $185$ m ; 10Base5 : $500$ m ; full duplex $\Rightarrow$ plus de collisions.
-- Store-and-forward vérifie le CRC ; cut-through ne le vérifie pas.
+- Store-and-forward vérifie le CRC ; cut-through ne le vérifie pas : fast-forward transmet dès l'adresse de destination, fragment-free attend les $64$ premiers octets.
+- Backoff : après la $n$-ième collision ($n\le15$), $R\in\{0,\dots,2^{i}-1\}$ avec $i=\min(n,10)$ et attente $R\times51{,}2\ \mu\text{s}$.
+- Répéteurs : au plus $5$ segments pour $4$ répéteurs ; 1000BaseT : UTP cat. 5, $100$ m ; SX : $550$ m ; LX : $3$ à $5$ km en monomode.
 
 <h2 id="methodes">Méthodes</h2>
 
@@ -101,8 +103,4 @@ export const metadata = {
 <Ressource type="cours" href="https://cisco.goffinet.org/ccna/ethernet/technologie-ethernet/" titre="F. Goffinet, Technologie Ethernet">Cours CCNA libre en français.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="ip1" />
 

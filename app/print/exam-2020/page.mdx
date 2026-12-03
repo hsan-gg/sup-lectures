@@ -1,0 +1,215 @@
+export const metadata = {
+  title: "Examen blanc de juillet 2020",
+  description: "S. Ben Jebara, H. Besbes, H. Boujemaa, M. Siala · 2 h, sans documents. Pas de corrigé officiel dans le dossier : corrigé rédigé à partir de l'énoncé, calculs vérifiés numériquement.",
+};
+
+# Examen blanc — juillet 2020
+
+<p className="sub">S. Ben Jebara, H. Besbes, H. Boujemaa, M. Siala · 2 h, sans documents. Le dossier ne contient pas de corrigé : celui-ci est rédigé à partir de l'énoncé, et chaque résultat chiffré est vérifié par calcul numérique.</p>
+
+<Exercice page="signal/exam-2020" id="qr">
+
+<h3 id="qr">I. Questions rapides (11 questions)</h3>
+
+<Corrige label="Corrigé">
+
+<b>1. Puissance finie.</b> Pour $x(t)=\sin(2t)\,u(t)$, $\int_0^T\sin^2(2t)\,dt\approx T/2$ tend vers l'infini : l'énergie est infinie. La puissance moyenne reste finie et non nulle (elle vaut $1/4$ avec une fenêtre symétrique $[-T/2,T/2]$).
+
+<b>2. « 3-a, 2-b, 1-c » (3ᵉ proposition).</b> Le signal 3 est une porte, dont l'amplitude du spectre est un sinus cardinal (a). Le signal 2 est une constante, dont le spectre est un Dirac en $\nu=0$ (b). Le signal 1 est à temps discret : son spectre est périodique (c).
+
+<b>3. Non réel.</b> Pour un signal réel, $|X(-\nu)|=|X(\nu)|$ (spectre d'amplitude pair). Ici le spectre est nul sur $[-\tfrac12,0[$ et non nul sur $[0,\nu_0]$ : il n'est pas pair.
+
+<b>4. $\cos(\omega_0t)$.</b> Deux raies réelles en $\pm\omega_0$ et une partie imaginaire nulle : $\mathcal F\{\cos\omega_0t\}=\pi[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)]$. Un $\sin(\omega_0t)$ donnerait un spectre imaginaire pur et impair, et un Dirac un spectre constant.
+
+<b>5. À valeurs discrètes.</b> La quantification discrétise l'amplitude et laisse l'axe du temps intact. « Discret en temps et en amplitude » décrit un signal échantillonné <i>et</i> quantifié.
+
+<b>6. « Peut se faire sans aucune distorsion » (2ᵉ proposition).</b> « Toujours » est faux : si le signal prend déjà ses valeurs dans l'ensemble des niveaux du quantificateur (signal binaire, par exemple), alors $Q(x)=x$ et la distorsion est nulle. Pour une amplitude continue, en revanche, $D>0$.
+
+<b>7. Les deux premières propositions.</b> $s(nT_e)=\cos(2\pi nf_0/f_e)$. Pour $f_e=1$ Hz, $\cos(2\pi n)=1$ : constante. Pour $f_e=2$ Hz, $\cos(\pi n)=(-1)^n$. La 3ᵉ est fausse : avec $f_e=\sqrt2$ Hz, le rapport $f_0/f_e$ est irrationnel et la suite n'est pas périodique. La 4ᵉ est fausse en général : l'échantillonnage ne discrétise pas l'amplitude (c'est le rôle de la quantification).
+
+<Piege>
+
+La 4ᵉ proposition de la question 7 est ambiguë : à $1$ Hz la suite vaut la constante $1$, ce qui est trivialement un signal à valeurs discrètes. L'intention de l'énoncé est de tester la différence entre échantillonner et quantifier ; on ne la coche pas.
+
+</Piege>
+
+<b>8. Les deux premières propositions.</b> Sans Shannon, les répliques du spectre se recouvrent (repliement) et le signal d'origine n'est plus récupérable. L'échantillonnage périodise le spectre avec la période $f_e=1$ kHz. La reconstruction se fait par un filtre <i>passe-bas</i> (3ᵉ fausse), de fréquence de coupure comprise entre $f_{\max}$ et $f_e-f_{\max}$ : $f_e/4$ ne convient que si $f_{\max}\le f_e/4$, donc pas « toujours » (4ᵉ fausse).
+
+<b>9. Les signaux à temps discret apériodiques.</b> La TFtd associe à une suite non périodique un spectre continu et périodique de période 1. Les suites périodiques ou de longueur finie relèvent de la série de Fourier discrète ou de la TFD ; les signaux à temps continu, de la TF.
+
+<b>10. Une impulsion de Dirac.</b> Pour $x(n)=c$ sur $N$ points, $X(k)=Nc\,\delta(k)$ : toute l'énergie est dans la raie $k=0$.
+
+<b>11. La 2ᵉ proposition seulement.</b> $E[Y(n)]=m_X\cos(2\pi f_0n)$ doit être constante en $n$. Pour $f_0=2/3$, la suite $\cos(2\pi f_0n)$ vaut $1,-\tfrac12,-\tfrac12,1,\dots$ : la moyenne varie, $Y$ n'est pas SSL. La 1ʳᵉ proposition est donc fausse. La 3ᵉ aussi : pour $f_0$ demi-entier, $\cos(2\pi f_0n)=(-1)^n$ et la moyenne $(-1)^nm_X$ varie dès que $m_X\neq0$ (la corrélation, elle, ne dépend que de $k$ : c'est la moyenne qui fait échouer la stationnarité).
+
+<Reponse>1 puissance finie ; 2 « 3-a, 2-b, 1-c » ; 3 non réel ; 4 $\cos(\omega_0t)$ ; 5 à valeurs discrètes ; 6 peut se faire sans distorsion ; 7 propositions 1 et 2 ; 8 propositions 1 et 2 ; 9 apériodiques ; 10 impulsion de Dirac ; 11 proposition 2 seulement.</Reponse>
+
+<Methode>Pour une proposition « toujours » ou « quelle que soit », cherchez un contre-exemple simple : fréquence irrationnelle, signal déjà quantifié, moyenne non nulle.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/exam-2020" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Système décrit par son schéma</h3>
+
+<Corrige label="Corrigé">
+
+Lecture du schéma : $v(n)=x(n)+\tfrac54x(n-1)$, $w_1(n)=-2v(n)+\tfrac12w_1(n-1)$, $w_2(n)=3v(n)+\tfrac34w_2(n-1)$ et $y(n)=w_1(n)+w_2(n)$.
+
+<b>1.</b> $V(z)=\Big(1+\tfrac54z^{-1}\Big)X(z)$.
+
+<b>2.</b> $W_1(z)=-2V(z)+\tfrac12z^{-1}W_1(z)$, donc $W_1(z)=\dfrac{-2}{1-\frac12z^{-1}}\,V(z)$.
+
+<b>3.</b> $W_2(z)=3V(z)+\tfrac34z^{-1}W_2(z)$, donc $W_2(z)=\dfrac{3}{1-\frac34z^{-1}}\,V(z)$.
+
+<b>4.</b> Avec $Y=W_1+W_2$ :
+
+$$
+H(z)=\Big(1+\tfrac54z^{-1}\Big)\Big[\frac{-2}{1-\frac12z^{-1}}+\frac{3}{1-\frac34z^{-1}}\Big].
+$$
+
+Au numérateur du crochet, $-2\big(1-\tfrac34z^{-1}\big)+3\big(1-\tfrac12z^{-1}\big)=1$ : les termes en $z^{-1}$ s'annulent. Donc
+
+$$
+H(z)=\frac{1+\frac54z^{-1}}{\big(1-\frac12z^{-1}\big)\big(1-\frac34z^{-1}\big)}=\frac{z\big(z+\frac54\big)}{\big(z-\frac12\big)\big(z-\frac34\big)}.
+$$
+
+<b>5.</b> Zéros : $z=0$ et $z=-\tfrac54$. Pôles : $z=\tfrac12$ et $z=\tfrac34$. Le système est causal et ses deux pôles sont dans le disque unité : la région de convergence $|z|>\tfrac34$ contient le cercle unité, donc le système est stable au sens BIBO.
+
+<Piege>
+
+Le zéro en $-\tfrac54$ est hors du cercle unité, mais seuls les <b>pôles</b> décident de la stabilité. Ce zéro rend le système à non minimum de phase, pas instable.
+
+</Piege>
+
+<b>6.</b> Décomposition en éléments simples, $H(z)=\dfrac{A}{1-\frac12z^{-1}}+\dfrac{B}{1-\frac34z^{-1}}$ :
+
+$$
+A=\frac{1+\frac54\cdot2}{1-\frac34\cdot2}=-7,\qquad B=\frac{1+\frac54\cdot\frac43}{1-\frac12\cdot\frac43}=8,
+$$
+
+d'où, dans le cas causal,
+
+$$
+h(n)=\Big[-7\Big(\tfrac12\Big)^n+8\Big(\tfrac34\Big)^n\Big]u(n).
+$$
+
+Contrôle : $h(0)=1$ et $h(1)=-\tfrac72+6=\tfrac52=\tfrac54+\big(\tfrac12+\tfrac34\big)$, identique à la récurrence du schéma (simulation : $1\ ;\ 2{,}5\ ;\ 2{,}75\ ;\ 2{,}5\dots$).
+
+<b>7.</b> Filtre à <b>RII</b> : la réalisation comporte des boucles de rétroaction (pôles non nuls) et $h(n)$ ne s'annule jamais, sa durée est infinie.
+
+<Reponse>$H(z)=\dfrac{1+\frac54z^{-1}}{(1-\frac12z^{-1})(1-\frac34z^{-1})}$ ; zéros $0$ et $-\frac54$, pôles $\frac12$ et $\frac34$ ; stable ; $h(n)=\big[-7(\frac12)^n+8(\frac34)^n\big]u(n)$ ; RII.</Reponse>
+
+<Methode>Mettre chaque branche du schéma sous la forme (gain) / (1 − coefficient · z⁻¹), puis additionner ; une simplification inattendue du numérateur est fréquente et se vérifie en recalculant $h(0)$.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/exam-2020" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Filtre à 4 coefficients</h3>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $h(n)$ est formée de quatre échantillons égaux à $1$, pour $n=0,1,2,3$, et nulle ailleurs : filtre à RIF de longueur 4 (somme glissante).
+
+<b>2.</b> $y(n)=2\sum_{k=0}^{3}u(n-k)$ :
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>$n$</th><th>$<0$</th><th>$0$</th><th>$1$</th><th>$2$</th><th>$\ge3$</th></tr>
+</thead>
+<tbody>
+<tr><td>$y(n)$</td><td>$0$</td><td>$2$</td><td>$4$</td><td>$6$</td><td>$8$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Après un régime transitoire de 3 échantillons, la sortie vaut $8=2\times\sum h(k)=2H(0)$.
+
+<b>3.</b> $H(\nu)=\sum_{k=0}^{3}e^{-j2\pi\nu k}=e^{-j3\pi\nu}\,\dfrac{\sin(4\pi\nu)}{\sin(\pi\nu)}$, donc
+
+$$
+|H(\nu)|=\left|\frac{\sin(4\pi\nu)}{\sin(\pi\nu)}\right|.
+$$
+
+<b>4.</b> $|H(0)|=4$ (limite : somme des coefficients), $|H(0{,}25)|=\dfrac{\sin\pi}{\sin(\pi/4)}=0$ et $|H(0{,}5)|=\dfrac{\sin2\pi}{\sin(\pi/2)}=0$. Le gain est maximal en $\nu=0$ et s'annule en $\tfrac14$ et $\tfrac12$ : c'est un filtre <b>passe-bas</b> (avec de petits lobes secondaires, par exemple $|H(0{,}375)|\approx1{,}08$).
+
+<b>5.</b> $h_2(n)=h(n)\cos(\pi n)=(-1)^nh(n)$, soit $(1,-1,1,-1)$. La modulation par $\cos(\pi n)$ translate le spectre de $\pm\tfrac12$ :
+
+$$
+H_2(\nu)=\tfrac12\Big[H\big(\nu-\tfrac12\big)+H\big(\nu+\tfrac12\big)\Big]=H\big(\nu-\tfrac12\big),
+$$
+
+car $H$ est de période $1$. Donc $|H_2(\nu)|=\left|\dfrac{\sin(4\pi\nu)}{\cos(\pi\nu)}\right|$ : $|H_2(0)|=0$ et $|H_2(\tfrac12)|=4$. Le gabarit passe-bas devient un gabarit <b>passe-haut</b>.
+
+<Reponse>$y(n)=2,4,6,8,8,\dots$ ; $|H(\nu)|=\left|\frac{\sin4\pi\nu}{\sin\pi\nu}\right|$ ; $|H|=4,\,0,\,0$ pour $\nu=0,\,0{,}25,\,0{,}5$ : passe-bas ; $|H_2(\nu)|=|H(\nu-\tfrac12)|$ : passe-haut.</Reponse>
+
+<Methode>Multiplier la réponse impulsionnelle par $(-1)^n$ translate la réponse fréquentielle de $\tfrac12$ : c'est la manière la plus rapide de passer d'un passe-bas à un passe-haut.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="signal/exam-2020" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Élimination d'une interférence à 50 Hz</h3>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $f_e=1/T=10$ kHz. Sans repliement, le signal doit vérifier $f_{\max}<f_e/2=5$ kHz.
+
+<b>2.a.</b> Posons $\varepsilon=2\pi(\nu-\nu_0)$, petit. Alors $1-e^{-j\varepsilon}\approx j\varepsilon$ et $1-0{,}99e^{-j\varepsilon}\approx0{,}01+j\varepsilon$. Le second couple de facteurs, pris en $\nu\approx\nu_0$, vaut $\dfrac{1-e^{-j4\pi\nu_0}}{1-0{,}99e^{-j4\pi\nu_0}}\approx1$ (module $0{,}992$ ici). Donc
+
+$$
+H(\nu)\approx\frac{j\,2\pi(\nu-\nu_0)}{0{,}01+j\,2\pi(\nu-\nu_0)},\qquad |H(\nu)|\approx\frac{2\pi|\nu-\nu_0|}{\sqrt{0{,}01^2+\big(2\pi(\nu-\nu_0)\big)^2}}.
+$$
+
+Le gain est nul en $\nu_0$ ; il vaut $1/\sqrt2$ pour $|\nu-\nu_0|=0{,}01/(2\pi)\approx1{,}6\times10^{-3}$, soit environ $16$ Hz de part et d'autre pour $f_e=10$ kHz. Même résultat autour de $-\nu_0$.
+
+<b>2.b.</b> Loin de $\pm\nu_0$, $|1-e^{-j\theta}|\gg0{,}01$ donc $1-0{,}99e^{-j\theta}\approx1-e^{-j\theta}$ dans chaque facteur : $H(\nu)\approx1$.
+
+<b>2.c.</b> Le module vaut environ $1$ sur toute la bande, avec deux creux étroits qui s'annulent en $\nu=\pm\nu_0$ : c'est un filtre <b>coupe-bande</b> (« notch »).
+
+<Figure src="/signal/fig-exam2020-coupe-bande.svg" alt="Module de la réponse fréquentielle du filtre coupe-bande : gain voisin de 1 sauf un creux étroit en plus ou moins nu zéro, égal à 0,005" width={760} height={300}>
+Module de $H(\nu)$ pour $\nu_0=0{,}005$, calculé à partir de l'expression exacte.
+</Figure>
+
+<b>3.</b> Pour éliminer le 50 Hz, on annule le gain à cette fréquence :
+
+$$
+\nu_0=\frac{50}{f_e}=50\,T=50\times0{,}1\times10^{-3}=0{,}005.
+$$
+
+<b>4.</b> On remplace $e^{j2\pi\nu}$ par $z$ :
+
+$$
+H(z)=\frac{\big(1-e^{j2\pi\nu_0}z^{-1}\big)\big(1-e^{-j2\pi\nu_0}z^{-1}\big)}{\big(1-0{,}99e^{j2\pi\nu_0}z^{-1}\big)\big(1-0{,}99e^{-j2\pi\nu_0}z^{-1}\big)}=\frac{1-2\cos(2\pi\nu_0)\,z^{-1}+z^{-2}}{1-1{,}98\cos(2\pi\nu_0)\,z^{-1}+0{,}9801\,z^{-2}}.
+$$
+
+Avec $\cos(2\pi\nu_0)=\cos(0{,}01\pi)=0{,}999507$ :
+
+$$
+H(z)=\frac{1-1{,}99901\,z^{-1}+z^{-2}}{1-1{,}97902\,z^{-1}+0{,}9801\,z^{-2}}.
+$$
+
+Les zéros sont sur le cercle unité en $e^{\pm j2\pi\nu_0}$ (annulation exacte) ; les pôles, en $0{,}99\,e^{\pm j2\pi\nu_0}$, sont juste à l'intérieur : le filtre est stable et le creux est étroit.
+
+<b>5.</b> En revenant au temps :
+
+$$
+y(n)=1{,}97902\,y(n-1)-0{,}9801\,y(n-2)+x(n)-1{,}99901\,x(n-1)+x(n-2).
+$$
+
+Vérification : sur $x(n)=\sin(2\pi\,50\,nT)+\sin(2\pi\,500\,nT)$, la composante à 50 Hz disparaît après le régime transitoire (amplitude résiduelle nulle) et celle à 500 Hz traverse avec un gain de $1{,}009$, soit $|H(0{,}05)|$.
+
+<Reponse>$f_{\max}<5$ kHz ; $|H|\approx1$ sauf un creux en $\pm\nu_0$ ; $\nu_0=0{,}005$ ; $H(z)=\dfrac{1-2\cos(2\pi\nu_0)z^{-1}+z^{-2}}{1-1{,}98\cos(2\pi\nu_0)z^{-1}+0{,}9801z^{-2}}$ ; $y(n)=1{,}97902y(n-1)-0{,}9801y(n-2)+x(n)-1{,}99901x(n-1)+x(n-2)$.</Reponse>
+
+<Methode>Un filtre coupe-bande se construit avec des zéros sur le cercle unité à la fréquence à éliminer et des pôles de même argument, juste à l'intérieur (rayon proche de $1$) : le rayon règle la largeur du creux.</Methode>
+
+</Corrige>
+
+</Exercice>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import type { Subject } from "@/lib/nav";
+import type { NavPage, Subject } from "@/lib/nav";
 import { pageKey } from "@/lib/nav";
 import { useProgress } from "@/lib/progress";
 import manifest from "@/lib/generated/manifest.json";
@@ -25,6 +25,17 @@ function PageDot({ href }: { href: string }) {
   return (
     <span className={`dot-prog${full ? " full" : ""}`} title={`${done} / ${keys.length} maîtrisés`} aria-label={`${done} sur ${keys.length} maîtrisés`} />
   );
+}
+
+const isOverview = (href: string) => /\/examens$/.test(href);
+
+/** "Ch. 7" -> "Ch. 7 — Pointeurs", named after the course page of the same chapter. */
+function chapterLabel(label: string, pages: NavPage[]) {
+  if (!label.startsWith("Ch.") || label.includes(" — ")) return label;
+  const cours = pages.find((p) => p.group === "Cours" && (p.label === label || p.label.startsWith(`${label} — `)));
+  if (!cours) return label;
+  if (cours.label.includes(" — ")) return cours.label;
+  return cours.title.startsWith(`${label} — `) ? cours.title : label;
 }
 
 export function Sidebar({ subject }: { subject: Subject }) {
@@ -67,14 +78,15 @@ export function Sidebar({ subject }: { subject: Subject }) {
         {groups.map((g) => {
           const pages = subject.pages.filter((p) => p.group === g);
           if (!pages.length) return null;
+          const chips = g === "Examens"; // exams as buttons, everything else as list rows
           return (
             <div key={g} className="sidebar-group">
               {g !== "Accueil" ? <p className="sidebar-h">{g}</p> : null}
               <ul>
                 {pages.map((p) => (
-                  <li key={p.href} className={g !== "Accueil" && p.label.length <= 10 && !p.label.includes(" — ") ? "is-short" : undefined}>
+                  <li key={p.href} className={chips && !isOverview(p.href) ? "is-short" : undefined}>
                     <Link href={p.href} aria-current={pathname === p.href ? "page" : undefined}>
-                      {p.label}
+                      {chapterLabel(p.label, subject.pages)}
                       {p.track ? <PageDot href={p.href} /> : null}
                     </Link>
                   </li>

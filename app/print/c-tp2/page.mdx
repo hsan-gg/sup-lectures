@@ -1,0 +1,264 @@
+export const metadata = {
+  title: "TP2 — Fichiers — corrigé",
+  description: "Atelier de programmation C (INDP1C) : solutions complètes, compilées sans avertissement et exécutées avec AddressSanitizer et UBSan.",
+};
+
+# TP2 — Fichiers — corrigé
+
+<p className="sub">Atelier de programmation C, INDP1C. Chaque programme est un fichier complet, compilé avec `gcc -Wall -Wextra -pedantic` et exécuté avec `-fsanitize=address,undefined` : aucune erreur. Les entrées sont validées (`scanf` et `fopen` testés).</p>
+
+<h2 id="ex1">Exercice 1 — Fusion triée</h2>
+
+Fusionner `f1.dat` et `f2.dat` (triés) dans `fusion.dat` en un seul parcours.
+
+```c
+#include <stdio.h>
+
+/* Fusion de deux fichiers triés : un seul parcours de chacun. */
+int main(void)
+{
+    FILE *f1 = fopen("f1.dat", "r");
+    FILE *f2 = fopen("f2.dat", "r");
+    FILE *out = fopen("fusion.dat", "w");
+    if (f1 == NULL || f2 == NULL || out == NULL) {
+        perror("ouverture");
+        if (f1) fclose(f1);
+        if (f2) fclose(f2);
+        if (out) fclose(out);
+        return 1;
+    }
+
+    int a = fgetc(f1), b = fgetc(f2);
+    while (a != EOF && b != EOF) {
+        if (a <= b) { fputc(a, out); a = fgetc(f1); }
+        else        { fputc(b, out); b = fgetc(f2); }
+    }
+    /* un seul des deux fichiers n'est pas épuisé */
+    for (; a != EOF; a = fgetc(f1)) fputc(a, out);
+    for (; b != EOF; b = fgetc(f2)) fputc(b, out);
+
+    fclose(f1);
+    fclose(f2);
+    fclose(out);
+    return 0;
+}
+```
+
+**Essai.** `aceg` + `bdfhij` donne `abcdefghij`.
+
+<h2 id="ex2">Exercice 2 — Comptage de mots</h2>
+
+Afficher le nombre de mots d'un fichier dont le nom est saisi.
+
+```c
+#include <stdio.h>
+#include <ctype.h>
+
+int main(void)
+{
+    char nom[256];
+    printf("Nom du fichier : ");
+    if (scanf("%255s", nom) != 1) return 1;
+
+    FILE *f = fopen(nom, "r");
+    if (f == NULL) { perror(nom); return 1; }
+
+    int mots = 0, dansMot = 0, c;
+    while ((c = fgetc(f)) != EOF) {
+        if (isspace(c)) dansMot = 0;
+        else if (!dansMot) { dansMot = 1; mots++; }   /* début d'un mot */
+    }
+    fclose(f);
+    printf("%d mot(s)\n", mots);
+    return 0;
+}
+```
+
+**Essai.** Texte à espaces multiples et lignes vides : 5 mots.
+
+<h2 id="ex3">Exercice 3 — Moyenne</h2>
+
+Lire les nombres de `nombre.txt` et afficher leur moyenne.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    FILE *f = fopen("nombre.txt", "r");
+    if (f == NULL) { perror("nombre.txt"); return 1; }
+
+    double x, somme = 0;
+    int n = 0;
+    while (fscanf(f, "%lf", &x) == 1) { somme += x; n++; }
+    fclose(f);
+
+    if (n == 0) { printf("Aucun nombre dans le fichier\n"); return 1; }
+    printf("%d nombres, moyenne = %g\n", n, somme / n);
+    return 0;
+}
+```
+
+**Essai.** 1, 2, 3,5, 4 donne 2,625.
+
+<h2 id="ex4">Exercice 4 — Statistiques des lettres</h2>
+
+Compter les occurrences de chaque lettre de `exple.dat` en un parcours.
+
+```c
+#include <stdio.h>
+#include <ctype.h>
+
+int main(void)
+{
+    FILE *f = fopen("exple.dat", "r");
+    if (f == NULL) { perror("exple.dat"); return 1; }
+
+    int freq[26] = {0}, c, total = 0;
+    while ((c = fgetc(f)) != EOF)
+        if (isalpha(c)) { freq[tolower(c) - 'a']++; total++; }   /* lettres non accentuées */
+    fclose(f);
+
+    for (int i = 0; i < 26; i++)
+        if (freq[i] > 0)
+            printf("%c : %d (%.1f %%)\n", 'a' + i, freq[i], 100.0 * freq[i] / total);
+    return 0;
+}
+```
+
+**Essai.** « Bonjour le monde » : `e` 2 fois (14,3 %).
+
+<h2 id="ex5">Exercice 5 — Base de données étudiants</h2>
+
+Créer `Etudiant.txt`, l'éclater en `feminin.txt` et `masculin.txt`, afficher le plus jeune étudiant et la plus jeune étudiante.
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+typedef struct {
+    int numero;
+    char nom[32], prenom[32];
+    int jour, mois, annee;
+    char sexe;                 /* 'F' ou 'M' */
+} Etudiant;
+
+static void saisir(void)
+{
+    FILE *f = fopen("Etudiant.txt", "w");
+    if (f == NULL) { perror("Etudiant.txt"); return; }
+    int n;
+    printf("Nombre d'étudiants : ");
+    if (scanf("%d", &n) != 1) { fclose(f); return; }
+    for (int i = 0; i < n; i++) {
+        Etudiant e;
+        printf("numero nom prenom jj mm aaaa sexe(F/M) : ");
+        if (scanf("%d %31s %31s %d %d %d %c", &e.numero, e.nom, e.prenom,
+                  &e.jour, &e.mois, &e.annee, &e.sexe) != 7) break;
+        fprintf(f, "%d %s %s %d %d %d %c\n", e.numero, e.nom, e.prenom,
+                e.jour, e.mois, e.annee, e.sexe);
+    }
+    fclose(f);
+}
+
+static int lire(FILE *f, Etudiant *e)
+{
+    return fscanf(f, "%d %31s %31s %d %d %d %c", &e->numero, e->nom, e->prenom,
+                  &e->jour, &e->mois, &e->annee, &e->sexe) == 7;
+}
+
+static void ecrire(FILE *f, const Etudiant *e)
+{
+    fprintf(f, "%d %s %s %d %d %d %c\n", e->numero, e->nom, e->prenom,
+            e->jour, e->mois, e->annee, e->sexe);
+}
+
+static void eclater(void)
+{
+    FILE *in = fopen("Etudiant.txt", "r");
+    FILE *fem = fopen("feminin.txt", "w");
+    FILE *mas = fopen("masculin.txt", "w");
+    if (in == NULL || fem == NULL || mas == NULL) {
+        perror("ouverture");
+        if (in) fclose(in);
+        if (fem) fclose(fem);
+        if (mas) fclose(mas);
+        return;
+    }
+    Etudiant e;
+    while (lire(in, &e)) ecrire(e.sexe == 'F' ? fem : mas, &e);
+    fclose(in); fclose(fem); fclose(mas);
+}
+
+/* a est plus jeune que b : date de naissance plus tardive */
+static int plusJeune(const Etudiant *a, const Etudiant *b)
+{
+    if (a->annee != b->annee) return a->annee > b->annee;
+    if (a->mois != b->mois) return a->mois > b->mois;
+    return a->jour > b->jour;
+}
+
+static void plusJeuneDuFichier(const char *nom, const char *titre)
+{
+    FILE *f = fopen(nom, "r");
+    if (f == NULL) { perror(nom); return; }
+    Etudiant e, best;
+    int trouve = 0;
+    while (lire(f, &e))
+        if (!trouve || plusJeune(&e, &best)) { best = e; trouve = 1; }
+    fclose(f);
+    printf("%s : ", titre);
+    if (trouve) ecrire(stdout, &best);
+    else printf("aucun enregistrement\n");
+}
+
+int main(void)
+{
+    saisir();
+    eclater();
+    plusJeuneDuFichier("masculin.txt", "Plus jeune étudiant");
+    plusJeuneDuFichier("feminin.txt", "Plus jeune étudiante");
+    return 0;
+}
+```
+
+**Essai.** Le plus jeune se trouve en comparant (année, mois, jour) ; la saisie utilise des champs sans espace.
+
+<h2 id="ex6">Exercice 6 — Palindromes d'un fichier</h2>
+
+Écrire dans `palindrome.txt` les palindromes de `mots.txt` et afficher leur nombre.
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+static int palindrome(const char *s)
+{
+    for (size_t i = 0, j = strlen(s); i < j / 2; i++)
+        if (s[i] != s[j - 1 - i]) return 0;
+    return 1;
+}
+
+int main(void)
+{
+    FILE *in = fopen("mots.txt", "r");
+    FILE *out = fopen("palindrome.txt", "w");
+    if (in == NULL || out == NULL) {
+        perror("ouverture");
+        if (in) fclose(in);
+        if (out) fclose(out);
+        return 1;
+    }
+
+    char mot[128];
+    int n = 0;
+    while (fscanf(in, "%127s", mot) == 1)
+        if (palindrome(mot)) { fprintf(out, "%s\n", mot); n++; }
+    fclose(in);
+    fclose(out);
+    printf("%d palindrome(s)\n", n);
+    return 0;
+}
+```
+
+**Essai.** `MUM abc LAVAL x ab ELLE` : 4 palindromes (`x` compte, mot d'une lettre).

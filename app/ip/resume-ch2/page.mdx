@@ -60,13 +60,21 @@ export const metadata = {
 - $32$ bits en décimal pointé ; masque : bits à $1$ = réseau.
 - Réservées : $127.0.0.0/8$ (bouclage), $169.254.0.0/16$ (link-local), première et dernière adresse d'un réseau.
 - Diffusion limitée : $255.255.255.255$ (non routée) ; diffusion dirigée : adresse de diffusion d'un réseau.
+- Unicast : un hôte vers un hôte ; broadcast : un hôte vers tous ceux du réseau ; multicast : un hôte vers un groupe (classe D, $224.0.0.0$ à $239.255.255.255$ ; lien local $224.0.0.0/24$ ; MAC en `01-00-5E`).
+- Privées ($10/8$, $172.16/12$, $192.168/16$) : non routées sur Internet, traduites par NAT / PAT. Attribution : statique, ou DHCP (adresse, masque, passerelle).
+
+### Détails de l'en-tête
+
+- TTL décrémenté à chaque routeur, paquet détruit à $0$ (ICMP « temps dépassé »). Somme de contrôle : en-tête seulement, recalculée à chaque saut ; somme de tous les mots $=\texttt{FFFF}$ si l'en-tête est valide.
+- Fragmentation (MTU dépassée) : même identification, décalage en unités de $8$ octets, réassemblage par la destination seule. Exemple : $3980$ octets de données, MTU $1500$ : $1480+1480+1020$, décalages $0,185,370$.
 
 <h2 id="methodes">Méthodes</h2>
 
 1. <b>Adresse valide ?</b> Octet $>255$ ? Diffusion (hôte tout à $1$) ? Bouclage ($127$) ? Classe D ? Sinon valide.
 2. <b>Classe d'une adresse.</b> Premier octet, puis masque par défaut $/8$, $/16$ ou $/24$.
 3. <b>Lire un en-tête en hexadécimal.</b> Mots de $4$ octets : version et IHL (`45`), longueur totale, TTL, protocole, puis source et destination.
-4. <b>Conversion.</b> Décomposer chaque octet sur $128,64,32,16,8,4,2,1$ (ou $\texttt{C0}=12\times16=192$).
+4. <b>Analyser une adresse et son masque.</b> Préfixe $=$ nombre de bits à $1$ ; réseau $=$ ET bit à bit ; diffusion $=$ bits d'hôte à $1$ ; machines $=2^h-2$. Exemple : $10.200.3.9/29$ donne le réseau $10.200.3.8$, la diffusion $10.200.3.15$ et $6$ machines.
+5. <b>Conversion.</b> Décomposer chaque octet sur $128,64,32,16,8,4,2,1$ (ou $\texttt{C0}=12\times16=192$).
 
 <h2 id="astuces">Astuces</h2>
 
@@ -96,8 +104,4 @@ export const metadata = {
 <Ressource type="cours" href="https://cisco.goffinet.org/ccna/ipv4/adressage-ipv4/" titre="F. Goffinet, Adressage IPv4">Cours en français.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="ip2" />
 

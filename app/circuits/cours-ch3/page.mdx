@@ -39,6 +39,78 @@ VHDL <b>n'est pas un langage de programmation</b> : un programme logiciel s'exé
 
 Une entité doit toujours être associée à au moins une architecture. Un fichier porte le nom de l'entité (`my_fct.vhd`).
 
+<h2 id="structure">Structure d'un programme complet</h2>
+
+Exemple de la diapositive 9 (bibliothèque, entité, architecture avec deux processus implicites et un processus explicite) :
+
+```vhdl
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.std_logic_unsigned.all;
+
+entity exemple is
+  port (a, b      : in  std_logic_vector(3 downto 0);
+        op, clk, reset : in std_logic;
+        c         : out std_logic_vector(3 downto 0));
+end exemple;
+
+architecture test of exemple is
+  signal moinsb, opb, aopb : std_logic_vector(3 downto 0);
+begin
+  moinsb <= not b + "0001";           -- implicite : -b en complément à 2
+  opb    <= b when op = '0' else moinsb;
+  aopb   <= a + opb;                  -- a + b si op = 0, a - b sinon
+  process (reset, clk)                -- explicite : registre de sortie
+  begin
+    if reset = '0' then
+      c <= "0000";
+    elsif clk'event and clk = '1' then
+      c <= aopb;
+    end if;
+  end process;
+end test;
+```
+
+(Non compilé : GHDL est indisponible ici ; `std_logic_unsigned` de Synopsys n'est pas normalisé, voir `numeric_std` au chapitre 4. Le circuit synthétisé de la diapositive 10 correspond à ce code : additionneur, bloc $+1$, quatre multiplexeurs et quatre bascules.) Le `reset` est ici <b>actif à l'état bas</b>, comme dans les codes de machines à états du cours.
+
+<h2 id="exemples-entites">Exemples d'entités et d'architecture minimale</h2>
+
+```vhdl
+entity xor_v1 is
+  port (A, B : in  std_logic;
+        O    : out std_logic);         -- 1 bit
+end xor_v1;
+
+entity xor_v2 is
+  port (A, B : in  std_logic_vector(7 downto 0);
+        O    : out std_logic_vector(7 downto 0));   -- bus de 8 bits
+end xor_v2;
+
+entity freq_divider_v1 is
+  port (clk   : in  std_logic;
+        reset : in  std_logic;
+        O     : out std_logic);
+end freq_divider_v1;
+```
+
+Les signaux d'horloge et de remise à zéro sont des signaux binaires ; il faut décider si `reset` est actif à l'état haut ou bas. Bibliothèques : une <b>bibliothèque</b> est un ensemble de paquetages ; `IEEE` est indispensable pour cibler des composants logiques, `STD_LOGIC_1164` le paquetage indispensable, `.ALL` charge tout le paquetage, `NUMERIC_STD` est l'autre paquetage très utile. Une description d'architecture comportementale (`Behavioral`) décrit le fonctionnement ; une architecture peut aussi être structurelle hiérarchique (instanciation de blocs VHDL) ou de bas niveau (primitives du composant cible, portabilité limitée). Exemple de la porte ET :
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+entity porteET is
+  port (entree1 : in  STD_LOGIC;
+        entree2 : in  STD_LOGIC;
+        sortie  : out STD_LOGIC);
+end porteET;
+architecture Behavioral of porteET is
+begin
+  sortie <= entree1 and entree2;
+end Behavioral;
+```
+
+Ces codes sont repris des diapositives (non compilés : GHDL indisponible).
+
 <h2 id="entite">3. Entité et ports</h2>
 
 ```vhdl

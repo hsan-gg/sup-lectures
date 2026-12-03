@@ -1,7 +1,7 @@
 // Contrôle la logique des animations contre des résultats établis (TD, cours, calcul à la main).
 // Usage : npm run test:demos
 import assert from "node:assert/strict";
-import { erlangB, priceIndices, pipelineDelay, crcSteps, aloha, windowEfficiency, lebesgueLower, riemannMid, tailMass, bubbleSteps, factorialStack, fiboCalls, arrayFactor, dijkstra, friisDbm, paging, schedule, subnet, traverse, nextState101, binomialMeanHistogram, stationary } from "../lib/demo-logic.ts";
+import { erlangB, priceIndices, pipelineDelay, crcSteps, aloha, windowEfficiency, lebesgueLower, riemannMid, tailMass, bubbleSteps, factorialStack, fiboCalls, arrayFactor, dijkstra, friisDbm, paging, schedule, subnet, traverse, nextState101, binomialMeanHistogram, stationary, classerInfraction } from "../lib/demo-logic.ts";
 
 const refs = [0,0,0,1,0,3,1,0,1,5,0,1,4,0,1,0,3,1,0,6,6,0,0]; // TD 4 SO
 assert.equal(paging(refs, 3, "FIFO").at(-1).faults, 10);
@@ -36,6 +36,10 @@ assert.ok(Math.abs(friisDbm(30, 0, 0, 1, 1000) - (30 - 92.45)) < 0.01);
 assert.ok(Math.abs(binomialMeanHistogram(10).reduce((a, b) => a + b.p, 0) - 1) < 1e-9);
 const pi = stationary([[0.9, 0.1], [0.5, 0.5]]);
 assert.ok(Math.abs(pi[0] - 5 / 6) < 1e-9);
+assert.equal(classerInfraction(15), "contravention");
+assert.equal(classerInfraction(16), "délit");
+assert.equal(classerInfraction(5 * 365), "délit"); // exactement 5 ans : pas encore un crime
+assert.equal(classerInfraction(5 * 365 + 1), "crime");
 console.log("Logique des animations : OK");
 
 assert.deepEqual(bubbleSteps([5, 2, 1, 10, 5]).at(-1).values, [1, 2, 5, 5, 10]);

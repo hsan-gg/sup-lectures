@@ -1,27 +1,52 @@
 export const metadata = {
   title: "Résumé du chapitre 6 — Fichiers",
-  description: "Texte contre typé, modes, mise à jour. Méthodes, pièges et quiz.",
+  description: "Texte contre typé, modes, mise à jour. Formules, méthodes et pièges.",
 };
 
 # Résumé du chapitre 6 — Fichiers
 
 <p className="sub">Texte contre typé, modes, mise à jour.</p>
 
+<h2 id="formules">À retenir</h2>
+
+- Un fichier conserve les données entre deux exécutions (la mémoire centrale est volatile).
+
+<TableWrap>
+<table>
+<thead>
+<tr><th></th><th>Texte</th><th>Typé (binaire)</th></tr>
+</thead>
+<tbody>
+<tr><td>Contenu</td><td>caractères en lignes</td><td>blocs de même type</td></tr>
+<tr><td>Accès</td><td>séquentiel</td><td>séquentiel et direct</td></tr>
+<tr><td>Déclaration</td><td>`f : texte`</td><td>`Type F = Fichier de enregistrement`</td></tr>
+<tr><td>Modes</td><td>`"r"`, `"w"` (écrase), `"a"` (ajout)</td><td>`"rb"`, `"rb+"`, `"wb"`, `"ab"`</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+- Texte : `Ecrire` sans saut de ligne, `Ecrire_nl` avec ; `Lire`, `Lire_nl` ; `Fin_fichier(f)` à tester avant chaque lecture ; `Fermer(f)`. `"r"` et `"rb"` sur un fichier inexistant : erreur ; `"w"`, `"wb"`, `"ab"` le créent.
+- Typé : la tête est la position du prochain bloc (première position $0$) ; `Taille_fichier(f)` $=$ nombre de blocs ; `Positionner(f, p)` avec $p\in[0,\text{Taille}-1]$ ; `Lire` et `Ecrire` avancent la tête de $1$.
+
+$$\text{octet de début du bloc } p = p\times t\qquad (t=24 \text{ octets, illustratif} : p=2\to48,\ p=100\to2400)$$
+
 <h2 id="methodes">Méthodes</h2>
 
 1. Texte : `r`, `w` (écrase), `a` (ajoute) ; typé : `rb`, `rb+`, `wb`, `ab`.
 2. Parcours : `tant que non Fin_fichier`.
-3. Mise à jour : `Positionner(p)`, `Lire`, modifier, `Positionner(p)`, `Écrire`.
-4. Passer le fichier par adresse ; fermer là où on l'a ouvert.
+3. Mise à jour du bloc $p$ : `Positionner(p)`, `Lire`, modifier, `Positionner(p)`, `Écrire`, `Fermer`.
+4. Passer le fichier par adresse (`@f`) ; fermer là où on l'a ouvert.
 
 <FichierDemo />
 
 <h2 id="pieges">Pièges à éviter</h2>
 
 - `w` détruit les données existantes.
-- Oublier le second `Positionner` : on écrase le bloc suivant.
-- Oublier `Fermer`.
+- Oublier le second `Positionner` : la lecture a avancé la tête, on écrase le bloc $p+1$.
+- Oublier `Fermer` : l'enregistrement n'est pas garanti.
 
-<h2 id="quiz">Quiz interactif</h2>
+<Piege>
 
-<Quiz id="al6" />
+La fonction `lettres` du cours ne compte pas les lettres accentuées (test sur `A`-`Z`, `a`-`z`) ; les tailles de $20$ et $4$ octets de l'exemple sont illustratives (l'alignement mémoire peut les augmenter).
+
+</Piege>

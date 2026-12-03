@@ -13,14 +13,15 @@ export const metadata = {
 - Initialiser : `p ← Nil`, `p ← @a` ou `Allouer(p)` ; sinon pointeur pendant. `p^` désigne la valeur pointée.
 - Mémoire : text (code), data (globales, statiques), pile (locales, paramètres), tas (variables allouées, à libérer par `Libérer`).
 - `Allouer` n'initialise pas la valeur ; après `Libérer(p)`, mettre `p ← Nil`.
-- `p + k` avance de $k$ éléments ; `T[i]` correspond au contenu à l'adresse `T + i`.
+- `p + k` avance de $k$ éléments (de $k \times$ la taille du type) ; un tableau est un pointeur constant : avec des indices à partir de $1$, `T[i]` est `(T+i-1)^`.
+- Arithmétique permise : pointeur $\pm$ entier (un pointeur), pointeur $-$ pointeur du même type (un entier). Champs d'un enregistrement pointé : `p^.nom` ou `p→nom`.
 
 <h2 id="methodes">Méthodes</h2>
 
 1. `Nil` à l'initialisation ; `@x` pour l'adresse ; `p^` pour la valeur pointée.
 2. `Allouer` crée dans le tas, `Libérer` rend la zone.
 3. Pile : variables locales ; tas : variables dynamiques ; data : globales ; text : code.
-4. Arithmétique : $p+k$ avance de $k$ éléments.
+4. Arithmétique : $p+k$ avance de $k$ éléments ; parcourir un tableau avec `Pour p de T à T+n-1` (l'indice est `p - T + 1`).
 
 {/* anim:debut */}
 
@@ -33,7 +34,8 @@ export const metadata = {
 - Pointeur non initialisé (pendant).
 - Oublier `Libérer` : fuite.
 - Confondre `Nil` et libérer.
-- Utiliser une zone après `Libérer`.
+- Utiliser une zone après `Libérer`, libérer deux fois, libérer un pointeur `Nil` ou une variable nommée (interdits par le cours).
+- Écrire `(T+i)^` pour `T[i]` quand les indices commencent à $1$ : décalage d'une case.
 
 <h2 id="ressources">Pour aller plus loin</h2>
 
@@ -46,8 +48,4 @@ export const metadata = {
 <Ressource type="simulation" href="https://pythontutor.com/c.html" titre="Python Tutor, visualiseur C">Voir les pointeurs en mémoire.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="al7" />
 

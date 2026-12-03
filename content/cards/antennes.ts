@@ -16,6 +16,9 @@ export const antennesCards: Record<string, CardDeck> = {
       { front: r`$-10$ dB de réflexion`, back: r`$|\Gamma|^2=0{,}1$ : $10\ \%$ réfléchi, ROS $1{,}92$` },
       { front: r`Surface effective`, back: r`$A_e=\frac{\lambda^2}{4\pi}G$ ; ouverture circulaire : $\eta_a\pi d^2/4$` },
       { front: r`Perte de polarisation`, back: r`$\text{PLF}=|\hat\rho_w\cdot\hat\rho_a|^2$` },
+      { front: r`Quand y a-t-il rayonnement ?`, back: r`Charges accélérées : discontinuité (coude, extrémité, ligne ouverte) ou oscillation ; courant continu rectiligne : aucun rayonnement` },
+      { front: r`Zones du doublet de Hertz`, back: r`$kr\ll1$ : réactif ($E\propto1/r^3$, quadrature) ; $kr\gg1$ : onde TEM en $1/r$, $E/H=120\pi$ ; frontière $r=\lambda/2\pi$` },
+      { front: r`Gain par la méthode des trois antennes`, back: r`$s_{ij}=G_i+G_j=10\log\frac{P_r}{P_t}+L_p$ ; $G_1=\frac{s_{12}+s_{13}-s_{23}}{2}$` },
     ],
   },
   an2: {
@@ -31,6 +34,8 @@ export const antennesCards: Record<string, CardDeck> = {
       { front: r`Résonance`, back: r`Annuler $X_{in}$ par un élément en série (condensateur si $X>0$)` },
       { front: r`Ligne quart d'onde`, back: r`$Z_t=\sqrt{Z_0R}$` },
       { front: r`Puissance rayonnée`, back: r`$P_{ray}=\frac12R_rI_0^2$ (crête) ou $R_rI_{eff}^2$` },
+      { front: r`Dipôle de longueur $\ell$`, back: r`$E_\theta=j\frac{60I_0}{r}e^{-jkr}\frac{\cos(\frac{k\ell}{2}\cos\theta)-\cos\frac{k\ell}{2}}{\sin\theta}$ ; $\ell=\lambda$ : anti-résonance` },
+      { front: r`Alimentation décentrée du demi-onde`, back: r`$R'=73/\cos^2(2\pi z/\lambda)$ : la résistance croît quand on s'éloigne du centre` },
     ],
   },
   an3: {
@@ -46,6 +51,8 @@ export const antennesCards: Record<string, CardDeck> = {
       { front: r`Multiplication des diagrammes`, back: r`Champ $=$ élément $\times$ facteur de réseau` },
       { front: r`Gain d'un réseau`, back: r`$G=NG_e$ ; $N$ isotropes espacés de $\lambda/2$ : $D=N$` },
       { front: r`$N_{min}$ pour $10^{\circ}$, $d=\lambda/2$`, back: r`$11$ sources, longueur $(N-1)\lambda/2=15$ cm à $10$ GHz` },
+      { front: r`Lobes de réseau`, back: r`Évités si $d<\frac{\lambda}{1+|\cos\theta_0|}$ : $\lambda$ en transversal, $\lambda/2$ en longitudinal` },
+      { front: r`Antenne intelligente`, back: r`Beamforming : réseau commuté (faisceaux fixes, simple) ou adaptatif (zéros vers les brouilleurs, complexe)` },
     ],
   },
   an4: {
@@ -61,6 +68,11 @@ export const antennesCards: Record<string, CardDeck> = {
       { front: r`dBi et dBd`, back: r`$G_{dBi}=G_{dBd}+2{,}15$` },
       { front: r`Marge de liaison`, back: r`$P_r-$ sensibilité ; positive : lien maintenu` },
       { front: r`Distance doublée`, back: r`$-6$ dB en espace libre` },
+      { front: r`Ouverture uniforme`, back: r`$G_{max}=4\pi A/\lambda^2$ ; rectangle : $\Delta\theta_{3dB}\approx50{,}8^{\circ}\lambda/W$ ; disque : $G=(\pi D/\lambda)^2$, $59^{\circ}\lambda/D$` },
+      { front: r`Parabole réelle`, back: r`$G_r\approx0{,}6(\pi D/\lambda)^2\approx27000/\theta_{r3dB}^2$ ($\theta$ en degrés)` },
+      { front: r`Bruit à $290$ K`, back: r`$P_N=-174\ \text{dBm/Hz}+10\log B$` },
+      { front: r`Température du système`, back: r`$T=T_A/L_F+(1-1/L_F)T_F+T_R$ avec $T_R=(F_R-1)T_0$ ; facteur de mérite $G_r/T$ en dB/K` },
+      { front: r`Modèle de Hata : pente en distance`, back: r`Urbain : $44{,}9-6{,}55\log h_b$ dB par décade ($35{,}2$ dB pour $h_b=30$ m), contre $20$ dB par décade en espace libre` },
     ],
   },
 };

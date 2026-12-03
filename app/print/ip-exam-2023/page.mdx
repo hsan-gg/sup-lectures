@@ -1,0 +1,23 @@
+export const metadata = {
+  title: "Examen du 3 janvier 2023 — corrigé",
+  description: "Trame Ethernet/IEEE 802.3 et bourrage, plan VLSM de 194.168.20.0/22, table de routage, ping et tables ARP et MAC.",
+};
+
+
+# Examen du 3 janvier 2023 — corrigé
+
+<p className="sub">Réseaux LAN et IP, 1 h 30, sans documents : trame Ethernet/IEEE 802.3 (4 points), VLSM (9 points), routage, ARP et commutation (7 points). Énoncé et corrigé dans le même fichier du Drive.</p>
+
+<SolTools />
+
+## Ce qu'il faut savoir faire
+
+- <b>Exercice 1 :</b> trame `08 00 5A C9 28 55 | 00 60 3E 00 20 AF | 00 19 | …` : destination `08:00:5A:C9:28:55` (IBM), source `00:60:3E:00:20:AF` (Cisco), longueur $\texttt{0019}=25\le1500$ : trame <b>IEEE 802.3</b> ; $25<46$ octets, donc $21$ octets de bourrage. Différence Ethernet II / 802.3 : champ Type ($\ge1536$) contre champ longueur ($\le1500$, avec LLC).
+- <b>Exercice 2 :</b> $194.168.20.0/22$ pour $5$ LAN et $4$ WAN, soit $9$ sous-réseaux. Plan (recalculé) : LAN 2 ($400$) $194.168.20.0/23$, LAN 4 ($200$) $194.168.22.0/24$, LAN 1 ($100$) $194.168.23.0/25$, LAN 3 ($50$) $194.168.23.128/26$, LAN 5 ($30$) $194.168.23.192/27$, WAN $194.168.23.224/30$, $.228/30$, $.232/30$, $.236/30$. Interfaces : première adresse de chaque LAN pour le routeur, puis les deux adresses de chaque $/30$.
+- <b>Exercice 3 :</b> $10.5.0.0/23$ contient $10.5.0.1$ et la passerelle $10.5.1.253$ ; A1 joint A2 directement mais pas B1 ($10.5.2.0/24$) ni Internet : il manque la route par défaut $0.0.0.0/0$ via $10.5.1.253$. Pour le ping A1 $\to$ B2 : ARP de la passerelle, echo request vers R1, ARP de B2 par R1, echo request vers B2, echo reply retour ; tables MAC : SW1 `aa:aa:aa:11:11:11` (Fa0/1) et `cc:cc:cc:11:11:11` (Fa0/3), SW2 `cc:cc:cc:22:22:22` (Fa0/3) et `bb:bb:bb:22:22:22` (Fa0/2) ; ARP de A1 : une entrée (la passerelle), de B2 : une entrée (G0/1), de R1 : A1 et B2.
+
+<Piege>
+
+Dans le corrigé de la question 1b, la phrase parle de « B2 » alors que la question concerne B1 : les deux sont dans le réseau distant $10.5.2.0/24$, la conclusion est identique. Les tables MAC ne contiennent pas A2 ni B1, qui n'ont envoyé aucune trame.
+
+</Piege>

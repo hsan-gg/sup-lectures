@@ -1,16 +1,27 @@
 export const metadata = {
   title: "Résumé du chapitre 2 — La chaîne de transmission numérique",
-  description: "Méthodes, pièges et quiz : la chaîne de transmission numérique.",
+  description: "Formules, méthodes et pièges : la chaîne de transmission numérique.",
 };
 
 # Résumé du chapitre 2 — La chaîne de transmission numérique
 
+<h2 id="formules">À retenir</h2>
+
+- Numérisation : échantillonnage (période $T_e$), quantification (crée le bruit de quantification), codage (un mot binaire par niveau). Bandes : téléphonie $300$ à $3400$ Hz, audible $20$ Hz à $20$ kHz.
+- Codage source : supprimer la redondance (ZIP, JPEG, MP3). Codage canal : en ajouter pour détecter ou corriger. Parité paire : bit à 1 si le nombre de 1 est impair ; deux inversions passent inaperçues. CRC : reste d'une division polynomiale.
+- Modes : série synchrone (horloge commune), asynchrone (Start et Stop), parallèle (courtes distances) ; simplex, half-duplex, full-duplex.
+- Modulation : ASK (amplitude, sensible aux parasites), FSK (fréquence), PSK (phase), QAM (amplitude et phase). Bande de base : moins de $5$ km.
+- Multiplexage : FDM, TDM, WDM/DWDM ; accès FDMA, TDMA, CDMA ; le GSM combine F et TDMA.
+- Supports : paire torsadée (bruit), coaxial (cher), fibre (très grande bande, immunité électromagnétique), faisceau hertzien (visibilité directe, 2 à 40 GHz), radio (canal variable).
+
+$$F_e>2f_{\max}\qquad R=\frac1\Delta\ \text{(bauds)}\qquad D=R\log_2M\qquad C=W\log_2\Big(1+\frac{P_s}{P_b}\Big)$$
+
 <h2 id="methodes">Méthodes</h2>
 
-1. Débit : $D=R\log_2M$.
+1. Débit : $D=R\log_2M$ ; quatre phases : $n=2$ ; huit amplitudes : $n=3$.
 2. Capacité : convertir le SNR en linéaire ($10^{dB/10}$) avant d'appliquer Shannon.
-3. Échantillonnage : $F_e$ au moins le double de la fréquence maximale.
-4. Débit MIC : fréquence fois bits par échantillon.
+3. Échantillonnage : $F_e$ supérieure au double de la fréquence maximale.
+4. Débit d'une voie numérisée : $F_e$ fois le nombre de bits par échantillon (déduit des étapes de numérisation).
 
 <EchantillonDemo />
 
@@ -18,10 +29,12 @@ export const metadata = {
 
 <h2 id="pieges">Pièges à éviter</h2>
 
-- Confondre bauds et bits par seconde.
+- Confondre bauds (symboles par seconde) et bits par seconde.
 - Mettre le SNR en dB dans la formule de Shannon.
-- Confondre codage source et codage canal.
+- Confondre codage source (retirer la redondance) et codage canal (en ajouter).
 
-<h2 id="quiz">Quiz interactif</h2>
+<Piege>
 
-<Quiz id="dg2" />
+La condition de Shannon s'écrit souvent $F_e\ge2f_{\max}$. Pour une reconstruction sans perte, l'inégalité est stricte dans le cas général : à $F_e=2f_{\max}$, une sinusoïde échantillonnée à ses zéros est perdue.
+
+</Piege>

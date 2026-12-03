@@ -13,6 +13,10 @@ export const metadata = {
 - Modifier une variable de l'appelant : passer son adresse ; modifier un pointeur : passer un pointeur sur pointeur.
 - `t[i]` équivaut à `*(t + i)` ; `q + 2` avance de `2 * sizeof(*q)` octets.
 - `malloc(n)` (non initialisé), `calloc(k, taille)` (mis à zéro), `realloc(p, n)` (via un pointeur temporaire), `free(p)`.
+- Swap : par valeur, il échange des copies ; par adresse (`swap(&a, &b)`), il modifie l'appelant.
+- Pointeur sur pointeur : avec `pp = &p` et `p = &x`, `*pp` vaut `p` et `**pp` vaut `x`.
+- Tableau passé à une fonction : `int t[]` et `int *t` sont équivalents ; la fonction modifie le tableau de l'appelant.
+- Tas : `malloc(n * sizeof(type))` ; `realloc` conserve les anciennes valeurs, les nouvelles cases sont indéterminées ; `free` du dernier pointeur rend tout le bloc ($20$ `int` : $80$ octets).
 - Règle : chaque `malloc` a exactement un `free`, et on teste le retour de `malloc`.
 
 <h2 id="methodes">Méthodes</h2>
@@ -30,6 +34,7 @@ export const metadata = {
 
 <h2 id="pieges">Pièges à éviter</h2>
 
+- `char *p = &val;` avec `int val` : types incompatibles ; `int *p; *p = 4;` : déréférencement avant initialisation ; `p = 4;` : pointe sur l'adresse $4$.
 - Fuite : un `malloc` sans `free`.
 - Double `free` ou usage après `free` (mettre `p = NULL`).
 - Oublier le `+1` du `'\0'` dans `malloc(len + 1)`.
@@ -48,8 +53,4 @@ export const metadata = {
 <Ressource type="article" href="https://clang.llvm.org/docs/AddressSanitizer.html" titre="AddressSanitizer (Clang)">Détecter débordements et usages après libération.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="c3" />
 

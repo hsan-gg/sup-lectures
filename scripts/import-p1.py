@@ -21,7 +21,6 @@ ROOT = Path(__file__).resolve().parent.parent
 SUBJECTS = {
     "Mathématiques pour les TIC": ("maths-tic", "Mathématiques pour les TIC", "∫"),
     "Probabilités et processus aléatoires": ("proba-p1", "Probabilités et processus", "🎯"),
-    "Circuits et Systèmes Numériques": ("circuits-p1", "Circuits et systèmes", "🔋"),
     "Hyperfréquences": ("hf", "Hyperfréquences", "〰️"),
     "Architectures et Fonctions des Réseaux de Télécommunication": ("reseaux", "Architectures des réseaux", "🛰️"),
     "Introduction aux Technologies du monde digital": ("telecom", "Introduction au monde digital", "📶"),

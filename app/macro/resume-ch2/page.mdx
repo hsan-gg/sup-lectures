@@ -1,15 +1,27 @@
 export const metadata = {
   title: "Résumé du chapitre 2 — Agrégats économiques : le PIB et ses limites",
-  description: "Méthodes, pièges et quiz : agrégats économiques : le pib et ses limites.",
+  description: "Formules, méthodes et pièges : agrégats économiques, le PIB et ses limites.",
 };
 
 # Résumé du chapitre 2 — Agrégats économiques : le PIB et ses limites
 
+<h2 id="formules">À retenir</h2>
+
+- PIB : valeur de marché des biens et services <b>finaux</b> produits <b>dans un pays</b> sur une période (notion territoriale). Trois méthodes, un même résultat : production, dépense, revenus.
+
+$$PIB=\sum VA\ (VA=\text{production}-CI)\qquad PIB=C+I+G+X-M\qquad PIB=\text{salaires}+\text{intérêts}+\text{impôts indirects}+\text{profits}$$
+
+$$\text{Déflateur}_t=\frac{PIB\ nominal_t}{PIB\ \text{réel}_t}\qquad g_{0/1}=\frac{Y_1-Y_0}{Y_0}\qquad TCAM=\Big(\frac{Y_f}{Y_i}\Big)^{1/n}-1$$
+
+- Nominal : prix courants ; réel : prix d'une année de base ($Y$ réel). PIB par tête $=$ PIB réel $/$ population.
+- PNB : production des nationaux (sur le territoire ou à l'étranger). $RNDB=PNB+$ transferts courants extérieurs nets. Revenu national $=PNB-$ impôts sur la production et les importations $+$ subventions. $ENB=RNDB-CF$.
+- Limites du PIB : ignore production domestique, bénévole, activités illégales, inégalités ; compte les dépenses « négatives » ; ne déduit pas la pollution. Économie noire : illégale ; grise : légale mais partiellement dissimulée. IDH ($0$ à $1$) : espérance de vie, éducation, revenu par habitant.
+
 <h2 id="methodes">Méthodes</h2>
 
-1. Valeur ajoutée : production moins consommations intermédiaires.
-2. Valeur réelle : quantité de l'année fois prix de l'année de base.
-3. Enchaîner PNB, RNDB, ENB.
+1. Valeur ajoutée : production moins consommations intermédiaires. Exemple du cours : $VA=100+(210-100)=210$ ; revenus $150+60=210$ ; produit final $210$ ; additionner $310$ compte l'acier deux fois.
+2. Valeur réelle : quantité de l'année fois prix de l'année de base (huile d'olive : $17{,}6\times220=3872$ en 2023, croissance réelle $+1{,}38\ \%$ ; 2024 : $-4{,}55\ \%$ ; 2025 : $+61{,}90\ \%$ alors que le nominal chute).
+3. Enchaîner PNB, RNDB, revenu national, ENB : $7+1{,}5-0{,}3=8{,}2$ ; revenu national $7-1+0{,}2=6{,}2$ ; $ENB=8{,}2-6=2{,}2$.
 4. TCAM : racine $n$-ième du rapport, moins 1.
 
 <PibDemo />
@@ -18,9 +30,11 @@ export const metadata = {
 
 - Additionner les biens intermédiaires et finaux.
 - Confondre territoire (PIB) et nationalité (PNB).
-- Calculer la croissance sur le nominal.
+- Calculer la croissance sur le nominal : seul le réel retire l'inflation.
 - Faire la moyenne arithmétique des taux pour le TCAM.
 
-<h2 id="quiz">Quiz interactif</h2>
+<Piege>
 
-<Quiz id="ec2" />
+Le support écrit que l'activité est en récession quand « le taux de croissance diminue ». Un taux qui baisse en restant positif est un ralentissement ; la récession correspond à un PIB réel qui recule (croissance négative).
+
+</Piege>

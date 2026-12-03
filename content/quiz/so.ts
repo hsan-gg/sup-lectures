@@ -50,7 +50,7 @@ export const soQuiz: Record<string, QuizData> = {
       },
       {
         kind: "application",
-        q: r`Évaluation postfixée de $\texttt{5 6 2 + ×}$ (pile) : le résultat est :`,
+        q: r`Évaluation postfixée de $\texttt{5 6 2 +}\ \times$ (pile) : le résultat est :`,
         choices: [r`$17$`, r`$40$`, r`$60$`, r`$13$`],
         answer: 1,
         explain: r`$6+2=8$ puis $5\times8=40$.`,
@@ -147,7 +147,7 @@ export const soQuiz: Record<string, QuizData> = {
       {
         kind: "rappel",
         q: r`Temps de séjour d'un processus :`,
-        choices: [r`$t_{fin}-t_{début}$`, r`$t_{fin}-t_{arrivée}$`, r`$t_{début}-t_{arrivée}$`, r`durée de sa rafale`],
+        choices: [r`$t_{\text{fin}}-t_{\text{début}}$`, r`$t_{\text{fin}}-t_{\text{arrivée}}$`, r`$t_{\text{début}}-t_{\text{arrivée}}$`, r`durée de sa rafale`],
         answer: 1,
         explain: r`Temps passé dans le système.`,
       },
@@ -207,6 +207,13 @@ export const soQuiz: Record<string, QuizData> = {
         explain: r`Le SE doit charger la page depuis le disque.`,
       },
       {
+        kind: "compréhension",
+        q: r`Quelle étape place les modules objets les uns derrière les autres et calcule la carte d'implantation ?`,
+        choices: [r`la compilation`, r`l'édition de liens`, r`le chargement en mémoire`, r`la traduction par la MMU`],
+        answer: 1,
+        explain: r`Le compilateur produit des modules dont les adresses commencent chacune à $0$ ; l'éditeur de liens les met bout à bout (exécutable relogeable, adresses à partir de $0$) ; le chargeur ajoute ensuite l'adresse d'implantation mémoire $A_0$.`,
+      },
+      {
         kind: "rappel",
         q: r`Quelle stratégie évince la page la moins récemment utilisée ?`,
         choices: [r`FIFO`, r`LRU`, r`OPT`, r`aucune`],
@@ -248,6 +255,14 @@ export const soQuiz: Record<string, QuizData> = {
         answer: 2,
         explain: r`$2\times1024+240$.`,
         diagnostics: [r`Oubli du cadre : la page est en cadre $2$.`, r`Il manque le déplacement $240$.`, r``, r`Mauvais facteur : le cadre se multiplie par la taille de page.`],
+      },
+      {
+        kind: "charnière",
+        q: r`Trois modules $A$, $B$, $C$ de $1200$, $800$ et $500$ octets sont liés dans cet ordre, puis chargés à partir de l'adresse $40\,000$. Adresse physique de l'octet $100$ du module $C$ ?`,
+        choices: [r`$42\,100$`, r`$40\,100$`, r`$41\,300$`, r`$2100$`],
+        answer: 0,
+        explain: r`Carte d'implantation : $C$ commence à $1200+800=2000$, donc l'adresse logique est $2100$ ; on ajoute $A_0=40\,000$ : $42\,100$.`,
+        diagnostics: [r``, r`Tu as ajouté $A_0$ à l'adresse locale $100$ : la carte d'implantation ($0$, $1200$, $2000$) est oubliée.`, r`Tu n'as compté que la taille du premier module : $C$ est derrière $A$ et $B$ ($1200+800=2000$).`, r`C'est l'adresse logique (calculée à partir de $0$) : il reste à ajouter $A_0=40\,000$.`],
       },
     ],
   },

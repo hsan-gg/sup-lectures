@@ -43,6 +43,132 @@ scanf("%f", &x);                 /* & : on donne l'adresse de x à scanf */
 printf("Le double de %f est %f.", x, 2 * x);
 ```
 
+<h3 id="types">Types de données</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Mot-clé</th>
+<th>Octets (support)</th>
+<th>Intervalle (support)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>caractère</td><td>`char`</td><td>$1$</td><td>$-128$ à $127$</td></tr>
+<tr><td>entier court</td><td>`short`</td><td>$2$</td><td>$-32\,768$ à $32\,767$</td></tr>
+<tr><td>entier</td><td>`int`</td><td>$4$</td><td>$-2\,147\,483\,648$ à $2\,147\,483\,647$</td></tr>
+<tr><td>entier long</td><td>`long`</td><td>$4$</td><td>$-2\,147\,483\,648$ à $2\,147\,483\,647$</td></tr>
+<tr><td>caractère non signé</td><td>`unsigned char`</td><td>$1$</td><td>$0$ à $255$</td></tr>
+<tr><td>entier court non signé</td><td>`unsigned short`</td><td>$2$</td><td>$0$ à $65\,535$</td></tr>
+<tr><td>entier non signé</td><td>`unsigned int`</td><td>$4$</td><td>$0$ à $4\,294\,967\,295$</td></tr>
+<tr><td>entier long non signé</td><td>`unsigned long`</td><td>$4$</td><td>$0$ à $4\,294\,967\,295$</td></tr>
+<tr><td>simple précision</td><td>`float`</td><td>$4$</td><td>$1{,}2\cdot10^{-38}$ à $3{,}4\cdot10^{38}$ (environ $7$ chiffres)</td></tr>
+<tr><td>double précision</td><td>`double`</td><td>$8$</td><td>$2{,}2\cdot10^{-308}$ à $1{,}8\cdot10^{308}$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Piege>
+
+Le tableau du support donne `long` sur $4$ octets (compilateur Windows) et imprime $2\,147\,438\,647$ au lieu de $2\,147\,483\,647$ (chiffres permutés). Sur Linux $64$ bits, `long` occupe $8$ octets : `sizeof` et `<limits.h>` donnent les vraies valeurs de la machine. `char` est signé ici ($-128$ à $127$) ; ce n'est pas imposé par le langage (hors support).
+
+</Piege>
+
+```c
+#include <stdio.h>
+#include <limits.h>
+#include <float.h>
+
+int main(void) {
+    /* tailles et intervalles : dependent de l'implementation */
+    printf("char      %zu octet(s) : %d a %d\n", sizeof(char), CHAR_MIN, CHAR_MAX);
+    printf("short     %zu octet(s) : %d a %d\n", sizeof(short), SHRT_MIN, SHRT_MAX);
+    printf("int       %zu octet(s) : %d a %d\n", sizeof(int), INT_MIN, INT_MAX);
+    printf("long      %zu octet(s) : %ld a %ld\n", sizeof(long), LONG_MIN, LONG_MAX);
+    printf("uchar     %zu octet(s) : 0 a %u\n", sizeof(unsigned char), (unsigned)UCHAR_MAX);
+    printf("ushort    %zu octet(s) : 0 a %u\n", sizeof(unsigned short), (unsigned)USHRT_MAX);
+    printf("uint      %zu octet(s) : 0 a %u\n", sizeof(unsigned int), UINT_MAX);
+    printf("ulong     %zu octet(s) : 0 a %lu\n", sizeof(unsigned long), ULONG_MAX);
+    printf("float     %zu octet(s) : %e a %e\n", sizeof(float), FLT_MIN, FLT_MAX);
+    printf("double    %zu octet(s) : %e a %e\n", sizeof(double), DBL_MIN, DBL_MAX);
+
+    /* specificateurs de format */
+    short s = -5;
+    unsigned u = 42;
+    long l = 123456789L;
+    unsigned long ul = 4000000000UL;
+    float f = 3.5f;
+    double d = 2.25;
+    char c = 'A';
+    printf("%hd %u %ld %lu\n", s, u, l, ul);
+    printf("%x %o\n", 255u, 8u);
+    printf("%f %lf\n", f, d);
+    printf("%c %s\n", c, "mot");
+
+    /* ordre des operations */
+    int a = 2 + 3 * 4;        /* * avant + */
+    int b = 20 / 4 % 3;       /* gauche a droite : (20/4) % 3 */
+    int x, y, z;
+    x = y = z = 7;            /* droite a gauche */
+    int n = -3 * 2;
+    printf("a = %d, b = %d, x = %d y = %d z = %d, n = %d\n", a, b, x, y, z, n);
+    int i = 5;
+    int j = i++;
+    int k = ++i;
+    printf("j = %d, k = %d, i = %d\n", j, k, i);
+    return 0;
+}
+```
+
+Sortie sur la machine de test (`gcc -std=c11 -Wall -Wextra -fsanitize=address,undefined`, sans avertissement) :
+
+```text
+char      1 octet(s) : -128 a 127
+short     2 octet(s) : -32768 a 32767
+int       4 octet(s) : -2147483648 a 2147483647
+long      8 octet(s) : -9223372036854775808 a 9223372036854775807
+uchar     1 octet(s) : 0 a 255
+ushort    2 octet(s) : 0 a 65535
+uint      4 octet(s) : 0 a 4294967295
+ulong     8 octet(s) : 0 a 18446744073709551615
+float     4 octet(s) : 1.175494e-38 a 3.402823e+38
+double    8 octet(s) : 2.225074e-308 a 1.797693e+308
+-5 42 123456789 4000000000
+ff 10
+3.500000 2.250000
+A mot
+a = 14, b = 2, x = 7 y = 7 z = 7, n = -6
+j = 5, k = 7, i = 7
+```
+
+<h3 id="formats">Spécificateurs de format</h3>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Spécificateur</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>entier signé (`short`, `int`)</td><td>`%d` (le support écrit « `%d` or `%I` » ; c'est `%i` en minuscule)</td></tr>
+<tr><td>entier non signé</td><td>`%u`</td></tr>
+<tr><td>`long` signé / non signé</td><td>`%ld` / `%lu`</td></tr>
+<tr><td>hexadécimal / octal non signé</td><td>`%x` / `%o`</td></tr>
+<tr><td>`float` / `double`</td><td>`%f` / `%lf`</td></tr>
+<tr><td>caractère</td><td>`%c`</td></tr>
+<tr><td>chaîne</td><td>`%s`</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Précision (hors support) : pour `printf`, `%f` convient aussi à un `double` (le `float` est promu) ; pour `scanf`, il faut `%f` pour un `float` et `%lf` pour un `double`.
+
+<h3 id="operateurs">Opérateurs</h3>
+
 <TableWrap>
 <table>
 <thead>
@@ -62,6 +188,26 @@ printf("Le double de %f est %f.", x, 2 * x);
 </table>
 </TableWrap>
 
+<b>Ordre des opérations</b> (du plus prioritaire au moins prioritaire, tableau du support) :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Opérateurs</th>
+<th>Sens d'évaluation</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>`+`, `-` (signe)</td><td>de droite à gauche</td></tr>
+<tr><td>`*`, `/`, `%`</td><td>de gauche à droite</td></tr>
+<tr><td>`+`, `-`</td><td>de gauche à droite</td></tr>
+<tr><td>`=`, `+=`, `-=`, `*=`, `/=`, `%=`</td><td>de droite à gauche</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+Ainsi `2 + 3 * 4` vaut $14$, `20 / 4 % 3` vaut $(20/4)\bmod 3=2$, `-3 * 2` vaut $-6$ et `x = y = z = 7` affecte $7$ à `z`, puis à `y`, puis à `x` (exemple vérifié dans le programme de la section Types). Pour `y = x++` (`x` vaut $5$) : `y` reçoit $5$ puis `x` vaut $6$ ; pour `y = ++x` : `x` devient $6$ puis `y` reçoit $6$.
 
 Exemple de la diapositive sur les opérateurs bit à bit ($a=5=00000101_2$, $b=9=00001001_2$) :
 
@@ -100,10 +246,63 @@ La diapositive du cours affiche `a = ~a` dans le même `printf` : `~a` vaut $2^{
 
 <h2 id="conditions">4. Conditions et boucles</h2>
 
-- `if (cond) { … } else { … }` ; opérateur ternaire : `signe = x > 0 ? 1 : -1;`.
+- Formes de la conditionnelle (schéma du support) : `if`, `if … else`, `if … else if … else`, `if` imbriqués, opérateur ternaire `(condition) ? vrai : faux` (`signe = x > 0 ? 1 : -1;`), et `switch`.
 - `while (cond) { … }` teste <b>avant</b> le bloc ; `do { … } while (cond);` teste <b>après</b> : le corps s'exécute au moins une fois (différence entre `while (i < 1)` et `while (i > 1)` dans le cours : le premier s'arrête après un tour, le second ne s'arrête jamais puisque `i` ne fait que croître).
 - `for (init; test; mise à jour) { … }`.
 - `goto etiquette;` saute vers `etiquette:` dans la même fonction ; il sert surtout à sortir de plusieurs boucles imbriquées d'un coup (alternative : un drapeau et plusieurs `break`).
+
+<h3 id="selection">Sélection : if / else if, imbrication, switch</h3>
+
+```c
+#include <stdio.h>
+
+/* if / else if / else, imbrique, ternaire, switch */
+const char *mention(int note) {
+    if (note >= 16)
+        return "tres bien";
+    else if (note >= 14)
+        return "bien";
+    else if (note >= 10)
+        return "passable";
+    else
+        return "insuffisant";
+}
+
+int main(void) {
+    int notes[] = {18, 14, 10, 7};
+    for (int i = 0; i < 4; i++)
+        printf("%d : %s\n", notes[i], mention(notes[i]));
+
+    int x = 5;
+    if (x > 0) {
+        if (x % 2 == 0)
+            printf("positif pair\n");
+        else
+            printf("positif impair\n");
+    } else {
+        printf("negatif ou nul\n");
+    }
+
+    for (int jour = 1; jour <= 4; jour++) {
+        switch (jour) {
+        case 1:
+            printf("lundi\n");
+            break;
+        case 2:
+            printf("mardi\n");
+            break;
+        case 3:
+            printf("mercredi\n");
+            /* fall through */
+        default:
+            printf("autre jour\n");
+        }
+    }
+    return 0;
+}
+```
+
+Sortie : `18 : tres bien`, `14 : bien`, `10 : passable`, `7 : insuffisant`, `positif impair`, puis `lundi`, `mardi`, `mercredi`, `autre jour` (même cas : pas de `break`, on tombe dans `default`), `autre jour`. Dans un `switch`, chaque `case` se termine par `break` sauf volonté de continuer sur le cas suivant.
 
 <h3 id="factoriel">Exercice du cours : factoriel de N</h3>
 

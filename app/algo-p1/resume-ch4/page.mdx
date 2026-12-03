@@ -1,17 +1,29 @@
 export const metadata = {
   title: "Résumé du chapitre 4 — Récursivité",
-  description: "Cas de base, progression, pile. Méthodes, pièges et quiz.",
+  description: "Cas de base, progression, pile. Formules, méthodes et pièges.",
 };
 
 # Résumé du chapitre 4 — Récursivité
 
 <p className="sub">Cas de base, progression, pile.</p>
 
+<h2 id="formules">À retenir</h2>
+
+- Récursif : le module s'appelle lui-même. Trois éléments : cas de base, cas récursif sur un problème plus petit, progression vers le cas de base. Le point terminal peut être caché (`Saisie(@N)` ne fait rien quand $2\le N\le100$).
+- Pile LIFO : un cadre par appel ; `Fact(5)` dépile $1,1,2,6,24,120$.
+- Types : directe (`Parite(N-2)`), indirecte ou croisée (`Pair`, `Impair`), multiple (Fibonacci), imbriquée (Ackermann).
+- Itération : rapide, mémoire constante, code plus long ; boucle infinie = CPU à 100 %. Récursivité : plus lente, mémoire proportionnelle à la profondeur, code court et plus facile à prouver ; récursion infinie = débordement de pile.
+
+$$\text{Fact}(n)=\begin{cases}1&n=0\\ n\,\text{Fact}(n-1)&\text{sinon}\end{cases}\qquad U_1=0,\ U_2=1,\ U_n=U_{n-1}+U_{n-2}$$
+
+$$\text{Appels de fib : } a(n)=1+a(n-1)+a(n-2),\ a(1)=a(2)=1\ \Rightarrow\ 1,1,3,5,9,15,\dots$$
+
 <h2 id="methodes">Méthodes</h2>
 
 1. Écrire d'abord le cas de base, puis l'appel sur un problème plus petit.
 2. Placer l'instruction avant ou après l'appel selon l'ordre voulu (saisie, affichage inverse).
-3. Tracer la pile sur un petit exemple (`Fact(3)`, `fib(4)`).
+3. Tracer la pile sur un petit exemple (`Fact(3)`, `fib(4)`) ; `fib(5)` fait $9$ appels dont deux fois `fib(3)`.
+4. Somme des $N$ premiers entiers : `N + Somme(N-1)`, ou avec compteur `Somme(N, 1)`.
 
 <PileAppelsDemo />
 
@@ -20,9 +32,6 @@ export const metadata = {
 <h2 id="pieges">Pièges à éviter</h2>
 
 - Oublier le cas de base : débordement de pile.
-- Fibonacci récursif : coût exponentiel.
-- Confondre récursivité croisée (`Pair`, `Impair`) et imbriquée (Ackermann).
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="al4" />
+- Fibonacci récursif : coût exponentiel, préférer l'itératif.
+- Confondre récursivité croisée (`Pair`, `Impair`) et imbriquée (Ackermann : appel dans les paramètres d'un autre).
+- Recourir à la récursivité quand la rapidité est critique.

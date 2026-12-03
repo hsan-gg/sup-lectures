@@ -1,0 +1,185 @@
+export const metadata = {
+  title: "TP0 — Notions de base — corrigé",
+  description: "Atelier de programmation C (INDP1C) : solutions complètes, compilées sans avertissement et exécutées avec AddressSanitizer et UBSan.",
+};
+
+# TP0 — Notions de base — corrigé
+
+<p className="sub">Atelier de programmation C, INDP1C. Chaque programme est un fichier complet, compilé avec `gcc -Wall -Wextra -pedantic` et exécuté avec `-fsanitize=address,undefined` : aucune erreur. Les entrées sont validées (`scanf` et `fopen` testés).</p>
+
+<h2 id="ex1">Exercice 1 — Code ASCII d'un caractère</h2>
+
+Saisir un caractère et afficher son code ASCII en décimal, octal et hexadécimal.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    char c;
+
+    printf("Caractère : ");
+    if (scanf(" %c", &c) != 1) {
+        printf("Saisie invalide.\n");
+        return 1;
+    }
+    /* conversion en unsigned char : pas de valeur négative pour un caractère accentué */
+    printf("'%c' : décimal %d, octal %o, hexadécimal %X\n",
+           c, (unsigned char)c, (unsigned char)c, (unsigned char)c);
+    return 0;
+}
+```
+
+**Essai.** `A` donne 65, 101, 41 ; `e` donne 101, 145, 65.
+
+<h2 id="ex2">Exercice 2 — Quatre opérations</h2>
+
+Saisir deux entiers et afficher somme, différence, produit et quotient.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int a, b;
+
+    printf("Deux entiers : ");
+    if (scanf("%d %d", &a, &b) != 2) {
+        printf("Saisie invalide.\n");
+        return 1;
+    }
+    printf("%d + %d = %d\n", a, b, a + b);
+    printf("%d - %d = %d\n", a, b, a - b);
+    printf("%d * %d = %d\n", a, b, a * b);
+    if (b == 0)
+        printf("Quotient impossible : division par zéro.\n");
+    else
+        printf("%d / %d = %d (reste %d), soit %.4f en réel\n",
+               a, b, a / b, a % b, (double)a / b);
+    return 0;
+}
+```
+
+**Essai.** Le quotient est refusé quand le diviseur vaut 0.
+
+<h2 id="ex3">Exercice 3 — Puissance</h2>
+
+Saisir un réel $x$ et un entier $n$, afficher $x^n$.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    double x, resultat = 1.0;
+    int n;
+
+    printf("x (réel) et n (entier) : ");
+    if (scanf("%lf %d", &x, &n) != 2) {
+        printf("Saisie invalide.\n");
+        return 1;
+    }
+    if (x == 0.0 && n < 0) {
+        printf("0 à une puissance négative n'est pas défini.\n");
+        return 1;
+    }
+    for (int i = 0; i < (n < 0 ? -n : n); i++)
+        resultat *= x;
+    if (n < 0)
+        resultat = 1.0 / resultat;
+    printf("%g ^ %d = %g\n", x, n, resultat);
+    return 0;
+}
+```
+
+**Essai.** $2{,}5^3 = 15{,}625$ ; exposant négatif géré par l'inverse.
+
+<h2 id="ex4">Exercice 4 — Heure en secondes</h2>
+
+Convertir heure/minute/seconde en secondes.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int h, m, s;
+
+    printf("Heure, minute, seconde : ");
+    if (scanf("%d %d %d", &h, &m, &s) != 3 || h < 0 || m < 0 || m > 59 || s < 0 || s > 59) {
+        printf("Saisie invalide.\n");
+        return 1;
+    }
+    printf("%d h %d min %d s = %d secondes\n", h, m, s, h * 3600 + m * 60 + s);
+    return 0;
+}
+```
+
+**Essai.** $1\,\mathrm{h}\,2\,\mathrm{min}\,3\,\mathrm{s} = 3723$ s.
+
+<h2 id="ex5">Exercice 5 — Somme et maximum d'une série</h2>
+
+Lire des entiers positifs jusqu'à 0, ignorer ceux au-dessus de 100, afficher somme et maximum.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    int x, somme = 0, max = 0, nb = 0;
+
+    printf("Entiers positifs (0 pour finir) : ");
+    for (;;) {
+        if (scanf("%d", &x) != 1) {
+            printf("Saisie invalide.\n");
+            return 1;
+        }
+        if (x == 0)
+            break;
+        if (x < 0 || x > 100)   /* entrée négligée */
+            continue;
+        somme += x;
+        if (nb == 0 || x > max)
+            max = x;
+        nb++;
+    }
+    if (nb == 0)
+        printf("Aucune valeur retenue.\n");
+    else
+        printf("%d valeurs retenues : somme = %d, max = %d\n", nb, somme, max);
+    return 0;
+}
+```
+
+**Essai.** Série de l'essai : somme 256, maximum 100.
+
+<h2 id="ex6">Exercice 6 — Entier inversé</h2>
+
+Lire un entier et l'afficher inversé, en construisant l'entier inversé.
+
+```c
+#include <stdio.h>
+
+int main(void)
+{
+    long long n, inverse = 0;
+    int negatif;
+
+    printf("Entier : ");
+    if (scanf("%lld", &n) != 1) {
+        printf("Saisie invalide.\n");
+        return 1;
+    }
+    negatif = n < 0;
+    if (negatif)
+        n = -n;
+    while (n > 0) {
+        inverse = inverse * 10 + n % 10;   /* on ajoute le dernier chiffre à droite */
+        n /= 10;
+    }
+    printf("Inversé : %s%lld\n", negatif ? "-" : "", inverse);
+    return 0;
+}
+```
+
+**Essai.** 4321 donne 1234 ; −21 donne −12.

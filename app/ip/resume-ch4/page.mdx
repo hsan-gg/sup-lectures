@@ -55,10 +55,15 @@ export const metadata = {
 - Cache ARP par équipement, entrées supprimées après inactivité ; le message est transporté directement par la trame Ethernet (sans IP).
 - L'émetteur et la cible apprennent chacun l'adresse de l'autre.
 
+- Message ARP : matériel (`0001` Ethernet), protocole (`0800`), longueurs $6$ et $4$, opération (`0001` requête, `0002` réponse), puis MAC et IP de l'émetteur, MAC (zéros dans la requête) et IP de la cible. Type de trame : `0806`.
+- RARP : fonction inverse (MAC $\to$ IP), requête diffusée, réponse d'un serveur RARP.
+
 ### ICMP
 
 - Contrôle et erreurs ; encapsulé dans IP (protocole $1$) ; signale sans corriger ; pas d'ICMP en réponse à un ICMP d'erreur.
 - `ping` : echo ; `traceroute` : TTL croissant et messages « temps dépassé ».
+- Types : $0$ echo reply, $3$ destination inaccessible, $5$ redirection, $8$ echo request, $11$ temps dépassé, $12$ problème de paramètre. Type $3$ : code $0$ réseau, $1$ machine, $2$ protocole, $3$ port, $4$ fragmentation nécessaire (DF). Type $11$ : code $0$ TTL expiré, $1$ réassemblage. Type $12$ : code $0$ donnée erronée, $1$ option manquante.
+- Un message d'erreur contient l'en-tête IP du datagramme fautif et ses $64$ premiers bits.
 
 <h2 id="methodes">Méthodes</h2>
 
@@ -95,8 +100,4 @@ export const metadata = {
 <Ressource type="article" href="https://www.rfc-editor.org/info/rfc792/" titre="RFC 792, ICMP">Spécification officielle.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="ip4" />
 

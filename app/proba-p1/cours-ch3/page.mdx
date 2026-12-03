@@ -1,0 +1,297 @@
+export const metadata = {
+  title: "Ch. 3 — Vecteurs aléatoires et espérance",
+  description: "Loi conjointe, marginales, conditionnelles, indépendance, somme et changement de variables, espérance, variance, covariance, fonction caractéristique.",
+};
+
+# Chapitre 3 — Vecteurs aléatoires et espérance mathématique
+
+<p className="sub">Probabilités et processus, INDP1, période 1 · d'après le cours de F. Abdelkefi (septembre 2024) et le TD 3 (2026-2027). Les résultats d'examens (DS 2016 à 2025) ont été recalculés ou simulés.</p>
+
+<h2 id="vecteurs">1. Vecteur aléatoire et loi conjointe</h2>
+
+Convention du cours : tous les vecteurs sont des vecteurs colonnes, $a=(a_1,\dots,a_n)^T$.
+
+<Def titre="vecteur aléatoire">
+
+Un <b>vecteur aléatoire</b> est une application $X:\Omega\to\mathbb R^n$, $\omega\mapsto\big(X_1(\omega),\dots,X_n(\omega)\big)^T$, où chaque $X_i$ est une variable aléatoire réelle. L'événement $\{X=a\}$ est $\bigcap_{i=1}^n\{X_i=a_i\}$.
+
+</Def>
+
+Le support $R_X$ est toujours contenu dans le produit $R_{X_1}\times\dots\times R_{X_n}$ des supports des composantes ; le cours écrit l'égalité, qui n'a lieu que si le support est un rectangle (c'est le cas pour des composantes indépendantes). Une densité nulle hors du triangle $0<y<x<1$ a un support strictement plus petit que $[0,1]^2$.
+
+Un vecteur continu est décrit par sa <b>densité conjointe</b> $f_X(x_1,\dots,x_n)\ge0$, d'intégrale $1$ sur $\mathbb R^n$. Sa <b>fonction de répartition conjointe</b> est
+$$
+F_X(x)=P(X_1\le x_1,\dots,X_n\le x_n)=\int_{-\infty}^{x_1}\!\!\cdots\!\int_{-\infty}^{x_n}f_X(t_1,\dots,t_n)\,dt_1\cdots dt_n,
+$$
+et $f_X=\dfrac{\partial^nF_X}{\partial x_1\cdots\partial x_n}$ (le cours écrit ici « $\le$ » alors qu'il a écrit « $<$ » au chapitre 2 : pour des variables continues, c'est sans conséquence).
+
+<h2 id="marginales">2. Lois marginales et conditionnelles</h2>
+
+La <b>loi marginale</b> de $X_i$ s'obtient en intégrant la densité conjointe sur toutes les autres variables :
+$$
+f_{X_i}(x_i)=\int_{\mathbb R^{n-1}}f_X(x_1,\dots,x_n)\,dx_1\cdots dx_{i-1}\,dx_{i+1}\cdots dx_n.
+$$
+Même principe pour un sous-groupe de composantes : on intègre sur les composantes éliminées.
+
+<Def titre="loi conditionnelle">
+
+Pour $f_X(x)\neq0$, la densité de $Y$ sachant $X=x$ est $f(y\mid x)=\dfrac{f_{XY}(x,y)}{f_X(x)}$. Pour $x$ fixé, c'est une densité en $y$ : $\int f(y\mid x)\,dy=1$. La formule de Bayes s'écrit $f(y\mid x)=\dfrac{f(x\mid y)\,f_Y(y)}{\int f(x\mid z)\,f_Y(z)\,dz}$.
+
+</Def>
+
+Pour trois variables, $f(x,y\mid z)=\dfrac{f_{XYZ}(x,y,z)}{f_Z(z)}$ et $f(z\mid x,y)=\dfrac{f_{XYZ}(x,y,z)}{f_{XY}(x,y)}$. En enchaînant : $f_X(x_1,\dots,x_n)=\prod_{i=1}^nf(x_i\mid x_1,\dots,x_{i-1})$.
+
+<h2 id="independance">3. Indépendance</h2>
+
+<Def>
+
+Deux variables $X$ et $Y$ sont <b>indépendantes</b> si et seulement si $f_{XY}(x,y)=f_X(x)\,f_Y(y)$. Les variables $X_1,\dots,X_n$ sont (globalement, mutuellement) indépendantes si et seulement si $f_X(x_1,\dots,x_n)=\prod_{i=1}^nf_{X_i}(x_i)$. Deux vecteurs $X$ et $Y$ sont indépendants si $f_{XY}=f_X\,f_Y$.
+
+</Def>
+
+Si les $X_i$ sont globalement indépendantes, elles le sont deux à deux ; <b>la réciproque est fausse</b>. De même, si deux vecteurs $X$ et $Y$ sont indépendants, deux composantes quelconques $X_i$ et $Y_j$ le sont, mais pas l'inverse.
+
+<Methode>
+
+Pour décider de l'indépendance de $X$ et $Y$ à partir de $f_{XY}$ : (1) calculer les deux marginales ; (2) comparer $f_{XY}$ à $f_X\,f_Y$ <b>en tout point</b>, y compris les points où $f_{XY}=0$. Un critère rapide : si l'ensemble où $f_{XY}>0$ n'est pas de la forme $A\times B$ (triangle, disque, $\{y<x\}$), les variables sont <b>dépendantes</b> ; s'il est de cette forme (en général un rectangle) et que $f_{XY}(x,y)=g(x)\,h(y)$ dessus, elles sont indépendantes. Une densité $12xy$ « qui se factorise » sur un triangle ne prouve rien : c'est l'indicatrice $\mathbf 1_{\{y\le x\}}$ qui ne se factorise pas.
+
+</Methode>
+
+<Note titre="Exemple : indépendantes deux à deux, pas mutuellement (DS 2017, exercice 4)">
+
+La densité de $(X,Y,Z)$ est $\dfrac1{16}\big[4(xy+xz+yz)+4(x+y+z)+7\big]$ sur $[0,1]^3$. En intégrant sur $z$, $f_{XY}(x,y)=\dfrac{4xy+6x+6y+9}{16}$ ; en intégrant encore sur $y$, $f_X(x)=\dfrac{2x+3}4$, et par symétrie $f_Y(y)=\dfrac{2y+3}4$, $f_Z(z)=\dfrac{2z+3}4$. Alors $f_X(x)f_Y(y)=\dfrac{4xy+6x+6y+9}{16}=f_{XY}(x,y)$ : <b>$X$ et $Y$ sont indépendantes</b> (de même pour toute paire). Mais en $(0,0,0)$ la densité vaut $\tfrac7{16}=\tfrac{28}{64}$ alors que $f_Xf_Yf_Z=\tfrac{27}{64}$ : <b>les trois ne sont pas mutuellement indépendantes</b>.
+
+</Note>
+
+<h2 id="somme">4. Fonctions de plusieurs variables</h2>
+
+<Thm titre="Somme de variables indépendantes">
+
+Si $X$ et $Y$ sont indépendantes, la loi de $Z=X+Y$ est le <b>produit de convolution</b> :
+$$
+f_Z(z)=(f_X\otimes f_Y)(z)=\int_{\mathbb R}f_X(x)\,f_Y(z-x)\,dx,\qquad F_Z(z)=\int_{\mathbb R}F_X(z-y)\,f_Y(y)\,dy.
+$$
+Pour des variables discrètes, la convolution est une somme : $P(Z=k)=\sum_iP(X=i)\,P(Y=k-i)$.
+
+</Thm>
+
+<Note titre="Exemple : un bit dans du bruit gaussien">
+
+Soit $X$ binaire avec $P(X=1)=p$ et $P(X=0)=1-p$, et $Y\sim\mathcal N(0,\sigma^2)$ indépendante de $X$. Pour $Z=X+Y$ :
+$$
+f_Z(z)=\frac{1-p}{\sigma\sqrt{2\pi}}\,e^{-\frac{z^2}{2\sigma^2}}+\frac{p}{\sigma\sqrt{2\pi}}\,e^{-\frac{(z-1)^2}{2\sigma^2}},
+$$
+une combinaison de deux densités gaussiennes centrées en $0$ et en $1$ (le modèle d'un récepteur qui doit décider si le bit reçu est $0$ ou $1$).
+
+</Note>
+
+<Note titre="Exemple : somme de deux lois de Poisson">
+
+Si $X\sim\mathcal P(\lambda)$ et $Y\sim\mathcal P(\mu)$ sont indépendantes, $P(X+Y=k)=\sum_{i=0}^ke^{-\lambda}\dfrac{\lambda^i}{i!}\,e^{-\mu}\dfrac{\mu^{k-i}}{(k-i)!}=\dfrac{e^{-(\lambda+\mu)}}{k!}\sum_{i=0}^k\binom ki\lambda^i\mu^{k-i}=e^{-(\lambda+\mu)}\dfrac{(\lambda+\mu)^k}{k!}$ (formule du binôme) : $X+Y\sim\mathcal P(\lambda+\mu)$. Avec $\lambda=2$ et $\mu=3$, $P(X+Y=0)=e^{-5}$.
+
+</Note>
+
+<Note titre="Exemple : éclatement d'une loi de Poisson (DS 2019, exercice 4)">
+
+Le nombre $N$ de requêtes par jour suit $\mathcal P(\lambda)$ ; chacune vient d'un humain avec la probabilité $p$, d'un robot avec la probabilité $1-p$, indépendamment. Sachant $N=n$, le nombre $X$ de requêtes humaines est la somme de $n$ épreuves de Bernoulli indépendantes : $X\mid N\sim\mathcal B(N,p)$ et $Y=N-X$ vérifie $Y\mid N\sim\mathcal B(N,1-p)$. Pour $i,j\in\mathbb N$,
+$$
+P(X=i,Y=j)=P(N=i+j)\binom{i+j}{i}p^i(1-p)^j=e^{-\lambda p}\frac{(\lambda p)^i}{i!}\cdot e^{-\lambda(1-p)}\frac{(\lambda(1-p))^j}{j!}.
+$$
+Donc $X\sim\mathcal P(\lambda p)$ et $Y\sim\mathcal P(\lambda(1-p))$, <b>indépendantes</b>, bien que $X+Y=N$.
+
+</Note>
+
+<Methode>
+
+<b>Minimum et maximum.</b> Pour $X_1,\dots,X_n$ indépendantes de fonction de répartition $F$ : $P(\max_iX_i\le x)=F(x)^n$ et $P(\min_iX_i>x)=\big(1-F(x)\big)^n$, d'où les densités $n\,F^{n-1}f$ et $n\,(1-F)^{n-1}f$. Pour $X\sim\mathcal E(\lambda)$ et $Y\sim\mathcal E(\mu)$ indépendantes, $P(\inf(X,Y)>x)=e^{-\lambda x}e^{-\mu x}$ : $\inf(X,Y)\sim\mathcal E(\lambda+\mu)$ (DS 2023, exercice 1). Pour deux uniformes sur $[0,1]$, $P(\min\le t)=1-(1-t)^2$ et $P(\max\le t)=t^2$.
+
+</Methode>
+
+<h2 id="changement">5. Changement de variables</h2>
+
+<Thm titre="Changement de variables (cas bijectif)">
+
+Soit $Y=g(X)$ avec $g:\mathbb R^n\to\mathbb R^n$ bijective et dérivable. Alors
+$$
+f_Y(y)=\big|\det J_{X|Y}\big|\,f_X\big(g^{-1}(y)\big),\qquad J_{X|Y}=\Big(\frac{\partial x_i}{\partial y_j}\Big)_{i,j}=J_{Y|X}^{-1}.
+$$
+Si $g$ n'est pas bijective mais admet un nombre fini d'antécédents $g_k^{-1}$, on <b>somme</b> sur les antécédents : $f_Y(y)=\sum_k\big|\det J_{X|Y}\big|_{x=g_k^{-1}(y)}\,f_X\big(g_k^{-1}(y)\big)$.
+
+</Thm>
+
+Cas affines : si $Y=aX+b$ avec $a\neq0$, $f_Y(y)=\dfrac1{|a|}\,f_X\!\Big(\dfrac{y-b}a\Big)$ ; si $Y=AX+b$ avec $A$ inversible, $f_Y(y)=|\det A^{-1}|\,f_X\big(A^{-1}(y-b)\big)$.
+
+<Note titre="Exemples du cours : cosinus et carré">
+
+(1) $X\sim\mathcal U[0,2\pi]$ et $Y=\cos X$. Pour $y\in\,]-1,1[$, deux antécédents ($\arccos y$ et $2\pi-\arccos y$), $\big|\tfrac{dx}{dy}\big|=\dfrac1{|\sin x|}=\dfrac1{\sqrt{1-y^2}}$, donc $f_Y(y)=2\cdot\dfrac1{\sqrt{1-y^2}}\cdot\dfrac1{2\pi}=\dfrac1{\pi\sqrt{1-y^2}}$ sur $]-1,1[$. (2) $Y=aX^2$ avec $a>0$ : $x=\pm\sqrt{y/a}$, $f_Y(y)=\dfrac1{2\sqrt{ay}}\Big(f_X\big(\sqrt{y/a}\big)+f_X\big(-\sqrt{y/a}\big)\Big)$ pour $y>0$.
+
+</Note>
+
+<Note titre="Exercice du cours : quotient et somme de deux uniformes">
+
+Soient $X_1,X_2$ indépendantes de loi $\mathcal U[0,1]$, $Y_1=X_1/X_2$ et $Y_2=X_1+X_2$. L'inverse est $x_1=\dfrac{y_1y_2}{1+y_1}$, $x_2=\dfrac{y_2}{1+y_1}$, de jacobien $\dfrac{y_2}{(1+y_1)^2}$. Le support est $x_1,x_2\in\,]0,1[$, soit $y_1>0$ et $0<y_2<\min\big(1+y_1,\,1+\tfrac1{y_1}\big)$ :
+$$
+f_{Y_1Y_2}(y_1,y_2)=\frac{y_2}{(1+y_1)^2}\,\mathbf 1_{\{y_1>0,\ 0<y_2<\min(1+y_1,\,1+1/y_1)\}}.
+$$
+On vérifie que l'intégrale vaut $\tfrac12+\tfrac12=1$ (la partie $y_1<1$ et la partie $y_1>1$).
+
+</Note>
+
+<Note titre="Exemple : le quotient de deux gaussiennes (DS 2023, exercice 3)">
+
+Soient $X,Y$ gaussiennes standard indépendantes ($f_{XY}=\tfrac1{2\pi}e^{-(x^2+y^2)/2}$) et $Z=X/Y$. Avec $(X,Y)\mapsto(Z,Y)$, $x=zy$ et le jacobien vaut $|y|$ : $f_{ZY}(z,y)=\dfrac{|y|}{2\pi}\,e^{-y^2(1+z^2)/2}$. En intégrant sur $y$ (avec $\int_0^{+\infty}ye^{-ay^2/2}dy=\tfrac1a$) : $f_Z(z)=\dfrac1{\pi(1+z^2)}$, la <b>loi de Cauchy</b>.
+
+</Note>
+
+<h2 id="esperance">6. Espérance</h2>
+
+<Def titre="espérance (valeur moyenne)">
+
+$E(X)=\sum_{x\in R_X}x\,P_X(x)$ si $X$ est discrète ; $E(X)=\int_{R_X}x\,f_X(x)\,dx$ si $X$ est continue (lorsque la série ou l'intégrale converge absolument). Pour une fonction $g$ : $E[g(X)]=\sum_xg(x)P_X(x)$ ou $\int g(x)f_X(x)\,dx$ ; pour un vecteur, $E[g(X_1,\dots,X_n)]=\int g(x)\,f_X(x)\,dx$ et $E(X)=\big(E(X_1),\dots,E(X_n)\big)^T$.
+
+</Def>
+
+Propriétés : $E[g(X)]$ est un <b>nombre</b> (déterministe) ; <b>linéarité</b> $E\big[\sum_ia_iX_i\big]=\sum_ia_iE[X_i]$, sans aucune hypothèse d'indépendance ; $g(X)\ge0\Rightarrow E[g(X)]\ge0$ ; $|E[X]|\le E[|X|]$. Exemple : $X\sim\mathcal U[0,2\pi]$ et $Y=\cos^2X$ : $E[Y]=\int_0^{2\pi}\cos^2x\,\tfrac1{2\pi}\,dx=\tfrac12$.
+
+<b>Moyenne et variance des lois usuelles.</b>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Loi</th><th>$E(X)$</th><th>$\operatorname{var}(X)$</th></tr>
+</thead>
+<tbody>
+<tr><td>Bernoulli $\mathcal B(p)$</td><td>$p$</td><td>$p(1-p)$</td></tr>
+<tr><td>Binomiale $\mathcal B(n,p)$</td><td>$np$</td><td>$np(1-p)$</td></tr>
+<tr><td>Géométrique $\mathcal G(p)$ (support $\mathbb N^*$)</td><td>$\dfrac1p$</td><td>$\dfrac{1-p}{p^2}$</td></tr>
+<tr><td>Poisson $\mathcal P(\lambda)$</td><td>$\lambda$</td><td>$\lambda$</td></tr>
+<tr><td>Uniforme $\mathcal U[a,b]$</td><td>$\dfrac{a+b}2$</td><td>$\dfrac{(b-a)^2}{12}$</td></tr>
+<tr><td>Exponentielle $\mathcal E(\lambda)$</td><td>$\dfrac1\lambda$</td><td>$\dfrac1{\lambda^2}$</td></tr>
+<tr><td>Gaussienne $\mathcal N(m,\sigma^2)$</td><td>$m$</td><td>$\sigma^2$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Thm titre="Espérance et indépendance">
+
+Si $X_1,\dots,X_n$ sont indépendantes, $E\big[\prod_iX_i\big]=\prod_iE[X_i]$ ; en particulier $E[X_iX_j]=E[X_i]E[X_j]$ pour $i\neq j$ : les $X_i$ sont <b>décorrélées</b> deux à deux. <b>La réciproque est fausse</b> : indépendance $\Rightarrow$ décorrélation, mais pas l'inverse.
+
+</Thm>
+
+<Note titre="Exemple : décorrélées mais dépendantes">
+
+$X$ uniforme sur $\{-1,0,1\}$ et $Y=X^2$. Alors $E[XY]=E[X^3]=0=E[X]\,E[Y]$ : décorrélées. Pourtant $P(X=0,Y=0)=\tfrac13\neq\tfrac13\cdot\tfrac13=P(X=0)P(Y=0)$ : dépendantes (de même pour $X\sim\mathcal N(0,1)$ et $Y=X^2$).
+
+</Note>
+
+<b>Espérance conditionnelle.</b> $E[Y\mid X=x]=\sum_yy\,p(y\mid x)$ (discret) ou $\int y\,f(y\mid x)\,dy$ (continu). Contrairement à $E[Y]$, ce n'est pas un nombre mais une <b>fonction de $x$</b> : $E[Y\mid X]$ est une variable aléatoire. Elle est linéaire en $Y$, et si $X\perp Y$ alors $E[Y\mid X]=E[Y]$. Résultat classique : $E\big[E[Y\mid X]\big]=E[Y]$. Dans l'exemple des requêtes, $E[X\mid N]=Np$ donc $E[X]=p\,E[N]=\lambda p$.
+
+<h2 id="variance">7. Variance, covariance, corrélation</h2>
+
+Les <b>moments</b> d'ordre $k$ sont $m_k=E[X^k]$ (non centré) et $\mu_k=E\big[(X-E[X])^k\big]$ (centré). Pour $k=2$ :
+
+<Def titre="variance">
+
+$\operatorname{var}(X)=\sigma_X^2=E\big[(X-E[X])^2\big]=E[X^2]-E[X]^2$, où $\sigma_X$ est l'écart type. $\operatorname{var}(X)=0$ si et seulement si $X$ est déterministe. La variable <b>centrée</b> est $X_c=X-m$ (avec $m=E[X]$) ; la variable <b>réduite</b> (standard) est $X_r=\dfrac{X-m}{\sigma_X}$, d'espérance $0$ et de variance $1$.
+
+</Def>
+
+Exemples du cours : Bernoulli, $E[X^2]=E[X]=p$ donc $\operatorname{var}(X)=p-p^2$ ; uniforme sur $[0,1]$, $E[X]=\tfrac12$ et $\operatorname{var}(X)=\tfrac1{12}$.
+
+<Def titre="covariance et corrélation">
+
+$\operatorname{cov}(X,Y)=E[XY]-E[X]E[Y]=E\big[(X-E[X])(Y-E[Y])\big]$ ; $\operatorname{cov}(X,Y)=0$ si et seulement si $X$ et $Y$ sont décorrélées. Le <b>coefficient de corrélation</b> est $\rho_{X,Y}=\dfrac{\operatorname{cov}(X,Y)}{\sigma_X\sigma_Y}$, compris entre $-1$ et $1$ (inégalité de Cauchy–Schwarz).
+
+</Def>
+
+Pour un vecteur $X\in\mathbb R^n$, la <b>matrice de covariance</b> est $C_X=E\big[(X-E[X])(X-E[X])^T\big]=E[XX^T]-m_Xm_X^T$, symétrique, de coefficients $C_X(i,j)=\operatorname{cov}(X_i,X_j)$ et de diagonale $\operatorname{var}(X_i)$ :
+$$
+C_X=\begin{pmatrix}\operatorname{var}(X_1)&\operatorname{cov}(X_1,X_2)&\cdots&\operatorname{cov}(X_1,X_n)\\\operatorname{cov}(X_2,X_1)&\operatorname{var}(X_2)&\cdots&\operatorname{cov}(X_2,X_n)\\\vdots&\vdots&\ddots&\vdots\\\operatorname{cov}(X_n,X_1)&\operatorname{cov}(X_n,X_2)&\cdots&\operatorname{var}(X_n)\end{pmatrix}.
+$$
+
+<Thm titre="Variance d'une combinaison linéaire">
+
+Pour des variables <b>décorrélées deux à deux</b> (en particulier indépendantes), $\operatorname{var}\big(\sum_ia_iX_i\big)=\sum_ia_i^2\operatorname{var}(X_i)$. Dans le cas général, il faut ajouter $2\sum_{i<j}a_ia_j\operatorname{cov}(X_i,X_j)$.
+
+</Thm>
+
+<Piege>
+
+La variance n'est additive que pour des variables décorrélées. Avec $Y=X$ et $\operatorname{var}(X)=1$, $\operatorname{var}(X+Y)=\operatorname{var}(2X)=4$ et non $2$ ; avec $Y=-X$, la somme est constante et sa variance vaut $0$. Pour $X,Y$ indépendantes, $\operatorname{var}(X-Y)=\operatorname{var}(X)+\operatorname{var}(Y)$ : les variances s'ajoutent, même pour une différence. Exemple : $\operatorname{var}(X)=4$, $\operatorname{var}(Y)=9$, $\operatorname{var}(2X-Y)=4\cdot4+9=25$.
+
+</Piege>
+
+<h2 id="caracteristique">8. Fonction caractéristique</h2>
+
+<Def titre="fonction caractéristique">
+
+$\varphi_X(w)=E\big[e^{iwX}\big]=\sum_xe^{iwx}P_X(x)$ (discret) ou $\int e^{iwx}f_X(x)\,dx$ (continu), pour $w\in\mathbb R$ ; pour un vecteur, $\varphi_X(w)=E\big[e^{iw^TX}\big]$ avec $w^TX=w_1X_1+\dots+w_nX_n$.
+
+</Def>
+
+Elle existe toujours. Avec $w=2\pi f$, $\varphi_X(2\pi f)=E\big[e^{i2\pi fX}\big]$ est la transformée de Fourier (inverse) de la loi de $X$. Propriétés : $\varphi_X$ est continue, $\varphi_X(-w)=\overline{\varphi_X(w)}$, $|\varphi_X(w)|\le\varphi_X(0)=1$ ; pour $X_c=X-m$, $\varphi_{X_c}(w)=e^{-iwm}\varphi_X(w)$ ; pour $X_r=\dfrac{X-m}\sigma$, $\varphi_{X_r}(w)=e^{-iwm/\sigma}\varphi_X\!\big(\tfrac w\sigma\big)$.
+
+<Thm titre="Fonction caractéristique et indépendance">
+
+Les composantes de $X$ sont indépendantes si et seulement si $\varphi_X(w_1,\dots,w_n)=\prod_{k=1}^n\varphi_{X_k}(w_k)$ pour tout $w\in\mathbb R^n$. La fonction caractéristique d'une <b>somme de variables indépendantes</b> est le produit des fonctions caractéristiques ; pour des variables i.i.d. de fonction caractéristique $\varphi$, $\varphi_{X_1+\dots+X_n}=\varphi^n$.
+
+</Thm>
+
+<Note titre="Exemple : la loi binomiale">
+
+Pour $X\sim\mathcal B(n,p)$, $\varphi_X(w)=\sum_{k=0}^ne^{iwk}\binom nkp^k(1-p)^{n-k}=\big(pe^{iw}+1-p\big)^n$ : c'est la puissance $n$-ième de la fonction caractéristique d'une Bernoulli, ce qui retrouve la somme de $n$ Bernoulli indépendantes. De même, pour $X\sim\mathcal P(\lambda)$, $\varphi_X(w)=\exp\big(\lambda(e^{iw}-1)\big)$ : le produit de deux telles fonctions, de paramètres $\lambda$ et $\mu$, est celui de $\mathcal P(\lambda+\mu)$, ce qui redonne la somme de deux lois de Poisson indépendantes.
+
+</Note>
+
+<h2 id="examens">9. Examens : réponses vérifiées</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>Examen</th><th>Données</th><th>Résultat</th></tr>
+</thead>
+<tbody>
+<tr><td>DS 2016, ex. 4</td><td>$f_{XY}=e^{-(x+y)}\mathbf 1_{\mathbb R_+^2}$ ; $Z=X+Y$</td><td>marginales $\mathcal E(1)$ ; indépendantes ; $f_Z(z)=z\,e^{-z}$ pour $z\ge0$ (loi Gamma $G(2,1)$) ; $F_Z(z)=1-(1+z)e^{-z}$</td></tr>
+<tr><td>DS 2017, ex. 3</td><td>$(X,Y)$ uniforme sur $[0,1]^2$ ; $Z=XY$</td><td>$f_X=\mathbf 1_{[0,1]}$ ; $f_Z(z)=-\ln z$ sur $]0,1]$ (car $P(XY\le z)=z-z\ln z$)</td></tr>
+<tr><td>DS 2017, ex. 4</td><td>densité à trois variables</td><td>marginales $\tfrac{2x+3}4$ ; $X\perp Y$ mais pas mutuellement (§ 3)</td></tr>
+<tr><td>DS 2019, ex. 2</td><td>$f(t)=t^{-2}\mathbf 1_{]1,+\infty[}$ ; $Z=\ln X$, $W=\dfrac{\ln Y}{\ln X}$</td><td>$F_X(x)=1-\tfrac1x$ ; $\ln X$ et $\ln Y$ indépendantes de loi $\mathcal E(1)$ ; $f_{ZW}(z,w)=z\,e^{-z(1+w)}$ ; $f_W(w)=\dfrac1{(1+w)^2}$ ; $Z$ et $W$ dépendantes</td></tr>
+<tr><td>DS 2019, ex. 3</td><td>$f=\tfrac{12}7(x^2+yz)$ sur $[0,1]^3$</td><td>$f_{XY}=\tfrac{12}7\big(x^2+\tfrac y2\big)$ ; $f_X=\tfrac{12}7\big(x^2+\tfrac14\big)$ ; $f_Y=\tfrac{12}7\big(\tfrac13+\tfrac y2\big)$ ; $f_Z=\tfrac{12}7\big(\tfrac13+\tfrac z2\big)$ ; $f(z\mid x,y)=\dfrac{x^2+yz}{x^2+y/2}$ ; non indépendantes</td></tr>
+<tr><td>DS 2019, ex. 4</td><td>$N\sim\mathcal P(\lambda)$, humains et robots</td><td>$X\sim\mathcal P(\lambda p)$, $Y\sim\mathcal P(\lambda(1-p))$, indépendantes (§ 4)</td></tr>
+<tr><td>DS 2022, ex. 1</td><td>$f_Y=be^{-by}$ ; $f_{X\mid Y=y}(x)=y\,e^{-xy}$</td><td>$b>0$ quelconque (la normalisation ne le fixe pas) ; $f_{XY}=b\,y\,e^{-(b+x)y}$ ; $f_X(x)=\dfrac b{(b+x)^2}$ ; dépendantes</td></tr>
+<tr><td>DS 2022, ex. 3</td><td>$X\sim G(a,\lambda)$, $Y\sim G(b,\lambda)$ indépendantes</td><td>$U=X+Y\sim G(a+b,\lambda)$ ; $V=\dfrac X{X+Y}$ de loi bêta$(a,b)$ ; $U$ et $V$ indépendantes ; $\dfrac XY=\dfrac V{1-V}$</td></tr>
+<tr><td>DS 2023, ex. 1</td><td>$\lambda\mu\,e^{-\lambda x-\mu y}$ sur $\mathbb R_+^2$</td><td>marginales $\mathcal E(\lambda)$ et $\mathcal E(\mu)$ ; indépendantes ; $\inf(X,Y)\sim\mathcal E(\lambda+\mu)$</td></tr>
+<tr><td>DS 2023, ex. 2</td><td>$P(X=x\mid Y=y)=\dfrac{y^x}{x!}e^{-y}$ ; $f_Y(y)=\tfrac1\theta e^{-y/\theta}$</td><td>$P(X=x)=\dfrac{\Gamma(x+1)}{\theta\,x!}\Big(1+\tfrac1\theta\Big)^{-(x+1)}=\dfrac1{1+\theta}\Big(\dfrac\theta{1+\theta}\Big)^x$ (géométrique sur $\mathbb N$) ; dépendantes ; $Y\mid X=x\sim G\big(x+1,\,1+\tfrac1\theta\big)$</td></tr>
+<tr><td>DS 2023, ex. 3</td><td>gaussiennes standard indépendantes ; $Z=X/Y$</td><td>$f_{ZY}(z,y)=\dfrac{|y|}{2\pi}e^{-y^2(1+z^2)/2}$ ; $f_Z(z)=\dfrac1{\pi(1+z^2)}$ (Cauchy) ; $Y\mid X=x\sim\mathcal N(0,1)$ (§ 5)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<Piege>
+
+<b>DS 2025, exercice 3.</b> La fonction $12xy\,\mathbf 1_{\{0\le y\le x\le1\}}$ a pour intégrale $\tfrac32$, pas $1$ : ce n'est pas une densité (comme à la question 4 de l'exercice 2 du même sujet, chapitre 2). Si la forme voulue est $c\,xy\,\mathbf 1_{\{0\le y\le x\le1\}}$, la constante qui normalise est $c=8$. Avec une constante $c$ quelconque : les supports de $X$ et de $Y$ sont $[0,1]$ ; $X$ et $Y$ sont dépendantes (support triangulaire : $\{X<\tfrac12,\,Y>\tfrac12\}$ est impossible alors que chaque probabilité est non nulle) ; pour $U=X$ et $V=X+Y$ (jacobien $1$), le support de $(U,V)$ est $\{0\le u\le1,\ u\le v\le2u\}$ et $f_{UV}(u,v)=c\,u(v-u)$ ; $f_U(u)=\tfrac c2u^3$ sur $[0,1]$ ; $f_V(v)=\tfrac c{12}v^3$ sur $[0,1]$ et $c\big(\tfrac v2-\tfrac13-\tfrac{v^3}{12}\big)$ sur $[1,2]$ ; $U$ et $V$ sont dépendantes (support non rectangulaire). Avec $c=8$, ces deux densités marginales sont bien d'intégrale $1$.
+
+</Piege>
+
+<h2 id="resume">Résumé du chapitre</h2>
+
+<Note titre="Résumé du chapitre">
+
+Un vecteur aléatoire est décrit par sa densité conjointe, dont on tire les marginales (intégrer les autres variables) et les conditionnelles ($f_{XY}/f_X$). L'indépendance exige $f_{XY}=f_Xf_Y$ partout : un support qui n'est pas de la forme $A\times B$ la détruit, et deux à deux n'est pas mutuellement. La somme de variables indépendantes se traite par convolution, un changement de variables par le jacobien (en sommant sur les antécédents si $g$ n'est pas bijective). L'espérance est linéaire sans hypothèse ; $E[XY]=E[X]E[Y]$ si indépendantes (décorrélation $\not\Rightarrow$ indépendance). $\operatorname{var}(X)=E[X^2]-E[X]^2$ ; la variance d'une somme n'est additive que pour des variables décorrélées. La fonction caractéristique $E[e^{iwX}]$ transforme somme indépendante en produit.
+
+</Note>
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, et deux questions charnières qui révèlent une confusion fréquente. Réponds avant de lire l'explication.</p>
+
+<Quiz id="pp3" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<p className="sub">Définitions et formules du chapitre. Dis la réponse à voix haute avant de retourner la carte.</p>
+
+<Flashcards id="pp3" />
+
+<h2 id="drive">Documents du Drive</h2>
+
+<PdfDoc src="/pdf/p1/proba-p1/cours-chap3.pdf" titre="Cours de F. Abdelkefi, chapitre 3 : vecteurs aléatoires réels et espérance (27 pages)" />

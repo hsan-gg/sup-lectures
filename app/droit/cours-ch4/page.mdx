@@ -1,59 +1,83 @@
 export const metadata = {
-  title: "Ch. 4 — Les sociétés commerciales",
-  description: "Contrat de société, personnalité morale, SNC, SARL, SUARL, SA, gestion et sanctions ; label Startup.",
+  title: "Ch. 4 — Le droit pénal des affaires",
+  description: "Cours de H. Messaoudi : éléments constitutifs de l'infraction (légal, matériel, moral), classification en crimes, délits et contraventions, exemples d'infractions (droit commun, sociétés, marché financier, chèque).",
 };
 
-# Chapitre 4 — Les sociétés commerciales
+# Chapitre 4 — Le droit pénal des affaires
 
-<p className="sub">Droit des affaires, INDP1, semestre 1, période 2. Rédigé à partir des textes officiels, et non du cours de l'enseignant.</p>
+<p className="sub">Droit des affaires, INDP1, période 2. Cours de Mme Houyem Messaoudi, diapositives 76 à 85 (le cours le numérote « chapitre III »).</p>
 
-<h2 id="contrat">1. La société</h2>
+Le droit pénal des affaires est né en réaction aux agissements malsains de certains hommes d'affaires. Il définit les **infractions** et les **peines** ou sanctions qui leur sont applicables.
 
-<Def titre="CSC, art. 2">
+<h2 id="elements">1. Les éléments constitutifs de l'infraction</h2>
 
-Contrat par lequel deux ou plusieurs personnes affectent en commun leurs apports en vue de partager le bénéfice ou de profiter de l'économie qui peut en résulter. Exception : la SUARL, à associé unique.
+Une infraction réunit trois éléments.
 
-</Def>
+<h3 id="legal">L'élément légal</h3>
 
-Toute société commerciale acquiert une <b>personnalité morale</b> distincte de celle des associés à partir de son immatriculation, sauf la <b>société en participation</b> (art. 4). Sont commerciales <b>par la forme</b> : commandite par actions, SARL et SA (art. 7).
+**Pas d'infraction sans texte** : c'est un principe constitutionnel. Seuls sont punissables les faits expressément visés par la loi **au moment où ils ont été commis**.
 
-<h2 id="formes">2. Comparer les formes</h2>
+- Le juge pénal ne peut pas raisonner **par analogie**.
+- La loi pénale n'est en principe **pas rétroactive**, sauf si elle est **plus douce** que l'ancienne.
+
+<h3 id="materiel">L'élément matériel</h3>
+
+Les pensées coupables échappent à la loi pénale : pour être punissables, elles doivent s'extérioriser par des agissements, par **commission** (faire) ou par **omission** (s'abstenir).
+
+- La **tentative** est sanctionnée comme l'infraction commise.
+- S'il y a **renonciation volontaire**, il n'y a plus lieu de punir.
+
+<h3 id="moral">L'élément moral</h3>
+
+Il suppose l'**imputabilité** et la **culpabilité**.
+
+- **Imputabilité** : l'auteur est un adulte, sain d'esprit, en mesure d'exercer librement ses facultés.
+- **Culpabilité** : la faute intentionnelle, c'est-à-dire la volonté consciente d'arriver à un résultat illicite.
 
 <TableWrap>
 <table>
 <thead>
-<tr><th></th><th>SNC</th><th>SARL / SUARL</th><th>SA</th></tr>
+<tr><th>Élément</th><th>Question à se poser</th><th>Exemple de défaut</th></tr>
 </thead>
 <tbody>
-<tr><td>Associés</td><td>2 ou plus</td><td>2 à 50 ; 1 en SUARL</td><td>au moins 7</td></tr>
-<tr><td>Responsabilité</td><td>personnelle et solidaire sur le passif</td><td>limitée aux apports</td><td>limitée aux apports</td></tr>
-<tr><td>Capital minimal</td><td></td><td>fixé librement par les statuts (art. 92)</td><td>5 000 DT ; 50 000 DT avec appel public à l'épargne (art. 161)</td></tr>
-<tr><td>Articles</td><td>54-55</td><td>90 à 94</td><td>160-161</td></tr>
+<tr><td>Légal</td><td>Un texte en vigueur au moment des faits punit-il ce comportement ?</td><td>fait commis avant la loi qui l'incrimine</td></tr>
+<tr><td>Matériel</td><td>Y a-t-il un acte (ou une omission), consommé ou tenté ?</td><td>simple projet, jamais exécuté</td></tr>
+<tr><td>Moral</td><td>L'auteur est-il imputable et a-t-il voulu le résultat illicite ?</td><td>auteur privé de discernement</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
-Les associés d'une SNC sont commerçants (art. 55). Au-delà de $50$ associés, la SARL doit en un an devenir une société par actions ou réduire leur nombre (art. 93). Banques et assurances ne peuvent être des SARL (art. 94). L'action d'une SA vaut au moins $1$ DT.
+<h2 id="classification">2. Crimes, délits, contraventions</h2>
 
-<SocieteDemo />
+C'est la **gravité** de l'infraction, mesurée par la peine d'emprisonnement, qui la classe :
 
-<h2 id="gestion">3. Gestion de la SARL</h2>
+<TableWrap>
+<table>
+<thead>
+<tr><th>Catégorie</th><th>Peine d'emprisonnement</th></tr>
+</thead>
+<tbody>
+<tr><td><b>Contravention</b></td><td>de 1 à 15 jours</td></tr>
+<tr><td><b>Délit</b></td><td>de 16 jours à 5 ans</td></tr>
+<tr><td><b>Crime</b></td><td>plus de 5 ans</td></tr>
+</tbody>
+</table>
+</TableWrap>
 
-Un ou plusieurs <b>gérants personnes physiques</b>, associés ou non ; à défaut de précision, mandat de $3$ ans renouvelable (art. 112). Entre associés, les statuts fixent les pouvoirs (art. 113). Envers les tiers, la société est engagée par les actes du gérant relevant de l'objet social ; hors objet, elle reste engagée sauf si le tiers ne pouvait l'ignorer (art. 114).
+<InfractionDemo />
 
-<h2 id="sanctions">4. Contrôle et sanctions</h2>
+<Piege>
 
-Les sociétés commerciales désignent un <b>commissaire aux comptes</b>, avec des dispenses pour celles qui ne sont pas par actions (art. 13). L'article 146 punit d'un à cinq ans de prison et de $500$ à $5000$ DT notamment les fausses déclarations à la constitution, la surévaluation d'apports en nature et l'usage frauduleux des biens ou du crédit de la société.
+Le cours dit qu'une infraction est un crime « lorsque la condamnation est prononcée pour cinq années au moins ». L'article 122 du Code de procédure pénale (modifié par la loi 89-23 du 27 février 1989, texte lu) dit : **crime** = peine de mort ou emprisonnement de **plus de cinq ans** ; **délit** = emprisonnement de plus de quinze jours et de cinq ans au plus, ou amende de plus de 60 dinars ; **contravention** = au plus quinze jours ou 60 dinars d'amende. Une peine d'exactement cinq ans est donc un **délit**. L'animation suit ce texte ; les modifications éventuelles postérieures à 1989 n'ont pas été vérifiées.
 
-<h2 id="startup">5. Label Startup (loi 2018-20)</h2>
+</Piege>
 
-Société de moins de $8$ ans, moins de $100$ salariés, total du bilan ou chiffre d'affaires sous $15$ millions de dinars, capital détenu à plus des deux tiers par des personnes physiques, des organismes d'investissement réglementés ou des startups étrangères, modèle <b>innovant</b> et à fort potentiel. Label valable $3$ ans, renouvelable une fois. C'est une <b>qualification</b>, pas une forme de société.
+<h2 id="exemples">3. Quelques exemples d'infractions</h2>
 
-<Lacune>
-
-La liste détaillée des avantages du label n'a pas été vérifiée : voir le portail officiel.
-
-</Lacune>
+- **Droit pénal général** : vol, escroquerie, corruption, abus de confiance, faux et usage de faux.
+- **Droit des sociétés** : infractions liées à la constitution (immatriculation, publicité…), sanctionnées par des **amendes**. Le Code des sociétés commerciales punit aussi plus lourdement certaines fraudes : son article 146 prévoit un à cinq ans de prison et 500 à 5 000 DT d'amende, notamment pour les fausses déclarations à la constitution, la surévaluation des apports en nature et l'usage frauduleux des biens ou du crédit de la société.
+- **Marché financier** : le **délit d'initié**, c'est-à-dire l'usage d'**informations privilégiées** par ceux qui en disposent à titre professionnel ; il fausse le jeu du marché et l'égalité entre tous ceux qui veulent opérer en bourse.
+- **Chèque et droit bancaire** : les délits relatifs au chèque et aux opérations bancaires.
 
 <h2 id="quiz">Quiz interactif</h2>
 
@@ -63,12 +87,10 @@ La liste détaillée des avantages du label n'a pas été vérifiée : voir le p
 
 <Flashcards id="dr4" />
 
-<h2 id="sources">Textes de référence</h2>
+{/* support:debut */}
 
-<Ressources>
+<h2 id="support">Les PDF de ce chapitre</h2>
 
-<Ressource type="cours" href="https://www.cmf.tn/sites/default/files/pdfs/reglementation/textes-reference/code_societes_fr.pdf" titre="Code des sociétés commerciales (édition 2022)" />
+<PdfDoc src="/pdf/droit/chapitres/ch4-cours-messaoudi-2026-2027-p76-85.pdf" titre="Cours de H. Messaoudi, pages 76 à 85 (10 pages)" />
 
-<Ressource type="cours" href="https://support.startup.gov.tn/support/solutions/articles/73000565084-quels-sont-les-crit%C3%A8res-pour-obtenir-le-label-startup-" titre="Critères du label Startup (portail officiel)" />
-
-</Ressources>
+{/* support:fin */}

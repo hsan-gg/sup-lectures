@@ -1,0 +1,48 @@
+export const metadata = {
+  title: "Résumé du chapitre 2 — Variables aléatoires réelles",
+  description: "Formules, méthodes et pièges : loi, fonction de répartition, variables discrètes et continues, loi de g(X).",
+};
+
+# Résumé du chapitre 2 — Variables aléatoires réelles
+
+<h2 id="formules">À retenir</h2>
+
+- Variable aléatoire réelle : application mesurable $X:\Omega\to\mathbb R$ ; sa loi est $P_X(B)=P(X\in B)$.
+- Fonction de répartition (convention du cours) : $F_X(x)=P(X<x)$ ; croissante, de limites $0$ en $-\infty$ et $1$ en $+\infty$ ; ses sauts sont les masses des points.
+- Discrète : probabilités $p_i\ge0$ de somme $1$ ; un couple se décrit par sa loi conjointe (marginales, conditionnelles). Indépendance : $p_{ij}=p_{i\cdot}p_{\cdot j}$ pour toutes les cases.
+- Continue : densité $f_X\ge0$ d'intégrale $1$, $P(a<X<b)=\int_a^bf_X$, $P(X=x)=0$.
+- Lois à connaître : uniforme, Bernoulli, binomiale, géométrique (sans mémoire : $P(X>k+n\mid X>n)=P(X>k)$), Poisson, uniforme et exponentielle continues, gaussienne.
+
+$$f_Y(y)=f_X\big(g^{-1}(y)\big)\,\big|(g^{-1})'(y)\big|\quad(g\ \text{strictement monotone et dérivable})$$
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Densité à une constante près : écrire $\int_{\mathbb R}f=1$ en intégrant sur le support seulement. Exemple DS 2022 : $c\,e^{-2x}(1-e^{-x})$ donne $c=6$.
+2. Fonction de répartition d'une densité : intégrer morceau par morceau ($0$ avant le support, l'intégrale sur le support, $1$ après) et vérifier la continuité aux jointures.
+3. Loi de $Y=g(X)$ : support de $Y$, puis $F_Y(y)=P(g(X)\le y)$ en isolant $X$ (l'inégalité se retourne si $g$ décroît ; une valeur absolue ou un carré donne un intervalle), puis dériver. Exemple : $Y=e^{-X}$ donne $f_Y(y)=6y(1-y)$ sur $]0,1]$.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+<Piege>
+
+$F_X(x)$ n'est pas $P(X=x)$. En un point de saut, $P(X=x)$ est la hauteur du saut ; là où $F_X$ est continue, $P(X=x)=0$. Pour une variable continue, $P(a<X<b)=P(a\le X\le b)$ : les bornes ne comptent pas.
+
+</Piege>
+
+<Piege>
+
+Une densité n'est pas une probabilité : $f_X(x)\ne P(X=x)$ et $f_X$ peut dépasser $1$. La loi uniforme sur $[0,\tfrac12]$ a pour densité $2$ ; seule l'intégrale de $f_X$ sur un intervalle est une probabilité.
+
+</Piege>
+
+<Piege>
+
+L'énoncé de l'exercice 5 du TD 2 écrit $P(X<k+n\mid X>n)=P(X>k)$. Avec « $<$ » l'égalité est fausse : pour $k=1$, le membre de gauche vaut $0$ (aucun entier n'est strictement compris entre $n$ et $n+1$) alors que $P(X>1)=q$. L'absence de mémoire s'écrit $P(X>k+n\mid X>n)=P(X>k)$, et c'est ce que supposent les questions suivantes de l'exercice ($P(X>n)=q^n$).
+
+</Piege>
+
+<Piege>
+
+<b>DS 2025, exercice 2, question 4.</b> La fonction $3xy^2\,\mathbf 1_{[0,2]\times[0,1]}$ a pour intégrale $2$, pas $1$ : ce n'est pas une densité. Si la forme voulue est $c\,xy^2$, la constante qui normalise est $c=\tfrac32$, et alors $f_X(x)=\tfrac x2\,\mathbf 1_{[0,2]}(x)$, $f_Y(y)=3y^2\,\mathbf 1_{[0,1]}(y)$, $X$ et $Y$ sont indépendantes et $P(X\le1,Y\le\tfrac12)=\tfrac1{32}$ (avec la constante $3$ de l'énoncé, $\tfrac1{16}$). Les probabilités $P(X=1)$ et $P(Y=\tfrac12)$ valent $0$ quelle que soit la constante, car les variables sont continues.
+
+</Piege>

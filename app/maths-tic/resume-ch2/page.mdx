@@ -1,26 +1,44 @@
 export const metadata = {
   title: "Résumé du chapitre 2 — Intégrale de Lebesgue et théorèmes de convergence",
-  description: "Méthodes, pièges et quiz : intégrale de lebesgue et théorèmes de convergence.",
+  description: "Formules, méthodes et pièges : intégrale de Lebesgue et théorèmes de convergence.",
 };
 
 # Résumé du chapitre 2 — Intégrale de Lebesgue et théorèmes de convergence
 
+<h2 id="formules">À retenir</h2>
+
+- Construction : étagée positive $\int s=\sum a_i\lambda(E_i)$ ; mesurable positive $\int f=\sup\{\int s : 0\le s\le f\}$ ; signe quelconque $\int f=\int f^+-\int f^-$ (intégrable si les deux sont finies). $\int_F f=\int f\chi_F$.
+- Propriétés : linéarité, croissance ; $f$ intégrable $\iff|f|$ intégrable, $|\int f|\le\int|f|$ ; pour $f\ge0$, $\int f=0\iff f=0$ p.p.
+- Presque partout : fausse sur un ensemble de mesure nulle ; deux fonctions égales p.p. ont la même intégrale (Dirichlet : $\int D=0$).
+- $L^p$ : classes (égalité p.p.) avec $\|f\|_p<\infty$ ; norme sur les classes, semi-norme sur les fonctions ; complet ; $L^2$ de Hilbert. $L^\infty$ : $\|f\|_\infty=\inf\{c : \lambda(|f|>c)=0\}$ ; exemple $f=x$ sur $\mathbb Z$, $1$ ailleurs : $\|f\|_\infty=1$.
+
+$$\text{Beppo-Levi } (0\le f_n\nearrow f):\ \lim\int f_n=\int f$$
+
+$$\text{Dominée } (f_n\to f\text{ p.p.},\ |f_n|\le g\in L^1):\ \lim\int f_n=\int f$$
+
+$$I(t)=\int f(t,x)\,dx:\ \text{continue si }|f|\le g;\quad I'(t_0)=\int\partial_tf(t_0,x)\,dx\text{ si }|\partial_tf|\le g$$
+
+$$\text{Fubini } (f\in L^1(\mathbb R^2)):\ \iint f=\int\Big(\int f\,dx\Big)dy=\int\Big(\int f\,dy\Big)dx$$
+
 <h2 id="methodes">Méthodes</h2>
 
-1. Limite d'intégrales : monotone si suite positive croissante, sinon dominée.
-2. Intégrale concentrée (facteur $n$) : poser $y=nx$ avant de dominer.
-3. Série de fonctions positives : convergence monotone sur les sommes partielles.
-4. Fonction définie par une intégrale : domination locale de $f$ puis de $\partial_tf$.
-5. Fubini : vérifier $\iint|f|<\infty$.
+1. Limite d'intégrales : monotone si suite positive croissante, sinon dominée (limite simple, majorant $g$ indépendant de $n$, $g$ intégrable, conclure).
+2. Exemple monotone : $f_n=\dfrac{e^{-x}}{\sqrt x+1/n}\nearrow\dfrac{e^{-x}}{\sqrt x}$, d'intégrale $\sqrt\pi$ ($x=t^2$).
+3. Intégrale concentrée (facteur $n$) : poser $y=nx$ avant de dominer ; $u_n=\int\dfrac{n e^{-x^2}\cos x}{1+n^2x^2}dx\to\pi$ (domination par $1/(1+y^2)$).
+4. Série de fonctions positives : convergence monotone sur les sommes partielles.
+5. Fonction définie par une intégrale : domination locale de $f$ puis de $\partial_tf$ (continuité par la dominée sur $f(t_n,x)$).
+6. Fubini : vérifier $\iint|f|<\infty$ ; pour $f\ge0$ calcul direct possible (Tonelli, complément au support).
 
 <SuiteDemo />
 
 <h2 id="pieges">Pièges à éviter</h2>
 
 - Un majorant qui dépend de $n$.
-- Confondre convergence simple et convergence des intégrales.
+- Confondre convergence simple et convergence des intégrales : $n^2xe^{-nx}\to0$ simplement mais $\int_0^\infty=1$ pour tout $n$ (ni dominée, ni monotone) ; sur $[a,+\infty[$ avec $a>0$, $(1+na)e^{-na}\to0$.
 - Traiter $\|\cdot\|_p$ comme une norme sur les fonctions et non sur les classes.
 
-<h2 id="quiz">Quiz interactif</h2>
+<Piege>
 
-<Quiz id="mt2" />
+Le support écrit le produit scalaire de $L^2$ sans conjugaison, $\int fg$ : correct pour des fonctions réelles seulement ; en général $\langle f,g\rangle=\int f\,\overline g$.
+
+</Piege>

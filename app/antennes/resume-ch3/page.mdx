@@ -23,8 +23,11 @@ export const metadata = {
 <tr><td>Direction du maximum</td><td>$\psi=0$ : $\cos\theta_0=-\varphi/(kd)$</td></tr>
 <tr><td>Ouverture (transversal)</td><td>$\Delta\theta_{3dB}\approx0{,}886\lambda/(Nd)$ ; entre nuls $\approx2\lambda/(Nd)$</td></tr>
 <tr><td>Lobes secondaires</td><td>premier à $\approx-13$ dB</td></tr>
+<tr><td>Lobes de réseau évités si</td><td>$d<\dfrac{\lambda}{1+|\cos\theta_0|}$ ($\lambda$ en transversal, $\lambda/2$ en longitudinal)</td></tr>
 <tr><td>Gain d'un réseau</td><td>$G=NG_e$ (éléments identiques en phase)</td></tr>
 <tr><td>Multiplication</td><td>champ $=$ élément $\times$ facteur de réseau</td></tr>
+<tr><td>Deux sources isotropes, $\varphi=0$, $\pi$, $\pi/2$ (cours)</td><td>en phase, $d=\lambda/4$ : $|\cos(kd\sin\theta)|$, ouverture $60^{\circ}$ ; en opposition : $|\sin(kd\sin\theta)|$, $120^{\circ}$ ; en quadrature, $d=\lambda/8$ : cardioïde, $180^{\circ}$, rayonnement en bout</td></tr>
+<tr><td>Yagi classique (UHF)</td><td>dipôle replié, $3$ directeurs, $1$ réflecteur ; $G=12$ dBi, $\Delta\theta_{3dB}=70^{\circ}$</td></tr>
 </tbody>
 </table>
 </TableWrap>
@@ -35,7 +38,8 @@ export const metadata = {
 2. Maximum : $\psi=0$ ; nuls : zéros du numérateur.
 3. $N_{min}$ : $N\ge0{,}886\lambda/(d\,\Delta\theta)$ puis arrondir à l'entier supérieur ; longueur $(N-1)d$.
 4. Dépointage : $\varphi=-kd\cos\theta_0$ (ou $-kd\sin\theta_0$).
-5. Pour baisser les lobes secondaires : pondérer les amplitudes ; pour tourner le faisceau : des déphaseurs.
+5. Éléments parasites : à $\lambda/4$ du pilote, le champ subit un retard de $\pi/2$ et le courant induit est en opposition de phase ; un parasite un peu plus long que le pilote joue le réflecteur, un plus court le directeur.
+6. Pour baisser les lobes secondaires : pondérer les amplitudes ; pour tourner le faisceau : des déphaseurs.
 
 {/* anim:debut */}
 
@@ -45,9 +49,10 @@ export const metadata = {
 
 <h2 id="pieges">Pièges à éviter</h2>
 
-- $d\ge\lambda$ : lobes de réseau.
+- $d\ge\lambda$ : lobes de réseau ; avec un faisceau dépointé la limite est plus basse : $d<\lambda/(1+|\cos\theta_0|)$ (par exemple $0{,}609\lambda$ à $50^{\circ}$ de l'axe).
 - Arrondir $N$ vers le haut (l'ouverture doit être inférieure ou égale à celle demandée).
 - Le déphasage change la direction, pas le gain.
+- Le calcul du champ total n'utilise que les impédances propres des éléments ; le couplage (impédances mutuelles) est négligé, ce qui n'est pas le cas d'un réseau réel.
 
 <h2 id="frequence">Fréquence aux examens</h2>
 
@@ -66,10 +71,6 @@ export const metadata = {
 <Ressource type="article" href="https://fr.wikipedia.org/wiki/Antenne_r%C3%A9seau" titre="Wikipédia, Réseau d'antennes">Vue d'ensemble.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="an3" />
 
 {/* support:debut */}
 

@@ -1,0 +1,101 @@
+export const metadata = {
+  title: "DS 2024-2025 de probabilités (INDP1) — corrigé",
+};
+
+# DS de probabilités 2024-2025 — corrigé
+
+<p className="sub">INDP1, 1 h 30, sans documents (F. Abdelkefi et M. S. El Asmi). L'énoncé est une page scannée ; ce corrigé est rédigé à partir de sa lecture et chaque résultat est vérifié par simulation ou par calcul numérique.</p>
+
+<Exercice page="proba-p1/examens-2024" id="ex1">
+
+<h3 id="ex1">Exercice 1 — Tubes à essai défectueux</h3>
+
+<Corrige label="Corrigé">
+
+Soit $D$ l'événement « le tube est défectueux ». $A$, $B$, $C$ forment une partition, avec $P(A)=0{,}5$, $P(B)=0{,}3$, $P(C)=0{,}2$ et $P(D\mid A)=0{,}02$, $P(D\mid B)=0{,}03$, $P(D\mid C)=0{,}04$.
+
+<b>1.</b> Probabilités totales :
+
+$$
+P(D)=0{,}5\times0{,}02+0{,}3\times0{,}03+0{,}2\times0{,}04=0{,}010+0{,}009+0{,}008=0{,}027 .
+$$
+
+<b>2.</b> Formule de Bayes :
+
+$$
+P(A\mid D)=\frac{P(D\mid A)P(A)}{P(D)}=\frac{0{,}010}{0{,}027}=\frac{10}{27}\approx0{,}370 .
+$$
+
+<Reponse>$P(D)=0{,}027$ ; $P(A\mid D)=\dfrac{10}{27}\approx0{,}370$.</Reponse>
+
+<Methode>« Quelle est la probabilité qu'il soit défectueux » : probabilités totales sur la partition des fournisseurs ; « sachant qu'il est défectueux, d'où vient-il » : Bayes, avec le même dénominateur.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba-p1/examens-2024" id="ex2">
+
+<h3 id="ex2">Exercice 2 — Loi exponentielle de paramètre 1</h3>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> $F_X(x)=\displaystyle\int_0^xe^{-s}ds=1-e^{-x}$ pour $x\ge0$, et $F_X(x)=0$ pour $x<0$.
+
+<b>2.</b> $P(X\ge t)=e^{-t}$ pour $t\ge0$, et $P(X\ge t)=1$ pour $t<0$.
+
+<b>3.</b> Pour $0\le s\le t$, $\displaystyle P(X>t\mid X>s)=\frac{P(X>t)}{P(X>s)}=\frac{e^{-t}}{e^{-s}}=e^{-(t-s)}=P(X>t-s)$ : <b>absence de mémoire</b>.
+
+<b>4.</b> $P(X=3)=0$ pour une variable à densité. Donc $P(X=3\text{ ou }X>3)=P(X\ge3)=e^{-3}\approx0{,}0498$ et $P(X=3,\,X>3)=0$ (événement impossible : $X=3$ exclut $X>3$).
+
+<b>5.(a)</b> Pour $z\ge0$, par indépendance, $P(Z>z)=P(X>z)P(Y>z)=e^{-2z}$, donc
+
+$$
+F_Z(z)=1-e^{-2z}\quad(z\ge0),\qquad F_Z(z)=0\quad(z<0).
+$$
+
+<b>5.(b)</b> $f_Z(z)=F_Z'(z)=2e^{-2z}$ pour $z\ge0$ et $0$ sinon : $Z=\min(X,Y)\sim\mathcal E(2)$.
+
+<Reponse>$F_X(x)=1-e^{-x}$ ; $P(X\ge t)=e^{-t}$ ; $P(X>t\mid X>s)=e^{-(t-s)}$ ; $P(X=3\text{ ou }X>3)=e^{-3}$, $P(X=3,X>3)=0$ ; $F_Z(z)=1-e^{-2z}$, $f_Z(z)=2e^{-2z}$.</Reponse>
+
+<Methode>Pour un minimum, passer par la queue $P(Z>z)$ : le produit des queues devient une somme d'exposants.</Methode>
+
+</Corrige>
+
+</Exercice>
+
+<Exercice page="proba-p1/examens-2024" id="ex3">
+
+<h3 id="ex3">Exercice 3 — Densité conjointe $Cxe^{-x(y+1)}$</h3>
+
+<Corrige label="Corrigé">
+
+<b>1.</b> Pour $x>0$, $\displaystyle\int_0^{+\infty}xe^{-x(y+1)}dy=e^{-x}$, puis $\displaystyle\int_0^{+\infty}e^{-x}dx=1$. L'intégrale totale vaut $C\times1$, donc $C=1$.
+
+<b>2.</b> $f_X(x)=e^{-x}$ pour $x\ge0$ (c'est le calcul précédent), et
+
+$$
+f_Y(y)=\int_0^{+\infty}xe^{-x(y+1)}dx=\frac1{(1+y)^2},\qquad y\ge0 .
+$$
+
+<b>3.</b> $f_X(x)f_Y(y)=\dfrac{e^{-x}}{(1+y)^2}\neq xe^{-x}e^{-xy}=f_{XY}(x,y)$ : $X$ et $Y$ ne sont <b>pas indépendantes</b>. On le voit aussi sur la loi conditionnelle $f_{Y\mid X=x}(y)=xe^{-xy}$, qui dépend de $x$.
+
+<b>4.(a)</b> $(u,v)=(x,xy)$ avec $x\ge0$ et $y\ge0$ : le support de $(U,V)$ est $\{u\ge0,\ v\ge0\}$.
+
+<b>4.(b)</b> L'inverse est $x=u$, $y=v/u$ ; le jacobien vaut $\left|\dfrac{\partial(x,y)}{\partial(u,v)}\right|=\dfrac1u$. Donc
+
+$$
+f_{UV}(u,v)=f_{XY}\Big(u,\frac vu\Big)\cdot\frac1u=u\,e^{-u(\frac vu+1)}\cdot\frac1u=e^{-u}\,e^{-v},\qquad u\ge0,\ v\ge0 .
+$$
+
+<b>4.(c)</b> $f_V(v)=\displaystyle\int_0^{+\infty}e^{-u}e^{-v}du=e^{-v}$ pour $v\ge0$ : $V\sim\mathcal E(1)$.
+
+<b>4.(d)</b> $f_{UV}(u,v)=e^{-u}e^{-v}=f_U(u)f_V(v)$ sur un support rectangulaire : $U=X$ et $V$ sont <b>indépendantes</b>, toutes deux de loi $\mathcal E(1)$.
+
+<Reponse>$C=1$ ; $f_X(x)=e^{-x}$, $f_Y(y)=\dfrac1{(1+y)^2}$ ; $X$, $Y$ dépendantes ; $f_{UV}(u,v)=e^{-u-v}$ sur $\mathbb R_+^2$ ; $f_V(v)=e^{-v}$ ; $X$ et $V$ indépendantes.</Reponse>
+
+<Methode>Un changement de variables bien choisi (ici $V=XY$) peut rendre indépendantes des variables qui ne l'étaient pas : vérifier le support, appliquer le jacobien, puis tester la factorisation.</Methode>
+
+</Corrige>
+
+</Exercice>

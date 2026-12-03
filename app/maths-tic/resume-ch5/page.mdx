@@ -1,25 +1,38 @@
 export const metadata = {
   title: "Résumé du chapitre 5 — Convergence, équations et convolution des distributions",
-  description: "Méthodes, pièges et quiz : convergence, équations et convolution des distributions.",
+  description: "Formules, méthodes et pièges : convergence, équations et convolution des distributions.",
 };
 
 # Résumé du chapitre 5 — Convergence, équations et convolution des distributions
+
+<h2 id="formules">À retenir</h2>
+
+- $T_n\to T$ dans $\mathcal D'$ si $\langle T_n,\varphi\rangle\to\langle T,\varphi\rangle$ pour toute $\varphi$. Exemples : $\delta_n\to0$ ; $\dfrac{\tau_{-h}T-T}{h}\to T'$ ; convergence uniforme ou $L^2$ sur tout segment $\Rightarrow$ convergence dans $\mathcal D'$ (sommes partielles de Fourier). La dérivation est continue.
+- Équation $gT=S$ : solution particulière $T_0$ plus les solutions de $gu=0$.
+
+$$tT=0\iff T=k\delta\qquad t^nT=0\iff T=\sum_{k=0}^{n-1}A_k\delta^{(k)}\qquad (t-a)^nT=0\iff T=\sum_{k<n}A_k\delta_a^{(k)}$$
+
+$$t^nT=f,\ f/t^n\in L^1_{loc}:\ T=T_{f/t^n}+\sum_{k<n}A_k\delta^{(k)}$$
+
+$$\langle T*S,\varphi\rangle=\big\langle T_x,\langle S_y,\varphi(x+y)\rangle\big\rangle$$
+
+- Existence de $T*S$ : l'une à support compact, ou les deux causales (alors $T*S$ causale) ; $\varphi*T$ est $C^\infty$.
+- Propriétés : $T*S=S*T$, $\delta*T=T$, $\delta_a*T=\tau_aT$, $\delta_a*\delta_b=\delta_{a+b}$, $(S*T)'=S'*T=S*T'$, $\delta^{(n)}*T=T^{(n)}$ ; associativité pour trois causales ou à supports compacts.
+- Primitive : $T$ causale, $H*T$ est la seule primitive causale ($(H*T)'=T$). Inverse causal : $H*\delta'=\delta$ ; $(\delta'-a\delta)^{-1}=e^{at}H$.
+- Périodisation : $f$ nulle hors de $[0,a]$, $g=f*\Sha_a$ avec $\Sha_a=\sum\delta_{na}$. Convoler par un peigne périodise, multiplier échantillonne. Autocorrélation $K_T=T*T_\sigma$ : $K_\delta=\delta$, $K_{\Sha_1}$ n'existe pas.
+- $\mathcal S$ : $C^\infty$ à décroissance rapide ; distributions tempérées $\mathcal S'$ (cadre de la TF, non traité dans le support).
 
 <h2 id="methodes">Méthodes</h2>
 
 1. Limite dans $\mathcal D'$ : calculer $\langle T_n,\varphi\rangle$ (intégration par parties, changement de variable).
 2. Résoudre $t^nT=S$ : solution particulière plus $\sum_{k<n}A_k\delta^{(k)}$.
-3. Convolution : se ramener à $\delta_a$ et $\delta^{(n)}$.
+3. Convolution : se ramener à $\delta_a$ et $\delta^{(n)}$ ; vérifier la condition de support avant.
 4. Inverser $\delta'-a\delta$ : $e^{at}H$.
 
 <DiracDemo />
 
 <h2 id="pieges">Pièges à éviter</h2>
 
-- Oublier les constantes dans la solution générale.
+- Oublier les constantes $A_k\delta^{(k)}$ dans la solution générale.
 - Convoler deux distributions sans condition de support.
-- Confondre périodisation et échantillonnage.
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="mt5" />
+- Confondre périodisation (convolution par un peigne) et échantillonnage (multiplication).

@@ -3,6 +3,7 @@
 Usage : python3 scripts/chapter-support.py "~/Documents/supcom-drive/semestre 1/P2"
 Relancer ne duplique rien : les blocs ajoutés sont délimités puis remplacés.
 """
+import os
 import re
 import shutil
 import subprocess
@@ -23,13 +24,89 @@ HATEM = "signal/cours/hatem-support-de-cours.pdf"
 RIADH = "signal/cours/riadh-cours-2025.pdf"
 HAMZA = "ip/cours/reseaux-locaux-et-ip-hamza-2024-2025.pdf"
 VHDL = "circuits/cours/cours-vhdl-fsm-fpga.pdf"
+MESSAOUDI = "droit/cours/cours-messaoudi-2026-2027.pdf"
+
+# Fichiers du dossier « morsi » (zip S1 extrait dans ~/Documents/morsi-s1) : destination dans public/pdf -> source
+MORSI_ROOT = Path.home() / "Documents/morsi-s1/S1"
+MORSI = {
+    "antennes/cours/2024-ch5-ch6-choubani.pdf": "Antennes/Docs_Cours_TD_Quiz_Ex/Antennes_2024_Chapitres5&6_INDP1_ST.pdf",
+    "antennes/cours/2024-rb-ch5-bilan.pdf": "Antennes/Antenne autre (Rim)/Pres_Ant_RB_INDP1-2024-2025_chapitre 5.pdf",
+    "antennes/cours/2024-rb-ch6-ouvertures.pdf": "Antennes/Antenne autre (Rim)/Pres_Ant_RB_INDP1-2024-2025_chapitre 6.pdf",
+    "antennes/td/quiz5-corrige.pdf": "Antennes/Antenne autre (Rim)/Correction TD4_2024-2025.pdf",
+    "antennes/td/exercices-nov2024.pdf": "Antennes/Docs_Cours_TD_Quiz_Ex/Exercices_Solutions_ANT_Nov2024_ST.pdf",
+    "antennes/td/travaux-personnels-2024.pdf": "Antennes/Docs_Cours_TD_Quiz_Ex/TD_Travaux_Personnems_INDP1D&F 2024.pdf",
+    "antennes/exam/exam-2019-enonce.pdf": "Antennes/Anciens examens Antennes Choubani/A_Juin2019_EXAMEN_HF_ANT_PRINCIPAL.pdf",
+    "antennes/exam/exam-2021r-enonce.pdf": "Antennes/Anciens examens Antennes Choubani/A_Juill2021_EXAMEN_ANT_Rattrapge.pdf",
+    "antennes/exam/exam-2022r-enonce.pdf": "Antennes/Anciens examens Antennes Choubani/A_Juin2022_EXAMEN_ANT_Rattrapge.pdf",
+    "antennes/exam/exam-2024-corrige-officiel.pdf": "Antennes/Antenne autre (Rim)/Anciens Examens-Ant_2024/2024/Correction_Examen Antennes 2024_Session_Principale.pdf",
+    "signal/exam/exam-2011-enonce.pdf": "Th├йorie du signal/AnciensExamensTheorieSignal2024/2011/DSsignal11tfinal.pdf",
+    "signal/exam/exam-2012-corrige-officiel.pdf": "Th├йorie du signal/Theorie de signal/DS12corrig├й.pdf",
+    "signal/exam/exam-2015-corrige-officiel.pdf": "Th├йorie du signal/Theorie de signal/DS_signal_correction_2015.pdf",
+    "signal/exam/exam-2016-corrige-manuscrit.pdf": "_generated/signal-2016-corrections.pdf",
+    "signal/td/recueil-2019.pdf": "Th├йorie du signal/Recueil d'exercices en traitement du Signal Janvier 2019.pdf",
+    "signal/td/td-revision.pdf": "Th├йorie du signal/TDrev.pdf",
+    "signal/td/quantification-optimale-corrige.pdf": "Th├йorie du signal/Theorie de signal/Exercice1QuantificationOptimaleCorrig├й.pdf",
+    "signal/td/quantification-ex3-corrige.pdf": "Th├йorie du signal/Theorie de signal/ExerciceCorrigeQuantificationOptimale.pdf",
+    "signal/td/tf-corrige.pdf": "Th├йorie du signal/Theorie de signal/ExerciceTFCorrig├й.pdf",
+    "signal/td/autocorrelation-corrige-1.pdf": "Th├йorie du signal/Theorie de signal/CorrectionExerciceAutocorrelationp1.pdf",
+    "signal/td/autocorrelation-corrige-2.pdf": "Th├йorie du signal/Theorie de signal/CorrectionExerciceAutoorrelationp2.pdf",
+    "p1/hf/td-quiz3-solutions.pdf": "hyperfr├йquences/TD/Quiz3_Solutions_HF_Partie3_2024.pdf",
+    "p1/hf/td-quiz4-solutions.pdf": "hyperfr├йquences/TD/Quiz4_Solutions-HF_Partie4_2024.pdf",
+    "p1/reseaux/examens-ex-2022-corr.pdf": "Architectures et Fonctions des R├йseaux de T├йl├йcommunication/exams architechture reseaux/Examen 2022 Corrig├й.pdf",
+    "p1/reseaux/td-td-4.pdf": "_generated/reseaux-td4.pdf",
+    "p1/reseaux/td-td-4-corr.pdf": "Architectures et Fonctions des R├йseaux de T├йl├йcommunication/exams architechture reseaux/Correction - TD4.pdf",
+    "p1/reseaux/td-td-1-ancien.pdf": "Architectures et Fonctions des R├йseaux de T├йl├йcommunication/exams architechture reseaux/TD1 - Error Control.pdf",
+    "p1/reseaux/td-td-1-ancien-corr.pdf": "Architectures et Fonctions des R├йseaux de T├йl├йcommunication/exams architechture reseaux/Correction -TD1.pdf",
+    "p1/reseaux/td-td-2-ancien.pdf": "Architectures et Fonctions des R├йseaux de T├йl├йcommunication/exams architechture reseaux/TD2 - Couche Physique.pdf",
+    "p1/reseaux/td-td-2-ancien-corr.pdf": "Architectures et Fonctions des R├йseaux de T├йl├йcommunication/exams architechture reseaux/Correction -TD2.pdf",
+    "circuits/td/td3-complement-enonce.pdf": "Circuits et Syst├иmes Num├йriques/DSs/TD_03.pdf",
+    "circuits/td/td3-complement-corrige.pdf": "Circuits et Syst├иmes Num├йriques/DSs/T.D. 3 Corrig├й Logique s├йquentielle.pdf",
+}
+
+
+def morsi_files():
+    for destination, source in MORSI.items():
+        gs([MORSI_ROOT / source], PDF / destination)
+
+
+# Fichiers du dossier « saif » (OneDrive_2026-12-02.zip extrait dans ~/Documents/saif-s1) : destination -> préfixes des composants du chemin
+SAIF_ROOT = Path.home() / "Documents/saif-s1"
+SIGNAL_HATEM = ["Semestre", "P2", "th", "Traitement de signal", "Traitement de signal"]
+SAIF = {
+    "signal/exam/exam-2008-enonce.pdf": SIGNAL_HATEM + ["Ex_signal_08.pdf"],
+    "signal/exam/exam-2009-enonce.pdf": SIGNAL_HATEM + ["DS_signal_09.pdf"],
+    "signal/exam/exam-2010-ds.pdf": SIGNAL_HATEM + ["DS_signal_10.pdf"],
+    "signal/exam/exam-2010-examen.pdf": SIGNAL_HATEM + ["Ex_signal_10.pdf"],
+    "signal/exam/exam-2014-complet.pdf": SIGNAL_HATEM + ["Ex_signal14.pdf"],
+    "signal/exam/exam-2017-ds-fevrier.pdf": SIGNAL_HATEM + ["DS_signal_17.pdf"],
+    "signal/exam/exam-2017-complet.pdf": SIGNAL_HATEM + ["Ex_signal_17.pdf"],
+    "signal/exam/exam-2017r-enonce.pdf": SIGNAL_HATEM + ["Ex_Signal_Rat_17.pdf"],
+    "signal/exam/exam-2018-complet.pdf": SIGNAL_HATEM + ["Ex_Signal_18.pdf"],
+    "signal/exam/exam-2018r-enonce.pdf": SIGNAL_HATEM + ["Ex_Rattrapage_Signal_18.pdf"],
+    "signal/exam/exam-2019-ds.pdf": SIGNAL_HATEM + ["DS_signal_2019.pdf"],
+    "signal/exam/exam-2019-corrige.pdf": SIGNAL_HATEM + ["Correction Examen Signal 2018-2019.pdf"],
+    "signal/exam/exam-2020-blanc.pdf": SIGNAL_HATEM + ["TS_Examen_blanc_2020.pdf"],
+    "droit/exam/exam-2022-enonce.pdf": ["Semestre", "P2", "Droit", "examen droit des affaires rattrapage 2022.pdf"],
+}
+
+
+def resolve(root, parts):
+    for part in parts:
+        root = next(root / name for name in sorted(os.listdir(root)) if name.startswith(part))
+    return root
+
+
+def saif_files():
+    for destination, parts in SAIF.items():
+        gs([resolve(SAIF_ROOT, parts)], PDF / destination)
+
 
 # (matière, chapitre) -> (animation MDX ou None, documents)
 CHAPTERS = {
-    ("signal", "1"): (None, [doc(SIALA, "Cours de M. Siala", (3, 89)), doc("signal/cours/riadh-chapitre-1.pdf", "Cours de Riadh, chapitre 1")]),
-    ("signal", "2"): (None, [doc(SIALA, "Cours de M. Siala", (90, 199)), doc(RIADH, "Cours de Riadh", (15, 32)), doc(HATEM, "Support de Hatem", (5, 30))]),
-    ("signal", "3"): (None, [doc(SIALA, "Cours de M. Siala", (200, 293)), doc("signal/cours/riadh-chapitre-3.pdf", "Cours de Riadh, chapitre 3"), doc(HATEM, "Support de Hatem", (31, 34))]),
-    ("signal", "4"): ("<DftDemo />", [doc(SIALA, "Cours de M. Siala", (294, 327)), doc(RIADH, "Cours de Riadh", (33, 51)), doc(HATEM, "Support de Hatem", (35, 44)), doc("signal/cours/hatem-seance-4-tftd-tfd.pdf", "Séance TFTD et TFD de Hatem")]),
+    ("signal", "1"): (None, [doc(SIALA, "Cours de M. Siala", (3, 89)), doc("signal/cours/riadh-chapitre-1.pdf", "Cours de Riadh, chapitre 1"), doc("signal/documents/seance-1.pdf", "Séance 1 de Hatem (diaporama)")]),
+    ("signal", "2"): (None, [doc(SIALA, "Cours de M. Siala", (90, 199)), doc(RIADH, "Cours de Riadh", (15, 32)), doc(HATEM, "Support de Hatem", (5, 30)), doc("signal/documents/seance-2.pdf", "Séance 2 de Hatem (diaporama)"), doc("signal/documents/autocorrelation-rect.pdf", "Note de Hatem : autocorrélation de la porte"), doc("signal/documents/convolution-rect.pdf", "Note de Hatem : convolution de deux portes"), doc("signal/documents/note-28-10.pdf", "Note de Hatem du 28 octobre : corrélation et densités spectrales")]),
+    ("signal", "3"): (None, [doc(SIALA, "Cours de M. Siala", (200, 293)), doc("signal/cours/riadh-chapitre-3.pdf", "Cours de Riadh, chapitre 3"), doc(HATEM, "Support de Hatem", (31, 34)), doc("signal/documents/seance-3.pdf", "Séance 3 de Hatem (diaporama)")]),
+    ("signal", "4"): ("<DftDemo />", [doc(SIALA, "Cours de M. Siala", (294, 327)), doc(RIADH, "Cours de Riadh", (33, 51)), doc(HATEM, "Support de Hatem", (35, 44)), doc("signal/cours/hatem-seance-4-tftd-tfd.pdf", "Séance TFTD et TFD de Hatem"), doc("signal/documents/tftd-tfd-notes.pdf", "TFTD et TFD : notes manuscrites de Hatem")]),
     ("proba", "1"): ("<GaussBell />", [doc("proba/cours/chap4-loi-gaussienne.pdf", "Loi gaussienne")]),
     ("proba", "2"): ("<ConvergenceDemo />", [doc("proba/cours/chap5-convergence.pdf", "Convergence")]),
     ("proba", "3"): ("<TrajectoireDemo />", [doc("proba/cours/pa1-introduction-processus.pdf", "Introduction aux processus")]),
@@ -39,16 +116,16 @@ CHAPTERS = {
     ("ip", "2"): ("<Ipv4Header />", [doc(HAMZA, "Cours de R. Hamza", (56, 79))]),
     ("ip", "3"): ("<SousReseauDemo />", [doc(HAMZA, "Cours de R. Hamza", (80, 102))]),
     ("ip", "4"): ("<IcmpHeader />", [doc(HAMZA, "Cours de R. Hamza", (103, 122))]),
-    ("circuits", "1"): ("<KarnaughDemo />", [doc("circuits/cours/recueil-logique-combinatoire.pdf", "Recueil de logique combinatoire"), doc("circuits/td/td1-corrige-officiel.pdf", "TD 1 corrigé")]),
-    ("circuits", "2"): ("<CompteurDemo />", [doc("circuits/td/td2-corrige-officiel.pdf", "TD 2 corrigé (logique séquentielle)")]),
+    ("circuits", "1"): ("<KarnaughDemo />", []),
+    ("circuits", "2"): ("<CompteurDemo />", []),
     ("circuits", "3"): ("<AdditionneurDemo />", [doc(VHDL, "Cours VHDL : fondements", (1, 29))]),
     ("circuits", "4"): ("<CompteurDemo />", [doc(VHDL, "Cours VHDL : processus, composants, test bench", (30, 54))]),
     ("circuits", "5"): ("<Fsm101Demo />", [doc(VHDL, "Cours : machines à états", (55, 87))]),
     ("circuits", "6"): ("<LutDemo />", [doc(VHDL, "Cours : logique programmable et FPGA", (88, 157))]),
-    ("antennes", "1"): ("<DiagrammeDemo />", [doc("antennes/cours/2025-ch1-rayonnement.pdf", "Cours 2025-2026, chapitre 1 : introduction"), doc("antennes/cours/2025-ch2-caracteristiques.pdf", "Cours 2025-2026, chapitre 2 : caractéristiques et antennes élémentaires"), doc("antennes/td/td1-corrige.pdf", "TD 1 corrigé")]),
-    ("antennes", "2"): ("<DiagrammeDemo />", [doc("antennes/cours/2025-ch3-dipoles.pdf", "Cours 2025-2026, chapitre 3 : les dipôles"), doc("antennes/td/td2-corrige.pdf", "TD 2 corrigé")]),
-    ("antennes", "3"): ("<ReseauDemo />", [doc("antennes/cours/2025-ch4-reseaux.pdf", "Cours 2025-2026, chapitre 4 : alignements et réseaux"), doc("antennes/td/td3-corrige.pdf", "TD 3 corrigé")]),
-    ("antennes", "4"): ("<LiaisonDemo />", [doc("antennes/cours/rb5-bilan.pdf", "R. Barrak 2020, bilan de liaison"), doc("antennes/cours/fc5-emission-reception.pdf", "F. Choubani 2020, émission et réception")]),
+    ("antennes", "1"): ("<DiagrammeDemo />", [doc("antennes/cours/2025-ch1-rayonnement.pdf", "Cours 2025-2026, chapitre 1 : introduction"), doc("antennes/cours/2025-ch2-caracteristiques.pdf", "Cours 2025-2026, chapitre 2 : caractéristiques et antennes élémentaires")]),
+    ("antennes", "2"): ("<DiagrammeDemo />", [doc("antennes/cours/2025-ch3-dipoles.pdf", "Cours 2025-2026, chapitre 3 : les dipôles")]),
+    ("antennes", "3"): ("<ReseauDemo />", [doc("antennes/cours/2025-ch4-reseaux.pdf", "Cours 2025-2026, chapitre 4 : alignements et réseaux")]),
+    ("antennes", "4"): ("<LiaisonDemo />", [doc("antennes/cours/2024-rb-ch5-bilan.pdf", "R. Barrak 2024-2025, chapitre 5 : bilan de liaison"), doc("antennes/cours/2024-rb-ch6-ouvertures.pdf", "R. Barrak 2024-2025, chapitre 6 : ouvertures rayonnantes"), doc("antennes/cours/2024-ch5-ch6-choubani.pdf", "F. Choubani 2024, chapitres 5 et 6 : émission, réception, ouvertures")]),
     ("so", "1"): ("<CycleDemo />", [doc("so/cours/ch1-architecture-des-ordinateurs.pdf", "Chapitre 1 : architecture")]),
     ("so", "2"): ("<EtatsDemo />", [doc("so/cours/ch2-introduction-aux-se.pdf", "Chapitre 2 : introduction aux SE")]),
     ("so", "3"): ("<OrdonnancementDemo />", [doc("so/cours/ch3-ordonnancement.pdf", "Chapitre 3 : ordonnancement")]),
@@ -65,6 +142,10 @@ CHAPTERS = {
     ("algo", "9"): ("<PileFileDemo />", [doc("algo/p2/chap9-piles-files.pdf", "Chapitre 9 : piles et files")]),
     ("algo", "10"): ("<ArbreDemo />", [doc("algo/p2/chap10-arbres.pdf", "Chapitre 10 : arbres")]),
     ("algo", "11"): ("<DijkstraDemo />", [doc("algo/p2/chap11-graphes.pdf", "Chapitre 11 : graphes")]),
+    ("droit", "1"): ("<NormesDemo />", [doc(MESSAOUDI, "Cours de H. Messaoudi", (1, 19))]),
+    ("droit", "2"): ("<SocieteDemo />", [doc(MESSAOUDI, "Cours de H. Messaoudi", (20, 63)), doc("droit/cours/code-societes-commerciales-ar.pdf", "Code des sociétés commerciales, version arabe"), doc("droit/cours/decret-loi-2020-33-auto-entrepreneur.pdf", "Décret-loi 2020-33 : l'auto-entrepreneur"), doc("droit/cours/loi-2020-30-ess.pdf", "Loi 2020-30 : l'économie sociale et solidaire"), doc("droit/cours/decret-2022-765-crowdfunding.pdf", "Décret 2022-765 : le crowdfunding en valeurs mobilières"), doc("droit/cours/decret-15-2022-societes-citoyennes.pdf", "Décret-loi 15 de 2022 : les sociétés citoyennes (arabe)"), doc("droit/cours/statuts-types-societes-citoyennes.pdf", "Statuts types des sociétés citoyennes (arabe)")]),
+    ("droit", "3"): ("<FondsDemo />", [doc(MESSAOUDI, "Cours de H. Messaoudi", (64, 75)), doc("droit/cours/loi-2018-52-rne.pdf", "Loi 2018-52 : le Registre national des entreprises")]),
+    ("droit", "4"): ("<InfractionDemo />", [doc(MESSAOUDI, "Cours de H. Messaoudi", (76, 85))]),
     ("anglais", "1"): (None, [doc("anglais/course1.pdf", "Unit 1")]),
     ("anglais", "2"): (None, [doc("anglais/course2.pdf", "Unit 2")]),
     ("anglais", "3"): (None, [doc("anglais/course3.pdf", "Unit 3")]),
@@ -90,6 +171,10 @@ RESUMES = {
     ("circuits", "4"): [VHDL_RESUME],
     ("proba", "1"): [doc("proba/resumes/vecteurs-gaussiens.pdf", "Résumé : vecteurs gaussiens (Drive partagé)")],
     ("proba", "2"): [doc("proba/resumes/convergence.pdf", "Résumé : convergence et théorèmes limites (Drive partagé)")],
+    ("droit", "1"): [doc("droit/resumes/resume-general.pdf", "Résumé : introduction et droit de l'entreprise (dossier morsi)")],
+    ("droit", "2"): [doc("droit/resumes/resume-chap1.pdf", "Résumé : constitution de la société (dossier morsi)"), doc("droit/resumes/tableau-familles.pdf", "Tableau comparatif des familles de sociétés (dossier morsi)")],
+    ("droit", "3"): [doc("droit/resumes/resume-chap2.pdf", "Résumé : le commerçant et le fonds de commerce (dossier morsi)")],
+    ("droit", "4"): [doc("droit/resumes/resume-chap3.pdf", "Résumé : le droit pénal des affaires (dossier morsi)")],
 }
 
 
@@ -100,6 +185,15 @@ def summaries(drive):
     gs([extra / "resumes-p2/résumé combinatoire.pdf"], PDF / "circuits/resumes/combinatoire.pdf")
     gs([extra / "resumes-p2/résumé séquentiel.pdf"], PDF / "circuits/resumes/sequentiel.pdf")
     gs([drive.parent / "P1/Circuits et Systèmes Numériques/Résumé VHDL.pdf"], PDF / "circuits/resumes/vhdl.pdf")
+    morsi = extra / "droit-morsi"
+    for name in ("resume-general", "resume-chap1", "resume-chap2", "resume-chap3", "tableau-familles"):
+        gs([morsi / f"{name}.pdf"], PDF / f"droit/resumes/{name}.pdf")
+    for name in ("decret-15-2022-societes-citoyennes", "statuts-types-societes-citoyennes"):
+        gs([morsi / f"{name}.pdf"], PDF / f"droit/cours/{name}.pdf")
+    for name in ("exam-2020-enonce", "exam-2020-corrige", "exam-2023-enonce", "exam-2023-corrige"):
+        gs([morsi / f"{name}.pdf"], PDF / f"droit/exam/{name}.pdf")
+    for name in ("quiz1", "quiz2"):
+        gs([morsi / f"{name}.pdf"], PDF / f"droit/td/{name}.pdf")
     out = PDF / "proba/resumes"
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -116,6 +210,7 @@ SECTIONS = {
     "antennes": {"1": "diagramme", "2": "demi-onde", "3": "uniforme", "4": "friis"},
     "so": {"1": "cycle", "2": "etats", "3": "algorithmes", "4": "memoire-virtuelle"},
     "c": {"1": "variables", "2": "chaines", "3": "adresses", "4": "struct", "5": "operations", "6": "files"},
+    "droit": {"1": "hierarchie", "2": "formes", "3": "fonds", "4": "classification"},
     "algo": {"7": "declaration", "8": "parcours", "8b": "double", "9": "file", "10": "parcours", "11": "dijkstra"},
 }
 C_SOURCES = {"4-structures": "4-C_programming (1).pdf", "5-listes": "5-C_programming.pdf", "6-piles-files": "6-C_programming.pdf"}
@@ -165,20 +260,14 @@ def office_to_pdf(source, directory):
 
 
 def signal_documents(drive):
-    parts = [f'# Documents de Hatem Boujemaa\n\n<p className="sub">Théorie du signal : diaporamas, exercices et notes manuscrites du Drive, non relus.</p>']
     with tempfile.TemporaryDirectory() as tmp:
         for name, title, files in SIGNAL_EXTRA:
             out = PDF / f"signal/documents/{name}.pdf"
             sources = [drive / f for f in files]
             gs([office_to_pdf(f, tmp) if f.suffix == ".pptx" else f for f in sources], out)
-            parts.append(f'<h2 id="{name}">{title}</h2>\n\n<PdfDoc src="/pdf/signal/documents/{name}.pdf" titre="{title} ({pages_of(out)} pages)" />')
     image = ROOT / "public/img/signal/dualite.png"
     image.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(drive / NOTES / "Dualité.png", image)
-    parts.append('<h2 id="dualite">Dualité</h2>\n\n<Figure src="/img/signal/dualite.png" alt="Note manuscrite sur la dualité de la transformée de Fourier">\n\nNote sur la dualité\n\n</Figure>')
-    page = ROOT / "app/signal/documents/page.mdx"
-    page.parent.mkdir(parents=True, exist_ok=True)
-    page.write_text('export const metadata = {\n  title: "Documents de H. Boujemaa",\n  description: "Diaporamas, exercices et notes de théorie du signal.",\n};\n\n' + "\n\n".join(parts) + "\n")
 
 
 def pages_of(path):
@@ -238,6 +327,8 @@ def main():
         gs([drive / f for f in sources], PDF / f"{name}.pdf")
     signal_documents(drive)
     summaries(drive)
+    morsi_files()
+    saif_files()
     count = 0
     for (subject, chapter), (demo, docs) in CHAPTERS.items():
         for kind in ("cours", "resume"):

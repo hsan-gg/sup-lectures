@@ -1,25 +1,51 @@
 export const metadata = {
   title: "Résumé du chapitre 3 — Produit de convolution",
-  description: "Méthodes, pièges et quiz : produit de convolution.",
+  description: "Formules, méthodes et pièges : produit de convolution.",
 };
 
 # Résumé du chapitre 3 — Produit de convolution
 
+<h2 id="formules">À retenir</h2>
+
+$$(f*g)(x)=\int_{\mathbb R}f(x-y)\,g(y)\,dy\qquad f*g=g*f,\ \ f*(g*h)=(f*g)*h,\ \ f*(g+h)=f*g+f*h$$
+
+$$f*g(\cdot-x_0)=(f*g)(\cdot-x_0)\qquad \mathcal F(f*g)=\mathcal Ff\cdot\mathcal Fg\ \ (f,g\in L^1)$$
+
+<TableWrap>
+<table>
+<thead>
+<tr><th>$f$</th><th>$g$</th><th>$f*g$</th><th>Inégalité</th></tr>
+</thead>
+<tbody>
+<tr><td>$L^1$</td><td>$L^1$</td><td>p.p., dans $L^1$</td><td>$\|f*g\|_1\le\|f\|_1\|g\|_1$</td></tr>
+<tr><td>$L^2$</td><td>$L^2$</td><td>partout, continue, bornée</td><td>$\|f*g\|_\infty\le\|f\|_2\|g\|_2$</td></tr>
+<tr><td>$L^1$</td><td>$L^2$</td><td>p.p., dans $L^2$</td><td>$\|f*g\|_2\le\|f\|_1\|g\|_2$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+- Régularisation : $f\in L^1$, $g\in C^n$ à dérivées bornées $\Rightarrow f*g\in C^n$ et $(f*g)^{(n)}=f*g^{(n)}$ (dérivation sous l'intégrale, majorant $M_k|f|$).
+- Suite régularisante $(\rho_n)$ : $\rho_n\ge0$, $\int\rho_n=1$, support dans $[-\varepsilon_n,\varepsilon_n]$, $\varepsilon_n\to0$ ; exemple $\rho_n(x)=n\rho(nx)$. Alors $\|f-f*\rho_n\|_p\to0$ pour $1\le p<\infty$, $\mathcal D$ dense dans $L^p$ ($p<\infty$), $f*\rho_n\to f$ uniformément sur tout compact si $f$ continue.
+- $f,g\in\mathcal S\Rightarrow f*g\in\mathcal S$. Filtrage : $y=h*x\Rightarrow Y=H\cdot X$.
+- Exemples : $\Pi*\Pi=\max(0,1-|x|)$ ; $(e^{-x}H)*(e^{-x}H)=xe^{-x}H$ ; $e^{-|x|}*e^{-|x|}=(1+|x|)e^{-|x|}$ (intégrale $4=\|f\|_1^2$).
+
 <h2 id="methodes">Méthodes</h2>
 
-1. Calculer $f*g$ : écrire les conditions sur $y$ pour que les deux facteurs soient non nuls, puis distinguer les cas selon $x$.
-2. Choisir l'inégalité selon les espaces (tableau du cours).
+1. Calculer $f*g$ : écrire les conditions sur $y$ pour que les deux facteurs soient non nuls, puis distinguer les cas selon $x$ (pour $e^{-|x|}$ : $y<0$, $0<y<x$, $y>x$).
+2. Choisir l'inégalité selon les espaces (tableau ci-dessus) : Cauchy-Schwarz pour $L^2*L^2$, Fubini-Tonelli pour $L^1*L^1$.
 3. Dériver sur la fonction la plus régulière.
-4. Contrôle : $\int f*g=\int f\int g$.
+4. Contrôle : $\int f*g=\int f\int g$ ; convolution de deux fonctions causales : causale.
 
 <ConvolutionDemo />
 
 <h2 id="pieges">Pièges à éviter</h2>
 
-- $(f*g)'$ n'est pas $f'g+fg'$.
+- $(f*g)'$ n'est pas $f'g+fg'$ : c'est $f'*g=f*g'$.
 - Appliquer deux fois le décalage.
 - Écrire une convolution sans vérifier son existence.
 
-<h2 id="quiz">Quiz interactif</h2>
+<Piege>
 
-<Quiz id="mt3" />
+Le support écrit $f(x)*g(x-x_0)$ : abus de notation, le résultat est $(f*g)(x-x_0)$. Il écrit aussi « $C(\mathbb R)$ dense dans $L^p$ pour $1\le p\le\infty$ » : faux pour $p=\infty$ (l'échelon reste à distance au moins $1/2$ des fonctions continues) ; retenir $1\le p<\infty$.
+
+</Piege>

@@ -35,6 +35,9 @@ export const metadata = {
 - `case` exige `when others` (`std_logic` a $9$ valeurs).
 - Signal : mis à jour à la fin du processus ; variable : immédiat.
 - `numeric_std` : `unsigned`, `signed`, conversions `to_integer`, `to_unsigned`.
+- Un OU exclusif $4$ bits s'écrit de quatre façons équivalentes (scalaire, demi-vecteurs, groupé, agrégation par `&`).
+- Produit de $P$ et $Q$ bits : $P+Q$ bits, à tronquer à la main ; `RESIZE(x, 9)` étend avant une addition avec retenue (aussi en `signed`).
+- `constant N` et `for … generate` rendent le code générique ; un composant s'instancie par `port map`.
 
 <h2 id="methodes">Méthodes</h2>
 
@@ -74,10 +77,6 @@ export const metadata = {
 <Ressource type="cours" href="https://www.doulos.com/knowhow/vhdl/" titre="Doulos, VHDL KnowHow">Guides sur les constructions VHDL.</Ressource>
 
 </Ressources>
-
-<h2 id="quiz">Quiz interactif</h2>
-
-<Quiz id="cc4" />
 
 {/* support:debut */}
 

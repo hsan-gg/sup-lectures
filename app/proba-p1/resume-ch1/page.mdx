@@ -1,0 +1,50 @@
+export const metadata = {
+  title: "Résumé du chapitre 1 — Espace probabilisable",
+  description: "Formules, méthodes et pièges : tribu, probabilité, indépendance, conditionnement, Bayes.",
+};
+
+# Résumé du chapitre 1 — Espace probabilisable
+
+<h2 id="formules">À retenir</h2>
+
+- Espace de probabilité $(\Omega,\mathcal A,P)$ : univers, tribu (contient $\emptyset$, stable par complémentaire et réunion dénombrable), mesure $P$ de masse $1$.
+- $P(\emptyset)=0$ ; $P(A^c)=1-P(A)$ ; $A\subset B\Rightarrow P(A)\le P(B)$ ; additivité pour des événements deux à deux incompatibles. Probabilité uniforme : $P(A)=\operatorname{card}(A)/\operatorname{card}(\Omega)$.
+- Indépendance : $P(A\cap B)=P(A)P(B)$. Conditionnelle : $P(A\mid B)=P(A\cap B)/P(B)$.
+
+$$P(A\cup B)=P(A)+P(B)-P(A\cap B)$$
+
+$$P(A)=\sum_iP(A\mid B_i)\,P(B_i)\qquad P(B_i\mid A)=\frac{P(A\mid B_i)\,P(B_i)}{\sum_jP(A\mid B_j)\,P(B_j)}$$
+
+où $\{B_i\}$ est une partition de $\Omega$.
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Calculer une réunion : complémentaire, formule du crible ou dénombrement direct.
+2. Tester l'indépendance : comparer $P(A\cap B)$ et $P(A)P(B)$ ; pour plusieurs événements, vérifier toutes les sous-familles.
+3. Problème de Bayes : nommer la partition, écrire les a priori et les vraisemblances, calculer $P(A)$ par les probabilités totales, former le quotient $P(A\cap B_i)/P(A)$. Test de dépistage du cours : $P(M\mid +)=19/118\approx16{,}1\ \%$.
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+<Piege>
+
+$P(A)=1$ n'implique pas $A=\Omega$, et $P(A)=0$ n'implique pas $A=\emptyset$. Pour une variable continue, l'événement $\{X=x\}$ n'est pas vide mais sa probabilité est nulle : $\{X\neq x\}$ est de probabilité $1$ sans être l'événement certain.
+
+</Piege>
+
+<Piege>
+
+<b>Indépendants n'est pas incompatibles.</b> Pour $A$ et $A^c$ : $P(A\cap A^c)=0$ alors que $P(A)\,P(A^c)=P(A)(1-P(A))\neq0$ en général. Deux événements incompatibles de probabilités non nulles sont au contraire dépendants.
+
+</Piege>
+
+<Piege>
+
+<b>Deux à deux n'est pas mutuellement.</b> Sur $\Omega=\{\omega_1,\omega_2,\omega_3,\omega_4\}$ muni de la probabilité uniforme, $A_1=\{\omega_1,\omega_2\}$, $A_2=\{\omega_2,\omega_3\}$, $A_3=\{\omega_1,\omega_3\}$ ont chacun la probabilité $\tfrac12$ et sont indépendants deux à deux ($P(A_i\cap A_j)=\tfrac14$), mais $P(A_1\cap A_2\cap A_3)=P(\emptyset)=0\neq\tfrac18=\prod_iP(A_i)$.
+
+</Piege>
+
+<Piege>
+
+$P(A\mid B)\neq P(B\mid A)$ en général : $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$ et $P(B\mid A)=\dfrac{P(A\cap B)}{P(A)}$ n'ont pas le même dénominateur.
+
+</Piege>
