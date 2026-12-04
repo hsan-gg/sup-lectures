@@ -29,6 +29,8 @@ Une chaîne est <b>homogène</b> si les probabilités de transition ne dépenden
 
 <h2 id="matrice">2. Matrice de transition et graphe</h2>
 
+<Figure src="/img/proba/pa3-souris-graphe.webp" alt="Labyrinthe à cinq pièces, graphe de la chaîne de Markov associée avec ses probabilités de transition et matrice de transition" width={756} height={476}>Exemple de la souris dans un labyrinthe : graphe et matrice de transition (diapositive 4, chapitre « Processus aléatoire de Markov » du cours de décembre 2024).</Figure>
+
 <Def>
 
 La <b>matrice de transition</b> $\pi=[p_{ij}]_{i,j=1..m}$ a pour coefficient $p_{ij}$ la probabilité d'aller de l'état $i$ à l'état $j$ en un pas. Elle est <b>stochastique</b> : $p_{ij}\ge0$ et chaque <b>ligne</b> somme à $1$ : $\sum_{j=1}^mp_{ij}=1$.

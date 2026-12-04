@@ -13,9 +13,13 @@ Un système informatique réunit une partie <b>matérielle</b> (processeur, mém
 
 <h2 id="von-neumann">2. Modèle de von Neumann</h2>
 
+<Figure src="/img/so/von-neumann.webp" alt="Modèle de von Neumann : mémoire d'instructions et de données, unité de contrôle, unité arithmétique et logique, entrée et sortie" width={920} height={720}>Schéma du modèle de von Neumann (diapositive 7, chapitre 1 du cours 2026-2027 de W. Zemzem).</Figure>
+
 Principe (1945) : <b>une mémoire unique</b> conserve à la fois les instructions et les données. Autour : l'unité centrale (unité de contrôle, UAL, accumulateur), la mémoire principale, les entrées/sorties, reliées par des <b>bus</b>. La <b>carte mère</b> (le « chef d'orchestre ») porte le processeur, la mémoire, les connecteurs d'extension et de stockage, et leurs bus et chipset.
 
 <h2 id="processeur">3. Le processeur</h2>
+
+<Figure src="/img/so/monoprocesseur.webp" alt="Schéma d'un ordinateur monoprocesseur : registres, UAL, bloc logique de commande, bus d'adresses, de données et de commande, mémoire" width={1100} height={482}>Schéma d'un ordinateur monoprocesseur (diapositive 11, chapitre 1 du cours 2026-2027 de W. Zemzem).</Figure>
 
 <TableWrap>
 <table>
@@ -52,6 +56,8 @@ Dans le TD 1 (exercice 1, question 2), le corrigé du Drive désigne le « regis
 
 <h2 id="memoire">4. La mémoire</h2>
 
+<Figure src="/img/so/hierarchie-memoire.webp" alt="Pyramide de la hiérarchie des mémoires, des registres au disque dur, avec temps d'accès et capacités" width={1100} height={470}>Hiérarchie des mémoires (diapositive 21, chapitre 1 du cours 2026-2027 de W. Zemzem).</Figure>
+
 Une mémoire de $n$ bits d'adresse référence au plus $2^n$ cases ; écriture = enregistrer, lecture = récupérer.
 
 <TableWrap>
@@ -80,6 +86,8 @@ Une mémoire de $n$ bits d'adresse référence au plus $2^n$ cases ; écriture =
 
 <h2 id="programme-memoire">5. Exécution d'un programme</h2>
 
+<Figure src="/img/so/programme-memoire.webp" alt="Organisation d'un programme en mémoire principale : zones TEXT, DATA, tas, espace libre et pile" width={1100} height={470}>Organisation d'un programme en mémoire (diapositive 28, chapitre 1 du cours 2026-2027 de W. Zemzem).</Figure>
+
 Le SE charge le programme en mémoire, lance son exécution, l'isole des autres et libère la mémoire à la fin. Un programme en mémoire comprend : <b>TEXT</b> (code, taille fixe), <b>DATA</b> (variables globales et statiques), <b>HEAP</b> (tas : allocation dynamique, `malloc`, croît vers les adresses hautes) et <b>STACK</b> (pile des appels de fonctions, croît vers le bas) ; pile et tas croissent l'un vers l'autre.
 
 <h3 id="pile">La pile</h3>
@@ -89,6 +97,8 @@ Le SE charge le programme en mémoire, lance son exécution, l'isole des autres 
 Exemple d'appels de fonctions (le cours le donne en Python) : `calcul()` pose $x=5$, $y=10$ puis appelle `addition(x, y)`. La pile contient d'abord le cadre de `calcul` (adresse de retour, $x=5$, $y=10$) ; l'appel empile le cadre de `addition` (adresse de retour, $a=5$, $b=10$, $result=15$) ; au retour ce cadre est dépilé, l'adresse de retour est rechargée dans le CO et `calcul` retrouve ses variables avec `somme` $=15$. Du fichier exécutable à la mémoire : le SE lit l'exécutable sur le disque, le copie en mémoire principale, crée le tas et la pile, place dans le CO l'adresse de la première instruction, et le cycle d'exécution commence.
 
 <h3 id="cycle">Cycle d'exécution</h3>
+
+<Figure src="/img/so/cycle-execution.webp" alt="Les cinq étapes du cycle d'exécution d'une instruction, de la lecture à la mise à jour du compteur ordinal" width={1100} height={470}>Résumé du cycle d'exécution (diapositive 36, chapitre 1 du cours 2026-2027 de W. Zemzem).</Figure>
 
 1. <b>Recherche :</b> $RA\leftarrow CO$, lecture, $RI\leftarrow RD$, $CO\leftarrow CO+1$.
 2. <b>Décodage</b> et recherche de l'opérande : $RA\leftarrow$ adresse de l'opérande, $RD\leftarrow M[RA]$.

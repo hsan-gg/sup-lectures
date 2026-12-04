@@ -9,6 +9,9 @@ export const metadata = {
 
 <h2 id="adresses">1. Adresses et pointeurs</h2>
 
+<Figure src="/img/c/memoire-adresses.webp" alt="Mémoire centrale : une variable entière x et un pointeur p, avec les opérateurs d'adresse et de déréférencement" width={1100} height={514}>Diapositive 4, atelier Pointeurs et gestion de la mémoire 2026-2027 de Mme N. Zaghdoud.</Figure>
+
+
 La mémoire centrale est une suite d'octets repérés par une <b>adresse</b>. Une variable occupe un ou plusieurs octets contigus ; son adresse est celle de son premier octet. Un <b>pointeur</b> est une variable dont la valeur est une adresse ; son type indique le type de l'objet pointé : `int *p;` (pointeur sur `int`), `float *q;`.
 
 Le nombre d'octets d'un type dépend de l'implémentation : sur la machine de test, `sizeof(int)` vaut $4$ et `sizeof(int *)` vaut $8$ (le support schématise un pointeur sur $4$ octets). Un pointeur est lui-même une variable : il a sa propre adresse.
@@ -35,6 +38,11 @@ p = &x;           /* initialisation : p contient l'adresse de x */
 {/* anim:fin */}
 
 <h3 id="swap">Le problème du swap</h3>
+
+<Figure src="/img/c/swap-pile-1.webp" alt="État de la pile pendant l'exécution de la fonction d'échange par adresses, de l'appel jusqu'à la première affectation" width={1100} height={514}>Diapositive 11, atelier Pointeurs et gestion de la mémoire 2026-2027 de Mme N. Zaghdoud.</Figure>
+
+<Figure src="/img/c/swap-pile-2.webp" alt="État de la pile à la fin de l'échange : les variables A et B de main ont été permutées" width={1100} height={514}>Diapositive 12, atelier Pointeurs et gestion de la mémoire 2026-2027 de Mme N. Zaghdoud.</Figure>
+
 
 En passage <b>par valeur</b>, la fonction reçoit des copies : `Swap(A, B)` échange ses copies locales et `A`, `B` restent inchangés. En passage <b>par adresse</b>, la fonction reçoit `&A` et `&B` et écrit dans les variables de l'appelant.
 
@@ -97,6 +105,9 @@ sizeof(int) = 4, sizeof(int *) = 8, sizeof(char *) = 8
 
 <h3 id="double">Double pointeurs</h3>
 
+<Figure src="/img/c/double-pointeur.webp" alt="Chaîne de pointeurs : x, p qui contient l'adresse de x, et pp qui contient l'adresse de p" width={1100} height={514}>Diapositive 16, atelier Pointeurs et gestion de la mémoire 2026-2027 de Mme N. Zaghdoud.</Figure>
+
+
 Un pointeur sur pointeur (`int **pp`) contient l'adresse d'un pointeur. Avec `x = 10`, `p = &x`, `pp = &p` (adresses schématisées dans le support : `x` en `x1234`, `p` en `x5678`, `pp` en `xABCD`) :
 
 <TableWrap>
@@ -117,6 +128,9 @@ Un pointeur sur pointeur (`int **pp`) contient l'adresse d'un pointeur. Avec `x 
 </TableWrap>
 
 <h3 id="erreurs">Erreurs courantes sur les pointeurs</h3>
+
+<Figure src="/img/c/pointeurs-erreurs.webp" alt="Trois erreurs courantes sur les pointeurs : type incompatible, déréférencement avant initialisation, pointeur sur l'adresse 4" width={1100} height={514}>Diapositive 14, atelier Pointeurs et gestion de la mémoire 2026-2027 de Mme N. Zaghdoud.</Figure>
+
 
 <TableWrap>
 <table>

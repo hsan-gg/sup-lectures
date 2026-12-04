@@ -15,6 +15,8 @@ Intérêts : manipuler des adresses, passer des paramètres par référence (san
 
 <h2 id="declaration">2. Déclaration, initialisation, déréférencement</h2>
 
+<Figure src="/img/algo/pointeur-adresse.webp" alt="Mémoire : le pointeur pa contient l'adresse 0x3fffd12 de la variable a, qui vaut 18" width={1100} height={372}>Un pointeur contient l'adresse d'une variable : pa pointe sur a (diapositive 12, chapitre 7 du cours 2025-2026 de H. Abbes Ghorbel).</Figure>
+
 `p : ^entier` (pointeur sur entier) ; un type : `Type pointEnt = ^entier`. Un pointeur déclaré <b>n'est pas initialisé</b> : il contient une adresse aléatoire (<b>pointeur pendant</b>), dont le déréférencement peut écraser une zone quelconque et planter le programme. Trois façons de l'initialiser (une seule par variable) : `p ← Nil` (ne pointe sur rien ; `Nil` est l'équivalent de $0$), `p ← @a` (adresse d'une variable existante) ou `Allouer(p)`. Affecter `Nil` ne libère pas la mémoire pointée.
 
 <b>Déréférencer</b> un pointeur, c'est extraire la valeur pointée : avec `x ← 33` et `p ← @x`, `p^ ← 34` modifie `x`, et `écrire(p^)` affiche `34`. Un pointeur est typé : un pointeur sur entier ne pointe que sur des entiers.
@@ -26,6 +28,8 @@ Intérêts : manipuler des adresses, passer des paramètres par référence (san
 {/* anim:fin */}
 
 <h2 id="memoire">3. Image mémoire d'un programme</h2>
+
+<Figure src="/img/algo/image-memoire.webp" alt="Image mémoire d'un programme : code, mémoire statique, pile et tas" width={1100} height={502}>Image mémoire d'un programme : Text, Data, Stack et Heap (diapositive 16, chapitre 7 du cours 2025-2026 de H. Abbes Ghorbel).</Figure>
 
 <TableWrap>
 <table>
@@ -50,6 +54,8 @@ Les variables déclarées (pile ou data) ont un nom, une portée, et sont créé
 
 <h2 id="allocation">4. Allocation dynamique</h2>
 
+<Figure src="/img/algo/allouer-px.webp" alt="Allocation d'un entier dans le tas avec allouer(px) : px contient l'adresse de la zone allouée" width={1100} height={442}>Effet de allouer(px) : le pointeur px désigne une zone du tas non initialisée (diapositive 20, chapitre 7 du cours 2025-2026 de H. Abbes Ghorbel).</Figure>
+
 `Allouer(px)` réserve dans le tas un objet du type pointé et place son adresse dans `px` (`Nil` s'il n'y a plus de mémoire) ; elle <b>n'initialise pas</b> la valeur : `px^ ← 123` l'affecte. `Libérer(px)` rend la zone ; ne pas libérer sature la mémoire et peut faire planter le programme. Le cours interdit de :
 
 - libérer un pointeur de valeur `Nil` ;
@@ -58,6 +64,8 @@ Les variables déclarées (pile ou data) ont un nom, une portée, et sont créé
 - libérer de la mémoire allouée automatiquement par le compilateur (une variable nommée, déclarée).
 
 <h2 id="arithmetique">5. Arithmétique, tableaux, enregistrements</h2>
+
+<Figure src="/img/algo/arith-pointeurs.webp" alt="Arithmétique des pointeurs : P+i désigne l'adresse de P augmentée de i fois la taille du type" width={1100} height={508}>P + i vaut P + (i × taille du type) : exemple d'un entier de 2 octets (diapositive 24, chapitre 7 du cours 2025-2026 de H. Abbes Ghorbel).</Figure>
 
 Les seules opérations arithmétiques valides sur des pointeurs sont : ajouter un entier à un pointeur, lui en soustraire un (le résultat est un pointeur de même type) et soustraire deux pointeurs de même type (le résultat est un entier). Si `p` pointe sur un objet de type `X` et `i` est entier, `p + i` désigne l'adresse de `p` incrémentée de $i\times$ la taille de `X` : avec des entiers de $2$ octets, `p + 3` avance de $6$ octets, pas de $3$.
 

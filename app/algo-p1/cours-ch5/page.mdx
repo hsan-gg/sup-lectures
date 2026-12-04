@@ -21,6 +21,8 @@ Structure de données composite qui regroupe un <b>nombre fixe</b> de variables,
 
 <h2 id="declaration">2. Déclaration et affectation</h2>
 
+<Figure src="/img/algo/enregistrement-affectation.webp" alt="Enregistrement E avec ses champs NumOrd, CodeE, NP, DateNais et Moy, et les affectations champ par champ" width={1100} height={504}>Affecter les champs d'une variable enregistrement : Variable.champ ← valeur (diapositive 13, chapitre 5 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
+
 ```text
 Type Nom_type = Enregistrement
         Champ1 : Type1
@@ -97,6 +99,10 @@ Fin
 `SaisirEleve` reçoit `E` par référence (`var`) : sans cela, les champs lus seraient perdus au retour (voir le chapitre 3). `AfficherEleve` reçoit une copie, car il ne fait que lire.
 
 <h2 id="memoire">4. Mémoire et tableaux d'enregistrements</h2>
+
+<Figure src="/img/algo/enregistrement-memoire.webp" alt="Enregistrement date de trois champs rangés dans des places successives de la mémoire à partir de l'adresse de d" width={1100} height={496}>Les champs d'un enregistrement occupent des places successives en mémoire (diapositive 19, chapitre 5 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
+
+<Figure src="/img/algo/tableau-enregistrements.webp" alt="Tableau T de N cases, chacune étant un enregistrement élève avec ses cinq champs" width={1100} height={310}>Un tableau d'enregistrements (diapositive 22, chapitre 5 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
 
 Les champs occupent des places successives : `@(d.mois) = @d + taille(d.jour)`, `@(d.annee) = @d + taille(d.jour) + taille(d.mois)`. Un <b>tableau d'enregistrements</b> (`Tab = Tableau[1..50] de Eleve`) stocke $N$ fiches ; on y parcourt les éléments comme un tableau simple.
 

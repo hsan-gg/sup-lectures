@@ -9,6 +9,8 @@ export const metadata = {
 
 <h2 id="adresses">1. Adresses</h2>
 
+<Figure src="/img/reseaux/ch6-ipv4.webp" alt="Adresse IPv4 172.16.254.1 en notation décimale pointée et sa forme binaire sur 32 bits" width={1100} height={386}>Adresse IPv4 : quatre octets (diapositive 4, support « La suite des protocoles IP », cours 2026-2027 d'Architectures et fonctions des réseaux).</Figure>
+
 <b>IPv4</b> : adresse logique de 32 bits en 4 octets, environ $4{,}3$ milliards de valeurs ($2^{32}$), d'où les adresses privées réutilisables derrière une adresse publique. <b>IPv6</b> : 128 bits en 8 groupes hexadécimaux de 16 bits. <b>MAC</b> : adresse physique de la carte (couche 2), à préfixe constructeur.
 
 <b>Commutation</b> : à l'intérieur d'un réseau, sur les adresses MAC (commutateur). <b>Routage</b> : entre réseaux, sur les adresses IP (routeur, qui assure souvent DHCP et pare-feu).
@@ -20,6 +22,8 @@ Le support écrit que « les adresses IP et MAC sont utilisées respectivement p
 </Piege>
 
 <h2 id="transport">2. TCP et UDP</h2>
+
+<Figure src="/img/reseaux/ch6-tcp.webp" alt="Poignée de main en trois temps TCP : SYN, SYN-ACK, ACK puis connexion établie entre un client et un serveur" width={1100} height={386}>Three way handshake de TCP (diapositive 10, support « La suite des protocoles IP », cours 2026-2027 d'Architectures et fonctions des réseaux).</Figure>
 
 <TableWrap>
 <table>
@@ -48,6 +52,10 @@ Numéro sur 16 bits (jusqu'à 65535) qui distingue les applications d'une machin
 Chaque voie suit la même chaîne : filtrage à $4$ kHz, échantillonnage à $8$ kHz avec quantification, codage sur $8$ bits, soit $64$ kbit/s ; les voies codées sont ensuite multiplexées. La trame E1 dure $125$ µs et multiplexe $32$ intervalles de temps (IT) : $32\times8\times8000=2{,}048$ Mbit/s, dont $30$ voies utiles (les deux autres IT servent au verrouillage de trame et à la signalisation). La trame américaine regroupe $24$ voies : $24\times64+8=1544$ kbit/s.
 
 <h2 id="pdh">6. PDH puis SDH</h2>
+
+<Figure src="/img/reseaux/ch6-mux.webp" alt="Hiérarchie plésiochrone : multiplexage de 64 kbit/s vers E1 à 2 Mbit/s, E2 à 8, E3 à 34 et E4 à 140 Mbit/s" width={1100} height={248}>Étages de multiplexage PDH E1 à E4 (diapositive 8, support « Cellules, PDH et SDH », cours d'Architectures et fonctions des réseaux).</Figure>
+
+<Figure src="/img/reseaux/ch6-sdh.webp" alt="Structure de multiplexage ETSI de la SDH : conteneurs C, VC, TU, TUG, AU jusqu'au STM-N" width={1100} height={532}>Structure de multiplexage SDH de l'ETSI (diapositive 10, support « Cellules, PDH et SDH », cours d'Architectures et fonctions des réseaux).</Figure>
 
 Des trains numériques sont <b>plésiochrones</b> s'ils sont élaborés à partir d'horloges situées dans une plage $\Delta F$ autour d'une fréquence nominale $F$. Débits normalisés (recommandations G.702 et G.703 de l'UIT) et tolérances données par le support :
 

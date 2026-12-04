@@ -19,6 +19,9 @@ VHDL <b>n'est pas un langage de programmation</b> : un programme logiciel s'exé
 
 <h2 id="concepts">2. Les cinq concepts de base</h2>
 
+<Figure src="/img/circuits/vhdl-concepts.webp" alt="Les cinq concepts de base du VHDL : entité, architecture, processus, signaux et variables, sur un schéma de boîte noire" width={1100} height={684}>Diapositive 7, chapitre 3 du cours VHDL de Sup'Com (septembre 2024).</Figure>
+
+
 <TableWrap>
 <table>
 <thead>
@@ -112,6 +115,9 @@ end Behavioral;
 Ces codes sont repris des diapositives (non compilés : GHDL indisponible).
 
 <h2 id="entite">3. Entité et ports</h2>
+
+<Figure src="/img/circuits/vhdl-entite.webp" alt="Déclaration d'une entité VHDL my_fct avec ses ports d'entrée et de sortie annotés" width={1100} height={684}>Diapositive 15, chapitre 3 du cours VHDL de Sup'Com (septembre 2024).</Figure>
+
 
 ```vhdl
 entity my_fct is
@@ -228,6 +234,9 @@ Une diapositive du cours affirme que pour `a <= '1'` et `b <= '0'` on obtient `c
 Les deux approches se combinent dans un même projet. Elles correspondent à deux vues d'un même module : le comportemental pour décrire une fonction simple, le structurel pour assembler des blocs (voir le chapitre 4).
 
 <h2 id="flot">7. Du code au circuit</h2>
+
+<Figure src="/img/circuits/vhdl-synthese.webp" alt="Schéma logique obtenu par synthèse d'un modèle VHDL : multiplexeurs, additionneur et registres" width={1100} height={684}>Diapositive 10, chapitre 3 du cours VHDL de Sup'Com (septembre 2024).</Figure>
+
 
 Le flot de conception : <b>saisie</b> VHDL $\to$ <b>simulation fonctionnelle</b> (test bench) $\to$ <b>synthèse</b> (production d'une <i>netlist</i> : liste de composants logiques et de leurs connexions) $\to$ placement et routage $\to$ génération du fichier de configuration du FPGA (<i>bitstream</i>). La partie de VHDL qui sert à tester (test bench, `wait for`, lecture de fichiers) n'est <b>pas synthétisable</b>.
 

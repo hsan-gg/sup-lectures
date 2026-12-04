@@ -9,6 +9,8 @@ export const metadata = {
 
 <h2 id="pourquoi">1. Pourquoi adapter ?</h2>
 
+<Figure src="/img/hf/adaptation-circuit.webp" alt="Générateur, ligne d'impédance Zc, circuit d'adaptation et charge ZL" width={1100} height={658}>Circuit d'adaptation inséré entre la ligne et la charge (diapositive 3, chapitre 4 du cours d'hyperfréquences de R. Barrak).</Figure>
+
 L'objectif est de faire passer le <b>maximum de puissance</b> du générateur à la charge, à travers la ligne. Il faut pour cela deux choses :
 
 1. <b>adapter la charge à la ligne</b> : la ligne transfère alors toute sa puissance à la charge, ce qui revient à $Z_L=Z_c$ ($\Gamma_L=0$, ROS $=1$, pas d'onde réfléchie) ;
@@ -73,6 +75,10 @@ Un chemin d'adaptation est une suite de déplacements qui amène $z_L$ au centre
 
 <h2 id="localises">3. Adaptation par éléments localisés : réseaux en L</h2>
 
+<Figure src="/img/hf/reseaux-l-abaque.webp" alt="Quatre trajets sur l'abaque de Smith correspondant aux quatre configurations de réseau en L, avec les zones interdites" width={1100} height={658}>Solutions de l'adaptation par éléments localisés sur l'abaque de Smith (diapositive 13, chapitre 4 du cours d'hyperfréquences de R. Barrak).</Figure>
+
+<Figure src="/img/hf/exemple-solutions.webp" alt="Abaque de Smith avec deux chemins, Sol1 et Sol2, menant de l'impédance de charge à l'impédance caractéristique" width={1100} height={658}>Exemple : deux solutions Sol1 et Sol2 pour passer de zL à z0 (diapositive 18, chapitre 4 du cours d'hyperfréquences de R. Barrak).</Figure>
+
 Deux éléments réactifs, l'un en série et l'autre en parallèle, suffisent : le premier amène le point sur le cercle $r=1$ ou $g=1$, le second le ramène au centre. Il y a deux montages :
 
 - <b>(a)</b> l'élément en <b>parallèle</b> (susceptance $jB$) côté charge, puis l'élément en <b>série</b> (réactance $jX$) côté générateur ;
@@ -132,6 +138,8 @@ Limites des éléments localisés : les composants sont supposés réactifs parf
 
 <h2 id="quart">4. Adaptation par ligne quart d'onde</h2>
 
+<Figure src="/img/hf/quart-onde.webp" alt="Adaptation d'une charge de 100 ohms à une ligne de 50 ohms par une ligne quart d'onde d'impédance caractéristique 70,71 ohms et de longueur 7,5 cm" width={1100} height={658}>Exemple d'adaptation par ligne quart d'onde à 1 GHz (diapositive 22, chapitre 4 du cours d'hyperfréquences de R. Barrak).</Figure>
+
 Une ligne quart d'onde d'impédance caractéristique $Z_c'$ transforme une charge <b>réelle</b> $Z_L$ en $Z_{in}=Z_c'^{2}/Z_L$. Pour adapter $Z_L$ à une ligne $Z_0$ il suffit donc de prendre
 
 $$
@@ -154,6 +162,8 @@ $|\Gamma_L|=0{,}447$ et $s=2{,}618$. Le premier maximum est à $d=0{,}0369\lambd
 <b>Bande étroite.</b> L'adaptation n'est parfaite qu'à $f_0$, où la section vaut exactement $\lambda/4$. Pour $100\ \Omega\to50\ \Omega$ (sans adaptation $|\Gamma|=1/3$, ROS $=2$), à $0{,}9f_0$ et $1{,}1f_0$ on a $|\Gamma|=0{,}055$ (ROS $1{,}12$, perte de retour $25$ dB). La bande où $|\Gamma|\le0{,}1$ se rétrécit quand le rapport d'impédances augmente : $37\ \%$ de $f_0$ pour $100\ \Omega$ (rapport 2), $17\ \%$ pour $200\ \Omega$ (rapport 4) et $10\ \%$ pour $400\ \Omega$ (rapport 8).
 
 <h2 id="stub">5. Adaptation par stub simple</h2>
+
+<Figure src="/img/hf/stub-parallele.webp" alt="Ligne avec un stub parallèle placé à la distance Ld de l'extrémité et de longueur Ls" width={1100} height={658}>Stub parallèle : les inconnues sont la distance Ld et la longueur Ls (diapositive 24, chapitre 4 du cours d'hyperfréquences de R. Barrak).</Figure>
 
 On place en <b>parallèle</b> sur la ligne un tronçon court-circuité ou ouvert, de même impédance caractéristique $Z_c$, pour que l'impédance vue en amont de ce dispositif soit $Z_c$. Les inconnues sont la distance $d$ entre la charge et le stub (le $L_d$ du cours) et la longueur $\ell$ du stub (le $L_s$ du cours).
 

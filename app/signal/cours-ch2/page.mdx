@@ -11,6 +11,8 @@ export const metadata = {
 
 <h3 id="1-1-signaux-a-energie-finie">1.1 Signaux à énergie finie</h3>
 
+<Figure src="/img/signal/c2-autocorr-rect.webp" alt="Autocorrélation d'un signal rectangle : le signal, sa version décalée, leur produit et le triangle d'autocorrélation" width={1100} height={532}>Autocorrélation d'un signal rectangle (diapositive 17, chapitre 2 du cours de M. Siala (novembre 2024)).</Figure>
+
 <Def>
 
 Autocorrélation :
@@ -370,6 +372,10 @@ Le produit scalaire et l'énergie sont conservés entre temps et fréquence.
 
 <h3 id="4-3-spectres-classiques">4.3 Spectres classiques</h3>
 
+<Figure src="/img/signal/c2-spectre-porte.webp" alt="Signal rectangle, sa transformée de Fourier en sinus cardinal, spectres d'amplitude et de phase" width={1100} height={532}>Spectres de la fonction porte (diapositive 72, chapitre 2 du cours de M. Siala (novembre 2024)).</Figure>
+
+<Figure src="/img/signal/c2-spectre-expo.webp" alt="Exponentielle monolatérale x(t), spectre d'amplitude et spectre de phase" width={1100} height={532}>Spectres de l'exponentielle monolatérale (diapositive 76, chapitre 2 du cours de M. Siala (novembre 2024)).</Figure>
+
 <TableWrap>
 <table>
 <thead>
@@ -444,6 +450,8 @@ Le produit scalaire et l'énergie sont conservés entre temps et fréquence.
 <FourierDemo />
 
 <h3 id="4-4-signaux-periodiques-et-peigne">4.4 Signaux périodiques et peigne</h3>
+
+<Figure src="/img/signal/c2-tf-periodique.webp" alt="Signal périodique x(t), spectre d'une période X(f,T) et spectre de raies X(f)" width={1100} height={548}>Spectre de raies d'un signal périodique (diapositive 93, chapitre 2 du cours de M. Siala (novembre 2024)).</Figure>
 
 Si $x(t)=\sum_nX_ne^{j2\pi nt/T}$, alors $X(f)=\sum_nX_n\,\delta(f-n/T)$ : c'est un <b>spectre de raies</b>. Avec le motif $x(t,T)=x(t)\operatorname{rect}(t/T)$ de transformée $X(f,T)$ :
 
@@ -525,6 +533,8 @@ Pour un signal à puissance, $\int S_{xx}=\Gamma_{xx}(0)=P_x$ (DSP).
 - Pour un signal périodique, $S_{xx}(f)=\sum_n|X_n|^2\,\delta(f-nF)$.
 
 <h3 id="classification-spectrale">Classification spectrale</h3>
+
+<Figure src="/img/signal/c2-classif-spectrale.webp" alt="Densité spectrale en fonction de la fréquence, avec la largeur de bande delta f entre f min et f max" width={1100} height={366}>Largeur de bande d'un signal (diapositive 85, chapitre 2 du cours de M. Siala (novembre 2024)).</Figure>
 
 La largeur de bande est $\Delta f=f_{\max}-f_{\min}$ et la fréquence moyenne $f_{\text{moy}}=(f_{\max}+f_{\min})/2$. Si $\Delta f/f_{\text{moy}}\ll 1$, le signal est à <b>bande étroite</b> ; si $\Delta f/f_{\text{moy}}\gtrsim 1$, il est à <b>large bande</b>. Un signal dont le spectre est nul hors d'une bande $B$ est dit <b>à bande limitée</b>.
 

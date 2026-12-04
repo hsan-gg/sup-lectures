@@ -115,6 +115,11 @@ Le cours rappelle d'utiliser `numeric_std` (standard IEEE). Les paquetages `std_
 
 <h2 id="composants">5. Composants et instanciation</h2>
 
+<Figure src="/img/circuits/vhdl-composant.webp" alt="Syntaxe d'un composant et de son instanciation, avec l'exemple d'un additionneur complet construit à partir de demi-additionneurs" width={1100} height={684}>Diapositive 18, chapitre 4 du cours VHDL de Sup'Com (septembre 2024).</Figure>
+
+<Figure src="/img/circuits/vhdl-instanciation.webp" alt="Additionneur complet structurel : deux demi-additionneurs et une porte OU, avec le code VHDL et les port map correspondants" width={1100} height={684}>Diapositive 19, chapitre 4 du cours VHDL de Sup'Com (septembre 2024).</Figure>
+
+
 Un <b>composant</b> est un sous-système VHDL instancié dans un système de niveau supérieur ; l'<b>instanciation</b> consiste à l'inclure dans le système. On le déclare dans la zone de déclarations, puis on l'utilise après `begin` avec un `port map` (association par nom `=>` ou par position).
 
 ```vhdl
@@ -143,6 +148,9 @@ Cout <= c(4);
 (`generate` est aussi un processus implicite.) Simulés sur les $2\times16\times16$ combinaisons de $A$, $B$ et $C_{in}$ : résultats exacts.
 
 <h2 id="generique">6. Généricité</h2>
+
+<Figure src="/img/circuits/vhdl-generique.webp" alt="Module XOR sur N bits décrit avec une instruction FOR GENERATE" width={1100} height={684}>Diapositive 21, chapitre 4 du cours VHDL de Sup'Com (septembre 2024).</Figure>
+
 
 Pour rendre le code réutilisable : utiliser des <b>constantes</b> (`constant`) dont dépendent les tailles, et des <b>paramètres génériques</b> spécifiés à l'instanciation.
 

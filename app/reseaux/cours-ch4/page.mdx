@@ -29,6 +29,8 @@ Détecter ou corriger demande de la <b>redondance</b>. Rendement d'un code : $m/
 
 <h2 id="parite">2. Parité</h2>
 
+<Figure src="/img/reseaux/ch4-vrc-lrc.webp" alt="Calcul des parités VRC et LRC sur le mot HELLO et séquence binaire envoyée" width={1100} height={512}>Parité verticale et longitudinale (diapositive 52, chapitres 3 et 4 du cours 2026-2027 d'Architectures et fonctions des réseaux).</Figure>
+
 <b>VRC</b> : un bit par caractère de 7 bits ; en parité paire, le nombre total de 1 est pair. Seules les erreurs en nombre <b>impair</b> sont détectées. <b>LRC</b> : un bit par colonne sur un bloc.
 
 <Note>
@@ -79,6 +81,8 @@ HDLC : $x^{16}+x^{12}+x^5+1$ ; Ethernet utilise un générateur de degré 32. Un
 
 <h2 id="flux">4. Contrôle de flux</h2>
 
+<Figure src="/img/reseaux/ch4-send-wait.webp" alt="Chronogrammes du protocole Send and Wait : acquittement perdu et temporisateur trop court" width={1100} height={570}>Protocole envoyer et attendre (diapositive 64, chapitres 3 et 4 du cours 2026-2027 d'Architectures et fonctions des réseaux).</Figure>
+
 L'émetteur ne peut émettre qu'avec l'autorisation, implicite ou explicite, du récepteur : acquittements, temporisateurs, numéros, limite de trames en attente.
 
 <b>Envoyer et attendre</b> : une trame, puis attente de l'acquittement (réémission à l'expiration). Simple, mais le lien reste inoccupé si la propagation est longue.
@@ -96,6 +100,8 @@ Trame de 1000 bits sur un lien à 1 Mb/s : $t_t=1$ ms ; si $t_p=5$ ms, alors $a=
 </Note>
 
 <h2 id="fenetre">5. Fenêtre d'anticipation</h2>
+
+<Figure src="/img/reseaux/ch4-fenetre.webp" alt="Acquittement individuel et acquittement collectif avec fenêtre d'anticipation" width={1100} height={330}>Acquittements individuel et collectif (diapositive 68, chapitres 3 et 4 du cours 2026-2027 d'Architectures et fonctions des réseaux).</Figure>
 
 Plusieurs trames sans attendre ; numéros sur $n$ bits, modulo $2^n$ ; acquittements glissés dans les trames de retour. <b>Fenêtre d'émission</b> : numéros autorisés à l'envoi ; <b>fenêtre de réception</b> : numéros acceptés. Les trames non acquittées restent en tampon. Acquittement individuel ou collectif (dernier reçu ou prochain attendu).
 

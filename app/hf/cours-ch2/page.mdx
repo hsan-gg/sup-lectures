@@ -15,6 +15,8 @@ Une <b>ligne de transmission</b> est une paire de conducteurs dans un milieu iso
 
 <h2 id="modele">2. Modèle et équations des télégraphistes</h2>
 
+<Figure src="/img/hf/modele-ligne.webp" alt="Ligne de transmission entre générateur et charge, avec le schéma équivalent d'un tronçon de longueur dx : inductance Ldx, résistance Rdx, conductance Gdx et capacité Cdx" width={1100} height={630}>Modèle d'un tronçon de ligne de longueur dx (diapositive 4, chapitre 2 du cours d'hyperfréquences).</Figure>
+
 Un tronçon de longueur $dx$ est représenté par quatre éléments proportionnels à $dx$ :
 
 - $R\,dx$ : résistance série, pertes ohmiques des conducteurs ;
@@ -86,6 +88,8 @@ Une ligne de paramètres $R=0{,}4\ \Omega$/m, $L=250$ nH/m, $G=10^{-4}$ S/m, $C=
 </Note>
 
 <h2 id="supports">5. Câble coaxial et ligne microruban</h2>
+
+<Figure src="/img/hf/coaxial.webp" alt="Paramètres primaires R, L, C, G d'un câble coaxial en fonction des diamètres d1 et d2, avec coupe du câble (âme en cuivre, isolant, tresse, isolant externe)" width={1100} height={630}>Câble coaxial et expressions de ses paramètres primaires (diapositive 13, chapitre 2 du cours d'hyperfréquences).</Figure>
 
 <b>Câble coaxial</b> : conducteur intérieur de diamètre $d_1$, conducteur extérieur de diamètre $d_2$, diélectrique de permittivité relative $\varepsilon_r$ et de tangente de pertes $\tan\delta$, conducteurs de conductivité $\sigma$. Avec $\mu_0=4\pi\times10^{-7}$ H/m et $\varepsilon_0=10^{-9}/(36\pi)$ F/m :
 
@@ -184,6 +188,8 @@ Exemples avec $Z_c=50\ \Omega$ : une ligne ouverte de $\lambda/8$ donne $-j50\ \
 Pour un <b>tronçon très court</b> ($d\ll\lambda$) chargé par $Z_L$, un développement au premier ordre donne $Z_{in}\simeq Z_L+j\beta d\left(Z_c-\dfrac{Z_L^{2}}{Z_c}\right)$ : l'impédance est presque celle de la charge. Pour $Z_c=50\ \Omega$, $Z_L=20\ \Omega$ et $d=\lambda/25$, le calcul exact donne $Z_{in}=21{,}1+j10{,}7\ \Omega$ à cette limite, et on se rapproche de $20\ \Omega$ quand $d$ diminue : c'est la réponse « environ $20\ \Omega$ » du QCM de rattrapage 2024, la plus proche des quatre propositions. Si $|Z_L|\ll Z_c\beta d$, la ligne se comporte comme une <b>inductance</b> série $Z_c\beta d/\omega$ (l'inductance linéique fois $d$) ; si $|Z_L|\gg Z_c/(\beta d)$, comme une <b>capacité</b> en parallèle (la capacité linéique fois $d$).
 
 <h3 id="onde-stationnaire">Onde stationnaire et ROS</h3>
+
+<Figure src="/img/hf/variation-tension.webp" alt="Tableau des cas de réflexion selon la charge et schéma des ondes incidente et réfléchie entre générateur et charge" width={1100} height={630}>Conséquence de la charge sur l'onde réfléchie et création d'ondes stationnaires (diapositive 17, chapitre 2 du cours d'hyperfréquences).</Figure>
 
 Le module de la tension, normalisé par $|A|$, est $|V(d)|/|A|=\big|1+\Gamma_Le^{-2j\beta d}\big|=\sqrt{1+|\Gamma_L|^2+2|\Gamma_L|\cos(\theta-2\beta d)}$.
 

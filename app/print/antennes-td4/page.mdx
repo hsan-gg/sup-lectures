@@ -1,0 +1,79 @@
+export const metadata = {
+  title: "TD 4 — Bilan de liaison — corrigé",
+  description: "Corrigé vérifié du quiz 5 et des exercices 1 à 5 du TD 4 d'antennes : PIRE, densité de puissance, champ, surface équivalente, Friis, pluie, portée.",
+};
+
+# TD 4 — Bilan de liaison — corrigé
+
+<p className="sub">Quiz 5 et exercices 1 à 5 de la partie 5 (INDP1, R. Barrak, 2025-2026). Tous les résultats ont été recalculés en Python ; ils concordent avec la correction officielle de 2024-2025 (même énoncé), sauf les remarques signalées. Cours : <a href="https://sup-lectures.vercel.app/antennes/cours-ch5">chapitre 5</a>.</p>
+
+<SolTools />
+
+## Quiz 5
+
+- <b>Q1 :</b> $27$ dBi $=10^{2{,}7}=500$ fois plus de <b>puissance</b> (densité) qu'une source isotrope, donc $\sqrt{500}=22{,}4$ fois plus de <b>champ</b> : réponse <b>b (autre)</b>. Le « $500$ fois plus de champ » confond puissance et champ.
+- <b>Q2 :</b> sans pertes, le rendement vaut $1$ : $P_{ray}=P_e=0{,}1$ mW. Le gain concentre la puissance dans une direction, il ne l'augmente pas : réponse <b>b (autre)</b>.
+- <b>Q3 :</b> $S=\dfrac{GP_e}{4\pi R^2}=\dfrac{E^2}{240\pi}$ (amplitude) donne $E=\dfrac{\sqrt{60\,G\,P_e}}{R}$ : réponse <b>b</b>.
+- <b>Q4 :</b> en champ lointain $E\propto1/r$ : à $1000$ m, $0{,}1$ mV/m : réponse <b>b</b>.
+- <b>Q5 :</b> dans l'axe transversal, les $N$ champs s'ajoutent en phase : amplitude $N E_0$, puissance $N^2$ : réponse <b>a</b>.
+- <b>Q6 (bond de $10$ km à $1$ GHz) :</b> 6a $13+13=26$ dBi (<b>a</b>) ; 6b $2\times15\times0{,}1=3$ dB (<b>c</b>) ; 6c $L_p=32{,}44+60+20=112{,}4$ dB (<b>b</b>) ; 6d $23$ dBm $=200$ mW (<b>c, autre</b>) ; 6e $P_r=23+26-3-112{,}4=-66{,}4$ dBm (<b>c</b>).
+- <b>Q7 :</b> la correction officielle répond par le modèle de propagation (affaiblissement log-distance, exposant $n=2$ en espace libre, $2{,}7$ à $5$ en ville) : réponse <b>b</b>.
+- <b>Q8 :</b> $\text{PIRE}=13+3{,}5=16{,}5$ dBm $=44{,}7$ mW ; $E=\sqrt{60\times0{,}0447}/1=1{,}64$ V/m (amplitude) : réponse <b>c</b>.
+
+## Exercice 1
+
+$P_E=10$ W, $r=100$ km, $G_R=20$ dB, $f=5$ GHz ($\lambda=6$ cm).
+
+1. $S=\dfrac{P_EG_E}{4\pi r^2}\Rightarrow G_E=\dfrac{4\pi r^2S}{P_E}=\dfrac{4\pi\times10^{10}\times0{,}12\times10^{-6}}{10}=1508$, soit $\boxed{G_E=31{,}8\ \text{dBi}}$.
+2. $A_{eq}=\dfrac{\lambda^2G_R}{4\pi}=0{,}0286$ m² ; $P_R=S\,A_{eq}=\boxed{3{,}44\times10^{-9}\ \text{W}=-54{,}6\ \text{dBm}}$ (même valeur par Friis).
+3. a) Source isotrope ($G_E=1$) : $S=\dfrac{10}{4\pi\times10^{10}}=\boxed{79{,}6\ \text{pW/m}^2}$. b) $P_E=4\pi r^2S=\boxed{15{,}1\ \text{kW}}$ : c'est $G_E$ fois plus, d'où l'intérêt d'une antenne directive.
+
+## Exercice 2
+
+$f=167$ MHz ($\lambda=1{,}796$ m), $P=1$ kW, $G=6$ dBi ($3{,}98$), $d=130$ km.
+
+1. a) $S=\dfrac{10^3\times3{,}98}{4\pi\,(1{,}3\times10^5)^2}=\boxed{18{,}7\ \text{nW/m}^2}$. b) $E_{eff}=\sqrt{120\pi\,S}=\boxed{2{,}66\ \text{mV/m}}$.
+2. a) $A_{eq}=P_R/S$ ; avec $P_R=1\ \mu$W : $\boxed{A_{eq}=53{,}3\ \text{m}^2}$. b) $G_R=\dfrac{4\pi A_{eq}}{\lambda^2}=208$, soit $\boxed{23{,}2\ \text{dBi}}$.
+
+<Piege>
+
+L'énoncé écrit « $1$ w » ; la correction officielle calcule avec $10^{-6}$ W, c'est-à-dire $1\ \mu$W. Avec $1$ W, on trouverait $A_{eq}=5{,}3\times10^7$ m², absurde.
+
+</Piege>
+
+## Exercice 3
+
+$4$ km à $36$ GHz ($\lambda=8{,}33$ mm), paraboles de $50$ cm, rendement $0{,}7$, $P_r\ge-50$ dBm, pluie $10$ dB/km.
+
+$G=0{,}7\left(\dfrac{\pi D}{\lambda}\right)^2=24\,871$ ($43{,}96$ dBi) ; $L_p=20\log\dfrac{4\pi r}{\lambda}=135{,}6$ dB ; pluie $10\times4=40$ dB.
+
+$P_E=-50+135{,}6+40-2\times43{,}96=37{,}7$ dBm, soit $\boxed{P_E\approx5{,}9\ \text{W}}$.
+
+## Exercice 4
+
+$10$ km à $915$ MHz, $0{,}25$ W ($24$ dBm), deux Yagi de $10$ dBi, feeders de $2$ dB de chaque côté.
+
+1. $L_p=32{,}44+20\log915+20\log10=111{,}7$ dB ; $P_r=24+10+10-2-2-111{,}7=\boxed{-71{,}7\ \text{dBm}}$ ($67{,}7$ pW).
+2. Marge à $-100$ dBm : $28{,}3$ dB. En espace libre, $20\log(d/10\ \text{km})=28{,}3$ donne $\boxed{d_{max}\approx260\ \text{km}}$, valeur théorique : un modèle réaliste (évanouissements, relief) donne beaucoup moins.
+
+## Exercice 5
+
+$900$ MHz, $10$ W ($40$ dBm), gain $17$ dBi, pertes en ligne $7$ dB, champ mesuré $23{,}5$ dB$\mu$V/m à $12{,}7$ km, $P_r=-100$ dBm.
+
+- $\text{PIRE}=40+17-7=\boxed{50\ \text{dBm}=100\ \text{W}}$.
+- Champ en espace libre (amplitude) : $E=\dfrac{\sqrt{60\,\text{PIRE}}}{r}=6{,}10$ mV/m $=\boxed{75{,}7\ \text{dB}\mu\text{V/m}}$.
+- Affaiblissement supplémentaire : $75{,}7-23{,}5=\boxed{52{,}2\ \text{dB}}$.
+- Surface équivalente, avec le champ mesuré ($15{,}0\ \mu$V/m) : $A=\dfrac{240\pi P_r}{E^2}=\boxed{0{,}34\ \text{m}^2}$.
+- Gain : $G_R=\dfrac{4\pi A}{\lambda^2}=38{,}1$, soit $\boxed{15{,}8\ \text{dB}}$.
+
+<Piege>
+
+L'énoncé écrit « dBV/m » pour dB$\mu$V/m ($23{,}5$ dBV/m vaudrait $15$ V/m). La correction officielle arrondit à $0{,}33$ m² et $15{,}7$ dB.
+
+</Piege>
+
+<Methode>
+
+Tout convertir en dB (dBm, dBi), additionner les gains, retrancher les pertes ($L_p$, câbles, pluie), puis comparer à la sensibilité. Préciser si le champ est en amplitude ($\sqrt{60\,\text{PIRE}}/r$) ou en valeur efficace ($\sqrt{30\,\text{PIRE}}/r$).
+
+</Methode>

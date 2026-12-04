@@ -38,9 +38,17 @@ Exemples du cours : `S ← concat("Algo", " et ", "Prog")` donne `"Algo et Prog"
 
 <h2 id="tableaux">2. Tableaux à une dimension</h2>
 
+<Figure src="/img/algo/tableau-indices.webp" alt="Tableau moy de 30 cases numérotées de 1 à 30" width={1100} height={278}>Un tableau à une dimension : l'indice du premier élément est 1 (diapositive 15, chapitre 2 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
+
+<Figure src="/img/algo/tableau-memoire.webp" alt="Tableau T de 30 entiers en mémoire et formule de l'adresse de T[i]" width={1100} height={346}>Représentation en mémoire d'un tableau : l'adresse de T[i] vaut celle de T[1] plus (i-1) fois la taille de l'élément (diapositive 19, chapitre 2 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
+
 Un tableau rassemble des variables de même type désignées par un indice (premier indice $1$) : `Variable moy : tableau[1..30] de réel`, ou par un type : `Type TAB = tableau[1..30] de entier`. Représentation en mémoire : éléments <b>consécutifs</b>, accès <b>direct</b>, `@T[i] = @T + (i-1) * taille` ; pas de fonctions prédéfinies sur le type tableau. Moyenne de $30$ étudiants : remplir avec `répéter lire(moy[i]) jusqu'à (0 ≤ moy[i] ≤ 20)`, sommer, diviser par $n$.
 
 <h2 id="matrices">3. Tableaux à deux dimensions</h2>
+
+<Figure src="/img/algo/matrice-graphique-mc.webp" alt="Matrice représentée graphiquement, puis rangée ligne par ligne dans la mémoire centrale" width={1100} height={504}>Matrice : représentation graphique et représentation en mémoire centrale (diapositive 25, chapitre 2 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
+
+<Figure src="/img/algo/matrice-memoire.webp" alt="Matrice 3 par 3 d'entiers rangée ligne par ligne dans un tableau, avec la formule d'adresse de MAT[i][j]" width={1100} height={470}>Adresse de MAT[i][j] dans une matrice rangée par lignes (diapositive 26, chapitre 2 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
 
 `tableau[1..L, 1..C] de entier` ; élément `M[i][j]` ou `M[i,j]`. Application du cours : lire une matrice $7\times5$, calculer la somme, le maximum (initialisé à `M[1,1]`) et le minimum. En mémoire, les lignes se suivent : `@M[i][j] = @M + ((i-1)*C + (j-1)) * taille`. Étudier la représentation en mémoire aide à comprendre l'allocation, à optimiser les accès, à choisir le bon type et à éviter les erreurs (fuites, accès invalides).
 

@@ -69,6 +69,7 @@ const targets = {
   "antennes/td1": { page: "/print/antennes-td1", pdf: "public/pdf/antennes/corrige/td1.pdf" },
   "antennes/td2": { page: "/print/antennes-td2", pdf: "public/pdf/antennes/corrige/td2.pdf" },
   "antennes/td3": { page: "/print/antennes-td3", pdf: "public/pdf/antennes/corrige/td3.pdf" },
+  "antennes/td4": { page: "/print/antennes-td4", pdf: "public/pdf/antennes/corrige/td4.pdf" },
   "antennes/exam-2025": { page: "/print/antennes-exam-2025", pdf: "public/pdf/antennes/corrige/exam-2025.pdf" },
   "antennes/exam-2024": { page: "/print/antennes-exam-2024", pdf: "public/pdf/antennes/corrige/exam-2024.pdf" },
   "antennes/exam-2023": { page: "/print/antennes-exam-2023", pdf: "public/pdf/antennes/corrige/exam-2023.pdf" },

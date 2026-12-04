@@ -26,6 +26,8 @@ Deux sites de commutation $A$ et $B$ sont reliés par un <b>faisceau</b> de $N$ 
 
 <h2 id="trafic">2. Mesurer le trafic</h2>
 
+<Figure src="/img/telecom/ch4-trafic.webp" alt="Trafic écoulé par un faisceau entre 10 h et 11 h, avec le trafic moyen en pointillés" width={843} height={466}>Relevé du trafic d'un faisceau et trafic moyen (page 21, polycopié « Les réseaux de télécommunication » de M. Ayadi).</Figure>
+
 On relève, à partir d'observations du faisceau, le nombre $N(t)$ de circuits occupés à l'instant $t$. Le volume de trafic sur une durée $T$ et l'intensité de trafic s'écrivent :
 
 $$V=\int_0^T N(t)\,dt\qquad I=\frac VT$$
@@ -55,6 +57,8 @@ $1{,}5$ communication par heure de $360$ s en moyenne : $E=1{,}5\times360/3600=0
 </Note>
 
 <h2 id="erlang">3. Erlang B (appels perdus)</h2>
+
+<Figure src="/img/telecom/ch4-abaque.webp" alt="Abaque d'Erlang : trafic à écouler en fonction du nombre de circuits pour plusieurs probabilités de perte p" width={1091} height={650}>Abaque d'Erlang B (page 22, polycopié « Les réseaux de télécommunication » de M. Ayadi).</Figure>
 
 Les appels qui trouvent tous les circuits occupés sont refusés (perdus). La probabilité de blocage d'un faisceau de $N$ circuits offert à $A$ erlangs est :
 

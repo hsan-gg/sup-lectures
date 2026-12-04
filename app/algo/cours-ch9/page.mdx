@@ -9,6 +9,8 @@ export const metadata = {
 
 <h2 id="notions">1. Deux listes particulières</h2>
 
+<Figure src="/img/algo/pile-lifo.webp" alt="Pile : on empile et on dépile au sommet, la base est au fond" width={760} height={338}>Une pile est une structure LIFO : empiler et dépiler se font au sommet (diapositive 7, chapitre 9 du cours de H. Abbes Ghorbel).</Figure>
+
 Piles et files ne sont pas de nouveaux types : c'est une manière de gérer un ensemble de données. Ce sont des listes chaînées où l'ajout et la suppression ne se font qu'à une extrémité.
 
 <TableWrap>
@@ -38,6 +40,8 @@ Représentation en mémoire : <b>statique</b> (tableau) ou <b>dynamique</b> (lis
 Opérations : `Empiler` (push), `Dépiler` (pop), `PileVide`, `InitPile`. Le sommet est la tête de liste. <b>Empiler</b> $=$ insertion en tête : `Allouer(P)`, `P^.Info ← Valeur`, `P^.Suivant ← Tête`, `Tête ← P`. <b>Dépiler</b> $=$ suppression en tête, avec un pointeur local pour libérer : on teste d'abord que la pile n'est pas vide ; si elle n'avait qu'un élément, `Tête` devient `Nil`. Les piles dynamiques conviennent quand la taille n'est pas prévisible. Comme `Empiler` est une insertion en tête, on peut simplement écrire `Empiler(Tête, val)` $=$ `InsererEnTete(Tête, val)` (chapitre 8).
 
 <h2 id="pile-statique">3. Pile statique</h2>
+
+<Figure src="/img/algo/pile-statique.webp" alt="Pile statique dans un tableau : le plafond monte à l'empilement et descend au dépilement" width={1100} height={328}>Pile statique : tableau et plafond, avant et après empiler et dépiler (diapositive 16, chapitre 9 du cours de H. Abbes Ghorbel).</Figure>
 
 `pile = enregistrement T : tableau[1..N] de typeElement ; plafond : entier`. `PileVide` si `plafond = 0` ; `PilePleine` si `plafond = N` ; `Empiler` incrémente `plafond` puis range `X` ; `Dépiler` lit `T[plafond]` puis décrémente. Adaptée quand la taille maximale est connue.
 
@@ -90,6 +94,8 @@ Dans la version des diapositives, `Empiler` sur une pile pleine et `Dépiler` su
 
 <h2 id="file">4. File dynamique</h2>
 
+<Figure src="/img/algo/file-impression.webp" alt="File d'attente de demandes d'impression : pointeurs dernier et premier sur la liste chaînée" width={1100} height={226}>File dynamique à deux pointeurs, premier et dernier (diapositive 31, chapitre 9 du cours de H. Abbes Ghorbel).</Figure>
+
 Pour ne pas parcourir la liste à chaque ajout, on garde un pointeur de <b>tête</b> (premier élément, à défiler) et un pointeur de <b>queue</b> (dernier, où l'on enfile). Exemple du cours : la file d'attente des demandes d'impression d'un serveur d'imprimante (les demandes arrivent en queue, `traiterPremier` retire la tête quand l'imprimante est libre). Une file peut très bien être simplement chaînée même avec un pointeur de queue. Cas particuliers : enfiler dans une file vide (tête et queue pointent sur le nouvel élément) ; défiler le dernier élément (la queue doit repasser à `Nil`).
 
 {/* anim:debut */}
@@ -101,6 +107,8 @@ Pour ne pas parcourir la liste à chaque ajout, on garde un pointeur de <b>tête
 Comme pour la pile, `Défiler` peut réutiliser `SupprimerPremierElement` du chapitre 8 : on lit `Val ← Tête^.Info`, on supprime le premier élément, puis si `Tête = Nil` on met `Queue ← Nil`. Le cours montre aussi la file comme un enregistrement `f` à deux champs (`f.tête`, `f.queue`), avec `InitFile` (`f.tête ← Nil` et `f.queue ← Nil`), `FileVide` (`f.tête = Nil`), `Enfiler(f, X)` et `Défiler(f, X)` : mêmes instructions que ci-dessous, la file étant passée en un seul paramètre.
 
 <h2 id="circulaire">5. File par liste circulaire (un seul pointeur)</h2>
+
+<Figure src="/img/algo/file-circulaire.webp" alt="File gérée par une liste circulaire : un seul pointeur F, le dernier élément pointe sur le premier" width={1100} height={218}>File par liste circulaire à un seul pointeur (diapositive 44, chapitre 9 du cours de H. Abbes Ghorbel).</Figure>
 
 On peut se passer du pointeur de tête : on garde <b>un seul pointeur $f$ sur le dernier élément</b> d'une liste <b>circulaire</b> (le suivant du dernier est le premier). Le premier élément est alors `f^.Suivant`, accessible en temps constant, comme le dernier : `Enfiler` et `Défiler` restent en $O(1)$.
 

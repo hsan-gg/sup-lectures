@@ -31,6 +31,10 @@ $$
 
 <h2 id="demi-onde">3. Dipôle demi-onde</h2>
 
+<Figure src="/img/antennes/distribution-courant.webp" alt="Distribution du courant le long d'un dipôle selon sa longueur" width={1100} height={676}>Distribution du courant le long d'un dipôle selon sa longueur (diapositive 7, partie 3 du cours 2025-2026).</Figure>
+
+<Figure src="/img/antennes/dipoles-multiples.webp" alt="Diagrammes de dipôles de longueur multiple de λ/2" width={1100} height={676}>Diagrammes de dipôles de longueur multiple de λ/2 (diapositive 10, partie 3 du cours 2025-2026).</Figure>
+
 <b>Dipôle de longueur quelconque.</b> Un dipôle de longueur totale $\ell$, alimenté en son milieu, est un fil <b>ouvert</b> à ses extrémités : l'onde est réfléchie avec $\Gamma=1$ (courant nul au bout) et forme avec l'onde incidente une <b>onde stationnaire</b> ; le courant est $I(z)=I_0\sin\big(k(\ell/2-|z|)\big)$, où $I_0$ est le courant au ventre. Chaque élément $dz$ est un doublet de Hertz. En sommant les champs de deux éléments symétriques par rapport au centre (phase $kz\cos\theta$, amplitude $1/r$) puis en intégrant sur le fil, on obtient
 
 $$
@@ -79,6 +83,8 @@ Si on alimente le dipôle à la distance $z$ du milieu, le courant y vaut $I_0\c
 
 <h3 id="replie">Dipôle replié (trombone)</h3>
 
+<Figure src="/img/antennes/dipole-replie.webp" alt="Dipôle replié : construction et résistance R' = 4R" width={1100} height={390}>Dipôle replié : construction et résistance R' = 4R (diapositive 16, partie 3 du cours 2025-2026).</Figure>
+
 On ajoute au dipôle demi-onde un brin parallèle, très proche, relié à ses deux extrémités. Les courants des brins sont en phase : le même champ est obtenu avec un courant d'alimentation deux fois plus faible, donc la résistance est multipliée par $4$ : $R'=4\times73\approx292\ \Omega$ (voisine de $300\ \Omega$), avec le même rayonnement et une bande passante plus large. Avec $n$ brins identiques : $R'=n^2R$.
 
 <h3 id="boucle">Boucle élémentaire</h3>
@@ -98,6 +104,8 @@ La boucle est <b>inductive</b> : on la fait résonner avec un condensateur séri
 Hélice de diamètre $D$, de circonférence $C=\pi D$, de pas $S$ entre spires et de $N$ tours (hauteur $H=NS$). Angle de pas : $\alpha=\arctan\dfrac{S}{\pi D}$ ; longueur de fil par spire $L_0=\sqrt{C^2+S^2}$. Elle fonctionne en mode radial ou en mode <b>axial</b> ; le mode axial correspond à $\dfrac34\le\dfrac C\lambda\le\dfrac43$ et donne une polarisation circulaire. Exemple simulé du cours ($N=8$, $C=\lambda$, $S=0{,}25\lambda$) : $\alpha=14{,}04^{\circ}$, $L_0=1{,}03\lambda$, rapport axial $\dfrac{2N+1}{2N}=1{,}0625$, impédance d'entrée $140\ \Omega$, ouverture à mi-puissance $51{,}9^{\circ}$, directivité $11{,}4$ dB.
 
 <h2 id="monopole">4. Monopôle sur plan de masse</h2>
+
+<Figure src="/img/antennes/quart-onde.webp" alt="Monopôle λ/4 sur plan de masse, équivalent à un dipôle λ/2" width={1100} height={244}>Monopôle λ/4 sur plan de masse, équivalent à un dipôle λ/2 (diapositive 15, partie 3 du cours 2025-2026).</Figure>
 
 Par la <b>méthode des images</b>, un conducteur parfait se remplace par l'image des sources. Un monopôle vertical de hauteur $\lambda/4$ sur un plan de masse (antenne de Marconi) équivaut à un dipôle demi-onde dans le demi-espace supérieur : même diagramme, <b>moitié de la puissance</b> donc moitié de la résistance de rayonnement ($R_r\approx36{,}6\ \Omega$) et directivité doublée ($D=3{,}28$, $5{,}2$ dBi). Le rayonnement, concentré au-dessus du sol avec un maximum proche de l'horizontale, convient aux liaisons lointaines. Un dipôle <b>horizontal</b> à la distance $d$ d'un plan de masse parfait est équivalent à <b>deux dipôles</b> de même nature alimentés en <b>opposition de phase</b> (déphasage de $\pi$), distants de $2d$ : le champ est le produit du diagramme du dipôle par un facteur de réseau (TD 3, exercice 2 ; voir le [chapitre 3](/antennes/cours-ch3)).
 

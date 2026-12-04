@@ -9,6 +9,8 @@ export const metadata = {
 
 <h2 id="arbres-graphes">1. Arbres et graphes</h2>
 
+<Figure src="/img/algo/arbres-vs-graphes.webp" alt="Tableau comparant arbres et graphes : modèle, racine, chemins, parcours et usages" width={1100} height={508}>Arbres et graphes comparés (diapositive 6, chapitre 11 du cours de H. Abbes Ghorbel).</Figure>
+
 Un arbre est hiérarchique, acyclique, connecté et orienté, avec un seul chemin de la racine à chaque nœud ; un <b>graphe</b> est un modèle <b>réseau</b> qui peut être cyclique, non connexe, orienté ou non. Applications : plans de transport (métro, bus, routes), cartes et GPS, réseaux sociaux, circuits imprimés et réseaux de télécommunication, planification de tâches.
 
 <h2 id="definitions">2. Définitions</h2>
@@ -39,6 +41,10 @@ Un graphe $G=(S,A)$ est formé de l'ensemble $S$ des <b>sommets</b> et de l'ense
 
 <h2 id="representations">3. Représentations</h2>
 
+<Figure src="/img/algo/matrice-adjacence.webp" alt="Graphe non orienté à six sommets et sa matrice d'adjacence symétrique" width={1100} height={496}>Matrice d'adjacence d'un graphe non orienté (diapositive 22, chapitre 11 du cours de H. Abbes Ghorbel).</Figure>
+
+<Figure src="/img/algo/listes-adjacence.webp" alt="Même graphe représenté par une liste ordonnée de sommets et leurs listes de voisins" width={1100} height={496}>Listes d'adjacence du même graphe (diapositive 24, chapitre 11 du cours de H. Abbes Ghorbel).</Figure>
+
 - <b>Matrice d'adjacence</b> (statique) : pour un graphe non orienté non valué, `M[si][sj] = 1` si $\{s_i,s_j\}\in A$, $0$ sinon ; elle est <b>symétrique</b>. Le degré d'un sommet est la somme de sa ligne. Pour un graphe valué, `M[si][sj]` contient la valeur de l'arête et une valeur spéciale ($-1$, $0$ ou $+\infty$) signale l'absence d'arête. Déclaration : `Graphe = enregistrement sommets : tableau[1..max] de TSommet ; voisins : tableau[1..max, 1..max] d'entier`.
 - <b>Listes d'adjacence</b> (dynamique) : liste ordonnée des sommets, et pour chaque sommet la liste de ses voisins (avec la valeur de l'arête pour un graphe valué) ; pour un graphe orienté, la liste des successeurs (listes d'incidence).
 
@@ -64,6 +70,8 @@ Pour un graphe étiqueté et valué, le sommet contient en plus son étiquette e
 Bilan : la représentation statique (matrice) demande beaucoup de mémoire, du temps de test et manque de flexibilité (pas d'augmentation de la dimension) ; les listes offrent flexibilité (insertion, suppression) et mémoire raisonnable.
 
 <h2 id="parcours">4. Parcours</h2>
+
+<Figure src="/img/algo/bfs-arbre.webp" alt="Arbre résultant d'un parcours en largeur d'un graphe, avec le tableau des prédécesseurs" width={1100} height={504}>Arborescence associée à un parcours en largeur (diapositive 75, chapitre 11 du cours de H. Abbes Ghorbel).</Figure>
 
 Visiter tous les sommets accessibles depuis un sommet de départ, en <b>colorant</b> les sommets pour traiter les cycles : <b>blanc</b> (pas encore visité), <b>gris</b> (découvert, en cours d'exploitation), <b>noir</b> (tous ses successeurs ont été visités). Les sommets gris sont stockés dans une structure : une <b>file</b> donne le parcours en <b>largeur</b> (BFS, pas de version récursive) ; une <b>pile</b> donne le parcours en <b>profondeur</b> (DFS), qui s'écrit aussi récursivement. L'arborescence associée garde, pour chaque sommet, son père (le sommet qui l'a colorié en gris) dans un tableau $\pi$ : $\pi[s]=\text{null}$ si $s$ est une racine (le sommet de départ, ou un sommet sans chemin depuis lui). Utilisations : BFS calcule les <b>distances</b> en nombre d'arêtes (plus court chemin dans un graphe non pondéré) ; DFS détecte les <b>circuits</b> et permet la <b>numérotation</b> des sommets à la fermeture (passage au noir).
 

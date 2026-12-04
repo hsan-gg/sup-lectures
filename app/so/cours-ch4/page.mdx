@@ -30,6 +30,8 @@ Les adresses d'un exécutable sont calculées à partir de $0$. Au chargement, l
 
 <h3 id="chaine">De la source à la RAM : la chaîne de production d'un programme</h3>
 
+<Figure src="/img/so/chaine-production.webp" alt="Chaîne de production d'un programme : sources, compilateur, fichiers objets, éditeur de liens, exécutable" width={1100} height={496}>Chaîne de production d'un programme (diapositive 13, chapitre 4 du cours 2025-2026 de W. Zemzem).</Figure>
+
 D'où viennent ces adresses « à partir de $0$ » ? De la chaîne de production (diapositives 13 à 17) :
 
 1. <b>Compilation</b> : chaque fichier source (`.c`) devient un fichier objet (`.o`) ; dans chaque module objet, les adresses commencent à $0$.
@@ -59,9 +61,13 @@ Les performances d'un allocateur mémoire se mesurent à l'espace non utilisé, 
 
 <h3 id="mft">Partitions fixes (MFT)</h3>
 
+<Figure src="/img/so/mft-exemple.webp" alt="Partitions fixes avec files d'attente multiples puis avec une file unique" width={1100} height={642}>Partitions fixes : files multiples et file unique (diapositive 28, chapitre 4 du cours 2025-2026 de W. Zemzem).</Figure>
+
 La mémoire est découpée au démarrage en $n$ partitions fixes (de préférence inégales), une par processus. Avec <b>une file par partition</b>, une grande partition peut rester vide alors que la file d'une petite est pleine. Avec <b>une file unique</b>, une tâche en tête qui ne trouve pas de partition adaptée bloque les suivantes.
 
 <h3 id="mvt">Partitions dynamiques (MVT)</h3>
+
+<Figure src="/img/so/first-fit.webp" alt="Placement First Fit de quatre travaux dans des zones libres de 80, 130, 90 et 40 Ko" width={1100} height={726}>Placement First Fit, le travail J4 ne peut pas être placé (diapositive 34, chapitre 4 du cours 2025-2026 de W. Zemzem).</Figure>
 
 Les partitions sont taillées à la demande ; le gestionnaire tient la liste des zones libres. <b>First Fit</b> : première zone assez grande (adresses croissantes). <b>Best Fit</b> : la plus petite qui convient. <b>Worst Fit</b> : la plus grande.
 
@@ -92,6 +98,8 @@ On découpe le programme en petits morceaux placés n'importe où : de taille fi
 
 <h2 id="pagination">3. Pagination</h2>
 
+<Figure src="/img/so/pagination-16-bits.webp" alt="Table des pages d'un processeur 16 bits : pages virtuelles de 4 Ko associées aux cadres de la mémoire physique" width={1100} height={702}>Pagination : pages virtuelles et cadres physiques (diapositive 44, chapitre 4 du cours 2025-2026 de W. Zemzem).</Figure>
+
 L'espace d'adressage logique est découpé en <b>pages</b> de taille fixe, la mémoire physique en <b>cadres</b> (cases) de même taille. Une adresse logique de $n$ bits avec des pages de $2^d$ octets se compose de <b>numéro de page</b> ($n-d$ bits) et de <b>déplacement</b> ($d$ bits) :
 
 $$
@@ -103,6 +111,8 @@ La <b>table des pages</b> d'un processus donne, pour chaque page, le <b>numéro 
 <b>Dimensionnement :</b> nombre de cadres $=\dfrac{\text{taille MP}}{\text{taille de page}}$ ; bits du numéro de cadre $=\log_2(\text{nombre de cadres})$ ; entrée de table $=$ bits de cadre $+$ bit de présence ; nombre d'entrées $=2^{n-d}$ ; mémoire virtuelle $=2^n$ octets. Paginer un programme laisse en moyenne de la <b>fragmentation interne</b> dans sa dernière page (et uniquement là).
 
 <h3 id="tlb">TLB</h3>
+
+<Figure src="/img/so/tlb.webp" alt="Schéma du TLB : cache associatif consulté avant la table des pages" width={1100} height={702}>Fonctionnement du TLB (diapositive 50, chapitre 4 du cours 2025-2026 de W. Zemzem).</Figure>
 
 La table des pages réside en MP (son adresse de base est dans un registre, le <i>Page Table Base Register</i>). Le <b>TLB</b> (<i>Translation Lookaside Buffer</i>) est un petit cache matériel des traductions récentes qui évite de la consulter à chaque accès. Exemple du cours : adresses sur $16$ bits ($64$ Ko virtuels), $32$ Ko physiques et pages de $4$ Ko : $16$ pages, $8$ cadres, $4$ bits de numéro de page, $3$ bits de cadre et $12$ bits de déplacement.
 

@@ -4,12 +4,12 @@
  */
 export type ThemeAntennes = "param" | "pol" | "elem" | "reseau" | "liaison" | "datasheet";
 
-export const THEMES_ANTENNES: Record<ThemeAntennes, { label: string; chapitre: 1 | 2 | 3 | 4 }> = {
+export const THEMES_ANTENNES: Record<ThemeAntennes, { label: string; chapitre: 1 | 2 | 3 | 4 | 5 }> = {
   param: { label: "Paramètres : directivité, gain, Rr, efficacité, ROS", chapitre: 1 },
   pol: { label: "Polarisation et pertes de polarisation", chapitre: 1 },
   elem: { label: "Antennes élémentaires : doublet, dipôle, patch, adaptation", chapitre: 2 },
   reseau: { label: "Réseaux d'antennes", chapitre: 3 },
-  liaison: { label: "Bilan de liaison, champ, PIRE, pluie", chapitre: 4 },
+  liaison: { label: "Bilan de liaison, champ, PIRE, pluie", chapitre: 5 },
   datasheet: { label: "Lecture d'une fiche technique (S11, impédance, diagrammes)", chapitre: 1 },
 };
 

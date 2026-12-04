@@ -1,0 +1,93 @@
+export const metadata = {
+  title: "Résumé du chapitre 5 — Bilan de liaison",
+  description: "Formules, méthodes, pièges et fréquence aux examens du chapitre 5.",
+};
+
+# Résumé du chapitre 5 — Bilan de liaison
+
+<p className="sub">Le bilan de liaison tombe presque chaque année : puissance rayonnée, PIRE, densité, puissance reçue, marge sous la pluie.</p>
+
+<h2 id="coup-doeil">En un coup d'œil</h2>
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Besoin</th>
+<th>Formule</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>PIRE</td><td>$P_{dBm}+G_{dBi}-$ pertes</td></tr>
+<tr><td>Densité, champ</td><td>$S=\text{PIRE}/(4\pi r^2)$ ; $E=\sqrt{30\,\text{PIRE}}/r$</td></tr>
+<tr><td>Espace libre</td><td>$L_p=32{,}4+20\log f_{MHz}+20\log d_{km}$</td></tr>
+<tr><td>Friis</td><td>$P_r=P_tG_tG_r(\lambda/4\pi r)^2$</td></tr>
+<tr><td>Surface effective</td><td>$P_r=S\,A_e$</td></tr>
+<tr><td>Bilan complet (dB)</td><td>$P_r=P_e+G_1+G_2-L_p-\Delta_B-\Delta_G-\Delta_A$ ($\Delta_B$ branchements, $\Delta_G$ lignes, $\Delta_A$ pluie et gaz)</td></tr>
+<tr><td>Marge de liaison</td><td>$M=P_r-P_{min}\ge0$ : lien maintenu ($P_{min}$ : sensibilité, $-80$ dBm meilleure que $-60$ dBm)</td></tr>
+<tr><td>Portée maximale, espace libre</td><td>$L_{p,max}=\text{PIRE}+G_2-\text{pertes de réception}-\Delta_A-P_{min}$ ; $20\log d_{km}=L_{p,max}-32{,}4-20\log f_{MHz}$ ; $\times2$ en distance $=+6$ dB</td></tr>
+<tr><td>Pluie</td><td>dB/km $\times$ longueur du lien</td></tr>
+<tr><td>Bruit à $290$ K</td><td>$P_N=-174\ \text{dBm/Hz}+10\log B$</td></tr>
+<tr><td>Température du système</td><td>$T=T_A/L_F+(1-1/L_F)T_F+T_R$ ; facteur de mérite $G_r/T$ (dB/K)</td></tr>
+<tr><td>Hors espace libre (Hata)</td><td>pente $44{,}9-6{,}55\log h_b$ dB par décade, contre $20$ dB</td></tr>
+<tr><td>Facteur d'antenne ($50\ \Omega$)</td><td>$AF_{dB}=20\log f_{MHz}-G_{dBi}-29{,}8$</td></tr>
+<tr><td>Température d'antenne</td><td>$T_{ant}=\frac{1}{4\pi}\int G\,T_{env}\,d\Omega$ ; sol $\approx270$ K, ciel $\approx5$ K au zénith</td></tr>
+<tr><td>Validité de Friis</td><td>champ lointain : $d>2D^2/\lambda$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<h2 id="methodes">Méthodes</h2>
+
+1. Convertir en dBm et dBi dès le début ($20$ W $=43$ dBm).
+2. Ajouter les gains, retrancher toutes les pertes : câbles, désadaptation $-10\log(1-|\Gamma|^2)$, polarisation, dépointage, pluie, espace libre.
+3. Comparer à la sensibilité : marge $=P_r-$ sensibilité (positive : lien maintenu).
+4. Retrouver un gain ou une puissance manquante en inversant le bilan.
+5. <b>Exemple chiffré (examen 2019, QCM 5)</b> : mobile $500$ mW ($27{,}0$ dBm) à $700$ MHz, $2$ dBi ; base à $8$ km, $8$ dBi ; seuil $-105$ dBm. $L_p=32{,}4+56{,}9+18{,}1=107{,}4$ dB ; $P_r=27{,}0+2+8-107{,}4=-70{,}4$ dBm ; marge $+34{,}6$ dB : zone couverte.
+6. <b>Couverture</b> (rattrapage 2021, question 4) : $100$ W, $9$ dBi, $2$ GHz, mobile $0$ dBi à $-70$ dBm : $\text{PIRE}=59$ dBm, $L_{p,max}=129$ dB, $d\approx33{,}6$ km en espace libre.
+7. <b>Gain d'une parabole</b> dans un bilan : $G\approx0{,}6(\pi D/\lambda)^2$ (voir le <a href="/antennes/resume-ch4">résumé du chapitre 4</a>).
+
+{/* anim:debut */}
+
+<LiaisonDemo />
+
+{/* anim:fin */}
+
+<h2 id="pieges">Pièges à éviter</h2>
+
+- Pluie : multiplier par la longueur de la liaison.
+- Distance en km et fréquence en MHz dans la formule en dB.
+- dBi et dBd.
+- Ne pas oublier le câble entre l'émetteur et l'antenne.
+- L'espace libre est optimiste : l'exemple du cours passe de $280$ km à quelques kilomètres en milieu urbain.
+- Marge lue à l'envers : c'est $P_r-P_{min}$ ; les pertes ($\Delta_B$, $\Delta_G$, $\Delta_A$) se soustraient, les deux gains s'ajoutent.
+- Ne pas confondre dBm et dBW ($30$ dB d'écart) ; compter le câble des <b>deux</b> côtés.
+- À gains fixés, doubler la fréquence coûte $6$ dB ($L_p$ contient $+20\log f$) ; à surfaces effectives fixées, la puissance reçue augmente au contraire de $6$ dB.
+
+<h2 id="frequence">Fréquence aux examens</h2>
+
+<Frequence source="antennes" themes={["liaison"]} />
+
+<h2 id="ressources">Pour aller plus loin</h2>
+
+<Ressources>
+
+<Ressource type="video" href="https://www.youtube.com/watch?v=EXK7dPWMBzI" titre="Bilan de liaison (T. Capdeville)">Vidéo de cours en français.</Ressource>
+
+<Ressource type="article" href="https://www.antenna-theory.com/basics/friis.php" titre="Antenna-Theory, Friis Equation">Formule de Friis.</Ressource>
+
+<Ressource type="cours" href="https://pysdr.org/content/link_budgets" titre="PySDR, Link Budgets">Bilan de liaison chiffré avec bruit (anglais).</Ressource>
+
+<Ressource type="article" href="https://www.itu.int/rec/R-REC-P.525/fr" titre="UIT-R P.525, propagation en espace libre">Recommandation officielle.</Ressource>
+
+</Ressources>
+
+{/* support:debut */}
+
+<h2 id="support">Résumés en PDF</h2>
+
+<PdfDoc src="/pdf/antennes/resume/astuces.pdf" titre="Astuces manuscrites (A. Abbes) (8 pages)" />
+
+<PdfDoc src="/pdf/antennes/resume/resume-manuscrit.pdf" titre="Résumé manuscrit (A. Abbes) (22 pages)" />
+
+{/* support:fin */}

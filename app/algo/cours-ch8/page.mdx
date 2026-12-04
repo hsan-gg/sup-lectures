@@ -9,6 +9,8 @@ export const metadata = {
 
 <h2 id="positionnement">1. Pourquoi des structures dynamiques ?</h2>
 
+<Figure src="/img/algo/cellule-chainage.webp" alt="Une cellule enregistrement contient une valeur et un pointeur vers la cellule suivante : liste 7, 12, 4, Nil" width={1100} height={222}>Une cellule contient un pointeur vers une autre cellule : principe des listes chaînées (diapositive 3, séance 1 du chapitre 8 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
+
 Objectifs de la séance : représenter une liste simplement chaînée en mémoire ; expliquer la différence entre une adresse, un pointeur et une cellule ; parcourir une liste sans perdre l'accès au premier élément ; insérer une cellule sans rompre le chaînage ; supprimer une cellule sans perdre le reste de la liste.
 
 Une structure est <b>récursive</b> quand sa définition fait intervenir des éléments de même nature. Les pointeurs relient les éléments entre eux et permettent de construire des structures dont la taille évolue à l'exécution : <b>linéaires</b> (listes, piles, files) ou <b>non linéaires</b> (arbres, graphes). Une cellule contient un pointeur vers une autre cellule :
@@ -45,6 +47,10 @@ Usages cités : playlists, historique de navigation (précédent, suivant), proc
 
 <h2 id="definitions">2. Définitions</h2>
 
+<Figure src="/img/algo/liste-adresses.webp" alt="Liste chaînée de quatre cellules avec adresses, données et pointeurs, la dernière valant Nil" width={1100} height={236}>Liste chaînée avec adresses, données et pointeurs (diapositive 11, séance 1 du chapitre 8 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
+
+<Figure src="/img/algo/liste-schema.webp" alt="Liste chaînée 14, 12, 10, 16 représentée par sa tête et des cellules reliées par des adresses" width={1100} height={356}>Représentation graphique du tableau 14, 12, 10, 16 sous forme de liste chaînée (diapositive 24, séance 1 du chapitre 8 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
+
 - <b>Élément :</b> une donnée (`Info`) et un pointeur `Suivant` ; chaque élément a une adresse mémoire.
 - <b>Variable dynamique :</b> créée à l'exécution par `Allouer(P)` détruite par `Libérer(P)`, accessible par un pointeur `P` ; `P^` est l'objet pointé et `P^.Info` son champ.
 - <b>Nil :</b> valeur « ne pointe sur rien » (`Nil`). Une liste est définie par l'adresse de son premier élément, la <b>tête</b> ; liste vide $\Leftrightarrow$ `Tête = Nil` ; le dernier élément a `Suivant = Nil`.
@@ -63,6 +69,8 @@ Variables Tête, P : Liste
 <b>Créer un élément</b> : `Allouer(P)`, lire `P^.Info`, `P^.Suiv ← Nil`, `Tête ← P`. <b>Insertion en tête</b> (liste de plusieurs éléments) : `Allouer(P)`, `P^.Info ← valeur`, `P^.Suivant ← Tête`, `Tête ← P`. <b>L'ordre des deux dernières affectations compte</b> : si on fait `Tête ← P` avant `P^.Suivant ← Tête`, la cellule se pointe sur elle-même et l'ancienne liste est perdue. Conséquence de l'insertion en tête : la liste finale est dans l'<b>ordre inverse</b> de la saisie (valeurs `a`, `b`, `c` donnent `c, b, a`).
 
 <h2 id="parcours">4. Parcours, recherche, suppression</h2>
+
+<Figure src="/img/algo/suppression-milieu.webp" alt="Suppression d'un élément du milieu : le pointeur Prec de l'élément précédent contourne la cellule P supprimée" width={1100} height={496}>Suppression d'un élément donné : on repère le précédent Prec puis on contourne la cellule P (diapositive 52, séance 1 du chapitre 8 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
 
 <b>Afficher</b> : un pointeur auxiliaire `P` parcourt la liste.
 

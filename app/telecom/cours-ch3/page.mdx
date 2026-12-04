@@ -9,11 +9,15 @@ export const metadata = {
 
 <h2 id="fixe">1. Téléphonie fixe</h2>
 
+<Figure src="/img/telecom/ch3-fixe.webp" alt="Hiérarchie du réseau téléphonique fixe : centres de transit international, principal, secondaire, centres à autonomie d'acheminement et centres locaux" width={744} height={668}>Hiérarchie des centres du réseau téléphonique fixe (page 5, polycopié « Les réseaux de télécommunication » de M. Ayadi).</Figure>
+
 Réseau arborescent, une paire de cuivre par abonné : <b>poste</b> → branchement → <b>point de concentration</b> (7 ou 14 paires) → distribution → <b>sous-répartiteur</b> (structure souple) → transport → <b>répartiteur général</b> au central. En structure rigide, le point de concentration est relié directement au répartiteur.
 
 L'<b>autocommutateur</b> aiguille et concentre le trafic : unités de raccordement, réseau de connexion, organes de commande, traitement central. Commutation spatiale (électromécanique) puis <b>temporelle</b> (numérique). Les centres sont hiérarchisés sur 2 à 5 niveaux ; la signalisation n° 7 pilote l'établissement.
 
 <h2 id="mobile">2. Téléphonie mobile et sans fil</h2>
+
+<Figure src="/img/telecom/ch3-gsm.webp" alt="Architecture d'un réseau GSM : stations de base BTS, contrôleurs BSC, commutateurs MSC et réseau sémaphore n°7" width={1042} height={650}>Architecture d'un réseau GSM (page 7, polycopié « Les réseaux de télécommunication » de M. Ayadi).</Figure>
 
 <TableWrap>
 <table>
@@ -38,11 +42,15 @@ Le document développe DCS en « Digital Cordless System » : il s'agit du <b>Di
 
 <h2 id="acces">3. Accès et transport</h2>
 
+<Figure src="/img/telecom/ch3-acces.webp" alt="Réseau d'accès : tête de réseau reliée aux utilisateurs par fibre, câble, cuivre xDSL, liaisons radio et satellite" width={893} height={500}>Réseau d'accès et technologies de raccordement (page 10, polycopié « Les réseaux de télécommunication » de M. Ayadi).</Figure>
+
 Le réseau <b>d'accès</b> dessert chaque abonné ; le réseau de <b>transport</b> porte voix et données à l'échelle nationale et internationale. Accès : satellite, radio, courant porteur, <b>xDSL</b>, hybride fibre-coaxial (HFC), fibre jusqu'au domicile (FTTH).
 
 <b>ADSL / DMT</b> : la bande de $30$ kHz à $1{,}1$ MHz est découpée en $256$ sous-porteuses d'environ $4{,}3$ kHz, chacune chargée selon la qualité de son canal, sans gêner le téléphone.
 
 <h2 id="mic">4. MIC et PDH</h2>
+
+<Figure src="/img/telecom/ch3-pdh.webp" alt="Hiérarchie numérique plésiochrone : multiplexage de 30 voies à 2,048 Mbit/s puis 8,448, 34,368 et 140 Mbit/s" width={1017} height={474}>Multiplexage de la hiérarchie plésiochrone (page 14, polycopié « Les réseaux de télécommunication » de M. Ayadi).</Figure>
 
 Voix : $8000$ échantillons/s sur $8$ bits, soit $64$ kbit/s. Trame <b>E1</b> : $32$ intervalles de $8$ bits, $8000$ fois par seconde, $2{,}048$ Mbit/s ; IT0 pour la synchronisation, IT16 pour la signalisation, $30$ voies utiles. Trame <b>T1</b> (Amérique du Nord) : $24\times8+1=193$ bits, soit $1{,}544$ Mbit/s.
 
@@ -51,6 +59,8 @@ Voix : $8000$ échantillons/s sur $8$ bits, soit $64$ kbit/s. Trame <b>E1</b> : 
 Réseau <b>synchrone</b> : une seule horloge ; <b>plésiochrone</b> : horloges indépendantes de fréquences voisines.
 
 <h2 id="sdh">5. SDH</h2>
+
+<Figure src="/img/telecom/ch3-stm.webp" alt="Trame STM-N : 9 rangées de 270 fois N octets, surdébit de section SOH et conteneur" width={744} height={474}>Trame STM-N de la SDH (page 15, polycopié « Les réseaux de télécommunication » de M. Ayadi).</Figure>
 
 Dérivée de SONET, structurée en octets ; un affluent s'extrait en une seule opération. $\text{STM-1}=8000\times270\times9\times8=155{,}52$ Mbit/s, dont $150{,}336$ utiles ; $\text{STM-}N=N\times155{,}52$ Mbit/s : STM-4 $=622{,}08$, STM-16 $=2488{,}32$, STM-64 $=9953{,}28$ Mbit/s.
 

@@ -47,6 +47,8 @@ Convention des diapositives : $\theta$ est mesuré à partir de la <b>normale</b
 
 <h2 id="multiplication">2. Principe de multiplication des diagrammes</h2>
 
+<Figure src="/img/antennes/groupement.webp" alt="Groupement d'antennes : atténuateurs et déphaseurs, diagramme résultant" width={1100} height={674}>Groupement d'antennes : atténuateurs et déphaseurs, diagramme résultant (diapositive 3, partie 4 du cours 2025-2026).</Figure>
+
 Pour un réseau d'éléments <b>identiques</b> et identiquement orientés, le champ total est le produit du champ d'un élément par le <b>facteur de réseau</b> $F$ (qui ne dépend que de la géométrie et de l'alimentation) :
 
 $$
@@ -62,6 +64,8 @@ Exemple (examen 2022, exercice 1) : trois sources isotropes équiphases espacée
 </Note>
 
 <h2 id="uniforme">3. Alignement uniforme de $N$ sources</h2>
+
+<Figure src="/img/antennes/phase-excitation.webp" alt="Effet du déphasage entre sources sur la direction du lobe principal" width={1100} height={674}>Effet du déphasage entre sources sur la direction du lobe principal (diapositive 14, partie 4 du cours 2025-2026).</Figure>
 
 $N$ sources isotropes équidistantes de $d$, de <b>même amplitude</b> et de <b>phase progressive</b> $\varphi$ (chaque source déphasée de $\varphi$ par rapport à la précédente). Facteur de réseau :
 
@@ -137,6 +141,8 @@ Un dipôle à la distance $d$ d'un plan conducteur parfait équivaut, par la mé
 
 <h2 id="yagi">6. Éléments parasites et antenne Yagi-Uda</h2>
 
+<Figure src="/img/antennes/yagi.webp" alt="Antenne Yagi : réflecteur, pilote (dipôle replié) et directeurs" width={1100} height={674}>Antenne Yagi : réflecteur, pilote (dipôle replié) et directeurs (diapositive 18, partie 4 du cours 2025-2026).</Figure>
+
 Un conducteur non alimenté (<b>parasite</b>) placé près d'une antenne alimentée (<b>pilote</b>) est le siège d'un courant induit, ce qui rend l'ensemble directif. Un parasite un peu <b>plus long</b> que $\lambda/2$ (inductif) agit en <b>réflecteur</b> ; un parasite un peu <b>plus court</b> (capacitif) agit en <b>directeur</b> : le rayonnement est favorisé de son côté. La Yagi associe un pilote (souvent un dipôle replié), un réflecteur et plusieurs directeurs ; les parasites augmentent le gain mais réduisent la résistance de rayonnement du pilote et la bande passante.
 
 <TableWrap>
@@ -161,6 +167,8 @@ Ne pas confondre l'angle par rapport à <b>l'axe du réseau</b> ($\cos\theta$) e
 </Piege>
 
 <h2 id="intelligentes">7. Antennes intelligentes</h2>
+
+<Figure src="/img/antennes/beamforming.webp" alt="Formation de faisceau : antenne classique et antenne intelligente" width={1100} height={674}>Formation de faisceau : antenne classique et antenne intelligente (diapositive 19, partie 4 du cours 2025-2026).</Figure>
 
 Une <b>antenne intelligente</b> est un réseau d'antennes associé à des algorithmes qui estiment la direction d'arrivée du signal utile et calculent les poids du réseau (amplitude et phase) pour maximiser le gain dans cette direction et le minimiser vers les brouilleurs : c'est le <b>beamforming</b>. Deux familles :
 

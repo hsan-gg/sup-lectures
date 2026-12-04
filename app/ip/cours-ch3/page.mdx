@@ -13,6 +13,8 @@ Un grand réseau est découpé en <b>sous-réseaux</b> plus petits pour <b>conte
 
 <h2 id="bits">2. Emprunter des bits à la partie hôte</h2>
 
+<Figure src="/img/ip/emprunt-1-bit.webp" alt="Emprunt d'un bit de la partie hôte de 192.168.1.0 pour créer deux sous-réseaux" width={1100} height={544}>Emprunter 1 bit donne 2 sous-réseaux (diapositive 82, du cours 2024-2025 de R. Hamza).</Figure>
+
 On crée des sous-réseaux en <b>empruntant $b$ bits</b> à la partie hôte : le préfixe grandit de $b$ et
 
 $$
@@ -74,6 +76,8 @@ Exemple (examen 2022) : $120.0.0.0/14$ : masque $255.252.0.0$, $2^{18}-2$ machin
 
 <h2 id="vlsm">3. VLSM : masques de longueur variable</h2>
 
+<Figure src="/img/ip/vlsm-schema.webp" alt="Découpage de 192.168.20.0/24 en huit /27 puis du dernier en huit /30" width={1100} height={562}>Schéma de sous-réseaux avec VLSM (diapositive 93, du cours 2024-2025 de R. Hamza).</Figure>
+
 Avec un masque unique, tous les sous-réseaux ont la même taille : le plus grand besoin impose la taille de tous les autres. <b>VLSM</b> (<i>Variable Length Subnet Masks</i>) découpe l'espace en parties <b>inégales</b> : on segmente d'abord, puis on redécoupe certains sous-réseaux, autant de fois que nécessaire. Un $/27$ convient à un LAN de 30 machines, un $/30$ à une liaison WAN.
 
 <Note>
@@ -127,6 +131,8 @@ Le rôle de la couche réseau est de diriger les paquets d'un hôte à un autre 
 
 <h3 id="table-hote">Table de routage d'un hôte</h3>
 
+<Figure src="/img/ip/routage-hote.webp" alt="PC1 et PC2 reliés par un commutateur au routeur R1, passerelle par défaut vers les réseaux distants" width={1100} height={528}>Décision de routage d'un hôte : réseau local ou passerelle par défaut (diapositive 96, du cours 2024-2025 de R. Hamza).</Figure>
+
 Elle contient une route vers la machine elle-même (bouclage $127.0.0.0/8$), une route vers le <b>réseau local</b> (connecté directement) et une <b>route par défaut</b> ($0.0.0.0/0$ via la passerelle). Sans route par défaut, un hôte ne peut joindre aucun réseau distant (examen 2023, exercice 3) :
 
 <TableWrap>
@@ -150,6 +156,8 @@ Elle contient une route vers la machine elle-même (bouclage $127.0.0.0/8$), une
 Ici $10.5.0.0/23$ contient $10.5.0.1$ et la passerelle $10.5.1.253$ (de $10.5.0.0$ à $10.5.1.255$) : A1 joint A2 directement ; le réseau distant $10.5.2.0/24$ et Internet exigent la route par défaut.
 
 <h3 id="table-routeur">Table de routage d'un routeur</h3>
+
+<Figure src="/img/ip/routage-routeur.webp" alt="Le routeur R1 relie trois réseaux directement connectés et deux réseaux distants via R2" width={1100} height={528}>Réseaux connectés directement et réseaux distants d'un routeur (diapositive 99, du cours 2024-2025 de R. Hamza).</Figure>
 
 Un routeur choisit, pour chaque paquet, la meilleure route vers le réseau de destination ; ces routes sont enregistrées dans la <b>table de routage</b> (affichée par `show ip route` sur un routeur Cisco). Chaque ligne indique :
 

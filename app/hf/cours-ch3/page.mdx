@@ -20,6 +20,8 @@ C'est une <b>bijection</b> du plan des impédances normalisées $z=Z/Z_0$ (par r
 
 <h2 id="principe">2. Principe</h2>
 
+<Figure src="/img/hf/cercles-r.webp" alt="Cercles de résistances constantes de l'abaque de Smith, avec la relation donnant leur centre et leur rayon" width={1100} height={630}>Cercles de résistances constantes dans le plan du coefficient de réflexion (diapositive 4, chapitre 3 du cours d'hyperfréquences de R. Barrak).</Figure>
+
 $$
 z=r+jx=\frac{1+\Gamma}{1-\Gamma},\qquad \Gamma=\frac{z-1}{z+1}=|\Gamma|e^{j\theta}=p+jq .
 $$
@@ -54,9 +56,13 @@ La position dans le demi-plan ne dépend que du signe de la réactance équivale
 
 <h2 id="admittances">3. Diagramme des admittances</h2>
 
+<Figure src="/img/hf/admittances.webp" alt="Abaque de Smith des admittances : cercles de conductances constantes en rouge et arcs de susceptances constantes en bleu" width={1100} height={630}>Diagramme des admittances déduit du diagramme des impédances par symétrie (diapositive 6, chapitre 3 du cours d'hyperfréquences de R. Barrak).</Figure>
+
 Pour passer de $z=r+jx$ à $y=1/z=g+jb$, il suffit d'ajouter $\pi$ à la phase de $\Gamma$ : $y=\dfrac{1-\Gamma}{1+\Gamma}$. Le point de l'admittance est donc le <b>symétrique du point de l'impédance par rapport au centre</b>. Les cercles $r=$ cste deviennent des cercles de <b>conductance</b> $g=$ cste, et les arcs $x=$ cste des arcs de <b>susceptance</b> $b=$ cste. Retenir : $x>0$ correspond à $b<0$ (inductif), $x<0$ à $b>0$ (capacitif). C'est le diagramme que l'on emploie quand on ajoute des éléments <b>en parallèle</b> (chapitre 4).
 
 <h2 id="deplacement">4. Déplacement le long d'une ligne</h2>
+
+<Figure src="/img/hf/abaque-annote.webp" alt="Coefficient de réflexion le long de la ligne et cercles de ROS constants sur l'abaque de Smith" width={1100} height={650}>Déplacement sur un cercle de ROS constant (diapositive 7, chapitre 3 du cours d'hyperfréquences de R. Barrak).</Figure>
 
 Le coefficient de réflexion à la distance $d$ de la charge est $\Gamma(d)=|\Gamma_L|e^{j(\theta-2\beta d)}$. Pour une ligne sans pertes :
 

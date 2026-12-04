@@ -24,6 +24,9 @@ int main(void) {
 
 <h2 id="compilation">2. Du source à l'exécutable</h2>
 
+<Figure src="/img/c/compilation.webp" alt="Chaîne de compilation : l'éditeur produit le code source, le compilateur le code objet, puis l'éditeur de liens, avec les bibliothèques, produit le programme exécutable" width={1100} height={514}>Diapositive 10, chapitre 1 du cours de programmation C 2025-2026 de Mme N. Zaghdoud.</Figure>
+
+
 1. <b>Édition :</b> écrire le code source dans un fichier `.c`.
 2. <b>Compilation :</b> le compilateur produit un fichier objet (`.o` ou `.obj`) ou affiche les erreurs.
 3. <b>Édition de liens :</b> l'éditeur de liens combine le code objet avec les fonctions de la bibliothèque pour créer l'exécutable.
@@ -44,6 +47,9 @@ printf("Le double de %f est %f.", x, 2 * x);
 ```
 
 <h3 id="types">Types de données</h3>
+
+<Figure src="/img/c/types-donnees.webp" alt="Tableau des types de variables C : mot clé, nombre d'octets et intervalle des valeurs" width={1100} height={566}>Diapositive 18, chapitre 1 du cours de programmation C 2025-2026 de Mme N. Zaghdoud.</Figure>
+
 
 <TableWrap>
 <table>
@@ -144,6 +150,9 @@ j = 5, k = 7, i = 7
 ```
 
 <h3 id="formats">Spécificateurs de format</h3>
+
+<Figure src="/img/c/formats.webp" alt="Tableau des spécificateurs de format de printf et scanf selon le type de donnée" width={1100} height={514}>Diapositive 25, chapitre 1 du cours de programmation C 2025-2026 de Mme N. Zaghdoud.</Figure>
+
 
 <TableWrap>
 <table>
@@ -252,6 +261,9 @@ La diapositive du cours affiche `a = ~a` dans le même `printf` : `~a` vaut $2^{
 - `goto etiquette;` saute vers `etiquette:` dans la même fonction ; il sert surtout à sortir de plusieurs boucles imbriquées d'un coup (alternative : un drapeau et plusieurs `break`).
 
 <h3 id="selection">Sélection : if / else if, imbrication, switch</h3>
+
+<Figure src="/img/c/conditionnelles.webp" alt="Panorama des structures conditionnelles du C : if, if-else, if-else-if, if imbriqués, opérateur ternaire et switch" width={1100} height={514}>Diapositive 26, chapitre 1 du cours de programmation C 2025-2026 de Mme N. Zaghdoud.</Figure>
+
 
 ```c
 #include <stdio.h>

@@ -9,6 +9,8 @@ export const metadata = {
 
 <h2 id="pourquoi">1. Pourquoi les hyperfréquences ?</h2>
 
+<Figure src="/img/hf/applications.webp" alt="Quatre familles d'applications des hyperfréquences : communications sans fil, radar et détection, communications satellitaires et navigation, capteurs et Internet des objets" width={1100} height={638}>Les grands domaines d'application des hyperfréquences (diapositive 6, chapitre 1 du cours d'hyperfréquences).</Figure>
+
 Les hyperfréquences sont au cœur de nombreux systèmes modernes : téléphonie mobile, Wi-Fi, liaisons satellites, radars, imagerie, four à micro-ondes, électronique de la voiture. Une chaîne de communication radio s'organise ainsi :
 
 1. <b>traitement du signal</b> : l'information (voix, données, image, vidéo) est codée puis convertie en numérique, puis <b>modulée</b> ;
@@ -25,6 +27,8 @@ Les dispositifs RF, objet de ce cours, comprennent des <b>supports de transmissi
 </Note>
 
 <h2 id="ondes">2. Ondes et spectre électromagnétique</h2>
+
+<Figure src="/img/hf/spectre-em.webp" alt="Spectre électromagnétique : longueur d'onde, fréquence, noms des rayonnements et exemples de sources, des ondes radio aux rayons gamma" width={1100} height={658}>Spectre électromagnétique classé par longueur d'onde et par fréquence (diapositive 11, chapitre 1 du cours d'hyperfréquences).</Figure>
 
 Une <b>onde</b> transporte de l'énergie <b>sans déplacement de matière</b>. Les ondes <b>mécaniques</b> (vagues, son, ondes sismiques) ont besoin d'un milieu matériel ; les ondes <b>électromagnétiques</b> (radio, lumière, rayons X) se propagent aussi dans le vide et transportent de l'information. Une onde sinusoïdale est décrite par son amplitude, sa fréquence $f=1/T$ et sa <b>longueur d'onde</b> :
 
@@ -100,6 +104,8 @@ Exemple vérifié (câble de $1$ m) : à $1$ MHz, $\lambda=300$ m, le câble est
 
 <h2 id="bande-passante">5. Bande passante et canaux</h2>
 
+<Figure src="/img/hf/bande-canaux.webp" alt="Canaux WiFi de 22 MHz centrés sur les fréquences 2,412 à 2,484 GHz dans la bande 2,4 GHz, avec recouvrement des canaux" width={1100} height={602}>Fréquence porteuse et largeur des canaux WiFi dans la bande 2,4 GHz (diapositive 14, chapitre 1 du cours d'hyperfréquences).</Figure>
+
 La <b>bande passante</b> mesure l'étendue de fréquences occupée par un signal ou utilisée par un système. La <b>fréquence porteuse</b> est autre chose : c'est la fréquence centrale sur laquelle l'information est modulée.
 
 <TableWrap>
@@ -171,6 +177,8 @@ Le facteur est $10$ pour une puissance et $20$ pour une tension (ou un courant, 
 Trois propriétés à retenir : les ondes <b>longues</b> voyagent plus loin (les pertes de parcours augmentent avec la fréquence) ; les ondes longues <b>contournent</b> mieux les obstacles ; les ondes <b>courtes</b> peuvent transporter plus de données (la bande de $1$ GHz à $1$ THz est $999$ fois plus large que celle de $0$ à $1$ GHz).
 
 <h2 id="supports">8. Supports de transmission</h2>
+
+<Figure src="/img/hf/supports.webp" alt="Classification des supports de transmission : paires torsadées, câble coaxial, guide d'onde, fibre optique, ligne micro-ruban et propagation dans l'espace libre" width={1100} height={658}>Supports de transmission matériels et immatériels (diapositive 18, chapitre 1 du cours d'hyperfréquences).</Figure>
 
 On distingue la propagation dans l'<b>espace libre</b> (support immatériel : aucun guide solide, on rayonne avec des antennes) et la propagation <b>guidée</b> (supports matériels).
 

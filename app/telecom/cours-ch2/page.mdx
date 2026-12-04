@@ -15,6 +15,10 @@ La <b>numérisation</b> convertit en bits sans changer le processus ; la <b>digi
 
 <h2 id="numerisation">2. Numérisation de la source</h2>
 
+<Figure src="/img/telecom/ch2-echantillonnage.webp" alt="Échantillonnage d'un signal analogique : signal original, échantillons et période Te" width={854} height={578}>Échantillonnage et théorème de Shannon (diapositive 14, chapitre 2 du cours d'Introduction aux technologies du monde digital).</Figure>
+
+<Figure src="/img/telecom/ch2-quantification.webp" alt="Échelle de quantification avec niveaux e0 à e4 et niveaux négatifs, échantillons en fonction du temps" width={854} height={578}>Quantification (diapositive 15, chapitre 2 du cours d'Introduction aux technologies du monde digital).</Figure>
+
 1. <b>Échantillonnage</b> (en temps), de période $T_e$ ; condition de Shannon : $F_e\ge2f_{\max}$.
 2. <b>Quantification</b> (en amplitude) : par arrondi, par défaut ou par excès ; elle crée le bruit de quantification.
 3. <b>Codage</b> : un mot binaire par niveau.
@@ -29,6 +33,8 @@ La reconstruction sans perte exige $F_e\gt 2f_{\max}$ (inégalité stricte dans 
 
 <h2 id="codage">3. Codages</h2>
 
+<Figure src="/img/telecom/ch2-codages.webp" alt="Principaux codages en bande de base : tout ou rien, NRZ, bipolaire, RZ, Manchester, Miller" width={854} height={586}>Principaux codages en bande de base (diapositive 37, chapitre 2 du cours d'Introduction aux technologies du monde digital).</Figure>
+
 <b>Codage source</b> : supprimer la redondance (ZIP, JPEG, MP3). <b>Codage canal</b> : en ajouter, de façon utile, pour détecter ou corriger. Parité paire : bit à 1 si le nombre de 1 est impair ; deux inversions passent inaperçues. CRC : reste d'une division polynomiale, transmis avec les données.
 
 <h2 id="modes">4. Modes de transmission</h2>
@@ -40,6 +46,8 @@ La reconstruction sans perte exige $F_e\gt 2f_{\max}$ (inégalité stricte dans 
 Une liaison relie des ETTD par des ETCD qui adaptent le signal au support (atténuation, déformation, parasites).
 
 <h2 id="adaptation">5. Bande de base et modulation</h2>
+
+<Figure src="/img/telecom/ch2-ask.webp" alt="Modulation d'amplitude ASK : signal sinusoïdal d'amplitude variable pour la suite binaire 1 1 0 1 0 0" width={854} height={578}>Modulation d'amplitude (diapositive 41, chapitre 2 du cours d'Introduction aux technologies du monde digital).</Figure>
 
 <b>Bande de base</b> : impulsions après codage en ligne ; courtes distances (moins de $5$ km). <b>Large bande</b> : une porteuse $A\sin(\omega t+\varphi)$ dont on modifie l'amplitude (<b>ASK</b>, sensible aux parasites), la fréquence (<b>FSK</b>) ou la phase (<b>PSK</b>) ; la <b>QAM</b> combine amplitude et phase.
 
@@ -58,6 +66,8 @@ Quatre phases : $n=2$, le débit binaire vaut deux fois la rapidité de modulati
 </Note>
 
 <h2 id="multiplexage">7. Multiplexage et accès multiple</h2>
+
+<Figure src="/img/telecom/ch2-tdma.webp" alt="TDMA : intervalles de temps 1 à 4 répétés, attribués aux utilisateurs 1 et 2" width={854} height={578}>Accès multiple à répartition dans le temps (diapositive 53, chapitre 2 du cours d'Introduction aux technologies du monde digital).</Figure>
 
 <b>FDM</b> : une bande par signal ; <b>TDM</b> : un intervalle de temps à tour de rôle ; <b>WDM/DWDM</b> : longueurs d'onde sur fibre. Accès : <b>FDMA</b>, <b>TDMA</b>, <b>CDMA</b> (toute la bande en même temps, séparation par codes) ; le GSM combine F et TDMA.
 

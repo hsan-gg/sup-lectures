@@ -189,11 +189,12 @@ export const antennes: Subject = {
     { href: "/antennes/cours-ch1", label: "Ch. 1 — Paramètres", title: "Ch. 1 — Paramètres d'une antenne", group: "Cours", track: true },
     { href: "/antennes/cours-ch2", label: "Ch. 2 — Antennes élémentaires", title: "Ch. 2 — Antennes élémentaires et adaptation", group: "Cours", track: true },
     { href: "/antennes/cours-ch3", label: "Ch. 3 — Réseaux", title: "Ch. 3 — Réseaux d'antennes", group: "Cours", track: true },
-    { href: "/antennes/cours-ch4", label: "Ch. 4 — Liaison et ouvertures", title: "Ch. 4 — Bilan de liaison et ouvertures rayonnantes", group: "Cours", track: true },
+    { href: "/antennes/cours-ch4", label: "Ch. 4 — Ouvertures", title: "Ch. 4 — Ouvertures rayonnantes", group: "Cours", track: true },
+    { href: "/antennes/cours-ch5", label: "Ch. 5 — Bilan de liaison", title: "Ch. 5 — Bilan de liaison", group: "Cours", track: true },
     { href: "/antennes/td1", label: "TD 1 — Paramètres", title: "TD 1 — Paramètres et rayonnement", group: "TD" },
     { href: "/antennes/td2", label: "TD 2 — Antennes élémentaires", title: "TD 2 — Résistance de rayonnement et antennes élémentaires", group: "TD" },
     { href: "/antennes/td3", label: "TD 3 — Réseaux", title: "TD 3 — Réseaux d'antennes", group: "TD" },
-    { href: "/antennes/td4", label: "TD 4 — Quiz 5", title: "TD 4 — Bilan de liaison (quiz 5)", group: "TD" },
+    { href: "/antennes/td4", label: "TD 4 — Bilan de liaison", title: "TD 4 — Bilan de liaison", group: "TD" },
     { href: "/antennes/td5", label: "TD 5 — Exercices", title: "TD 5 — Exercices corrigés et travaux personnels", group: "TD" },
     { href: "/antennes/examens", label: "Tous les examens", title: "Examens corrigés", group: "Examens" },
     { href: "/antennes/exam-2025", label: "2025", title: "Examen de janvier 2025", group: "Examens" },
@@ -215,6 +216,7 @@ export const antennes: Subject = {
     { href: "/antennes/resume-ch2", label: "Ch. 2", title: "Résumé du chapitre 2", group: "Résumés" },
     { href: "/antennes/resume-ch3", label: "Ch. 3", title: "Résumé du chapitre 3", group: "Résumés" },
     { href: "/antennes/resume-ch4", label: "Ch. 4", title: "Résumé du chapitre 4", group: "Résumés" },
+    { href: "/antennes/resume-ch5", label: "Ch. 5", title: "Résumé du chapitre 5", group: "Résumés" },
   ],
 };
 

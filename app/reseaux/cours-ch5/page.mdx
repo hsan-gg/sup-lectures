@@ -17,6 +17,10 @@ Familles : accès aléatoire, demande à contrôle centralisé (scrutation), à 
 
 <h2 id="aloha">2. ALOHA et S-ALOHA</h2>
 
+<Figure src="/img/reseaux/ch5-aloha.webp" alt="Chronogramme d'ALOHA pur : collision entre les trames 2 et 3 et retransmission" width={1100} height={408}>Collision en ALOHA pur (diapositive 7, support Les protocoles d'accès radio, cours 2026-2027 d'Architectures et fonctions des réseaux).</Figure>
+
+<Figure src="/img/reseaux/ch5-debit.webp" alt="Courbes du débit utile en fonction du trafic offert pour ALOHA pur et S-ALOHA" width={1100} height={408}>Débit utile de S-ALOHA et d'ALOHA pur (diapositive 11, support Les protocoles d'accès radio, cours 2026-2027 d'Architectures et fonctions des réseaux).</Figure>
+
 <b>ALOHA pur</b> (ALOHAnet, université d'Hawaï, début des années 1970 : relier par radio les îles à un ordinateur central) : émettre immédiatement ; sans acquittement, attendre un délai <b>aléatoire</b> (sinon les mêmes collisions se répètent) et réémettre. Une trame émise à $t_0$ est détruite si une autre débute dans $[t_0-T\,;\,t_0+T]$ : fenêtre de vulnérabilité de $2T$.
 
 $$S=G\,e^{-2G},\qquad S_{\max}=\frac1{2e}\approx18{,}4\ \%\ \text{ pour } G=0{,}5$$
@@ -47,6 +51,8 @@ Sur un canal de 1 Mb/s, le débit utile maximal vaut donc environ 184 kb/s en AL
 
 <h2 id="csma">3. CSMA</h2>
 
+<Figure src="/img/reseaux/ch5-csma-cd.webp" alt="Chronogramme CSMA/CD : détection de collision et séquence de brouillage" width={1100} height={408}>Détection de collision en CSMA/CD (diapositive 17, support Les protocoles d'accès radio, cours 2026-2027 d'Architectures et fonctions des réseaux).</Figure>
+
 Écouter avant d'émettre ; les collisions restantes viennent de $\tau$, d'où l'efficacité quand $a\ll1$.
 
 <TableWrap>
@@ -75,6 +81,8 @@ Backoff exponentiel binaire : après la $n$-ième collision, attendre $k$ slots 
 
 <h2 id="ca">4. CSMA/CA</h2>
 
+<Figure src="/img/reseaux/ch5-rts-cts.webp" alt="Terminal caché : portées de A et C, échange RTS, CTS, DATA, ACK" width={1100} height={408}>RTS/CTS contre le terminal caché (diapositive 23, support Les protocoles d'accès radio, cours 2026-2027 d'Architectures et fonctions des réseaux).</Figure>
+
 En radio, l'émetteur est « aveuglé » par son propre signal et un <b>terminal caché</b> peut brouiller le récepteur : on évite les collisions au lieu de les détecter, et seul un <b>ACK</b> prouve le succès.
 
 1. Attendre le canal libre pendant DIFS. 2. Tirer $k\in[0,CW]$ ($CW_{\min}=15$). 3. Décompter les slots libres ; <b>geler</b> le compteur si le canal s'occupe. 4. À zéro, émettre. 5. ACK après SIFS : $CW$ revient au minimum ; sinon $CW$ double ($15, 31, 63, \dots, 1023$).
@@ -98,6 +106,8 @@ Le support attribue ces valeurs à 802.11a/g/n : elles correspondent à la bande
 Limites du CSMA/CA : surcoût (DIFS, backoff, SIFS, ACK), si bien que le débit utile est souvent de l'ordre de la moitié du débit nominal ; performances dégradées avec beaucoup de stations ; terminal exposé (une station se tait alors qu'elle ne gênerait personne) ; aucun délai garanti, d'où EDCA (802.11e, priorités voix et vidéo) puis l'OFDMA du Wi-Fi 6.
 
 <h2 id="raloha">5. R-ALOHA et synthèse</h2>
+
+<Figure src="/img/reseaux/ch5-raloha.webp" alt="R-ALOHA : trames de N slots avec réservation d'un slot par C et collision entre D et E" width={1100} height={408}>Réservation de slots en R-ALOHA (diapositive 25, support Les protocoles d'accès radio, cours 2026-2027 d'Architectures et fonctions des réseaux).</Figure>
 
 Slots groupés en trames de $N$ slots : un slot gagné reste <b>réservé</b> à la station ; efficace pour les flux longs. Trois étapes : observer l'état des $N$ slots de la dernière trame ; tirer un slot $j$ estimé libre et émettre dans le slot $j$ de la trame suivante ; sans collision, le slot $j$ est réservé, sinon recommencer. Récapitulatif : ALOHA pur et S-ALOHA n'écoutent pas le canal (18,4 % et 36,8 %) ; CSMA écoute avant d'émettre, CSMA/CD aussi pendant l'émission ; CSMA/CA ajoute l'attente aléatoire en slots de backoff. Usages : ALOHA (liaisons satellite simples), S-ALOHA (canal d'accès RACH du GSM), CSMA/CD (Ethernet historique), CSMA/CA (Wi-Fi), R-ALOHA (satellite).
 

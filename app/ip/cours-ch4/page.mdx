@@ -60,6 +60,8 @@ Le message ARP est transporté <b>directement dans la trame Ethernet</b> : IP n'
 
 <h3 id="distant">Destination sur un autre réseau</h3>
 
+<Figure src="/img/ip/arp-requete.webp" alt="Hôte A sans entrée dans son cache ARP pour 10.10.0.3, avec le routeur R1 sur le même segment" width={1100} height={578}>Communication à distance avec ARP : cache vide (diapositive 107, du cours 2024-2025 de R. Hamza).</Figure>
+
 Si l'hôte de destination n'est pas sur le réseau local, la machine n'a pas besoin de sa MAC : elle résout l'IP de la <b>passerelle par défaut</b> et utilise l'adresse MAC de l'interface du routeur comme adresse destination de la trame (le paquet IP garde l'adresse IP de la destination lointaine). Le routeur fait ensuite la même chose sur son autre interface pour atteindre la machine ou le routeur suivant.
 
 <Piege>
@@ -70,9 +72,13 @@ Une requête ARP est une <b>diffusion de couche 2</b> : un routeur ne la transme
 
 <h3 id="cache">Cache ARP</h3>
 
+<Figure src="/img/ip/arp-tables.webp" alt="Sorties des commandes arp -a sous Windows et show ip arp sur un routeur" width={1100} height={512}>Tables ARP d'un hôte et d'un routeur (diapositive 114, du cours 2024-2025 de R. Hamza).</Figure>
+
 Le cache ARP (table IP $\to$ MAC) est <b>propre à chaque équipement</b> (hôtes comme routeurs). Un minuteur supprime les entrées non utilisées pendant un certain temps ; des commandes (par exemple `arp -a` pour l'afficher) permettent aussi de supprimer tout ou partie des entrées à la main. Il n'est pas mis à jour par RARP.
 
 <h3 id="format">Format du message ARP</h3>
+
+<Figure src="/img/ip/format-arp.webp" alt="Format du message ARP avec types de matériel et de protocole, opération et quatre adresses" width={1100} height={430}>Champs du message ARP (diapositive 115, du cours 2024-2025 de R. Hamza).</Figure>
 
 <TableWrap>
 <table>
@@ -104,6 +110,8 @@ Exemple décodé du TD 3 (trace de `ping lena` depuis `zoe`) : la requête conti
 <b>RARP</b> (<i>Reverse ARP</i>) fait la fonction <b>inverse</b> : retrouver une adresse IP à partir d'une adresse MAC. Une station qui ne connaît que son adresse physique émet une requête RARP en diffusion ; un <b>serveur RARP</b>, qui possède la base des couples adresse physique / adresse IP, répond. Il ne sert pas à mettre à jour le cache ARP.
 
 <h2 id="icmp">3. Le protocole ICMP</h2>
+
+<Figure src="/img/ip/format-icmp.webp" alt="Format d'un message ICMP (type, code, somme de contrôle) et liste des types" width={1100} height={578}>Format des messages ICMP et types courants (diapositive 118, du cours 2024-2025 de R. Hamza).</Figure>
 
 <b>ICMP</b> (<i>Internet Control Message Protocol</i>) envoie des messages de <b>contrôle ou d'erreur</b> vers d'autres machines ou passerelles. Il <b>signale</b> les erreurs à l'émetteur initial, il <b>ne les corrige pas</b>. Les causes sont diverses : machine destination déconnectée, durée de vie expirée, congestion de passerelles. Une passerelle qui détecte un problème sur un datagramme le détruit et prévient l'émetteur.
 

@@ -9,6 +9,8 @@ export const metadata = {
 
 <h2 id="role">1. Rôle du système d'exploitation</h2>
 
+<Figure src="/img/so/materiel-logiciel.webp" alt="Pile en couches : applications, système d'exploitation, matériel, avec les demandes de services entre elles" width={1100} height={446}>Le SE entre les applications et le matériel (diapositive 3, chapitre 2 du cours 2026-2027 de W. Zemzem).</Figure>
+
 Deux rôles complémentaires :
 
 1. <b>Machine virtuelle :</b> il cache la complexité du matériel et offre une machine plus simple (le disque vu comme des fichiers qu'on ouvre, lit, écrit, ferme). Machine réelle $=$ CPU $+$ MP $+$ périphériques ; machine abstraite $=$ machine réelle $+$ SE ; machine utilisable $=$ machine abstraite $+$ applications.
@@ -27,6 +29,8 @@ Modèle en couches : chaque couche offre des services à celle du dessus et util
 - <b>Qualités :</b> fiabilité, efficacité, facilité d'emploi, adaptabilité.
 
 <h2 id="noyau">3. Le noyau : deux modes de fonctionnement</h2>
+
+<Figure src="/img/so/trois-situations-noyau.webp" alt="Trois situations de passage en mode noyau : appel système, exception, interruption matérielle" width={1100} height={520}>Les trois situations de passage en mode noyau (diapositive 14, chapitre 2 du cours 2026-2027 de W. Zemzem).</Figure>
 
 Sans protection, un bug écraserait la mémoire du SE, un programme monopoliserait le processeur ou lirait les fichiers des autres. Deux niveaux de privilège, mémorisés dans le <b>PSW</b> :
 
@@ -54,17 +58,23 @@ On passe en mode noyau dans trois cas : <b>interruption matérielle</b>, <b>exce
 
 <h3 id="appel-systeme">Appel système</h3>
 
+<Figure src="/img/so/printf-appel-systeme.webp" alt="Six étapes d'un appel printf jusqu'à l'appel système write et au retour en mode utilisateur" width={1100} height={514}>De printf à l'appel système (diapositive 17, chapitre 2 du cours 2026-2027 de W. Zemzem).</Figure>
+
 C'est une demande faite au noyau pour un service ou une ressource protégée. Catégories (Linux) : fichiers et E/S (`open`, `read`, `write`, `close`), processus (`fork`, `exec`, `exit`, `kill`), mémoire (`brk`), réseau (`send`, `recv`). Exemple : `printf("Bonjour")` dans la bibliothèque libc devient `write(1, "Bonjour", 7)`.
 
 <b>Scénario d'affichage :</b> (1) le CPU exécute le code en mode utilisateur, (2) `printf` prépare l'appel système, (3) `trap` passe en mode noyau, (4) le noyau vérifie les paramètres, (5) le pilote de l'écran configure le contrôleur, (6) le contrôleur affiche (éventuellement avec le DMA), (7) soit le processus P est mis en attente et l'ordonnanceur donne le CPU à un autre processus Q (cas 1), soit le CPU attend par scrutation (cas 2) ; (8) à la fin, le contrôleur envoie une interruption ; (9) le CPU sauvegarde CO et PSW du processus en cours, (10) le noyau acquitte, fait passer P à « prêt » et l'ordonnanceur choisit le suivant, (11) CO et PSW du processus élu sont restaurés et on revient en mode utilisateur.
 
 <h2 id="commutation">4. Interruption et commutation de processus</h2>
 
+<Figure src="/img/so/interruption-commutation.webp" alt="Organigramme du traitement d'une interruption : sauvegarde du contexte du processus P et restauration de celui de Q" width={1100} height={452}>Traitement d'une interruption avec commutation (diapositive 22, chapitre 2 du cours 2026-2027 de W. Zemzem).</Figure>
+
 Le <b>contexte</b> d'un processus (CO, PSW, registres) est sauvegardé dans son <b>BCP</b> (bloc de contrôle du processus) puis restauré à chaque commutation : (1) sauvegarde du contexte du processus sortant dans son BCP, (2) choix du nouveau processus par l'ordonnanceur, (3) chargement de son contexte.
 
 <b>Le BCP</b> contient : identificateur, état, priorité, droits d'accès, pointeur vers la table des pages, pointeur vers la table des descripteurs de fichiers ouverts, contexte (CO, PSW, registres), pointeur vers le BCP suivant. Les BCP sont rangés dans une table en mémoire centrale, chaînés en <b>files d'attente</b> (file des prêts, files d'attente de périphériques) : changer d'état, c'est déplacer le BCP d'une file à une autre.
 
 <h3 id="etats">Les cinq états d'un processus</h3>
+
+<Figure src="/img/so/cinq-etats.webp" alt="Diagramme des états d'un processus : nouveau, prêt, en exécution, en attente, terminé" width={1100} height={408}>Les cinq états d'un processus (diapositive 26, chapitre 2 du cours 2026-2027 de W. Zemzem).</Figure>
 
 <TableWrap>
 <table>

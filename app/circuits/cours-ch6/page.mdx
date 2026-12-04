@@ -64,13 +64,22 @@ Marché (diapositive 112, données Gartner, ventes en millions de dollars) : en 
 
 <h3 id="pal">Structure PAL et P-term</h3>
 
+<Figure src="/img/circuits/fpga-pterm.webp" alt="Structure d'un PLD : matrice ET programmable et matrice OU figée donnant des sommes de produits" width={1100} height={684}>Diapositive 21, chapitre 6 du cours VHDL de Sup'Com (septembre 2024).</Figure>
+
+
 Une fonction logique de $n$ variables s'écrit comme une <b>somme de produits</b> : le plan ET (programmable) forme des produits <i>(P-terms)</i> des entrées et de leurs compléments ; le plan OU (figé) en fait la somme. Exemple du cours avec adresse $A_1A_0$ : une fonction $f(A_1,A_0)=\sum f(i)\,m_i$ se programme en connectant les mintermes voulus. Une <b>macrocellule</b> ajoute à cette somme de produits une bascule D et une logique de sortie.
 
 <h2 id="xilinx">3. FPGA : architecture Xilinx</h2>
 
+<Figure src="/img/circuits/fpga-xilinx.webp" alt="Architecture d'un FPGA Xilinx : blocs logiques, blocs d'entrées-sorties et interconnexions" width={1100} height={684}>Diapositive 29, chapitre 6 du cours VHDL de Sup'Com (septembre 2024).</Figure>
+
+
 Un FPGA est un réseau de <b>blocs logiques</b> entourés de <b>blocs d'entrée-sortie</b> et reliés par un <b>réseau d'interconnexion</b>. Dans un FPGA SRAM, la configuration (le <b>bitstream</b>) est stockée dans une mémoire SRAM enterrée dans le circuit.
 
 <h3 id="lut">LUT et CLB</h3>
+
+<Figure src="/img/circuits/fpga-lut.webp" alt="Une table de correspondance LUT à 4 entrées stocke en mémoire SRAM le contenu précalculé d'une équation logique" width={1100} height={684}>Diapositive 34, chapitre 6 du cours VHDL de Sup'Com (septembre 2024).</Figure>
+
 
 <Def>
 
@@ -108,6 +117,9 @@ Les applications de calcul intensif (traitement du signal, vidéo, communication
 <b>DSP48 (Xilinx, Virtex)</b> : multiplieur $25\times18$ et accumulateur $48$ bits, jusqu'à $600$ MHz ; performances optimales si le calcul reste dans la tranche DSP (pipeline possible), sinon elles chutent à cause du routage. <b>Altera</b> : blocs bâtis sur des multiplieurs $18\times18$, $4$ multiplieurs par bloc (donc $2$ par demi-bloc) ; un bloc implante efficacement un filtre FIR à $4$ coefficients si le format de données convient. Un bloc DSP peut être scindé en $N$ multiplieurs de taille inférieure selon le format.
 
 <h2 id="sopc">5. Systèmes sur puce programmable</h2>
+
+<Figure src="/img/circuits/sopc-coreconnect.webp" alt="Architecture de bus CoreConnect d'IBM pour les systèmes sur puce : bus PLB, bus OPB et bus DCR" width={1100} height={684}>Diapositive 56, chapitre 6 du cours VHDL de Sup'Com (septembre 2024).</Figure>
+
 
 <TableWrap>
 <table>
@@ -151,6 +163,9 @@ Noms : SoPC (Altera), SoRC (Xilinx), CSoC.
 Le processeur gère le contrôle et les périphériques (Ethernet) ; les accélérateurs matériels dans la logique programmable font les calculs. Les blocs sont reliés par un bus (CoreConnect d'IBM avec PLB, OPB et DCR, utilisé par Xilinx EDK ; AMBA ; Wishbone d'OpenCores).
 
 <h2 id="flot">6. Flot de conception et configuration</h2>
+
+<Figure src="/img/circuits/fpga-flot.webp" alt="Flot de conception FPGA : entrée, simulation fonctionnelle, synthèse, placement, routage, simulation temporelle et configuration" width={1100} height={684}>Diapositive 65, chapitre 6 du cours VHDL de Sup'Com (septembre 2024).</Figure>
+
 
 <b>HDL (VHDL ou Verilog)</b> $\to$ <b>synthèse</b> $\to$ <b>netlist</b> $\to$ <b>mapping</b> (association aux LUT et bascules) $\to$ <b>placement</b> $\to$ <b>routage</b> $\to$ <b>bitstream</b> (configuration de tous les éléments programmables). Outils cités : Vivado (Xilinx, atelier 1 à 5), Quartus Prime (Altera).
 

@@ -1,11 +1,11 @@
 export const metadata = {
-  title: "Résumé du chapitre 4 — Bilan de liaison",
-  description: "Formules, méthodes, pièges, fréquence aux examens et quiz du chapitre 4.",
+  title: "Résumé du chapitre 4 — Ouvertures rayonnantes",
+  description: "Formules, méthodes, pièges et fréquence aux examens du chapitre 4 : ouvertures, cornet, parabole.",
 };
 
-# Résumé du chapitre 4 — Bilan de liaison
+# Résumé du chapitre 4 — Ouvertures rayonnantes
 
-<p className="sub">Le bilan de liaison tombe presque chaque année : puissance rayonnée, PIRE, densité, puissance reçue, marge sous la pluie.</p>
+<p className="sub">Cornet et parabole : un gain fixé par la surface, un lobe fixé par la dimension en longueurs d'onde.</p>
 
 <h2 id="coup-doeil">En un coup d'œil</h2>
 
@@ -18,74 +18,47 @@ export const metadata = {
 </tr>
 </thead>
 <tbody>
-<tr><td>PIRE</td><td>$P_{dBm}+G_{dBi}-$ pertes</td></tr>
-<tr><td>Densité, champ</td><td>$S=\text{PIRE}/(4\pi r^2)$ ; $E=\sqrt{30\,\text{PIRE}}/r$</td></tr>
-<tr><td>Espace libre</td><td>$L_p=32{,}4+20\log f_{MHz}+20\log d_{km}$</td></tr>
-<tr><td>Friis</td><td>$P_r=P_tG_tG_r(\lambda/4\pi r)^2$</td></tr>
-<tr><td>Surface effective</td><td>$P_r=S\,A_e$</td></tr>
-<tr><td>Bilan complet (dB)</td><td>$P_r=P_e+G_1+G_2-L_p-\Delta_B-\Delta_G-\Delta_A$ ($\Delta_B$ branchements, $\Delta_G$ lignes, $\Delta_A$ pluie et gaz)</td></tr>
-<tr><td>Marge de liaison</td><td>$M=P_r-P_{min}\ge0$ : lien maintenu ($P_{min}$ : sensibilité, $-80$ dBm meilleure que $-60$ dBm)</td></tr>
-<tr><td>Portée maximale, espace libre</td><td>$L_{p,max}=\text{PIRE}+G_2-\text{pertes de réception}-\Delta_A-P_{min}$ ; $20\log d_{km}=L_{p,max}-32{,}4-20\log f_{MHz}$ ; $\times2$ en distance $=+6$ dB</td></tr>
-<tr><td>Pluie</td><td>dB/km $\times$ longueur du lien</td></tr>
-<tr><td>Bruit à $290$ K</td><td>$P_N=-174\ \text{dBm/Hz}+10\log B$</td></tr>
-<tr><td>Température du système</td><td>$T=T_A/L_F+(1-1/L_F)T_F+T_R$ ; facteur de mérite $G_r/T$ (dB/K)</td></tr>
-<tr><td>Hors espace libre (Hata)</td><td>pente $44{,}9-6{,}55\log h_b$ dB par décade, contre $20$ dB</td></tr>
-<tr><td>Facteur d'antenne ($50\ \Omega$)</td><td>$AF_{dB}=20\log f_{MHz}-G_{dBi}-29{,}8$</td></tr>
-<tr><td>Ouverture uniforme</td><td>$G_{max}=4\pi A/\lambda^2$ ; parabole : $G=(\pi D/\lambda)^2$, réel $\approx0{,}6\times$ ; $\Delta\theta_{3dB}\approx59^{\circ}\lambda/D$</td></tr>
+<tr><td>Gain d'une ouverture uniforme</td><td>$G_{max}=4\pi A/\lambda^2$</td></tr>
+<tr><td>Éclairement non uniforme</td><td>$A_{eq}=F_G\,A$, $0\lt F_G\le1$ (efficacité d'ouverture)</td></tr>
+<tr><td>Rectangle $2a\times2b$</td><td>diagramme en $\sin u/u$, $u=ka\sin\theta$ ; zéros $\sin\theta=m\lambda/(2a)$ ; $\Delta\theta_{3dB}\approx50{,}8^{\circ}\lambda/(2a)$</td></tr>
+<tr><td>Disque de diamètre $D$</td><td>$2J_1(m)/m$, $m=\frac{\pi D}{\lambda}\sin\theta$ ; $G_{max}=(\pi D/\lambda)^2$ ; $\Delta\theta_{3dB}\approx59^{\circ}\lambda/D$</td></tr>
+<tr><td>Parabole réelle</td><td>$G_r\approx0{,}6(\pi D/\lambda)^2\approx27\,000/\theta_{r3dB}^2$ ($\theta$ en degrés)</td></tr>
+<tr><td>Champ lointain</td><td>$r>2D^2/\lambda$</td></tr>
 </tbody>
 </table>
 </TableWrap>
 
 <h2 id="methodes">Méthodes</h2>
 
-1. Convertir en dBm et dBi dès le début ($20$ W $=43$ dBm).
-2. Ajouter les gains, retrancher toutes les pertes : câbles, désadaptation $-10\log(1-|\Gamma|^2)$, polarisation, dépointage, pluie, espace libre.
-3. Comparer à la sensibilité : marge $=P_r-$ sensibilité (positive : lien maintenu).
-4. Retrouver un gain ou une puissance manquante en inversant le bilan.
-5. <b>Exemple chiffré (examen 2019, QCM 5)</b> : mobile $500$ mW ($27{,}0$ dBm) à $700$ MHz, $2$ dBi ; base à $8$ km, $8$ dBi ; seuil $-105$ dBm. $L_p=32{,}4+56{,}9+18{,}1=107{,}4$ dB ; $P_r=27{,}0+2+8-107{,}4=-70{,}4$ dBm ; marge $+34{,}6$ dB : zone couverte.
-6. <b>Couverture</b> (rattrapage 2021, question 4) : $100$ W, $9$ dBi, $2$ GHz, mobile $0$ dBi à $-70$ dBm : $\text{PIRE}=59$ dBm, $L_{p,max}=129$ dB, $d\approx33{,}6$ km en espace libre.
-7. <b>Antennes à ouverture :</b> $G_{max}=4\pi A/\lambda^2$ ; $\Delta\theta_{3dB}\approx50{,}8^{\circ}\lambda/(2a)$ (rectangulaire de côté $2a$), $59^{\circ}\lambda/D$ (circulaire).
-
-{/* anim:debut */}
-
-<LiaisonDemo />
-
-{/* anim:fin */}
+1. Calculer $\lambda=c/f$ en mètres, puis $\pi D/\lambda$ ou $4\pi A/\lambda^2$, puis passer en dBi.
+2. Appliquer le facteur $0{,}6$ (ou le rendement donné par l'énoncé) pour une parabole réelle.
+3. Inverser pour un diamètre : $D=\dfrac{\lambda}{\pi}\sqrt{G/\eta_a}$ (examen 2021 : $27$ dBi à $10$ GHz avec $\eta_a=0{,}6$ donnent $0{,}276$ m).
+4. <b>Exemple chiffré</b> : parabole de $2$ m à $10$ GHz : $G_{max}=43\,865$ ($46{,}4$ dBi), $G_r=44{,}2$ dBi, $\theta_{r3dB}\approx1{,}0^{\circ}$, champ lointain au-delà de $267$ m.
 
 <h2 id="pieges">Pièges à éviter</h2>
 
-- Pluie : multiplier par la longueur de la liaison.
-- Distance en km et fréquence en MHz dans la formule en dB.
-- dBi et dBd.
-- Ne pas oublier le câble entre l'émetteur et l'antenne.
-- L'espace libre est optimiste : l'exemple du cours passe de $280$ km à quelques kilomètres en milieu urbain.
-- Marge lue à l'envers : c'est $P_r-P_{min}$ ; les pertes ($\Delta_B$, $\Delta_G$, $\Delta_A$) se soustraient, les deux gains s'ajoutent.
-- Ne pas confondre dBm et dBW ($30$ dB d'écart) ; compter le câble des <b>deux</b> côtés.
-- Gain d'une parabole : il croît comme $D^2$ ($+6$ dB quand on double $D$), pas comme $D$ ; le gain réel vaut environ $0{,}6$ fois le gain maximal.
+- Le gain croît comme $D^2$ ($+6$ dB quand on double $D$), l'ouverture décroît comme $1/D$.
+- Le gain réel d'une parabole vaut environ $0{,}6$ fois le gain maximal : ne pas oublier ce facteur.
+- Rectangle : le lobe le plus étroit est dans le plan de la plus grande dimension.
+- Le cours arrondit ($50{,}5^{\circ}$, $58^{\circ}$, $43\,800$) : les valeurs exactes sont $50{,}8^{\circ}$, $59^{\circ}$, $43\,865$.
 
 <h2 id="frequence">Fréquence aux examens</h2>
 
-<Frequence source="antennes" themes={["liaison"]} />
+Les ouvertures ne font pas l'objet d'un exercice à part : elles interviennent dans un bilan de liaison (gain ou diamètre d'une parabole en 2021 et 2025, paraboles de $50$ cm au rattrapage 2018). Voir le <a href="/antennes/resume-ch5">résumé du chapitre 5</a>.
 
 <h2 id="ressources">Pour aller plus loin</h2>
 
 <Ressources>
 
-<Ressource type="video" href="https://www.youtube.com/watch?v=EXK7dPWMBzI" titre="Bilan de liaison (T. Capdeville)">Vidéo de cours en français.</Ressource>
+<Ressource type="article" href="https://www.antenna-theory.com/antennas/reflectors/dish.php" titre="Antenna-Theory, Parabolic Reflector">Parabole, efficacité d'ouverture, alimentation (anglais).</Ressource>
 
-<Ressource type="article" href="https://www.antenna-theory.com/basics/friis.php" titre="Antenna-Theory, Friis Equation">Formule de Friis.</Ressource>
-
-<Ressource type="cours" href="https://pysdr.org/content/link_budgets" titre="PySDR, Link Budgets">Bilan de liaison chiffré avec bruit (anglais).</Ressource>
-
-<Ressource type="article" href="https://www.itu.int/rec/R-REC-P.525/fr" titre="UIT-R P.525, propagation en espace libre">Recommandation officielle.</Ressource>
+<Ressource type="article" href="https://www.antenna-theory.com/antennas/aperture/horn.php" titre="Antenna-Theory, Horn Antennas">Cornets (anglais).</Ressource>
 
 </Ressources>
 
 {/* support:debut */}
 
 <h2 id="support">Résumés en PDF</h2>
-
-<PdfDoc src="/pdf/antennes/resume/astuces.pdf" titre="Astuces manuscrites (A. Abbes) (8 pages)" />
 
 <PdfDoc src="/pdf/antennes/resume/resume-manuscrit.pdf" titre="Résumé manuscrit (A. Abbes) (22 pages)" />
 

@@ -9,6 +9,9 @@ export const metadata = {
 
 <h2 id="piles">1. Piles (LIFO)</h2>
 
+<Figure src="/img/c/pile-lifo.webp" alt="Pile LIFO : les éléments A, B, C, D sont empilés puis dépilés dans l'ordre D, C, B, A" width={1100} height={514}>Diapositive 5, atelier Les piles et les files 2026-2027 de Mme N. Zaghdoud.</Figure>
+
+
 <Def titre="Pile">
 
 Dernier entré, premier sorti : ajout et retrait uniquement au <b>sommet</b>. Primitives : Initialiser, EstVide, EstPleine, AccederSommet, Empiler, Depiler, Vider, Detruire.
@@ -20,6 +23,13 @@ Dernier entré, premier sorti : ajout et retrait uniquement au <b>sommet</b>. Pr
 - Toutes les opérations sont en $O(1)$. Le tableau a une capacité fixée (erreur : pile pleine) ; la liste dépend de la mémoire (erreur : échec de `malloc`).
 
 <h2 id="files">2. Files (FIFO)</h2>
+
+<Figure src="/img/c/file-fifo.webp" alt="File FIFO : enfilage en queue et défilage en tête" width={1100} height={514}>Diapositive 18, atelier Les piles et les files 2026-2027 de Mme N. Zaghdoud.</Figure>
+
+<Figure src="/img/c/file-circulaire.webp" alt="File circulaire dans un tableau : après la dernière case on revient à la première" width={1100} height={514}>Diapositive 21, atelier Les piles et les files 2026-2027 de Mme N. Zaghdoud.</Figure>
+
+<Figure src="/img/c/file-chainee.webp" alt="File par liste chaînée avec deux pointeurs, tête et queue" width={1100} height={514}>Diapositive 23, atelier Les piles et les files 2026-2027 de Mme N. Zaghdoud.</Figure>
+
 
 <Def titre="File">
 

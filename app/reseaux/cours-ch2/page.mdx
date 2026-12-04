@@ -9,11 +9,17 @@ export const metadata = {
 
 <h2 id="pourquoi">1. Pourquoi commuter ?</h2>
 
+<Figure src="/img/reseaux/ch2-commutation.webp" alt="Réseau à commutation : équipements terminaux, commutateurs d'accès et commutateurs intermédiaires" width={1100} height={528}>Réseau à commutation de longue distance (diapositive 41, chapitres 1 et 2 du cours 2026-2027 d'Architectures et fonctions des réseaux).</Figure>
+
 Relier directement toutes les stations demande $N(N-1)/2$ liaisons : coûteux, sous-utilisé, et chaque ajout impose de nouveaux supports. On relie plutôt les terminaux (<b>ETTD</b>, via un <b>ETCD</b> qui adapte le signal, comme un modem) à un sous-réseau de <b>commutateurs</b>, avec plusieurs chemins possibles.
 
 Un commutateur reçoit et stocke l'information, contrôle les erreurs (acquittement positif ou négatif), choisit la sortie (routage), met en file puis transmet.
 
 <h2 id="techniques">2. Les techniques</h2>
+
+<Figure src="/img/reseaux/ch2-message-paquets.webp" alt="Chronogrammes de la commutation de message puis de paquets sur trois nœuds" width={1100} height={610}>Commutation de message et de paquets (diapositive 45, chapitres 1 et 2 du cours 2026-2027 d'Architectures et fonctions des réseaux).</Figure>
+
+<Figure src="/img/reseaux/ch2-paquets-temps.webp" alt="Chronogramme de la commutation de paquets sur trois nœuds, paquets 1, 2 et 3 en parallèle" width={1100} height={340}>Transmission de trois paquets à travers trois nœuds (diapositive 46, chapitres 1 et 2 du cours 2026-2027 d'Architectures et fonctions des réseaux).</Figure>
 
 <TableWrap>
 <table>
@@ -79,6 +85,8 @@ Le support parle de « temps de propagation » : le calcul porte en réalité su
 <b>Non connecté</b> : aucun circuit ; les paquets sont traités séparément et peuvent suivre des chemins différents. Avantages : souplesse, pas de surcharge d'établissement. Inconvénients : aucune garantie d'arrivée ni d'ordre.
 
 <h2 id="delais">5. Débit et délais</h2>
+
+<Figure src="/img/reseaux/ch2-diagramme-temps.webp" alt="Deux hôtes A et B envoient vers un routeur dont la file d'attente provoque un délai d'attente" width={1100} height={412}>Délai d'attente dans un commutateur (diapositive 58, chapitres 1 et 2 du cours 2026-2027 d'Architectures et fonctions des réseaux).</Figure>
 
 Le <b>débit</b> binaire $D$ est le nombre de bits émis par seconde sur le support : $D=1/T$ si $T$ est la durée d'un bit (bit/s, kbit/s, Mbit/s, Gbit/s). La transmission n'est pas instantanée : la <b>latence</b> est le temps, retards compris, que mettent les données pour aller d'un point à un autre. Elle se décompose en quatre délais, qui varient avec la taille de l'information, le débit et l'occupation du réseau.
 

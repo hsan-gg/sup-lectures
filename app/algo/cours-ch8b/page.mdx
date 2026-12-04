@@ -15,6 +15,10 @@ Ce chapitre traite les sections « listes doublement chaînées » et « listes 
 
 <h2 id="double">1. Liste doublement chaînée</h2>
 
+<Figure src="/img/algo/liste-double.webp" alt="Liste doublement chaînée avec pointeurs Tête et Queue, chaque cellule ayant un précédent et un suivant" width={1100} height={222}>Liste doublement chaînée : pointeurs Précédent et Suivant, Tête et Queue (diapositive 82, chapitre 8 du cours de H. Abbes Ghorbel).</Figure>
+
+<Figure src="/img/algo/suppression-queue-double.webp" alt="Suppression du dernier élément d'une liste doublement chaînée : Queue est repositionnée sur l'élément précédent" width={1100} height={290}>Suppression du dernier élément : la queue pointe sur le précédent, puis on libère la cellule (diapositive 102, chapitre 8 du cours de H. Abbes Ghorbel).</Figure>
+
 Chaque élément a deux pointeurs, `Precedent` et `Suivant` : on lit dans les deux sens. Le premier élément a `Precedent = Nil`, le dernier `Suivant = Nil`. Avantage : supprimer un maillon <b>dont on connaît l'adresse</b> est immédiat, sans chercher son prédécesseur. Coût : un pointeur de plus par cellule et deux liens à tenir à jour à chaque insertion ou suppression.
 
 Insertion en tête : `n^.Precedent ← Nil`, `n^.Suivant ← Tete`, si `Tete ≠ Nil` alors `Tete^.Precedent ← n`, puis `Tete ← n`. Suppression de `x` : relier son prédécesseur à son successeur (en traitant les cas « premier » et « dernier ») puis libérer `x`.
@@ -29,9 +33,13 @@ Dans le cours, la liste bidirectionnelle garde aussi un pointeur `Queue` sur le 
 
 <h2 id="circulaire">2. Liste circulaire</h2>
 
+<Figure src="/img/algo/liste-circulaire.webp" alt="Listes chaînées circulaires, simple et double, et anneau dont le dernier élément pointe sur le premier" width={1100} height={504}>Listes circulaires : simple, double et anneau (diapositive 110, chapitre 8 du cours de H. Abbes Ghorbel).</Figure>
+
 Le dernier élément pointe sur le premier. On ne retrouve plus la fin par `Suivant = Nil` : on s'arrête quand on revient au point de départ (boucle `Répéter … Jusqu'à`). En conservant un pointeur sur le <b>dernier</b> maillon, l'insertion en queue et en tête sont en $O(1)$. Un seul maillon pointe sur lui-même ; une liste vide vaut `Nil`. Un <b>anneau</b> n'a ni premier ni dernier : l'adresse d'un élément quelconque suffit pour parcourir tous les autres, en s'arrêtant quand on retombe sur l'élément de départ (liste non vide). Une liste doublement chaînée circulaire fait pointer le dernier sur le premier <b>et</b> le premier sur le dernier.
 
 <h2 id="recursivite">3. Versions récursives</h2>
+
+<Figure src="/img/algo/creation-recursive.webp" alt="Pile d'appels de CreerListeChainee(3) à CreerListeChainee(0) et cellules créées à l'empilement" width={1100} height={504}>Création récursive d'une liste : les appels s'empilent jusqu'à CreerListeChainee(0), qui renvoie Nil (diapositive 132, chapitre 8 du cours de H. Abbes Ghorbel).</Figure>
 
 La liste est elle-même récursive : une liste est soit vide, soit un élément suivi d'une liste. D'où le schéma : <b>cas de base</b> `T = Nil` ; <b>cas général</b> traiter `T` puis la liste `T^.Suivant`. Exemples : `LongueurRec(T) = 0` si `T` est vide, sinon `1 + LongueurRec(T^.Suivant)` ; l'affichage <b>inverse</b> s'obtient en plaçant l'écriture <b>après</b> l'appel récursif. Chaque appel consomme de la pile : sur une liste de plusieurs centaines de milliers de maillons, préférer l'itératif. <b>Créer</b> une liste de $n$ éléments récursivement : si $n\le 0$, la liste est vide ; sinon on alloue un maillon, on lit sa valeur, puis son suivant est la liste de $n-1$ éléments. Les valeurs sont lues pendant l'<b>empilement</b> des appels, donc rangées dans l'ordre de saisie. <b>Parcourir</b> : écrire <b>avant</b> l'appel récursif (traitement à l'empilement) affiche dans l'ordre, écrire <b>après</b> (traitement au dépilement) affiche dans l'ordre inverse.
 

@@ -13,9 +13,15 @@ Une procédure ou fonction est <b>récursive</b> si elle s'appelle elle-même. T
 
 <h2 id="pile">2. Pile d'exécution</h2>
 
+<Figure src="/img/algo/pile-appels-fact.webp" alt="Pile d'exécution de Fact(5) : six appels empilés, du premier avec N égal 5 jusqu'au cas de base N égal 0" width={1100} height={562}>Empilement des appels de Fact(5) jusqu'au cas de base Fact(0) qui retourne 1 (diapositive 15, chapitre 4 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
+
+<Figure src="/img/algo/pile-depilement.webp" alt="Dépilement de la pile de Fact(5) : chaque appel terminé renvoie sa valeur à l'appel précédent" width={1100} height={562}>Dépilement : chaque appel terminé renvoie sa valeur à l'appel du dessous (diapositive 17, chapitre 4 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
+
 Chaque appel empile ses paramètres et variables locales (pile <b>LIFO</b>) ; le dernier appel démarré finit le premier. Pour `Fact(5)` : on empile $5\times\text{Fact}(4)$, …, $1\times\text{Fact}(0)$ ; `Fact(0)` retourne $1$ puis la pile se vide : $1,1,2,6,24,120$.
 
 <h2 id="types">3. Types de récursivité</h2>
+
+<Figure src="/img/algo/arbre-fibonacci.webp" alt="Arbre des appels de fib(5) : fib(4) et fib(3), puis fib(3), fib(2) et fib(1) jusqu'aux valeurs 1 et 0" width={1100} height={372}>Récursivité multiple : arbre d'appels de fib(5) (diapositive 46, chapitre 4 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
 
 <TableWrap>
 <table>
@@ -39,6 +45,8 @@ Chaque appel empile ses paramètres et variables locales (pile <b>LIFO</b>) ; le
 Applications du cours : somme des $N$ premiers entiers (itérative, récursive `N + Somme(N-1)`, ou avec un compteur `Somme(N, i)` appelée en `Somme(N, 1)`), parité d'un entier, suite de Fibonacci ($U_1=0$, $U_2=1$, $U_n=U_{n-1}+U_{n-2}$), fonction d'Ackermann-Péter.
 
 <h2 id="comparaison">4. Récursivité contre itération</h2>
+
+<Figure src="/img/algo/iteration-vs-recursivite.webp" alt="Tableau comparant itération et récursivité : format, condition de terminaison, répétition infinie, pile, vitesse, taille du code" width={1100} height={516}>Itération et récursivité comparées (diapositive 51, chapitre 4 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
 
 <TableWrap>
 <table>

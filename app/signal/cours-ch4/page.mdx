@@ -9,6 +9,8 @@ export const metadata = {
 
 <h2 id="famille">1. La famille des transformées</h2>
 
+<Figure src="/img/signal/c4-transformees.webp" alt="Tableau croisant temps continu ou discret et fréquence continue ou discrète : TF, SF, TFTD, SFD et TFD" width={1100} height={532}>Famille des transformées de Fourier (diapositive 5, chapitre 4 du cours de M. Siala (novembre 2024)).</Figure>
+
 <TableWrap>
 <table>
 <thead>
@@ -100,6 +102,10 @@ Lien avec le signal analogique (Poisson) : $X(\nu)=f_e\sum_kX_a\big((\nu-k)f_e\b
 
 <h3 id="tftd-usuelles">TFTD usuelles</h3>
 
+<Figure src="/img/signal/c4-tftd-usuelles.webp" alt="Tableau de TFTD usuelles : impulsion, constante, exponentielle complexe, exponentielle causale, cosinus" width={1100} height={532}>Table des TFTD usuelles (diapositive 14, chapitre 4 du cours de M. Siala (novembre 2024)).</Figure>
+
+<Figure src="/img/signal/c4-tftd-rect.webp" alt="TFTD d'un signal rectangulaire discret non centré puis centré, avec le noyau de Dirichlet" width={1100} height={548}>TFTD d'un rectangle discret (diapositive 15, chapitre 4 du cours de M. Siala (novembre 2024)).</Figure>
+
 <TableWrap>
 <table>
 <thead>
@@ -156,6 +162,10 @@ Le noyau de Dirichlet vaut $N$ en $\nu=0$, s'annule en $\nu=k/N$, et son lobe pr
 <h2 id="tfd">3. Transformée de Fourier discrète (TFD)</h2>
 
 <h3 id="3-1-construction">3.1 Construction</h3>
+
+<Figure src="/img/signal/c4-tfd-serie.webp" alt="Peigne de raies x chapeau de t, périodique de période N Te" width={1100} height={548}>Construction de la TFD : signal périodisé (diapositive 19, chapitre 4 du cours de M. Siala (novembre 2024)).</Figure>
+
+<Figure src="/img/signal/c4-tfd-raies.webp" alt="Spectre de raies espacées de 1 sur N Te, périodique de période fe" width={1100} height={548}>Construction de la TFD : spectre de raies (diapositive 20, chapitre 4 du cours de M. Siala (novembre 2024)).</Figure>
 
 Un calculateur a deux limites : il ne peut traiter qu'un nombre <b>fini</b> $N$ d'échantillons, et seulement un nombre fini de fréquences.
 

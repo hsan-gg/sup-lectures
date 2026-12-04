@@ -19,6 +19,8 @@ Encapsulation complète (modèle TCP/IP) : données (application) $\to$ segment 
 
 <h2 id="entete">2. Le paquet IPv4</h2>
 
+<Figure src="/img/ip/entete-ipv4.webp" alt="En-tête IPv4 organisé en mots de 32 bits avec tous ses champs" width={1100} height={544}>Champs de l'en-tête IPv4 (diapositive 65, du cours 2024-2025 de R. Hamza).</Figure>
+
 <Ipv4Header />
 
 <TableWrap>
@@ -96,6 +98,8 @@ Si un paquet dépasse la taille maximale (MTU) du lien suivant, il est découpé
 
 <h2 id="adresse">3. Adresse IPv4 et masque</h2>
 
+<Figure src="/img/ip/masque-reseau-hote.webp" alt="Adresse 192.168.10.10 et masque 255.255.255.0 en binaire, parties réseau et hôte séparées" width={1100} height={346}>Rôle du masque : séparer la partie réseau de la partie hôte (diapositive 70, du cours 2024-2025 de R. Hamza).</Figure>
+
 Une adresse IPv4 est un nombre de <b>32 bits</b>, écrit en 4 octets décimaux séparés par des points (<b>notation décimale pointée</b>) : $192.168.10.10$. Pour convertir un octet, décomposer sur les poids $128,64,32,16,8,4,2,1$ : $172=128+32+8+4=10101100_2$.
 
 Le <b>masque de sous-réseau</b> indique où couper l'adresse : les bits à $1$ désignent la <b>partie réseau</b>, les bits à $0$ la <b>partie hôte</b>. On l'écrit en décimal ($255.255.255.0$) ou en <b>préfixe</b> ($/24$ : 24 bits à $1$). L'adresse du réseau s'obtient par un <b>ET logique bit à bit</b> :
@@ -142,6 +146,8 @@ Deux machines sont dans le <b>même sous-réseau</b> si l'adresse réseau obtenu
 </Def>
 
 <h2 id="classes">4. Adressage par classes</h2>
+
+<Figure src="/img/ip/classes-adresses.webp" alt="Tableau des classes d'adresses IP A à E avec plages, masques par défaut et nombre de réseaux" width={1100} height={482}>Les cinq classes d'adresses IPv4 (diapositive 72, du cours 2024-2025 de R. Hamza).</Figure>
 
 <TableWrap>
 <table>

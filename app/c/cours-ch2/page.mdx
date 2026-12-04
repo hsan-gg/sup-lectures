@@ -9,11 +9,17 @@ export const metadata = {
 
 <h2 id="tableaux">1. Les tableaux</h2>
 
+<Figure src="/img/c/tableau-indices.webp" alt="Cases d'un tableau de 100 éléments numérotées de tab[0] à tab[99]" width={1100} height={538}>Diapositive 4, chapitre 2 du cours de programmation C 2025-2026 de Mme N. Zaghdoud.</Figure>
+
+
 Un tableau statique mémorise plusieurs données du même type : `int tab[100];` (cases `tab[0]` à `tab[99]`, rangées successivement en mémoire). La taille doit être connue du compilateur : `int tab[10];` et `int tab[] = {1, 2, 3};` sont corrects, `int tab[];` ne l'est pas. <b>Le C ne vérifie pas les bornes</b> : écrire dans `tab[100]` est un comportement indéfini.
 
 Nombre d'éléments variable mais borné : on lit `n` et on teste `n > NB_ELEM_MAXI` avant de remplir (`#define NB_ELEM_MAXI 100`), avec `return 1` en cas d'erreur.
 
 <h3 id="matrices">Tableaux à deux dimensions</h3>
+
+<Figure src="/img/c/matrice.webp" alt="Tableau int a[2][3] vu comme une matrice de 2 lignes et 3 colonnes, avec les éléments a[i][j]" width={1100} height={514}>Diapositive 12, chapitre 2 du cours de programmation C 2025-2026 de Mme N. Zaghdoud.</Figure>
+
 
 `int a[3][3] = {{1,2,3},{4,5,6},{7,8,9}};` (ou `a[][3]`, ou une liste à plat) : un tableau de tableaux `type nom[lignes][colonnes]`. Exercices du cours : inverser un tableau, transposer une matrice.
 
@@ -70,6 +76,9 @@ int main(void) {
 Sortie : `5 4 3 2 1`, puis la transposée `1 4` / `2 5` / `3 6`, puis `dans la fonction : x = 99` et `x = 10`.
 
 <h2 id="chaines">2. Caractères et chaînes</h2>
+
+<Figure src="/img/c/chaine-terminateur.webp" alt="Chaîne de caractères stockée dans un tableau et terminée par le caractère nul" width={1100} height={514}>Diapositive 19, chapitre 2 du cours de programmation C 2025-2026 de Mme N. Zaghdoud.</Figure>
+
 
 Un `char` est un petit entier ; le code ASCII donne à chaque caractère son équivalent numérique (`97` est `'a'`) : `char code = 'x';`, `char d = 90;`. Une <b>chaîne</b> est un tableau de `char` terminé par `'\0'` : `char nom[100];`, `char c[] = "Alabama";` (le compilateur ajoute le `'\0'` et dimensionne le tableau à $8$).
 
@@ -141,6 +150,9 @@ Forme générale : `typeRetour nom(type1 p1, type2 p2, …) { … }`. Si `typeRe
 <b>Passage par valeur :</b> la fonction travaille sur une <b>copie</b> de l'argument ; modifier la copie ne change pas la variable de l'appelant (`ne_modifie_pas(x)` laisse `x` à $10$). Pour modifier l'original, on passe son adresse (chapitre 3). Les tableaux, eux, sont transmis par adresse : `inverser(t, N)` modifie bien `t`. Un gros programme se découpe en plusieurs fichiers `.c` avec leurs `.h`.
 
 <h3 id="fonctions-details">Déclaration, définition, retour, variables locales</h3>
+
+<Figure src="/img/c/fonction-anatomie.webp" alt="Anatomie d'une fonction C : type de retour, paramètres, variables locales, implémentation et valeur retournée" width={1100} height={514}>Diapositive 44, chapitre 2 du cours de programmation C 2025-2026 de Mme N. Zaghdoud.</Figure>
+
 
 - <b>Déclaration</b> : le prototype suivi de `;` ; <b>définition</b> : le prototype suivi du corps entre accolades, qui ne doit apparaître <b>qu'une fois</b> dans le programme.
 - Une fonction peut avoir plusieurs paramètres (de type chacun précisé, même s'ils ont le même type), ou aucun (`int zero() { return 0; }`), ou ne rien retourner (`void printA()`).
@@ -225,6 +237,9 @@ Les prototypes des diapositives sur `<stdlib.h>` contiennent des fautes de copie
 </Piege>
 
 <h3 id="fichiers-separes">Programme en fichiers séparés</h3>
+
+<Figure src="/img/c/fichiers-separes.webp" alt="Programme réparti en main.c, mymath.h et mymath.c" width={1100} height={514}>Diapositive 50, chapitre 2 du cours de programmation C 2025-2026 de Mme N. Zaghdoud.</Figure>
+
 
 Le cours découpe un programme en `main.c`, `mymath.h` (déclarations) et `mymath.c` (définitions). Le fichier d'en-tête est inclus avec des guillemets (`#include "mymath.h"`), les bibliothèques standard avec des chevrons. La garde `#ifndef MYMATH_H` évite une double inclusion (hors support).
 

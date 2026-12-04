@@ -9,6 +9,10 @@ export const metadata = {
 
 <h2 id="generalites">1. Généralités</h2>
 
+<Figure src="/img/algo/arbre-terminologie.webp" alt="Arbre avec racine A, nœuds internes et feuilles colorées en rouge" width={920} height={562}>Terminologie : racine, nœuds internes et feuilles (diapositive 10, chapitre 10 du cours de H. Abbes Ghorbel).</Figure>
+
+<Figure src="/img/algo/arbre-binaire-representation.webp" alt="Arbre binaire de racine A, représenté graphiquement puis par des cellules chaînées avec un pointeur Racine" width={1100} height={358}>Représentation d'un arbre binaire : schéma et solution informatique à base de cellules (diapositive 17, chapitre 10 du cours de H. Abbes Ghorbel).</Figure>
+
 Les listes sont des structures unidimensionnelles ; les arbres en sont la généralisation : une liste est un arbre dont chaque élément a un seul fils. Un arbre représente une hiérarchie (chapitres, sections, paragraphes) ou une expression arithmétique (l'expression `A - (B + C * (D - E)) * F` se lit par priorité des opérations). Un arbre est une structure <b>acyclique</b> et connexe ; si $N$ est le nombre de nœuds, il y a exactement $N-1$ arêtes ; il existe un seul chemin de la racine à chaque nœud.
 
 <TableWrap>
@@ -41,6 +45,8 @@ Définition récursive générale : `Nil` est un arbre vide (0 nœud) ; si $n$ e
 
 <h2 id="parcours">2. Parcours</h2>
 
+<Figure src="/img/algo/parcours-preordre.webp" alt="Parcours en préordre d'un arbre binaire : numérotation des nœuds A B D H I E C F G" width={1100} height={476}>Parcours en préordre (racine, gauche, droite) : résultat ABDHIECFG (diapositive 31, chapitre 10 du cours de H. Abbes Ghorbel).</Figure>
+
 - <b>En profondeur</b> (branche par branche) : <b>préfixe</b> (racine, FG, FD), <b>infixe</b> (FG, racine, FD), <b>postfixe</b> (FG, FD, racine). Les trois diffèrent par le moment où l'on traite la racine. Sur l'arbre du cours : préordre `ABDHIECFG`, inordre `HDIBEAFCG`, postordre `HIDEBFGCA`.
 - <b>En largeur</b> (niveau par niveau, de gauche à droite) : résultat `ABCDEFGHI` ; il n'est pas récursif, on utilise une <b>file</b> : on défile un nœud, on l'écrit, on enfile ses fils.
 
@@ -53,6 +59,8 @@ Application (arbre d'une expression) : dans l'arbre de `Y := (A + ((B - 1) * 5))
 {/* anim:fin */}
 
 <h2 id="abr">3. Arbres binaires de recherche (ABR)</h2>
+
+<Figure src="/img/algo/abr-insertion.webp" alt="Insertion de la valeur 25 dans un arbre binaire de recherche : comparaisons successives jusqu'au père 27" width={1100} height={496}>Insertion de 25 dans un ABR : on descend en comparant jusqu'à trouver le père 27 (diapositive 47, chapitre 10 du cours de H. Abbes Ghorbel).</Figure>
 
 Un ABR est un arbre binaire ordonné : pour tout nœud $n$, les valeurs du sous-arbre gauche sont inférieures (ou égales) à celle de $n$ et celles du sous-arbre droit supérieures ou égales ; en général les valeurs sont uniques, et si une valeur apparaît deux fois, la seconde est rangée dans le sous-arbre droit. Le parcours <b>infixe</b> d'un ABR donne les valeurs triées (d'où le tri par arbre ordonné : on insère les valeurs du tableau puis on le relit en infixe).
 

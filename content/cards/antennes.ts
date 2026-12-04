@@ -56,7 +56,20 @@ export const antennesCards: Record<string, CardDeck> = {
     ],
   },
   an4: {
-    title: "Flashcards — chapitre 4 (bilan de liaison)",
+    title: "Flashcards — chapitre 4 (ouvertures rayonnantes)",
+    cards: [
+      { front: r`Ouverture uniforme`, back: r`$G_{max}=4\pi A/\lambda^2$ ; rectangle : $\Delta\theta_{3dB}\approx50{,}8^{\circ}\lambda/W$ ; disque : $G=(\pi D/\lambda)^2$, $59^{\circ}\lambda/D$` },
+      { front: r`Parabole réelle`, back: r`$G_r\approx0{,}6(\pi D/\lambda)^2\approx27000/\theta_{r3dB}^2$ ($\theta$ en degrés)` },
+      { front: r`Principe de Huygens`, back: r`Chaque point de l'ouverture est une source secondaire d'ondes sphériques ; leur superposition donne le champ rayonné` },
+      { front: r`Facteur de gain $F_G$`, back: r`$A_{eq}=F_G\,A$ avec $0<F_G\le1$ : éclairement non uniforme, gain réduit, lobe élargi` },
+      { front: r`Zéros d'une ouverture rectangulaire`, back: r`$\sin\theta=m\lambda/(2a)$ ; diagramme en $\sin u/u$, $u=ka\sin\theta$` },
+      { front: r`Parabole : rôle du réflecteur`, back: r`$FM+MP=2d_f$ : l'onde sphérique issue du foyer devient plane, l'ouverture est équiphase` },
+      { front: r`Antenne Cassegrain`, back: r`Réflecteur secondaire convexe près du foyer, cornet au centre du réflecteur principal : plus compact` },
+      { front: r`Source décalée`, back: r`On n'utilise qu'une partie de la parabole pour sortir le cornet du faisceau (pas de cône d'ombre)` },
+    ],
+  },
+  an5: {
+    title: "Flashcards — chapitre 5 (bilan de liaison)",
     cards: [
       { front: r`PIRE`, back: r`$P_{alim}G$ ; en dB : $P_{dBm}+G_{dBi}-$pertes` },
       { front: r`Champ à la distance $r$`, back: r`$E=\sqrt{30\,\text{PIRE}}/r$ (efficace)` },
@@ -68,8 +81,8 @@ export const antennesCards: Record<string, CardDeck> = {
       { front: r`dBi et dBd`, back: r`$G_{dBi}=G_{dBd}+2{,}15$` },
       { front: r`Marge de liaison`, back: r`$P_r-$ sensibilité ; positive : lien maintenu` },
       { front: r`Distance doublée`, back: r`$-6$ dB en espace libre` },
-      { front: r`Ouverture uniforme`, back: r`$G_{max}=4\pi A/\lambda^2$ ; rectangle : $\Delta\theta_{3dB}\approx50{,}8^{\circ}\lambda/W$ ; disque : $G=(\pi D/\lambda)^2$, $59^{\circ}\lambda/D$` },
-      { front: r`Parabole réelle`, back: r`$G_r\approx0{,}6(\pi D/\lambda)^2\approx27000/\theta_{r3dB}^2$ ($\theta$ en degrés)` },
+      { front: r`Température d'antenne`, back: r`$T_{ant}=\frac{1}{4\pi}\int G\,T_{env}\,d\Omega$ ; sol $\approx270$ K, ciel $\approx5$ K au zénith, $100$ à $150$ K à l'horizon` },
+      { front: r`Champ lointain (Friis valable)`, back: r`$d>2D^2/\lambda$, $D$ : plus grande dimension de l'antenne d'émission` },
       { front: r`Bruit à $290$ K`, back: r`$P_N=-174\ \text{dBm/Hz}+10\log B$` },
       { front: r`Température du système`, back: r`$T=T_A/L_F+(1-1/L_F)T_F+T_R$ avec $T_R=(F_R-1)T_0$ ; facteur de mérite $G_r/T$ en dB/K` },
       { front: r`Modèle de Hata : pente en distance`, back: r`Urbain : $44{,}9-6{,}55\log h_b$ dB par décade ($35{,}2$ dB pour $h_b=30$ m), contre $20$ dB par décade en espace libre` },

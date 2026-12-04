@@ -15,6 +15,10 @@ Bandes de fréquences citées par le cours : VHF ($30$ à $300$ MHz), UHF ($0{,}
 
 <h3 id="types">Types d'antennes</h3>
 
+<Figure src="/img/antennes/types-filaires.webp" alt="Antennes filaires : dipôle, boucle, hélice, log-périodique, Yagi, réseau de station de base" width={1100} height={674}>Antennes filaires : dipôle, boucle, hélice, log-périodique, Yagi, réseau de station de base (diapositive 10, partie 1 du cours 2025-2026).</Figure>
+
+<Figure src="/img/antennes/types-ouverture.webp" alt="Antennes à ouverture : cornets pyramidal et conique, antennes paraboliques" width={1100} height={674}>Antennes à ouverture : cornets pyramidal et conique, antennes paraboliques (diapositive 11, partie 1 du cours 2025-2026).</Figure>
+
 Les diapositives 10 à 12 classent les antennes en trois familles, chacune illustrée par des photographies :
 
 <TableWrap>
@@ -41,6 +45,8 @@ Le support ne décrit pas la structure ni le fonctionnement de la log-périodiqu
 Les antennes servent sur une large plage de fréquences ($3$ kHz à $300$ GHz) : communications au sol, communications par satellite, radar. Le cours souligne que l'antenne est un composant contraignant d'un système radio, car elle fait appel à la théorie des champs, aux méthodes d'analyse et à la CAO, à la technologie des matériaux, aux techniques de fabrication et à la mesure.
 
 <h3 id="zones">Zones de rayonnement</h3>
+
+<Figure src="/img/antennes/zones.webp" alt="Zones de Rayleigh, de Fresnel et de Fraunhofer autour d'une antenne" width={1100} height={674}>Zones de Rayleigh, de Fresnel et de Fraunhofer autour d'une antenne (diapositive 33, partie 1 du cours 2025-2026).</Figure>
 
 Les champs d'une antenne contiennent des termes en $1/r$ (rayonnement), $1/r^2$ (induction) et $1/r^3$ (électrostatique). Pour une antenne de plus grande dimension $D$ (à ne pas confondre avec la directivité), on distingue :
 
@@ -213,6 +219,10 @@ Pour $n=4$ : $D_{max}=10$ ($10$ dBi) ; l'<b>ouverture à mi-puissance</b> vérif
 
 <h2 id="diagramme">4. Diagramme de rayonnement</h2>
 
+<Figure src="/img/antennes/diagramme.webp" alt="Diagramme de rayonnement en 3D, en repère polaire et en repère cartésien" width={1100} height={406}>Diagramme de rayonnement en 3D, en repère polaire et en repère cartésien (diapositive 10, partie 2 du cours 2025-2026).</Figure>
+
+<Figure src="/img/antennes/lobe-ouverture.webp" alt="Lobe principal, lobes secondaires et ouverture à 3 dB" width={1100} height={674}>Lobe principal, lobes secondaires et ouverture à 3 dB (diapositive 11, partie 2 du cours 2025-2026).</Figure>
+
 C'est la représentation de $U$, du champ ou du gain en fonction de la direction (polaire ou cartésien). On le donne dans deux plans orthogonaux : le plan <b>E</b> (qui contient le champ électrique) et le plan <b>H</b>.
 
 - <b>Diagramme normalisé</b> : $r(\theta,\varphi)=U(\theta,\varphi)/U_{max}$ en puissance (compris entre $0$ et $1$) ou $|E|/E_{max}$ en champ, à $r$ fixe et très grand ; en dB, $10\log r_{puiss}=20\log r_{champ}$ et le maximum vaut $0$ dB.
@@ -228,6 +238,8 @@ C'est la représentation de $U$, du champ ou du gain en fonction de la direction
 {/* anim:fin */}
 
 <h2 id="impedance">5. Impédance, adaptation, ROS</h2>
+
+<Figure src="/img/antennes/adaptation.webp" alt="Adaptation d'impédance : S11 et bande passante à -10 dB" width={1100} height={674}>Adaptation d'impédance : S11 et bande passante à -10 dB (diapositive 18, partie 2 du cours 2025-2026).</Figure>
 
 L'impédance d'entrée $Z_{in}=R_{in}+jX_{in}$ ; sa partie réelle comprend la <b>résistance de rayonnement</b> $R_r$ (puissance rayonnée : $P_{ray}=\tfrac12R_rI_0^2$ avec $I_0$ le courant crête, ou $R_rI_{eff}^2$) et la <b>résistance de pertes</b> $R_p$ : $R_{in}=R_r+R_p$. En général $R_r\ne R_{in}$. À la résonance, $X_{in}=0$ ; en dessous de la longueur de résonance l'antenne est <b>capacitive</b> ($X<0$ : c'est le cas du doublet de Hertz, que l'on fait résonner avec une inductance série), au-dessus elle est <b>inductive</b> ($X>0$ : la petite boucle demande un condensateur série).
 
@@ -274,6 +286,8 @@ Ne pas confondre efficacité de <b>rayonnement</b> ($R_r/(R_r+R_p)$, pertes ohmi
 </Piege>
 
 <h2 id="polarisation">6. Polarisation</h2>
+
+<Figure src="/img/antennes/polarisation.webp" alt="Antennes de polarisations parallèles (couplage maximal) et perpendiculaires (couplage nul)" width={1100} height={292}>Antennes de polarisations parallèles (couplage maximal) et perpendiculaires (couplage nul) (diapositive 23, partie 2 du cours 2025-2026).</Figure>
 
 La polarisation est la courbe décrite par l'extrémité du vecteur champ électrique en un point fixe, dans le plan perpendiculaire à la propagation.
 

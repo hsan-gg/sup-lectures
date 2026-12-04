@@ -9,6 +9,10 @@ export const metadata = {
 
 <h2 id="types">1. Deux types de fichiers</h2>
 
+<Figure src="/img/algo/fichier-memoire-permanente.webp" alt="Un programme en mémoire centrale volatile lit et écrit dans un fichier sur disque, stockage permanent" width={1100} height={360}>Les données du programme sont volatiles : le fichier assure le stockage permanent (diapositive 4, chapitre 6 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
+
+<Figure src="/img/algo/fichier-duree-vie.webp" alt="Chronologie : les variables classiques n'existent que pendant l'exécution, les données des fichiers lui survivent" width={1100} height={310}>Les données d'un fichier survivent à l'exécution du programme (diapositive 5, chapitre 6 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
+
 <TableWrap>
 <table>
 <thead>
@@ -46,6 +50,10 @@ Fermer(f)
 Un fichier se passe toujours <b>par adresse</b> (`@f`) à un module ; celui qui l'ouvre le ferme. Applications : afficher les lignes de `message.txt` ; compter les lettres de `paragraphe.txt` (fonction `lettres` par ligne, `lettres("xyz 20!") = 3`) ; créer `carres.txt` (carrés de $1$ à $n$ en mode `"w"`, puis leur somme en mode `"a"`).
 
 <h2 id="types2">3. Fichiers typés</h2>
+
+<Figure src="/img/algo/fichier-type-blocs.webp" alt="Fichier typé : suite de blocs de même taille, le pointeur désignant le bloc 1, enregistrement 0" width={1100} height={464}>Fichier typé : blocs de même taille et pointeur de position (diapositive 19, chapitre 6 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
+
+<Figure src="/img/algo/acces-sequentiel-direct.webp" alt="Accès séquentiel, comme une pile de disques, et accès direct, comme une étagère de livres" width={1100} height={526}>Accès séquentiel et accès direct (diapositive 23, chapitre 6 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
 
 Suite de blocs de même taille $t$ ; le <b>pointeur</b> (tête) est la position du prochain bloc lu ou écrit, la première position est $0$ ; le bloc de position $p$ commence à l'octet $p\times t$ : c'est ce qui permet l'accès direct. Exemple : `Élève = (nom : chaîne[20], moy : réel)` de $24$ octets (illustratif) : l'élève de position $2$ commence à l'octet $48$, celui de position $100$ à l'octet $2400$.
 

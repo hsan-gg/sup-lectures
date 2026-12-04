@@ -17,6 +17,11 @@ On la représente par un <b>graphe d'états</b> : chaque état est un cercle ave
 
 <h2 id="modeles">2. Trois modèles</h2>
 
+<Figure src="/img/circuits/fsm-moore.webp" alt="Schéma-bloc d'une machine de Moore : logique de séquencement, registre d'états et logique de sortie dépendant seulement de l'état" width={1100} height={684}>Diapositive 12, chapitre 5 du cours VHDL de Sup'Com (septembre 2024).</Figure>
+
+<Figure src="/img/circuits/fsm-mealy.webp" alt="Schéma-bloc d'une machine de Mealy : la logique de sortie dépend de l'état présent et des entrées" width={1100} height={684}>Diapositive 14, chapitre 5 du cours VHDL de Sup'Com (septembre 2024).</Figure>
+
+
 Dans toutes les machines, la mémorisation de l'état est <b>synchrone</b> (registre de bascules commandé par l'horloge). Les modèles diffèrent par la manière de former la sortie :
 
 <TableWrap>
@@ -43,6 +48,9 @@ Une diapositive intitule « machine de Mealy : asynchrone » et « Moore : synch
 </Piege>
 
 <h3 id="medvedev">Exemple : séquenceur (Medvedev) modulo 8 avec remise à zéro</h3>
+
+<Figure src="/img/circuits/fsm-medvedev.webp" alt="Graphe d'états et table d'états d'un séquenceur de Medvedev à 8 états, avec entrée de comptage et de remise à zéro" width={1100} height={684}>Diapositive 9, chapitre 5 du cours VHDL de Sup'Com (septembre 2024).</Figure>
+
 
 Compteur $0\to1\to\dots\to7\to0$ si $C=0$ ; retour à $000$ si $C=1$. Avec des bascules D, $D_i=Q_i^+$ :
 
@@ -80,6 +88,9 @@ On observe un flux binaire $x$ ; la sortie $z$ doit valoir $1$ quand les trois d
 
 <h3 id="mealy">Machine de Mealy (3 états)</h3>
 
+<Figure src="/img/circuits/fsm-mealy-realisation.webp" alt="Réalisation à deux bascules D de la machine de Mealy détectant la séquence 101" width={1100} height={684}>Diapositive 23, chapitre 5 du cours VHDL de Sup'Com (septembre 2024).</Figure>
+
+
 États : A (rien reconnu), B (on a reçu « 1 »), C (on a reçu « 10 »). La sortie vaut $1$ sur la transition de C vers B quand $x=1$ (le dernier $1$ vient d'être lu) : la détection est immédiate, sans état supplémentaire.
 
 <TableWrap>
@@ -104,6 +115,9 @@ On observe un flux binaire $x$ ; la sortie $z$ doit valoir $1$ quand les trois d
 Karnaugh : $D_0=x$ (l'état suivant est B, de code $01$, exactement quand $x=1$, sinon A ou C de bit $0$ égal à $0$), $D_1=Q_0\,\overline{x}$ (on atteint C depuis B sur un $0$), $z=Q_1\,x$.
 
 <h3 id="moore">Machine de Moore (4 états)</h3>
+
+<Figure src="/img/circuits/fsm-moore-realisation.webp" alt="Réalisation à deux bascules D de la machine de Moore à quatre états détectant la séquence 101" width={1100} height={684}>Diapositive 27, chapitre 5 du cours VHDL de Sup'Com (septembre 2024).</Figure>
+
 
 La sortie ne dépend que de l'état : il faut un état supplémentaire D (« 101 détecté », sortie $1$), donc un cycle de plus avant que $z$ passe à $1$.
 

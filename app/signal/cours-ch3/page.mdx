@@ -17,6 +17,8 @@ $$
 
 <h3 id="1-1-spectre-du-signal-echantillonne-et-formule-d">1.1 Spectre du signal échantillonné et formule de Poisson</h3>
 
+<Figure src="/img/signal/c3-repliement.webp" alt="Spectre X(f) d'un signal puis spectre périodisé avec chevauchement des répliques quand fe est inférieure à 2 fmax" width={1100} height={532}>Repliement de spectre (diapositive 14, chapitre 3 du cours de M. Siala (novembre 2024)).</Figure>
+
 <b>Première expression (TFTD).</b> Par linéarité, $X_e(f)=\sum_n x(nT_e)\,e^{-j2\pi nT_ef}$. Cette fonction est <b>périodique de période $f_e$</b>, et les $x(nT_e)$ sont ses coefficients de Fourier :
 
 $$
@@ -77,6 +79,8 @@ $$
 
 <h3 id="2-1-reconstructeur-ideal">2.1 Reconstructeur idéal</h3>
 
+<Figure src="/img/signal/c3-reconstructeur.webp" alt="Spectre périodisé, répliques centrées sur les multiples de fe et filtre passe-bas idéal isolant la réplique centrale" width={1100} height={532}>Reconstructeur idéal dans le domaine fréquentiel (diapositive 25, chapitre 3 du cours de M. Siala (novembre 2024)).</Figure>
+
 On prend $H(f)=T_e\operatorname{rect}(f/f_e)$, ce qui garde seulement la réplique centrale. Sa réponse impulsionnelle est $h(t)=\operatorname{sinc}(t/T_e)$, et l'on obtient la <b>formule de Shannon-Whittaker</b> :
 
 $$
@@ -121,6 +125,8 @@ $$
 Chaîne complète : $x(nT_e)\to$ égaliseur $\to$ escalier $\to$ postfiltre, et $X_{\text{POST}}=H_{\text{POST}}\,H\,H_{EG}\,X_e\approx X$.
 
 <h2 id="passebande">3. Échantillonnage des signaux passe-bande</h2>
+
+<Figure src="/img/signal/c3-passe-bande.webp" alt="Spectre d'un signal passe-bande entre fmin et fmax et choix de la fréquence d'échantillonnage" width={1100} height={532}>Échantillonnage d'un signal passe-bande (diapositive 38, chapitre 3 du cours de M. Siala (novembre 2024)).</Figure>
 
 Si le spectre occupe $f_{\min}\le|f|\le f_{\max}$, Shannon donne toujours $f_e\ge2f_{\max}$. Mais le spectre est nul ailleurs, donc on peut parfois échantillonner <b>en dessous de $2f_{\max}$</b> sans perdre la réversibilité. Deux cas :
 
@@ -175,6 +181,8 @@ $$
 
 <h3 id="4-1-quantificateur-uniforme">4.1 Quantificateur uniforme</h3>
 
+<Figure src="/img/signal/c3-bruit-quant.webp" alt="Erreur de quantification e = x - Q(x) en dents de scie, bruits granulaire et de surcharge" width={1100} height={532}>Bruit de quantification du quantificateur uniforme (diapositive 55, chapitre 3 du cours de M. Siala (novembre 2024)).</Figure>
+
 Ses intervalles ont la même largeur $\Delta$, avec les mots de code au milieu (les intervalles extrêmes peuvent faire exception).
 
 - <b>Midrise</b> : 0 est un seuil, et les niveaux valent $\pm\Delta/2,\pm3\Delta/2,\dots$ ($N$ pair, pas de niveau 0).
@@ -201,6 +209,8 @@ Pour une source <b>non uniforme</b> avec un quantificateur uniforme, il faut cal
 <QuantizerDemo />
 
 <h3 id="4-2-quantification-non-uniforme">4.2 Quantification non uniforme</h3>
+
+<Figure src="/img/signal/c3-quant-non-unif.webp" alt="Pièce de monnaie quantifiée sur 4 niveaux, uniformément puis non uniformément" width={1100} height={532}>Intérêt de la quantification non uniforme (diapositive 64, chapitre 3 du cours de M. Siala (novembre 2024)).</Figure>
 
 Avec un quantificateur uniforme, toutes les erreurs ont la même taille mais pas la même probabilité. On préfère des <b>petits pas là où le signal est probable</b> et des grands pas ailleurs. L'exemple du cours est une image quantifiée sur 4 niveaux, nettement meilleure en non uniforme grâce à l'histogramme.
 

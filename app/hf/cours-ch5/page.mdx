@@ -23,6 +23,8 @@ Les paramètres de répartition $S$ (*scattering*) lèvent ces difficultés. Ils
 
 <h2 id="definition">2. Ondes normalisées et matrice S</h2>
 
+<Figure src="/img/hf/composant-acces.webp" alt="Composant hyperfréquence relié à n lignes d'accès, avec les axes de coordonnées zi des plans de référence" width={1100} height={650}>Composant à n accès et plans de référence (diapositive 2, chapitre 5 du cours d'hyperfréquences de R. Barrak).</Figure>
+
 Un composant hyperfréquence est une structure reliée à $n$ lignes d'accès (coaxiales, microruban, etc.). On suppose les lignes d'accès sans pertes et un seul mode dominant. Sur chaque accès $i$, l'axe $z_i$ a son origine au <b>plan de référence</b>, assez loin du composant pour négliger les modes évanescents créés par les discontinuités.
 
 Avec la tension $U_i$, le courant $I_i$ et l'impédance caractéristique $Z_{ci}$ de la ligne $i$, on définit
@@ -208,6 +210,10 @@ Utilisé en <b>combineur</b>, il donne $b_1=\dfrac{-j}{\sqrt2}(a_2+a_3)$ : la so
 
 <h3 id="quatre">Quatre accès (octopôle) : coupleurs directifs</h3>
 
+<Figure src="/img/hf/coupleur-directif.webp" alt="Photographie d'un coupleur directionnel avec sa matrice S" width={1100} height={630}>Coupleur directionnel et matrice S associée (diapositive 15, chapitre 5 du cours d'hyperfréquences de R. Barrak).</Figure>
+
+<Figure src="/img/hf/coupleur-hybride.webp" alt="Coupleur hybride 90 degrés : schéma, photographie en technologie micro-ruban et matrice S" width={1100} height={630}>Coupleur hybride 90 degrés en technologie micro-ruban (diapositive 16, chapitre 5 du cours d'hyperfréquences de R. Barrak).</Figure>
+
 Un coupleur directif est un octopôle réciproque ($S_{ij}=S_{ji}$), adapté ($S_{ii}=0$) et sans pertes. La conservation de l'énergie impose $S_{12}=S_{34}=0$, ou $S_{13}=S_{24}=0$, ou $S_{14}=S_{23}=0$. On prend $S_{14}=S_{23}=0$ et $|S_{12}|=|S_{34}|=\alpha$, $|S_{13}|=|S_{24}|=\beta$, avec $\alpha^{2}+\beta^{2}=1$ :
 
 $$
@@ -267,6 +273,10 @@ La diapo écrit $\dfrac{b_3}{b_{3c}}=-S_{ii}-\dfrac{S_{31}}{S_{21}S_{32}}$. C'es
 </Piege>
 
 <h3 id="vna">Analyseur de réseau vectoriel (VNA)</h3>
+
+<Figure src="/img/hf/analyseur-reseau.webp" alt="Banc de mesure : analyseur de réseau, connecteurs et câbles coaxiaux reliés au dispositif sous test" width={1100} height={630}>Banc de mesure avec analyseur de réseau et dispositif sous test (diapositive 9, chapitre 5 du cours d'hyperfréquences de R. Barrak).</Figure>
+
+<Figure src="/img/hf/vna-schema.webp" alt="Schéma d'un analyseur de réseau vectoriel : générateur commuté direct ou inverse, quatre coupleurs et dispositif sous test entre les ports 1 et 2" width={1100} height={630}>Principe de l'analyseur de réseau vectoriel (diapositive 19, chapitre 5 du cours d'hyperfréquences de R. Barrak).</Figure>
 
 Un VNA mesure les ondes incidentes et réfléchies, calcule les paramètres $S$ et les affiche sous diverses formes. Il comprend un générateur balayé en fréquence (synthétiseur), un système de coupleurs directifs qui prélèvent une partie de l'onde incidente et surveillent l'onde réfléchie, et des détecteurs dont les niveaux sont stockés puis comparés par un processeur. Le générateur est commuté entre le sens direct et le sens inverse pour mesurer quatre grandeurs vectorielles $a_0$, $b_0$ (côté entrée) et $a_3$, $b_3$ (côté sortie) :
 

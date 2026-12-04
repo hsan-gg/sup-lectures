@@ -9,6 +9,8 @@ export const metadata = {
 
 <h2 id="demarche">1. Résoudre un problème</h2>
 
+<Figure src="/img/algo/etapes-resolution.webp" alt="Les sept étapes de résolution d'un problème en informatique, de la compréhension au test, avec retour en cas d'échec" width={1100} height={532}>Étapes de résolution d'un problème : analyser, reformuler, chercher des exemples, écrire le pseudo-code, choisir la structure, coder, tester (diapositive 6, chapitre 1 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
+
 Sept étapes (plus une étape bonus) : <b>1</b> comprendre le problème (entrées, sorties, contraintes, cas limites) ; <b>2</b> le reformuler et le simplifier ; <b>3</b> chercher des exemples concrets (cas simple, complexe, limite) ; <b>4</b> concevoir l'algorithme en pseudo-code (diviser pour régner) ; <b>5</b> choisir la structure de données (tableau, dictionnaire, pile ou file, arbre ou graphe) ; <b>6</b> implémenter ; <b>7</b> tester et déboguer (tests unitaires, cas limites) ; <b>bonus</b> optimiser, refactoriser, documenter. Un langage compilé (C, C++, Pascal) est traduit une fois en exécutable ; un langage interprété (Java, Python) est exécuté par un interpréteur.
 
 <h2 id="algorithme">2. Algorithme, affectation, lecture, écriture</h2>
@@ -30,11 +32,15 @@ Fin
 
 <h2 id="variables">3. Variables, constantes, types</h2>
 
+<Figure src="/img/algo/variable-memoire.webp" alt="Une variable X de type entier réserve un mot de la mémoire repéré par une adresse" width={1100} height={440}>Une variable occupe un mot mémoire repéré par son adresse (diapositive 29, chapitre 1 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
+
 Une variable est un emplacement mémoire défini par son <b>nom</b> (unique, commençant par une lettre), son <b>type</b> et sa <b>valeur</b> ; elle doit être <b>déclarée avant usage</b>. Elle permet de traiter n'importe quelle donnée (pas seulement $25+10$ mais `age + 10`), de stocker des résultats intermédiaires, de rendre le code maintenable (une constante `taux = 0,05` au lieu de $50$ occurrences), de prendre des décisions et de répéter. Constante : `Constante pi = 3,14`.
 
 Types fondamentaux : <b>entier</b>, <b>réel</b> (un entier est aussi un réel, pas l'inverse), <b>booléen</b> (`vrai`, `faux`), <b>caractère</b> (code ASCII, ordonné et contigu). Affecter `'a'` à un entier, `65.14` à un entier ou `"Bonjour"` à un caractère est faux.
 
 <h2 id="operateurs">4. Opérateurs</h2>
+
+<Figure src="/img/algo/table-logique.webp" alt="Table de vérité des opérateurs NON, ET, OU et XOU" width={1100} height={278}>Table de vérité des opérateurs logiques (diapositive 35, chapitre 1 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
 
 <TableWrap>
 <table>
@@ -61,6 +67,8 @@ Priorités : `*`, `/`, `div`, `mod` avant `+`, `-` ; on force l'ordre avec des p
 - <b>`Selon (sélecteur) faire`</b> : valeurs, listes (`valeur2, valeur3`), intervalles (`valeur4..valeur7`), `sinon` ; le sélecteur est entier, caractère, énumération ou booléen (<b>jamais réel ni chaîne</b>).
 
 <h2 id="boucles">6. Boucles</h2>
+
+<Figure src="/img/algo/choix-boucle.webp" alt="Organigramme de choix de la boucle : pour, répéter jusqu'à ou tant que" width={1100} height={570}>Choisir la bonne boucle selon que le nombre de répétitions est connu et que la boucle s'exécute au moins une fois (diapositive 48, chapitre 1 du cours 2026-2027 de H. Abbes Ghorbel).</Figure>
 
 <TableWrap>
 <table>

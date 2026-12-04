@@ -9,6 +9,8 @@ export const metadata = {
 
 <h2 id="notions">1. Notions d'ordonnancement</h2>
 
+<Figure src="/img/so/transitions-processus.webp" alt="Graphe des transitions entre les états d'un processus avec la liste numérotée des causes" width={1100} height={470}>Transitions d'un processus (diapositive 7, chapitre 3 du cours 2026-2027 de W. Zemzem).</Figure>
+
 Un <b>processus</b> est un programme en cours d'exécution, décrit par son <b>BCP</b> (états et transitions : [chapitre 2](/so/cours-ch2)). La multiprogrammation met plusieurs processus à l'état prêt pour un seul CPU : le SE doit choisir.
 
 <Def titre="Ordonnanceur et répartiteur">
@@ -53,6 +55,8 @@ Le temps d'attente est le temps cumulé dans la file des prêts ; les moyennes s
 
 <h2 id="algorithmes">2. Algorithmes</h2>
 
+<Figure src="/img/so/fcfs-gantt.webp" alt="Diagramme de Gantt de FCFS avec rendement du CPU, temps de séjour et temps d'attente" width={1100} height={470}>FCFS : diagramme de Gantt et mesures (diapositive 15, chapitre 3 du cours 2026-2027 de W. Zemzem).</Figure>
+
 <TableWrap>
 <table>
 <thead>
@@ -80,9 +84,15 @@ Le temps d'attente est le temps cumulé dans la file des prêts ; les moyennes s
 
 <h3 id="quantum">Choix du quantum</h3>
 
+<Figure src="/img/so/tourniquet-quantum-court.webp" alt="Diagramme de Gantt du tourniquet avec un quantum trop court, commutations de contexte nombreuses" width={1100} height={470}>Tourniquet avec un quantum trop court (diapositive 26, chapitre 3 du cours 2026-2027 de W. Zemzem).</Figure>
+
+<Figure src="/img/so/effet-quantum.webp" alt="Comparaison d'un quantum trop court de 20 ms et d'un quantum trop long de 500 ms" width={1100} height={470}>Effet du quantum : trop court ou trop long (diapositive 28, chapitre 3 du cours 2026-2027 de W. Zemzem).</Figure>
+
 Avec $10$ processus prêts et une commutation de $5$ ms : pour $Q=20$ ms le dixième attend $9\times25=225$ ms et $5/25=20\ \%$ du temps est perdu ; pour $Q=500$ ms il attend $9\times505=4545$ ms et la perte tombe à environ $1\ \%$. Trop court : trop de commutations. Trop long : on tend vers FCFS.
 
 <h3 id="exemples-cours">Exemples du cours</h3>
+
+<Figure src="/img/so/comparaison-quantum.webp" alt="Histogramme de l'attente moyenne et du séjour moyen pour des quanta de 1 et de 10" width={1100} height={470}>Comparaison des quanta de 1 et de 10 (diapositive 33, chapitre 3 du cours 2026-2027 de W. Zemzem).</Figure>
 
 <b>FCFS, effet de convoi</b> ($P1=24$, $P2=3$, $P3=3$ ms, tous lancés à $0$) : Gantt $P1\,[0,24]$, $P2\,[24,27]$, $P3\,[27,30]$ ; rendement du CPU $100\ \%$ ; séjours $24,27,30$ ; attentes $0,24,27$, moyenne $17$ ms. <b>SJF</b> sur les mêmes processus (Gantt $P2,P3,P1$) : attentes $0,3,6$, moyenne $3$ ms ; l'inconvénient est qu'il faut connaître à l'avance (estimer) la durée de chaque processus.
 

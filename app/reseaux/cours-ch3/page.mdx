@@ -121,6 +121,8 @@ Deux modèles sont présentés : le modèle de protocoles TCP/IP et le modèle d
 
 <h2 id="osi">5. Modèle OSI</h2>
 
+<Figure src="/img/reseaux/ch3-osi-pairs.webp" alt="Modèle OSI : couches 1 à 7 des systèmes A et B, protocoles entre couches homologues et interfaces" width={1100} height={672}>Dialogue entre couches homologues (diapositive 22, chapitres 3 et 4 du cours 2026-2027 d'Architectures et fonctions des réseaux).</Figure>
+
 <Def titre="Modèle OSI">
 
 Modèle de référence de l'interconnexion des systèmes ouverts (<i>Open Systems Interconnection</i>) de l'ISO : architecture en <b>7 couches</b> (1977). L'objet de chaque couche est d'offrir des services aux couches plus hautes ; chaque couche repose sur la couche inférieure. Chaque couche met en œuvre un <b>protocole</b> : les règles de dialogue entre deux entités homologues.
@@ -164,6 +166,8 @@ Découpage de la figure « Modèle OSI » : les couches 7, 6, 5 et 4 sont les <b
 
 <h2 id="pdu">6. Encapsulation et unités de données</h2>
 
+<Figure src="/img/reseaux/ch3-pdu.webp" alt="Encapsulation : données, segment, paquet, trame et bits" width={1100} height={742}>Unités de données de protocole et encapsulation (diapositive 25, chapitres 3 et 4 du cours 2026-2027 d'Architectures et fonctions des réseaux).</Figure>
+
 Unités de données de protocole (PDU) selon la couche : <b>données</b> (couches 7, 6, 5), <b>segment</b> (4), <b>paquet</b> (3), <b>trame</b> (2), <b>bits</b> (1).
 
 Dans la figure détaillée du cours, chaque couche ajoute son en-tête à l'unité reçue de la couche supérieure : l'unité de service (SDU) de la couche $N$ est encapsulée dans l'unité de protocole (PDU) de la couche $N$. Noms utilisés : APDU/ASDU (application), PPDU/PSDU (présentation), SPDU/SSDU (session), TPDU/TSDU (transport), NPDU/NSDU (réseau, appelée aussi paquet), LPDU/LSDU (liaison, appelée aussi trame). Au niveau transport, la TSDU est <b>fragmentée</b> en plusieurs TPDU, puis <b>réassemblée</b> à l'arrivée.
@@ -196,6 +200,8 @@ Si un segment est perdu : $1000+58=1058$ octets retransmis, contre $4000+58=4058
 <EncapsulationDemo />
 
 <h2 id="tcpip">7. Modèle TCP/IP et comparaison avec OSI</h2>
+
+<Figure src="/img/reseaux/ch3-osi-tcpip.webp" alt="Correspondance entre les sept couches OSI et les couches TCP/IP" width={1100} height={648}>Comparaison des modèles OSI et TCP/IP (diapositive 37, chapitres 3 et 4 du cours 2026-2027 d'Architectures et fonctions des réseaux).</Figure>
 
 TCP/IP est un modèle <b>de protocoles</b> à quatre couches. OSI est un modèle <b>de référence</b> : il dit quoi faire à chaque couche, pas comment.
 

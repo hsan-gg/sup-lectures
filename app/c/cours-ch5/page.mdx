@@ -9,6 +9,11 @@ export const metadata = {
 
 <h2 id="definition">1. Principe</h2>
 
+<Figure src="/img/c/liste-chainee.webp" alt="Liste chaînée de quatre cellules 10, 20, 30, 40 repérée par le pointeur de tête L et terminée par NULL" width={1100} height={514}>Diapositive 4, atelier Les listes 2026-2027 de Mme N. Zaghdoud.</Figure>
+
+<Figure src="/img/c/tableau-ou-liste.webp" alt="Comparaison entre tableau et liste chaînée : mémoire, taille, accès, insertion" width={1100} height={514}>Diapositive 5, atelier Les listes 2026-2027 de Mme N. Zaghdoud.</Figure>
+
+
 <Def titre="Liste chaînée">
 
 Ensemble de cellules reliées par des pointeurs. Chaque cellule contient une donnée et l'adresse de la suivante ; `L` désigne la tête ; le champ `suivant` de la dernière vaut `NULL`.
@@ -31,6 +36,9 @@ Ensemble de cellules reliées par des pointeurs. Chaque cellule contient une don
 
 <h2 id="operations">2. Opérations</h2>
 
+<Figure src="/img/c/insertion-tete.webp" alt="Insertion d'une nouvelle cellule en tête d'une liste chaînée" width={1100} height={514}>Diapositive 8, atelier Les listes 2026-2027 de Mme N. Zaghdoud.</Figure>
+
+
 - <b>Insertion en tête</b>, $O(1)$ : `nouveau->suivant = L; return nouveau;` (appel : `L = insererTete(L, x);`). Construire par la tête donne l'ordre inverse de la saisie.
 - <b>Insertion en queue</b> : $O(n)$, donc $O(n^2)$ pour $n$ éléments ; avec un pointeur de queue, $O(1)$ et $O(n)$.
 - <b>Parcours et recherche</b> : `for (p = L; p != NULL; p = p->suivant)`.
@@ -44,6 +52,11 @@ Ensemble de cellules reliées par des pointeurs. Chaque cellule contient une don
 {/* anim:fin */}
 
 <h2 id="double">3. Liste doublement chaînée</h2>
+
+<Figure src="/img/c/liste-double.webp" alt="Liste doublement chaînée de quatre cellules avec pointeurs vers la cellule suivante et la cellule précédente" width={1100} height={514}>Diapositive 20, atelier Les listes 2026-2027 de Mme N. Zaghdoud.</Figure>
+
+<Figure src="/img/c/insertion-milieu.webp" alt="Insertion d'une cellule entre deux cellules d'une liste doublement chaînée" width={1100} height={514}>Diapositive 24, atelier Les listes 2026-2027 de Mme N. Zaghdoud.</Figure>
+
 
 Chaque cellule a `precedent` et `suivant` : parcours dans les deux sens, suppression d'une cellule connue sans chercher la précédente, au prix d'un pointeur de plus par cellule. Insérer entre deux cellules demande <b>quatre</b> affectations : les deux liens de la nouvelle, puis `precedent->suivant` et `suivant->precedent`.
 

@@ -164,6 +164,8 @@ On classe souvent les signaux les plus étudiés selon le type de système qui l
 
 <h3 id="3-1-temps-continu-temps-discret">3.1 Temps continu / temps discret</h3>
 
+<Figure src="/img/signal/c1-tc-td.webp" alt="Un signal à temps continu x(t) et un signal à temps discret x_T(n) échantillonné aux instants nT" width={1100} height={312}>Signal à temps continu et signal à temps discret (diapositive 38, chapitre 1 du cours de M. Siala (novembre 2024)).</Figure>
+
 Un signal à temps continu est défini à tout instant ; un signal à temps discret n'est spécifié qu'à certains instants.
 
 - <b>Temps continu (analogique)</b> : variable réelle $t, \sigma, \theta, \tau$. Exemple : la température ambiante, une tension aux bornes d'un circuit.
@@ -201,6 +203,8 @@ La quantification fait passer d'une infinité de valeurs possibles à un nombre 
 </TableWrap>
 
 <h3 id="3-2-deterministes-aleatoires">3.2 Déterministes / aléatoires</h3>
+
+<Figure src="/img/signal/c1-porte.webp" alt="Fonction porte rect(t), de largeur unité puis de largeur T, centrée ou translatée de tau" width={1100} height={532}>Fonction porte ou rectangle (diapositive 43, chapitre 1 du cours de M. Siala (novembre 2024)).</Figure>
 
 Un signal <b>déterministe</b> est complètement spécifié à tout instant (forme régulière, décrite par une formule). Les signaux déterministes comprennent les signaux périodiques, transitoires et pseudo-aléatoires. Un signal <b>aléatoire</b> (stochastique, non déterministe) a une forme irrégulière, une évolution imprévisible et un comportement probabiliste : on le décrit par ses propriétés statistiques. Si celles-ci sont invariantes dans le temps, il est <b>stationnaire</b>. Exemples du cours :
 
@@ -276,6 +280,8 @@ Une sinusoïde discrète $\cos(2\pi\nu_0 k)$ n'est <b>périodique que si $\nu_0$
 <Figure src="/signal/fig-singulieres.png" alt="Échelon, signe, porte, rampe, triangle et sinus cardinal" width={1500} height={780}>Les six fonctions usuelles. On note le zéro du sinc aux entiers non nuls.</Figure>
 
 <h3 id="3-3-causaux-anti-causaux-non-causaux">3.3 Causaux, anti-causaux, non causaux</h3>
+
+<Figure src="/img/signal/c1-causal.webp" alt="Trois signaux f(t) : causal, anti-causal et non causal" width={1100} height={222}>Signaux causal, anti-causal et non causal (diapositive 54, chapitre 1 du cours de M. Siala (novembre 2024)).</Figure>
 
 <b>Causal</b> : identiquement nul pour $t<0$ (il résulte d'une action déclenchée en $t=0$). <b>Anti-causal</b> : nul pour $t>0$. Sinon, il est <b>non causal</b>.
 
@@ -374,6 +380,8 @@ Les fonctions singulières sont une classe importante de signaux apériodiques, 
 
 <h3 id="5-1-distribution-de-dirac">5.1 Distribution de Dirac</h3>
 
+<Figure src="/img/signal/c1-dirac-limite.webp" alt="Impulsions rectangulaires g de largeur 1, 1/2, 1/4 et hauteur 1, 2, 4 tendant vers la flèche de Dirac" width={1100} height={464}>Le Dirac comme limite d'impulsions d'aire 1 (diapositive 74, chapitre 1 du cours de M. Siala (novembre 2024)).</Figure>
+
 <Def>
 
 $\delta(t)=0$ pour $t\neq0$ et $\displaystyle\int_{-\infty}^{+\infty}\delta(t)\,dt=1$. On la voit comme la limite de portes ou de triangles d'aire 1 :
@@ -463,6 +471,8 @@ $$
 - Relations : $u(n)=\sum_{k\le n}\delta(k)$ et $\delta(n)=u(n)-u(n-1)$.
 
 <h3 id="5-4-peigne-de-dirac">5.4 Peigne de Dirac</h3>
+
+<Figure src="/img/signal/c1-peigne.webp" alt="Peigne de Dirac de période unité et de période T" width={1100} height={532}>Peigne de Dirac (diapositive 84, chapitre 1 du cours de M. Siala (novembre 2024)).</Figure>
 
 $$
 \Sha (t)=\sum_{k=-\infty}^{+\infty}\delta(t-k),\qquad \Sha_T(t)=\sum_{k=-\infty}^{+\infty}\delta(t-kT)=\frac1T\,\Sha \!\Big(\frac tT\Big).

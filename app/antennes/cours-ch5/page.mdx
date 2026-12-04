@@ -1,0 +1,262 @@
+export const metadata = {
+  title: "Ch. 5 — Bilan de liaison",
+  description: "PIRE, champ et densité de puissance, surface équivalente, facteur d'antenne, température d'antenne et sensibilité, équation de Friis, affaiblissement en espace libre, canal réel, exemples chiffrés d'examens.",
+};
+
+# Chapitre 5 — Bilan de liaison
+
+<p className="sub">De l'émetteur au récepteur : puissance rayonnée, PIRE, champ à distance, affaiblissement, puissance reçue et marge. Ce chapitre suit la partie 5 du cours 2025-2026 de R. Barrak (« Bilan de liaison », jointe en fin de page ; même contenu que le chapitre 5 de 2024-2025), complétée par les diapositives de F. Choubani et par les examens. Les exemples chiffrés ont été recalculés. Les modèles de propagation urbains (Hata, COST231–Hata) sont donnés en complément, d'après la littérature : le cours n'en cite que le nom. Le TD 4 (quiz 5 et exercices 1 à 5 de la même partie) s'appuie sur ce chapitre.</p>
+
+<h2 id="pire">1. Puissance rayonnée et PIRE</h2>
+
+- Puissance rayonnée : $P_{ray}=P_{\text{émetteur}}\ \times$ (pertes de câble) $\times\ (1-|\Gamma|^2)\times\eta_{ray}$. En dB : on retranche chaque perte.
+- <b>PIRE</b> (puissance isotrope rayonnée équivalente, <i>EIRP</i>) : $\text{PIRE}=P_{ray}\,D=P_{alim}\,G$ ; en dB : $\text{PIRE}_{dBm}=P_{dBm}+G_{dBi}-\text{pertes}$. C'est la puissance qu'il faudrait à une antenne isotrope pour produire la même densité dans la direction du maximum. La <b>PAR</b> (ERP) compare au dipôle : $\text{PAR}=\text{PIRE}-2{,}15$ dB.
+- <b>Densité de puissance</b> à la distance $r$ dans la direction du maximum : $S=\dfrac{\text{PIRE}}{4\pi r^2}$. <b>Champ efficace</b> : $E=\sqrt{\eta S}=\dfrac{\sqrt{30\,\text{PIRE}}}{r}$ ; champ magnétique $H=E/\eta$.
+
+Exemple (examens 2022 et 2025) : un point d'accès Wi-Fi émet $13$ dBm ($20$ mW) avec une antenne de $8$ dBi ($6{,}31$) : à $10$ m, $S=\dfrac{0{,}02\times6{,}31}{4\pi\cdot100}=1{,}0\times10^{-4}$ W/m², $E=0{,}194$ V/m, $H=E/377=0{,}515$ mA/m, soit $-5{,}76$ dB(mA/m) ($54{,}2$ dB$\mu$A/m) : la réponse « $-5{,}7$ dBmA/m ».
+
+<Piege>
+
+<b>Crête ou efficace ?</b> $E=\sqrt{30\,\text{PIRE}}/r$ donne la valeur <b>efficace</b> ($S=E^2/\eta$). Les diapositives et leur exercice utilisent l'<b>amplitude</b> : $E=\sqrt{60\,\text{PIRE}}/r$ et $S=E^2/(2\eta)$, d'où $A_e=\dfrac{240\pi\,P_r}{E^2}$. Dire laquelle on calcule.
+
+</Piege>
+
+<h2 id="friis">2. Équation de Friis</h2>
+
+Puissance reçue entre deux antennes de gains $G_t$ et $G_r$ à la distance $r$ (espace libre, alignées, polarisations adaptées) :
+
+$$
+P_r=P_t\,G_t\,G_r\left(\frac{\lambda}{4\pi r}\right)^2,\qquad
+P_{r,dBm}=P_{t,dBm}+G_{t,dBi}+G_{r,dBi}-L_{p}-\text{(autres pertes)},
+$$
+
+avec l'<b>affaiblissement en espace libre</b>
+
+$$
+L_p=20\log\frac{4\pi r}{\lambda}=32{,}4+20\log f_{MHz}+20\log d_{km}\ \ (\text{dB})
+$$
+
+(le terme $32{,}44$ est vérifié ; examen 2025, question 3). Autres pertes à ajouter : câbles et connecteurs (dB), désadaptation $-10\log(1-|\Gamma|^2)$, polarisation (PLF), <b>dépointage</b> des antennes, <b>pluie</b> (dB/km $\times$ distance), obstacles. De façon équivalente, $P_r=S\,A_e$ avec $A_e=\dfrac{G_r\lambda^2}{4\pi}$ (chapitre 1). La formule suppose le champ lointain : $r>2D^2/\lambda$, avec $D$ la plus grande dimension de l'antenne d'émission ($267$ m pour une parabole de $2$ m à $10$ GHz).
+
+<Piege>
+
+Le terme de pluie s'exprime en dB/km et se multiplie par la <b>longueur de la liaison</b> : $10$ dB/km sur $2$ km donnent $20$ dB, pas $10$.
+
+</Piege>
+
+{/* anim:debut */}
+
+<LiaisonDemo />
+
+{/* anim:fin */}
+
+<h3 id="reception">Antenne en réception</h3>
+
+<Figure src="/img/antennes/surface-equivalente.webp" alt="Surface équivalente : puissance captée Pr = P(r,θ,φ)·Aeq" width={1100} height={276}>Surface équivalente : puissance captée Pr = P(r,θ,φ)·Aeq (diapositive 3, partie 5 du cours 2025-2026).</Figure>
+
+Surface effective maximale d'un doublet sans pertes : $A_{em}=\dfrac{3\lambda^2}{8\pi}=\dfrac{\lambda^2}{4\pi}\times1{,}5$. Avec les deux désadaptations et la polarisation, la formule de Friis devient
+
+$$
+\frac{P_r}{P_t}=\eta_t\,\eta_r\,(1-|\Gamma_t|^2)(1-|\Gamma_r|^2)\left(\frac{\lambda}{4\pi r}\right)^2D_t\,D_r\,|\hat\rho_t\cdot\hat\rho_r|^2 .
+$$
+
+À l'adaptation conjuguée, la source ne peut délivrer à l'antenne que la puissance disponible $\dfrac{|V_g|^2}{8(R_r+R_p)}$ ; la même puissance est dissipée dans la résistance interne du générateur. Pour un fil en haute fréquence, la résistance de pertes vaut $R_p=\dfrac{l}{C}R_s$ avec $R_s=\sqrt{\omega\mu_0/(2\sigma)}$ ($C$ : périmètre de la section).
+
+<h3 id="facteur-antenne">Facteur d'antenne</h3>
+
+Le <b>facteur d'antenne</b> $AF=E/V_R$ relie le champ capté à la tension efficace aux bornes d'un récepteur de résistance $R_R$ (il s'exprime en dB(1/m)). Avec $P_R=\dfrac{E^2}{\eta_0}A_e=\dfrac{V_R^2}{R_R}$ et $A_e=\dfrac{\lambda^2G}{4\pi}$ :
+
+$$
+AF=\frac1\lambda\sqrt{\frac{4\pi\eta_0}{R_R\,G}}\quad\Longrightarrow\quad AF_{dB}=20\log f_{MHz}-G_{dBi}-29{,}8\ \ (R_R=50\ \Omega).
+$$
+
+Exemple vérifié : à $900$ MHz avec une antenne de $2{,}15$ dBi, $AF=59{,}1-2{,}15-29{,}8=27{,}1$ dB/m ; un champ de $40$ dB$\mu$V/m donne $V_R=40-27{,}1=12{,}9$ dB$\mu$V aux bornes de $50\ \Omega$.
+
+<h3 id="deux-rayons">Modèle à deux rayons</h3>
+
+Sur un sol plan, le récepteur reçoit le trajet direct (longueur $r_1$) et le trajet réfléchi (longueur $r_2$, comme s'il venait de l'image de l'émettrice). Pour deux antennes isotropes de hauteurs $h_1$ et $h_2$ distantes horizontalement de $R$ :
+
+$$
+P_r=P_t\left(\frac{\lambda}{4\pi}\right)^2\left|\frac{e^{-jkr_1}}{r_1}+\Gamma(\theta)\,\frac{e^{-jkr_2}}{r_2}\right|^2,\qquad
+\Gamma(\theta)=\frac{\cos\theta-a\sqrt{\varepsilon_r-\sin^2\theta}}{\cos\theta+a\sqrt{\varepsilon_r-\sin^2\theta}},
+$$
+
+avec $\theta=90^{\circ}-\alpha$ l'angle d'incidence ($\alpha$ : angle rasant), $a=1/\varepsilon_r$ en polarisation verticale (TM) et $a=1$ en polarisation horizontale (TE). Géométriquement, $r_1=\sqrt{R^2+(h_1-h_2)^2}$ et $r_2=\sqrt{R^2+(h_1+h_2)^2}$.
+
+<h3 id="canal">Canal de propagation réel</h3>
+
+<Figure src="/img/antennes/bilan-bts.webp" alt="Exemple de bilan de liaison station de base – mobile" width={1100} height={674}>Exemple de bilan de liaison station de base – mobile (diapositive 10, partie 5 du cours 2025-2026).</Figure>
+
+L'équation de Friis décrit l'espace libre. Dans un système réel, l'onde subit réflexion, réfraction, diffraction et diffusion : le récepteur reçoit la somme de plusieurs trajets, qui peut être constructive ou destructive (<b>évanouissements</b>, <i>fading</i>). Les obstacles perturbent une liaison en visibilité directe (LOS) mais assurent la continuité d'une liaison sans visibilité (NLOS).
+
+<Note titre="Exemple du cours : bilan de liaison station de base – mobile">
+
+Émetteur (BTS) : $42$ dBm, perte de coupleur $3$ dB, perte de câble $3{,}5$ dB, antenne de $14$ dBi, donc $\text{PIRE}=42-3-3{,}5+14=49{,}5$ dBm. Récepteur (mobile) : sensibilité $-102$ dBm, pertes $3$ dB, antenne de $0$ dBi, marge $8$ dB, donc $P_{R\min}=-102+3-0+8=-91$ dBm. L'affaiblissement de propagation maximal est $\text{PIRE}-P_{R\min}=140{,}5$ dB. En espace libre, $L_p=32{,}4+20\log f+20\log d$ donne la portée de $280$ km du cours : on la retrouve ($281$ km) pour $f=900$ MHz (le support ne donne pas la fréquence, on l'a déduite du résultat). Une cellule de $280$ km est irréaliste, le modèle est trop optimiste. Avec le modèle d'Okumura–Hata (section suivante) à $900$ MHz et un mobile à $1{,}5$ m, le même bilan donne $2{,}5$ km pour une station de $30$ m, $3{,}2$ km pour $50$ m et $4{,}7$ km pour $100$ m : de l'ordre des $4$ km que le cours annonce avec COST231–Hata (il ne précise ni la fréquence ni les hauteurs).
+
+</Note>
+
+<h3 id="bilan-methode">Bilan de liaison : méthode complète</h3>
+
+Un <b>bilan de liaison</b> additionne en dB, de l'émetteur au récepteur, tous les gains et toutes les pertes. Forme générale du cours de F. Choubani, avec $\Delta_B$ les pertes de branchement (isolateur, coupleur, circulateur, filtre d'aiguillage), $\Delta_G$ les pertes de lignes (émission et réception) et $\Delta_A$ l'atténuation par les gaz et les hydrométéores (pluie) :
+
+$$
+P_r\,(\text{dBm})=P_e\,(\text{dBm})+G_1\,(\text{dB})+G_2\,(\text{dB})-L_p-\Delta_B-\Delta_G-\Delta_A .
+$$
+
+Le cours ajoute l'adaptation et le pointage des antennes à la liste des pertes. Ici $\Delta_G$ est une perte de ligne, à ne pas confondre avec un gain d'antenne. Trois grandeurs se déduisent du bilan :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Grandeur</th>
+<th>Définition</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>PIRE</td><td>$\text{PIRE}=P_e-\text{pertes d'émission}+G_1$ (dBm) : ce que l'émission « injecte » dans la direction du maximum</td></tr>
+<tr><td>Sensibilité $P_{min}$</td><td>puissance minimale pour le rapport signal à bruit exigé : $P_{min}=P_N+\text{SNR}_{min}$, avec $P_N=-174\ \text{dBm/Hz}+10\log B$ à $290$ K (ajouter le bruit du récepteur)</td></tr>
+<tr><td>Marge de liaison</td><td>$M=P_r-P_{min}$ (dB) : le lien est maintenu si $M\ge0$ ; $M$ mesure la perte supplémentaire que la liaison peut encore absorber (pluie, évanouissements)</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Méthode.</b> (1) Tout convertir en dBm et dBi ($20$ W $=43$ dBm). (2) Calculer la PIRE en retranchant les pertes d'émission (câble, désadaptation, coupleur). (3) Calculer $L_p$ avec la distance et la fréquence. (4) $P_r=\text{PIRE}-L_p-\Delta_A+G_2-\text{pertes de réception}$. (5) Comparer à la sensibilité : la marge dit si le lien tient. (6) À l'inverse, pour une <b>portée maximale</b> ou un gain manquant, on part de la sensibilité : $L_{p,max}=\text{PIRE}+G_2-\text{pertes de réception}-\Delta_A-P_{min}$, puis, en espace libre, $20\log d_{km}=L_{p,max}-32{,}4-20\log f_{MHz}$. Le cours de la BTS ajoute au récepteur une <b>marge de sécurité</b> (huit décibels) au niveau exigé : $P_{R\min}=\text{sensibilité}+\text{pertes}-G_2+\text{marge}$.
+
+Valeurs de $32{,}4+20\log f_{MHz}$ données par F. Choubani, de sorte que $L_p=A_f+20\log d_{km}$ (recalculées) :
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>$f$ (MHz)</th>
+<th>$800$</th>
+<th>$900$</th>
+<th>$1800$</th>
+<th>$2100$</th>
+<th>$2600$</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>$A_f$ (dB)</td><td>$90{,}5$</td><td>$91{,}5$</td><td>$97{,}5$</td><td>$98{,}9$</td><td>$100{,}7$</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+<b>Effet de chaque paramètre</b> (question 10 de l'examen 2023) : l'atténuation par la pluie, les pertes de connecteurs et de guidage, la polarisation, le dépointage et la désadaptation ajoutent des pertes et réduisent $P_r$ ; augmenter la puissance émise augmente $P_r$ et donc la couverture. Doubler la distance coûte $6$ dB, quelle que soit la fréquence (conséquence de $20\log d$).
+
+<Note titre="Exemple traité : couverture d'un mobile LTE (examen 2019, QCM question 5)">
+
+Énoncé : un mobile LTE émet $500$ mW à $700$ MHz avec une antenne de $2$ dBi ; la station de base à $8$ km a une antenne de $8$ dBi ; le seuil de réception est de $-105$ dBm. La zone est-elle couverte ? Pas de câble ni de désadaptation dans l'énoncé : on les prend nuls.
+
+<TableWrap>
+<table>
+<thead>
+<tr>
+<th>Poste du bilan</th>
+<th>Calcul</th>
+<th>Valeur</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Puissance émise</td><td>$10\log(500\ \text{mW}/1\ \text{mW})$</td><td>$+27{,}0$ dBm</td></tr>
+<tr><td>Gain d'émission</td><td></td><td>$+2$ dBi</td></tr>
+<tr><td>PIRE</td><td>$27{,}0+2$</td><td>$29{,}0$ dBm</td></tr>
+<tr><td>Affaiblissement en espace libre</td><td>$32{,}4+20\log700+20\log8=32{,}4+56{,}9+18{,}1$</td><td>$-107{,}4$ dB</td></tr>
+<tr><td>Gain de réception</td><td></td><td>$+8$ dBi</td></tr>
+<tr><td>Puissance reçue</td><td>$29{,}0-107{,}4+8$</td><td>$-70{,}4$ dBm</td></tr>
+<tr><td>Sensibilité</td><td></td><td>$-105$ dBm</td></tr>
+<tr><td>Marge</td><td>$-70{,}4-(-105)$</td><td>$+34{,}6$ dB</td></tr>
+</tbody>
+</table>
+</TableWrap>
+
+La marge est positive : la liaison tient, <b>zone couverte</b> (réponse A du QCM). Vérification par la formule de Friis en watts : $P_r=0{,}5\times1{,}585\times6{,}31\times\left(\dfrac{0{,}4286}{4\pi\times8000}\right)^2=9{,}1\times10^{-11}$ W $=-70{,}4$ dBm. Portée maximale en espace libre avec cette marge : $d_{max}=8\ \text{km}\times10^{34{,}6/20}\approx429$ km, ce qui est irréaliste, comme pour la BTS du cours : en pratique il faut un modèle de propagation (Hata) et la marge de $34{,}6$ dB sert à absorber les pertes réelles.
+
+Même méthode, examen de rattrapage 2021, question 4 : station $4$G à $2$ GHz, $100$ W, $9$ dBi, mobile omnidirectionnel ($0$ dBi) de sensibilité $-70$ dBm. $\text{PIRE}=50+9=59$ dBm ($794$ W) ; densité à $10$ m : $S=\dfrac{794}{4\pi\times100}=0{,}632$ W/m² ; $L_{p,max}=59+0-(-70)=129$ dB ; $20\log d_{km}=129-32{,}44-66{,}0=30{,}5$, soit une couverture de $d\approx33{,}6$ km en espace libre (pas de corrigé disponible : calcul propre).
+
+</Note>
+
+<Piege>
+
+Erreurs fréquentes dans un bilan : oublier le câble d'<b>un</b> des deux côtés ; mélanger dBm et dBW ($30$ dB d'écart) ; utiliser un gain en dBd sans ajouter $2{,}15$ dB ; compter la pluie en dB seul au lieu de dB/km $\times$ longueur ; lire la marge à l'envers ($P_r$ moins sensibilité, pas l'inverse : une sensibilité de $-80$ dBm est meilleure que $-60$ dBm).
+
+</Piege>
+
+<h3 id="modeles">Modèles de prédiction de l'affaiblissement (complément)</h3>
+
+Hors espace libre, l'affaiblissement dépend du relief, des bâtiments, de la végétation et du climat (la liste des diapositives de F. Choubani, qui ne donnent que le titre « Modèles de prédiction du PathLoss »). Les formules usuelles viennent de la littérature, pas du cours ; elles ont été recalculées. Le <b>modèle d'Okumura–Hata</b> (milieu urbain, ville petite ou moyenne) s'écrit, avec $f$ en MHz, $h_b$ et $h_m$ les hauteurs de la station de base et du mobile (m) et $d$ en km :
+
+$$
+L_U=69{,}55+26{,}16\log f-13{,}82\log h_b-a(h_m)+\big(44{,}9-6{,}55\log h_b\big)\log d,\qquad a(h_m)=(1{,}1\log f-0{,}7)\,h_m-(1{,}56\log f-0{,}8),
+$$
+
+valable pour $150\le f\le1500$ MHz, $30\le h_b\le200$ m, $1\le h_m\le10$ m et $1\le d\le10$ km. Le modèle <b>COST231–Hata</b> l'étend à $1500$–$2000$ MHz : $L=46{,}3+33{,}9\log f-13{,}82\log h_b-a(h_m)+\big(44{,}9-6{,}55\log h_b\big)\log d+C_m$, avec $C_m=0$ dB (villes moyennes, banlieue) ou $3$ dB (centres de grandes villes). Ces modèles supposent une antenne de station de base plus haute que les toits voisins. La pente en distance est $44{,}9-6{,}55\log h_b$ dB par décade, soit $35{,}2$ dB pour $h_b=30$ m, contre $20$ dB par décade en espace libre : la portée s'effondre.
+
+<h3 id="bruit">Bruit capté et facteur de mérite</h3>
+
+La puissance de bruit à la sortie de l'antenne est $P_N=k\,T_{ant}\,B$ ($k=1{,}38\times10^{-23}$ J/K). La température d'antenne moyenne la température de l'environnement pondérée par le diagramme : $T_{ant}=\dfrac{1}{4\pi}\displaystyle\int G\,T_{env}\,d\Omega$ (antenne sans pertes). Ordres de grandeur : sol et eau $290$ K, antenne terrestre $190$ K, antenne spatiale $20$ K ; le cours (partie 5, 2025-2026) donne le sol à environ $270$ K et le ciel à environ $5$ K au zénith ($100$ à $150$ K vers l'horizon). Pour $T_{ant}=290$ K, $P_N=-174\ \text{dBm/Hz}+10\log B$ : $B=20$ MHz donne $-101$ dBm. Le niveau de bruit et le rapport signal à bruit exigé fixent la <b>sensibilité</b> du récepteur, $P_{min}=P_N+\text{SNR}_{min}$ (on y ajoute le bruit du récepteur, voir ci-dessous). Une station de réception se juge par son <b>facteur de mérite</b> $G_r/T$, où $T$ est la température de bruit du système ramenée à l'entrée du récepteur :
+
+$$
+T=\frac{T_A}{L_F}+\Big(1-\frac1{L_F}\Big)T_F+T_R,\qquad T_R=(F_R-1)\,T_0,
+$$
+
+avec $L_F\ge1$ la perte du feeder (en rapport : $L_F=10^{L_{dB}/10}$), $T_F$ sa température physique, $F_R$ le facteur de bruit du récepteur et $T_0=290$ K. Exemple numérique (valeurs choisies pour illustrer la formule, hors cours) : $T_A=50$ K, feeder de $1$ dB à $290$ K, $F_R=2$ dB, d'où $L_F=1{,}259$, $T_R=169{,}6$ K et $T=269$ K ; avec $G_r=40$ dBi, $G_r/T=40-10\log269=15{,}7$ dB/K.
+
+<h2 id="exemples">3. Exemples d'examens</h2>
+
+<Note>
+
+<b>Exercice du cours :</b> $900$ MHz, $10$ W fournis, gain $17$ dBi, pertes en ligne $7$ dB, distance $12{,}7$ km, champ mesuré $23{,}5$ dB$\mu$V/m, puissance reçue $-100$ dBm. $\text{PIRE}=40+17-7=50$ dBm $=100$ W ; champ en espace libre (amplitude) $\sqrt{60\times100}/12700=6{,}1$ mV/m $=75{,}7$ dB$\mu$V/m ; affaiblissement supplémentaire $75{,}7-23{,}5=52{,}2$ dB ; $A_e=240\pi P_r/E^2=0{,}34$ m² avec le champ mesuré (le support donne $0{,}33$ m² et écrit « dBV/m » pour dB$\mu$V/m) ; $G_r=4\pi A_e/\lambda^2\approx38$, soit $15{,}8$ dB (support : $15{,}7$).
+
+</Note>
+
+<Note titre="Exemples de bilan de F. Choubani et du quiz 5">
+
+(1) Bond de $10$ km à $915$ MHz, espace libre, $0{,}25$ W ($24$ dBm), deux Yagi de $10$ dBi, $15$ m de coaxial à chaque extrémité (environ $2$ dB chacun) : $L_p=32{,}4+59{,}2+20=111{,}6$ dB et $P_r=24+10+10-112-2-2=-72$ dBm. Le récepteur exige $-78$ dBm : la marge est de $6$ dB, mais l'environnement radio mobile n'est pas l'espace libre (évanouissements, autres pertes). (2) Quiz 5 de R. Barrak : $10$ km à $1$ GHz, $23$ dBm ($200$ mW), Yagi de $13$ dBi, feeders de $15$ m à $0{,}1$ dB/m. Gain cumulé $26$ dBi ; pertes des feeders $2\times15\times0{,}1=3$ dB ; $L_p=32{,}4+60+20=112{,}4$ dB ; $P_r=23+26-3-112{,}4=-66{,}4$ dBm. (3) Borne WLAN de $13$ dBm avec une antenne de $3{,}5$ dBi : $\text{PIRE}=16{,}5$ dBm $=44{,}7$ mW, et le champ à $1$ m vaut $\sqrt{60\times0{,}0447}=1{,}64$ V/m en amplitude ($1{,}16$ V/m en valeur efficace) ; la proposition $1{,}64$ V/m du quiz correspond à l'amplitude, comme la question 3 du même quiz.
+
+</Note>
+
+<Note titre="Exemple du cours : une sonde lointaine">
+
+Un émetteur rayonne $23$ W depuis Pluton, à $5{,}9\times10^{12}$ m de la Terre, vers un paraboloïde de $70$ m de diamètre. En rayonnement isotrope, $P_r=P_t\dfrac{A_e}{4\pi r^2}$ avec $A_e=\pi\,35^2=3\,848$ m² (surface physique, rendement $1$) : $P_r=2{,}0\times10^{-22}$ W, soit $-187$ dBm ou $-217$ dBW. Le support écrit $21\times10^{-22}$ W, un facteur $10$ au-dessus de ce calcul. Pour recevoir plus, la formule montre trois leviers : le gain d'émission, la surface de réception et la puissance émise.
+
+</Note>
+
+<Note titre="Calcul mental en décibels">
+
+Multiplier ou diviser par $2$ revient à ajouter ou retrancher $3$ dB ; par $10$, $10$ dB. Exemples du cours : $5000=10^4/2$ donne $40-3=37$ dB ; $33$ dB, c'est $30+3$ dB : $\times1000\times2=2000$ ; $16$ dB, c'est $10+3+3$ : $\times10\times2\times2=40$ ; $25=100/4$ donne $20-6=14$ dB. En puissance absolue : $10$ W $=40$ dBm ; $-90$ dBm $=10^{-9}$ mW $=1$ pW ; $48$ dBm $\approx63$ W ; $25$ mW $=14$ dBm.
+
+</Note>
+
+<b>Examen 2025 : Yagi de $6$ dBd à $900$ MHz, antenne parabolique de $1$ m, $2$ km.</b> $G=6+2{,}15=8{,}15$ dBi. Émetteur $2$ W $=33$ dBm ; câble de $2$ m à $0{,}5$ dB/m : $-1$ dB ; désadaptation ($55\ \Omega$ sur $75\ \Omega$) : $|\Gamma|=0{,}154$, $-0{,}10$ dB. Puissance rayonnée : $33-1-0{,}1=31{,}9$ dBm ; PIRE $=31{,}9+8{,}15=40$ dBm $=10$ W (« montrer que la PIRE est égale à $40$ dBm » : vérifié, $40{,}06$). Densité à $2$ km : $S=\dfrac{10}{4\pi\,(2000)^2}=2{,}0\times10^{-7}$ W/m². Surface de la parabole : $A_e=0{,}6\times\dfrac{\pi\cdot1^2}{4}=0{,}471$ m². Puissance reçue : $S\,A_e=9{,}4\times10^{-8}$ W $=-40{,}3$ dBm. Sous l'averse ($10$ dB/km $\times2$ km $=20$ dB) : $-60{,}3$ dBm, supérieure à la sensibilité $-80$ dBm : <b>le lien est maintenu</b> (marge $19{,}7$ dB).
+
+<b>Examen 2021 : liaison en bande X, $10$ GHz, $10$ km, gains $27$ et $30$ dBi, $|\Gamma_r|=0{,}2$.</b> $\lambda=3$ cm. (1) Antenne à ouverture circulaire : $G=\eta_a(\pi d/\lambda)^2\Rightarrow d=\dfrac\lambda\pi\sqrt{G/\eta_a}=0{,}276$ m pour $G=27$ dBi et $\eta_a=0{,}6$. (2) $P_t=2$ W : $S=\dfrac{P_tG_t}{4\pi r^2}=8{,}0\times10^{-7}$ W/m², $E=\sqrt{\eta S}=17{,}3$ mV/m ; $P_r=P_tG_tG_r\left(\dfrac{\lambda}{4\pi r}\right)^2(1-0{,}2^2)=-42{,}6$ dBm. (3) Pluie de $6$ dB/km $\times10$ km $=60$ dB : $-102{,}6$ dBm, inférieure à $-80$ dBm : <b>le lien ne fonctionne plus</b>.
+
+<b>Examen 2022 : $860$ MHz, $20$ W, antenne de $15$ dBi, $5$ km.</b> $20$ W $=43$ dBm ; $\text{PIRE}=43+15=58$ dBm. $L_p=32{,}4+58{,}7+14{,}0=105{,}1$ dB ; pluie $4\times5=20$ dB ; dépointage $2$ dB : pertes totales $127{,}1$ dB. Pour une sensibilité de $-60$ dBm : $G_r=-60-58+127{,}1=9{,}1$ dBi.
+
+<b>Rattrapage 2018 : bond de $4$ km à $36$ GHz, paraboles de $50$ cm, $\eta=0{,}7$, $P_r\ge-50$ dBm, pluie de $10$ dB/km.</b> $\lambda=8{,}33$ mm, $G=0{,}7(\pi d/\lambda)^2=43{,}96$ dBi ; $L_p=135{,}6$ dB ; pluie $40$ dB ; $P_t=-50+135{,}6+40-2\times43{,}96=37{,}7$ dBm $=5{,}9$ W.
+
+<h2 id="champ">4. Antenne isotrope et sensibilité</h2>
+
+Source isotrope : $S=\dfrac{P}{4\pi r^2}$. TD 1, exercice 3 : $E_{eff}=5$ V/m à $100$ m donne $S=\dfrac{E^2}{\eta}=0{,}0663$ W/m² et $P=4\pi r^2S=8{,}33$ kW. TD 1, exercice 4 : $U_{max}=200$ mW/sr avec $\eta=0{,}9$ : pour $P_{in}=125{,}66$ mW, $G=\dfrac{4\pi U_{max}}{P_{in}}=20$ et $D=22{,}2$ ; pour $P_{ray}=125{,}66$ mW, $D=20$ et $G=18$.
+
+<h2 id="quiz">Quiz interactif</h2>
+
+<p className="sub">Dix questions : rappel, compréhension, application, une question charnière. Réponds avant de lire l'explication.</p>
+
+<Quiz id="an5" />
+
+<h2 id="flashcards">Flashcards</h2>
+
+<Flashcards id="an5" />
+
+{/* support:debut */}
+
+<h2 id="support">Les PDF de ce chapitre</h2>
+
+<PdfDoc src="/pdf/antennes/cours/2025-ch5-bilan.pdf" titre="Cours 2025-2026, chapitre 5 : bilan de liaison (20 pages)" />
+
+<PdfDoc src="/pdf/antennes/cours/2024-ch5-ch6-choubani.pdf" titre="F. Choubani 2024, chapitres 5 et 6 : émission, réception, ouvertures (63 pages)" />
+
+{/* support:fin */}
